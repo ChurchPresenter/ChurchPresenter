@@ -45,7 +45,11 @@ class StageZoneContentRenderTest {
         setContent {
             Box(Modifier.size(400.dp, 200.dp)) {
                 ZoneContent(
-                    sm, StageMonitorContentType.BIBLE, StageMonitorZoneStyle(), shown.value, mediaViewModel = null,
+                    sm,
+                    StageMonitorContentType.BIBLE,
+                    StageMonitorZoneStyle(),
+                    shown.value,
+                    mediaViewModel = null,
                 )
             }
         }
@@ -83,7 +87,9 @@ class StageZoneContentRenderTest {
                 setContent {
                     Box(Modifier.size(400.dp, 200.dp)) {
                         ZoneContent(
-                            StageMonitorSettings(), type, StageMonitorZoneStyle(),
+                            StageMonitorSettings(),
+                            type,
+                            StageMonitorZoneStyle(),
                             data(
                                 next = "Verse two",
                                 notes = "Pause for the video",
@@ -105,7 +111,11 @@ class StageZoneContentRenderTest {
                 setContent {
                     Box(Modifier.size(400.dp, 200.dp)) {
                         ZoneContent(
-                            StageMonitorSettings(), type, StageMonitorZoneStyle(), data(), mediaViewModel = null,
+                            StageMonitorSettings(),
+                            type,
+                            StageMonitorZoneStyle(),
+                            data(),
+                            mediaViewModel = null,
                         )
                     }
                 }

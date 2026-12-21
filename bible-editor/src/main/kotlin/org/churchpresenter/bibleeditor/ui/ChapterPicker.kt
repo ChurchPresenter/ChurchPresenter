@@ -1,14 +1,5 @@
 package org.churchpresenter.bibleeditor.ui
 
-import org.churchpresenter.hosanna.composables.interaction.buttonClick
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing04
-import org.churchpresenter.theme.spacing06
-import org.churchpresenter.theme.spacing08
-import org.churchpresenter.theme.spacing10
-import org.churchpresenter.theme.spacing12
-import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -27,8 +18,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -55,16 +44,20 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.bibleeditor.BibleEditorState
 import org.churchpresenter.bibleeditor.ChapterStatus
 import org.churchpresenter.bibleeditor.bookHasMissing
+import org.churchpresenter.bibleeditor.bookNameOf
 import org.churchpresenter.bibleeditor.chapterStatus
 import org.churchpresenter.bibleeditor.goToNextMissing
 import org.churchpresenter.bibleeditor.isRestored
 import org.churchpresenter.bibleeditor.nextMissing
-import org.churchpresenter.bibleeditor.bookNameOf
+import org.churchpresenter.hosanna.composables.field.Menu
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.buttonClick
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_arrow_down
 import org.churchpresenter.icons.generated.resources.ic_arrow_left
 import org.churchpresenter.icons.generated.resources.ic_arrow_right
 import org.churchpresenter.sharedui.composables.HintTooltip
-import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_editor_book_flag
 import org.churchpresenter.strings.generated.resources.bible_editor_chapter
@@ -82,11 +75,18 @@ import org.churchpresenter.strings.generated.resources.bible_editor_no_next_miss
 import org.churchpresenter.strings.generated.resources.bible_editor_previous_chapter
 import org.churchpresenter.strings.generated.resources.bible_editor_some_chapters_missing
 import org.churchpresenter.strings.generated.resources.bible_editor_state_restored
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.DefaultAppShapes
+import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.hosanna.composables.field.Menu
-import org.churchpresenter.theme.DefaultAppShapes
 
 private const val MAX_CHAPTER_DIGITS = 3
 private const val GRID_COLUMNS = 7
@@ -109,12 +109,17 @@ internal fun ChapterStepper(state: BibleEditorState) {
             EditorIconButton(
                 painterResource(IconRes.drawable.ic_arrow_left),
                 stringResource(Res.string.bible_editor_previous_chapter),
-                onClick = { state.goToChapter(state.chapter - 1) }, size = 28.dp, iconSize = 12.dp,
+                onClick = { state.goToChapter(state.chapter - 1) },
+                size = 28.dp,
+                iconSize = 12.dp,
             )
             ChapterButton(state, open) { open = !open }
             EditorIconButton(
-                painterResource(IconRes.drawable.ic_arrow_right), stringResource(Res.string.bible_editor_next_chapter),
-                onClick = { state.goToChapter(state.chapter + 1) }, size = 28.dp, iconSize = 12.dp,
+                painterResource(IconRes.drawable.ic_arrow_right),
+                stringResource(Res.string.bible_editor_next_chapter),
+                onClick = { state.goToChapter(state.chapter + 1) },
+                size = 28.dp,
+                iconSize = 12.dp,
             )
         }
         Menu(open, onDismiss = { open = false }) {
@@ -136,14 +141,21 @@ private fun ChapterButton(state: BibleEditorState, open: Boolean, onClick: () ->
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(spacing06),
     ) {
-        Text(stringResource(Res.string.bible_editor_chapter), fontSize = AppTheme.typography.label.fontSize,
-            fontWeight = FontWeight.SemiBold,
-            color = colors.dim)
-        Text(state.chapter.toString(), fontSize = AppTheme.typography.label.fontSize, fontWeight = FontWeight.Bold,
-            color = colors.ink)
-        Text(stringResource(Res.string.bible_editor_chapter_of, state.chapterCount),
+        Text(
+            stringResource(Res.string.bible_editor_chapter),
+            style = AppTheme.typography.labelSemiBold,
+            color = colors.dim,
+        )
+        Text(
+            state.chapter.toString(),
+            style = AppTheme.typography.labelBold,
+            color = colors.ink,
+        )
+        Text(
+            stringResource(Res.string.bible_editor_chapter_of, state.chapterCount),
             fontSize = AppTheme.typography.caption.fontSize,
-            color = colors.faint)
+            color = colors.faint,
+        )
         if (state.bookHasMissing) Box(Modifier.semantics { contentDescription = flag }) { Dot(colors.warn) }
         Icon(painterResource(IconRes.drawable.ic_arrow_down), null, Modifier.size(10.dp), tint = colors.faint)
     }
@@ -159,15 +171,25 @@ private fun ChapterPicker(state: BibleEditorState, onDone: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(spacing08),
         ) {
-            Text(state.bookName, fontSize = AppTheme.typography.label.fontSize, fontWeight = FontWeight.Bold,
-                color = colors.ink, maxLines = 1)
             Text(
-                "· " + stringResource(Res.string.bible_editor_chapter_count, state.chapterCount), Modifier.weight(1f),
-                fontSize = AppTheme.typography.label.fontSize, color = colors.faint, maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                state.bookName,
+                style = AppTheme.typography.labelBold,
+                color = colors.ink,
+                maxLines = 1,
             )
-            Text(stringResource(Res.string.bible_editor_go_to), fontSize = AppTheme.typography.caption.fontSize,
-                color = colors.dim)
+            Text(
+                "· " + stringResource(Res.string.bible_editor_chapter_count, state.chapterCount),
+                Modifier.weight(1f),
+                fontSize = AppTheme.typography.label.fontSize,
+                color = colors.faint,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                stringResource(Res.string.bible_editor_go_to),
+                fontSize = AppTheme.typography.caption.fontSize,
+                color = colors.dim,
+            )
             GoToField(state, onDone)
         }
         if (state.bookHasMissing) Legend()
@@ -260,7 +282,9 @@ private fun ChapterCell(state: BibleEditorState, chapter: Int, onPick: () -> Uni
             contentAlignment = Alignment.Center,
         ) {
             Text(
-                chapter.toString(), color = ink, fontSize = AppTheme.typography.label.fontSize,
+                chapter.toString(),
+                color = ink,
+                fontSize = AppTheme.typography.label.fontSize,
                 fontWeight = if (current || status != ChapterStatus.COMPLETE) FontWeight.Bold else FontWeight.Medium,
             )
             Box(Modifier.align(Alignment.TopEnd).padding(spacing04)) { Dot(dot) }
@@ -294,8 +318,11 @@ private fun NextMissingRow(state: BibleEditorState, onDone: () -> Unit) {
                     "${state.bookNameOf(next.book)} ${next.chapter}:${next.verse}",
                 )
             },
-            Modifier.weight(1f), fontSize = AppTheme.typography.caption.fontSize, color = colors.dim, maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+            Modifier.weight(1f),
+            fontSize = AppTheme.typography.caption.fontSize,
+            color = colors.dim,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
         EditorButton(
             stringResource(Res.string.bible_editor_next_missing),
@@ -303,7 +330,9 @@ private fun NextMissingRow(state: BibleEditorState, onDone: () -> Unit) {
                 state.goToNextMissing()
                 onDone()
             },
-            enabled = next != null, height = 28.dp, fontSize = AppTheme.typography.caption.fontSize,
+            enabled = next != null,
+            height = 28.dp,
+            fontSize = AppTheme.typography.caption.fontSize,
             trailing = {
                 Icon(painterResource(IconRes.drawable.ic_arrow_right), null, Modifier.size(11.dp), tint = colors.ink)
             },
@@ -342,10 +371,25 @@ private fun GoToField(state: BibleEditorState, onDone: () -> Unit) {
             .onPreviewKeyEvent { event ->
                 if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
                 when (event.key) {
-                    Key.Enter, Key.NumPadEnter -> { commit(); true }
-                    Key.Escape -> { draft = null; onDone(); true }
-                    Key.DirectionUp -> { draft = null; state.goToChapter(state.chapter + 1); true }
-                    Key.DirectionDown -> { draft = null; state.goToChapter(state.chapter - 1); true }
+                    Key.Enter, Key.NumPadEnter -> {
+                        commit()
+                        true
+                    }
+                    Key.Escape -> {
+                        draft = null
+                        onDone()
+                        true
+                    }
+                    Key.DirectionUp -> {
+                        draft = null
+                        state.goToChapter(state.chapter + 1)
+                        true
+                    }
+                    Key.DirectionDown -> {
+                        draft = null
+                        state.goToChapter(state.chapter - 1)
+                        true
+                    }
                     else -> false
                 }
             },

@@ -5,8 +5,8 @@ import java.io.ByteArrayOutputStream
 import java.io.File
 import java.nio.file.Files
 import java.sql.Connection
-import java.sql.ResultSet
 import java.sql.DriverManager
+import java.sql.ResultSet
 import java.util.zip.ZipException
 import java.util.zip.ZipInputStream
 
@@ -179,8 +179,12 @@ object EasyWorshipConverter {
                     // Already one block per slide, so the RTF is stitched with blank lines here
                     // and split back apart the same way the other flavours are.
                     songOf(
-                        row.title, row.author, row.copyright, row.number,
-                        slidesOf(connection, row.id), alreadyPlainText = true,
+                        row.title,
+                        row.author,
+                        row.copyright,
+                        row.number,
+                        slidesOf(connection, row.id),
+                        alreadyPlainText = true,
                     )
                 }
             }
@@ -202,7 +206,7 @@ object EasyWorshipConverter {
                                 author = result.getString(COLUMN_AUTHOR).orEmpty(),
                                 copyright = result.getString(COLUMN_COPYRIGHT).orEmpty(),
                                 number = result.getString(COLUMN_NUMBER).orEmpty(),
-                            )
+                            ),
                         )
                     }
                 }

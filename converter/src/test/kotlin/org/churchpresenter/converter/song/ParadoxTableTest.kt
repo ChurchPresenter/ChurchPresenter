@@ -72,7 +72,7 @@ class ParadoxTableTest {
             // a type-2 block has to start on a 256-byte boundary for that byte to read as zero.
             memo.padTo((memo.size + 0xff) and 0xff.inv())
             val blockStart = memo.size
-            memo.byte(2)                       // block type: one large memo
+            memo.byte(2) // block type: one large memo
             memo.padTo(blockStart + 9)
             memo.bytes(body)
 
@@ -89,10 +89,10 @@ class ParadoxTableTest {
         val buffer = ByteBuffer.wrap(header).order(ByteOrder.LITTLE_ENDIAN)
         buffer.putShort(0, recordSize.toShort())
         buffer.putShort(2, HEADER_SIZE.toShort())
-        header[5] = 1                                   // block size, in kilobytes
-        buffer.putShort(14, 1)                          // first block
+        header[5] = 1 // block size, in kilobytes
+        buffer.putShort(14, 1) // first block
         buffer.putShort(33, columns.size.toShort())
-        buffer.putShort(106, 1252)                      // code page
+        buffer.putShort(106, 1252) // code page
         columns.forEachIndexed { index, column ->
             header[120 + index * 2] = column.type.toByte()
             header[120 + index * 2 + 1] = column.width.toByte()
@@ -101,13 +101,13 @@ class ParadoxTableTest {
         for (column in columns) {
             val name = column.name.toByteArray(Charsets.ISO_8859_1)
             name.copyInto(header, at)
-            at += name.size + 1                         // names are null-terminated
+            at += name.size + 1 // names are null-terminated
         }
 
         val block = ByteArray(1024)
         val blockHeader = ByteBuffer.wrap(block).order(ByteOrder.LITTLE_ENDIAN)
-        blockHeader.putShort(0, 0)                                          // no block after this
-        blockHeader.putShort(4, ((songs.size - 1) * recordSize).toShort())  // last record's offset
+        blockHeader.putShort(0, 0) // no block after this
+        blockHeader.putShort(4, ((songs.size - 1) * recordSize).toShort()) // last record's offset
         records.toByteArray().copyInto(block, 6)
 
         File(folder, "Songs.DB").writeBytes(header + block)
@@ -135,7 +135,7 @@ class ParadoxTableTest {
             listOf(
                 Triple("Amazing Grace", "John Newton", "Verse 1\n\nAmazing grace how sweet the sound"),
                 Triple("Be Thou My Vision", "Dallan Forgaill", "Verse 1\n\nBe Thou my vision"),
-            )
+            ),
         )
 
         val songs = ParadoxTable.parseSongs(File(folder, "Songs.DB"))

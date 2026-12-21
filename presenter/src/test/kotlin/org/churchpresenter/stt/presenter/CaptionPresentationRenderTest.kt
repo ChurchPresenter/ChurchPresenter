@@ -97,7 +97,9 @@ class CaptionPresentationRenderTest {
     @Test
     fun `a ticker keeps each language on one line and enters from the right`() = runStt(
         STTSettings(
-            displayMode = "both", layout = "side_by_side", reading = CaptionReading(style = CAPTION_STYLE_TICKER),
+            displayMode = "both",
+            layout = "side_by_side",
+            reading = CaptionReading(style = CAPTION_STYLE_TICKER),
         ),
     ) {
         waitForIdle()

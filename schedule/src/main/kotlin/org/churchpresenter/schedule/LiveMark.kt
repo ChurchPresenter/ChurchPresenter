@@ -7,23 +7,22 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.ui.Alignment
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.schedule_left_off
 import org.churchpresenter.strings.generated.resources.schedule_live_badge
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
+import org.jetbrains.compose.resources.stringResource
 
 /*
  * Which Schedule row is on screen (#1049). The row last put live from here keeps a LIVE mark while
@@ -52,8 +51,7 @@ internal fun ScheduleRowLiveBadge() {
     val tone = AppTheme.colors.error
     Text(
         text = stringResource(Res.string.schedule_live_badge),
-        style = AppTheme.typography.captionSmall,
-        fontWeight = FontWeight.Bold,
+        style = AppTheme.typography.captionSmallBold,
         color = tone,
         maxLines = 1,
         softWrap = false,
@@ -88,8 +86,7 @@ internal fun ScheduleLeftOffBar() {
     ) {
         Text(
             text = stringResource(Res.string.schedule_left_off),
-            style = AppTheme.typography.captionSmall,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.captionSmallBold,
             color = tone,
             maxLines = 1,
             softWrap = false,
@@ -98,7 +95,7 @@ internal fun ScheduleLeftOffBar() {
             modifier = Modifier
                 .weight(1f)
                 .height(2.dp)
-                .background(tone, AppTheme.shapes.hairline)
+                .background(tone, AppTheme.shapes.hairline),
         )
     }
 }

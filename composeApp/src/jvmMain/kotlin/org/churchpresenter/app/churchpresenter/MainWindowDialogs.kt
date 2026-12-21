@@ -1,54 +1,54 @@
 package org.churchpresenter.app.churchpresenter
 
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.input.key.key
+import kotlinx.coroutines.launch
+import org.churchpresenter.app.churchpresenter.dialogs.BibleEditorWindow
+import org.churchpresenter.app.churchpresenter.dialogs.ConverterWindow
+import org.churchpresenter.app.churchpresenter.dialogs.LottieGenWindow
+import org.churchpresenter.app.churchpresenter.dialogs.OptionsDialog
+import org.churchpresenter.app.churchpresenter.dialogs.ShareYourStoryDialog
+import org.churchpresenter.app.churchpresenter.dialogs.SongLibraryWindow
+import org.churchpresenter.app.churchpresenter.dialogs.StyleEditorWindow
+import org.churchpresenter.app.churchpresenter.ui.theme.themeChoiceFrom
+import org.churchpresenter.app.churchpresenter.ui.theme.themeCustomizationFrom
 import org.churchpresenter.app.churchpresenter.utils.appTelemetryIdentity
+import org.churchpresenter.dialogs.AboutDialog
+import org.churchpresenter.dialogs.CONTACT_TYPE_TESTIMONIAL
+import org.churchpresenter.dialogs.ContactUsDialog
+import org.churchpresenter.dialogs.CustomizeThemeDialog
+import org.churchpresenter.dialogs.KeyboardShortcutsDialog
+import org.churchpresenter.dialogs.LogRetentionDialog
+import org.churchpresenter.dialogs.MemoryMonitorWindow
+import org.churchpresenter.dialogs.RemoteActivityToastHost
+import org.churchpresenter.dialogs.RemoteEventDialog
+import org.churchpresenter.profiles.hostFontPicker
 import org.churchpresenter.server.preloadData
 import org.churchpresenter.server.updateApiKey
 import org.churchpresenter.server.updateAtemConfig
 import org.churchpresenter.server.updateDisplayHost
 import org.churchpresenter.server.updateFileUploadEnabled
 import org.churchpresenter.server.updateMaxMediaUploadMb
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.setValue
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.size
-import androidx.compose.ui.input.key.key
-import androidx.compose.runtime.Composable
-import org.churchpresenter.strings.generated.resources.Res
-import kotlinx.coroutines.launch
-import org.churchpresenter.statistics.asDurationRow
-import org.churchpresenter.dialogs.AboutDialog
-import org.churchpresenter.serverui.InstanceLinkToastHost
-import org.churchpresenter.dialogs.CONTACT_TYPE_TESTIMONIAL
-import org.churchpresenter.dialogs.ContactUsDialog
-import org.churchpresenter.app.churchpresenter.dialogs.ShareYourStoryDialog
-import org.churchpresenter.app.churchpresenter.dialogs.ConverterWindow
-import org.churchpresenter.app.churchpresenter.dialogs.SongLibraryWindow
-import org.churchpresenter.strings.generated.resources.bible_font
-import org.churchpresenter.app.churchpresenter.dialogs.LottieGenWindow
-import org.churchpresenter.profiles.hostFontPicker
-import org.churchpresenter.sharedui.utils.rememberSystemFonts
-import org.churchpresenter.app.churchpresenter.dialogs.BibleEditorWindow
-import org.churchpresenter.app.churchpresenter.dialogs.StyleEditorWindow
-import org.churchpresenter.dialogs.MemoryMonitorWindow
-import org.churchpresenter.dialogs.CustomizeThemeDialog
-import org.churchpresenter.dialogs.KeyboardShortcutsDialog
-import org.churchpresenter.dialogs.RemoteActivityToastHost
-import org.churchpresenter.dialogs.RemoteEventDialog
-import org.churchpresenter.app.churchpresenter.dialogs.OptionsDialog
-import org.churchpresenter.app.churchpresenter.ui.theme.themeChoiceFrom
-import org.churchpresenter.app.churchpresenter.ui.theme.themeCustomizationFrom
-import org.churchpresenter.theme.ThemeMode
 import org.churchpresenter.serverui.InstanceLinkDialog
-import org.churchpresenter.sharedui.utils.presenterScreenBounds
-import org.churchpresenter.updater.UpdateChecker
+import org.churchpresenter.serverui.InstanceLinkToastHost
+import org.churchpresenter.settings.answered
 import org.churchpresenter.sharedui.utils.UsageEvent
 import org.churchpresenter.sharedui.utils.UsageEvents
+import org.churchpresenter.sharedui.utils.presenterScreenBounds
+import org.churchpresenter.sharedui.utils.rememberSystemFonts
 import org.churchpresenter.statistics.CCLIReportDialog
+import org.churchpresenter.statistics.asDurationRow
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.bible_font
+import org.churchpresenter.theme.ThemeMode
 import org.churchpresenter.updater.UpdateAvailableDialog
-import org.churchpresenter.settings.answered
+import org.churchpresenter.updater.UpdateChecker
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.dialogs.LogRetentionDialog
 
 /** The settings, keyboard-shortcut and theme dialogs. */
 @Composable
@@ -78,18 +78,18 @@ internal fun MainWindowScope.SettingsDialogs() {
                 companionServer.preloadData(
                     songStorageDir = updated.songSettings.storageDirectory,
                     bibleStorageDir = updated.bibleSettings.storageDirectory,
-                    primaryBibleFileName = updated.bibleSettings.primaryBible
+                    primaryBibleFileName = updated.bibleSettings.primaryBible,
                 )
                 companionServer.updateApiKey(
                     enabled = updated.serverSettings.apiKeyEnabled,
-                    key = updated.serverSettings.apiKey
+                    key = updated.serverSettings.apiKey,
                 )
                 companionServer.updateFileUploadEnabled(updated.serverSettings.fileUploadEnabled)
                 companionServer.scheduleViewEnabled = updated.serverSettings.scheduleViewEnabled
                 companionServer.updateMaxMediaUploadMb(updated.serverSettings.maxMediaUploadMb)
                 companionServer.updateAtemConfig(
                     updated.atemSettings,
-                    updated.streamingSettings.lowerThirdFolder
+                    updated.streamingSettings.lowerThirdFolder,
                 )
             },
             onIdentifyScreen = ::identifyScreens,
@@ -103,7 +103,7 @@ internal fun MainWindowScope.SettingsDialogs() {
                 presenterManager.identifyOmtOutput(index)
             },
             obsManager = obsManager,
-            companionSatelliteViewModel = companionSatelliteViewModel
+            companionSatelliteViewModel = companionSatelliteViewModel,
         )
         KeyboardShortcutsDialog(
             isVisible = showKeyboardShortcutsDialog,
@@ -113,7 +113,10 @@ internal fun MainWindowScope.SettingsDialogs() {
                 appSettings = updated
                 settingsManager.saveSettings(updated)
             },
-            onDismiss = { showKeyboardShortcutsDialog = false; dialogDismissSignal++ }
+            onDismiss = {
+                showKeyboardShortcutsDialog = false
+                dialogDismissSignal++
+            },
         )
         CustomizeThemeDialog(
             isVisible = showCustomizeThemeDialog,
@@ -139,7 +142,10 @@ internal fun MainWindowScope.SettingsDialogs() {
                 settingsManager.saveSettings(appSettings)
                 onThemeCustomizationChange(themeCustomizationFrom(appSettings, screenMaxUiScale(window)))
             },
-            onDismiss = { showCustomizeThemeDialog = false; dialogDismissSignal++ },
+            onDismiss = {
+                showCustomizeThemeDialog = false
+                dialogDismissSignal++
+            },
             maxUiScale = screenMaxUiScale(window),
         )
     }
@@ -153,7 +159,10 @@ internal fun MainWindowScope.InfoDialogs() {
             isVisible = showStatisticsDialog,
             theme = theme,
             statisticsManager = statisticsManager,
-            onDismiss = { showStatisticsDialog = false; dialogDismissSignal++ }
+            onDismiss = {
+                showStatisticsDialog = false
+                dialogDismissSignal++
+            },
         )
         InstanceLinkDialog(
             isVisible = showInstanceLinkDialog,
@@ -167,8 +176,11 @@ internal fun MainWindowScope.InfoDialogs() {
                 appSettings = appSettings.copy(instanceLink = link)
                 settingsManager.saveSettings(appSettings)
                 instanceLinkViewModel.connect(
-                    link.primaryHost, link.primaryPort, link.apiKey, link.deviceId,
-                    link.reconnectDelayMs.toLong()
+                    link.primaryHost,
+                    link.primaryPort,
+                    link.apiKey,
+                    link.deviceId,
+                    link.reconnectDelayMs.toLong(),
                 )
             },
             onSave = { edited ->
@@ -179,14 +191,20 @@ internal fun MainWindowScope.InfoDialogs() {
                 setInstanceLinkEnabled(false)
                 instanceLinkViewModel.disconnect()
             },
-            onDismiss = { showInstanceLinkDialog = false; dialogDismissSignal++ }
+            onDismiss = {
+                showInstanceLinkDialog = false
+                dialogDismissSignal++
+            },
         )
         AboutDialog(
             isVisible = showAboutDialog,
-            onDismiss = { showAboutDialog = false; dialogDismissSignal++ },
+            onDismiss = {
+                showAboutDialog = false
+                dialogDismissSignal++
+            },
             appSettings = appSettings,
             identity = appTelemetryIdentity,
-            theme = theme
+            theme = theme,
         )
         ContactUsDialog(
             isVisible = showContactDialog,
@@ -207,7 +225,10 @@ internal fun MainWindowScope.InfoDialogs() {
                 contactDialogInitialType = CONTACT_TYPE_TESTIMONIAL
                 showContactDialog = true
             },
-            onDismiss = { showStoryPrompt = false; dialogDismissSignal++ }
+            onDismiss = {
+                showStoryPrompt = false
+                dialogDismissSignal++
+            },
         )
     }
 }
@@ -237,7 +258,7 @@ internal fun MainWindowScope.ToolWindows() {
                 // What it writes lands in the songs folder, which SongsViewModel
                 // already watches -- so the list behind this window reloads on
                 // its own rather than on close.
-                onClose = { showSongLibraryWindow = false }
+                onClose = { showSongLibraryWindow = false },
             )
         }
     }
@@ -268,7 +289,7 @@ internal fun MainWindowScope.MoreToolWindows() {
             isVisible = showMemoryMonitorWindow,
             theme = theme,
             raiseKey = memoryMonitorRaise,
-            onClose = { showMemoryMonitorWindow = false }
+            onClose = { showMemoryMonitorWindow = false },
         )
         if (showBibleEditorWindow) {
             BibleEditorWindow(
@@ -297,7 +318,7 @@ internal fun MainWindowScope.MoreToolWindows() {
             StyleEditorWindow(
                 theme = theme,
                 raiseKey = styleEditorRaise,
-                onClose = { showStyleEditorWindow = false }
+                onClose = { showStyleEditorWindow = false },
             )
         }
         UpdateAvailableDialog(
@@ -320,7 +341,7 @@ internal fun MainWindowScope.MoreToolWindows() {
                 appSettings = appSettings.copy(skippedUpdateVersion = version)
                 settingsManager.saveSettings(appSettings)
             },
-            onDismiss = { pendingUpdateResult = null }
+            onDismiss = { pendingUpdateResult = null },
         )
     }
 }
@@ -385,7 +406,7 @@ internal fun MainWindowScope.RemoteApprovalDialog() {
                 if (currentRemote != null) UsageEvents.record(UsageEvent.REMOTE_DENIED)
                 currentRemote?.third?.invoke()
                 if (remoteEventQueue.isNotEmpty()) remoteEventQueue.removeAt(0)
-            }
+            },
         )
     }
 }
@@ -396,12 +417,12 @@ internal fun MainWindowScope.ActivityToasts() {
     with(root) {
         InstanceLinkToastHost(
             failures = instanceLinkCommandFailures,
-            onDismiss = { failure -> instanceLinkCommandFailures.remove(failure) }
+            onDismiss = { failure -> instanceLinkCommandFailures.remove(failure) },
         )
         RemoteActivityToastHost(
             notifications = remoteActivityNotifications,
             connectedInstanceLinkFollowers =
-                companionServer.connectedInstanceLinkFollowers.collectAsState().value,
+            companionServer.connectedInstanceLinkFollowers.collectAsState().value,
             onDismiss = { n -> remoteActivityNotifications.remove(n) },
             onDismissAll = { remoteActivityNotifications.clear() },
             onBlockForSession = { n ->
@@ -411,7 +432,7 @@ internal fun MainWindowScope.ActivityToasts() {
                     sessionAllowedClients.remove(cid)
                 }
                 remoteActivityNotifications.removeAll { it.clientId == cid }
-            }
+            },
         )
     }
 }

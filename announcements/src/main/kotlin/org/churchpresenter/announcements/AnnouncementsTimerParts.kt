@@ -288,14 +288,23 @@ internal class AnnouncementsTimerControl(private val state: AnnouncementsState) 
             // just stops/restarts their ticker — announcementTickerActive (not timerRunning, which
             // never applies to these two modes) is the correct running-state check for both.
             Constants.TIMER_MODE_CLOCK_DISPLAY ->
-                if (output.announcementTickerActive.value) output.pauseAnnouncementTimer()
-                else output.startAnnouncementClockDisplay(state.liveClockFormat)
+                if (output.announcementTickerActive.value) {
+                    output.pauseAnnouncementTimer()
+                } else {
+                    output.startAnnouncementClockDisplay(state.liveClockFormat)
+                }
             Constants.TIMER_MODE_CLOCK ->
-                if (output.announcementTickerActive.value) output.pauseAnnouncementTimer()
-                else output.startAnnouncementSpecificTime(state.targetHour, state.targetMinute, state.targetSecond)
+                if (output.announcementTickerActive.value) {
+                    output.pauseAnnouncementTimer()
+                } else {
+                    output.startAnnouncementSpecificTime(state.targetHour, state.targetMinute, state.targetSecond)
+                }
             Constants.TIMER_MODE_COUNT_UP ->
-                if (output.timerRunning.value) output.pauseAnnouncementTimer(output.timerRemainingSeconds.value)
-                else output.startAnnouncementCountUp(output.timerRemainingSeconds.value)
+                if (output.timerRunning.value) {
+                    output.pauseAnnouncementTimer(output.timerRemainingSeconds.value)
+                } else {
+                    output.startAnnouncementCountUp(output.timerRemainingSeconds.value)
+                }
             else -> // TIMER_MODE_DURATION
                 if (output.timerRunning.value) {
                     output.pauseAnnouncementTimer(output.timerRemainingSeconds.value)

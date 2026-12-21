@@ -33,7 +33,10 @@ class StatisticsFileFormatTest {
     private val statsFile: File get() = File(tempHome, ".churchpresenter/statistics.json")
     private val logFile: File get() = File(tempHome, ".churchpresenter/play_log.json")
 
-    private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+        encodeDefaults = true
+    }
 
     @BeforeTest
     fun isolateHome() {

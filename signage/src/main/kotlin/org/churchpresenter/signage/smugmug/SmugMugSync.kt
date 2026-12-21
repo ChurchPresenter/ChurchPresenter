@@ -1,6 +1,5 @@
 package org.churchpresenter.signage.smugmug
 
-import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -17,6 +16,7 @@ import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.StandardCopyOption
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.io.path.ExperimentalPathApi
 import kotlin.io.path.deleteRecursively
 import kotlin.io.path.exists
@@ -243,7 +243,9 @@ class SmugMugSync(
 }
 
 /** The photos already in [dir], by their SmugMug key (the name between the place and the extension). */
-private fun photosIn(dir: Path): Map<String, Path> = if (!dir.isDirectory()) emptyMap() else {
+private fun photosIn(dir: Path): Map<String, Path> = if (!dir.isDirectory()) {
+    emptyMap()
+} else {
     dir.listDirectoryEntries()
         .filter { Files.isRegularFile(it) && !it.name.startsWith(".") }
         .associateBy { it.name.substringAfter('-').substringBeforeLast('.') }

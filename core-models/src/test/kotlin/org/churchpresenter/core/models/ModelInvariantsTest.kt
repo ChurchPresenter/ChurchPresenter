@@ -1,5 +1,6 @@
 package org.churchpresenter.core.models
 
+import org.churchpresenter.core.models.scene.SceneSource
 import java.io.File
 import java.util.zip.ZipFile
 import kotlin.reflect.KClass
@@ -15,7 +16,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 import kotlin.test.fail
-import org.churchpresenter.core.models.scene.SceneSource
 
 /**
  * Every model in this module, checked for the properties a data class is relied on to have.
@@ -125,9 +125,12 @@ class ModelInvariantsTest {
     }
 
     private fun concreteOf(cls: KClass<*>): KClass<*> =
-        if (!cls.isSealed && !cls.isAbstract) cls
-        else cls.sealedSubclasses.firstOrNull()?.let { concreteOf(it) }
-            ?: fail("${cls.simpleName} is abstract with no usable subclass")
+        if (!cls.isSealed && !cls.isAbstract) {
+            cls
+        } else {
+            cls.sealedSubclasses.firstOrNull()?.let { concreteOf(it) }
+                ?: fail("${cls.simpleName} is abstract with no usable subclass")
+        }
 
     /** Reads every readable property, which is what covers the generated getters. */
     private fun readAll(instance: Any): Map<String, Any?> =

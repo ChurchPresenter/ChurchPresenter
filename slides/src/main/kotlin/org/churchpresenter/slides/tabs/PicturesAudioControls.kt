@@ -13,12 +13,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -229,15 +229,24 @@ private fun AudioMoreMenu(viewModel: PicturesViewModel) {
         Menu(expanded = open, onDismiss = { open = false }, alignEnd = true) {
             MenuItem(
                 label = stringResource(Res.string.pictures_audio_replace),
-                onClick = { open = false; replace() },
+                onClick = {
+                    open = false
+                    replace()
+                },
             )
             MenuItem(
                 label = stringResource(Res.string.pictures_audio_add_tracks),
-                onClick = { open = false; add() },
+                onClick = {
+                    open = false
+                    add()
+                },
             )
             MenuItem(
                 label = stringResource(Res.string.pictures_audio_remove),
-                onClick = { open = false; viewModel.removeAudio() },
+                onClick = {
+                    open = false
+                    viewModel.removeAudio()
+                },
             )
         }
     }
@@ -303,7 +312,7 @@ private fun AudioTrackRow(
         Text(text = "${index + 1}", style = AppTheme.typography.caption, color = AppTheme.colors.onSurfaceVariant)
         Text(
             text = name,
-            style = if (current) AppTheme.typography.bodyStrong else AppTheme.typography.body,
+            style = if (current) AppTheme.typography.bodySemiBold else AppTheme.typography.body,
             color = if (current) AppTheme.colors.primary else AppTheme.colors.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -312,7 +321,7 @@ private fun AudioTrackRow(
         if (current) {
             Text(
                 text = stringResource(Res.string.pictures_audio_now_playing),
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.primary,
             )
         }

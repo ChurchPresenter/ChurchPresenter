@@ -1,47 +1,46 @@
 package org.churchpresenter.songs
 
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-
-import androidx.compose.material.icons.automirrored.filled.Label
-import androidx.compose.material.icons.filled.Reorder
 import androidx.compose.foundation.background
-import org.churchpresenter.settings.SongColumnId
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Tune
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.material.icons.automirrored.filled.Label
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.LibraryMusic
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Reorder
 import androidx.compose.material.icons.filled.Tag
 import androidx.compose.material.icons.filled.Title
+import androidx.compose.material.icons.filled.Tune
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.unit.DpOffset
+import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.icons.generated.resources.ic_playlist_add
+import org.churchpresenter.icons.generated.resources.ic_star
+import org.churchpresenter.settings.SongColumnId
 import org.churchpresenter.sharedui.composables.ContextMenu
 import org.churchpresenter.sharedui.composables.ContextMenuDivider
 import org.churchpresenter.sharedui.composables.ToggleMenuHeader
 import org.churchpresenter.sharedui.composables.ToggleMenuItem
-import org.churchpresenter.strings.generated.resources.song_columns_show_in_list
-import androidx.compose.ui.unit.DpOffset
-import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.sharedui.composables.bibleListCardFill
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.filter
-import org.churchpresenter.icons.generated.resources.ic_star
-import org.churchpresenter.icons.generated.resources.ic_playlist_add
 import org.churchpresenter.strings.generated.resources.song_columns
+import org.churchpresenter.strings.generated.resources.song_columns_show_in_list
+import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.composables.bibleListCardFill
-import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /** The floating column filter button, on the right. */
 @Composable
@@ -60,7 +59,10 @@ internal fun SongListScope.SongColumnsButton(
                 contentDescription = columnsStr,
                 // Focus goes back to the tab, as the search's clear button does: left on this
                 // button, it would keep its focus tint and read as still pressed.
-                onClick = { onExpandedChange(true); tabFocusRequester.requestFocus() },
+                onClick = {
+                    onExpandedChange(true)
+                    tabFocusRequester.requestFocus()
+                },
                 // Kept at the 36dp the toolbar key had.
                 modifier = Modifier.size(36.dp),
                 hierarchy = ButtonHierarchy.Tertiary,

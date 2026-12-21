@@ -31,7 +31,7 @@ class VersionAsyncTest {
         mapOf(
             MATT_18_13 to listOf(candidate("KJV", KJV_MATT_18_13), candidate("NASB", NASB_MATT_18_13)),
             "B040C018V014" to listOf(candidate("KJV", KJV_MATT_18_14), candidate("NASB", NASB_MATT_18_14)),
-        )
+        ),
     )
 
     private val spoken13 = "if it turns out that he finds it truly i say to you he rejoices over it " +
@@ -56,7 +56,8 @@ class VersionAsyncTest {
     private fun VersionDetector.read(code: String, spoken: String) = observe(
         code,
         anchorText = if (code == MATT_18_13) KJV_MATT_18_13 else KJV_MATT_18_14,
-        spoken = spoken, script = Script.LATIN,
+        spoken = spoken,
+        script = Script.LATIN,
     )
 
     @Test fun `observe does no scoring on the calling thread`() {
@@ -92,7 +93,7 @@ class VersionAsyncTest {
         val rejecting = Executor { throw java.util.concurrent.RejectedExecutionException() }
         val d = VersionDetector({ corpus }, { 1_000L }, { ranInline = true }, rejecting)
 
-        d.read(MATT_18_13, spoken13)   // must not throw
+        d.read(MATT_18_13, spoken13) // must not throw
         assertFalseFlag(ranInline)
         assertNull(d.verdict())
     }
@@ -105,7 +106,10 @@ class VersionAsyncTest {
         val d = VersionDetector(
             { corpus },
             { 1_000L },
-            { scoringThread = Thread.currentThread().name; done.countDown() },
+            {
+                scoringThread = Thread.currentThread().name
+                done.countDown()
+            },
         )
         try {
             d.read(MATT_18_13, spoken13)

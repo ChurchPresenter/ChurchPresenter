@@ -21,7 +21,7 @@ private val VIDEO_MODES: Map<Int, Pair<String, Double>> = mapOf(
     14 to ("2160p23.98" to 24000.0 / 1001.0),
     15 to ("2160p24" to 24.0),
     16 to ("2160p25" to 25.0),
-    17 to ("2160p29.97" to 30000.0 / 1001.0)
+    17 to ("2160p29.97" to 30000.0 / 1001.0),
 )
 
 private const val OFFSET_TOP_DOWNSTREAM_KEYERS = 2
@@ -84,7 +84,9 @@ internal fun AtemClient.parseAtemState(m: Map<String, List<ByteArray>>): AtemSta
             }
         }
         (0 until mixEffectCount).map { byMe[it] ?: 0 }
-    } else emptyList()
+    } else {
+        emptyList()
+    }
     return AtemState(
         fps,
         mode,
@@ -94,7 +96,7 @@ internal fun AtemClient.parseAtemState(m: Map<String, List<ByteArray>>): AtemSta
         unassigned,
         mixEffectCount,
         keyersPerMe,
-        downstreamKeyers
+        downstreamKeyers,
     )
 }
 
@@ -109,8 +111,8 @@ internal fun AtemClient.parseAtemState(m: Map<String, List<ByteArray>>): AtemSta
  */
 internal fun AtemClient.parseStillSlots(m: Map<String, List<ByteArray>>): List<AtemMediaSlot> =
     m["MPfe"]?.mapNotNull { p ->
-        if (p.size < MPFE_MIN_SIZE || p[0].toInt() != 0) return@mapNotNull null   // still store only
-        val idx  = u16(p, OFFSET_MPFE_FRAME_INDEX)
+        if (p.size < MPFE_MIN_SIZE || p[0].toInt() != 0) return@mapNotNull null // still store only
+        val idx = u16(p, OFFSET_MPFE_FRAME_INDEX)
         val used = p[OFFSET_MPFE_IS_USED].toInt() == 1
         val nameLen = (p[OFFSET_MPFE_NAME_LEN].toInt() and BYTE_MASK).coerceAtMost(p.size - OFFSET_MPFE_NAME)
         val name = if (used && nameLen > 0) String(p, OFFSET_MPFE_NAME, nameLen, Charsets.UTF_8) else ""
@@ -127,13 +129,15 @@ internal fun AtemClient.parseStillSlots(m: Map<String, List<ByteArray>>): List<A
 internal fun AtemClient.parseClipSlots(m: Map<String, List<ByteArray>>): List<AtemMediaSlot> =
     m["MPCS"]?.mapNotNull { p ->
         if (p.size < MPCS_MIN_SIZE) return@mapNotNull null
-        val idx  = p[0].toInt() and BYTE_MASK
+        val idx = p[0].toInt() and BYTE_MASK
         val used = p[1].toInt() == 1
         val name = if (used) {
             val raw = p.copyOfRange(OFFSET_MPCS_NAME, MPCS_NAME_END)
             val end = raw.indexOfFirst { it.toInt() == 0 }.let { if (it < 0) raw.size else it }
             String(raw, 0, end, Charsets.UTF_8)
-        } else ""
+        } else {
+            ""
+        }
         AtemMediaSlot(idx, name, used)
     }?.sortedBy { it.index } ?: emptyList()
 

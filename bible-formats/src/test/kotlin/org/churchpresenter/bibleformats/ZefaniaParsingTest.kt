@@ -36,7 +36,8 @@ class ZefaniaParsingTest {
         file.parentFile.mkdirs()
         file.writeText(
             """<?xml version="1.0" encoding="UTF-8"?>
-            <XMLBIBLE biblename="$bibleName">$information$books</XMLBIBLE>""".trimIndent(),
+            <XMLBIBLE biblename="$bibleName">$information$books</XMLBIBLE>
+            """.trimIndent(),
             Charsets.UTF_8,
         )
         return file
@@ -63,7 +64,7 @@ class ZefaniaParsingTest {
                     <source>zefania.de</source>
                     <description>A literal translation</description>
                 </INFORMATION>""",
-            )
+            ),
         )
         assertEquals("A Conservative Version", parsed.title)
         assertEquals("ACV", parsed.identifier)
@@ -76,7 +77,7 @@ class ZefaniaParsingTest {
     @Test
     fun `an empty biblename falls back to the title rather than to Unknown`() {
         val parsed = XmlToSpbConverter.parse(
-            zefania(bibleName = "", information = "<INFORMATION><title>Real Name</title></INFORMATION>")
+            zefania(bibleName = "", information = "<INFORMATION><title>Real Name</title></INFORMATION>"),
         )
         assertEquals("Real Name", parsed.name)
     }
@@ -94,7 +95,7 @@ class ZefaniaParsingTest {
             zefania(
                 path = "ukrainian/ukr-bible.xml",
                 information = "<INFORMATION><language>RUS</language></INFORMATION>",
-            )
+            ),
         )
         assertEquals("UKR", parsed.language)
     }
@@ -102,7 +103,10 @@ class ZefaniaParsingTest {
     @Test
     fun `a genuinely Russian module keeps its declared language`() {
         val parsed = XmlToSpbConverter.parse(
-            zefania(path = "russian/rus-bible.xml", information = "<INFORMATION><language>RUS</language></INFORMATION>")
+            zefania(
+                path = "russian/rus-bible.xml",
+                information = "<INFORMATION><language>RUS</language></INFORMATION>",
+            ),
         )
         assertEquals("RUS", parsed.language)
     }
@@ -128,7 +132,7 @@ class ZefaniaParsingTest {
                 books = """<BIBLEBOOK bnumber="1" bname="Бытие"><CHAPTER cnumber="1">
                            <VERS vnumber="1">В начале</VERS></CHAPTER></BIBLEBOOK>""",
                 information = "<INFORMATION><language>RUS</language></INFORMATION>",
-            )
+            ),
         )
         assertEquals("Бытие", parsed.books.single().name)
     }
@@ -141,7 +145,7 @@ class ZefaniaParsingTest {
                 books = """<BIBLEBOOK bnumber="1" bname="Genesis"><CHAPTER cnumber="1">
                            <VERS vnumber="1">In the <STYLE css="it">beginning</STYLE></VERS>
                            </CHAPTER></BIBLEBOOK>""",
-            )
+            ),
         )
         assertEquals("In the beginning", parsed.books.single().chapters.single().verses.single().text)
     }
@@ -152,7 +156,7 @@ class ZefaniaParsingTest {
             zefania(
                 books = """<BIBLEBOOK bnumber="1" bname="Genesis"><CHAPTER cnumber="x">
                            <VERS vnumber="y">Text</VERS></CHAPTER></BIBLEBOOK>""",
-            )
+            ),
         )
         val chapter = parsed.books.single().chapters.single()
         assertEquals(0, chapter.number)

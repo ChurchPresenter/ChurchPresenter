@@ -18,12 +18,6 @@ import org.apache.pdfbox.pdmodel.PDPage
 import org.apache.pdfbox.pdmodel.PDPageContentStream
 import org.apache.pdfbox.pdmodel.common.PDRectangle
 import org.apache.pdfbox.pdmodel.font.PDType1Font
-import org.churchpresenter.slides.data.RecentPresentationFiles
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.slides.tabs.presentationTab
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.slides.viewmodel.PresentationViewModel
-import org.churchpresenter.slides.FakeSlidesOutput
 import org.churchpresenter.presentationengine.LoadResult
 import org.churchpresenter.presentationengine.model.Deck
 import org.churchpresenter.presentationengine.model.DeckLoadError
@@ -34,14 +28,20 @@ import org.churchpresenter.presentationengine.model.Slide
 import org.churchpresenter.presentationengine.model.Step
 import org.churchpresenter.presentationengine.model.Timeline
 import org.churchpresenter.presentationengine.model.pdfDeck
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.screenshot.RENDER_TIMEOUT_MS
+import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureTo
+import org.churchpresenter.slides.FakeSlidesOutput
+import org.churchpresenter.slides.data.RecentPresentationFiles
+import org.churchpresenter.slides.tabs.presentationTab
+import org.churchpresenter.slides.viewmodel.PresentationViewModel
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.RENDER_TIMEOUT_MS
-import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.sharedui.screenshot.bothThemes
 
 class PresentationTabScreenshotTest {
 
@@ -89,16 +89,20 @@ class PresentationTabScreenshotTest {
                 index = index,
                 notes = "",
                 transition = null,
-                layers = if (video && index == 0) listOf(
-                    LayerSpec.Media(
-                        id = "media-0",
-                        zIndex = 0,
-                        boundsPt = RectPt(0.0, 0.0, 100.0, 100.0),
-                        shapeIndex = 0,
-                        contentRectPt = RectPt(0.0, 0.0, 100.0, 100.0),
-                        mediaFile = null,
+                layers = if (video && index == 0) {
+                    listOf(
+                        LayerSpec.Media(
+                            id = "media-0",
+                            zIndex = 0,
+                            boundsPt = RectPt(0.0, 0.0, 100.0, 100.0),
+                            shapeIndex = 0,
+                            contentRectPt = RectPt(0.0, 0.0, 100.0, 100.0),
+                            mediaFile = null,
+                        ),
                     )
-                ) else emptyList(),
+                } else {
+                    emptyList()
+                },
                 timeline = if (builds > 0) Timeline(List(builds + index) { Step(emptyList()) }) else null,
                 fidelity = Fidelity.NATIVE,
             )
@@ -284,7 +288,7 @@ class PresentationTabScreenshotTest {
                     autoScrollInterval = 15f,
                     transitionDuration = 900f,
                     animationType = Constants.ANIMATION_SLIDE_RIGHT,
-                )
+                ),
             )
         },
     )

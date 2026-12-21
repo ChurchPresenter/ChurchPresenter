@@ -1,11 +1,11 @@
 package org.churchpresenter.schedule
 
-import java.io.File
-import java.util.UUID
 import org.churchpresenter.core.models.schedule.PictureSoundtrack
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.core.models.text.TextBackdrop
 import org.churchpresenter.core.models.text.TextOutline
+import java.io.File
+import java.util.UUID
 
 fun ScheduleViewModel.addSong(songNumber: Int, title: String, songbook: String, songId: String = "") {
     addOrPush(
@@ -14,8 +14,8 @@ fun ScheduleViewModel.addSong(songNumber: Int, title: String, songbook: String, 
             songNumber = songNumber,
             title = title,
             songbook = songbook,
-            songId = songId
-        )
+            songId = songId,
+        ),
     )
 }
 
@@ -25,17 +25,19 @@ fun ScheduleViewModel.addBibleVerse(
     verseNumber: Int,
     verseText: String,
     verseRange: String = "",
-    bookId: Int = 0
+    bookId: Int = 0,
 ) {
-    addOrPush(ScheduleItem.BibleVerseItem(
-        id = UUID.randomUUID().toString(),
-        bookName = bookName,
-        chapter = chapter,
-        verseNumber = verseNumber,
-        verseText = verseText,
-        verseRange = verseRange,
-        bookId = bookId
-    ))
+    addOrPush(
+        ScheduleItem.BibleVerseItem(
+            id = UUID.randomUUID().toString(),
+            bookName = bookName,
+            chapter = chapter,
+            verseNumber = verseNumber,
+            verseText = verseText,
+            verseRange = verseRange,
+            bookId = bookId,
+        ),
+    )
 }
 
 fun ScheduleViewModel.addLabel(text: String, textColor: String, backgroundColor: String) {
@@ -44,8 +46,8 @@ fun ScheduleViewModel.addLabel(text: String, textColor: String, backgroundColor:
             id = UUID.randomUUID().toString(),
             text = text,
             textColor = textColor,
-            backgroundColor = backgroundColor
-        )
+            backgroundColor = backgroundColor,
+        ),
     )
 }
 
@@ -63,7 +65,7 @@ fun ScheduleViewModel.addPicture(
             folderName = folderName,
             imageCount = imageCount,
             soundtrack = soundtrack,
-        )
+        ),
     )
 }
 
@@ -77,7 +79,7 @@ fun ScheduleViewModel.addSinglePicture(image: File, folderImageCount: Int) {
             imageCount = folderImageCount,
             displayText = image.name,
             imagePath = image.absolutePath,
-        )
+        ),
     )
 }
 
@@ -88,8 +90,8 @@ fun ScheduleViewModel.addPresentation(filePath: String, fileName: String, slideC
             filePath = filePath,
             fileName = fileName,
             slideCount = slideCount,
-            fileType = fileType
-        )
+            fileType = fileType,
+        ),
     )
 }
 
@@ -100,8 +102,8 @@ fun ScheduleViewModel.addMedia(mediaUrl: String, mediaTitle: String, mediaType: 
             mediaUrl = mediaUrl,
             mediaTitle = mediaTitle,
             mediaType = mediaType,
-            subtitleUrl = subtitleUrl
-        )
+            subtitleUrl = subtitleUrl,
+        ),
     )
 }
 
@@ -117,8 +119,8 @@ fun ScheduleViewModel.addLowerThird(
             presetId = presetId,
             presetLabel = presetLabel,
             pauseAtFrame = pauseAtFrame,
-            pauseDurationMs = pauseDurationMs
-        )
+            pauseDurationMs = pauseDurationMs,
+        ),
     )
 }
 
@@ -189,7 +191,7 @@ fun ScheduleViewModel.addAnnouncement(
             backdrop = backdrop,
             outline = outline,
             showForSeconds = showForSeconds,
-        )
+        ),
     )
 }
 
@@ -200,7 +202,7 @@ fun ScheduleViewModel.addDictionary(number: String, word: String, transliteratio
             number = number,
             word = word,
             transliteration = transliteration,
-            definition = definition
-        )
+            definition = definition,
+        ),
     )
 }

@@ -1,9 +1,7 @@
 package org.churchpresenter.dialogs
 
-import androidx.compose.runtime.Composable
-import org.churchpresenter.server.RemoteActivityNotification
-import org.churchpresenter.server.RemoteEventType
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -12,6 +10,8 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
+import org.churchpresenter.server.RemoteActivityNotification
+import org.churchpresenter.server.RemoteEventType
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -44,8 +44,8 @@ class RemoteActivityToastHostTest {
                 listOf(
                     RemoteActivityNotification(RemoteEventType.UPLOAD, title = "Old upload"),
                     RemoteActivityNotification(RemoteEventType.PROJECT, title = "Amazing Grace"),
-                )
-            )
+                ),
+            ),
         )
         // PROJECT is the last entry, so its label ("Projected (Go Live)") and title win.
         onNodeWithText("Projected", substring = true)
@@ -64,9 +64,9 @@ class RemoteActivityToastHostTest {
                         title = "Psalm 23",
                         clientId = "device-abcdef",
                         clientLabel = "Booth iPad",
-                    )
-                )
-            )
+                    ),
+                ),
+            ),
         )
         onNodeWithText("Booth iPad", substring = true)
             .assertExists("a human client label must be preferred for attribution")
@@ -81,10 +81,10 @@ class RemoteActivityToastHostTest {
                         RemoteEventType.PROJECT,
                         title = "Psalm 23",
                         clientId = "follower-1",
-                    )
+                    ),
                 ),
                 followers = setOf("follower-1"),
-            )
+            ),
         )
         onNodeWithText("Instance Link", substring = true)
             .assertExists("a connected follower's action must be badged as such")
@@ -160,9 +160,9 @@ class RemoteActivityToastHostTest {
                         RemoteEventType.UPLOAD,
                         title = "sermon-slides.pptx",
                         detail = "12.4 MB",
-                    )
-                )
-            )
+                    ),
+                ),
+            ),
         )
         onNodeWithText("12.4 MB", substring = true)
             .assertExists("the detail text must render next to the title")
@@ -176,7 +176,7 @@ class RemoteActivityToastHostTest {
             host(
                 listOf(RemoteActivityNotification(RemoteEventType.UPLOAD, title = "Oldest"), newest),
                 onDismiss = { dismissed = it },
-            )
+            ),
         )
         onNodeWithText("Dismiss").performClick()
         assertEquals(newest, dismissed, "dismiss must target the newest (currently shown) notification")
@@ -192,7 +192,7 @@ class RemoteActivityToastHostTest {
                     RemoteActivityNotification(RemoteEventType.PROJECT, title = "Newest"),
                 ),
                 onDismissAll = { dismissedAll = true },
-            )
+            ),
         )
         onNodeWithText("Dismiss All").performClick()
         assertTrue(dismissedAll, "the Dismiss All button must invoke onDismissAll")

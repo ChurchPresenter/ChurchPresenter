@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BookmarkAdd
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -22,6 +21,16 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import org.churchpresenter.calendar.model.cleanPresetName
+import org.churchpresenter.calendar.model.suggestedPresetName
+import org.churchpresenter.calendar.ui.FieldLabel
+import org.churchpresenter.calendar.ui.SheetScaffold
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.ok
@@ -29,18 +38,9 @@ import org.churchpresenter.strings.generated.resources.preset_name
 import org.churchpresenter.strings.generated.resources.preset_name_hint
 import org.churchpresenter.strings.generated.resources.preset_replaces
 import org.churchpresenter.strings.generated.resources.save_preset
-import org.churchpresenter.calendar.model.cleanPresetName
-import org.churchpresenter.calendar.model.suggestedPresetName
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.calendar.ui.FieldLabel
-import org.churchpresenter.calendar.ui.SheetScaffold
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing16
+import org.jetbrains.compose.resources.stringResource
 
 private val DIALOG_WIDTH = 400.dp
 
@@ -81,7 +81,12 @@ fun SavePresetDialogContent(
     val trimmed = name.trim()
     val canSave = trimmed.isNotEmpty()
     val replaces = existingNames.firstOrNull { it.equals(trimmed, ignoreCase = true) }
-    val confirm = { if (canSave) { onConfirm(trimmed); onDismiss() } }
+    val confirm = {
+        if (canSave) {
+            onConfirm(trimmed)
+            onDismiss()
+        }
+    }
 
     SheetScaffold(
         title = stringResource(Res.string.save_preset),
@@ -116,7 +121,12 @@ fun SavePresetDialogContent(
                     .fillMaxWidth()
                     .onPreviewKeyEvent { event ->
                         val enter = event.key == Key.Enter || event.key == Key.NumPadEnter
-                        if (event.type == KeyEventType.KeyDown && enter) { confirm(); true } else false
+                        if (event.type == KeyEventType.KeyDown && enter) {
+                            confirm()
+                            true
+                        } else {
+                            false
+                        }
                     },
             )
             // Not in the design, but a silent overwrite is worse than one extra line.

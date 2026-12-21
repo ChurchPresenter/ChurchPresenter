@@ -189,7 +189,7 @@ internal class QAAudience(private val store: QAStore) : QAAudienceActions {
             text = text.trim(),
             submitterName = name.trim(),
             submitterDeviceId = deviceId,
-            timestamp = timestamp
+            timestamp = timestamp,
         )
         store.questions.add(question)
         store.emit(QAEvent.QuestionSubmitted(question))
@@ -203,7 +203,7 @@ internal class QAAudience(private val store: QAStore) : QAAudienceActions {
         val question = Question(
             id = UUID.randomUUID().toString(),
             text = text.trim(),
-            timestamp = timestamp
+            timestamp = timestamp,
         )
         store.questions.add(question)
         store.emit(QAEvent.QuestionSubmitted(question))
@@ -229,8 +229,14 @@ internal class QAAudience(private val store: QAStore) : QAAudienceActions {
                 isUndo && direction == "down" -> downDelta = -1
                 existing == null && direction == "up" -> upDelta = 1
                 existing == null && direction == "down" -> downDelta = 1
-                existing == "up" && direction == "down" -> { upDelta = -1; downDelta = 1 }
-                existing == "down" && direction == "up" -> { downDelta = -1; upDelta = 1 }
+                existing == "up" && direction == "down" -> {
+                    upDelta = -1
+                    downDelta = 1
+                }
+                existing == "down" && direction == "up" -> {
+                    downDelta = -1
+                    upDelta = 1
+                }
             }
             if (isUndo) votes.remove(clientIp) else votes[clientIp] = direction
             val newUp = question.upvotes + upDelta
@@ -238,7 +244,7 @@ internal class QAAudience(private val store: QAStore) : QAAudienceActions {
             questions[index] = question.copy(
                 upvotes = newUp,
                 downvotes = newDown,
-                voteCount = newUp - newDown
+                voteCount = newUp - newDown,
             )
             store.emit(QAEvent.QuestionUpdated(questions[index]))
             store.save()

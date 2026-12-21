@@ -48,7 +48,10 @@ class PlannerRoutesTest {
             CalendarDocument(
                 services = listOf(
                     PlannedService(
-                        id = "svc", date = "2026-09-20", name = "Sunday", startTime = "10:00",
+                        id = "svc",
+                        date = "2026-09-20",
+                        name = "Sunday",
+                        startTime = "10:00",
                         items = listOf(ScheduleItem.SongItem("row", 5, "Amazing Grace", "Hymns", songId = "Hymns::5")),
                         updatedAt = "2026-09-01T00:00:00Z",
                     ),
@@ -184,8 +187,13 @@ class PlannerRoutesTest {
 
         assertEquals(HttpStatusCode.BadRequest, post("/api/planner/edit", "{not json").status)
         assertEquals(HttpStatusCode.NotFound, edit("""{"type":"removeRow","serviceId":"gone","rowId":"x"}""").status)
-        assertEquals(HttpStatusCode.BadRequest, edit("""{"type":"addService","date":"x","name":"A",
-            "startTime":"10:00"}""").status)
+        assertEquals(
+            HttpStatusCode.BadRequest,
+            edit(
+                """{"type":"addService","date":"x","name":"A",
+            "startTime":"10:00"}""",
+            ).status,
+        )
         assertEquals(
             HttpStatusCode.Forbidden,
             post("/api/planner/edit", DISARM, origin = "http://evil.example").status,
@@ -318,8 +326,13 @@ class PlannerRoutesTest {
 
         assertTrue(before != stamped)
         assertEquals(stamped, file.readText(), "adding a section that is there already wrote the file again")
-        assertEquals(HttpStatusCode.NotFound, edit("""{"type":"setArmed","serviceId":"gone",
-            "armed":true,"expect":"x"}""").status)
+        assertEquals(
+            HttpStatusCode.NotFound,
+            edit(
+                """{"type":"setArmed","serviceId":"gone",
+            "armed":true,"expect":"x"}""",
+            ).status,
+        )
     }
 
     private companion object {

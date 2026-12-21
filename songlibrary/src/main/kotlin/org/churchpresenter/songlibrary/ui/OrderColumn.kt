@@ -8,30 +8,29 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.songs.sectionOrderAbbreviation
 import org.churchpresenter.core.models.songs.sectionOrderLabel
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.songchords.SongSectionWordGroup
 import org.churchpresenter.songchords.SongSectionWords
 import org.churchpresenter.songlibrary.generated.resources.Res
 import org.churchpresenter.songlibrary.generated.resources.column_order
 import org.churchpresenter.songlibrary.generated.resources.order_as_written
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
+import org.jetbrains.compose.resources.stringResource
 
 // The Order column: the order each song is sung in, as a row of section chips. Read only -- the
 // order is set in the song editor, where the sections it names can be seen.
@@ -90,8 +89,7 @@ private fun OrderChips(order: List<String>) {
             Text(
                 sectionOrderAbbreviation(key),
                 fontFamily = AppTheme.typography.code.fontFamily,
-                fontSize = AppTheme.typography.overline.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.overlineBold,
                 color = ink,
                 maxLines = 1,
                 softWrap = false,
@@ -100,8 +98,13 @@ private fun OrderChips(order: List<String>) {
             )
         }
         if (order.size > ORDER_CHIPS_SHOWN) {
-            Text("+${order.size - ORDER_CHIPS_SHOWN}", fontSize = AppTheme.typography.captionSmall.fontSize,
-                color = muted, maxLines = 1, softWrap = false)
+            Text(
+                "+${order.size - ORDER_CHIPS_SHOWN}",
+                fontSize = AppTheme.typography.captionSmall.fontSize,
+                color = muted,
+                maxLines = 1,
+                softWrap = false,
+            )
         }
     }
 }

@@ -1,6 +1,5 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.interaction.chipClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -9,8 +8,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -18,13 +15,16 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.chipClick
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.profile_only_target
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
+import org.jetbrains.compose.resources.stringResource
 
 /** "Only KJV ×" beside a value this translation has of its own: clicking gives it back to All. */
 @Composable

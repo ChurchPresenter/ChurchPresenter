@@ -3,11 +3,11 @@ package org.churchpresenter.bibleeditor
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
-import org.churchpresenter.bibleedits.VerseAddress
-import org.churchpresenter.bibleedits.VerseChange
 import org.churchpresenter.bibleeditor.EditorFixture.Companion.KJV_17
 import org.churchpresenter.bibleeditor.EditorFixture.Companion.MARK
 import org.churchpresenter.bibleeditor.EditorFixture.Companion.MATTHEW
+import org.churchpresenter.bibleedits.VerseAddress
+import org.churchpresenter.bibleedits.VerseChange
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -36,8 +36,11 @@ class ChapterStatusTest {
         assertEquals(ChapterStatus.COMPLETE, state.chapterStatus(1))
         assertEquals(ChapterStatus.MISSING, state.chapterStatus(17))
         assertTrue(state.bookHasMissing)
-        state.history.commit(VerseAddress("rst.spb", MATTHEW, 17, 11), VerseChange(text = KJV_17[10], added = true),
-            null)
+        state.history.commit(
+            VerseAddress("rst.spb", MATTHEW, 17, 11),
+            VerseChange(text = KJV_17[10], added = true),
+            null,
+        )
         assertEquals(ChapterStatus.RESTORED, state.chapterStatus(17))
         assertFalse(state.bookHasMissing)
     }

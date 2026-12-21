@@ -15,7 +15,10 @@ import kotlin.test.assertEquals
  */
 class CustomThemeSettingsTest {
 
-    private val json = Json { encodeDefaults = true; ignoreUnknownKeys = true }
+    private val json = Json {
+        encodeDefaults = true
+        ignoreUnknownKeys = true
+    }
 
     @Test
     fun `a settings file from before the custom theme loads with every choice at its default`() {
@@ -34,8 +37,13 @@ class CustomThemeSettingsTest {
     fun `every role starts automatic`() {
         val colors = CustomThemeColors()
         listOf(
-            colors.background, colors.secondary, colors.text, colors.success,
-            colors.warning, colors.error, colors.selection,
+            colors.background,
+            colors.secondary,
+            colors.text,
+            colors.success,
+            colors.warning,
+            colors.error,
+            colors.selection,
         ).forEach { assertEquals("", it) }
     }
 

@@ -4,7 +4,6 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -17,6 +16,7 @@ import org.churchpresenter.crossword.data.encode
 import org.churchpresenter.crossword.data.fromPlaintext
 import org.churchpresenter.crossword.data.fromPlaintextSimple
 import org.churchpresenter.crossword.data.toPlaintext
+import java.io.File
 
 // What the admin window is showing, and everything it can do to the puzzle folder.
 
@@ -180,8 +180,11 @@ internal class AdminState(private val scope: CoroutineScope) {
         scheduleAutoSave()
         val unplaced = unique.count { it.number !in puzzle.placedNumbers }
         say(
-            if (unplaced > 0) "Reordered — $unplaced clue(s) not in puzzle"
-            else "Reordered — all ${renumbered.size} clues placed"
+            if (unplaced > 0) {
+                "Reordered — $unplaced clue(s) not in puzzle"
+            } else {
+                "Reordered — all ${renumbered.size} clues placed"
+            },
         )
     }
 

@@ -1,13 +1,13 @@
 package org.churchpresenter.canvas
 
+import org.churchpresenter.sharedui.testing.FakeCommandRunner
+import org.churchpresenter.sharedui.utils.CommandResult
+import org.churchpresenter.sharedui.utils.CommandRunner
 import java.awt.Rectangle
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.utils.CommandResult
-import org.churchpresenter.sharedui.utils.CommandRunner
-import org.churchpresenter.sharedui.testing.FakeCommandRunner
 
 /**
  * Finding the window a Screen Capture source is pointed at.
@@ -74,7 +74,8 @@ class WindowBoundsTest {
         linuxWindowBoundsFrom("Sermon Notes", runner::run)
 
         assertEquals(
-            1, runner.programs.count { it == "xwininfo" },
+            1,
+            runner.programs.count { it == "xwininfo" },
             "the walk stops at the first match rather than measuring the whole desktop",
         )
     }
@@ -118,8 +119,11 @@ class WindowBoundsTest {
                 command.contains("-root") -> CommandResult(0, stackingList)
                 command.first() == "xwininfo" -> {
                     measured++
-                    if (measured == 1) CommandResult(0, xwininfo(0, 0, 0, 0))
-                    else CommandResult(0, xwininfo(5, 6, 320, 240))
+                    if (measured == 1) {
+                        CommandResult(0, xwininfo(0, 0, 0, 0))
+                    } else {
+                        CommandResult(0, xwininfo(5, 6, 320, 240))
+                    }
                 }
                 else -> CommandResult(0, named("Sermon Notes"))
             }

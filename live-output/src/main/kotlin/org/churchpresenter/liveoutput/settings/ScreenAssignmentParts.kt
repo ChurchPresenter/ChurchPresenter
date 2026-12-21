@@ -1,10 +1,5 @@
 package org.churchpresenter.liveoutput.settings
 
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.field.MenuItem
-import org.churchpresenter.hosanna.composables.field.Menu
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.sharedui.guide.guideTarget
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,7 +8,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -24,30 +18,36 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.strings.generated.resources.ndi_resolution
+import org.churchpresenter.canvas.DeckLinkManager
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.field.Menu
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.ProjectionSettings
+import org.churchpresenter.settings.isScreenUnused
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.NumberSettingsTextField
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.detected_screens
 import org.churchpresenter.strings.generated.resources.identify_screen
 import org.churchpresenter.strings.generated.resources.key_output
 import org.churchpresenter.strings.generated.resources.key_output_none
+import org.churchpresenter.strings.generated.resources.ndi_resolution
 import org.churchpresenter.strings.generated.resources.output_profile_picker_tooltip
 import org.churchpresenter.strings.generated.resources.presenter_windows_count
 import org.churchpresenter.strings.generated.resources.projection_decklink_io_conflict_tooltip
 import org.churchpresenter.strings.generated.resources.projection_simulate_outputs
 import org.churchpresenter.strings.generated.resources.projection_target_display
 import org.churchpresenter.strings.generated.resources.screen
-import org.churchpresenter.canvas.DeckLinkManager
-import org.churchpresenter.sharedui.composables.NumberSettingsTextField
-import org.churchpresenter.settings.utils.Constants
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.settings.ProjectionSettings
-import org.churchpresenter.settings.isScreenUnused
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing16
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * Where a key can go: nowhere, any display but the primary, or a DeckLink port. A monitor marked
@@ -60,35 +60,46 @@ internal fun rememberKeyOutputOptions(
     proj: ProjectionSettings,
 ): List<DisplayOption> {
     val noneLabel = stringResource(Res.string.key_output_none)
-return remember(screenDevicesAll, noneLabel, proj.screenNames, proj.unusedScreens) {
-    val opts = mutableListOf(DisplayOption(label = noneLabel,
-        targetDisplay = Constants.KEY_TARGET_NONE, targetType = Constants.TARGET_TYPE_SCREEN))
-    // Numbered among every non-primary display, so an unused one left out keeps its number.
-    screenDevicesAll.filterNot { it.isPrimary }.forEachIndexed { position, screen ->
-        if (proj.isScreenUnused(screen.key)) return@forEachIndexed
-        val keyDisplayNum = position + 1
-        val named = proj.screenName(screen.key)
-        opts.add(DisplayOption(
-            label = displayLabel(named, keyDisplayNum, screen),
-            shortLabel = displayShortLabel(named, keyDisplayNum, screen),
-            targetDisplay = screen.index, targetType = Constants.TARGET_TYPE_SCREEN,
-            boundsX = screen.boundsX,
-            boundsY = screen.boundsY,
-            boundsW = screen.boundsW,
-            boundsH = screen.boundsH
-        ))
-    }
-    if (DeckLinkManager.isAvailable()) {
-        DeckLinkManager.listDevices().forEachIndexed { di, device ->
-            opts.add(DisplayOption(
-                label = "DeckLink ${di + 1}: ${device.name}",
-                shortLabel = "DK${di + 1}: ${device.name}",
-                targetDisplay = device.index, targetType = Constants.TARGET_TYPE_DECKLINK
-            ))
+    return remember(screenDevicesAll, noneLabel, proj.screenNames, proj.unusedScreens) {
+        val opts = mutableListOf(
+            DisplayOption(
+                label = noneLabel,
+                targetDisplay = Constants.KEY_TARGET_NONE,
+                targetType = Constants.TARGET_TYPE_SCREEN,
+            ),
+        )
+        // Numbered among every non-primary display, so an unused one left out keeps its number.
+        screenDevicesAll.filterNot { it.isPrimary }.forEachIndexed { position, screen ->
+            if (proj.isScreenUnused(screen.key)) return@forEachIndexed
+            val keyDisplayNum = position + 1
+            val named = proj.screenName(screen.key)
+            opts.add(
+                DisplayOption(
+                    label = displayLabel(named, keyDisplayNum, screen),
+                    shortLabel = displayShortLabel(named, keyDisplayNum, screen),
+                    targetDisplay = screen.index,
+                    targetType = Constants.TARGET_TYPE_SCREEN,
+                    boundsX = screen.boundsX,
+                    boundsY = screen.boundsY,
+                    boundsW = screen.boundsW,
+                    boundsH = screen.boundsH,
+                ),
+            )
         }
+        if (DeckLinkManager.isAvailable()) {
+            DeckLinkManager.listDevices().forEachIndexed { di, device ->
+                opts.add(
+                    DisplayOption(
+                        label = "DeckLink ${di + 1}: ${device.name}",
+                        shortLabel = "DK${di + 1}: ${device.name}",
+                        targetDisplay = device.index,
+                        targetType = Constants.TARGET_TYPE_DECKLINK,
+                    ),
+                )
+            }
+        }
+        opts.toList()
     }
-    opts.toList()
-}
 }
 
 /**
@@ -149,18 +160,18 @@ internal fun ScreenAssignmentInfoRow(
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing16)
+        horizontalArrangement = Arrangement.spacedBy(spacing16),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(spacing02)) {
             Text(
                 text = stringResource(Res.string.detected_screens, detectedScreens),
                 style = AppTheme.typography.body,
-                color = AppTheme.colors.onSurface
+                color = AppTheme.colors.onSurface,
             )
             Text(
                 text = stringResource(Res.string.presenter_windows_count, presenterWindowCount),
                 style = AppTheme.typography.body,
-                color = AppTheme.colors.primary
+                color = AppTheme.colors.primary,
             )
         }
         // Dev-only: simulate several independent output windows on a single-monitor machine.
@@ -202,38 +213,38 @@ internal fun ScreenAssignmentColumnHeaders(
         Spacer(modifier = Modifier.width(screenLabelWidth))
         Box(
             modifier = Modifier.width(displayDropdownWidth).height(contentLabelHeight),
-            contentAlignment = Alignment.BottomCenter
+            contentAlignment = Alignment.BottomCenter,
         ) {
             Text(
                 text = stringResource(Res.string.projection_target_display),
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.primary,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             )
         }
         Box(
             modifier = Modifier.width(displayDropdownWidth).height(contentLabelHeight),
-            contentAlignment = Alignment.BottomCenter
+            contentAlignment = Alignment.BottomCenter,
         ) {
             Text(
                 text = stringResource(Res.string.key_output),
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.primary,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             )
         }
         Box(
             modifier = Modifier.width(langDropdownWidth).height(contentLabelHeight),
-            contentAlignment = Alignment.BottomCenter
+            contentAlignment = Alignment.BottomCenter,
         ) {
             Text(
                 text = stringResource(Res.string.output_profile_picker_tooltip),
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.primary,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             )
         }
         // Dev fallback only: a simulated window has no monitor to take its size from, so the
@@ -249,7 +260,7 @@ internal fun ScreenAssignmentColumnHeaders(
                     style = AppTheme.typography.caption,
                     color = AppTheme.colors.primary,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 )
             }
         }

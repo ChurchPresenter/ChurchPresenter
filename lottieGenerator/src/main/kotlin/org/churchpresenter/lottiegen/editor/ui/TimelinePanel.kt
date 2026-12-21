@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -22,14 +21,15 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.lottiegen.editor.EditorState
 import org.churchpresenter.lottiegen.spec.AnimProperty
 import org.churchpresenter.lottiegen.spec.ElementSpec
 import org.churchpresenter.lottiegen.ui.Strings
-import kotlin.math.abs
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing16
+import kotlin.math.abs
 
 private val RowHeight = 22.dp
 private val NameColumnWidth = 110.dp
@@ -68,7 +68,7 @@ fun TimelinePanel(
     state: EditorState,
     seek: Float,
     onSeekChange: (Float) -> Unit,
-    onPlayingChange: (Boolean) -> Unit
+    onPlayingChange: (Boolean) -> Unit,
 ) {
     val elements = state.spec.elements
     val inFraction = state.inFrames.toFloat() / state.totalFrames.toFloat()
@@ -78,17 +78,17 @@ fun TimelinePanel(
     Column(modifier = Modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing04)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Text(
                 Strings.editorTimeline,
                 style = AppTheme.typography.subtitle,
-                color = AppTheme.colors.onSurfaceVariant
+                color = AppTheme.colors.onSurfaceVariant,
             )
             Text(
                 Strings.editorTimelineNote,
                 style = AppTheme.typography.captionSmall,
-                color = AppTheme.colors.onSurfaceVariant
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
 
@@ -101,11 +101,13 @@ fun TimelinePanel(
                         Text(
                             element.name,
                             style = AppTheme.typography.captionSmall,
-                            color = if (element.id == state.selectedElementId)
+                            color = if (element.id == state.selectedElementId) {
                                 AppTheme.colors.primary
-                            else AppTheme.colors.onSurfaceVariant,
+                            } else {
+                                AppTheme.colors.onSurfaceVariant
+                            },
                             maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }
@@ -115,13 +117,13 @@ fun TimelinePanel(
             Column(modifier = Modifier.weight(1f)) {
                 Row(
                     modifier = Modifier.fillMaxWidth().height(RowHeight),
-                    horizontalArrangement = Arrangement.SpaceBetween
+                    horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     for (label in listOf("0%", "25%", "50%", "75%", "100%")) {
                         Text(
                             label,
                             style = AppTheme.typography.captionSmall,
-                            color = AppTheme.colors.onSurfaceVariant
+                            color = AppTheme.colors.onSurfaceVariant,
                         )
                     }
                 }
@@ -137,7 +139,7 @@ fun TimelinePanel(
                             inFraction,
                             state,
                             Scrub(onSeekChange, onPlayingChange),
-                        )
+                        ),
                 ) {
                     drawGrid(elements.size, rowHeightPx)
                     elements.forEachIndexed { rowIndex, element ->
@@ -191,7 +193,7 @@ private fun hitTestKeyframe(
     elements: List<ElementSpec>,
     offset: Offset,
     width: Float,
-    rowHeightPx: Float
+    rowHeightPx: Float,
 ): String? {
     val rowIndex = (offset.y / rowHeightPx).toInt()
     val element = elements.getOrNull(rowIndex) ?: return null

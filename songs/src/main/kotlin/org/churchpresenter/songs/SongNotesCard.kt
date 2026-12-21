@@ -1,6 +1,5 @@
 package org.churchpresenter.songs
 
-import org.churchpresenter.hosanna.composables.interaction.iconClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -11,8 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -25,18 +22,15 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.iconClick
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_edit
 import org.churchpresenter.icons.generated.resources.ic_note
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.song_notes_edit
 import org.churchpresenter.strings.generated.resources.song_notes_tag
 import org.churchpresenter.strings.generated.resources.song_section_cue
-import org.churchpresenter.theme.DefaultAppShapes
-import org.churchpresenter.theme.keyboardFocusRing
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
@@ -45,6 +39,11 @@ import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.DefaultAppShapes
+import org.churchpresenter.theme.keyboardFocusRing
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /** Test tag of the open song's notes card. */
 const val SONG_NOTES_TAG = "songNotes"
@@ -87,7 +86,6 @@ internal fun SongNotesCard(notes: String, onEdit: () -> Unit) {
             text = stringResource(Res.string.song_notes_tag).uppercase(),
             fontSize = AppTheme.typography.micro.fontSize,
             fontWeight = FontWeight.ExtraBold,
-            letterSpacing = 0.8.sp,
             color = accent,
             modifier = Modifier.padding(top = spacing01)
                 .background(accent.copy(alpha = NOTES_TAG_ALPHA), TagShape)
@@ -139,8 +137,7 @@ internal fun SectionCueChip(key: String, cue: String, modifier: Modifier = Modif
         )
         Text(
             text = cue,
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.captionSmallSemiBold,
             color = accent,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

@@ -1,6 +1,5 @@
 package org.churchpresenter.sharedui.composables
 
-import org.churchpresenter.hosanna.composables.interaction.tabSelect
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipArea
@@ -20,7 +19,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -31,21 +29,22 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.interaction.tabSelect
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.position_showing_at
-import org.churchpresenter.theme.keyboardFocusRing
-import org.churchpresenter.theme.components.ControlTooltip
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.raised
-import org.churchpresenter.theme.sunken
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.components.ControlTooltip
+import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.theme.keyboardFocusRing
+import org.churchpresenter.theme.raised
+import org.churchpresenter.theme.sunken
+import org.jetbrains.compose.resources.stringResource
 
 private const val GRID_COLUMNS = 3
 private const val SCREEN_ASPECT = 16f / 9f
@@ -115,8 +114,7 @@ fun ScreenPositionPicker(
             )
             Text(
                 text = positions.firstOrNull { it.first == selected }?.second ?: selected,
-                style = AppTheme.typography.label,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.labelBold,
                 color = AppTheme.colors.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -157,7 +155,7 @@ private fun PositionCell(
                         isSelected -> Modifier.raised(shape, palette.accent, palette, lift = 2.dp)
                         hovered -> Modifier.clip(shape).background(palette.key.ink.copy(alpha = HOVER_ALPHA))
                         else -> Modifier.clip(shape)
-                    }
+                    },
                 )
                 .hoverable(interaction)
                 .tabSelect(
@@ -174,7 +172,7 @@ private fun PositionCell(
                 Modifier
                     .size(width = dotWidth, height = DOT_HEIGHT)
                     .clip(CircleShape)
-                    .background(if (isSelected) palette.accent.ink else dotColor)
+                    .background(if (isSelected) palette.accent.ink else dotColor),
             )
         }
     }

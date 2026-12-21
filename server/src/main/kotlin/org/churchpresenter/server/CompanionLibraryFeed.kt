@@ -1,17 +1,17 @@
 package org.churchpresenter.server
 
 import io.ktor.serialization.kotlinx.json.json
-import java.io.File
-import java.io.IOException
-import java.sql.SQLException
 import kotlinx.coroutines.launch
 import org.churchpresenter.bible.Bible
-import org.churchpresenter.songs.Songs
 import org.churchpresenter.calendar.sync.Projection
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.songs.Songs
+import java.io.File
+import java.io.IOException
+import java.sql.SQLException
 
 /*
  * The song and Bible libraries as the server publishes them: loaded from disk on start, and
@@ -28,7 +28,7 @@ import org.churchpresenter.settings.utils.Constants
 fun CompanionServer.preloadData(
     songStorageDir: String,
     bibleStorageDir: String,
-    primaryBibleFileName: String
+    primaryBibleFileName: String,
 ) {
     scope.launch {
         // ── Songs ──────────────────────────────────────────────────────────
@@ -116,10 +116,12 @@ fun CompanionServer.updateSongs(songs: List<SongItem>) {
     _songs = songs
     val catalog = buildCatalog(songs)
     _catalog.value = catalog
-    broadcast(WebSocketMessage(
-        type = Constants.WS_EVENT_SONGS_UPDATED,
-        payload = json.encodeToString(SongCatalogResponse.serializer(), catalog)
-    ))
+    broadcast(
+        WebSocketMessage(
+            type = Constants.WS_EVENT_SONGS_UPDATED,
+            payload = json.encodeToString(SongCatalogResponse.serializer(), catalog),
+        ),
+    )
 }
 
 /** Feed the primary Bible — builds full nested catalog and broadcasts to WS clients. */
@@ -128,10 +130,12 @@ fun CompanionServer.updateBible(bible: Bible, translation: String, filePath: Str
     _bibleFilePath = filePath
     val catalog = buildBibleCatalog(bible, translation)
     _bibleCatalog.value = catalog
-    broadcast(WebSocketMessage(
-        type = Constants.WS_EVENT_BIBLE_UPDATED,
-        payload = json.encodeToString(BibleCatalogResponse.serializer(), catalog)
-    ))
+    broadcast(
+        WebSocketMessage(
+            type = Constants.WS_EVENT_BIBLE_UPDATED,
+            payload = json.encodeToString(BibleCatalogResponse.serializer(), catalog),
+        ),
+    )
 }
 
 /** Records the secondary bible's file path for GET /api/bible/file/secondary — no mobile
@@ -142,7 +146,7 @@ fun CompanionServer.updateSecondaryBibleFilePath(filePath: String) {
     InstanceLinkLogger.log(
         InstanceLinkLogSide.PRIMARY,
         "state_updated",
-        mapOf("type" to "secondary_bible_file_path", "filePath" to filePath)
+        mapOf("type" to "secondary_bible_file_path", "filePath" to filePath),
     )
     // Invalidation signal for followers mirroring the secondary bible — they re-download
     // the .spb on this event instead of trusting their local cache forever.

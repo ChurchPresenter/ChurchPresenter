@@ -29,7 +29,7 @@ object PlanningCenterScriptureDetector {
         val bookName: String,
         val chapter: Int,
         val verseStart: Int,
-        val verseEnd: Int
+        val verseEnd: Int,
     )
 
     /** Matches a whole line shaped like "<Book name> <chapter>:<verse>[-<verseEnd>]". */
@@ -83,7 +83,7 @@ object PlanningCenterScriptureDetector {
             chapter = reference.chapter,
             verseNumber = reference.verseStart,
             verseText = text,
-            verseRange = range
+            verseRange = range,
         )
     }
 }

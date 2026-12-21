@@ -1,11 +1,5 @@
 package org.churchpresenter.canvas
 
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.field.MenuDivider
-import org.churchpresenter.hosanna.composables.field.MenuItem
-import org.churchpresenter.hosanna.composables.field.Menu
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,7 +9,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AspectRatio
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -26,26 +19,32 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.canvas_transform_h
-import org.churchpresenter.strings.generated.resources.canvas_transform_w
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.field.Menu
+import org.churchpresenter.hosanna.composables.field.MenuDivider
+import org.churchpresenter.hosanna.composables.field.MenuItem
 import org.churchpresenter.hosanna.composables.field.NumberField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.model.NumberRange
-import kotlin.math.roundToInt
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.canvas_dual_layout
 import org.churchpresenter.strings.generated.resources.canvas_size
 import org.churchpresenter.strings.generated.resources.canvas_size_custom
 import org.churchpresenter.strings.generated.resources.canvas_size_match_output
 import org.churchpresenter.strings.generated.resources.canvas_size_set
 import org.churchpresenter.strings.generated.resources.canvas_size_tooltip
-
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.strings.generated.resources.canvas_transform_h
+import org.churchpresenter.strings.generated.resources.canvas_transform_w
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing12
+import org.jetbrains.compose.resources.stringResource
+import kotlin.math.roundToInt
 
 /** Test handle for a scene row's canvas-size button. */
 internal const val CANVAS_SIZE_BUTTON_TAG = "canvas_size_button"

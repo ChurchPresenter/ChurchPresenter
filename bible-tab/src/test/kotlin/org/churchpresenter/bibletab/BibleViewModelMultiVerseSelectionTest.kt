@@ -149,9 +149,12 @@ class BibleViewModelMultiVerseSelectionTest {
     fun `an empty secondary contributes nothing to a multi-verse selection`() {
         writeBible("p.spb", "Primary", "John", "English", 1)
         SpbFixture.spbFile(
-            dir, name = "s.spb",
+            dir,
+            name = "s.spb",
             content = SpbFixture.buildContent(
-                "Secondary", listOf(SpbFixture.Book(43, "Иоанна", 2)), emptyList(),
+                "Secondary",
+                listOf(SpbFixture.Book(43, "Иоанна", 2)),
+                emptyList(),
             ),
         )
         val model = loaded("p.spb", "s.spb").also { it.openChapter(0, 1) }
@@ -238,7 +241,8 @@ class BibleViewModelMultiVerseSelectionTest {
     private fun partialSecondary(secondaryVerses: List<Int>): BibleViewModel {
         writeBible("p.spb", "Primary", "John", "English", 1)
         SpbFixture.spbFile(
-            dir, name = "s.spb",
+            dir,
+            name = "s.spb",
             content = SpbFixture.buildContent(
                 "Secondary",
                 listOf(SpbFixture.Book(43, "\u0418\u043e\u0430\u043d\u043d\u0430", 2)),
@@ -291,9 +295,12 @@ class BibleViewModelMultiVerseSelectionTest {
     fun `an empty secondary contributes nothing to a single selection`() {
         writeBible("p.spb", "Primary", "John", "English", 1)
         SpbFixture.spbFile(
-            dir, name = "s.spb",
+            dir,
+            name = "s.spb",
             content = SpbFixture.buildContent(
-                "Secondary", listOf(SpbFixture.Book(43, "\u0418\u043e\u0430\u043d\u043d\u0430", 2)), emptyList(),
+                "Secondary",
+                listOf(SpbFixture.Book(43, "\u0418\u043e\u0430\u043d\u043d\u0430", 2)),
+                emptyList(),
             ),
         )
         val model = loaded("p.spb", "s.spb").also { it.openChapter(0, 1) }
@@ -306,9 +313,12 @@ class BibleViewModelMultiVerseSelectionTest {
     fun `an empty secondary contributes nothing to the look-ahead`() {
         writeBible("p.spb", "Primary", "John", "English", 1)
         SpbFixture.spbFile(
-            dir, name = "s.spb",
+            dir,
+            name = "s.spb",
             content = SpbFixture.buildContent(
-                "Secondary", listOf(SpbFixture.Book(43, "\u0418\u043e\u0430\u043d\u043d\u0430", 2)), emptyList(),
+                "Secondary",
+                listOf(SpbFixture.Book(43, "\u0418\u043e\u0430\u043d\u043d\u0430", 2)),
+                emptyList(),
             ),
         )
         val model = loaded("p.spb", "s.spb").also { it.openChapter(0, 1) }

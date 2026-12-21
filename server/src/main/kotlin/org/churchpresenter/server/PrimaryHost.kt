@@ -34,8 +34,11 @@ fun normalizePrimaryHost(raw: String): PrimaryHost {
         authority.count { it == ':' } > 1 -> PrimaryHost("[$authority]", null)
         else -> {
             val tail = authority.substringAfter(':', missingDelimiterValue = "x")
-            if (tail.all(Char::isDigit)) PrimaryHost(authority.substringBefore(':'), portOrNull(tail))
-            else PrimaryHost(authority, null)
+            if (tail.all(Char::isDigit)) {
+                PrimaryHost(authority.substringBefore(':'), portOrNull(tail))
+            } else {
+                PrimaryHost(authority, null)
+            }
         }
     }
 }

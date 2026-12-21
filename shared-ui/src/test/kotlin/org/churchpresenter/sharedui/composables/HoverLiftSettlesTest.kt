@@ -34,7 +34,8 @@ class HoverLiftSettlesTest {
             repeat(FRAMES) { frame ->
                 mainClock.advanceTimeByFrame()
                 assertEquals(
-                    rest, node().fetchSemanticsNode().boundsInRoot,
+                    rest,
+                    node().fetchSemanticsNode().boundsInRoot,
                     "hovering moved the hit area on frame $frame",
                 )
             }

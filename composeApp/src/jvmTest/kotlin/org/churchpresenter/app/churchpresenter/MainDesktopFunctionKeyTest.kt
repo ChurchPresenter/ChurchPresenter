@@ -1,13 +1,13 @@
 package org.churchpresenter.app.churchpresenter
 
 import androidx.compose.ui.input.key.Key
-import org.churchpresenter.settings.KeyboardShortcutSettings
+import org.churchpresenter.app.churchpresenter.utils.keyDown
 import org.churchpresenter.core.models.shortcuts.KeyChord
+import org.churchpresenter.settings.KeyboardShortcutSettings
 import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.sharedui.models.ShortcutScope
 import org.churchpresenter.sharedui.models.Tabs
 import org.churchpresenter.sharedui.utils.ShortcutMap
-import org.churchpresenter.app.churchpresenter.utils.keyDown
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -66,8 +66,8 @@ class MainDesktopFunctionKeyTest {
     fun `a rebound tab shortcut moves to the new key and leaves the old one dead`() {
         val remapped = ShortcutMap.from(
             KeyboardShortcutSettings(
-                overrides = mapOf(ShortcutAction.SWITCH_TO_BIBLE.name to listOf(KeyChord.of(Key.F5)))
-            )
+                overrides = mapOf(ShortcutAction.SWITCH_TO_BIBLE.name to listOf(KeyChord.of(Key.F5))),
+            ),
         )
 
         assertEquals(Tabs.BIBLE, tabFor(Key.F5, remapped))
@@ -77,7 +77,7 @@ class MainDesktopFunctionKeyTest {
     @Test
     fun `an unbound tab shortcut stops responding entirely`() {
         val cleared = ShortcutMap.from(
-            KeyboardShortcutSettings(overrides = mapOf(ShortcutAction.SWITCH_TO_SONGS.name to emptyList()))
+            KeyboardShortcutSettings(overrides = mapOf(ShortcutAction.SWITCH_TO_SONGS.name to emptyList())),
         )
 
         assertNull(tabFor(Key.F7, cleared))

@@ -13,17 +13,17 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.Dp
 import io.mockk.coEvery
-import kotlinx.coroutines.CompletableDeferred
 import io.mockk.every
 import io.mockk.mockkConstructor
 import io.mockk.unmockkConstructor
+import kotlinx.coroutines.CompletableDeferred
+import org.churchpresenter.core.models.dictionary.StrongsEntry
 import org.churchpresenter.dictionary.data.InterlinearRepository
 import org.churchpresenter.dictionary.data.InterlinearVerse
-import org.churchpresenter.core.models.dictionary.StrongsEntry
 import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
 import org.churchpresenter.theme.ChurchPresenterTheme
 import org.churchpresenter.theme.ThemeMode
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
 
 /**
  * Harness and fixtures shared by the `DictionaryTab` test classes.
@@ -139,27 +139,31 @@ fun dictionaryTab(
                         // The tab paints no ground of its own — in the app it sits on the window's
                         // `colorScheme.background`.
                         Surface(color = MaterialTheme.colorScheme.background) {
-                        Box(modifier = width?.let { Modifier.width(it) } ?: Modifier) {
-                        DictionaryTab(
-                            viewModel = vm,
-                            appSettings = appSettings,
-                            onSettingsChange = { change ->
-                                val before = reports.settings.lastOrNull() ?: appSettings ?: AppSettings()
-                                reports.settings += change(before)
-                            },
-                            onAddToSchedule = if (withOnAddToSchedule) { { number, word, transliteration, definition ->
-                                reports.scheduled += listOf(number, word, transliteration, definition)
-                            } } else null,
-                            onGoLive = if (withOnGoLive) { { reports.live += it } } else null,
-                            liveEntryNumber = liveEntryNumber,
-                            getVerseText = getVerseText,
-                            getBookName = getBookName,
-                            onWordClick = { reports.wordClicks += it },
-                            onVerseClick = { book, chapter, verse ->
-                                reports.verseClicks += Triple(book, chapter, verse)
-                            },
-                        )
-                        }
+                            Box(modifier = width?.let { Modifier.width(it) } ?: Modifier) {
+                                DictionaryTab(
+                                    viewModel = vm,
+                                    appSettings = appSettings,
+                                    onSettingsChange = { change ->
+                                        val before = reports.settings.lastOrNull() ?: appSettings ?: AppSettings()
+                                        reports.settings += change(before)
+                                    },
+                                    onAddToSchedule = if (withOnAddToSchedule) {
+                                        { number, word, transliteration, definition ->
+                                            reports.scheduled += listOf(number, word, transliteration, definition)
+                                        }
+                                    } else {
+                                        null
+                                    },
+                                    onGoLive = if (withOnGoLive) { { reports.live += it } } else null,
+                                    liveEntryNumber = liveEntryNumber,
+                                    getVerseText = getVerseText,
+                                    getBookName = getBookName,
+                                    onWordClick = { reports.wordClicks += it },
+                                    onVerseClick = { book, chapter, verse ->
+                                        reports.verseClicks += Triple(book, chapter, verse)
+                                    },
+                                )
+                            }
                         }
                     }
                 }
@@ -176,8 +180,11 @@ fun dictionaryTab(
 
 @Composable
 private fun ThemedForTest(themeMode: ThemeMode?, content: @Composable () -> Unit) {
-    if (themeMode == null) MaterialTheme(content = content)
-    else ChurchPresenterTheme(themeMode = themeMode, content = content)
+    if (themeMode == null) {
+        MaterialTheme(content = content)
+    } else {
+        ChurchPresenterTheme(themeMode = themeMode, content = content)
+    }
 }
 
 // ── Labels, as the tab renders them ─────────────────────────────────────────────────────────────

@@ -97,19 +97,19 @@ class WebTabLiveTest {
     @Test
     fun `in interactive mode the presenter's navigation does not move the address bar`() =
         webTab { presenter, reports ->
-        presenter.setPresentingMode(Presenting.WEBSITE)
-        waitForIdle()
-        onNodeWithText(WebLabel.MIRROR).performClick()
-        waitForIdle()
+            presenter.setPresentingMode(Presenting.WEBSITE)
+            waitForIdle()
+            onNodeWithText(WebLabel.MIRROR).performClick()
+            waitForIdle()
 
-        presenter.setWebsiteUrl("https://elsewhere.example")
-        presenter.setWebPageTitle("Elsewhere")
-        waitForIdle()
+            presenter.setWebsiteUrl("https://elsewhere.example")
+            presenter.setWebPageTitle("Elsewhere")
+            waitForIdle()
 
-        // The operator is browsing their own copy; the live window wandering off must not drag it along.
-        onNodeWithText("https://elsewhere.example").assertDoesNotExist()
-        assertEquals(emptyList(), reports.titleUpdates)
-    }
+            // The operator is browsing their own copy; the live window wandering off must not drag it along.
+            onNodeWithText("https://elsewhere.example").assertDoesNotExist()
+            assertEquals(emptyList(), reports.titleUpdates)
+        }
 
     @Test
     fun `a live browser that attaches while live is given the tab's zoom`() = webTab { presenter, _ ->

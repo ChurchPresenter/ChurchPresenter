@@ -72,7 +72,10 @@ object BibleLottieGenerator {
     }
 
     private fun SlotBox.toJson() = buildJsonArray {
-        add(JsonPrimitive(x)); add(JsonPrimitive(y)); add(JsonPrimitive(w)); add(JsonPrimitive(h))
+        add(JsonPrimitive(x))
+        add(JsonPrimitive(y))
+        add(JsonPrimitive(w))
+        add(JsonPrimitive(h))
     }
 
     const val METADATA_KEY = "cp"
@@ -104,8 +107,12 @@ object BibleLottieGenerator {
             add(TextSlot(textLayer, slot.text, previewText, textSize, cfg.previewTextColor))
             add(
                 TextSlot(
-                    refLayer, slot.reference, previewReference,
-                    cfg.previewReferenceSizePx.toDouble(), cfg.previewReferenceColor, isReference = true,
+                    refLayer,
+                    slot.reference,
+                    previewReference,
+                    cfg.previewReferenceSizePx.toDouble(),
+                    cfg.previewReferenceColor,
+                    isReference = true,
                 ),
             )
         }

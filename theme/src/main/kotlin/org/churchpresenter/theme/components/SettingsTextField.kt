@@ -1,9 +1,6 @@
 package org.churchpresenter.theme.components
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing04
-import org.churchpresenter.theme.spacing08
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,7 +13,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -37,10 +33,14 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.ElevationPalette
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.hoverTint
 import org.churchpresenter.theme.sunken
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 
 private val FieldShape = DefaultAppShapes.control
 
@@ -65,10 +65,19 @@ fun SettingsTextField(
     /** The fill of the sunken well behind the text; unspecified is the theme's own well. */
     containerColor: Color = Color.Unspecified,
 ) = SettingsTextFieldBody(
-    FieldValue.Plain(value, onValueChange), modifier, label, isError, supportingText, fillWidth, containerColor,
+    FieldValue.Plain(value, onValueChange),
+    modifier,
+    label,
+    isError,
+    supportingText,
+    fillWidth,
+    containerColor,
     FieldOptions(
         FieldInput(enabled, readOnly, keyboardOptions, keyboardActions, visualTransformation),
-        singleLine, maxLines, placeholder, trailingIcon,
+        singleLine,
+        maxLines,
+        placeholder,
+        trailingIcon,
     ),
 )
 
@@ -90,10 +99,19 @@ fun SettingsTextField(
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     fillWidth: Boolean = false,
 ) = SettingsTextFieldBody(
-    FieldValue.Rich(value, onValueChange), modifier, label, isError, supportingText, fillWidth, Color.Unspecified,
+    FieldValue.Rich(value, onValueChange),
+    modifier,
+    label,
+    isError,
+    supportingText,
+    fillWidth,
+    Color.Unspecified,
     FieldOptions(
         FieldInput(enabled, false, keyboardOptions, KeyboardActions.Default, VisualTransformation.None),
-        singleLine, if (singleLine) 1 else Int.MAX_VALUE, placeholder, null,
+        singleLine,
+        if (singleLine) 1 else Int.MAX_VALUE,
+        placeholder,
+        null,
     ),
 )
 
@@ -133,8 +151,11 @@ private fun SettingsTextFieldBody(
         focused -> MaterialTheme.colorScheme.primary
         else -> Color.Unspecified
     }
-    val textColor = if (enabled) MaterialTheme.colorScheme.onSurface
-                    else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+    val textColor = if (enabled) {
+        MaterialTheme.colorScheme.onSurface
+    } else {
+        MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+    }
 
     val chrome = FieldChrome(interactionSource, borderColor, textColor, containerColor, elevationPalette())
     Column(modifier = modifier) {
@@ -145,8 +166,11 @@ private fun SettingsTextFieldBody(
         }
         if (supportingText != null) {
             CompositionLocalProvider(
-                LocalContentColor provides if (isError) MaterialTheme.colorScheme.error
-                                          else MaterialTheme.colorScheme.onSurfaceVariant
+                LocalContentColor provides if (isError) {
+                    MaterialTheme.colorScheme.error
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                },
             ) {
                 Box(modifier = Modifier.padding(start = spacing04, top = spacing02)) {
                     supportingText()
@@ -205,7 +229,7 @@ private fun LabelledField(
             .then(if (o.singleLine) Modifier.height(42.dp) else Modifier.heightIn(min = 42.dp))
             .sunken(FieldShape, chrome.palette, chrome.containerColor, chrome.borderColor)
             .hoverTint(FieldShape)
-            .padding(horizontal = spacing08, vertical = spacing04)
+            .padding(horizontal = spacing08, vertical = spacing04),
     ) {
         Text(
             text = label.uppercase(),
@@ -215,12 +239,12 @@ private fun LabelledField(
             letterSpacing = 0.sp,
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = if (o.enabled) 0.5f else 0.3f),
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            overflow = TextOverflow.Ellipsis,
         )
         Spacer(Modifier.height(2.dp))
         Row(
             modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             val minLines = if (o.singleLine) 1 else MULTI_LINE_MIN_LINES
             FieldText(value, Modifier.weight(1f), chrome, o, minLines) { innerTextField ->
@@ -249,7 +273,7 @@ private fun PlainField(value: FieldValue, chrome: FieldChrome, o: FieldOptions) 
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = spacing08),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                 Placeholder(o.placeholder, value.text)
@@ -317,7 +341,7 @@ private fun FieldText(
 private fun Placeholder(placeholder: @Composable (() -> Unit)?, value: String) {
     if (placeholder != null && value.isEmpty()) {
         CompositionLocalProvider(
-            LocalContentColor provides MaterialTheme.colorScheme.onSurface.copy(alpha = PLACEHOLDER_ALPHA)
+            LocalContentColor provides MaterialTheme.colorScheme.onSurface.copy(alpha = PLACEHOLDER_ALPHA),
         ) {
             placeholder()
         }

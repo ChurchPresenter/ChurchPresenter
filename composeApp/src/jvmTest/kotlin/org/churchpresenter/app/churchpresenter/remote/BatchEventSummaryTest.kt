@@ -1,7 +1,7 @@
 package org.churchpresenter.app.churchpresenter.remote
 
-import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.SongItem
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -11,7 +11,7 @@ import kotlin.test.assertTrue
  * How a batch add-to-schedule request is described to the operator.
  *
  * This is what the approval prompt and the activity toast both show, and it was computed twice in
- * `main.kt` — once for the auto-approved path and once for the prompt — in two spellings of the same
+ * `Main.kt` — once for the auto-approved path and once for the prompt — in two spellings of the same
  * logic. The two are now one function, which is what these tests drive.
  *
  * The two properties that fail quietly if the shared version drifts: a single item is described by
@@ -21,13 +21,22 @@ import kotlin.test.assertTrue
 class BatchEventSummaryTest {
 
     private fun song(number: Int = 42, title: String = "Amazing Grace") = ScheduleItem.SongItem(
-        id = "s$number", songNumber = number, title = title, songbook = "Hymnal", songId = "sid",
+        id = "s$number",
+        songNumber = number,
+        title = title,
+        songbook = "Hymnal",
+        songId = "sid",
     )
 
     private fun bibleVerse(book: String = "John", chapter: Int = 3, verse: Int = 16) =
         ScheduleItem.BibleVerseItem(
-            id = "b$verse", bookName = book, chapter = chapter, verseNumber = verse,
-            verseText = "For God so loved the world", verseRange = "16-18", bookId = 43,
+            id = "b$verse",
+            bookName = book,
+            chapter = chapter,
+            verseNumber = verse,
+            verseText = "For God so loved the world",
+            verseRange = "16-18",
+            bookId = 43,
         )
 
     private fun announcement(text: String = "Service starts at 10") =
@@ -37,7 +46,11 @@ class BatchEventSummaryTest {
         ScheduleItem.WebsiteItem(id = "w", url = "https://example.org", title = title)
 
     private fun dictionary() = ScheduleItem.DictionaryItem(
-        id = "d", number = "G5485", word = "charis", transliteration = "charis", definition = "grace",
+        id = "d",
+        number = "G5485",
+        word = "charis",
+        transliteration = "charis",
+        definition = "grace",
     )
 
     // ── The title ───────────────────────────────────────────────────────────────

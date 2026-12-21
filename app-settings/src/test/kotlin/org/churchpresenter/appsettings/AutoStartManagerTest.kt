@@ -250,12 +250,14 @@ class AutoStartManagerTest {
     @Test
     fun `on windows unregister is a no-op when nothing is registered`() {
         val key = FakeRunKey()
-        assertDone(AutoStartManager.setEnabledFor(
-            "C:\\CP.exe",
-            AutoStartManager.Platform.WINDOWS,
-            enabled = false,
-            runKey = key,
-        ))
+        assertDone(
+            AutoStartManager.setEnabledFor(
+                "C:\\CP.exe",
+                AutoStartManager.Platform.WINDOWS,
+                enabled = false,
+                runKey = key,
+            ),
+        )
         assertNull(key.value)
     }
 
@@ -298,12 +300,14 @@ class AutoStartManagerTest {
     @Test
     fun `setEnabledFor reports failure instead of crashing when the native library is broken`() {
         val key = ThrowingRunKey(UnsatisfiedLinkError("jnidispatch.dll missing"))
-        assertFailed(AutoStartManager.setEnabledFor(
-            "C:\\CP.exe",
-            AutoStartManager.Platform.WINDOWS,
-            enabled = true,
-            runKey = key,
-        ))
+        assertFailed(
+            AutoStartManager.setEnabledFor(
+                "C:\\CP.exe",
+                AutoStartManager.Platform.WINDOWS,
+                enabled = true,
+                runKey = key,
+            ),
+        )
     }
 
     @Test

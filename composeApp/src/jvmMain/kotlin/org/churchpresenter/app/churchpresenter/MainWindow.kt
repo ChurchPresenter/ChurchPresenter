@@ -1,96 +1,97 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.diagnostics.UiActivity
-import org.churchpresenter.sharedui.utils.LocalToolWindowOwner
-import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import org.churchpresenter.web.offscreen.OffscreenPage
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.awt.ComposeWindow
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.FrameWindowScope
+import androidx.compose.ui.window.Window
+import androidx.compose.ui.window.WindowPlacement
+import androidx.compose.ui.window.WindowPosition
+import androidx.compose.ui.window.WindowState
+import androidx.compose.ui.window.rememberWindowState
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.churchpresenter.app.churchpresenter.composables.CrashGuardBanner
+import org.churchpresenter.app.churchpresenter.composables.isJavaFxAvailable
+import org.churchpresenter.app.churchpresenter.composables.preWarmJavaFX
+import org.churchpresenter.app.churchpresenter.dialogs.LicenseDialog
+import org.churchpresenter.app.churchpresenter.utils.MacMenuBarActivationFix
 import org.churchpresenter.app.churchpresenter.utils.WebEngineUse
-import org.churchpresenter.web.presenter.CefManager
+import org.churchpresenter.app.churchpresenter.utils.startClassWarmUp
+import org.churchpresenter.app.churchpresenter.utils.warmIcons
+import org.churchpresenter.app.churchpresenter.utils.warmStrings
+import org.churchpresenter.app.churchpresenter.utils.windowPlacementFromSettings
+import org.churchpresenter.app.churchpresenter.utils.windowPlacementToSettings
+import org.churchpresenter.appsettings.SetupWizardDialog
+import org.churchpresenter.calendar.CalendarStore
+import org.churchpresenter.calendar.ServiceAutoLoader
+import org.churchpresenter.converter.ui.ConverterTab
+import org.churchpresenter.diagnostics.CrashReporter
+import org.churchpresenter.diagnostics.StartupProbe
+import org.churchpresenter.diagnostics.StartupTimeline
+import org.churchpresenter.diagnostics.UiActivity
+import org.churchpresenter.helper.ui.GuideSpotlightHost
+import org.churchpresenter.icons.generated.resources.ic_app_icon
+import org.churchpresenter.media.viewmodel.LocalMediaViewModel
+import org.churchpresenter.schedule.LocalOpenCalendar
+import org.churchpresenter.server.CalendarSyncService
+import org.churchpresenter.server.TunnelStatus
 import org.churchpresenter.server.clearPresentationState
 import org.churchpresenter.server.preloadData
 import org.churchpresenter.server.updateApiKey
 import org.churchpresenter.server.updateAtemConfig
 import org.churchpresenter.server.updateFileUploadEnabled
 import org.churchpresenter.server.updateMaxMediaUploadMb
-import androidx.compose.ui.window.Window
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.setValue
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.size
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.key.key
-import androidx.compose.runtime.Composable
-import org.churchpresenter.helper.ui.GuideSpotlightHost
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.calendarFolder
+import org.churchpresenter.settings.utils.AppDataDir
+import org.churchpresenter.settings.withWindowGeometry
+import org.churchpresenter.sharedui.composables.LocalWentLive
 import org.churchpresenter.sharedui.guide.LocalGuideSession
+import org.churchpresenter.sharedui.guide.LocalSpotlightHost
 import org.churchpresenter.sharedui.guide.LocalWickCorner
 import org.churchpresenter.sharedui.guide.LocalWickPlace
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.withFrameNanos
-import androidx.compose.ui.unit.DpSize
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.WindowPlacement
-import androidx.compose.ui.window.WindowPosition
-import org.churchpresenter.app.churchpresenter.composables.CrashGuardBanner
-import org.churchpresenter.sharedui.utils.rememberScreenDevices
-import androidx.compose.ui.window.rememberWindowState
-import org.churchpresenter.theme.LocalThemeCustomization
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.app_name
-import org.churchpresenter.icons.generated.resources.ic_app_icon
-import org.jetbrains.compose.resources.painterResource
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.withWindowGeometry
-import org.churchpresenter.app.churchpresenter.utils.windowPlacementFromSettings
-import org.churchpresenter.app.churchpresenter.utils.windowPlacementToSettings
-import org.churchpresenter.app.churchpresenter.utils.startClassWarmUp
-import org.churchpresenter.app.churchpresenter.utils.warmIcons
-import org.churchpresenter.app.churchpresenter.utils.warmStrings
-import org.churchpresenter.converter.ui.ConverterTab
-import org.churchpresenter.app.churchpresenter.dialogs.LicenseDialog
-import org.churchpresenter.appsettings.SetupWizardDialog
 import org.churchpresenter.sharedui.language.LanguageProvider
-import org.churchpresenter.theme.ThemeCustomization
-import org.churchpresenter.media.viewmodel.LocalMediaViewModel
-import org.churchpresenter.app.churchpresenter.composables.isJavaFxAvailable
-import org.churchpresenter.app.churchpresenter.composables.preWarmJavaFX
-import org.churchpresenter.server.CalendarSyncService
 import org.churchpresenter.sharedui.utils.AppWindowRoot
-import org.churchpresenter.calendar.CalendarStore
-import org.churchpresenter.calendar.ServiceAutoLoader
-import org.churchpresenter.settings.calendarFolder
+import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import org.churchpresenter.sharedui.utils.LocalShortcuts
+import org.churchpresenter.sharedui.utils.LocalToolWindowOwner
 import org.churchpresenter.sharedui.utils.ShortcutMap
-import org.churchpresenter.diagnostics.CrashReporter
-import org.churchpresenter.settings.utils.AppDataDir
-import org.churchpresenter.app.churchpresenter.utils.MacMenuBarActivationFix
 import org.churchpresenter.sharedui.utils.UsageEvent
 import org.churchpresenter.sharedui.utils.UsageEvents
+import org.churchpresenter.sharedui.utils.rememberScreenDevices
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.app_name
+import org.churchpresenter.theme.LocalThemeCustomization
+import org.churchpresenter.theme.ThemeCustomization
+import org.churchpresenter.web.offscreen.OffscreenPage
+import org.churchpresenter.web.presenter.CefManager
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import java.awt.GraphicsEnvironment
 import java.util.Locale
-import androidx.compose.ui.window.FrameWindowScope
-import androidx.compose.ui.window.WindowState
-import org.churchpresenter.server.TunnelStatus
-import org.churchpresenter.sharedui.composables.LocalWentLive
-import org.churchpresenter.sharedui.utils.LocalMainWindowState
-import org.churchpresenter.schedule.LocalOpenCalendar
-import org.churchpresenter.diagnostics.StartupProbe
-import org.churchpresenter.diagnostics.StartupTimeline
 import kotlin.system.exitProcess
-import org.churchpresenter.sharedui.guide.LocalSpotlightHost
-import androidx.compose.foundation.layout.BoxScope
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /** The longest the splash waits for the main window's first frame. */
 private const val SPLASH_LIMIT_MS = 60_000L
@@ -114,23 +115,23 @@ internal fun AppRootState.StartupEffect() {
             companionServer.preloadData(
                 songStorageDir = appSettings.songSettings.storageDirectory,
                 bibleStorageDir = appSettings.bibleSettings.storageDirectory,
-                primaryBibleFileName = appSettings.bibleSettings.primaryBible
+                primaryBibleFileName = appSettings.bibleSettings.primaryBible,
             )
             companionServer.updateApiKey(
                 enabled = appSettings.serverSettings.apiKeyEnabled,
-                key = appSettings.serverSettings.apiKey
+                key = appSettings.serverSettings.apiKey,
             )
             companionServer.updateFileUploadEnabled(appSettings.serverSettings.fileUploadEnabled)
             companionServer.scheduleViewEnabled = appSettings.serverSettings.scheduleViewEnabled
             companionServer.updateMaxMediaUploadMb(appSettings.serverSettings.maxMediaUploadMb)
             companionServer.updateAtemConfig(
                 appSettings.atemSettings,
-                appSettings.streamingSettings.lowerThirdFolder
+                appSettings.streamingSettings.lowerThirdFolder,
             )
             if (appSettings.serverSettings.enabled) {
                 companionServer.start(
                     port = appSettings.serverSettings.port,
-                    hostOverride = appSettings.serverSettings.serverHost
+                    hostOverride = appSettings.serverSettings.serverHost,
                 )
             }
         }
@@ -161,13 +162,17 @@ internal fun AppRootState.AppWindows(
     val isFloating = savedPlacement == WindowPlacement.Floating
     val (startX, startY) = startupWindowPosition(
         restoreGeometry = shouldRestoreWindowGeometry(isFloating, appSettings.windowX),
-        savedX = appSettings.windowX, savedY = appSettings.windowY,
-        primaryX = primaryBounds.x, primaryY = primaryBounds.y,
+        savedX = appSettings.windowX,
+        savedY = appSettings.windowY,
+        primaryX = primaryBounds.x,
+        primaryY = primaryBounds.y,
     )
     val (startWidth, startHeight) = startupWindowSize(
         isFloating = isFloating,
-        savedWidth = appSettings.windowWidth, savedHeight = appSettings.windowHeight,
-        primaryWidth = primaryBounds.width, primaryHeight = primaryBounds.height,
+        savedWidth = appSettings.windowWidth,
+        savedHeight = appSettings.windowHeight,
+        primaryWidth = primaryBounds.width,
+        primaryHeight = primaryBounds.height,
     )
     val state = rememberWindowState(
         placement = savedPlacement,
@@ -254,57 +259,14 @@ private fun AppRootState.MainWindow(
         onCloseRequest = requestClose,
         title = stringResource(Res.string.app_name),
         icon = painterResource(IconRes.drawable.ic_app_icon),
-        state = state
+        state = state,
     ) {
         mediaOnClose?.let { count -> MediaOnClose(count, closeApp) { mediaOnClose = null } }
         val uiScale = LocalThemeCustomization.current.uiScale
         LaunchedEffect(uiScale) {
             window.minimumSize = scaledMainWindowMinimum(uiScale, screenMaxUiScale(window))
         }
-        LaunchedEffect(Unit) {
-            // The window exists and its content has been composed once; the frame is still to be drawn.
-            StartupTimeline.mark("main window created, its content composed")
-            // The first frame the operator sees; the startup benchmark's end point (StartupProbe).
-            withFrameNanos { }
-            StartupTimeline.fact("render api the main window drew with", window.renderApi.name)
-            StartupTimeline.finish()
-            StartupArchiveRunner.firstFrameDrawn()
-            StartupProbe.firstFrame(exit = { exitProcess(0) })
-            // UI stalls count from shortly after this: a first launch stalls while it loads.
-            uiStallReporter.firstFrame()
-            // render.api is what was asked for; skiko may draw with another API, or fall back to
-            // drawing in software on a GPU it cannot use, so every report says which it got and a
-            // stall groups on it.
-            CrashReporter.setTag("render.api.actual", window.renderApi.name)
-            // A stall's report names the active window, and says whether the mouse was held or
-            // dragging; stalls count only from a little after this.
-            window.name = UiActivity.MAIN_WINDOW
-            UiActivity.install()
-            uiStallReporter.renderApi(window.renderApi.name)
-            // One more frame, so the first is on the screen before the splash over it goes.
-            withFrameNanos { }
-            mainWindowDrawn = true
-            // Windows only: skiko fell to OpenGL on its own, whose old drivers crash in swapBuffers.
-            val actualApi = window.renderApi.name
-            renderFallbackAfterFirstFrame(
-                osName = System.getProperty("os.name", ""),
-                requested = System.getProperty("skiko.renderApi"),
-                actual = actualApi,
-            )?.let { api ->
-                withContext(Dispatchers.IO) { switchRenderApiAndRelaunch(api, actualApi, AppDataDir.resolve()) }
-            }
-            // Each string's first stringResource reads the jar on this thread; read them all now, off it.
-            withContext(Dispatchers.IO) { warmStrings() }
-            // And each icon's first painterResource reads its file from the jar the same way.
-            withContext(Dispatchers.IO) { warmIcons() }
-            // Then the classes behind the settings pages, profiles, outputs and server, loaded off
-            // it at the lowest priority so their first opening does not read the jar.
-            startClassWarmUp()
-            // Web has been used here before: bring its engine up now, while nothing is on air, rather
-            // than when a web cue goes live and holds the window for the seconds it takes.
-            val webInUse = withContext(Dispatchers.IO) { WebEngineUse.wasUsed(AppDataDir.resolve()) }
-            if (webInUse && presenterManager.liveContent.value.isEmpty()) CefManager.startEarly()
-        }
+        LaunchedEffect(Unit) { afterFirstFrame(window) }
         MacMenuBarActivationFix()
         LanguageProvider(language = currentLanguage) {
             AppWindowRoot(theme = theme) {
@@ -320,26 +282,30 @@ private fun AppRootState.MainWindow(
                     // Settings and the other windows Wick's tours reach carry the lamp too.
                     // Each window says where it is (LocalWickPlace), which picks what its lamp offers.
                     LocalWickCorner provides remember {
-                        { placed: Modifier -> WickLamp(placed, LocalWickPlace.current) }
+                        {
+                                placed: Modifier ->
+                            WickLamp(placed, LocalWickPlace.current)
+                        }
                     },
                     // A window in a module below the helper (the Bible catalogue) wraps itself in this.
                     LocalSpotlightHost provides remember {
-                        { modifier: Modifier, content: @Composable BoxScope.() -> Unit ->
+                        {
+                                modifier: Modifier, content: @Composable BoxScope.() -> Unit ->
                             GuideSpotlightHost(modifier) { content() }
                         }
                     },
                 ) {
                     GuideSpotlightHost(modifier = Modifier.fillMaxSize(), wick = false) {
-                    MainWindowContent(
-                        frame = this@Window,
-                        bannerModifier = Modifier.align(Alignment.TopCenter),
-                        helperModifier = Modifier.align(Alignment.BottomEnd),
-                        effectiveAppSettings,
-                        calendarSync,
-                        tunnelStatus,
-                        tunnelUrl,
-                        onThemeCustomizationChange,
-                    )
+                        MainWindowContent(
+                            frame = this@Window,
+                            bannerModifier = Modifier.align(Alignment.TopCenter),
+                            helperModifier = Modifier.align(Alignment.BottomEnd),
+                            effectiveAppSettings,
+                            calendarSync,
+                            tunnelStatus,
+                            tunnelUrl,
+                            onThemeCustomizationChange,
+                        )
                     } // end GuideSpotlightHost (window content)
                 }
             }
@@ -385,7 +351,7 @@ private fun AppRootState.MainWindowContent(
     // pieces new lambdas each time, and a click handler keyed on its lambda would restart.
     val scope = remember(
         root, win, frame, bannerModifier, calendarSync, effectiveAppSettings, tunnelStatus, tunnelUrl,
-        onThemeCustomizationChange, calendarFolder, cueHost, serviceAutoLoader
+        onThemeCustomizationChange, calendarFolder, cueHost, serviceAutoLoader,
     ) {
         MainWindowScope(
             root = root,
@@ -513,7 +479,7 @@ private fun AppRootState.FirstRunDialogs() {
             appSettings = updated
             eulaAccepted = true
         },
-        onDecline = { exitApplication() }
+        onDecline = { exitApplication() },
     )
 }
 
@@ -549,4 +515,50 @@ private fun QuitFromWebEngine(requestClose: () -> Unit) {
         CefManager.onQuitRequested = { latestClose.value() }
         onDispose { CefManager.onQuitRequested = null }
     }
+}
+
+/** Run once the main window's content is composed: what waits for the operator's first frame. */
+private suspend fun AppRootState.afterFirstFrame(window: ComposeWindow) {
+    // The window exists and its content has been composed once; the frame is still to be drawn.
+    StartupTimeline.mark("main window created, its content composed")
+    // The first frame the operator sees; the startup benchmark's end point (StartupProbe).
+    withFrameNanos { }
+    StartupTimeline.fact("render api the main window drew with", window.renderApi.name)
+    StartupTimeline.finish()
+    StartupArchiveRunner.firstFrameDrawn()
+    StartupProbe.firstFrame(exit = { exitProcess(0) })
+    // UI stalls count from shortly after this: a first launch stalls while it loads.
+    uiStallReporter.firstFrame()
+    // render.api is what was asked for; skiko may draw with another API, or fall back to
+    // drawing in software on a GPU it cannot use, so every report says which it got and a
+    // stall groups on it.
+    CrashReporter.setTag("render.api.actual", window.renderApi.name)
+    // A stall's report names the active window, and says whether the mouse was held or
+    // dragging; stalls count only from a little after this.
+    window.name = UiActivity.MAIN_WINDOW
+    UiActivity.install()
+    uiStallReporter.renderApi(window.renderApi.name)
+    // One more frame, so the first is on the screen before the splash over it goes.
+    withFrameNanos { }
+    mainWindowDrawn = true
+    // Windows only: skiko fell to OpenGL on its own, whose old drivers crash in swapBuffers.
+    val actualApi = window.renderApi.name
+    renderFallbackAfterFirstFrame(
+        osName = System.getProperty("os.name", ""),
+        requested = System.getProperty("skiko.renderApi"),
+        actual = actualApi,
+    )?.let { api ->
+        withContext(Dispatchers.IO) { switchRenderApiAndRelaunch(api, actualApi, AppDataDir.resolve()) }
+    }
+    // Each string's first stringResource reads the jar on this thread; read them all now, off it.
+    withContext(Dispatchers.IO) { warmStrings() }
+    // And each icon's first painterResource reads its file from the jar the same way.
+    withContext(Dispatchers.IO) { warmIcons() }
+    // Then the classes behind the settings pages, profiles, outputs and server, loaded off
+    // it at the lowest priority so their first opening does not read the jar.
+    startClassWarmUp()
+    // Web has been used here before: bring its engine up now, while nothing is on air, rather
+    // than when a web cue goes live and holds the window for the seconds it takes.
+    val webInUse = withContext(Dispatchers.IO) { WebEngineUse.wasUsed(AppDataDir.resolve()) }
+    if (webInUse && presenterManager.liveContent.value.isEmpty()) CefManager.startEarly()
 }

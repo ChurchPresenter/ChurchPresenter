@@ -1,6 +1,5 @@
 package org.churchpresenter.bibleeditor.ui
 
-import org.churchpresenter.bibleedits.BibleEditsStore
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,7 +12,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -28,9 +26,11 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import org.churchpresenter.bibleeditor.BibleEditorState
-import org.churchpresenter.bibleeditor.pickPreferred
 import org.churchpresenter.bibleeditor.chapterRows
 import org.churchpresenter.bibleeditor.openMissing
+import org.churchpresenter.bibleeditor.pickPreferred
+import org.churchpresenter.bibleedits.BibleEditsStore
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_editor_all_saved
 import org.churchpresenter.strings.generated.resources.bible_editor_close
@@ -43,13 +43,13 @@ import org.churchpresenter.strings.generated.resources.bible_editor_save_changes
 import org.churchpresenter.strings.generated.resources.bible_editor_saved
 import org.churchpresenter.strings.generated.resources.bible_editor_unsaved_one
 import org.churchpresenter.strings.generated.resources.bible_editor_unsaved_other
-import org.jetbrains.compose.resources.stringResource
-import java.io.File
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.spacing20
 import org.churchpresenter.theme.spacing24
+import org.jetbrains.compose.resources.stringResource
+import java.io.File
 
 private const val CLOCK_TICK_MS = 30_000L
 
@@ -143,28 +143,43 @@ private fun EditorFooter(state: BibleEditorState, now: Long, onClose: () -> Unit
         Spacer(Modifier.size(10.dp))
         Text(
             when {
-                unsaved > 0 -> countString(unsaved, Res.string.bible_editor_unsaved_one,
-                    Res.string.bible_editor_unsaved_other)
+                unsaved > 0 -> countString(
+                    unsaved,
+                    Res.string.bible_editor_unsaved_one,
+                    Res.string.bible_editor_unsaved_other,
+                )
                 lastSaved != null -> stringResource(Res.string.bible_editor_all_saved, stamp(lastSaved.time, now))
                 else -> stringResource(Res.string.bible_editor_no_changes)
             },
-            Modifier.weight(1f), fontSize = AppTheme.typography.caption.fontSize, color = colors.dim,
+            Modifier.weight(1f),
+            fontSize = AppTheme.typography.caption.fontSize,
+            color = colors.dim,
         )
         EditorButton(
-            stringResource(Res.string.bible_editor_discard), onClick = {
+            stringResource(Res.string.bible_editor_discard),
+            onClick = {
                 state.clearEditing()
                 state.history.discardUnsaved()
             },
-            tone = ButtonTone.QUIET, enabled = unsaved > 0,
+            tone = ButtonTone.QUIET,
+            enabled = unsaved > 0,
         )
         Spacer(Modifier.size(10.dp))
         EditorButton(stringResource(Res.string.bible_editor_close), onClose)
         Spacer(Modifier.size(10.dp))
         EditorButton(
-            if (unsaved > 0) countString(unsaved, Res.string.bible_editor_save_changes_one,
-                Res.string.bible_editor_save_changes_other)
-            else stringResource(Res.string.bible_editor_saved),
-            onClick = state::save, tone = ButtonTone.PRIMARY, enabled = unsaved > 0,
+            if (unsaved > 0) {
+                countString(
+                    unsaved,
+                    Res.string.bible_editor_save_changes_one,
+                    Res.string.bible_editor_save_changes_other,
+                )
+            } else {
+                stringResource(Res.string.bible_editor_saved)
+            },
+            onClick = state::save,
+            tone = ButtonTone.PRIMARY,
+            enabled = unsaved > 0,
         )
     }
 }

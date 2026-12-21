@@ -1,7 +1,5 @@
 package org.churchpresenter.songs
 
-import org.churchpresenter.songchords.SecondVoice
-import org.churchpresenter.songchords.VoiceKey
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import kotlinx.coroutines.Dispatchers
@@ -14,6 +12,8 @@ import org.churchpresenter.settings.ProjectionSettings
 import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.songchords.SecondVoice
+import org.churchpresenter.songchords.VoiceKey
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
@@ -224,7 +224,7 @@ class SongSecondVoiceTest {
         id = id,
         name = id,
         displayMode =
-            if (lowerThird) Constants.DISPLAY_MODE_LOWER_THIRD_HORIZONTAL else Constants.DISPLAY_MODE_FULLSCREEN,
+        if (lowerThird) Constants.DISPLAY_MODE_LOWER_THIRD_HORIZONTAL else Constants.DISPLAY_MODE_FULLSCREEN,
     )
 
     @Test
@@ -317,8 +317,14 @@ class SongSecondVoiceTest {
         title = "Grace",
         songbook = "Hymnal",
         lyrics = listOf(
-            "[Verse 1]", "Amazing grace", "2>That saved", "I once was lost",
-            "[Verse 2]", "One", "[voice: 2]", "Two",
+            "[Verse 1]",
+            "Amazing grace",
+            "2>That saved",
+            "I once was lost",
+            "[Verse 2]",
+            "One",
+            "[voice: 2]",
+            "Two",
         ),
         textOverrides = SongTextOverrides(sizePercent = 120),
     )

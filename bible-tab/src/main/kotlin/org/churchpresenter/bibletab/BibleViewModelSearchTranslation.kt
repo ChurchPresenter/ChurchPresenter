@@ -71,8 +71,11 @@ internal fun mergedResults(primary: Bible, found: List<Pair<Bible, List<BibleSea
     found.forEach { (searched, hits) ->
         val rows = if (searched === primary) hits else primaryResultsFor(hits, searched, primary)
         rows.forEach { row ->
-            val key = if (row.bookId == 0) "${row.matchedIn} ${row.matchedReference}"
-                else "${row.bookId}:${row.chapterNumber}:${row.verseNumber}"
+            val key = if (row.bookId == 0) {
+                "${row.matchedIn} ${row.matchedReference}"
+            } else {
+                "${row.bookId}:${row.chapterNumber}:${row.verseNumber}"
+            }
             byVerse.putIfAbsent(key, row)
         }
     }

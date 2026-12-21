@@ -1,6 +1,5 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -12,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,30 +25,31 @@ import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.profile_adjust_band
-import org.churchpresenter.strings.generated.resources.profile_adjust_size
-import org.churchpresenter.strings.generated.resources.profile_adjust_width
-import kotlin.math.roundToInt
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.ContentRegion
 import org.churchpresenter.sharedui.presenter.BoxMargins
 import org.churchpresenter.sharedui.presenter.LocalPresentedBlocks
 import org.churchpresenter.sharedui.presenter.PresentedBlock
 import org.churchpresenter.sharedui.presenter.textBoxArea
 import org.churchpresenter.sharedui.utils.OutputSize
-import org.churchpresenter.settings.ContentRegion
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.profile_adjust_band
+import org.churchpresenter.strings.generated.resources.profile_adjust_size
+import org.churchpresenter.strings.generated.resources.profile_adjust_width
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.DefaultAppShapes
+import org.jetbrains.compose.resources.stringResource
+import kotlin.math.roundToInt
 
 private val MARGIN_BAR_LONG = 32.dp
 private val MARGIN_BAR_SHORT = 10.dp
 private val WIDTH_DOT = 12.dp
 private val WIDTH_LABEL_ROOM = 52.dp
-private val SIZE_CORNER = 12.dp
+private val SIZE_HANDLE = 12.dp
 private val BAND_BAR = 4.dp
 private const val WIDTH_DOT_HEIGHT = 0.72f
 private const val SIZE_PER_OUTPUT_PX = 0.2f
@@ -84,17 +83,21 @@ internal fun PreviewAdjustOverlay(model: AdjustModel, stageWidth: Dp, output: Ou
     val density = LocalDensity.current.density
     val reported = LocalPresentedBlocks.current.orEmpty()
     val targets = model.blocks
-    val blockFrames = targets?.keys?.map { reported.frameOf(
-        PresentedBlock(targets.kind, it),
-        origin,
-        density,
-    ) }.orEmpty()
+    val blockFrames = targets?.keys?.map {
+        reported.frameOf(
+            PresentedBlock(targets.kind, it),
+            origin,
+            density,
+        )
+    }.orEmpty()
     val referenceKey = targets?.keys?.getOrNull(targets.selected ?: 0)
-    val referenceFrame = referenceKey?.let { reported.frameOf(
-        PresentedBlock(PresentedBlock.Kind.REFERENCE, it),
-        origin,
-        density,
-    ) }
+    val referenceFrame = referenceKey?.let {
+        reported.frameOf(
+            PresentedBlock(PresentedBlock.Kind.REFERENCE, it),
+            origin,
+            density,
+        )
+    }
     // What a dragged reference must stay inside: its translation's cell, which clips anything moved
     // out of it -- or the stage, where the layout has no cells.
     val referenceBounds = referenceKey
@@ -137,8 +140,11 @@ internal fun PreviewAdjustOverlay(model: AdjustModel, stageWidth: Dp, output: Ou
         if (targets != null) BlockGrips(targets, referenceFrame, referenceBounds, scale)
         // The size corner sits on what it sizes -- the reference, or the picked block -- drawn last,
         // since that corner is often where the reference sits too.
-        val sized = if (targets?.reference?.picked == true) referenceFrame
-            else targets?.selected?.let { blockFrames.getOrNull(it) }
+        val sized = if (targets?.reference?.picked == true) {
+            referenceFrame
+        } else {
+            targets?.selected?.let { blockFrames.getOrNull(it) }
+        }
         SizeCorner(model, sized ?: inner, scale)
     }
 }
@@ -180,7 +186,8 @@ private enum class MarginEdge(val horizontal: Boolean, val sign: Int, val side: 
     TOP(true, 1, MarginSide.TOP),
     BOTTOM(true, -1, MarginSide.BOTTOM),
     LEFT(false, 1, MarginSide.LEFT),
-    RIGHT(false, -1, MarginSide.RIGHT);
+    RIGHT(false, -1, MarginSide.RIGHT),
+    ;
 
     fun of(m: Margins): Int = when (this) {
         TOP -> m.top
@@ -256,8 +263,7 @@ private fun ValueChip(text: String, x: Dp, y: Dp, accent: Boolean) {
     val semantic = AppTheme.colors
     Text(
         text = text,
-        fontSize = AppTheme.typography.micro.fontSize,
-        fontWeight = FontWeight.SemiBold,
+        style = AppTheme.typography.microSemiBold,
         color = if (accent) semantic.onAdjustAccent else semantic.onAdjustHandle,
         modifier = Modifier
             .offset(x, y)
@@ -307,8 +313,8 @@ private fun SizeCorner(model: AdjustModel, inner: AdjustFrame, scale: Float) {
     var from by remember { mutableStateOf(model.textSize.value) }
     Box(
         Modifier
-            .offset(inner.right - SIZE_CORNER, inner.bottom - SIZE_CORNER)
-            .size(SIZE_CORNER)
+            .offset(inner.right - SIZE_HANDLE, inner.bottom - SIZE_HANDLE)
+            .size(SIZE_HANDLE)
             .background(AppTheme.colors.adjustAccent)
             .adjustDrag(scale, onStart = { from = model.textSize.value }, onDrag = { total ->
                 val change = (total.x + total.y) / 2 * SIZE_PER_OUTPUT_PX
@@ -319,7 +325,7 @@ private fun SizeCorner(model: AdjustModel, inner: AdjustFrame, scale: Float) {
     ValueChip(
         stringResource(Res.string.profile_adjust_size, model.textSize.value),
         inner.right - 44.dp,
-        inner.bottom - SIZE_CORNER - 16.dp,
+        inner.bottom - SIZE_HANDLE - 16.dp,
         accent = true,
     )
 }

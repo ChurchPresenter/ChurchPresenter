@@ -13,17 +13,17 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.WebBookmark
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.app.churchpresenter.tabs.WebLabel
 import org.churchpresenter.app.churchpresenter.tabs.webButton
 import org.churchpresenter.app.churchpresenter.tabs.webTab
+import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.liveoutput.PresenterManager
-import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.captureTo
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.WebBookmark
+import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureTo
+import kotlin.test.Test
 
 /**
  * Every state of the Web tab, in both themes.
@@ -171,7 +171,10 @@ class WebTabScreenshotTest {
             url = URL,
             title = "Church Notices",
         ),
-    ) { presenter -> presenter.setWebSnapshot(pageSnapshot()); waitForIdle() }
+    ) { presenter ->
+        presenter.setWebSnapshot(pageSnapshot())
+        waitForIdle()
+    }
 
     // ── The engine failing to start ─────────────────────────────────────────────────────────────
 

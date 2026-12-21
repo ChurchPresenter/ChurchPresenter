@@ -9,30 +9,30 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.cancel
-import org.churchpresenter.strings.generated.resources.contact_open_browser
-import org.churchpresenter.strings.generated.resources.contact_send
-import org.churchpresenter.strings.generated.resources.contact_sending
-import org.churchpresenter.telemetry.ContactReporter
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_copy
-import org.jetbrains.compose.resources.painterResource
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.cancel
+import org.churchpresenter.strings.generated.resources.contact_open_browser
+import org.churchpresenter.strings.generated.resources.contact_send
+import org.churchpresenter.strings.generated.resources.contact_sending
 import org.churchpresenter.strings.generated.resources.tooltip_copy_link
+import org.churchpresenter.telemetry.ContactReporter
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing12
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /**
  * What the send attempt has to say, if anything.
@@ -45,7 +45,7 @@ internal fun ContactUsStatus(status: SendStatus, sentText: String) {
     when (status) {
         is SendStatus.Sending -> StatusLine(
             stringResource(Res.string.contact_sending),
-            AppTheme.colors.onSurfaceVariant
+            AppTheme.colors.onSurfaceVariant,
         )
         is SendStatus.Sent -> StatusLine(sentText, AppTheme.colors.primary)
         is SendStatus.Error -> StatusLine(status.message, AppTheme.colors.error)
@@ -107,6 +107,6 @@ private fun StatusLine(text: String, color: Color) {
         text = text,
         modifier = Modifier.fillMaxWidth().padding(top = spacing12),
         style = AppTheme.typography.caption,
-        color = color
+        color = color,
     )
 }

@@ -1,6 +1,5 @@
 package org.churchpresenter.dialogs
 
-import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,11 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.strings.generated.resources.web_url_hint
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.theme.ProvideUiScale
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -22,22 +16,26 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.sharedui.utils.LocalMainWindowState
+import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.ok
-import org.churchpresenter.strings.generated.resources.website_disclaimer
+import org.churchpresenter.strings.generated.resources.web_url_hint
 import org.churchpresenter.strings.generated.resources.website_dialog_title
+import org.churchpresenter.strings.generated.resources.website_disclaimer
 import org.churchpresenter.strings.generated.resources.website_title_hint
 import org.churchpresenter.strings.generated.resources.website_title_label
 import org.churchpresenter.strings.generated.resources.website_url_label
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing16
-import org.churchpresenter.theme.spacing24
+import org.churchpresenter.theme.ProvideUiScale
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun AddWebsiteDialog(
@@ -66,87 +64,87 @@ fun AddWebsiteDialog(
 @Composable
 internal fun AddWebsiteDialogContent(
     onDismiss: () -> Unit,
-    onConfirm: (url: String, title: String) -> Unit
+    onConfirm: (url: String, title: String) -> Unit,
 ) {
     var url by remember { mutableStateOf("https://") }
     var displayTitle by remember { mutableStateOf("") }
 
     Panel(
         modifier = Modifier.fillMaxWidth(),
-        color = AppTheme.colors.surface
+        color = AppTheme.colors.surface,
     ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(24.dp),
+        ) {
+            Text(
+                text = stringResource(Res.string.website_dialog_title),
+                style = AppTheme.typography.headline,
+                color = AppTheme.colors.onSurface,
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+            HorizontalDivider()
+            Spacer(modifier = Modifier.height(20.dp))
+
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(spacing24)
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                Text(
-                    text = stringResource(Res.string.website_dialog_title),
-                    style = AppTheme.typography.headline,
-                    color = AppTheme.colors.onSurface
+                // Title field (first)
+                WebsiteField(
+                    label = stringResource(Res.string.website_title_label),
+                    hint = stringResource(Res.string.website_title_hint),
+                    value = displayTitle,
+                    onValueChange = { displayTitle = it },
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
-                HorizontalDivider()
-                Spacer(modifier = Modifier.height(20.dp))
+                // URL field (second)
+                WebsiteField(
+                    label = stringResource(Res.string.website_url_label),
+                    hint = stringResource(Res.string.web_url_hint),
+                    value = url,
+                    onValueChange = { url = it },
+                )
 
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(spacing16)
-                ) {
-                    // Title field (first)
-                    WebsiteField(
-                        label = stringResource(Res.string.website_title_label),
-                        hint = stringResource(Res.string.website_title_hint),
-                        value = displayTitle,
-                        onValueChange = { displayTitle = it },
-                    )
+                // Disclaimer
+                Text(
+                    text = stringResource(Res.string.website_disclaimer),
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.onSurfaceVariant,
+                )
+            }
 
-                    // URL field (second)
-                    WebsiteField(
-                        label = stringResource(Res.string.website_url_label),
-                        hint = stringResource(Res.string.web_url_hint),
-                        value = url,
-                        onValueChange = { url = it },
-                    )
+            Spacer(modifier = Modifier.height(20.dp))
+            HorizontalDivider()
+            Spacer(modifier = Modifier.height(16.dp))
 
-                    // Disclaimer
-                    Text(
-                        text = stringResource(Res.string.website_disclaimer),
-                        style = AppTheme.typography.caption,
-                        color = AppTheme.colors.onSurfaceVariant
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(20.dp))
-                HorizontalDivider()
-                Spacer(modifier = Modifier.height(16.dp))
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.End,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    StandardButton(
-                        text = stringResource(Res.string.cancel),
-                        onClick = onDismiss,
-                        hierarchy = ButtonHierarchy.Tertiary,
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    StandardButton(
-                        text = stringResource(Res.string.ok),
-                        onClick = {
-                            val finalUrl = url.trim()
-                            val finalTitle = displayTitle.trim().ifBlank { finalUrl }
-                            onConfirm(finalUrl, finalTitle)
-                            onDismiss()
-                        },
-                        enabled = url.isNotBlank() && url != "https://",
-                    )
-                }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.End,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                StandardButton(
+                    text = stringResource(Res.string.cancel),
+                    onClick = onDismiss,
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                StandardButton(
+                    text = stringResource(Res.string.ok),
+                    onClick = {
+                        val finalUrl = url.trim()
+                        val finalTitle = displayTitle.trim().ifBlank { finalUrl }
+                        onConfirm(finalUrl, finalTitle)
+                        onDismiss()
+                    },
+                    enabled = url.isNotBlank() && url != "https://",
+                )
             }
         }
     }
+}
 
 /** One labelled single-line field of the dialog, with its hint shown while it is empty. */
 @Composable
@@ -155,7 +153,7 @@ private fun WebsiteField(label: String, hint: String, value: String, onValueChan
         Text(
             text = label,
             style = AppTheme.typography.body,
-            color = AppTheme.colors.onSurface
+            color = AppTheme.colors.onSurface,
         )
         Spacer(modifier = Modifier.height(6.dp))
         TextField(

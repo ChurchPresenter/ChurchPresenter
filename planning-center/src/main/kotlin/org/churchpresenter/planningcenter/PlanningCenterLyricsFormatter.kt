@@ -15,7 +15,7 @@ package org.churchpresenter.planningcenter
 object PlanningCenterLyricsFormatter {
 
     private val chordToken = Regex(
-        """\[[A-G](?:#|b)?(?:maj|min|sus|dim|aug|add)?m?\d{0,2}(?:/[A-G](?:#|b)?)?\]"""
+        """\[[A-G](?:#|b)?(?:maj|min|sus|dim|aug|add)?m?\d{0,2}(?:/[A-G](?:#|b)?)?\]""",
     )
 
     fun stripChords(chordChart: String): String =

@@ -1,6 +1,5 @@
 package org.churchpresenter.dialogs
 
-import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,10 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.theme.ProvideUiScale
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -21,29 +16,34 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.sharedui.utils.LocalMainWindowState
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.add_label
-import org.churchpresenter.strings.generated.resources.canvas_text_bg_color
-import org.churchpresenter.strings.generated.resources.cancel
-import org.churchpresenter.strings.generated.resources.edit_label
-import org.churchpresenter.strings.generated.resources.enter_label_text
-import org.churchpresenter.strings.generated.resources.label_text
-import org.churchpresenter.strings.generated.resources.ok
-import org.churchpresenter.strings.generated.resources.text_color
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.sharedui.composables.ColorPickerField
 import org.churchpresenter.sharedui.composables.LabelColorColumns
 import org.churchpresenter.sharedui.composables.LabelColors
 import org.churchpresenter.sharedui.composables.RecentLabelColors
 import org.churchpresenter.sharedui.composables.matches
 import org.churchpresenter.sharedui.composables.themeLabelPresets
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.add_label
+import org.churchpresenter.strings.generated.resources.cancel
+import org.churchpresenter.strings.generated.resources.canvas_text_bg_color
+import org.churchpresenter.strings.generated.resources.edit_label
+import org.churchpresenter.strings.generated.resources.enter_label_text
+import org.churchpresenter.strings.generated.resources.label_text
+import org.churchpresenter.strings.generated.resources.ok
+import org.churchpresenter.strings.generated.resources.text_color
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.spacing24
+import org.churchpresenter.theme.ProvideUiScale
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun AddLabelDialog(
@@ -85,7 +85,7 @@ fun AddLabelDialog(
                 existingText = existingText,
                 existingTextColor = existingTextColor,
                 existingBackgroundColor = existingBackgroundColor,
-                isEdit = isEdit
+                isEdit = isEdit,
             )
         }
     }
@@ -107,7 +107,7 @@ fun AddLabelDialogContent(
     existingText: String = "",
     existingTextColor: String = "",
     existingBackgroundColor: String = "",
-    isEdit: Boolean = false
+    isEdit: Boolean = false,
 ) {
     // A new label starts on the theme's own first preset, which is the tone an ordinary schedule
     // card is drawn in -- a label is a heading *in* the list, not a slab across it. It still reads
@@ -121,18 +121,18 @@ fun AddLabelDialogContent(
 
     Panel(
         modifier = Modifier.fillMaxWidth(),
-        color = AppTheme.colors.surface
+        color = AppTheme.colors.surface,
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(spacing24)
+                .padding(spacing24),
         ) {
             // Title
             Text(
                 text = stringResource(if (isEdit) Res.string.edit_label else Res.string.add_label),
                 style = AppTheme.typography.headline,
-                color = AppTheme.colors.onSurface
+                color = AppTheme.colors.onSurface,
             )
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -142,7 +142,7 @@ fun AddLabelDialogContent(
             // Content
             Column(
                 modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(spacing16)
+                verticalArrangement = Arrangement.spacedBy(spacing16),
             ) {
                 // Label text input
                 LabelTextField(labelText) { labelText = it }
@@ -173,7 +173,7 @@ fun AddLabelDialogContent(
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.End,
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 StandardButton(
                     text = stringResource(Res.string.cancel),
@@ -209,7 +209,7 @@ private fun LabelTextField(value: String, onValueChange: (String) -> Unit) {
         Text(
             text = stringResource(Res.string.label_text),
             style = AppTheme.typography.body,
-            color = AppTheme.colors.onSurface
+            color = AppTheme.colors.onSurface,
         )
         Spacer(modifier = Modifier.height(8.dp))
         TextField(
@@ -227,12 +227,12 @@ private fun LabelColorRow(label: String, color: String, onColorChange: (String) 
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             text = label,
             style = AppTheme.typography.body,
-            color = AppTheme.colors.onSurface
+            color = AppTheme.colors.onSurface,
         )
         ColorPickerField(color = color, onColorChange = onColorChange)
     }

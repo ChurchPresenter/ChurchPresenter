@@ -21,8 +21,8 @@ import org.churchpresenter.liveshow.Layer
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.ClearGroup
 import org.churchpresenter.settings.MessageTemplate
-import org.churchpresenter.settings.PropDefinition
 import org.churchpresenter.settings.ProjectionSettings
+import org.churchpresenter.settings.PropDefinition
 import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.showcontrol.ActionRunner
@@ -173,8 +173,10 @@ class AppShowHostPropertyTest {
             is Action.Message -> if (!refused) {
                 assertEquals(setOf(Layer.MESSAGES), after.keys - Layer.BACKGROUND, "$action left others up")
             }
-            is Action.Prop -> if (!refused) action.on?.let { on ->
-                assertEquals(on, "prop1" in pm.propsOnAir, "$action")
+            is Action.Prop -> if (!refused) {
+                action.on?.let { on ->
+                    assertEquals(on, "prop1" in pm.propsOnAir, "$action")
+                }
             }
             is Action.Timer -> if (!refused) assertTrue(pm.isLive(Presenting.ANNOUNCEMENTS), "$action")
             is Action.ToPreview -> if (refused) assertEquals(before, after, "$action was refused but changed the air")

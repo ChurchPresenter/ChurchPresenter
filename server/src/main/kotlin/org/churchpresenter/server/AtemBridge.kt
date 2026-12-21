@@ -1,9 +1,5 @@
 package org.churchpresenter.server
 
-import org.churchpresenter.lowerthird.LowerThirdClip
-import org.churchpresenter.lowerthird.LowerThirdKey
-import org.churchpresenter.lowerthird.LowerThirdSequencer
-import org.churchpresenter.lowerthird.render.LottieRenderCache
 import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
 import io.ktor.serialization.kotlinx.json.json
@@ -12,17 +8,21 @@ import io.ktor.server.application.ApplicationCall
 import io.ktor.server.response.respond
 import io.ktor.server.response.respondText
 import io.ktor.websocket.readText
-import java.io.File
-import java.io.IOException
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
-import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.json.Json
-import org.churchpresenter.settings.AtemSettings
-import org.churchpresenter.lowerthird.render.isLottieFile
 import org.churchpresenter.atem.AtemClient
 import org.churchpresenter.atem.AtemConnectionManager
 import org.churchpresenter.atem.AtemKey
+import org.churchpresenter.lowerthird.LowerThirdClip
+import org.churchpresenter.lowerthird.LowerThirdKey
+import org.churchpresenter.lowerthird.LowerThirdSequencer
+import org.churchpresenter.lowerthird.render.LottieRenderCache
+import org.churchpresenter.lowerthird.render.isLottieFile
+import org.churchpresenter.settings.AtemSettings
+import java.io.File
+import java.io.IOException
 
 /**
  * Everything the companion API does with ATEM hardware and the lower-third folder: which files are
@@ -121,7 +121,7 @@ internal class AtemBridge(private val json: Json) {
     /** Shared body of the run/show endpoints. */
     internal suspend fun handleLowerThirdTrigger(
         call: ApplicationCall,
-        autoEnd: Boolean
+        autoEnd: Boolean,
     ) {
         val loaded = loadTriggeredLowerThird(call, call.parameters["name"] ?: "") ?: return
         val file = loaded.file
@@ -137,11 +137,13 @@ internal class AtemBridge(private val json: Json) {
         val mixEffect: Int?
         val keyer: Int?
         if (keyParam == 0) {
-            mixEffect = null; keyer = null
+            mixEffect = null
+            keyer = null
         } else {
             mixEffect = if (useDsk) 0 else (if (meParam != null) meParam - 1 else atem.keyMixEffect)
-            keyer = if (keyParam != null) keyParam - 1
-                else if (useDsk) atem.dskIndex else atem.keyIndex
+            keyer = if (keyParam != null) {
+                keyParam - 1
+            } else if (useDsk) atem.dskIndex else atem.keyIndex
             validateKeyTarget(atem, useDsk, mixEffect, keyer)?.let {
                 call.respond(HttpStatusCode.BadRequest, """{"error":${jsonStr(it)}}""")
                 return
@@ -160,14 +162,15 @@ internal class AtemBridge(private val json: Json) {
                 pauseDurationMs = pauseDurationMs,
             ),
             key = LowerThirdKey(mixEffect = mixEffect, keyer = keyer, useDownstreamKey = useDsk),
-            atem = atem, autoEnd = autoEnd,
+            atem = atem,
+            autoEnd = autoEnd,
         )
         val totalMs = atem.keyPreRollMs + durationMs +
             (if (pause) pauseDurationMs else 0L) + atem.keyPostRollMs
         call.respondText(
             """{"status":"started","name":${jsonStr(file.nameWithoutExtension)},"durationMs":$durationMs,""" +
                 """"totalMs":${if (autoEnd) totalMs else -1},"keyError":${keyError?.let { jsonStr(it) } ?: "null"}}""",
-            ContentType.Application.Json
+            ContentType.Application.Json,
         )
     }
 
@@ -186,8 +189,9 @@ internal class AtemBridge(private val json: Json) {
         val meParam = call.request.queryParameters["me"]?.toIntOrNull()
         val keyParam = call.request.queryParameters["key"]?.toIntOrNull()
         val mixEffect = if (useDsk) 0 else (if (meParam != null) meParam - 1 else atem.keyMixEffect)
-        val keyer = if (keyParam != null) keyParam - 1
-            else if (useDsk) atem.dskIndex else atem.keyIndex
+        val keyer = if (keyParam != null) {
+            keyParam - 1
+        } else if (useDsk) atem.dskIndex else atem.keyIndex
         validateKeyTarget(atem, useDsk, mixEffect, keyer)?.let {
             call.respond(HttpStatusCode.BadRequest, """{"error":${jsonStr(it)}}""")
             return
@@ -200,7 +204,7 @@ internal class AtemBridge(private val json: Json) {
             val target = if (useDsk) """"dsk":${keyer + 1}""" else """"me":${mixEffect + 1},"key":${keyer + 1}"""
             call.respondText(
                 """{"status":"${if (onAir) "on" else "off"}",$target}""",
-                ContentType.Application.Json
+                ContentType.Application.Json,
             )
         } catch (e: CancellationException) {
             throw e

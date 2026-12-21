@@ -1,7 +1,5 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.interaction.rowClick
-import org.churchpresenter.hosanna.composables.interaction.chipClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -20,9 +18,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.text.Text
-import org.churchpresenter.hosanna.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -39,9 +34,24 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.churchpresenter.hosanna.composables.interaction.chipClick
+import org.churchpresenter.hosanna.composables.interaction.rowClick
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.VerticalDivider
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.presenter.BibleLottieStillFrame
+import org.churchpresenter.presenter.backgroundBlurRadius
+import org.churchpresenter.presenter.resolveAboveBand
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.BackgroundConfig
+import org.churchpresenter.settings.BackgroundSettings
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.TvScreenBox
+import org.churchpresenter.sharedui.composables.tvScreenBoxWidthFor
+import org.churchpresenter.sharedui.presenter.BACKGROUND_REFERENCE_WIDTH
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.background_follows_default
 import org.churchpresenter.strings.generated.resources.background_following_default
+import org.churchpresenter.strings.generated.resources.background_follows_default
 import org.churchpresenter.strings.generated.resources.background_scope_default_lower_third_meta
 import org.churchpresenter.strings.generated.resources.background_scope_default_meta
 import org.churchpresenter.strings.generated.resources.background_set_explicitly
@@ -50,18 +60,6 @@ import org.churchpresenter.strings.generated.resources.background_use_default
 import org.churchpresenter.strings.generated.resources.display_lower_third
 import org.churchpresenter.strings.generated.resources.full_screen
 import org.churchpresenter.strings.generated.resources.song_background_sample_line
-import org.churchpresenter.sharedui.presenter.BACKGROUND_REFERENCE_WIDTH
-import org.churchpresenter.presenter.BibleLottieStillFrame
-import org.churchpresenter.presenter.resolveAboveBand
-import org.churchpresenter.presenter.backgroundBlurRadius
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.BackgroundConfig
-import org.churchpresenter.settings.BackgroundSettings
-import org.churchpresenter.settings.utils.Constants
-import org.jetbrains.compose.resources.stringResource
-import java.io.File
-import org.churchpresenter.sharedui.composables.TvScreenBox
-import org.churchpresenter.sharedui.composables.tvScreenBoxWidthFor
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
@@ -71,6 +69,8 @@ import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing24
+import org.jetbrains.compose.resources.stringResource
+import java.io.File
 
 @Composable
 fun BackgroundSettingsTab(
@@ -100,14 +100,14 @@ fun BackgroundSettingsTab(
             selected = scope,
             bandFractionFor = settings::bandFractionFor,
             onSelect = { scope = it },
-            modifier = Modifier.width(SCOPE_RAIL_WIDTH).fillMaxHeight()
+            modifier = Modifier.width(SCOPE_RAIL_WIDTH).fillMaxHeight(),
         )
         VerticalDivider(color = AppTheme.colors.outlineVariant)
         Column(modifier = Modifier.weight(1f).fillMaxHeight()) {
             BackgroundEditorHeader(
                 scope = scope,
                 config = backgrounds.configFor(scope),
-                onConfigChange = onConfigChange
+                onConfigChange = onConfigChange,
             )
             HorizontalDivider(color = AppTheme.colors.outlineVariant)
             Row(modifier = Modifier.fillMaxWidth().weight(1f)) {
@@ -117,14 +117,14 @@ fun BackgroundSettingsTab(
                     onConfigChange = onConfigChange,
                     onSettingsChange = onSettingsChange,
                     bibleLowerThirdsDir = bibleLowerThirdsDir,
-                    modifier = Modifier.width(CONTROLS_WIDTH).fillMaxHeight()
+                    modifier = Modifier.width(CONTROLS_WIDTH).fillMaxHeight(),
                 )
                 VerticalDivider(color = AppTheme.colors.outlineVariant)
                 Column(
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxHeight()
-                        .background(AppTheme.colors.surfaceVariant)
+                        .background(AppTheme.colors.surfaceVariant),
                 ) {
                     PreviewOutputPicker(
                         settings = settings,
@@ -142,7 +142,7 @@ fun BackgroundSettingsTab(
                         coverage = scope.coverage,
                         bandFraction = bandFraction,
                         stageAspect = outputAspect,
-                        modifier = Modifier.fillMaxWidth().weight(1f).padding(spacing12)
+                        modifier = Modifier.fillMaxWidth().weight(1f).padding(spacing12),
                     )
                     HorizontalDivider(color = AppTheme.colors.outlineVariant)
                     QuickBackgroundsRail(settings = settings, onSettingsChange = onSettingsChange)
@@ -164,25 +164,25 @@ private fun BackgroundScopeRail(
     selected: BackgroundScope,
     bandFractionFor: (BackgroundScope) -> Float,
     onSelect: (BackgroundScope) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.background(AppTheme.colors.surfaceContainer)) {
         Box(
             modifier = Modifier.fillMaxWidth().height(SECTION_HEADER_HEIGHT).padding(horizontal = spacing10),
-            contentAlignment = Alignment.CenterStart
+            contentAlignment = Alignment.CenterStart,
         ) {
             PanelCaption(stringResource(Res.string.background_surfaces))
         }
         HorizontalDivider(color = AppTheme.colors.outlineVariant)
         Column(
             modifier = Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(spacing08),
-            verticalArrangement = Arrangement.spacedBy(spacing08)
+            verticalArrangement = Arrangement.spacedBy(spacing08),
         ) {
             BackgroundScopeGroup.entries.forEach { group ->
                 Column(verticalArrangement = Arrangement.spacedBy(spacing02)) {
                     PanelCaption(
                         text = stringResource(backgroundGroupLabel(group)),
-                        modifier = Modifier.padding(start = spacing02, bottom = spacing02)
+                        modifier = Modifier.padding(start = spacing02, bottom = spacing02),
                     )
                     BackgroundScope.entries.filter { it.group == group }.forEach { scope ->
                         BackgroundScopeRow(
@@ -190,7 +190,7 @@ private fun BackgroundScopeRail(
                             backgrounds = backgrounds,
                             selected = scope == selected,
                             bandFraction = bandFractionFor(scope),
-                            onClick = { onSelect(scope) }
+                            onClick = { onSelect(scope) },
                         )
                     }
                 }
@@ -206,25 +206,28 @@ private fun BackgroundScopeRow(
     backgrounds: BackgroundSettings,
     selected: Boolean,
     bandFraction: Float,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clip(AppTheme.shapes.row)
             .background(
-                if (selected) AppTheme.colors.primary.copy(alpha = SELECTED_TINT_ALPHA)
-                else Color.Transparent
+                if (selected) {
+                    AppTheme.colors.primary.copy(alpha = SELECTED_TINT_ALPHA)
+                } else {
+                    Color.Transparent
+                },
             )
             .border(
                 1.dp,
                 if (selected) AppTheme.colors.primary else AppTheme.colors.outlineVariant,
-                AppTheme.shapes.row
+                AppTheme.shapes.row,
             )
             .rowClick(onClick = onClick)
             .padding(horizontal = spacing08, vertical = spacing06),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing08)
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         Box(
             modifier = Modifier
@@ -233,14 +236,14 @@ private fun BackgroundScopeRow(
                 // Black under the fill, so the part of the screen this surface does not paint
                 // reads as unpainted output rather than as the rail showing through.
                 .background(AppTheme.colors.projector)
-                .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.swatch)
+                .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.swatch),
         ) {
             BackgroundCoverageFill(
                 config = backgrounds.resolvedConfigFor(scope),
                 aboveBand = resolveAboveBand(backgrounds, backgrounds.configFor(scope)).fill,
                 coverage = scope.coverage,
                 bandFraction = bandFraction,
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier.fillMaxSize(),
             )
         }
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing01)) {
@@ -250,19 +253,19 @@ private fun BackgroundScopeRow(
                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                color = AppTheme.colors.onSurface
+                color = AppTheme.colors.onSurface,
             )
             Text(
                 text = backgroundScopeMeta(scope, backgrounds),
                 fontSize = AppTheme.typography.overline.fontSize,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                color = AppTheme.colors.onSurfaceVariant
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
         if (backgrounds.isSetExplicitly(scope)) {
             Box(
-                Modifier.size(5.dp).clip(CircleShape).background(AppTheme.colors.tertiary)
+                Modifier.size(5.dp).clip(CircleShape).background(AppTheme.colors.tertiary),
             )
         }
     }
@@ -290,7 +293,7 @@ private fun backgroundScopeMeta(scope: BackgroundScope, backgrounds: BackgroundS
 private fun BackgroundEditorHeader(
     scope: BackgroundScope,
     config: BackgroundConfig,
-    onConfigChange: (BackgroundConfig) -> Unit
+    onConfigChange: (BackgroundConfig) -> Unit,
 ) {
     val inheritType = scope.inheritType
     val inheriting = inheritType != null && config.backgroundType == inheritType
@@ -301,24 +304,26 @@ private fun BackgroundEditorHeader(
             .background(AppTheme.colors.surfaceContainer)
             .padding(horizontal = spacing12),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing10)
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
     ) {
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing01)) {
             Text(
                 text = backgroundScopeTitle(scope),
-                style = AppTheme.typography.subtitle,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.subtitleBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                color = AppTheme.colors.onSurface
+                color = AppTheme.colors.onSurface,
             )
             Text(
-                text = if (inheriting) stringResource(Res.string.background_follows_default)
-                       else stringResource(Res.string.background_set_explicitly),
+                text = if (inheriting) {
+                    stringResource(Res.string.background_follows_default)
+                } else {
+                    stringResource(Res.string.background_set_explicitly)
+                },
                 fontSize = AppTheme.typography.overline.fontSize,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                color = AppTheme.colors.onSurfaceVariant
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
         if (inheritType != null) {
@@ -328,11 +333,11 @@ private fun BackgroundEditorHeader(
                     onConfigChange(
                         config.copy(
                             backgroundType =
-                                if (inheriting) Constants.BACKGROUND_COLOR else inheritType,
-                            gradientEnabled = false
-                        )
+                            if (inheriting) Constants.BACKGROUND_COLOR else inheritType,
+                            gradientEnabled = false,
+                        ),
                     )
-                }
+                },
             )
         }
     }
@@ -346,27 +351,38 @@ private fun InheritToggleButton(inheriting: Boolean, onClick: () -> Unit) {
             .height(27.dp)
             .clip(AppTheme.shapes.control)
             .background(
-                if (inheriting) AppTheme.colors.primary.copy(alpha = SELECTED_TINT_ALPHA)
-                else Color.Transparent
+                if (inheriting) {
+                    AppTheme.colors.primary.copy(alpha = SELECTED_TINT_ALPHA)
+                } else {
+                    Color.Transparent
+                },
             )
             .border(
                 1.dp,
-                if (inheriting) AppTheme.colors.primary
-                else AppTheme.colors.outlineVariant,
-                AppTheme.shapes.control
+                if (inheriting) {
+                    AppTheme.colors.primary
+                } else {
+                    AppTheme.colors.outlineVariant
+                },
+                AppTheme.shapes.control,
             )
             .chipClick(onClick = onClick)
             .padding(horizontal = spacing10),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Text(
-            text = if (inheriting) stringResource(Res.string.background_following_default)
-                   else stringResource(Res.string.background_use_default),
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-            fontWeight = FontWeight.Bold,
+            text = if (inheriting) {
+                stringResource(Res.string.background_following_default)
+            } else {
+                stringResource(Res.string.background_use_default)
+            },
+            style = AppTheme.typography.captionSmallBold,
             maxLines = 1,
-            color = if (inheriting) AppTheme.colors.primary
-                    else AppTheme.colors.onSurfaceVariant
+            color = if (inheriting) {
+                AppTheme.colors.primary
+            } else {
+                AppTheme.colors.onSurfaceVariant
+            },
         )
     }
 }
@@ -388,7 +404,7 @@ private fun BackgroundStagePreview(
     coverage: BackgroundCoverage,
     bandFraction: Float,
     stageAspect: Float,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     BoxWithConstraints(modifier = modifier, contentAlignment = Alignment.Center) {
         // Sized here rather than with an aspect-ratio modifier: the set has to fit the column in
@@ -405,7 +421,7 @@ private fun BackgroundStagePreview(
             modifier = Modifier.width(width),
             screenAspectRatio = stageAspect,
             bezelColor = AppTheme.colors.surfaceContainerHigh,
-            screenColor = AppTheme.colors.projector
+            screenColor = AppTheme.colors.projector,
         ) {
             BackgroundCoverageFill(
                 config = config,
@@ -416,46 +432,55 @@ private fun BackgroundStagePreview(
                 // corners poke past the rounded border, and a blurred one — overscanned 8% the way
                 // the presenter overscans it — spills out over the bezel entirely.
                 modifier = Modifier.fillMaxSize().clip(AppTheme.shapes.tag),
-                blurRadius = backgroundBlurRadius(config.blur, width)
+                blurRadius = backgroundBlurRadius(config.blur, width),
             )
-            if (config.backgroundType != Constants.BACKGROUND_LOTTIE) Text(
-                text = stringResource(Res.string.song_background_sample_line),
-                // Sized off the output's own default rather than a theme style: a line set in
-                // bodyMedium is the dialog's idea of body text, which on a band a tenth of the
-                // screen tall comes out several times the size the output draws it at.
-                fontSize = (
-                    if (coverage == BackgroundCoverage.FULL_SCREEN) SAMPLE_FULL_SCREEN_SIZE
-                    else SAMPLE_LOWER_THIRD_SIZE
-                    ) * stageScale,
-                fontWeight = FontWeight.SemiBold,
-                color = AppTheme.colors.shine,
-                textAlign = TextAlign.Center,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier
-                    // Every lower-third surface puts its text in the band it paints, the default
-                    // lower third included.
-                    .align(
-                        if (coverage == BackgroundCoverage.FULL_SCREEN) Alignment.Center
-                        else Alignment.BottomCenter
-                    )
-                    .padding(horizontal = spacing24, vertical = spacing12)
-            )
+            if (config.backgroundType != Constants.BACKGROUND_LOTTIE) {
+                Text(
+                    text = stringResource(Res.string.song_background_sample_line),
+                    // Sized off the output's own default rather than a theme style: a line set in
+                    // bodyMedium is the dialog's idea of body text, which on a band a tenth of the
+                    // screen tall comes out several times the size the output draws it at.
+                    fontSize = (
+                        if (coverage == BackgroundCoverage.FULL_SCREEN) {
+                            SAMPLE_FULL_SCREEN_SIZE
+                        } else {
+                            SAMPLE_LOWER_THIRD_SIZE
+                        }
+                        ) * stageScale,
+                    fontWeight = FontWeight.SemiBold,
+                    color = AppTheme.colors.shine,
+                    textAlign = TextAlign.Center,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier
+                        // Every lower-third surface puts its text in the band it paints, the default
+                        // lower third included.
+                        .align(
+                            if (coverage == BackgroundCoverage.FULL_SCREEN) {
+                                Alignment.Center
+                            } else {
+                                Alignment.BottomCenter
+                            },
+                        )
+                        .padding(horizontal = spacing24, vertical = spacing12),
+                )
+            }
             Text(
                 text = stringResource(
-                    if (coverage == BackgroundCoverage.FULL_SCREEN) Res.string.full_screen
-                    else Res.string.display_lower_third
+                    if (coverage == BackgroundCoverage.FULL_SCREEN) {
+                        Res.string.full_screen
+                    } else {
+                        Res.string.display_lower_third
+                    },
                 ).uppercase(),
-                fontSize = AppTheme.typography.micro.fontSize,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 0.7.sp,
+                style = AppTheme.typography.microBold,
                 color = AppTheme.colors.shine.copy(alpha = STAGE_BADGE_ALPHA),
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .padding(spacing06)
                     .clip(AppTheme.shapes.swatch)
                     .background(AppTheme.colors.projector.copy(alpha = STAGE_BADGE_SCRIM_ALPHA))
-                    .padding(horizontal = spacing06, vertical = spacing02)
+                    .padding(horizontal = spacing06, vertical = spacing02),
             )
         }
     }
@@ -477,7 +502,7 @@ private fun BackgroundCoverageFill(
     coverage: BackgroundCoverage,
     bandFraction: Float,
     modifier: Modifier = Modifier,
-    blurRadius: Dp = 0.dp
+    blurRadius: Dp = 0.dp,
 ) {
     val bandWeight = when (coverage) {
         BackgroundCoverage.FULL_SCREEN -> 1f
@@ -494,7 +519,7 @@ private fun BackgroundCoverageFill(
                 Modifier
                     .fillMaxWidth()
                     .weight(1f - bandFraction)
-                    .then(if (aboveBand != null) Modifier.background(aboveBand) else Modifier)
+                    .then(if (aboveBand != null) Modifier.background(aboveBand) else Modifier),
             )
         }
         if (bandWeight <= 0f) return@Column
@@ -504,7 +529,7 @@ private fun BackgroundCoverageFill(
                 .weight(bandWeight)
                 // Clipped for the same reason the presenter clips its band: a blurred fill is
                 // overscanned, and without this it spills above the band line.
-                .clipToBounds()
+                .clipToBounds(),
         ) {
             if (config.backgroundType == Constants.BACKGROUND_LOTTIE) {
                 // The template carries its own sample text, so it stands in for the fill and the
@@ -525,7 +550,7 @@ private fun BackgroundCoverageFill(
                         .align(Alignment.TopCenter)
                         .fillMaxWidth()
                         .height(1.dp)
-                        .background(AppTheme.colors.outlineVariant)
+                        .background(AppTheme.colors.outlineVariant),
                 )
             }
         }

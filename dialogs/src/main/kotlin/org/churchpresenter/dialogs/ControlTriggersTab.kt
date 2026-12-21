@@ -1,20 +1,16 @@
 package org.churchpresenter.dialogs
 
-import org.churchpresenter.hosanna.composables.chip.FilterChip
-import org.churchpresenter.hosanna.composables.field.TextField
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -25,6 +21,12 @@ import org.churchpresenter.controlin.ControlMapping
 import org.churchpresenter.controlin.Trigger
 import org.churchpresenter.controlin.TriggerKinds
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.schedule.ActionListEditor
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.control_field_address
@@ -42,12 +44,10 @@ import org.churchpresenter.strings.generated.resources.control_trigger_add
 import org.churchpresenter.strings.generated.resources.control_trigger_save
 import org.churchpresenter.strings.generated.resources.control_triggers_empty
 import org.churchpresenter.strings.generated.resources.delete_saved_string
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
+import org.jetbrains.compose.resources.stringResource
 
 /** The saved triggers: each runs its actions when its note, control change, command or address arrives. */
 @Composable

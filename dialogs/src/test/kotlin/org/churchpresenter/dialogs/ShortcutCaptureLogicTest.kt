@@ -4,10 +4,10 @@ import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
+import org.churchpresenter.app.churchpresenter.utils.keyDown
 import org.churchpresenter.core.models.shortcuts.KeyChord
 import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.sharedui.utils.ShortcutMap
-import org.churchpresenter.app.churchpresenter.utils.keyDown
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -41,7 +41,7 @@ class ShortcutCaptureLogicTest {
     fun `modifiers held with the key are captured too`() {
         assertEquals(
             KeyChord.of(Key.J, ctrl = true, shift = true),
-            capturedChord(keyDown(Key.J, ctrl = true, shift = true))
+            capturedChord(keyDown(Key.J, ctrl = true, shift = true)),
         )
     }
 
@@ -70,7 +70,7 @@ class ShortcutCaptureLogicTest {
 
         assertEquals(
             ShortcutAction.UNDO,
-            ShortcutMap.DEFAULT.conflictFor(chord, ShortcutAction.CLEAR_OUTPUT)
+            ShortcutMap.DEFAULT.conflictFor(chord, ShortcutAction.CLEAR_OUTPUT),
         )
     }
 

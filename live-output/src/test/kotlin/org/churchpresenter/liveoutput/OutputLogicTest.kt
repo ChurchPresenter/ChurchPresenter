@@ -1,13 +1,13 @@
 package org.churchpresenter.liveoutput
 
 import org.churchpresenter.settings.BackgroundLook
-import org.churchpresenter.settings.OutputLook
 import org.churchpresenter.settings.BibleSettings
-import org.churchpresenter.settings.SongSettings
+import org.churchpresenter.settings.OutputLook
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.ScreenAssignment
-import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.models.Presenting
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -41,7 +41,8 @@ class OutputLogicTest {
     fun `with both off the transition still has a floor`() {
         // Below this a fade reads as a flicker rather than a transition.
         val duration = modeCrossfadeDuration(
-            BibleSettings(crossfade = false), SongSettings(crossfade = false),
+            BibleSettings(crossfade = false),
+            SongSettings(crossfade = false),
         )
         assertEquals(MIN_TRANSITION_MS, duration)
     }
@@ -188,15 +189,19 @@ class OutputLogicTest {
     fun `switching between two pieces of content crossfades`() {
         assertTrue(
             isScreenCrossfadeActive(
-                BibleSettings(crossfade = true), SongSettings(crossfade = false),
-                Presenting.LYRICS, Presenting.BIBLE,
-            )
+                BibleSettings(crossfade = true),
+                SongSettings(crossfade = false),
+                Presenting.LYRICS,
+                Presenting.BIBLE,
+            ),
         )
         assertTrue(
             isScreenCrossfadeActive(
-                BibleSettings(crossfade = false), SongSettings(crossfade = true),
-                Presenting.LYRICS, Presenting.BIBLE,
-            )
+                BibleSettings(crossfade = false),
+                SongSettings(crossfade = true),
+                Presenting.LYRICS,
+                Presenting.BIBLE,
+            ),
         )
     }
 
@@ -211,7 +216,7 @@ class OutputLogicTest {
     @Test
     fun `crossfade switched off everywhere cuts`() {
         assertFalse(
-            isScreenCrossfadeActive(BibleSettings(), SongSettings(), Presenting.LYRICS, Presenting.BIBLE)
+            isScreenCrossfadeActive(BibleSettings(), SongSettings(), Presenting.LYRICS, Presenting.BIBLE),
         )
     }
 
@@ -240,7 +245,8 @@ class OutputLogicTest {
     @Test
     fun `a key output on SDI needs a device actually chosen`() {
         val chosen = ScreenAssignment(
-            keyTargetType = Constants.TARGET_TYPE_DECKLINK, keyTargetDisplay = 0,
+            keyTargetType = Constants.TARGET_TYPE_DECKLINK,
+            keyTargetDisplay = 0,
         )
         assertTrue(hasDeckLinkKeyOutput(chosen))
     }

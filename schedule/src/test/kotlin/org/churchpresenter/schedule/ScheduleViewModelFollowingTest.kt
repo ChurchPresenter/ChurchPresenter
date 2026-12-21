@@ -146,10 +146,12 @@ class ScheduleViewModelFollowingTest {
     @Test
     fun `in-place edits while following are refused`() {
         val vm = newViewModel()
-        vm.followRemoteSchedule(listOf(
-            ScheduleItem.LabelItem("l1", "Offering", "#FFF", "#000"),
-            ScheduleItem.WebsiteItem("w1", "https://example.org", "https://example.org")
-        ))
+        vm.followRemoteSchedule(
+            listOf(
+                ScheduleItem.LabelItem("l1", "Offering", "#FFF", "#000"),
+                ScheduleItem.WebsiteItem("w1", "https://example.org", "https://example.org"),
+            ),
+        )
 
         vm.updateLabel("l1", "Communion", "#000000", "#FFEB3B")
         vm.updateWebsiteTitle("https://example.org", "Example Domain")
@@ -193,7 +195,7 @@ class ScheduleViewModelFollowingTest {
         assertEquals(
             listOf("Remote", "Local"),
             vm.scheduleItems.map { (it as ScheduleItem.SongItem).title },
-            "a dropped link must leave the operator with what was on screen, not an empty list"
+            "a dropped link must leave the operator with what was on screen, not an empty list",
         )
     }
 

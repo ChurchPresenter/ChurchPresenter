@@ -57,8 +57,10 @@ class SttPayloadTest {
 
     @Test fun `real ids are read`() {
         val u = assertNotNull(
-            payload("""{"segment_id":"42","session_id":"S14","speech_type":"Speaking",
-                        "in_progress":{"text":"for god so loved"}}""")
+            payload(
+                """{"segment_id":"42","session_id":"S14","speech_type":"Speaking",
+                        "in_progress":{"text":"for god so loved"}}""",
+            ),
         )
         assertEquals("42", u.segmentId)
         assertEquals("S14", u.sessionId)
@@ -72,7 +74,7 @@ class SttPayloadTest {
 
     @Test fun `the newest segment supplies the id`() {
         val u = assertNotNull(
-            payload("""{"segments":[{"text":"a","segment_id":"1"},{"text":"b","segment_id":"2"}]}""")
+            payload("""{"segments":[{"text":"a","segment_id":"1"},{"text":"b","segment_id":"2"}]}"""),
         )
         assertEquals("2", u.segmentId)
     }
@@ -94,7 +96,7 @@ class SttPayloadTest {
 
     @Test fun `a newest segment with no id or start falls back to the payload's own`() {
         val u = assertNotNull(
-            payload("""{"segments":[{"text":"for god so loved"}],"segment_id":"top","start":2.5}""")
+            payload("""{"segments":[{"text":"for god so loved"}],"segment_id":"top","start":2.5}"""),
         )
         assertEquals("top", u.segmentId)
         assertEquals(2.5, u.startTime)

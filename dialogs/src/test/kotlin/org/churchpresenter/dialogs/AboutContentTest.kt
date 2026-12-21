@@ -163,14 +163,14 @@ class AboutContentTest {
             filters: List<FileNameExtensionFilter>,
             title: String,
             selectDirectory: Boolean,
-            multiple: Boolean
+            multiple: Boolean,
         ): List<NioPath>? = picked?.let { listOf(Path(it)) }
 
         override suspend fun saveImpl(
             location: NioPath,
             suggestedName: String,
             filters: List<FileNameExtensionFilter>,
-            title: String
+            title: String,
         ): NioPath? {
             asked = true
             return picked?.let { Path(it) }

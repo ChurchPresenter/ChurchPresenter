@@ -10,16 +10,14 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.theme.DefaultAppShapes
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing06
@@ -27,6 +25,7 @@ import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.DefaultAppShapes
 
 /** The corner radius every System settings card is drawn with. */
 private val SettingsCardShape = DefaultAppShapes.panel
@@ -53,7 +52,7 @@ fun SettingsCard(
             .fillMaxWidth()
             .clip(SettingsCardShape)
             .background(AppTheme.colors.surfaceContainer)
-            .border(1.dp, AppTheme.colors.outlineVariant, SettingsCardShape)
+            .border(1.dp, AppTheme.colors.outlineVariant, SettingsCardShape),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(
@@ -65,8 +64,7 @@ fun SettingsCard(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = title,
-                    style = AppTheme.typography.subtitle,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.subtitleBold,
                     color = AppTheme.colors.onSurface,
                 )
                 if (subtitle != null) {
@@ -96,8 +94,7 @@ fun SettingsCard(
 fun SettingsCardBadge(text: String, container: Color, content: Color) {
     Text(
         text = text,
-        style = AppTheme.typography.captionSmall,
-        fontWeight = FontWeight.SemiBold,
+        style = AppTheme.typography.captionSmallSemiBold,
         color = content,
         modifier = Modifier
             .clip(CircleShape)

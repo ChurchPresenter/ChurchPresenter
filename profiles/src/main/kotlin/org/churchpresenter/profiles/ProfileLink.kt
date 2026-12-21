@@ -117,5 +117,8 @@ internal fun CustomizePane.section(): ProfileSection = when (this) {
 
 /** The page that edits [this] section. */
 internal fun ProfileSection.page(): ProfilePage =
-    if (this == ProfileSection.CONTENT) ProfilePage.Content
-    else ProfilePage.Appearance(CustomizePane.entries.first { it.section() == this })
+    if (this == ProfileSection.CONTENT) {
+        ProfilePage.Content
+    } else {
+        ProfilePage.Appearance(CustomizePane.entries.first { it.section() == this })
+    }

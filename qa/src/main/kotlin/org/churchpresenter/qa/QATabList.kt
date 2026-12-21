@@ -1,81 +1,81 @@
 package org.churchpresenter.qa
 
-import org.churchpresenter.hosanna.composables.model.MenuEntry
-import org.churchpresenter.hosanna.composables.field.Dropdown
-import org.churchpresenter.strings.generated.resources.qa_join_hide
-import org.churchpresenter.strings.generated.resources.qa_join_show
-import org.churchpresenter.strings.generated.resources.qa_waiting_body
-import org.churchpresenter.strings.generated.resources.qa_waiting_title
-import org.churchpresenter.strings.generated.resources.qa_empty_resume_last
-import org.churchpresenter.strings.generated.resources.qa_empty_start
-import org.churchpresenter.strings.generated.resources.qa_empty_body
-import org.churchpresenter.strings.generated.resources.qa_empty_title
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.icons.generated.resources.ic_layer_qr
-import org.churchpresenter.icons.generated.resources.ic_refresh
-import org.churchpresenter.icons.generated.resources.ic_play
-import org.churchpresenter.icons.generated.resources.ic_chat_bubble
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
-import org.churchpresenter.sharedui.composables.EmptyStateSecondaryButton
-import org.churchpresenter.sharedui.composables.EmptyStateContent
-import org.churchpresenter.sharedui.composables.EmptyStateButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.items
-import org.churchpresenter.hosanna.composables.surface.AlertDialog
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.churchpresenter.sharedui.filechooser.FileChooser
+import org.churchpresenter.core.models.qa.Question
 import org.churchpresenter.diagnostics.CrashReporter
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_chat_bubble
+import org.churchpresenter.icons.generated.resources.ic_delete
+import org.churchpresenter.icons.generated.resources.ic_layer_qr
+import org.churchpresenter.icons.generated.resources.ic_play
+import org.churchpresenter.icons.generated.resources.ic_refresh
+import org.churchpresenter.sharedui.composables.EmptyStateButton
+import org.churchpresenter.sharedui.composables.EmptyStateContent
+import org.churchpresenter.sharedui.composables.EmptyStateSecondaryButton
+import org.churchpresenter.sharedui.composables.rowPad
+import org.churchpresenter.sharedui.filechooser.FileChooser
+import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.cancel
+import org.churchpresenter.strings.generated.resources.qa_clear
+import org.churchpresenter.strings.generated.resources.qa_clear_all_confirm_message
 import org.churchpresenter.strings.generated.resources.qa_clear_all_questions
 import org.churchpresenter.strings.generated.resources.qa_delete_all_history
 import org.churchpresenter.strings.generated.resources.qa_delete_session
-import org.churchpresenter.strings.generated.resources.qa_resume_session
-import org.churchpresenter.strings.generated.resources.qa_session_label
+import org.churchpresenter.strings.generated.resources.qa_empty_body
+import org.churchpresenter.strings.generated.resources.qa_empty_resume_last
+import org.churchpresenter.strings.generated.resources.qa_empty_start
+import org.churchpresenter.strings.generated.resources.qa_empty_title
+import org.churchpresenter.strings.generated.resources.qa_export_clear
 import org.churchpresenter.strings.generated.resources.qa_export_to_file
 import org.churchpresenter.strings.generated.resources.qa_import_from_file
+import org.churchpresenter.strings.generated.resources.qa_join_hide
+import org.churchpresenter.strings.generated.resources.qa_join_show
 import org.churchpresenter.strings.generated.resources.qa_no_approved
 import org.churchpresenter.strings.generated.resources.qa_no_denied
 import org.churchpresenter.strings.generated.resources.qa_no_finished
 import org.churchpresenter.strings.generated.resources.qa_no_history
+import org.churchpresenter.strings.generated.resources.qa_resume_session
+import org.churchpresenter.strings.generated.resources.qa_session_label
 import org.churchpresenter.strings.generated.resources.qa_start_session_hint
+import org.churchpresenter.strings.generated.resources.qa_waiting_body
+import org.churchpresenter.strings.generated.resources.qa_waiting_title
 import org.churchpresenter.strings.generated.resources.save
-import org.churchpresenter.strings.generated.resources.qa_clear
-import org.churchpresenter.strings.generated.resources.qa_clear_all_confirm_message
-import org.churchpresenter.strings.generated.resources.qa_export_clear
-import org.churchpresenter.core.models.qa.Question
-import org.churchpresenter.sharedui.models.Presenting
-import org.jetbrains.compose.resources.stringResource
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
-import java.io.IOException
-import javax.swing.filechooser.FileNameExtensionFilter
-import org.churchpresenter.sharedui.composables.rowPad
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.jetbrains.compose.resources.painterResource
-import org.churchpresenter.icons.generated.resources.ic_delete
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing16
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import java.io.IOException
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import javax.swing.filechooser.FileNameExtensionFilter
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /** What an empty list says, which depends on the filter and on whether a session is running. */
 @Composable
@@ -95,7 +95,7 @@ internal fun QATabScope.EmptyNotice() {
                     else -> ""
                 },
                 style = AppTheme.typography.reading,
-                color = AppTheme.colors.onSurfaceVariant
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
     }
@@ -154,7 +154,7 @@ internal fun QATabScope.HistoryActions(session: QASession) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing08),
         horizontalArrangement = Arrangement.spacedBy(spacing08),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Dropdown(
             entries = options.map { MenuEntry.Item(key = it.first, label = it.second) },
@@ -207,7 +207,7 @@ private fun QATabScope.exportQuestions(toExport: List<Question>) {
             location = null,
             suggestedName = "questions.txt",
             filters = listOf(FileNameExtensionFilter("Text files", "txt")),
-            title = strExportTitle
+            title = strExportTitle,
         ) ?: return@launch
         val export = toExport.joinToString("\n") { q ->
             val status = q.status.name.lowercase().replaceFirstChar { it.uppercase() }
@@ -229,7 +229,7 @@ private fun QATabScope.importQuestions() {
             path = null,
             filters = listOf(FileNameExtensionFilter("Text files", "txt")),
             title = strImportTitle,
-            selectDirectory = false
+            selectDirectory = false,
         ) ?: return@launch
         val lines = try {
             withContext(Dispatchers.IO) { path.toFile().readLines() }
@@ -306,7 +306,7 @@ internal fun QATabScope.QuestionList(filteredQuestions: List<Question>) {
                 onDelete = {
                     qaManager.deleteQuestion(question.id)
                     takeDownIfDisplayed()
-                }
+                },
             )
         }
     }
@@ -339,46 +339,47 @@ internal fun QATabScope.ClearAllDialog() {
                     text = stringResource(Res.string.qa_export_clear),
                     hierarchy = ButtonHierarchy.Tertiary,
                     onClick = {
-                    // Close the confirm dialog before the save dialog opens and snapshot
-                    // the questions so a concurrent clear cannot empty the export
-                    showClearConfirm = false
-                    val toExport = questions.toList()
-                    coroutineScope.launch {
-                        val path = FileChooser.platformInstance.save(
-                            location = null,
-                            suggestedName = "questions.txt",
-                            filters = listOf(FileNameExtensionFilter("Text files", "txt")),
-                            title = strExportTitle
-                        )
-                        // Cancelling the save dialog aborts the clear — never delete unexported questions
-                        if (path != null) {
-                            try {
-                                withContext(Dispatchers.IO) {
-                                    path.toFile().writeText(
-                                        toExport.joinToString("\n") { q ->
-                                            val time = SimpleDateFormat("HH:mm", Locale.getDefault())
-                                                .format(Date(q.timestamp))
-                                            "[$time] [${q.status}] ${encodeQuestionLine(q.text)}"
-                                        }
-                                    )
+                        // Close the confirm dialog before the save dialog opens and snapshot
+                        // the questions so a concurrent clear cannot empty the export
+                        showClearConfirm = false
+                        val toExport = questions.toList()
+                        coroutineScope.launch {
+                            val path = FileChooser.platformInstance.save(
+                                location = null,
+                                suggestedName = "questions.txt",
+                                filters = listOf(FileNameExtensionFilter("Text files", "txt")),
+                                title = strExportTitle,
+                            )
+                            // Cancelling the save dialog aborts the clear — never delete unexported questions
+                            if (path != null) {
+                                try {
+                                    withContext(Dispatchers.IO) {
+                                        path.toFile().writeText(
+                                            toExport.joinToString("\n") { q ->
+                                                val time = SimpleDateFormat("HH:mm", Locale.getDefault())
+                                                    .format(Date(q.timestamp))
+                                                "[$time] [${q.status}] ${encodeQuestionLine(q.text)}"
+                                            },
+                                        )
+                                    }
+                                } catch (e: IOException) {
+                                    CrashReporter.reportException(e, context = "QATab.exportAndClear")
+                                    return@launch
                                 }
-                            } catch (e: IOException) {
-                                CrashReporter.reportException(e, context = "QATab.exportAndClear")
-                                return@launch
+                                qaManager.clearAll()
+                                output.setDisplayedQuestion(null)
+                                output.setShowQRCodeOnDisplay(false)
+                                presenting(Presenting.NONE)
                             }
-                            qaManager.clearAll()
-                            output.setDisplayedQuestion(null)
-                            output.setShowQRCodeOnDisplay(false)
-                            presenting(Presenting.NONE)
                         }
-                    }
-                })
+                    },
+                )
                 StandardButton(
                     text = stringResource(Res.string.cancel),
                     onClick = { showClearConfirm = false },
                     hierarchy = ButtonHierarchy.Tertiary,
                 )
             }
-        }
+        },
     )
 }

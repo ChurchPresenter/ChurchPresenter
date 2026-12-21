@@ -1,15 +1,16 @@
 package org.churchpresenter.liveoutput
 
-import org.churchpresenter.core.models.output.BrowserSourceFrame
-import org.churchpresenter.core.models.output.FrameRect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.ImageComposeScene
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.CoroutineScope
+import org.churchpresenter.core.models.output.BrowserSourceFrame
+import org.churchpresenter.core.models.output.FrameRect
+import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.utils.UsageEvent
 import org.churchpresenter.sharedui.utils.UsageEventStore
 import org.churchpresenter.sharedui.utils.UsageEvents
@@ -17,7 +18,6 @@ import java.awt.image.BufferedImage
 import java.io.ByteArrayOutputStream
 import javax.imageio.ImageIO
 import javax.imageio.stream.MemoryCacheImageOutputStream
-import org.churchpresenter.sharedui.models.Presenting
 
 private const val ALPHA_SHIFT = 24
 private const val OPAQUE_ALPHA = 0xFF
@@ -249,7 +249,7 @@ class BrowserSourceVideoRenderer(
             return out.toByteArray()
         }
 
-        /** Same formula as the real output windows (main.kt): fades only when a crossfade is enabled. */
+        /** Same formula as the real output windows (Main.kt): fades only when a crossfade is enabled. */
         internal fun crossfadeDurationMs(
             bibleCrossfadeEnabled: Boolean,
             bibleTransitionDurationMs: Int,
@@ -257,7 +257,7 @@ class BrowserSourceVideoRenderer(
             songTransitionDurationMs: Int,
         ): Int = maxOf(
             if (bibleCrossfadeEnabled) bibleTransitionDurationMs else 0,
-            if (songCrossfadeEnabled) songTransitionDurationMs else 0
+            if (songCrossfadeEnabled) songTransitionDurationMs else 0,
         ).coerceAtLeast(MIN_CROSSFADE_MS)
 
         /** Fades only when a crossfade is enabled AND neither the outgoing nor incoming mode is NONE. */
@@ -296,7 +296,7 @@ class BrowserSourceVideoRenderer(
     val frames = MutableSharedFlow<BrowserSourceFrame>(
         replay = 1,
         extraBufferCapacity = 1,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /**

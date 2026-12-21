@@ -7,11 +7,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.churchpresenter.lottiegen.lottie.LottieTextShaping
+import org.churchpresenter.lowerthird.render.LottieRenderCache
 import org.churchpresenter.presenter.BandOutgoing
 import org.churchpresenter.presenter.BibleBandClock
 import org.churchpresenter.presenter.BibleBandPhase
-import org.churchpresenter.lottiegen.lottie.LottieTextShaping
-import org.churchpresenter.lowerthird.render.LottieRenderCache
 import org.churchpresenter.settings.AtemSettings
 import org.churchpresenter.sharedui.models.Presenting
 import java.io.IOException
@@ -45,13 +45,13 @@ interface LiveLowerThird {
 
     /**
      * Pre-rendered playback: once the `LottieRenderCache` entry for the current content is ready, a
-     * `LottieFrameStream` serves decoded frames here and [lottieFrameCount] turns non-null — main.kt's
+     * `LottieFrameStream` serves decoded frames here and [lottieFrameCount] turns non-null — Main.kt's
      * playback clock then switches from [lottieProgress] to frame indices.
      */
     val lottieFrame: State<LottieFrame?>
     val lottieFrameCount: State<Int?>
 
-    /** The frame rate the current cache entry was rendered at; main.kt's playback loop paces off it. */
+    /** The frame rate the current cache entry was rendered at; Main.kt's playback loop paces off it. */
     val lottiePrerenderFps: State<Int>
     val lottieCurrentFrameIndex: State<Int>
     val lottieJsonContent: State<String>
@@ -74,7 +74,7 @@ interface LiveLowerThird {
     fun setBandSongLineIndex(index: Int)
     fun setBandOutgoing(outgoing: BandOutgoing)
 
-    /** The ATEM's settings, kept current by main.kt, so pre-renders and ATEM uploads share a size. */
+    /** The ATEM's settings, kept current by Main.kt, so pre-renders and ATEM uploads share a size. */
     fun setAtemRenderSettings(atem: AtemSettings?)
     fun setLottieCurrentFrameIndex(index: Int)
     fun setLottieProgress(progress: Float)
@@ -222,7 +222,7 @@ internal class LiveLowerThirdState(private val context: PresenterContext) : Live
             }
             if (!openUnlessBlank(stream, cached, variant)) return
             withContext(Dispatchers.Main) {
-                // Do NOT reset _lottieCurrentFrameIndex here — main.kt's playback loop
+                // Do NOT reset _lottieCurrentFrameIndex here — Main.kt's playback loop
                 // may already be partway through this play (it switches to raw frames
                 // the instant they're ready, not just at play start) and derives the
                 // correct index from real elapsed time on its very next tick. Resetting

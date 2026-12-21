@@ -1,65 +1,69 @@
 package org.churchpresenter.canvas
 
-import androidx.compose.ui.Alignment
+import androidx.compose.foundation.VerticalScrollbar
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.rememberScrollbarAdapter
-import androidx.compose.foundation.VerticalScrollbar
-import androidx.compose.ui.platform.testTag
-import org.churchpresenter.core.models.scene.SourceTransform
-import org.churchpresenter.sharedui.composables.SegmentedButton
-import org.churchpresenter.sharedui.composables.SegmentedButtonItem
-import org.churchpresenter.strings.generated.resources.canvas_layout_landscape_short
-import org.churchpresenter.strings.generated.resources.canvas_layout_portrait_short
-import org.churchpresenter.strings.generated.resources.canvas_layout_reset
-import org.churchpresenter.strings.generated.resources.canvas_fill_canvas
-import org.churchpresenter.strings.generated.resources.canvas_crop_position
-import org.churchpresenter.strings.generated.resources.canvas_crop_horizontal
-import org.churchpresenter.strings.generated.resources.canvas_crop_vertical
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.canvas_opacity
-import org.churchpresenter.strings.generated.resources.canvas_source_name
-import org.churchpresenter.strings.generated.resources.canvas_rotation
-import org.churchpresenter.strings.generated.resources.canvas_properties
-import org.churchpresenter.strings.generated.resources.canvas_transform
-import org.churchpresenter.strings.generated.resources.canvas_transform_x
-import org.churchpresenter.strings.generated.resources.canvas_transform_y
-import org.churchpresenter.strings.generated.resources.canvas_transform_w
-import org.churchpresenter.strings.generated.resources.canvas_transform_h
-import org.churchpresenter.sharedui.filechooser.FileChooser
-import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.core.models.scene.SceneSource
-import org.churchpresenter.sharedui.composables.PropertyTextField
-import org.churchpresenter.sharedui.composables.updateName
-import org.churchpresenter.sharedui.composables.updateTransform
+import org.churchpresenter.core.models.scene.SourceTransform
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.sharedui.composables.PropertyTextField
+import org.churchpresenter.sharedui.composables.SegmentedButton
+import org.churchpresenter.sharedui.composables.SegmentedButtonItem
+import org.churchpresenter.sharedui.composables.updateName
+import org.churchpresenter.sharedui.composables.updateTransform
+import org.churchpresenter.sharedui.filechooser.FileChooser
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.canvas_crop_horizontal
+import org.churchpresenter.strings.generated.resources.canvas_crop_position
+import org.churchpresenter.strings.generated.resources.canvas_crop_vertical
+import org.churchpresenter.strings.generated.resources.canvas_fill_canvas
+import org.churchpresenter.strings.generated.resources.canvas_layout_landscape_short
+import org.churchpresenter.strings.generated.resources.canvas_layout_portrait_short
+import org.churchpresenter.strings.generated.resources.canvas_layout_reset
+import org.churchpresenter.strings.generated.resources.canvas_opacity
+import org.churchpresenter.strings.generated.resources.canvas_properties
+import org.churchpresenter.strings.generated.resources.canvas_rotation
+import org.churchpresenter.strings.generated.resources.canvas_source_name
+import org.churchpresenter.strings.generated.resources.canvas_transform
+import org.churchpresenter.strings.generated.resources.canvas_transform_h
+import org.churchpresenter.strings.generated.resources.canvas_transform_w
+import org.churchpresenter.strings.generated.resources.canvas_transform_x
+import org.churchpresenter.strings.generated.resources.canvas_transform_y
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
+import org.jetbrains.compose.resources.stringResource
 
 private const val MIN_SOURCE_SIZE = 0.01f
+
+/** The largest a source is typed, in pixels: a 4K screen. */
+private const val MAX_SOURCE_WIDTH_PX = 3840
+private const val MAX_SOURCE_HEIGHT_PX = 2160
 private val SCROLLBAR_GUTTER = 14.dp
 internal const val DEFAULT_CANVAS_WIDTH = 1920
 internal const val DEFAULT_CANVAS_HEIGHT = 1080
@@ -77,7 +81,7 @@ fun SourcePropertiesPanel(
     layouts: SourceLayouts? = null,
     /** The scene's main canvas, in pixels: the box is shown in its pixels, turned for the second layout. */
     canvasSize: IntSize = IntSize(DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT),
-    onSourceUpdate: (SceneSource) -> Unit
+    onSourceUpdate: (SceneSource) -> Unit,
 ) = Box(modifier) {
     val scroll = rememberScrollState()
     Column(
@@ -86,12 +90,12 @@ fun SourcePropertiesPanel(
             .verticalScroll(scroll)
             // Room on the right for the scrollbar, so it never sits over a field.
             .padding(start = spacing08, top = spacing08, bottom = spacing08, end = SCROLLBAR_GUTTER),
-        verticalArrangement = Arrangement.spacedBy(spacing06)
+        verticalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         Text(
             text = stringResource(Res.string.canvas_properties),
             style = AppTheme.typography.subtitle,
-            color = AppTheme.colors.onSurface
+            color = AppTheme.colors.onSurface,
         )
 
         PropertyTextField(stringResource(Res.string.canvas_source_name), source.name) { newName ->
@@ -166,8 +170,8 @@ private fun TransformSection(
 ) {
     Text(
         stringResource(Res.string.canvas_transform),
-        style = AppTheme.typography.captionStrong,
-        color = AppTheme.colors.onSurfaceVariant
+        style = AppTheme.typography.captionSemiBold,
+        color = AppTheme.colors.onSurfaceVariant,
     )
     // The second layout, when that is the one being edited.
     val second = layouts?.takeIf { it.editingAlternate }
@@ -190,29 +194,43 @@ private fun TransformSection(
         }
     }
     Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
-        PropertyPixelField(stringResource(Res.string.canvas_transform_w), t.width, wide, Modifier.weight(1f)) { v ->
-            set(t.copy(width = v.coerceAtLeast(MIN_SOURCE_SIZE)))
+        PropertyPixelField(
+            label = stringResource(Res.string.canvas_transform_w),
+            fraction = t.width,
+            pixels = wide,
+            modifier = Modifier.weight(1f),
+            maxPixels = MAX_SOURCE_WIDTH_PX,
+        ) { v ->
+            set(t.copy(width = v.coerceIn(MIN_SOURCE_SIZE, MAX_SOURCE_WIDTH_PX.toFloat() / wide)))
         }
-        PropertyPixelField(stringResource(Res.string.canvas_transform_h), t.height, tall, Modifier.weight(1f)) { v ->
-            set(t.copy(height = v.coerceAtLeast(MIN_SOURCE_SIZE)))
+        PropertyPixelField(
+            label = stringResource(Res.string.canvas_transform_h),
+            fraction = t.height,
+            pixels = tall,
+            modifier = Modifier.weight(1f),
+            maxPixels = MAX_SOURCE_HEIGHT_PX,
+        ) { v ->
+            set(t.copy(height = v.coerceIn(MIN_SOURCE_SIZE, MAX_SOURCE_HEIGHT_PX.toFloat() / tall)))
         }
     }
     // With two layouts each canvas is set up on its own, so the box can be fitted to the one being
     // edited -- or, in the second, put back where it starts.
-    if (layouts != null) Row(horizontalArrangement = Arrangement.spacedBy(spacing06)) {
-        StandardButton(
-            text = stringResource(Res.string.canvas_fill_canvas),
-            onClick = { set(t.copy(x = 0f, y = 0f, width = 1f, height = 1f)) },
-            modifier = Modifier.testTag(FILL_CANVAS_TAG),
-            hierarchy = ButtonHierarchy.Tertiary,
-        )
-        if (alternate && layouts.movedInAlternate) {
+    if (layouts != null) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing06)) {
             StandardButton(
-                text = stringResource(Res.string.canvas_layout_reset),
-                onClick = layouts.actions.onResetAlternate,
-                modifier = Modifier.testTag(RESET_LAYOUT_TAG),
+                text = stringResource(Res.string.canvas_fill_canvas),
+                onClick = { set(t.copy(x = 0f, y = 0f, width = 1f, height = 1f)) },
+                modifier = Modifier.testTag(FILL_CANVAS_TAG),
                 hierarchy = ButtonHierarchy.Tertiary,
             )
+            if (alternate && layouts.movedInAlternate) {
+                StandardButton(
+                    text = stringResource(Res.string.canvas_layout_reset),
+                    onClick = layouts.actions.onResetAlternate,
+                    modifier = Modifier.testTag(RESET_LAYOUT_TAG),
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
+            }
         }
     }
 
@@ -221,7 +239,7 @@ private fun TransformSection(
         t.rotation,
         -MAX_ROTATION_DEGREES,
         MAX_ROTATION_DEGREES,
-        "°"
+        "°",
     ) { v ->
         set(t.copy(rotation = v))
     }
@@ -266,7 +284,7 @@ private fun CropPosition(t: SourceTransform, set: (SourceTransform) -> Unit) {
     Text(
         stringResource(Res.string.canvas_crop_position),
         style = AppTheme.typography.captionSmall,
-        color = AppTheme.colors.onSurfaceVariant
+        color = AppTheme.colors.onSurfaceVariant,
     )
     PropertySlider(stringResource(Res.string.canvas_crop_horizontal), t.cropX, 0f, 1f) { v -> set(t.copy(cropX = v)) }
     PropertySlider(stringResource(Res.string.canvas_crop_vertical), t.cropY, 0f, 1f) { v -> set(t.copy(cropY = v)) }

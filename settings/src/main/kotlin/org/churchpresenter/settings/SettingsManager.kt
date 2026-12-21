@@ -1,13 +1,13 @@
 package org.churchpresenter.settings
 
-import java.io.File
-import java.util.concurrent.ConcurrentHashMap
 import kotlinx.serialization.decodeFromString
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.JsonObject
 import org.churchpresenter.core.models.io.LatestWriteQueue
 import org.churchpresenter.settings.AppSettings.Companion.CURRENT_SETTINGS_VERSION
 import org.churchpresenter.settings.utils.AppDataDir
-import kotlinx.serialization.encodeToString
-import kotlinx.serialization.json.JsonObject
+import java.io.File
+import java.util.concurrent.ConcurrentHashMap
 
 private const val VERSION_HIDDEN_TABS = 5
 

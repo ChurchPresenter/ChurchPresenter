@@ -1,18 +1,19 @@
 package org.churchpresenter.app.churchpresenter.remote
 
-import org.churchpresenter.server.CompanionServer
-import org.churchpresenter.server.InstanceLinkStatus
-import org.churchpresenter.server.LiveStateDto
-import org.churchpresenter.server.updateAtemConfig
-import org.churchpresenter.server.updatePictures
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeoutOrNull
 import org.churchpresenter.app.churchpresenter.TestSingletons
+import org.churchpresenter.app.churchpresenter.testPort
+import org.churchpresenter.liveoutput.PresenterManager
+import org.churchpresenter.server.CompanionServer
+import org.churchpresenter.server.InstanceLinkStatus
+import org.churchpresenter.server.InstanceLinkViewModel
+import org.churchpresenter.server.LiveStateDto
+import org.churchpresenter.server.updateAtemConfig
+import org.churchpresenter.server.updatePictures
 import org.churchpresenter.settings.AtemSettings
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.server.InstanceLinkViewModel
-import org.churchpresenter.liveoutput.PresenterManager
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
@@ -21,7 +22,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.churchpresenter.app.churchpresenter.testPort
 
 /**
  * The two [applyRemoteLiveState] branches [ApplyRemoteLiveStateTest] deliberately leaves out:
@@ -106,11 +106,13 @@ class ApplyRemoteLiveStateRemoteFetchTest {
             imageFiles = listOf(imageFile),
         )
 
-        val presenter = apply(LiveStateDto(
-            contentType = "PICTURES",
-            pictureFolderId = "apply-remote-fetch-1",
-            pictureIndex = 0,
-        ))
+        val presenter = apply(
+            LiveStateDto(
+                contentType = "PICTURES",
+                pictureFolderId = "apply-remote-fetch-1",
+                pictureIndex = 0,
+            ),
+        )
 
         val cachedPath = presenter.selectedImagePath.value
         assertTrue(cachedPath != null && File(cachedPath).exists(), "expected a real cache file, got $cachedPath")
@@ -130,11 +132,13 @@ class ApplyRemoteLiveStateRemoteFetchTest {
             imageFiles = listOf(imageFile),
         )
 
-        val first = apply(LiveStateDto(
-            contentType = "PICTURES",
-            pictureFolderId = "apply-remote-fetch-2",
-            pictureIndex = 0,
-        ))
+        val first = apply(
+            LiveStateDto(
+                contentType = "PICTURES",
+                pictureFolderId = "apply-remote-fetch-2",
+                pictureIndex = 0,
+            ),
+        )
         val firstPath = first.selectedImagePath.value
 
         // Delete the folder server-side — if the second apply re-fetched, it would now fail.
@@ -144,11 +148,13 @@ class ApplyRemoteLiveStateRemoteFetchTest {
             folderPath = dir.absolutePath,
             imageFiles = emptyList(),
         )
-        val second = apply(LiveStateDto(
-            contentType = "PICTURES",
-            pictureFolderId = "apply-remote-fetch-2",
-            pictureIndex = 0,
-        ))
+        val second = apply(
+            LiveStateDto(
+                contentType = "PICTURES",
+                pictureFolderId = "apply-remote-fetch-2",
+                pictureIndex = 0,
+            ),
+        )
 
         assertEquals(firstPath, second.selectedImagePath.value, "the cache file path must be stable across applies")
     }
@@ -156,11 +162,13 @@ class ApplyRemoteLiveStateRemoteFetchTest {
     @Test
     fun `a picture the primary does not have leaves the mode unswitched`() {
         clearPictureCache("apply-remote-fetch-missing", 0)
-        val presenter = apply(LiveStateDto(
-            contentType = "PICTURES",
-            pictureFolderId = "apply-remote-fetch-missing",
-            pictureIndex = 0,
-        ))
+        val presenter = apply(
+            LiveStateDto(
+                contentType = "PICTURES",
+                pictureFolderId = "apply-remote-fetch-missing",
+                pictureIndex = 0,
+            ),
+        )
 
         // Unlike every other branch in this function, a failed PICTURES fetch returns before
         // reaching the trailing setPresentingMode/setShowPresenterWindow calls — so, discovered

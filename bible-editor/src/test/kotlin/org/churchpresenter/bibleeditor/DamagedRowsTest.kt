@@ -3,11 +3,11 @@ package org.churchpresenter.bibleeditor
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
-import org.churchpresenter.bibleedits.VerseAddress
-import org.churchpresenter.bibleedits.verseEditsFor
 import org.churchpresenter.bibleeditor.EditorFixture.Companion.DAMAGED_11
 import org.churchpresenter.bibleeditor.EditorFixture.Companion.DAMAGED_12
 import org.churchpresenter.bibleeditor.EditorFixture.Companion.MATTHEW
+import org.churchpresenter.bibleedits.VerseAddress
+import org.churchpresenter.bibleedits.verseEditsFor
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -92,8 +92,10 @@ class DamagedRowsTest {
         assertEquals(1, state.openDamaged.size)
         assertEquals(1, state.history.unsavedCount)
         assertEquals(DAMAGED_11, state.history.entries.single().original)
-        assertTrue((state.chapterRows().first { it is ChapterRow.Damaged && it.verse == 11 } as ChapterRow.Damaged)
-            .dismissed)
+        assertTrue(
+            (state.chapterRows().first { it is ChapterRow.Damaged && it.verse == 11 } as ChapterRow.Damaged)
+                .dismissed,
+        )
 
         state.bringBackDamaged(row)
         assertFalse(state.isDismissed(row))
@@ -239,13 +241,19 @@ class DamagedRowsTest {
 
     @Test
     fun `a row beyond the chapter's last verse still has a place`() {
-        val withLate = EditorFixture(EditorFixture.rstDamaged().trimEnd() + "\n" +
-            EditorFixture.rstDamaged().lines().last { it.endsWith(EditorFixture.DAMAGED_12) }
-                .replace(" 17 12 ", " 17 40 "))
+        val withLate = EditorFixture(
+            EditorFixture.rstDamaged().trimEnd() + "\n" +
+                EditorFixture.rstDamaged().lines().last { it.endsWith(EditorFixture.DAMAGED_12) }
+                    .replace(" 17 12 ", " 17 40 "),
+        )
         try {
             val dispatcher = UnconfinedTestDispatcher()
             val state = BibleEditorState(
-                withLate.bibles, listOf(withLate.rst), withLate.store, TestScope(dispatcher), dispatcher,
+                withLate.bibles,
+                listOf(withLate.rst),
+                withLate.store,
+                TestScope(dispatcher),
+                dispatcher,
             ).also {
                 it.start()
                 it.goToChapter(17)
@@ -277,7 +285,11 @@ class DamagedRowsTest {
         try {
             val dispatcher = UnconfinedTestDispatcher()
             val state = BibleEditorState(
-                twice.bibles, listOf(twice.rst), twice.store, TestScope(dispatcher), dispatcher,
+                twice.bibles,
+                listOf(twice.rst),
+                twice.store,
+                TestScope(dispatcher),
+                dispatcher,
             ).also {
                 it.start()
                 it.goToChapter(17)

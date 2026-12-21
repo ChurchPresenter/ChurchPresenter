@@ -1,65 +1,65 @@
 package org.churchpresenter.lottiegen.ui
-import org.churchpresenter.lottiegen.model.canvasPresetIndex
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.hosanna.composables.selection.Checkbox
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.SegmentedOption
-import org.churchpresenter.hosanna.composables.button.SegmentedButton
-import org.churchpresenter.hosanna.composables.interaction.rowClick
-import org.churchpresenter.lottiegen.editor.ui.OptionDropdown
-import org.churchpresenter.hosanna.composables.model.MenuEntry
-import org.churchpresenter.hosanna.composables.field.Dropdown
-import org.churchpresenter.lottiegen.ControlTag
-import org.churchpresenter.lottiegen.GuidedControl
-import org.churchpresenter.lottiegen.NoControlTag
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.size
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.SegmentedButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.interaction.rowClick
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.model.SegmentedOption
+import org.churchpresenter.hosanna.composables.selection.Checkbox
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.lottiegen.ControlTag
+import org.churchpresenter.lottiegen.GuidedControl
 import org.churchpresenter.lottiegen.LottieGenState
+import org.churchpresenter.lottiegen.NoControlTag
+import org.churchpresenter.lottiegen.editor.ui.OptionDropdown
 import org.churchpresenter.lottiegen.model.CANVAS_PRESETS
 import org.churchpresenter.lottiegen.model.StyleCatalog
 import org.churchpresenter.lottiegen.model.TIMING_PRESETS
+import org.churchpresenter.lottiegen.model.canvasPresetIndex
 import org.churchpresenter.lottiegen.ui.components.CollapsibleSection
 import org.churchpresenter.lottiegen.ui.components.LocalLottieGenPickers
 import org.churchpresenter.lottiegen.ui.components.LottieFloatField
 import org.churchpresenter.lottiegen.ui.components.LottieIntField
 import org.churchpresenter.lottiegen.ui.components.SectionCard
 import org.churchpresenter.lottiegen.ui.components.SliderWithLabel
-import javax.swing.SwingUtilities
-import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.DefaultAppShapes
+import javax.swing.SwingUtilities
 
 @Composable
 internal fun CanvasSection(viewModel: LottieGenState) {
@@ -82,18 +82,23 @@ internal fun CanvasSection(viewModel: LottieGenState) {
                 value = cfg.canvasW,
                 onCommit = { w -> viewModel.updateConfig { c -> c.copy(canvasW = w) } },
                 range = MIN_CANVAS_PX..MAX_CANVAS_W_PX,
-                modifier = Modifier.weight(1f),)
+                modifier = Modifier.weight(1f),
+            )
             LottieIntField(
                 label = Strings.height,
                 value = cfg.canvasH,
                 onCommit = { h -> viewModel.updateConfig { c -> c.copy(canvasH = h) } },
                 range = MIN_CANVAS_PX..MAX_CANVAS_H_PX,
-                modifier = Modifier.weight(1f),)
+                modifier = Modifier.weight(1f),
+            )
         }
         SliderWithLabel(
-            Strings.scale, cfg.scaleFactor,
+            Strings.scale,
+            cfg.scaleFactor,
             { viewModel.updateConfig { c -> c.copy(scaleFactor = it) } },
-            0.5f..3f, unit = "×", format = { "%.2f".format(it) }
+            0.5f..3f,
+            unit = "×",
+            format = { "%.2f".format(it) },
         )
     }
 }
@@ -146,7 +151,7 @@ internal fun StyleLayoutSection(viewModel: LottieGenState) {
             val alignmentLabels = mapOf(
                 "left" to Strings.alignLeft,
                 "center" to Strings.alignCenter,
-                "right" to Strings.alignRight
+                "right" to Strings.alignRight,
             )
             OptionDropdown(
                 label = Strings.alignment,
@@ -189,14 +194,19 @@ internal fun ShapeSection(viewModel: LottieGenState) {
     // ═══ Shape ═══
     CollapsibleSection(Strings.sectionShape) {
         SliderWithLabel(
-            Strings.corners, cfg.corners,
+            Strings.corners,
+            cfg.corners,
             { viewModel.updateConfig { c -> c.copy(corners = it) } },
-            0f..2f, unit = "em", format = { "%.2f".format(it) }
+            0f..2f,
+            unit = "em",
+            format = { "%.2f".format(it) },
         )
         SliderWithLabel(
-            Strings.borderThickness, cfg.borderThickness,
+            Strings.borderThickness,
+            cfg.borderThickness,
             { viewModel.updateConfig { c -> c.copy(borderThickness = it) } },
-            0f..5f, format = { "%.2f".format(it) }
+            0f..5f,
+            format = { "%.2f".format(it) },
         )
         Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
             FieldRow {
@@ -252,7 +262,7 @@ internal fun LogoSection(viewModel: LottieGenState) {
     // ═══ Logo ═══
     CollapsibleSection(
         Strings.sectionLogo,
-        hint = if (cfg.logoEnabled) cfg.logoSelect.ifEmpty { Strings.logoNone } else Strings.logoNone
+        hint = if (cfg.logoEnabled) cfg.logoSelect.ifEmpty { Strings.logoNone } else Strings.logoNone,
     ) {
         Checkbox(
             checked = cfg.logoEnabled,
@@ -282,9 +292,11 @@ internal fun LogoSection(viewModel: LottieGenState) {
         )
 
         SliderWithLabel(
-            Strings.logoSize, cfg.logoSize,
+            Strings.logoSize,
+            cfg.logoSize,
             { viewModel.updateConfig { c -> c.copy(logoSize = it) } },
-            2f..6f, unit = "em"
+            2f..6f,
+            unit = "em",
         )
     }
 }
@@ -295,7 +307,7 @@ internal fun TimingSection(viewModel: LottieGenState) {
     // ═══ Timing ═══
     CollapsibleSection(
         Strings.sectionTiming,
-        hint = "%.1fs".format(cfg.animDuration + cfg.holdDuration)
+        hint = "%.1fs".format(cfg.animDuration + cfg.holdDuration),
     ) {
         val timingIndex = TIMING_PRESETS.indexOfFirst {
             it.animDuration == cfg.animDuration && it.holdDuration == cfg.holdDuration
@@ -317,7 +329,8 @@ internal fun TimingSection(viewModel: LottieGenState) {
                 range = MIN_ANIM_SECONDS..MAX_ANIM_SECONDS,
                 step = SECONDS_STEP,
                 decimals = 1,
-                modifier = Modifier.weight(1f),)
+                modifier = Modifier.weight(1f),
+            )
             LottieFloatField(
                 label = Strings.holdDuration,
                 value = cfg.holdDuration,
@@ -325,7 +338,8 @@ internal fun TimingSection(viewModel: LottieGenState) {
                 range = 0f..MAX_HOLD_SECONDS,
                 step = SECONDS_STEP,
                 decimals = 1,
-                modifier = Modifier.weight(1f),)
+                modifier = Modifier.weight(1f),
+            )
         }
     }
 }
@@ -336,19 +350,26 @@ internal fun PositionSection(viewModel: LottieGenState) {
     // ═══ Position ═══
     CollapsibleSection(Strings.sectionPosition) {
         SliderWithLabel(
-            Strings.marginH, cfg.marginH,
+            Strings.marginH,
+            cfg.marginH,
             { viewModel.updateConfig { c -> c.copy(marginH = it) } },
-            0f..10f, unit = "rem"
+            0f..10f,
+            unit = "rem",
         )
         SliderWithLabel(
-            Strings.marginV, cfg.marginV,
+            Strings.marginV,
+            cfg.marginV,
             { viewModel.updateConfig { c -> c.copy(marginV = it) } },
-            0f..10f, unit = "rem"
+            0f..10f,
+            unit = "rem",
         )
         SliderWithLabel(
-            Strings.lineSpacing, cfg.lineSpacing,
+            Strings.lineSpacing,
+            cfg.lineSpacing,
             { viewModel.updateConfig { c -> c.copy(lineSpacing = it) } },
-            MIN_NUDGE_EM..MAX_NUDGE_EM, unit = "em", format = { "%.2f".format(it) }
+            MIN_NUDGE_EM..MAX_NUDGE_EM,
+            unit = "em",
+            format = { "%.2f".format(it) },
         )
     }
 }
@@ -361,7 +382,7 @@ internal fun ActionsSection(viewModel: LottieGenState, controlTag: ControlTag = 
     Spacer(Modifier.height(5.dp))
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(spacing08)
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         if (viewModel.hasOutputDir) {
             StandardButton(
@@ -375,7 +396,7 @@ internal fun ActionsSection(viewModel: LottieGenState, controlTag: ControlTag = 
                 {
                     SwingUtilities.invokeLater { pickers.openDirectory()?.let { viewModel.downloadJson(it) } }
                 },
-                Modifier.weight(1f)
+                Modifier.weight(1f),
             )
             StandardButton(
                 Strings.saveToLibrary,
@@ -403,7 +424,7 @@ internal fun LibrarySection(viewModel: LottieGenState, onBatchImport: () -> Unit
                 onBatchImport,
                 hierarchy = ButtonHierarchy.Tertiary,
             )
-        }
+        },
     ) {
         if (viewModel.presets.isNotEmpty()) {
             Row(horizontalArrangement = Arrangement.spacedBy(spacing06)) {
@@ -421,9 +442,19 @@ internal fun LibrarySection(viewModel: LottieGenState, onBatchImport: () -> Unit
                         intent = ButtonIntent.Neutral,
                     )
                 } else {
-                    StandardButton(Strings.saveAllLowerThirds, {
-                        SwingUtilities.invokeLater { pickers.openDirectory()?.let { viewModel.batchDownloadAll(it) } }
-                    }, hierarchy = ButtonHierarchy.Secondary, intent = ButtonIntent.Neutral,
+                    StandardButton(
+                        Strings.saveAllLowerThirds,
+                        {
+                            SwingUtilities.invokeLater {
+                                pickers.openDirectory()?.let {
+                                    viewModel.batchDownloadAll(
+                                        it,
+                                    )
+                                }
+                            }
+                        },
+                        hierarchy = ButtonHierarchy.Secondary,
+                        intent = ButtonIntent.Neutral,
                     )
                 }
             }
@@ -438,17 +469,21 @@ internal fun LibrarySection(viewModel: LottieGenState, onBatchImport: () -> Unit
                 Row(
                     modifier = Modifier.fillMaxWidth().rowClick { viewModel.loadPreset(i) },
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(spacing08)
+                    horizontalArrangement = Arrangement.spacedBy(spacing08),
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(preset.name, fontSize = AppTheme.typography.caption.fontSize, color = Tokens.PrimaryText,
-                            maxLines = 1)
+                        Text(
+                            preset.name,
+                            fontSize = AppTheme.typography.caption.fontSize,
+                            color = Tokens.PrimaryText,
+                            maxLines = 1,
+                        )
                         Text(
                             "${preset.config.canvasW}×${preset.config.canvasH} · " +
                                 StyleCatalog.labelFor(preset.config.style),
                             fontSize = AppTheme.typography.overline.fontSize,
                             color = Tokens.UnitText,
-                            maxLines = 1
+                            maxLines = 1,
                         )
                     }
                     IconButton(

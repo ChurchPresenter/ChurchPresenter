@@ -32,13 +32,13 @@ data class QuestionDto(
 @Serializable
 data class SubmitQuestionRequest(
     val text: String,
-    val name: String = ""
+    val name: String = "",
 )
 
 @Serializable
 data class VoteRequest(
     val questionId: String,
-    val direction: String = "up" // "up" or "down"
+    val direction: String = "up", // "up" or "down"
 )
 
 fun Question.toDto() = QuestionDto(

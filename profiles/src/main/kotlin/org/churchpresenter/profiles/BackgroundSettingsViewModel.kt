@@ -17,7 +17,7 @@ class BackgroundSettingsViewModel {
     internal fun updateBackground(
         scope: BackgroundScope,
         config: BackgroundConfig,
-        onSettingsChange: ((AppSettings) -> AppSettings) -> Unit
+        onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
     ) {
         onSettingsChange { s ->
             s.copy(backgroundSettings = s.backgroundSettings.withConfigFor(scope, config))

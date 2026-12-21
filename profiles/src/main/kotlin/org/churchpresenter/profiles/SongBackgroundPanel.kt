@@ -4,9 +4,6 @@
  */
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.interaction.iconClick
-import org.churchpresenter.hosanna.composables.model.MenuEntry
-import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -21,13 +18,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.strings.generated.resources.close
-import org.churchpresenter.icons.generated.resources.ic_close
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
-import org.churchpresenter.hosanna.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -35,39 +25,48 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalWindowInfo
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.core.models.songs.SongBackground
+import org.churchpresenter.core.models.songs.SongBackgroundType
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.iconClick
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.surface.VerticalDivider
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_close
+import org.churchpresenter.sharedui.utils.FALLBACK_STAGE_ASPECT
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.background
+import org.churchpresenter.strings.generated.resources.close
+import org.churchpresenter.strings.generated.resources.none
 import org.churchpresenter.strings.generated.resources.song_background_applies_to
 import org.churchpresenter.strings.generated.resources.song_background_full_screen
 import org.churchpresenter.strings.generated.resources.song_background_inherit
 import org.churchpresenter.strings.generated.resources.song_background_lower_third
 import org.churchpresenter.strings.generated.resources.song_background_own
-import org.churchpresenter.sharedui.utils.FALLBACK_STAGE_ASPECT
-import org.churchpresenter.core.models.songs.SongBackground
-import org.churchpresenter.core.models.songs.SongBackgroundType
-import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.strings.generated.resources.song_background_preset_cinema
 import org.churchpresenter.strings.generated.resources.song_background_preset_legible
-import org.churchpresenter.strings.generated.resources.none
 import org.churchpresenter.strings.generated.resources.song_background_preset_soft
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 internal const val SONG_BACKGROUND_PANEL_TAG = "song_background_panel"
 
@@ -192,8 +191,11 @@ internal fun SongBackgroundPanel(
     val current = if (target == SongBackgroundTarget.FULL_SCREEN) background else lowerThirdBackground
     val inheritable = if (target == SongBackgroundTarget.FULL_SCREEN) allowInherit else allowInheritLowerThird
     fun update(next: SongBackground) {
-        if (target == SongBackgroundTarget.FULL_SCREEN) onBackgroundChange(next)
-        else onLowerThirdBackgroundChange(next)
+        if (target == SongBackgroundTarget.FULL_SCREEN) {
+            onBackgroundChange(next)
+        } else {
+            onLowerThirdBackgroundChange(next)
+        }
     }
 
     Panel(
@@ -216,8 +218,11 @@ internal fun SongBackgroundPanel(
                 custom = current.isCustom,
                 onMode = { custom ->
                     update(
-                        if (custom) current.copy(type = current.type.ifBlank { SongBackgroundType.COLOR })
-                        else current.copy(type = SongBackgroundType.INHERIT)
+                        if (custom) {
+                            current.copy(type = current.type.ifBlank { SongBackgroundType.COLOR })
+                        } else {
+                            current.copy(type = SongBackgroundType.INHERIT)
+                        },
                     )
                 },
                 onDismiss = onDismiss,
@@ -272,7 +277,6 @@ private fun ScopeRow(scopes: List<String>, scopeIndex: Int, onScopeChange: (Int)
             text = stringResource(Res.string.song_background_applies_to).uppercase(),
             fontSize = AppTheme.typography.overline.fontSize,
             fontWeight = FontWeight.ExtraBold,
-            letterSpacing = 1.05.sp,
             maxLines = 1,
             color = AppTheme.colors.onSurfaceVariant,
         )
@@ -307,7 +311,6 @@ private fun PanelHeader(
             text = stringResource(Res.string.background).uppercase(),
             fontSize = AppTheme.typography.overline.fontSize,
             fontWeight = FontWeight.ExtraBold,
-            letterSpacing = 1.05.sp,
             maxLines = 1,
             color = AppTheme.colors.onSurfaceVariant,
         )

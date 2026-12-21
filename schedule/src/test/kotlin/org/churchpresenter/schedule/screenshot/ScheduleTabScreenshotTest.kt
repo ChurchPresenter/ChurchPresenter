@@ -10,51 +10,54 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.LinearGradientShader
 import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.test.onAllNodesWithTag
-import org.churchpresenter.schedule.SCHEDULE_ROW_THUMBNAIL_TAG
-import org.churchpresenter.schedule.ScheduleThumbnails
-import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performMouseInput
+import androidx.compose.ui.test.MouseButton
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import org.churchpresenter.calendar.ScheduleServiceLink
-import org.churchpresenter.calendar.model.UpcomingLoad
+import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.test.onNodeWithTag
-import org.churchpresenter.schedule.ScheduleToolbarButton
-import org.churchpresenter.schedule.ScheduleToolbarIconSize
-import org.churchpresenter.schedule.ScheduleToolbarTags
-import org.churchpresenter.schedule.scheduleTab
-import org.churchpresenter.schedule.seedEveryItemType
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.schedule.ScheduleOpenFailure
-import org.churchpresenter.schedule.ScheduleProgress
-import org.churchpresenter.schedule.ScheduleViewModel
-import java.time.Instant
-import java.time.LocalDateTime
-import java.time.ZoneId
-import java.time.LocalTime
 import org.churchpresenter.calendar.CueFeed
 import org.churchpresenter.calendar.FiredCue
+import org.churchpresenter.calendar.ScheduleServiceLink
+import org.churchpresenter.calendar.model.UpcomingLoad
 import org.churchpresenter.core.models.schedule.CueAction
 import org.churchpresenter.core.models.schedule.RowEnd
 import org.churchpresenter.core.models.schedule.RowTiming
 import org.churchpresenter.core.models.schedule.ScheduleItem
-import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.sharedui.screenshot.bothThemes
-import org.churchpresenter.schedule.undo
-import org.churchpresenter.schedule.setServiceStart
-import org.churchpresenter.schedule.selectItem
-import org.churchpresenter.schedule.addSong
-import org.churchpresenter.schedule.addScene
-import org.churchpresenter.schedule.addRow
-import org.churchpresenter.schedule.addPresentation
-import org.churchpresenter.schedule.addLabel
-import org.churchpresenter.schedule.addDictionary
-import org.churchpresenter.schedule.addBibleVerse
+import org.churchpresenter.schedule.SCHEDULE_ROW_THUMBNAIL_TAG
+import org.churchpresenter.schedule.ScheduleOpenFailure
+import org.churchpresenter.schedule.ScheduleProgress
+import org.churchpresenter.schedule.ScheduleRowButtons
+import org.churchpresenter.schedule.ScheduleThumbnails
+import org.churchpresenter.schedule.ScheduleToolbarButton
+import org.churchpresenter.schedule.ScheduleToolbarIconSize
+import org.churchpresenter.schedule.ScheduleToolbarTags
+import org.churchpresenter.schedule.ScheduleViewModel
 import org.churchpresenter.schedule.addAnnouncement
+import org.churchpresenter.schedule.addBibleVerse
+import org.churchpresenter.schedule.addDictionary
+import org.churchpresenter.schedule.addLabel
+import org.churchpresenter.schedule.addPresentation
+import org.churchpresenter.schedule.addRow
+import org.churchpresenter.schedule.addScene
+import org.churchpresenter.schedule.addSong
+import org.churchpresenter.schedule.scheduleTab
+import org.churchpresenter.schedule.seedEveryItemType
+import org.churchpresenter.schedule.selectItem
+import org.churchpresenter.schedule.setServiceStart
+import org.churchpresenter.schedule.undo
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureTo
+import java.time.Instant
+import java.time.LocalDateTime
+import java.time.LocalTime
+import java.time.ZoneId
+import kotlin.test.Test
 
 /** A drawn stand-in for each kind's picture -- a deck's white slide, a photo, a dark video frame. */
 private object PaintedThumbnails : ScheduleThumbnails {
@@ -84,7 +87,7 @@ class ScheduleTabScreenshotTest {
         name: String,
         itemZoomPercent: Int = 100,
         width: Dp? = null,
-        legacyRowActions: Boolean = false,
+        rowButtons: ScheduleRowButtons = ScheduleRowButtons.OVER_TITLE,
         hiddenToolbarButtons: Set<String> = emptySet(),
         toolbarIconSize: ScheduleToolbarIconSize = ScheduleToolbarIconSize.SMALL,
         rootIndex: Int = 0,
@@ -104,7 +107,7 @@ class ScheduleTabScreenshotTest {
         scheduleTab(
             itemZoomPercent = itemZoomPercent,
             width = width,
-            legacyRowActions = legacyRowActions,
+            rowButtons = rowButtons,
             hiddenToolbarButtons = hiddenToolbarButtons,
             toolbarIconSize = toolbarIconSize,
             seed = seed,
@@ -202,7 +205,11 @@ class ScheduleTabScreenshotTest {
         )
         addRow(
             ScheduleItem.PresentationItem(
-                "deck", "/Users/Shared/ChurchPresenter/Decks/Sermon.pptx", "Sermon.pptx", 24, "pptx",
+                "deck",
+                "/Users/Shared/ChurchPresenter/Decks/Sermon.pptx",
+                "Sermon.pptx",
+                24,
+                "pptx",
             ),
             RowTiming(runSeconds = 1920),
         )
@@ -313,7 +320,8 @@ class ScheduleTabScreenshotTest {
      * mistake rather than as the layout an operator sees in a real panel.
      */
     @Test
-    fun `legacy row actions`() = shoot("legacy_row_actions", legacyRowActions = true, width = 320.dp)
+    fun `legacy row actions`() =
+        shoot("legacy_row_actions", rowButtons = ScheduleRowButtons.UNDER_TITLE, width = 320.dp)
 
     /** The header with toolbar buttons and the title-row readouts turned off from the options menu. */
     @Test
@@ -441,6 +449,34 @@ class ScheduleTabScreenshotTest {
     @Test
     fun `a row under the pointer`() = shoot("row_hovered", itemZoomPercent = 150, keepHover = true) {
         onAllNodes(hasText("Amazing Grace", substring = true))[0].performMouseInput { moveTo(center) }
+        waitForIdle()
+    }
+
+    /** Play and menu: the row under the pointer shows Go Live and the menu button alone. */
+    @Test
+    fun `a row under the pointer with play and menu`() = shoot(
+        "row_hovered_play_menu",
+        rowButtons = ScheduleRowButtons.PLAY_AND_MENU,
+        width = 320.dp,
+        keepHover = true,
+    ) {
+        onAllNodes(hasText("Amazing Grace", substring = true))[0].performMouseInput { moveTo(center) }
+        waitForIdle()
+    }
+
+    @Test
+    fun `an item's right-click menu`() = shoot("row_menu", rootIndex = 1, width = 320.dp) {
+        rightClick("Amazing Grace")
+    }
+
+    @Test
+    fun `a section's right-click menu`() = shoot("row_menu_section", rootIndex = 1, width = 320.dp) {
+        rightClick("Welcome")
+    }
+
+    private fun ComposeUiTest.rightClick(text: String) {
+        onAllNodes(hasText(text, substring = true, ignoreCase = true))[0]
+            .performMouseInput { click(center, MouseButton.Secondary) }
         waitForIdle()
     }
 

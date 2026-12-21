@@ -1,30 +1,22 @@
 package org.churchpresenter.slides.tabs
 
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.sharedui.composables.handleGoLiveKey
-import org.churchpresenter.slides.PresentationSlidesLoaded
 import androidx.compose.foundation.ExperimentalFoundationApi
-import org.churchpresenter.hosanna.composables.surface.Panel
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
-import androidx.compose.ui.draw.alpha
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.theme.keyboardFocusRing
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -33,46 +25,47 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.input.key.KeyEvent
-import androidx.compose.foundation.focusable
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.layout.ContentScale
-
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.clear
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_close
-import org.churchpresenter.strings.generated.resources.select_presentation_file
-import org.churchpresenter.strings.generated.resources.media_vlc_required
-import org.churchpresenter.strings.generated.resources.slide_number
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Warning
-import org.churchpresenter.sharedui.composables.LocalWentLive
+import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.sharedui.composables.HIDDEN_TILE_ALPHA
 import org.churchpresenter.sharedui.composables.HiddenBadge
+import org.churchpresenter.sharedui.composables.LocalWentLive
 import org.churchpresenter.sharedui.composables.SlideshowHideToggle
 import org.churchpresenter.sharedui.composables.focusRescuePressHook
+import org.churchpresenter.sharedui.composables.handleGoLiveKey
+import org.churchpresenter.sharedui.composables.hoverLift
 import org.churchpresenter.sharedui.composables.rememberFocusLostRescue
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.sharedui.utils.LocalShortcuts
 import org.churchpresenter.sharedui.utils.ShortcutMap
-import org.churchpresenter.slides.viewmodel.PresentationViewModel
+import org.churchpresenter.slides.PresentationSlidesLoaded
 import org.churchpresenter.slides.SlidesOutput
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
-import java.awt.Window as AwtWindow
-import java.io.File
-import org.churchpresenter.sharedui.composables.hoverLift
+import org.churchpresenter.slides.viewmodel.PresentationViewModel
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.clear
+import org.churchpresenter.strings.generated.resources.media_vlc_required
+import org.churchpresenter.strings.generated.resources.select_presentation_file
+import org.churchpresenter.strings.generated.resources.slide_number
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
@@ -82,6 +75,12 @@ import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.keyboardFocusRing
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import java.io.File
+import java.awt.Window as AwtWindow
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 internal const val PRESENTATION_MILLIS_PER_SECOND = 1000
 internal const val PRESENTATION_MAX_AUTO_SCROLL_SECONDS = 30
@@ -191,7 +190,7 @@ fun PresentationTab(
         onInstanceLinkSendPreviousSlide, instanceLinkFetchPresentationSlideBytes, selectedPresentationItem,
         selectedPresentationItemVersion, presenterManager, onSlidesLoaded, onSettingsChange,
         presentationFrozen, onFreezeToggle, onClearPresentation, vlcAvailable, vlcArchMismatch, vlcLoadFailed, scope,
-        focusRequester, focusRescue, shortcuts, wentLive, presentationFileDialogTitle, showRemoteDialogState
+        focusRequester, focusRescue, shortcuts, wentLive, presentationFileDialogTitle, showRemoteDialogState,
     ) {
         PresentationTabScope(
             appSettings = appSettings,
@@ -247,7 +246,7 @@ fun PresentationTab(
                     shortcuts.handleGoLiveKey(keyEvent, rootFocused, canGoLive) {
                         presenterManager?.let { goLive(viewModel, it) }
                     } || handleKey(viewModel, keyEvent)
-                }
+                },
         ) {
             PresentationTopBar(viewModel)
             PresentationBody(viewModel)
@@ -268,12 +267,12 @@ internal fun VlcMissingBanner(detail: String, onDismiss: () -> Unit, modifier: M
         modifier = modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing08),
         color = AppTheme.colors.tertiaryContainer,
         contentColor = AppTheme.colors.onTertiaryContainer,
-        shape = AppTheme.shapes.m
+        shape = AppTheme.shapes.m,
     ) {
         Row(
             modifier = Modifier.padding(start = spacing16, end = spacing04, top = spacing10, bottom = spacing10),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(spacing12)
+            horizontalArrangement = Arrangement.spacedBy(spacing12),
         ) {
             Icon(Icons.Default.Warning, contentDescription = null)
             Column(modifier = Modifier.weight(1f)) {
@@ -300,7 +299,7 @@ internal fun SlideThumbnail(
     isHidden: Boolean = false,
     onToggleHidden: () -> Unit = {},
     onClick: () -> Unit,
-    onDoubleClick: () -> Unit = {}
+    onDoubleClick: () -> Unit = {},
 ) {
     val borderColor = if (isSelected) AppTheme.colors.secondary else AppTheme.colors.outlineVariant
     Column(
@@ -308,21 +307,23 @@ internal fun SlideThumbnail(
             .hoverLift(AppTheme.shapes.control)
             .clip(AppTheme.shapes.control)
             .border(2.dp, borderColor, AppTheme.shapes.control)
-            .combinedClickable(onClick = onClick, onDoubleClick = onDoubleClick)
+            .combinedClickable(onClick = onClick, onDoubleClick = onDoubleClick),
     ) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(148.dp)
                 .background(AppTheme.colors.projector),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
-            if (slide != null) Image(
-                bitmap = slide,
-                contentDescription = stringResource(Res.string.slide_number, slideNumber),
-                modifier = Modifier.fillMaxSize().alpha(if (isHidden) HIDDEN_TILE_ALPHA else 1f),
-                contentScale = ContentScale.Fit
-            )
+            if (slide != null) {
+                Image(
+                    bitmap = slide,
+                    contentDescription = stringResource(Res.string.slide_number, slideNumber),
+                    modifier = Modifier.fillMaxSize().alpha(if (isHidden) HIDDEN_TILE_ALPHA else 1f),
+                    contentScale = ContentScale.Fit,
+                )
+            }
             if (isHidden) HiddenBadge(Modifier.align(Alignment.TopStart).padding(spacing06))
             // Build-step badge: the slide animates in N click steps.
             if (buildCount > 0) {
@@ -334,7 +335,7 @@ internal fun SlideThumbnail(
                         .align(Alignment.TopEnd)
                         .padding(spacing04)
                         .background(AppTheme.colors.primary.copy(alpha = 0.85f), AppTheme.shapes.tag)
-                        .padding(horizontal = spacing04, vertical = spacing01)
+                        .padding(horizontal = spacing04, vertical = spacing01),
                 )
             }
         }
@@ -343,21 +344,21 @@ internal fun SlideThumbnail(
                 .fillMaxWidth()
                 .background(AppTheme.colors.surfaceVariant)
                 .padding(start = spacing10, end = spacing04, top = spacing02, bottom = spacing02),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
                 modifier = Modifier.weight(1f),
                 text = stringResource(Res.string.slide_number, slideNumber),
                 style = AppTheme.typography.captionSmall.copy(
                     fontSize = AppTheme.typography.captionSmall.fontSize,
-                    fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium
+                    fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
                 ),
                 color = if (isSelected) {
                     AppTheme.colors.onSurface
                 } else {
                     AppTheme.colors.onSurface.copy(alpha = 0.62f)
                 },
-                maxLines = 1
+                maxLines = 1,
             )
             SlideshowHideToggle(hidden = isHidden, position = slideNumber - 1, onToggle = onToggleHidden)
         }

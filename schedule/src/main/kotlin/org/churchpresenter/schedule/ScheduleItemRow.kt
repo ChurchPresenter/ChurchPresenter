@@ -1,23 +1,10 @@
 package org.churchpresenter.schedule
 
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.getValue
-import org.churchpresenter.strings.generated.resources.edit_label
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Bolt
-import androidx.compose.material.icons.filled.RestartAlt
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import org.churchpresenter.showcontrol.Action
-import org.churchpresenter.strings.generated.resources.tooltip_row_actions
-import org.churchpresenter.core.models.schedule.RowTiming
-import org.churchpresenter.calendar.model.RowClock
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.hoverable
-import org.churchpresenter.sharedui.composables.finalPassCombinedClickable
-import org.churchpresenter.sharedui.utils.label
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -25,50 +12,53 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsHoveredAsState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.RestartAlt
+import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import org.churchpresenter.strings.generated.resources.schedule_row_done
-import org.churchpresenter.strings.generated.resources.schedule_row_mark_not_done
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.calendar.model.RowClock
+import org.churchpresenter.core.models.schedule.RowTiming
+import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.icons.generated.resources.ic_arrow_down
 import org.churchpresenter.icons.generated.resources.ic_arrow_up
 import org.churchpresenter.icons.generated.resources.ic_close
 import org.churchpresenter.icons.generated.resources.ic_edit
-import org.churchpresenter.icons.generated.resources.ic_play
 import org.churchpresenter.icons.generated.resources.ic_note
-import org.churchpresenter.strings.generated.resources.tooltip_note
+import org.churchpresenter.icons.generated.resources.ic_play
+import org.churchpresenter.sharedui.composables.finalPassCombinedClickable
+import org.churchpresenter.sharedui.utils.label
+import org.churchpresenter.showcontrol.Action
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.edit_label
+import org.churchpresenter.strings.generated.resources.schedule_row_done
+import org.churchpresenter.strings.generated.resources.schedule_row_mark_not_done
 import org.churchpresenter.strings.generated.resources.tooltip_go_live
 import org.churchpresenter.strings.generated.resources.tooltip_move_down
 import org.churchpresenter.strings.generated.resources.tooltip_move_up
+import org.churchpresenter.strings.generated.resources.tooltip_note
 import org.churchpresenter.strings.generated.resources.tooltip_remove
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.raised
-import org.churchpresenter.theme.RaisedFill
-import androidx.compose.ui.graphics.lerp
+import org.churchpresenter.strings.generated.resources.tooltip_row_actions
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
@@ -77,6 +67,9 @@ import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing20
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 private const val PALETTE_SIZE = 4
 private const val GRADIENT_MIDPOINT = 0.35f
 
@@ -156,7 +149,7 @@ private fun RowScope.ScheduleRowActionButtons(
     onEditActions: () -> Unit = {},
     onMarkNotDone: (() -> Unit)? = null,
 ) {
-    val actionSize = if (isSection) IconButtonSize.Compact else IconButtonSize.Small
+    val actionSize = rowActionSize(isSection)
 
     @Composable
     fun removeButton() {
@@ -165,7 +158,7 @@ private fun RowScope.ScheduleRowActionButtons(
             text = stringResource(Res.string.tooltip_remove),
             onClick = onRemove,
             size = actionSize,
-            tooltipBelow = removeFirst
+            tooltipBelow = removeFirst,
         )
     }
 
@@ -180,7 +173,7 @@ private fun RowScope.ScheduleRowActionButtons(
             onClick = onMarkNotDone,
             modifier = Modifier.testTag(SCHEDULE_ROW_NOT_DONE_TAG),
             size = actionSize,
-            tooltipBelow = removeFirst
+            tooltipBelow = removeFirst,
         )
     }
     ScheduleRowActionButton(
@@ -188,21 +181,21 @@ private fun RowScope.ScheduleRowActionButtons(
         text = stringResource(Res.string.tooltip_move_up),
         onClick = onMoveUp,
         size = actionSize,
-        tooltipBelow = removeFirst
+        tooltipBelow = removeFirst,
     )
     ScheduleRowActionButton(
         painter = painterResource(IconRes.drawable.ic_arrow_down),
         text = stringResource(Res.string.tooltip_move_down),
         onClick = onMoveDown,
         size = actionSize,
-        tooltipBelow = removeFirst
+        tooltipBelow = removeFirst,
     )
     ScheduleRowActionButton(
         painter = painterResource(IconRes.drawable.ic_note),
         text = stringResource(Res.string.tooltip_note),
         onClick = onToggleNote,
         size = actionSize,
-        tooltipBelow = removeFirst
+        tooltipBelow = removeFirst,
     )
     if (!isSection && LocalShowControlEnabled.current) {
         ScheduleRowActionButton(
@@ -211,30 +204,30 @@ private fun RowScope.ScheduleRowActionButtons(
             onClick = onEditActions,
             modifier = Modifier.testTag(SCHEDULE_ROW_ACTIONS_BUTTON_TAG),
             size = actionSize,
-            tooltipBelow = removeFirst
+            tooltipBelow = removeFirst,
         )
     }
     if (!removeFirst) removeButton()
 
-    if (isSection) {
-        ScheduleRowActionButton(
-            painter = painterResource(IconRes.drawable.ic_edit),
-            text = stringResource(Res.string.edit_label),
-            onClick = onEditLabel,
-            modifier = Modifier.padding(start = spacing02),
-            size = actionSize,
-            tooltipBelow = removeFirst
-        )
-    } else {
-        ScheduleRowActionButton(
-            painter = painterResource(IconRes.drawable.ic_play),
-            text = stringResource(Res.string.tooltip_go_live),
-            onClick = onPresent,
-            modifier = Modifier.padding(start = spacing02),
-            size = actionSize,
-            tooltipBelow = removeFirst
-        )
-    }
+    ScheduleRowPrimaryButton(isSection, tooltipBelow = removeFirst, onPresent, onEditLabel)
+}
+
+/** The button a row always ends with: Go live, or Edit label on a section. */
+@Composable
+private fun ScheduleRowPrimaryButton(
+    isSection: Boolean,
+    tooltipBelow: Boolean,
+    onPresent: () -> Unit,
+    onEditLabel: () -> Unit,
+) {
+    ScheduleRowActionButton(
+        painter = painterResource(if (isSection) IconRes.drawable.ic_edit else IconRes.drawable.ic_play),
+        text = stringResource(if (isSection) Res.string.edit_label else Res.string.tooltip_go_live),
+        onClick = if (isSection) onEditLabel else onPresent,
+        modifier = Modifier.padding(start = spacing02),
+        size = rowActionSize(isSection),
+        tooltipBelow = tooltipBelow,
+    )
 }
 
 @Composable
@@ -245,8 +238,8 @@ internal fun ScheduleItemRow(
     clock: RowClock? = null,
     dragHandleModifier: Modifier = Modifier,
     density: ScheduleDensity,
-    /** Legacy layout: buttons on their own line under the title instead of the hover overlay. */
-    legacyRowActions: Boolean = false,
+    /** Which buttons the row shows, and where. */
+    rowButtons: ScheduleRowButtons = ScheduleRowButtons.OVER_TITLE,
     /** A picture of the item in place of its type chip, where the app has one (#1050). */
     showThumbnail: Boolean,
     /** This row is on screen (#1049): red accent and border, and a LIVE badge. */
@@ -271,9 +264,12 @@ internal fun ScheduleItemRow(
     onMarkNotDone: () -> Unit = {},
 ) {
     var editingActions by remember(item.id) { mutableStateOf(false) }
+    val menu = remember(item.id) { RowMenuState() }
+    val underTitle = rowButtons == ScheduleRowButtons.UNDER_TITLE
     val interactionSource = remember(item.id) { MutableInteractionSource() }
     val hovered by interactionSource.collectIsHoveredAsState()
-    val actionsAlpha by animateFloatAsState(if (hovered) 1f else 0f, label = "scheduleRowActionsAlpha")
+    val showActions = hovered || menu.anchor != null
+    val actionsAlpha by animateFloatAsState(if (showActions) 1f else 0f, label = "scheduleRowActionsAlpha")
 
     var noteExpanded by remember(item.id) { mutableStateOf(false) }
     var noteText by remember(item.id) { mutableStateOf(note) }
@@ -282,48 +278,32 @@ internal fun ScheduleItemRow(
     val isSection = item is ScheduleItem.LabelItem
     val markNotDone = onMarkNotDone.takeIf { isDone && !isSection }
     val colors = scheduleRowColors(item, isSelected, isLive)
-    val cardBg = colors.card
-
+    val menuActions = RowMenuActions(
+        onPresent = onPresent,
+        onEditLabel = onEditLabel,
+        onMoveUp = onMoveUp,
+        onMoveDown = onMoveDown,
+        onToggleNote = { noteExpanded = !noteExpanded },
+        onEditActions = { editingActions = true },
+        onMarkNotDone = markNotDone,
+        onRemove = onRemove,
+    )
     Box(modifier = Modifier.fillMaxWidth().doneRow(isDone, hovered)) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .testTag(SCHEDULE_ROW_CARD_TAG)
                 .hoverable(interactionSource)
-                // Raised off the list in its own color: a touch lighter along the top, a soft
-                // shadow, lifted further while selected and a step more under the pointer.
-                .raised(
-                    CARD_SHAPE,
-                    RaisedFill(
-                        top = lerp(cardBg, AppTheme.colors.shine, CARD_TOP_LIFT),
-                        bottom = cardBg,
-                        ink = AppTheme.colors.onSurface,
-                        highlight = Color.Transparent,
-                        glow = AppTheme.colors.scrim,
-                    ),
-                    elevationPalette(),
-                    hovered = hovered,
-                    lift = if (isSelected) CARD_LIFT_SELECTED else CARD_LIFT,
-                    moves = false,
-                )
-                .border(1.dp, colors.border, CARD_SHAPE)
+                .scheduleRowCard(colors, hovered, isSelected),
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(
-                        // Where the accent used to stand, plus the gap after it: the bar is drawn
-                        // over the card now, and this keeps the drag handle where it always was.
-                        start = ACCENT_START + ACCENT_WIDTH + spacing04,
-                        end = spacing06,
-
-                        top = if (isSection) SECTION_ROW_PADDING else density.rowPadding(),
-                        bottom = if (isSection) SECTION_ROW_PADDING else density.rowPadding()
-                    )
-                    .heightIn(min = if (isSection) 0.dp else density.rowMinHeight())
-                    .height(IntrinsicSize.Min),
+                    .onSizeChanged { menu.titleRowHeight = it.height }
+                    .rowContextClick(menu::openAt)
+                    .scheduleTitleLine(isSection, density),
                 horizontalArrangement = Arrangement.spacedBy(spacing08),
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 val thumbnail by rememberScheduleThumbnail(item, showThumbnail && !isSection)
                 ScheduleRowDragHandle(item, isSection, dragHandleModifier, thumbnail, density, showThumbnail)
@@ -331,9 +311,9 @@ internal fun ScheduleItemRow(
                 ScheduleRowTitle(
                     item = item,
                     look = ScheduleRowTitleLook(density, isSelected, timing, clock, colors.sectionText, isLive),
-                    legacyRowActions = legacyRowActions,
+                    legacyRowActions = underTitle,
                     actionsAlpha = actionsAlpha,
-                    cardBg = cardBg,
+                    cardBg = colors.card,
                     onSelect = onSelect,
                     onMoveUp = onMoveUp,
                     onMoveDown = onMoveDown,
@@ -344,10 +324,12 @@ internal fun ScheduleItemRow(
                     modifier = Modifier.weight(1f),
                     onEditActions = { editingActions = true },
                     onMarkNotDone = markNotDone,
+                    moreButton = rowMoreButton(item, menu, menuActions)
+                        .takeIf { rowButtons == ScheduleRowButtons.PLAY_AND_MENU },
                 )
             }
 
-            if (legacyRowActions) {
+            if (underTitle) {
                 ScheduleRowLegacyActions(
                     isSection = isSection,
                     onSelect = onSelect,
@@ -359,17 +341,24 @@ internal fun ScheduleItemRow(
                     onEditLabel = onEditLabel,
                     onEditActions = { editingActions = true },
                     onMarkNotDone = markNotDone,
+                    modifier = Modifier.rowContextClick(menu::openBelowTitle),
                 )
             }
 
             ScheduleRowFooter(
-                RowNote(note, noteExpanded, noteText), { noteText = it }, onNoteChanged, { noteExpanded = it },
-                if (LocalShowControlEnabled.current) actions else emptyList(), rows,
+                RowNote(note, noteExpanded, noteText),
+                { noteText = it },
+                onNoteChanged,
+                { noteExpanded = it },
+                if (LocalShowControlEnabled.current) actions else emptyList(),
+                rows,
                 onEditActions = { editingActions = true },
             )
         }
 
         ScheduleRowAccent(colors.accent)
+
+        ScheduleRowPointerMenu(item, menu, menuActions)
     }
     if (editingActions) {
         RowActionsDialog(item, actions, rows, onSave = onActionsChanged, onDismiss = { editingActions = false })
@@ -406,41 +395,48 @@ internal fun BoxScope.ScheduleRowHoverActions(
     onEditLabel: () -> Unit,
     onEditActions: () -> Unit = {},
     onMarkNotDone: (() -> Unit)? = null,
+    /** Set for Play and menu: it stands in for every button but Go live or Edit label. */
+    moreButton: (@Composable () -> Unit)? = null,
 ) {
-Row(
-    modifier = Modifier
-        .align(Alignment.CenterEnd)
-        .testTag(SCHEDULE_ROW_ACTIONS_TAG)
-        .fillMaxHeight()
-        .alpha(alpha)
-        .background(
-            Brush.horizontalGradient(
-                0f to Color.Transparent,
-                GRADIENT_MIDPOINT to cardBg.copy(alpha = 0.82f),
-                1f to cardBg.copy(alpha = 0.82f)
+    Row(
+        modifier = Modifier
+            .align(Alignment.CenterEnd)
+            .testTag(SCHEDULE_ROW_ACTIONS_TAG)
+            .fillMaxHeight()
+            .alpha(alpha)
+            .background(
+                Brush.horizontalGradient(
+                    0f to Color.Transparent,
+                    GRADIENT_MIDPOINT to cardBg.copy(alpha = 0.82f),
+                    1f to cardBg.copy(alpha = 0.82f),
+                ),
             )
-        )
-        .padding(start = spacing20)
-        .finalPassCombinedClickable(
-            onClick = { onSelect() },
-            onDoubleClick = if (!isSection) { { onPresent() } } else null
-        ),
-    horizontalArrangement = Arrangement.spacedBy(spacing01),
-    verticalAlignment = Alignment.CenterVertically
-) {
-    ScheduleRowActionButtons(
-        isSection = isSection,
-        removeFirst = false,
-        onMoveUp = onMoveUp,
-        onMoveDown = onMoveDown,
-        onToggleNote = onToggleNote,
-        onRemove = onRemove,
-        onPresent = onPresent,
-        onEditLabel = onEditLabel,
-        onEditActions = onEditActions,
-        onMarkNotDone = onMarkNotDone,
-    )
-}
+            .padding(start = spacing20)
+            .finalPassCombinedClickable(
+                onClick = { onSelect() },
+                onDoubleClick = if (!isSection) { { onPresent() } } else null,
+            ),
+        horizontalArrangement = Arrangement.spacedBy(spacing01),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (moreButton != null) {
+            ScheduleRowPrimaryButton(isSection, tooltipBelow = false, onPresent, onEditLabel)
+            moreButton()
+        } else {
+            ScheduleRowActionButtons(
+                isSection = isSection,
+                removeFirst = false,
+                onMoveUp = onMoveUp,
+                onMoveDown = onMoveDown,
+                onToggleNote = onToggleNote,
+                onRemove = onRemove,
+                onPresent = onPresent,
+                onEditLabel = onEditLabel,
+                onEditActions = onEditActions,
+                onMarkNotDone = onMarkNotDone,
+            )
+        }
+    }
 }
 
 @Composable
@@ -455,18 +451,19 @@ private fun ScheduleRowLegacyActions(
     onEditLabel: () -> Unit,
     onEditActions: () -> Unit = {},
     onMarkNotDone: (() -> Unit)? = null,
+    modifier: Modifier = Modifier,
 ) {
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .testTag(SCHEDULE_ROW_LEGACY_ACTIONS_TAG)
             .padding(start = spacing12, end = spacing06, bottom = spacing02)
             .finalPassCombinedClickable(
                 onClick = { onSelect() },
-                onDoubleClick = if (!isSection) { { onPresent() } } else null
+                onDoubleClick = if (!isSection) { { onPresent() } } else null,
             ),
         horizontalArrangement = Arrangement.spacedBy(spacing01),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         ScheduleRowActionButtons(
             isSection = isSection,
@@ -502,10 +499,6 @@ internal fun ScheduleItemContent(
     ScheduleRowDetailLine(item = item, density = density)
     ScheduleRowKindChips(item = item, density = density)
 }
-
-private val CARD_LIFT = 2.dp
-private val CARD_LIFT_SELECTED = 4.dp
-private const val CARD_TOP_LIFT = 0.05f
 
 internal const val SELECTED_CARD_TINT_DARK = 0.18f
 internal const val SELECTED_CARD_TINT_LIGHT = 0.10f

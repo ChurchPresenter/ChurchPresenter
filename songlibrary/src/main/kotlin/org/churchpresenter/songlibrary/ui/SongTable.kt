@@ -1,10 +1,10 @@
 package org.churchpresenter.songlibrary.ui
 
 import androidx.compose.foundation.HorizontalScrollbar
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
@@ -30,8 +30,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.ArrowDropUp
 import androidx.compose.material.icons.filled.Search
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -40,24 +38,35 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.songs.SongField
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.core.models.songs.SortColumn
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.selection.Checkbox
+import org.churchpresenter.hosanna.composables.selection.TriStateCheckbox
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_delete
+import org.churchpresenter.icons.generated.resources.ic_edit
 import org.churchpresenter.songlibrary.SongLibraryState
 import org.churchpresenter.songlibrary.generated.resources.Res
 import org.churchpresenter.songlibrary.generated.resources.column_author
 import org.churchpresenter.songlibrary.generated.resources.column_ccli
 import org.churchpresenter.songlibrary.generated.resources.column_composer
 import org.churchpresenter.songlibrary.generated.resources.column_duration
-import org.churchpresenter.songlibrary.generated.resources.column_number
 import org.churchpresenter.songlibrary.generated.resources.column_fourth_title
+import org.churchpresenter.songlibrary.generated.resources.column_number
 import org.churchpresenter.songlibrary.generated.resources.column_secondary_title
-import org.churchpresenter.songlibrary.generated.resources.column_third_title
 import org.churchpresenter.songlibrary.generated.resources.column_song_book
+import org.churchpresenter.songlibrary.generated.resources.column_third_title
 import org.churchpresenter.songlibrary.generated.resources.column_title
 import org.churchpresenter.songlibrary.generated.resources.column_tune
 import org.churchpresenter.songlibrary.generated.resources.delete_song
@@ -65,23 +74,14 @@ import org.churchpresenter.songlibrary.generated.resources.edit_song
 import org.churchpresenter.songlibrary.generated.resources.empty_title
 import org.churchpresenter.songlibrary.generated.resources.library_empty
 import org.churchpresenter.songlibrary.generated.resources.reset_filters
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.selection.Checkbox
-import org.churchpresenter.hosanna.composables.selection.TriStateCheckbox
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.icons.generated.resources.ic_edit
-import org.churchpresenter.icons.generated.resources.ic_delete
 import org.churchpresenter.songlibrary.generated.resources.select_all_songs
 import org.churchpresenter.songlibrary.generated.resources.select_song
-import org.jetbrains.compose.resources.painterResource
-import androidx.compose.ui.state.ToggleableState
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.contentDescription
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing68
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 // The grid itself: the header row, one row per song, and what stands in when there are none.
 
@@ -263,7 +263,7 @@ private fun SongRow(
                 Box(
                     Modifier.width(2.dp)
                         .height(LibraryMetrics.rowHeight)
-                        .background(if (checked) scheme.primary else Color.Transparent)
+                        .background(if (checked) scheme.primary else Color.Transparent),
                 )
                 Box(Modifier.width(TICK_WIDTH - 2.dp), contentAlignment = Alignment.Center) {
                     val selectSong = stringResource(Res.string.select_song, song.title)
@@ -373,8 +373,11 @@ private fun EmptyState(state: SongLibraryState) {
             )
         }
         Text(
-            if (state.view.isFiltered) stringResource(Res.string.empty_title)
-            else stringResource(Res.string.library_empty),
+            if (state.view.isFiltered) {
+                stringResource(Res.string.empty_title)
+            } else {
+                stringResource(Res.string.library_empty)
+            },
             style = LibraryType.bodyStrong,
             color = scheme.onSurfaceVariant,
         )

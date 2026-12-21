@@ -14,7 +14,7 @@ fun SceneViewModel.removeSource(sourceId: String) {
     updateScene(scene.id) {
         it.copy(
             sources = it.sources.filter { s -> s.id != sourceId },
-            alternate = it.alternate?.let { layout -> layout.copy(transforms = layout.transforms - sourceId) }
+            alternate = it.alternate?.let { layout -> layout.copy(transforms = layout.transforms - sourceId) },
         )
     }
     if (_selectedSourceId.value == sourceId) {
@@ -29,9 +29,11 @@ fun SceneViewModel.selectSource(sourceId: String?) {
 fun SceneViewModel.updateSource(sourceId: String, updater: (SceneSource) -> SceneSource) {
     val scene = currentScene ?: return
     updateScene(scene.id) {
-        it.copy(sources = it.sources.map { s ->
-            if (s.id == sourceId) updater(s) else s
-        })
+        it.copy(
+            sources = it.sources.map { s ->
+                if (s.id == sourceId) updater(s) else s
+            },
+        )
     }
 }
 

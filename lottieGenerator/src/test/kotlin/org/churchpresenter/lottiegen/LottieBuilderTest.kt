@@ -148,7 +148,7 @@ class LottieBuilderTest {
         assertEquals(0, tr.getValue("r").jsonObject.getValue("k").jsonPrimitive.content.toInt())
         assertEquals(
             listOf(100.0, 100.0, 100.0),
-            tr.getValue("s").jsonObject.getValue("k").jsonArray.map { it.jsonPrimitive.content.toDouble() }
+            tr.getValue("s").jsonObject.getValue("k").jsonArray.map { it.jsonPrimitive.content.toDouble() },
         )
     }
 

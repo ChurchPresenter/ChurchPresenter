@@ -1,25 +1,25 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.liveoutput.propsOnAir
-import org.churchpresenter.liveoutput.messageOnAir
-import org.churchpresenter.server.updateLiveState
-import org.churchpresenter.server.LiveContent
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.snapshotFlow
-import java.io.File
-import java.util.Locale
 import org.churchpresenter.bible.Bible
+import org.churchpresenter.liveoutput.PresenterManager
+import org.churchpresenter.liveoutput.isOverlay
+import org.churchpresenter.liveoutput.messageOnAir
+import org.churchpresenter.liveoutput.propsOnAir
+import org.churchpresenter.server.CompanionServer
+import org.churchpresenter.server.LiveContent
+import org.churchpresenter.server.updateLiveState
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.server.CompanionServer
 import org.churchpresenter.sharedui.utils.LiveHistoryEntry
 import org.churchpresenter.sharedui.utils.LiveHistoryLogger
 import org.churchpresenter.sharedui.utils.UsageEvent
 import org.churchpresenter.sharedui.utils.UsageEvents
 import org.churchpresenter.telemetry.hasAudienceOutput
-import org.churchpresenter.liveoutput.PresenterManager
-import org.churchpresenter.liveoutput.isOverlay
+import java.io.File
+import java.util.Locale
 /**
  * Broadcasts this instance's live content to any connected InstanceLink follower.
  *
@@ -27,7 +27,7 @@ import org.churchpresenter.liveoutput.isOverlay
  * outlives the composition that installs it, and reading a captured value would freeze it at the
  * moment of installation.
  *
- * Lifted out of `main()`: ordinary effects with no window attached, so unlike the rest of main.kt
+ * Lifted out of `main()`: ordinary effects with no window attached, so unlike the rest of Main.kt
  * they can be composed — and tested — on their own.
  */
 @Composable
@@ -124,25 +124,31 @@ internal fun liveHistoryEntryOf(
     return when (mode) {
         Presenting.LYRICS -> {
             val section = pm.lyricSection.value
-            if (section.title.isBlank() && section.lines.isEmpty()) none
-            else LiveHistoryEntry(
-                contentType = mode.name,
-                songNumber = section.songNumber,
-                songTitle = section.title,
-                sectionIndex = pm.songDisplaySectionIndex.value,
-                sectionType = section.type.ifEmpty { null },
-                lineIndex = pm.songDisplayLineIndex.value,
-            )
+            if (section.title.isBlank() && section.lines.isEmpty()) {
+                none
+            } else {
+                LiveHistoryEntry(
+                    contentType = mode.name,
+                    songNumber = section.songNumber,
+                    songTitle = section.title,
+                    sectionIndex = pm.songDisplaySectionIndex.value,
+                    sectionType = section.type.ifEmpty { null },
+                    lineIndex = pm.songDisplayLineIndex.value,
+                )
+            }
         }
         Presenting.BIBLE -> {
             val verse = pm.selectedVerse.value
             val verses = verse.verseRange.ifBlank { verse.verseNumber.toString() }
-            if (verse.bookName.isBlank()) none
-            else LiveHistoryEntry(
-                contentType = mode.name,
-                verseCode = verseCode?.let { (b, c, v) -> "B%03dC%03dV%03d".format(Locale.ROOT, b, c, v) },
-                reference = "${verse.bookName} ${verse.chapter}:$verses",
-            )
+            if (verse.bookName.isBlank()) {
+                none
+            } else {
+                LiveHistoryEntry(
+                    contentType = mode.name,
+                    verseCode = verseCode?.let { (b, c, v) -> "B%03dC%03dV%03d".format(Locale.ROOT, b, c, v) },
+                    reference = "${verse.bookName} ${verse.chapter}:$verses",
+                )
+            }
         }
         Presenting.PRESENTATION -> {
             val slide = pm.liveSlide.value

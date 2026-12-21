@@ -15,36 +15,42 @@ fun selectedCameraName(devices: List<CameraDevice>, source: SceneSource.CameraSo
 
 fun cameraSourceOn(
     source: SceneSource.CameraSource,
-    device: CameraDevice
+    device: CameraDevice,
 ): SceneSource.CameraSource = source.copy(
     devicePath = device.path,
     deviceName = device.name,
     videoFormat = "",
     videoConnection = 0,
     isDeckLink = device.isDeckLink,
-    deckLinkIndex = device.deckLinkIndex
+    deckLinkIndex = device.deckLinkIndex,
 )
 
 fun selectedConnectionName(
     connections: List<DeckLinkManager.VideoConnection>,
-    videoConnection: Int
+    videoConnection: Int,
 ): String = connections.find { it.value == videoConnection }?.name ?: connections.first().name
 
 fun selectedModeName(
     modes: List<DeckLinkManager.InputMode>,
     videoFormat: String,
-    autoLabel: String
+    autoLabel: String,
 ): String =
-    if (videoFormat.isEmpty()) autoLabel
-    else modes.find { it.encodedValue == videoFormat }?.name ?: autoLabel
+    if (videoFormat.isEmpty()) {
+        autoLabel
+    } else {
+        modes.find { it.encodedValue == videoFormat }?.name ?: autoLabel
+    }
 
 fun selectedFormatName(
     formats: List<CameraFormat>,
     videoFormat: String,
-    autoLabel: String
+    autoLabel: String,
 ): String =
-    if (videoFormat.isEmpty()) autoLabel
-    else formats.find { it.encodedValue == videoFormat }?.displayName ?: autoLabel
+    if (videoFormat.isEmpty()) {
+        autoLabel
+    } else {
+        formats.find { it.encodedValue == videoFormat }?.displayName ?: autoLabel
+    }
 
 /** How AVFoundation names the displays it offers alongside the real cameras. */
 private const val SCREEN_CAPTURE_PREFIX = "capture screen"

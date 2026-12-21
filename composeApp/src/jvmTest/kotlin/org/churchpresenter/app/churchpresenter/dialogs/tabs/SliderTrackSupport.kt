@@ -2,7 +2,6 @@
 
 package org.churchpresenter.app.churchpresenter.dialogs.tabs
 
-import org.churchpresenter.dialogs.text
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.test.ComposeUiTest
@@ -11,6 +10,7 @@ import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.performScrollTo
+import org.churchpresenter.dialogs.text
 
 /**
  * Taps a `SlimSlider` that has a caption above it and a readout beside it.

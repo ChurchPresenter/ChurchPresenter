@@ -1,25 +1,25 @@
 package org.churchpresenter.media.composables
 
+import androidx.compose.foundation.Image
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableIntState
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
-import org.churchpresenter.media.viewmodel.MediaViewModel
 import org.churchpresenter.diagnostics.Log
+import org.churchpresenter.media.viewmodel.MediaViewModel
+import org.churchpresenter.sharedui.utils.DevFlags
+import uk.co.caprica.vlcj.media.TrackType
 import uk.co.caprica.vlcj.player.base.MediaPlayer
 import uk.co.caprica.vlcj.player.base.MediaPlayerEventAdapter
-import uk.co.caprica.vlcj.media.TrackType
-import androidx.compose.runtime.MutableState
 import java.awt.image.BufferedImage
 import javax.swing.SwingUtilities
-import androidx.compose.foundation.Image
-import org.churchpresenter.sharedui.utils.DevFlags
 
 /**
  * The software player's VLC event listener. [reportsPlaybackEnd] is what decides whether this
@@ -72,7 +72,10 @@ internal fun softwarePlayerEvents(
                         mediaPlayer.controls().setTime(0)
                     }
                 }
-            }.also { it.isRepeats = false; it.start() }
+            }.also {
+                it.isRepeats = false
+                it.start()
+            }
         } else {
             SwingUtilities.invokeLater { gate.ifLive { mediaPlayer.controls().pause() } }
         }
@@ -220,7 +223,7 @@ internal fun SoftwareVideo(
             bitmap = frame,
             contentDescription = null,
             contentScale = ContentScale.Fit,
-            modifier = modifier
+            modifier = modifier,
         )
     }
 }
@@ -253,7 +256,7 @@ internal fun SoftwarePlayback(
 
     DisposableEffect(Unit) {
         mp.events().addMediaPlayerEventListener(
-            softwarePlayerEvents(viewModel, firstFrameCaptured, gate, pauseTimer, reportsPlaybackEnd)
+            softwarePlayerEvents(viewModel, firstFrameCaptured, gate, pauseTimer, reportsPlaybackEnd),
         )
         onDispose { stopAndRelease(gate, pauseTimer, mp, release, stopOn) }
     }
@@ -298,8 +301,8 @@ private fun SoftwareMediaLoad(
         val resumeAtMs = if (sameLoad) viewModel.currentPosition.coerceAtLeast(0L) else 0L
         loadedUrl.value = url
         loadedLoopVersion.intValue = viewModel.loopRestartVersion
-        firstFrameCaptured.value = false  // reset so next file gets the 200 ms grace window
-        SharedVideoOutput.frame.value = null  // clear stale frame while new media loads
+        firstFrameCaptured.value = false // reset so next file gets the 200 ms grace window
+        SharedVideoOutput.frame.value = null // clear stale frame while new media loads
         // VLC's stop waits for its decoder threads. This player draws through callbacks, so it is
         // stopped on the thread that also releases it, and the load waits for that without
         // holding the event thread.

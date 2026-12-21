@@ -60,9 +60,11 @@ fun railTag(paneName: String): String = "customize_rail_$paneName"
  * label, which would report the wrong mode for every vertical profile.
  */
 internal fun shownDisplayMode(mode: String): String =
-    if (mode == Constants.DISPLAY_MODE_LOWER_THIRD_VERTICAL)
+    if (mode == Constants.DISPLAY_MODE_LOWER_THIRD_VERTICAL) {
         Constants.DISPLAY_MODE_LOWER_THIRD_HORIZONTAL
-    else mode
+    } else {
+        mode
+    }
 
 /**
  * The mode to store when the operator picks [picked] on a profile currently in [current].
@@ -74,7 +76,11 @@ internal fun shownDisplayMode(mode: String): String =
 internal fun pickedDisplayMode(picked: String, current: String): String =
     if (picked == Constants.DISPLAY_MODE_LOWER_THIRD_HORIZONTAL &&
         current == Constants.DISPLAY_MODE_LOWER_THIRD_VERTICAL
-    ) current else picked
+    ) {
+        current
+    } else {
+        picked
+    }
 
 /**
  * The elements of [pane] this profile actually draws, in chip order.

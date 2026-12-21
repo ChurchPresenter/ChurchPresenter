@@ -77,10 +77,15 @@ object PresentationLoader {
                         format = DeckFormat.PDF,
                         slideWidthPt = meta.pageWidthPt,
                         slideHeightPt = meta.pageHeightPt,
-                        slides = staticSlides(meta.pageCount, meta.pageWidthPt, meta.pageHeightPt,
-                            notes = emptyList(), fidelity = Fidelity.NATIVE),
-                        source = DeckSource.Pdf(file)
-                    )
+                        slides = staticSlides(
+                            meta.pageCount,
+                            meta.pageWidthPt,
+                            meta.pageHeightPt,
+                            notes = emptyList(),
+                            fidelity = Fidelity.NATIVE,
+                        ),
+                        source = DeckSource.Pdf(file),
+                    ),
                 )
             }
         }
@@ -99,10 +104,10 @@ object PresentationLoader {
                         transition = slideMeta.transition,
                         layers = slideMeta.layers?.takeIf { it.isNotEmpty() }
                             ?: listOf(
-                                LayerSpec.StaticComposite(id = "slide-$index", zIndex = 0, boundsPt = fullBounds)
+                                LayerSpec.StaticComposite(id = "slide-$index", zIndex = 0, boundsPt = fullBounds),
                             ),
                         timeline = slideMeta.timeline,
-                        fidelity = Fidelity.NATIVE
+                        fidelity = Fidelity.NATIVE,
                     )
                 }
                 LoadResult.Success(
@@ -113,8 +118,8 @@ object PresentationLoader {
                         slideHeightPt = meta.pageHeightPt,
                         slides = slides,
                         warnings = meta.warnings,
-                        source = DeckSource.PowerPoint(file, isPptx)
-                    )
+                        source = DeckSource.PowerPoint(file, isPptx),
+                    ),
                 )
             }
         }
@@ -142,7 +147,7 @@ object PresentationLoader {
     private fun buildNativeKeynoteDeck(
         file: File,
         scene: KeynoteScene,
-        analysis: KeynoteStaticSupport.Analysis
+        analysis: KeynoteStaticSupport.Analysis,
     ): Deck? {
         val warnings = mutableListOf<String>()
 
@@ -177,11 +182,13 @@ object PresentationLoader {
                         layers = layers.map { spec ->
                             if (spec.id !in remapped.second) {
                                 spec
-                            } else when (spec) {
-                                is LayerSpec.Shape -> spec.copy(initiallyVisible = false)
-                                is LayerSpec.Media -> spec.copy(initiallyVisible = false)
-                                is LayerSpec.ParagraphText -> spec.copy(initiallyVisible = false)
-                                else -> spec
+                            } else {
+                                when (spec) {
+                                    is LayerSpec.Shape -> spec.copy(initiallyVisible = false)
+                                    is LayerSpec.Media -> spec.copy(initiallyVisible = false)
+                                    is LayerSpec.ParagraphText -> spec.copy(initiallyVisible = false)
+                                    else -> spec
+                                }
                             }
                         }
                     }
@@ -194,7 +201,7 @@ object PresentationLoader {
                 layers = layers
                     ?: listOf(LayerSpec.StaticComposite("slide-${knSlide.index}", 0, fullBounds)),
                 timeline = timeline,
-                fidelity = if (gated) Fidelity.STATIC_FALLBACK else Fidelity.NATIVE
+                fidelity = if (gated) Fidelity.STATIC_FALLBACK else Fidelity.NATIVE,
             )
         }
         // A fully-gated deck with no usable native content renders better through the plain
@@ -208,7 +215,7 @@ object PresentationLoader {
             slideHeightPt = scene.slideHeightPt,
             slides = slides,
             warnings = warnings,
-            source = DeckSource.KeynoteNative(scene, fallback)
+            source = DeckSource.KeynoteNative(scene, fallback),
         )
     }
 
@@ -238,15 +245,19 @@ object PresentationLoader {
                 slideWidthPt = 720.0,
                 slideHeightPt = 405.0,
                 slides = staticSlides(
-                    analysis.orderedThumbnailEntries.size, FALLBACK_SLIDE_W_PT, FALLBACK_SLIDE_H_PT,
+                    analysis.orderedThumbnailEntries.size,
+                    FALLBACK_SLIDE_W_PT,
+                    FALLBACK_SLIDE_H_PT,
                     notes = analysis.notes,
-                    fidelity = Fidelity.STATIC_FALLBACK
+                    fidelity = Fidelity.STATIC_FALLBACK,
                 ),
                 warnings = warnings,
                 source = DeckSource.KeynoteStatic(
-                    file, KeynoteStaticStrategy.THUMBNAILS, analysis.orderedThumbnailEntries
-                )
-            )
+                    file,
+                    KeynoteStaticStrategy.THUMBNAILS,
+                    analysis.orderedThumbnailEntries,
+                ),
+            ),
         )
     }
 
@@ -276,13 +287,14 @@ object PresentationLoader {
                     slideHeightPt = meta.metadata.pageHeightPt,
                     slides = staticSlides(
                         meta.metadata.pageCount,
-                        meta.metadata.pageWidthPt, meta.metadata.pageHeightPt,
+                        meta.metadata.pageWidthPt,
+                        meta.metadata.pageHeightPt,
                         notes = analysis.notes,
-                        fidelity = Fidelity.STATIC_FALLBACK
+                        fidelity = Fidelity.STATIC_FALLBACK,
                     ),
                     warnings = warnings,
-                    source = DeckSource.KeynoteStatic(file, KeynoteStaticStrategy.PREVIEW_PDF)
-                )
+                    source = DeckSource.KeynoteStatic(file, KeynoteStaticStrategy.PREVIEW_PDF),
+                ),
             )
         } finally {
             tempPdf.delete()
@@ -294,7 +306,7 @@ object PresentationLoader {
         widthPt: Double,
         heightPt: Double,
         notes: List<String>,
-        fidelity: Fidelity
+        fidelity: Fidelity,
     ): List<Slide> {
         val bounds = RectPt(0.0, 0.0, widthPt, heightPt)
         return (0 until count).map { index ->
@@ -304,7 +316,7 @@ object PresentationLoader {
                 transition = null,
                 layers = listOf(LayerSpec.StaticComposite(id = "slide-$index", zIndex = 0, boundsPt = bounds)),
                 timeline = null,
-                fidelity = fidelity
+                fidelity = fidelity,
             )
         }
     }

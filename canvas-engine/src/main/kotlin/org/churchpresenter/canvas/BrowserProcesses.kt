@@ -8,13 +8,13 @@ import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import org.churchpresenter.diagnostics.Log
 import java.io.IOException
 import java.net.ServerSocket
 import java.net.URI
 import java.net.http.HttpClient
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse
-import org.churchpresenter.diagnostics.Log
 
 /** The headless browser processes behind the browser source: finding one, its port, and stopping it. */
 internal object BrowserProcesses {
@@ -45,7 +45,7 @@ internal object BrowserProcesses {
                 "${System.getenv("LOCALAPPDATA")}\\Microsoft\\Edge\\Application\\msedge.exe",
                 "${System.getenv("ProgramFiles")}\\Google\\Chrome\\Application\\chrome.exe",
                 "${System.getenv("ProgramFiles(x86)")}\\Google\\Chrome\\Application\\chrome.exe",
-                "${System.getenv("LOCALAPPDATA")}\\Google\\Chrome\\Application\\chrome.exe"
+                "${System.getenv("LOCALAPPDATA")}\\Google\\Chrome\\Application\\chrome.exe",
             )
             osName.contains("mac") -> listOf(
                 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
@@ -53,7 +53,7 @@ internal object BrowserProcesses {
                 "/Applications/Chromium.app/Contents/MacOS/Chromium",
                 // Homebrew paths
                 "/opt/homebrew/bin/chromium",
-                "/usr/local/bin/chromium"
+                "/usr/local/bin/chromium",
             )
             else -> listOf(
                 "/usr/bin/google-chrome-stable",
@@ -62,7 +62,7 @@ internal object BrowserProcesses {
                 "/usr/bin/chromium",
                 "/snap/bin/chromium",
                 "/usr/bin/microsoft-edge-stable",
-                "/usr/bin/microsoft-edge"
+                "/usr/bin/microsoft-edge",
             )
         }
         val found = candidates.firstOrNull { path ->
@@ -71,14 +71,17 @@ internal object BrowserProcesses {
         if (found != null) return found
 
         // Fallback: check PATH
-        val names = if (isWindows) listOf("msedge.exe", "chrome.exe")
-                    else listOf(
-                        "google-chrome-stable",
-                        "google-chrome",
-                        "chromium-browser",
-                        "chromium",
-                        "microsoft-edge-stable"
-                    )
+        val names = if (isWindows) {
+            listOf("msedge.exe", "chrome.exe")
+        } else {
+            listOf(
+                "google-chrome-stable",
+                "google-chrome",
+                "chromium-browser",
+                "chromium",
+                "microsoft-edge-stable",
+            )
+        }
         val whichCmd = if (isWindows) "where" else "which"
         return names.firstNotNullOfOrNull { name -> browserOnPath(whichCmd, name) }
     }
@@ -98,9 +101,12 @@ internal object BrowserProcesses {
             if (isWindows) {
                 // Find headless Chrome/Edge processes via wmic
                 val proc = ProcessBuilder(
-                    "wmic", "process", "where",
+                    "wmic",
+                    "process",
+                    "where",
                     "CommandLine like '%--headless%' and (Name='msedge.exe' or Name='chrome.exe')",
-                    "get", "ProcessId"
+                    "get",
+                    "ProcessId",
                 ).redirectErrorStream(true).start()
                 val output = proc.inputStream.bufferedReader().readText()
                 proc.waitFor(WMIC_TIMEOUT_S, java.util.concurrent.TimeUnit.SECONDS)

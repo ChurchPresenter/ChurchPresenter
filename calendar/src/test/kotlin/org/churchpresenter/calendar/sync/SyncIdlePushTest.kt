@@ -40,7 +40,11 @@ class SyncIdlePushTest {
     )
 
     private fun service(id: String, name: String) = PlannedService(
-        id = id, date = "2026-09-27", name = name, startTime = "10:00", updatedAt = "2026-09-19T00:00:00Z",
+        id = id,
+        date = "2026-09-27",
+        name = name,
+        startTime = "10:00",
+        updatedAt = "2026-09-19T00:00:00Z",
     )
 
     private fun statePushes() = relay.calls.count { it == "PUT /state" }

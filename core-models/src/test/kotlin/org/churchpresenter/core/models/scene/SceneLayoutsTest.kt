@@ -307,11 +307,16 @@ class SceneLayoutsTest {
     @Test
     fun `opacity is the layer's own in both layouts`() {
         val faded = SceneSource.ImageSource(
-            id = "picture", name = "Picture", filePath = "/p.png",
+            id = "picture",
+            name = "Picture",
+            filePath = "/p.png",
             transform = SourceTransform(opacity = 0.4f),
         )
         val scene = Scene(
-            id = "s", canvasWidth = 1920, canvasHeight = 1080, sources = listOf(faded),
+            id = "s",
+            canvasWidth = 1920,
+            canvasHeight = 1080,
+            sources = listOf(faded),
             alternate = SceneAlternateLayout(mapOf("picture" to SourceTransform(width = 0.5f, opacity = 1f))),
         )
         assertNear(0.4f, scene.alternateScene().sources.single().transform.opacity)

@@ -1,12 +1,5 @@
 package org.churchpresenter.bibletab
 
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import org.churchpresenter.hosanna.composables.model.ChipSize
-import org.churchpresenter.hosanna.composables.chip.FilterChip
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.VerticalScrollbar
@@ -40,10 +33,6 @@ import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material.icons.filled.SearchOff
 import androidx.compose.material.icons.filled.Speed
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -57,6 +46,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -64,7 +54,19 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import kotlinx.coroutines.delay
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ChipSize
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_close
+import org.churchpresenter.sharedui.composables.finalPassCombinedClickable
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_next_verse_speed_balanced
 import org.churchpresenter.strings.generated.resources.bible_next_verse_speed_fast
@@ -100,15 +102,10 @@ import org.churchpresenter.strings.generated.resources.bible_stt_text_match_hint
 import org.churchpresenter.strings.generated.resources.bible_stt_track_transcription
 import org.churchpresenter.strings.generated.resources.bible_stt_track_translation
 import org.churchpresenter.strings.generated.resources.bible_stt_waiting_for_stt
-import org.churchpresenter.icons.generated.resources.ic_close
 import org.churchpresenter.strings.generated.resources.stt_status_connecting
 import org.churchpresenter.strings.generated.resources.stt_status_not_connected
 import org.churchpresenter.strings.generated.resources.stt_status_reconnecting
 import org.churchpresenter.strings.generated.resources.stt_status_unreachable
-import kotlinx.coroutines.delay
-import org.churchpresenter.sharedui.composables.finalPassCombinedClickable
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
@@ -116,6 +113,9 @@ import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 private const val SELECTION_BAR_WIDTH = 4f
 
@@ -210,7 +210,7 @@ private fun DetectionStatusRow(
     Row(
         modifier = Modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing06),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing08)
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         // The chips wrap when the panel is too narrow for them, so the clear key keeps its room.
         FlowRow(
@@ -221,27 +221,37 @@ private fun DetectionStatusRow(
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(end = spacing04)
+                modifier = Modifier.padding(end = spacing04),
             ) {
                 Icon(
                     imageVector = Icons.Filled.Mic,
                     contentDescription = null,
-                    tint = if (statusIsError) AppTheme.colors.error
-                           else AppTheme.colors.onSurfaceVariant.copy(alpha = 0.45f),
-                    modifier = Modifier.size(12.dp)
+                    tint = if (statusIsError) {
+                        AppTheme.colors.error
+                    } else {
+                        AppTheme.colors.onSurfaceVariant.copy(alpha = 0.45f)
+                    },
+                    modifier = Modifier.size(12.dp),
                 )
                 Spacer(Modifier.width(5.dp))
                 Text(
                     text = statusText,
                     style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.captionSmall.fontSize),
-                    color = if (statusIsError) AppTheme.colors.error
-                            else AppTheme.colors.onSurfaceVariant.copy(alpha = 0.45f)
+                    color = if (statusIsError) {
+                        AppTheme.colors.error
+                    } else {
+                        AppTheme.colors.onSurfaceVariant.copy(alpha = 0.45f)
+                    },
                 )
             }
 
             DetectionEngineChips(
-                autoFollowEnabled, textMatchLevel, continuationSpeed,
-                onAutoFollowChange, onTextMatchLevelChange, onContinuationSpeedChange,
+                autoFollowEnabled,
+                textMatchLevel,
+                continuationSpeed,
+                onAutoFollowChange,
+                onTextMatchLevelChange,
+                onContinuationSpeedChange,
             )
             if (showFlagButtons) {
                 DetectionFlagButtons(canFlagLive, onFlag)
@@ -324,7 +334,7 @@ private fun DetectionFlagButtons(canFlagLive: Boolean, onFlag: (kind: String) ->
 
         enabled = canFlagLive,
         disabledTooltip = stringResource(Res.string.bible_stt_flag_needs_live),
-        onClick = { onFlag("wrong_passage") }
+        onClick = { onFlag("wrong_passage") },
     )
     FlagPillButton(
         icon = Icons.Filled.FastForward,
@@ -332,13 +342,13 @@ private fun DetectionFlagButtons(canFlagLive: Boolean, onFlag: (kind: String) ->
         tooltip = stringResource(Res.string.bible_stt_flag_premature_hint),
         enabled = canFlagLive,
         disabledTooltip = stringResource(Res.string.bible_stt_flag_needs_live),
-        onClick = { onFlag("premature") }
+        onClick = { onFlag("premature") },
     )
     FlagPillButton(
         icon = Icons.Filled.SearchOff,
         label = stringResource(Res.string.bible_stt_flag_missed),
         tooltip = stringResource(Res.string.bible_stt_flag_missed_hint),
-        onClick = { onFlag("missed_passage") }
+        onClick = { onFlag("missed_passage") },
     )
 }
 
@@ -355,12 +365,12 @@ private fun DetectionList(
     Box(
         modifier = Modifier.fillMaxWidth()
             .height(DETECTION_LIST_HEIGHT)
-            .testTag(DETECTION_LIST_TAG)
+            .testTag(DETECTION_LIST_TAG),
     ) {
         Column(
             modifier = Modifier.fillMaxWidth()
                 .verticalScroll(detScroll)
-                .padding(end = spacing10)
+                .padding(end = spacing10),
         ) {
             detections.forEachIndexed { idx, ref ->
                 // Keyed, so an open version popover stays with its detection as new ones arrive above.
@@ -372,7 +382,7 @@ private fun DetectionList(
         if (detections.size > DETECTION_VISIBLE_ROWS) {
             VerticalScrollbar(
                 modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-                adapter = rememberScrollbarAdapter(detScroll)
+                adapter = rememberScrollbarAdapter(detScroll),
             )
         }
     }
@@ -393,8 +403,11 @@ private fun DetectionRow(
         modifier = Modifier.fillMaxWidth()
             .testTag(DETECTION_ROW_TAG)
             .background(
-                if (isSelected) AppTheme.colors.surfaceVariant
-                else AppTheme.colors.surface
+                if (isSelected) {
+                    AppTheme.colors.surfaceVariant
+                } else {
+                    AppTheme.colors.surface
+                },
             )
             .drawBehind {
                 if (isSelected) drawRect(color = markerColor, size = Size(SELECTION_BAR_WIDTH, size.height))
@@ -402,15 +415,15 @@ private fun DetectionRow(
             // Final pass, so the version button inside the row keeps its own click.
             .finalPassCombinedClickable(
                 onClick = { onDetectionClick(idx) },
-                onDoubleClick = { onDetectionDoubleClick(idx) }
+                onDoubleClick = { onDetectionDoubleClick(idx) },
             )
-            .padding(start = spacing12, top = spacing04, end = spacing06, bottom = spacing04)
+            .padding(start = spacing12, top = spacing04, end = spacing06, bottom = spacing04),
     ) {
         DetectionBadges(ref)
         Text(
             text = buildAnnotatedString {
                 withStyle(
-                    SpanStyle(fontWeight = FontWeight.SemiBold, color = AppTheme.colors.primary)
+                    SpanStyle(fontWeight = FontWeight.SemiBold, color = AppTheme.colors.primary),
                 ) {
                     append(ref.label)
                 }
@@ -420,7 +433,7 @@ private fun DetectionRow(
             color = AppTheme.colors.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         )
 
         ref.detectedVersion?.let { DetectedVersion(it) }
@@ -437,24 +450,29 @@ private fun DetectionBadges(ref: DetectedReference) {
         ref.sources.forEach { src ->
             val (icon, descRes, tint) = when (src) {
                 DetectionSource.EXPLICIT -> Triple(
-                    Icons.Filled.RecordVoiceOver, Res.string.bible_stt_src_explicit,
-                    AppTheme.colors.primary
+                    Icons.Filled.RecordVoiceOver,
+                    Res.string.bible_stt_src_explicit,
+                    AppTheme.colors.primary,
                 )
                 DetectionSource.REVERSE -> Triple(
-                    Icons.Filled.FormatQuote, Res.string.bible_stt_src_reverse,
-                    AppTheme.colors.tertiary
+                    Icons.Filled.FormatQuote,
+                    Res.string.bible_stt_src_reverse,
+                    AppTheme.colors.tertiary,
                 )
                 DetectionSource.CONTINUATION -> Triple(
-                    Icons.AutoMirrored.Filled.ArrowForward, Res.string.bible_stt_src_continuation,
-                    AppTheme.colors.secondary
+                    Icons.AutoMirrored.Filled.ArrowForward,
+                    Res.string.bible_stt_src_continuation,
+                    AppTheme.colors.secondary,
                 )
                 DetectionSource.CHAPTER_SCAN -> Triple(
-                    Icons.AutoMirrored.Filled.ManageSearch, Res.string.bible_stt_src_chapter_scan,
-                    AppTheme.colors.tertiary
+                    Icons.AutoMirrored.Filled.ManageSearch,
+                    Res.string.bible_stt_src_chapter_scan,
+                    AppTheme.colors.tertiary,
                 )
                 DetectionSource.CHAPTER_HISTORY -> Triple(
-                    Icons.Filled.History, Res.string.bible_stt_src_chapter_history,
-                    AppTheme.colors.tertiary
+                    Icons.Filled.History,
+                    Res.string.bible_stt_src_chapter_history,
+                    AppTheme.colors.tertiary,
                 )
             }
             Tooltip(text = stringResource(descRes)) {
@@ -462,7 +480,7 @@ private fun DetectionBadges(ref: DetectedReference) {
                     imageVector = icon,
                     contentDescription = stringResource(descRes),
                     tint = tint,
-                    modifier = Modifier.size(13.dp)
+                    modifier = Modifier.size(13.dp),
                 )
             }
             Spacer(Modifier.width(3.dp))
@@ -472,12 +490,12 @@ private fun DetectionBadges(ref: DetectedReference) {
             Triple(
                 DetectionTrack.TRANSCRIPTION,
                 Icons.Filled.Mic,
-                Res.string.bible_stt_track_transcription
+                Res.string.bible_stt_track_transcription,
             ),
             Triple(
                 DetectionTrack.TRANSLATION,
                 Icons.Filled.Public,
-                Res.string.bible_stt_track_translation
+                Res.string.bible_stt_track_translation,
             ),
         ).forEach { (track, icon, descRes) ->
             if (track in ref.tracks) {
@@ -486,7 +504,7 @@ private fun DetectionBadges(ref: DetectedReference) {
                         imageVector = icon,
                         contentDescription = stringResource(descRes),
                         tint = AppTheme.colors.primary,
-                        modifier = Modifier.size(13.dp)
+                        modifier = Modifier.size(13.dp),
                     )
                 }
                 Spacer(Modifier.width(3.dp))

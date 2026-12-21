@@ -9,8 +9,8 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.sp
-import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.churchpresenter.core.models.text.TextBackdrop
+import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 
 /**
  * Draws [backdrop] behind text already laid out as [layout].

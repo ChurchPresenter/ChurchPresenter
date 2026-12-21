@@ -4,13 +4,13 @@ package org.churchpresenter.qa.screenshot
 
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.QASettings
 import org.churchpresenter.qa.QALabel
+import org.churchpresenter.qa.QAManager
 import org.churchpresenter.qa.clickQaLabel
 import org.churchpresenter.qa.qaButton
 import org.churchpresenter.qa.qaButton2
@@ -18,11 +18,11 @@ import org.churchpresenter.qa.qaTab
 import org.churchpresenter.qa.selectFilter
 import org.churchpresenter.qa.selectSort
 import org.churchpresenter.qa.typeQuestion
-import org.churchpresenter.qa.QAManager
-import kotlin.test.Test
-import androidx.compose.ui.test.onNodeWithText
-import org.churchpresenter.sharedui.screenshot.captureTo
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.QASettings
 import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureTo
+import kotlin.test.Test
 
 /**
  * Every state of the Q&A tab, in both themes.
@@ -214,7 +214,10 @@ class QATabScreenshotTest {
     private fun QAManager.asked() {
         ask()
         questions.first { it.text == APPROVED_TEXT }.let { approveQuestion(it.id) }
-        questions.first { it.text == QUESTIONS[1] }.let { approveQuestion(it.id); markDone(it.id) }
+        questions.first { it.text == QUESTIONS[1] }.let {
+            approveQuestion(it.id)
+            markDone(it.id)
+        }
         questions.first { it.text == QUESTIONS[3] }.let { denyQuestion(it.id) }
     }
 

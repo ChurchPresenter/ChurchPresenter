@@ -31,13 +31,13 @@ class MacroStripScreenshotTest {
 
     private fun shoot(name: String, runs: MacroDeckRuns, shown: List<Macro> = macros) =
         captureComponent(SECTION, name) {
-        Box(Modifier.width(WIDTH.dp)) {
-            MacroStrip(
-                MacroDeckState(shown, runs, emptyList(), keys),
-                MacroDeckActions(onRun = {}, onStop = {}, onConfirm = {}, onCancelAsk = {}, onOpenBuilder = {}),
-            )
+            Box(Modifier.width(WIDTH.dp)) {
+                MacroStrip(
+                    MacroDeckState(shown, runs, emptyList(), keys),
+                    MacroDeckActions(onRun = {}, onStop = {}, onConfirm = {}, onCancelAsk = {}, onOpenBuilder = {}),
+                )
+            }
         }
-    }
 
     @Test
     fun `idle, with no run yet`() = shoot("idle", MacroDeckRuns(null, null, null))

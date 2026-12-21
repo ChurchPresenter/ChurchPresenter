@@ -1,6 +1,7 @@
 package org.churchpresenter.stt
 
 import androidx.compose.runtime.State
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import io.socket.client.IO
 import io.socket.client.Socket
@@ -8,11 +9,10 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import org.churchpresenter.core.models.stt.HighlightedWord
+import org.churchpresenter.core.models.stt.STTSegment
 import org.json.JSONObject
 import java.net.URI
-import org.churchpresenter.core.models.stt.STTSegment
-import org.churchpresenter.core.models.stt.HighlightedWord
-import androidx.compose.runtime.mutableIntStateOf
 
 class STTManager {
 
@@ -204,8 +204,12 @@ class STTManager {
 
         /** Every event the manager listens for. */
         val SOCKET_EVENTS = listOf(
-            Socket.EVENT_CONNECT, Socket.EVENT_DISCONNECT, Socket.EVENT_CONNECT_ERROR,
-            TRANSCRIPTION_UPDATE, TRANSLATION_UPDATE, WORD_HIGHLIGHTING_UPDATE,
+            Socket.EVENT_CONNECT,
+            Socket.EVENT_DISCONNECT,
+            Socket.EVENT_CONNECT_ERROR,
+            TRANSCRIPTION_UPDATE,
+            TRANSLATION_UPDATE,
+            WORD_HIGHLIGHTING_UPDATE,
         )
     }
 }

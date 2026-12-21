@@ -74,7 +74,8 @@ class MergeTileTest {
                 "ndi:0" to DisplayRect(0, 0, 1280, 720),
             ),
             draws = mapOf(
-                "screen:0" to draw, "screen:1" to draw,
+                "screen:0" to draw,
+                "screen:1" to draw,
                 "ndi:0" to TileDraw(TileCorrection(), real = false),
             ),
             windowHost = "screen:0",

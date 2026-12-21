@@ -13,12 +13,12 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.unit.dp
-import kotlin.test.Test
 import org.churchpresenter.hosanna.composables.foundation.ButtonState
 import org.churchpresenter.hosanna.composables.model.ScreenPosition
 import org.churchpresenter.hosanna.composables.testing.frozenSource
 import org.churchpresenter.hosanna.composables.testing.hosannaComponent
 import org.churchpresenter.hosanna.composables.testing.hosannaPopup
+import kotlin.test.Test
 
 class PositionPickerScreenshotTest {
 
@@ -70,7 +70,10 @@ class PositionPickerScreenshotTest {
     @Test
     fun focused() = hosannaComponent(section, "focused") {
         PositionPicker(
-            ScreenPosition.BottomCenter, {}, label, ::name,
+            ScreenPosition.BottomCenter,
+            {},
+            label,
+            ::name,
             interactionSource = remember { frozenSource(ButtonState.Focused) },
         )
     }

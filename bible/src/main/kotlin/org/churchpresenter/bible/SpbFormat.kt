@@ -71,7 +71,7 @@ internal fun openHeaderReader(resourcePath: String): java.io.BufferedReader {
     val path = Paths.get(resourcePath)
     if (!Files.exists(path)) {
         throw FileNotFoundException(
-            "loadBooksOnly: module not found on classpath or filesystem: $resourcePath"
+            "loadBooksOnly: module not found on classpath or filesystem: $resourcePath",
         )
     }
     return Files.newBufferedReader(path, StandardCharsets.UTF_8)
@@ -114,5 +114,5 @@ internal fun openSpbReader(resourcePath: String): java.io.BufferedReader {
 /** Encodes (bookId, chapterNum) as a single Long key for the HashMap. */
 internal fun chapterKey(
     book: Int,
-    chapter: Int
+    chapter: Int,
 ): Long = book.toLong().shl(CHAPTER_KEY_BOOK_SHIFT) or chapter.toLong()

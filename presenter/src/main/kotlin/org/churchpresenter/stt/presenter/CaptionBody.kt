@@ -171,7 +171,9 @@ private const val WHOLE_PERCENT = 100
  * when dimming is off.
  */
 internal fun unitAlphas(unitCount: Int, reading: CaptionReading): List<Float> = List(unitCount) { i ->
-    if (!reading.dimOlderLines) 1f else {
+    if (!reading.dimOlderLines) {
+        1f
+    } else {
         val age = unitCount - 1 - i
         val floor = reading.dimFloorPercent.coerceIn(0, WHOLE_PERCENT) / WHOLE_PERCENT.toFloat()
         (1f - age * reading.dimStepPercent.coerceIn(0, WHOLE_PERCENT) / WHOLE_PERCENT.toFloat()).coerceAtLeast(floor)

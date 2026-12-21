@@ -111,8 +111,8 @@ class SpecPort10Test {
                             // The port is tuned at the default hairline (linePx = 2 px);
                             // borderThickness > 0 is covered by the extra below with its
                             // documented y deviations (deviation 1).
-                            borderThickness = 0f
-                        )
+                            borderThickness = 0f,
+                        ),
                     )
                 }
             }
@@ -163,8 +163,9 @@ class SpecPort10Test {
             val actualLayers = actual["layers"]!!.jsonArray.map { it.jsonObject }
 
             assertEquals(
-                expectedLayers.map { it.name() }, actualLayers.map { it.name() },
-                "layer names/order [$label]"
+                expectedLayers.map { it.name() },
+                actualLayers.map { it.name() },
+                "layer names/order [$label]",
             )
 
             val inFrames = (cfg.animDuration * 60).roundToInt()

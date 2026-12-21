@@ -14,7 +14,9 @@ import org.churchpresenter.settings.utils.Constants
  * is present.
  */
 internal fun availableSongColumns(songbookCount: Int, hasAddToSchedule: Boolean): List<String> = buildList {
-    add(SongColumnId.NUMBER); add(SongColumnId.ALIAS); add(SongColumnId.TITLE)
+    add(SongColumnId.NUMBER)
+    add(SongColumnId.ALIAS)
+    add(SongColumnId.TITLE)
     if (songbookCount > 1) add(SongColumnId.SONGBOOK)
     add(SongColumnId.TUNE)
     add(SongColumnId.PLAY_COUNT)
@@ -92,14 +94,24 @@ internal fun draggedColumnIndex(
         var i = currentIdx + 1
         while (i < visibleCols.size) {
             val w = columnWidthPx(visibleCols[i]) + handleWidthPx
-            if (remaining >= w / 2f) { newIdx = i; remaining -= w } else break
+            if (remaining >= w / 2f) {
+                newIdx = i
+                remaining -= w
+            } else {
+                break
+            }
             i++
         }
     } else {
         var i = currentIdx - 1
         while (i >= 0) {
             val w = columnWidthPx(visibleCols[i]) + handleWidthPx
-            if (-remaining >= w / 2f) { newIdx = i; remaining += w } else break
+            if (-remaining >= w / 2f) {
+                newIdx = i
+                remaining += w
+            } else {
+                break
+            }
             i--
         }
     }

@@ -1,13 +1,5 @@
 package org.churchpresenter.signage.tab
 
-import org.churchpresenter.hosanna.composables.interaction.toggleRow
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.field.DropdownTrigger
-import org.churchpresenter.hosanna.composables.field.MenuItem
-import org.churchpresenter.hosanna.composables.selection.SwitchControl
-import org.churchpresenter.hosanna.composables.field.Menu
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.getValue
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.focusable
@@ -25,22 +17,28 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Info
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.theme.keyboardFocusRing
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.field.DropdownTrigger
+import org.churchpresenter.hosanna.composables.field.Menu
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.toggleRow
+import org.churchpresenter.hosanna.composables.selection.SwitchControl
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
@@ -48,6 +46,7 @@ import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.keyboardFocusRing
 
 /**
  * A signage dialog's title: [kind]'s tile (or [icon] on [tint]), the title, and a line under it on
@@ -72,7 +71,7 @@ internal fun SignageDialogTitle(
         }
         Column(Modifier.weight(1f, fill = false)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(title, style = AppTheme.typography.headline, fontWeight = FontWeight.Bold)
+                Text(title, style = AppTheme.typography.headlineBold)
                 if (info != null) {
                     Spacer(Modifier.size(6.dp))
                     InfoHint(info)
@@ -96,8 +95,7 @@ internal fun FieldCaption(text: String, modifier: Modifier = Modifier, info: Str
     Row(modifier = modifier.padding(bottom = spacing06), verticalAlignment = Alignment.CenterVertically) {
         Text(
             text,
-            style = AppTheme.typography.captionStrong,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.captionSemiBold,
             color = AppTheme.colors.onSurfaceVariant,
         )
         if (info != null) {
@@ -129,7 +127,7 @@ internal fun InfoSwitch(
         ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(title, style = AppTheme.typography.body, fontWeight = FontWeight.SemiBold)
+        Text(title, style = AppTheme.typography.bodySemiBold)
         if (info != null) {
             Spacer(Modifier.size(6.dp))
             InfoHint(info)
@@ -195,7 +193,7 @@ internal fun ChoiceTile(
             }
         }
         Column {
-            Text(title, style = AppTheme.typography.body, fontWeight = FontWeight.SemiBold)
+            Text(title, style = AppTheme.typography.bodySemiBold)
             if (description != null) {
                 Text(
                     description,
@@ -237,8 +235,7 @@ internal fun PickerField(
                 leading?.invoke()
                 Text(
                     value,
-                    style = AppTheme.typography.body,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.bodySemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

@@ -3,9 +3,9 @@ package org.churchpresenter.bible
 import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.diagnostics.Log
 import java.nio.charset.CharacterCodingException
+import java.nio.charset.StandardCharsets
 import java.nio.file.Files
 import java.nio.file.Paths
-import java.nio.charset.StandardCharsets
 
 internal const val MIN_SHORTENABLE_WORD_LENGTH = 3
 internal const val MAX_ACRONYM_WORDS = 4
@@ -182,12 +182,14 @@ class Bible {
         // that is the books it got to, not nothing.
         for (b in headerOrder) {
             val name = parsedBookNames[b] ?: "Book $b"
-            books.add(BibleBook(
-                book = name,
-                bookId = b.toString(),
-                chapterCount = parsedChapterCounts[b] ?: 0,
-                abbreviation = generateAbbreviation(name)
-            ))
+            books.add(
+                BibleBook(
+                    book = name,
+                    bookId = b.toString(),
+                    chapterCount = parsedChapterCounts[b] ?: 0,
+                    abbreviation = generateAbbreviation(name),
+                ),
+            )
         }
     }
 
@@ -239,7 +241,8 @@ class Bible {
             }
         } catch (e: Exception) {
             recordLoadFailure(
-                e, resourcePath,
+                e,
+                resourcePath,
                 parsedAnything = operatorBible.isNotEmpty() || state.headerOrder.isNotEmpty(),
             )
         }
@@ -377,12 +380,14 @@ class Bible {
                 ?: bookNames.getOrNull(b - 1)
                 ?: fromHeader
                 ?: "Book $b"
-            books.add(BibleBook(
-                book = name,
-                bookId = b.toString(),
-                chapterCount = state.bookChapterMap[b]?.maxOrNull() ?: 0,
-                abbreviation = generateAbbreviation(name)
-            ))
+            books.add(
+                BibleBook(
+                    book = name,
+                    bookId = b.toString(),
+                    chapterCount = state.bookChapterMap[b]?.maxOrNull() ?: 0,
+                    abbreviation = generateAbbreviation(name),
+                ),
+            )
         }
     }
 
@@ -467,7 +472,7 @@ class Bible {
         allWords: Boolean,
         searchExp: Regex,
         book: Int? = null,
-        chapter: Int? = null
+        chapter: Int? = null,
     ): List<BibleSearch> = CrashReporter.trace("bible.search", "Search Bible") {
         val returnResults = mutableListOf<BibleSearch>()
         var sw = searchExp.pattern
@@ -478,7 +483,9 @@ class Bible {
             sw.split("|").map { word ->
                 Regex("\\b${Regex.escape(word)}\\b", RegexOption.IGNORE_CASE)
             }
-        } else emptyList()
+        } else {
+            emptyList()
+        }
 
         operatorBible
             .filter { bv ->
@@ -508,16 +515,18 @@ class Bible {
         val chapter = bv.chapter.toString()
         val verse = bv.verseNumber.toString()
 
-        bsl.add(BibleSearch(
-            book = bookName,
-            chapter = chapter,
-            verse = verse,
-            verseText = "$bookName $chapter:$verse ${bv.verseText}",
-            bookId = bv.book,
-            chapterNumber = bv.chapter,
-            verseNumber = bv.verseNumber,
-            matchedText = bv.verseText,
-        ))
+        bsl.add(
+            BibleSearch(
+                book = bookName,
+                chapter = chapter,
+                verse = verse,
+                verseText = "$bookName $chapter:$verse ${bv.verseText}",
+                bookId = bv.book,
+                chapterNumber = bv.chapter,
+                verseNumber = bv.verseNumber,
+                matchedText = bv.verseText,
+            ),
+        )
     }
 
     fun getBookCount(): Int {
@@ -632,8 +641,11 @@ class Bible {
      * Returns: (bookName, verseText, verseId, displayChapter, displayVerse)
      */
     data class CodeLookupResult(
-        val bookName: String, val verseText: String, val verseId: String,
-        val displayChapter: Int, val displayVerse: Int
+        val bookName: String,
+        val verseText: String,
+        val verseId: String,
+        val displayChapter: Int,
+        val displayVerse: Int,
     )
 
     fun getVerseDetailsByCode(codeBook: Int, codeChapter: Int, codeVerse: Int): CodeLookupResult? {

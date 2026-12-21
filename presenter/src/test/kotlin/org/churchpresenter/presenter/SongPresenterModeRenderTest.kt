@@ -7,10 +7,10 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.core.models.songs.SectionTranslation
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.settings.utils.Constants
 import kotlin.test.Test
 
@@ -48,7 +48,7 @@ class SongPresenterModeRenderTest {
             Box(screen) {
                 SongPresenter(
                     lyricSection = current,
-                    appSettings = AppSettings(),   // lookAheadDisplayMode defaults to whole-verse
+                    appSettings = AppSettings(), // lookAheadDisplayMode defaults to whole-verse
                     lookAheadEnabled = true,
                     allLyricSections = listOf(current, next),
                     displaySectionIndex = 0,

@@ -8,15 +8,15 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import kotlinx.coroutines.runBlocking
-import org.churchpresenter.lowerthird.render.LottieRenderCache
 import org.churchpresenter.atem.AtemMediaSlot
 import org.churchpresenter.atem.AtemState
 import org.churchpresenter.atem.FakeAtemSwitcher
+import org.churchpresenter.lowerthird.render.LottieRenderCache
 import org.churchpresenter.settings.AtemSettings
-import java.io.File
-import java.nio.file.Files
 import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.BeforeAll
+import java.io.File
+import java.nio.file.Files
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -314,7 +314,7 @@ class LowerThirdAtemUploadTest {
         // so "every byte arrived" would hold without a transfer having been exercised.
         assertTrue(
             payloadBytes > 1_000,
-            "the rendered frame is only $payloadBytes bytes — the fixture has stopped producing detail"
+            "the rendered frame is only $payloadBytes bytes — the fixture has stopped producing detail",
         )
     }
 }

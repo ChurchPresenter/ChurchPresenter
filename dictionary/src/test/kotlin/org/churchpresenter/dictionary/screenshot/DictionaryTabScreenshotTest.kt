@@ -3,24 +3,24 @@
 package org.churchpresenter.dictionary.screenshot
 
 import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.dictionary.data.InterlinearVerse
-import org.churchpresenter.dictionary.data.InterlinearWord
 import org.churchpresenter.core.models.dictionary.StrongsEntry
+import org.churchpresenter.dictionary.DictionaryFixture
 import org.churchpresenter.dictionary.DictionaryLabel
 import org.churchpresenter.dictionary.clickLanguageFilter
+import org.churchpresenter.dictionary.data.InterlinearVerse
+import org.churchpresenter.dictionary.data.InterlinearWord
 import org.churchpresenter.dictionary.dictButton
 import org.churchpresenter.dictionary.dictSearch
 import org.churchpresenter.dictionary.dictionaryTab
 import org.churchpresenter.dictionary.selectEntry
-import org.churchpresenter.dictionary.DictionaryFixture
-import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.performClick
-import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.captureTo
 import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureTo
+import kotlin.test.Test
 
 /**
  * Every state of the Strong's dictionary tab, in both themes.

@@ -5,8 +5,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
-import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.runBlocking
 import org.churchpresenter.ndi.FakeNdiLibrary
 import org.churchpresenter.ndi.NdiOutputMode
 import org.churchpresenter.ndi.NdiPixelFormat
@@ -14,12 +14,12 @@ import org.churchpresenter.ndi.NdiSender
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.models.Presenting
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.models.Presenting
 
 private const val OUTPUT_NAME = "Lower Third"
 private const val W = 8
@@ -308,12 +308,18 @@ class NdiVideoRendererTest {
         val (r, sender) = renderer(lib, receivers = 0, onReceiverSeen = { seen++ })
         sender.open()
         var now = 0L
-        repeat(POLLS_OVER_SEVERAL_SECONDS) { r.refreshReceivers(nowMs = now); now += NdiVideoRenderer.RECEIVER_POLL_MS }
+        repeat(POLLS_OVER_SEVERAL_SECONDS) {
+            r.refreshReceivers(nowMs = now)
+            now += NdiVideoRenderer.RECEIVER_POLL_MS
+        }
         assertEquals(0, seen)
 
         // The OBS operator opens the source ten minutes in, which is the normal case.
         lib.connections = 1
-        repeat(POLLS_OVER_SEVERAL_SECONDS) { r.refreshReceivers(nowMs = now); now += NdiVideoRenderer.RECEIVER_POLL_MS }
+        repeat(POLLS_OVER_SEVERAL_SECONDS) {
+            r.refreshReceivers(nowMs = now)
+            now += NdiVideoRenderer.RECEIVER_POLL_MS
+        }
 
         assertEquals(1, seen)
     }

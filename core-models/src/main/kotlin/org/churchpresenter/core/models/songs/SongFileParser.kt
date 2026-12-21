@@ -38,7 +38,7 @@ data class SongCache(
      * every time the folder watcher saw a change.
      */
     val songs: List<SongItem> = emptyList(),
-    val cachedSongs: List<CachedSong> = emptyList()
+    val cachedSongs: List<CachedSong> = emptyList(),
 )
 
 private const val TITLE_KEY_LENGTH = 6
@@ -199,9 +199,12 @@ class SongFileParser {
             var arrangement = SongArrangement()
             var extraHeader = emptyMap<String, String>()
             val headerStart = lines.indexOfFirst { it.trim() == "---" }
-            val headerClose = if (headerStart < 0) -1 else
+            val headerClose = if (headerStart < 0) {
+                -1
+            } else {
                 lines.subList(headerStart + 1, lines.size).indexOfFirst { it.trim() == "---" }
                     .takeIf { it >= 0 }?.plus(headerStart + 1) ?: -1
+            }
             val headerEndIndex = if (headerClose < 0) 0 else headerClose + 1
 
             if (headerStart >= 0) {
@@ -329,7 +332,7 @@ class SongFileParser {
 
     fun loadSongsFromDirectory(
         rootDirectory: String,
-        cachedSongs: Map<String, CachedSong> = emptyMap()
+        cachedSongs: Map<String, CachedSong> = emptyMap(),
     ): List<CachedSong> {
         val rootDir = File(rootDirectory)
         if (!rootDir.exists() || !rootDir.isDirectory) return emptyList()
@@ -343,11 +346,14 @@ class SongFileParser {
         currentDir: File,
         rootDir: File,
         cache: Map<String, CachedSong>,
-        results: MutableList<CachedSong>
+        results: MutableList<CachedSong>,
     ) {
         // Determine songbook from relative path (empty for root)
-        val songbook = if (currentDir == rootDir) "" else
+        val songbook = if (currentDir == rootDir) {
+            ""
+        } else {
             currentDir.toRelativeString(rootDir).replace('\\', '/')
+        }
 
         // Load .song files in this directory
         val songFiles = currentDir.listFiles { file ->
@@ -400,8 +406,11 @@ class SongFileParser {
 
         /** The songs [cache] holds — its timestamped entries, or the legacy list — or null when empty. */
         fun songsIn(cache: SongCache): List<SongItem>? =
-            if (cache.cachedSongs.isNotEmpty()) cache.cachedSongs.map { it.song }
-            else cache.songs.ifEmpty { null }
+            if (cache.cachedSongs.isNotEmpty()) {
+                cache.cachedSongs.map { it.song }
+            } else {
+                cache.songs.ifEmpty { null }
+            }
 
         /** [cache]'s timestamped entries by source file, for [loadSongsFromDirectory] to reuse. */
         fun songMapIn(cache: SongCache?): Map<String, CachedSong> =

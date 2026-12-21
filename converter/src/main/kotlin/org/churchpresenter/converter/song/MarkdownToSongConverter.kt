@@ -23,13 +23,13 @@ data class ParsedSong(
 
 data class SongSection(
     val label: String,
-    val lines: List<String>
+    val lines: List<String>,
 )
 
 data class DocConversionResult(
     val songsCreated: Int,
     val outputFiles: List<File>,
-    val errors: List<String>
+    val errors: List<String>,
 )
 
 // Split into one small function per step, which is what keeps the readers below within the
@@ -61,28 +61,28 @@ object MarkdownToSongConverter {
     // UNICODE_CASE; this one takes no options, so the flag has to be in the pattern.
     private val sectionLabelRegex = Regex(
         """(?iu)^(?:#{1,4}\s+)?(?:\*\*)?""" +
-        """(verse|vers|strophe|куплет|строфа|chorus|refrain|припев|хор|bridge|мост|""" +
-        """pre-chorus|prechorus|ending|outro|окончание|конец|intro|вступление|coda|tag)""" +
-        """(?:\s+(\d+))?(?:\*\*)?[:\s]*$"""
+            """(verse|vers|strophe|куплет|строфа|chorus|refrain|припев|хор|bridge|мост|""" +
+            """pre-chorus|prechorus|ending|outro|окончание|конец|intro|вступление|coda|tag)""" +
+            """(?:\s+(\d+))?(?:\*\*)?[:\s]*$""",
     )
 
     private val authorRegex = Regex(
         """(?i)^\s*(?:(?:author|автор|слова|words|text|lyrics)(?:\s+by)?|by)[:\s]+(.+)""",
-        RegexOption.IGNORE_CASE
+        RegexOption.IGNORE_CASE,
     )
 
     /** A credit line naming the composer after the author: `Words by A, tune by B`. */
     private val composerAfterAuthor = Regex(
         """[,;]\s*(?:music|tune|melody|composer)(?:\s+by)?[:\s]+(.+)""",
-        RegexOption.IGNORE_CASE
+        RegexOption.IGNORE_CASE,
     )
     private val copyrightRegex = Regex(
         """(?i)^\s*(?:copyright|©|\(c\)|\(С\))[:\s]*(.+)""",
-        RegexOption.IGNORE_CASE
+        RegexOption.IGNORE_CASE,
     )
     private val composerRegex = Regex(
         """(?i)^\s*(?:composer|music|музыка|мелодия)(?:\s+by)?[:\s]+(.+)""",
-        RegexOption.IGNORE_CASE
+        RegexOption.IGNORE_CASE,
     )
 
     fun parseMarkdown(markdown: String, sourceFileName: String): List<ParsedSong> {
@@ -269,8 +269,14 @@ object MarkdownToSongConverter {
                 tune?.let { composer = it.groupValues[1].trim() }
                 metaLineIndices.add(i)
             }
-            copyrightRegex.find(line)?.let { copyright = it.groupValues[1].trim(); metaLineIndices.add(i) }
-            composerRegex.find(line)?.let { composer = it.groupValues[1].trim(); metaLineIndices.add(i) }
+            copyrightRegex.find(line)?.let {
+                copyright = it.groupValues[1].trim()
+                metaLineIndices.add(i)
+            }
+            composerRegex.find(line)?.let {
+                composer = it.groupValues[1].trim()
+                metaLineIndices.add(i)
+            }
         }
 
         // Extract title from first heading or first non-empty line
@@ -441,12 +447,12 @@ object MarkdownToSongConverter {
 
     private fun stripMarkdown(text: String): String {
         return text
-            .replace(Regex("""\*\*(.+?)\*\*"""), "$1")   // bold
-            .replace(Regex("""\*(.+?)\*"""), "$1")         // italic
-            .replace(Regex("""__(.+?)__"""), "$1")          // bold alt
-            .replace(Regex("""_(.+?)_"""), "$1")            // italic alt
-            .replace(Regex("""~~(.+?)~~"""), "$1")          // strikethrough
-            .replace(Regex("""^>\s?"""), "")                // blockquote
+            .replace(Regex("""\*\*(.+?)\*\*"""), "$1") // bold
+            .replace(Regex("""\*(.+?)\*"""), "$1") // italic
+            .replace(Regex("""__(.+?)__"""), "$1") // bold alt
+            .replace(Regex("""_(.+?)_"""), "$1") // italic alt
+            .replace(Regex("""~~(.+?)~~"""), "$1") // strikethrough
+            .replace(Regex("""^>\s?"""), "") // blockquote
             .trim()
     }
 

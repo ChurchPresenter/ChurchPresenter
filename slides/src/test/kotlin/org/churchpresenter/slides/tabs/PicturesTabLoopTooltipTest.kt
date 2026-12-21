@@ -34,10 +34,11 @@ class PicturesTabLoopTooltipTest {
     private fun ComposeUiTest.loopButton(): SemanticsNodeInteraction {
         val matches = onAllNodes(
             hasClickAction() and
-                (hasContentDescription("Loop On") or hasContentDescription("Loop Off"))
+                (hasContentDescription("Loop On") or hasContentDescription("Loop Off")),
         )
         assertEquals(
-            1, matches.fetchSemanticsNodes(atLeastOneRootRequired = false).size,
+            1,
+            matches.fetchSemanticsNodes(atLeastOneRootRequired = false).size,
             "the loop toggle is addressed by its content description",
         )
         return matches[0]

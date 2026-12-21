@@ -17,13 +17,13 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
-import kotlin.test.Test
-import kotlin.test.assertEquals
 import org.churchpresenter.hosanna.composables.defaults.FieldDefaults
 import org.churchpresenter.hosanna.composables.model.ColorFieldLabels
 import org.churchpresenter.hosanna.composables.model.NumberFieldActions
 import org.churchpresenter.hosanna.composables.model.NumberRange
 import org.churchpresenter.hosanna.composables.testing.HosannaSurface
+import kotlin.test.Test
+import kotlin.test.assertEquals
 
 class UnlabeledFieldsTest {
 
@@ -36,12 +36,20 @@ class UnlabeledFieldsTest {
             HosannaSurface {
                 Column {
                     NumberField(
-                        100.0, {}, "", NumberRange(50.0, 200.0), NumberFieldActions("Larger", "Smaller"),
+                        100.0,
+                        {},
+                        "",
+                        NumberRange(50.0, 200.0),
+                        NumberFieldActions("Larger", "Smaller"),
                         Modifier.width(200.dp).testTag(NUMBER),
                     )
                     ColorField(Color.Red, {}, "", labels, Modifier.width(200.dp).testTag(COLOR))
                     NumberField(
-                        100.0, {}, "Size", NumberRange(50.0, 200.0), NumberFieldActions("Up", "Down"),
+                        100.0,
+                        {},
+                        "Size",
+                        NumberRange(50.0, 200.0),
+                        NumberFieldActions("Up", "Down"),
                         Modifier.width(200.dp).testTag(LABELED),
                     )
                 }
@@ -58,8 +66,12 @@ class UnlabeledFieldsTest {
         setContent {
             HosannaSurface {
                 NumberField(
-                    value, { value = it }, "", NumberRange(50.0, 200.0, step = 10.0),
-                    NumberFieldActions("Larger", "Smaller"), Modifier.width(200.dp),
+                    value,
+                    { value = it },
+                    "",
+                    NumberRange(50.0, 200.0, step = 10.0),
+                    NumberFieldActions("Larger", "Smaller"),
+                    Modifier.width(200.dp),
                 )
             }
         }

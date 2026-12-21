@@ -18,7 +18,11 @@ class AutoLoadTest {
     private fun at(hour: Int, minute: Int) = LocalDateTime.of(today, LocalTime.of(hour, minute))
 
     private fun song(id: String) = ScheduleItem.SongItem(
-        id = id, songNumber = 1, title = "Song $id", songbook = "", songId = "",
+        id = id,
+        songNumber = 1,
+        title = "Song $id",
+        songbook = "",
+        songId = "",
     )
 
     private fun service(

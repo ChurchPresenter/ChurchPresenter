@@ -9,9 +9,9 @@ import androidx.compose.ui.test.v2.runComposeUiTest
 import org.churchpresenter.canvas.FakeDeckLinkCard
 import org.churchpresenter.canvas.bridgeOver
 import org.churchpresenter.canvas.outputsOver
+import org.churchpresenter.media.viewmodel.MediaViewModel
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.media.viewmodel.MediaViewModel
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
@@ -153,8 +153,14 @@ class DeckLinkComposeOutputTest {
     @Test
     fun `skiaBgraToArgbPixels converts multiple pixels in order`() {
         val bytes = byteArrayOf(
-            0x00, 0x00, 0x00, 0xFF.toByte(),           // opaque black
-            0xFF.toByte(), 0xFF.toByte(), 0xFF.toByte(), 0xFF.toByte()  // opaque white
+            0x00,
+            0x00,
+            0x00,
+            0xFF.toByte(), // opaque black
+            0xFF.toByte(),
+            0xFF.toByte(),
+            0xFF.toByte(),
+            0xFF.toByte(), // opaque white
         )
         val pixels = IntArray(2)
         skiaBgraToArgbPixels(bytes, pixels, 2)
@@ -184,8 +190,14 @@ class DeckLinkComposeOutputTest {
     @Test
     fun `skiaBgraToArgbPixels converts only pixelCount pixels even if arrays are larger`() {
         val bytes = byteArrayOf(
-            0x11, 0x22, 0x33, 0xFF.toByte(),
-            0x44, 0x55, 0x66, 0xFF.toByte()
+            0x11,
+            0x22,
+            0x33,
+            0xFF.toByte(),
+            0x44,
+            0x55,
+            0x66,
+            0xFF.toByte(),
         )
         val pixels = IntArray(2)
         skiaBgraToArgbPixels(bytes, pixels, 1)

@@ -1,8 +1,8 @@
 package org.churchpresenter.sharedui.composables
 
-import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,32 +15,31 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.selection.SwitchControl
+import org.churchpresenter.hosanna.composables.selection.minimumTouchTarget
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.Res
 import org.churchpresenter.icons.generated.resources.ic_arrow_down
 import org.churchpresenter.icons.generated.resources.ic_arrow_right
-import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
-import org.churchpresenter.theme.components.toggleRow
-import org.churchpresenter.hosanna.composables.selection.minimumTouchTarget
-import androidx.compose.runtime.remember
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.components.toggleRow
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun SettingsSection(
@@ -58,13 +57,13 @@ fun SettingsSection(
     collapsible: Boolean = false,
     expanded: Boolean = true,
     onExpandedChange: (Boolean) -> Unit = {},
-    content: @Composable ColumnScope.() -> Unit
+    content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(
         modifier = modifier
             .fillMaxWidth()
             .clip(AppTheme.shapes.control)
-            .background(AppTheme.colors.surfaceContainer)
+            .background(AppTheme.colors.surfaceContainer),
     ) {
         Row(
             modifier = Modifier
@@ -72,20 +71,20 @@ fun SettingsSection(
                 .height(32.dp)
                 .background(AppTheme.colors.surfaceContainerHigh)
                 .then(
-                    if (collapsible) Modifier.clickable { onExpandedChange(!expanded) } else Modifier
+                    if (collapsible) Modifier.clickable { onExpandedChange(!expanded) } else Modifier,
                 ),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
                 modifier = Modifier
                     .width(3.dp)
                     .fillMaxHeight()
-                    .background(AppTheme.colors.primary)
+                    .background(AppTheme.colors.primary),
             )
             if (collapsible) {
                 Icon(
                     painter = painterResource(
-                        if (expanded) Res.drawable.ic_arrow_down else Res.drawable.ic_arrow_right
+                        if (expanded) Res.drawable.ic_arrow_down else Res.drawable.ic_arrow_right,
                     ),
                     contentDescription = null,
                     modifier = Modifier.padding(start = spacing06).size(14.dp),
@@ -94,10 +93,9 @@ fun SettingsSection(
             }
             Text(
                 text = title,
-                style = AppTheme.typography.subtitle,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.subtitleSemiBold,
                 color = AppTheme.colors.onSurface,
-                modifier = Modifier.padding(start = spacing08)
+                modifier = Modifier.padding(start = spacing08),
             )
             if (headerTrailing != null) {
                 Spacer(Modifier.weight(1f))
@@ -109,7 +107,7 @@ fun SettingsSection(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = spacing12, vertical = spacing10),
-                content = content
+                content = content,
             )
         }
     }
@@ -132,7 +130,7 @@ fun SettingRow(
     /** With [Alignment.Top], nudges the label down onto the first control's centre line rather than
      *  leaving it flush with the top edge. [SettingRowFirstControlOffset] fits a standard field. */
     labelTopPadding: Dp = 0.dp,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) = SettingRowBody(label, Modifier, width, verticalAlignment, labelTopPadding, content)
 
 /**
@@ -145,7 +143,7 @@ fun SettingRow(
     width: Dp = 120.dp,
     verticalAlignment: Alignment.Vertical = Alignment.CenterVertically,
     labelTopPadding: Dp = 0.dp,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) = SettingRowBody(
     stringResource(label),
     Modifier.guideTarget(GuideTargets.settingsRow(label.key)),
@@ -162,21 +160,21 @@ private fun SettingRowBody(
     width: Dp,
     verticalAlignment: Alignment.Vertical,
     labelTopPadding: Dp,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     Row(
         modifier = modifier
             .fillMaxWidth()
             .padding(vertical = spacing06),
         horizontalArrangement = Arrangement.spacedBy(spacing08),
-        verticalAlignment = verticalAlignment
+        verticalAlignment = verticalAlignment,
     ) {
         Text(
             text = label,
             style = AppTheme.typography.body,
             color = AppTheme.colors.onSurfaceVariant,
             maxLines = 1,
-            modifier = Modifier.width(width).padding(top = labelTopPadding)
+            modifier = Modifier.width(width).padding(top = labelTopPadding),
         )
         Box(modifier = Modifier.weight(1f)) {
             content()
@@ -227,19 +225,19 @@ private fun SettingSwitchRowBody(
         modifier = modifier
             .fillMaxWidth()
             .padding(vertical = spacing06),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Row(
             modifier = Modifier.toggleRow(checked, onCheckedChange, interaction),
             horizontalArrangement = Arrangement.spacedBy(spacing08),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
                 text = label,
                 style = AppTheme.typography.body,
                 color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 1,
-                modifier = Modifier.width(width)
+                modifier = Modifier.width(width),
             )
             SwitchControl(
                 checked = checked,

@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
-import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
@@ -13,6 +12,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Color
 
 /**
  * Where each tagged control sits in **one window**, in that window's root coordinates.
@@ -112,7 +112,10 @@ val LocalWickCorner = staticCompositionLocalOf<(@Composable (Modifier) -> Unit)?
  * With no helper running, the content is drawn as it is.
  */
 val LocalSpotlightHost = staticCompositionLocalOf<@Composable (Modifier, @Composable BoxScope.() -> Unit) -> Unit> {
-    { modifier, content -> Box(modifier) { content() } }
+    {
+            modifier, content ->
+        Box(modifier) { content() }
+    }
 }
 
 /** The color a tagged control is highlighted in while a tour points at it; set by the spotlight host. */

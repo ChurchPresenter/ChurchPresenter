@@ -49,7 +49,7 @@ class BibleTranslationSummaryTest {
             43 John 21
             -----
             B001C001V001 1 1 1 In the beginning
-            """.trimIndent()
+            """.trimIndent(),
         )
         assertEquals("King James Version", summary?.title)
         assertTrue(summary!!.hasOldTestament)
@@ -66,7 +66,7 @@ class BibleTranslationSummaryTest {
             66 Revelation 22
             -----
             B040C001V001 40 1 1 The book of the generation
-            """.trimIndent()
+            """.trimIndent(),
         )
         assertFalse(summary!!.hasOldTestament)
         assertTrue(summary.hasNewTestament)
@@ -81,7 +81,7 @@ class BibleTranslationSummaryTest {
             39 Malachi 4
             -----
             B001C001V001 1 1 1 In the beginning
-            """.trimIndent()
+            """.trimIndent(),
         )
         assertTrue(summary!!.hasOldTestament)
         assertFalse(summary.hasNewTestament)
@@ -99,7 +99,7 @@ class BibleTranslationSummaryTest {
             43 John 21
             -----
             B001C001V001 1 1 1 In the beginning
-            """.trimIndent()
+            """.trimIndent(),
         )
         assertEquals("Spaced Out", summary?.title)
         assertTrue(summary!!.hasOldTestament, "the book after the blank line still counts")
@@ -116,7 +116,7 @@ class BibleTranslationSummaryTest {
             1 Genesis 50
             -----
             B001C001V001 1 1 1 In the beginning
-            """.trimIndent()
+            """.trimIndent(),
         )
         assertEquals("Commented", summary?.title)
         assertTrue(summary!!.hasOldTestament)
@@ -133,7 +133,7 @@ class BibleTranslationSummaryTest {
             43 John 21
             -----
             B043C001V001 43 1 1 In the beginning was the Word
-            """.trimIndent()
+            """.trimIndent(),
         )
         assertFalse(summary!!.hasOldTestament)
         assertTrue(summary.hasNewTestament)
@@ -149,7 +149,7 @@ class BibleTranslationSummaryTest {
             1 Genesis 50
             B001C001V001 1 1 1 In the beginning
             B001C001V002 1 1 2 And the earth was without form
-            """.trimIndent()
+            """.trimIndent(),
         )
         assertEquals("No Separator", summary?.title)
         assertTrue(summary!!.hasOldTestament)

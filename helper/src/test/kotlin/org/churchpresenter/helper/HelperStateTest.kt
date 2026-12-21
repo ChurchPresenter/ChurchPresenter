@@ -7,8 +7,8 @@ import org.churchpresenter.helper.action.GuideTour
 import org.churchpresenter.helper.action.HelperAction
 import org.churchpresenter.helper.action.Persistence
 import org.churchpresenter.helper.action.UndoEntry
-import org.churchpresenter.helper.display.DisplayStep
 import org.churchpresenter.helper.display.DisplaySetupFlow
+import org.churchpresenter.helper.display.DisplayStep
 import org.churchpresenter.helper.intent.Resolution
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.SettingsPage
@@ -129,9 +129,21 @@ class HelperStateTest {
     fun `a tour rings each step, opening what it needs, then ends`() {
         val opened = mutableListOf<HelperAction>()
         val state = HelperState()
-        state.run(HelperAction.Highlight(tour), HelperActionExecutor { opened += it; ActionOutcome.Done() })
+        state.run(
+            HelperAction.Highlight(tour),
+            HelperActionExecutor {
+                opened += it
+                ActionOutcome.Done()
+            },
+        )
         assertEquals(GuideTargets.mainTab(Tabs.SONGS), state.session.activeTarget)
-        state.nextStep(HelperActionExecutor { opened += it; ActionOutcome.Done() }, said = "Next")
+        state.nextStep(
+            HelperActionExecutor {
+                opened += it
+                ActionOutcome.Done()
+            },
+            said = "Next",
+        )
         assertEquals(listOf<HelperAction>(HelperAction.SelectTab(Tabs.SONGS)), opened)
         assertEquals(GuideTargets.NEW_SONG, state.session.activeTarget)
         assertEquals(ThreadEntry.Operator("Next"), state.thread.entries.last())
@@ -145,7 +157,10 @@ class HelperStateTest {
 
     @Test
     fun `closing and clearing end everything`() {
-        val state = HelperState().apply { isOpen = true; confirmingHide = true }
+        val state = HelperState().apply {
+            isOpen = true
+            confirmingHide = true
+        }
         state.run(HelperAction.Highlight(tour), done)
         state.close()
         assertEquals(false, state.isOpen)

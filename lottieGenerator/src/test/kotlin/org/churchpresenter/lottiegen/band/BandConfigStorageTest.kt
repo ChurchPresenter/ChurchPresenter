@@ -37,7 +37,11 @@ class BandConfigStorageTest {
     @Test
     fun `the design is remembered, the canvas comes from the host`() {
         val saved = BibleLottieGenConfig(
-            canvasW = 1920, canvasH = 356, bandStyle = BandStyle.WAVE_DECK, accentColor = "#123456", paddingPx = 7,
+            canvasW = 1920,
+            canvasH = 356,
+            bandStyle = BandStyle.WAVE_DECK,
+            accentColor = "#123456",
+            paddingPx = 7,
         )
         BandConfigStorage.save(saved)
         val restored = BandConfigStorage.restore(BibleLottieGenConfig(canvasW = 3840, canvasH = 712))
@@ -52,7 +56,9 @@ class BandConfigStorageTest {
     fun `opened for the other content, the sample and layout are the host's again`() {
         BandConfigStorage.save(
             BibleLottieGenConfig(
-                kind = BandContentKind.BIBLE, layout = SlotLayout.SIDE_BY_SIDE, previewText1 = "verse",
+                kind = BandContentKind.BIBLE,
+                layout = SlotLayout.SIDE_BY_SIDE,
+                previewText1 = "verse",
             ),
         )
         val seed = BibleLottieGenConfig(kind = BandContentKind.SONG, layout = SlotLayout.SINGLE, previewText1 = "lyric")
@@ -68,13 +74,22 @@ class BandConfigStorageTest {
     fun `the sample's typography always comes from the seed, the design from what was remembered`() {
         BandConfigStorage.save(
             BibleLottieGenConfig(
-                bandStyle = BandStyle.RIBBON, previewTextSizePx = 28, previewReferenceSizePx = 24,
-                previewFontFamily = "Georgia", previewBold = false, previewShadow = false,
+                bandStyle = BandStyle.RIBBON,
+                previewTextSizePx = 28,
+                previewReferenceSizePx = 24,
+                previewFontFamily = "Georgia",
+                previewBold = false,
+                previewShadow = false,
             ),
         )
         val seed = BibleLottieGenConfig(
-            previewTextSizePx = 60, previewReferenceSizePx = 70, previewFontFamily = "Arial",
-            previewBold = true, previewItalic = true, previewShadow = true, previewTextColor = "#ABCDEF",
+            previewTextSizePx = 60,
+            previewReferenceSizePx = 70,
+            previewFontFamily = "Arial",
+            previewBold = true,
+            previewItalic = true,
+            previewShadow = true,
+            previewTextColor = "#ABCDEF",
         )
         val restored = BandConfigStorage.restore(seed)
         assertEquals(BandStyle.RIBBON, restored.bandStyle)

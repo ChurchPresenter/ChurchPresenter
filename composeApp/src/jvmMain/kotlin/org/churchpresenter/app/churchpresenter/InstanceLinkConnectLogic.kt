@@ -1,9 +1,9 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.settings.CompanionSatelliteSettings
-import org.churchpresenter.settings.InstanceLinkRole
 import org.churchpresenter.server.InstanceLinkStatus
 import org.churchpresenter.server.normalizePrimaryHost
+import org.churchpresenter.settings.CompanionSatelliteSettings
+import org.churchpresenter.settings.InstanceLinkRole
 import org.churchpresenter.settings.InstanceLinkSettings
 import org.churchpresenter.settings.utils.Constants
 

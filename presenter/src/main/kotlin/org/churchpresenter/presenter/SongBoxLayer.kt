@@ -15,20 +15,20 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
-import org.churchpresenter.sharedui.composables.OutlinedText
-import org.churchpresenter.sharedui.utils.spacingEm
-import org.churchpresenter.sharedui.utils.voicedDisplayText
 import org.churchpresenter.core.models.text.TextOutline
 import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.settings.TextBox
 import org.churchpresenter.settings.boxAt
 import org.churchpresenter.settings.textBoxKey
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.OutlinedText
 import org.churchpresenter.sharedui.presenter.BoxFitText
 import org.churchpresenter.sharedui.presenter.BoxedItem
 import org.churchpresenter.sharedui.presenter.clearOf
 import org.churchpresenter.sharedui.presenter.fitInBox
 import org.churchpresenter.sharedui.presenter.rectIn
+import org.churchpresenter.sharedui.utils.spacingEm
+import org.churchpresenter.sharedui.utils.voicedDisplayText
 
 /** The song elements drawn once per language, and so boxed once per language unless they share a box. */
 val SongStyleElement.boxedPerLanguage: Boolean
@@ -236,8 +236,12 @@ internal fun SongBoxLayer(
                 fontStyle = styling.textStyle.fontStyle,
                 letterSpacing = letterEm.em,
             )
-            val size = remember(item, rect, profile, scaleFactor) {
-                item.fitLines.ifEmpty { listOf(item.lines) }.minOf { lines ->
+            // Keyed on what the fit reads, not on the item: fitted as a whole song, every slide
+            // has the same lines to hold, and keying on the slide's own lines measured the whole
+            // song again on the output's thread at every slide change.
+            val fitSets = item.fitLines.ifEmpty { listOf(item.lines) }
+            val size = remember(fitSets, item.box, rect, profile, scaleFactor, settings.wordWrap) {
+                fitSets.minOf { lines ->
                     fitInBox(
                         measurer = measurer,
                         fitText = BoxFitText(
@@ -259,7 +263,10 @@ internal fun SongBoxLayer(
             ) {
                 OutlinedText(
                     text = voicedDisplayText(
-                        item.lines, profile.transform, letterEm, wordEm,
+                        item.lines,
+                        profile.transform,
+                        letterEm,
+                        wordEm,
                         voiceColors = if (isKey || item.element != SongStyleElement.LYRICS) {
                             null
                         } else {

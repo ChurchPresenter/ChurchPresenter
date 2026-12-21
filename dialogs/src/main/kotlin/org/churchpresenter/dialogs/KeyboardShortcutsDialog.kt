@@ -15,9 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
-import org.churchpresenter.hosanna.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,12 +24,24 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.core.models.shortcuts.KeyChord
+import org.churchpresenter.helper.ui.GuideSpotlightHost
+import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.hosanna.composables.model.ChipColor
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.surface.VerticalDivider
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_warning
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.sharedui.models.ShortcutAction
+import org.churchpresenter.sharedui.models.ShortcutScope
+import org.churchpresenter.sharedui.utils.LocalMainWindowState
+import org.churchpresenter.sharedui.utils.ShortcutMap
+import org.churchpresenter.sharedui.utils.label
+import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
+import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.menu_keyboard_shortcuts
 import org.churchpresenter.strings.generated.resources.shortcut_category_mouse
 import org.churchpresenter.strings.generated.resources.shortcut_conflicts_many
@@ -45,25 +54,15 @@ import org.churchpresenter.strings.generated.resources.shortcut_scope_mouse_hint
 import org.churchpresenter.strings.generated.resources.shortcut_search_match_many
 import org.churchpresenter.strings.generated.resources.shortcut_search_match_one
 import org.churchpresenter.strings.generated.resources.shortcut_search_results
-import org.churchpresenter.helper.ui.GuideSpotlightHost
-import org.churchpresenter.sharedui.utils.LocalMainWindowState
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.core.models.shortcuts.KeyChord
-import org.churchpresenter.sharedui.models.ShortcutAction
-import org.churchpresenter.sharedui.models.ShortcutScope
-import org.churchpresenter.sharedui.utils.ShortcutMap
-import org.churchpresenter.sharedui.utils.label
-import org.churchpresenter.theme.ProvideUiScale
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
-import org.churchpresenter.hosanna.composables.chip.FilterChip
-import org.churchpresenter.hosanna.composables.model.ChipColor
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing20
+import org.churchpresenter.theme.ProvideUiScale
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /** Test tag for the reset-everything button, which several tests need to locate. */
 internal const val SHORTCUT_RESET_ALL_TAG = "shortcut_reset_all"
@@ -199,14 +198,14 @@ internal fun KeyboardShortcutsDialogContent(
     fun editOverrides(update: (Map<String, List<KeyChord>>) -> Map<String, List<KeyChord>>) {
         currentSettings = currentSettings.copy(
             keyboardShortcutSettings = currentSettings.keyboardShortcutSettings.copy(
-                overrides = update(currentSettings.keyboardShortcutSettings.overrides)
-            )
+                overrides = update(currentSettings.keyboardShortcutSettings.overrides),
+            ),
         )
     }
 
     Panel(
         modifier = Modifier.fillMaxSize(),
-        color = AppTheme.colors.background
+        color = AppTheme.colors.background,
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
             ShortcutsToolbar(filter, conflicts.size, pressFocus)
@@ -240,10 +239,14 @@ internal fun KeyboardShortcutsDialogContent(
                                 .verticalScroll(listScroll)
                                 // Room down the right for the scrollbar, which floats over the list.
                                 .padding(start = spacing12, end = spacing20, bottom = spacing12),
-                            verticalArrangement = Arrangement.spacedBy(spacing04)
+                            verticalArrangement = Arrangement.spacedBy(spacing04),
                         ) {
                             ShortcutRows(
-                                filter, visible, shortcuts, conflicts, ::editOverrides,
+                                filter,
+                                visible,
+                                shortcuts,
+                                conflicts,
+                                ::editOverrides,
                                 macroOwners = macroOwners(currentSettings.macros),
                             )
                         }
@@ -261,10 +264,16 @@ internal fun KeyboardShortcutsDialogContent(
                 // simply never fire, and which one is an accident of registry order. The toolbar's
                 // count is the way back to the rows that have to be settled first.
                 savable = conflicts.isEmpty(),
-                onResetAll = { editOverrides { emptyMap() }; filter.recording = null },
+                onResetAll = {
+                    editOverrides { emptyMap() }
+                    filter.recording = null
+                },
                 onDismiss = onDismiss,
                 onApply = { onSave(currentSettings) },
-                onOk = { onSave(currentSettings); onDismiss() },
+                onOk = {
+                    onSave(currentSettings)
+                    onDismiss()
+                },
             )
         }
     }
@@ -283,19 +292,18 @@ private fun SectionHeading(title: String, subtitle: String) {
         Box(
             modifier = Modifier
                 .size(width = 3.dp, height = 15.dp)
-                .background(AppTheme.colors.primary, AppTheme.shapes.mark)
+                .background(AppTheme.colors.primary, AppTheme.shapes.mark),
         )
         Text(
             text = title,
-            style = AppTheme.typography.subtitle,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.subtitleBold,
             color = AppTheme.colors.onSurface,
             maxLines = 1,
             modifier = Modifier.testTag(SHORTCUT_SECTION_TITLE_TAG),
         )
         Text(
             text = subtitle,
-            style = AppTheme.typography.captionStrong,
+            style = AppTheme.typography.captionSemiBold,
             color = AppTheme.colors.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

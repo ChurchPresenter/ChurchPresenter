@@ -26,7 +26,7 @@ class TimelineEvaluator(
     private val slideHeightPt: Double,
     /** Layer bounds in points — used for fly-style offscreen offsets. */
     private val layerBounds: Map<String, RectPt>,
-    initiallyHiddenLayerIds: Set<String>
+    initiallyHiddenLayerIds: Set<String>,
 ) {
 
     data class StepStatus(
@@ -35,7 +35,7 @@ class TimelineEvaluator(
         /** An indefinite-repeat interval keeps animating (never blocks [settled]). */
         val indefiniteActive: Boolean,
         /** Elapsed ms at which the step settles (0 for an empty step). */
-        val settleAtMs: Long
+        val settleAtMs: Long,
     )
 
     data class Frame(val layerStates: Map<String, LayerState>, val status: StepStatus)
@@ -91,7 +91,7 @@ class TimelineEvaluator(
             states[interval.layerId] = evaluateInterval(
                 interval,
                 elapsedMs,
-                restingVisible = resting[interval.layerId] != false
+                restingVisible = resting[interval.layerId] != false,
             )
         }
         return Frame(
@@ -99,8 +99,8 @@ class TimelineEvaluator(
             status = StepStatus(
                 settled = elapsedMs >= settleAt,
                 indefiniteActive = indefiniteActive,
-                settleAtMs = settleAt
-            )
+                settleAtMs = settleAt,
+            ),
         )
     }
 
@@ -162,7 +162,7 @@ class TimelineEvaluator(
                 if (effect.role == EffectSpec.Role.EXIT) LayerState.HIDDEN else LayerState.VISIBLE
 
             is EffectSpec.Fade -> LayerState(
-                alpha = if (effect.role == EffectSpec.Role.EXIT) 1.0 - p else p
+                alpha = if (effect.role == EffectSpec.Role.EXIT) 1.0 - p else p,
             )
 
             is EffectSpec.Fly -> {
@@ -196,7 +196,7 @@ class TimelineEvaluator(
 
             is EffectSpec.GrowShrink -> LayerState(
                 scaleX = 1.0 + (effect.toScaleX - 1.0) * p,
-                scaleY = 1.0 + (effect.toScaleY - 1.0) * p
+                scaleY = 1.0 + (effect.toScaleY - 1.0) * p,
             )
 
             is EffectSpec.Pulse -> {
@@ -214,7 +214,7 @@ class TimelineEvaluator(
                     val index = (p * (points.size - 1)).toInt().coerceIn(0, points.size - 1)
                     LayerState(
                         translateXPt = points[index].first * slideWidthPt,
-                        translateYPt = points[index].second * slideHeightPt
+                        translateYPt = points[index].second * slideHeightPt,
                     )
                 }
             }

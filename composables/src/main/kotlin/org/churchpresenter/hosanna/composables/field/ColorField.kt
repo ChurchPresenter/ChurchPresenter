@@ -40,10 +40,6 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import org.churchpresenter.theme.AppRadius
-import org.churchpresenter.theme.StateAlpha
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.asOverline
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.button.icon
 import org.churchpresenter.hosanna.composables.defaults.ColorFieldDefaults
@@ -62,9 +58,13 @@ import org.churchpresenter.hosanna.composables.model.drawCheckerboard
 import org.churchpresenter.hosanna.composables.model.hexText
 import org.churchpresenter.hosanna.composables.model.opacityText
 import org.churchpresenter.hosanna.composables.model.parseColor
-import org.churchpresenter.theme.tabular
 import org.churchpresenter.icons.generated.resources.Res
 import org.churchpresenter.icons.generated.resources.ic_palette
+import org.churchpresenter.theme.AppRadius
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.StateAlpha
+import org.churchpresenter.theme.asOverline
+import org.churchpresenter.theme.tabular
 import org.jetbrains.compose.resources.painterResource
 
 internal fun fieldText(color: Color?, none: String): String = color?.let(::hexText) ?: none
@@ -258,7 +258,7 @@ private fun ColorValue(
                         if (it.isFocused) focusedOnce = true else if (focusedOnce) onLeave()
                     },
                 enabled = enabled,
-                textStyle = typography.bodyStrong.tabular().copy(color = colors.value),
+                textStyle = typography.bodySemiBold.tabular().copy(color = colors.value),
                 singleLine = true,
                 cursorBrush = SolidColor(colors.caret),
                 interactionSource = interactionSource,

@@ -1,6 +1,5 @@
 package org.churchpresenter.dialogs
 
-import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
@@ -11,9 +10,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -22,6 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
@@ -30,12 +30,25 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.core.models.shortcuts.KeyChord
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.hosanna.composables.field.SearchField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.sharedui.guide.LocalGuideSession
+import org.churchpresenter.sharedui.models.ShortcutAction
+import org.churchpresenter.sharedui.models.ShortcutScope
+import org.churchpresenter.sharedui.utils.ShortcutMap
+import org.churchpresenter.sharedui.utils.label
+import org.churchpresenter.sharedui.utils.searchText
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.apply
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.no_results_found
 import org.churchpresenter.strings.generated.resources.ok
+import org.churchpresenter.strings.generated.resources.search_clear
 import org.churchpresenter.strings.generated.resources.shortcut_category_mouse
 import org.churchpresenter.strings.generated.resources.shortcut_description_context_menu
 import org.churchpresenter.strings.generated.resources.shortcut_description_go_live
@@ -49,27 +62,14 @@ import org.churchpresenter.strings.generated.resources.shortcut_search_press_pro
 import org.churchpresenter.strings.generated.resources.shortcut_settings_reset_all
 import org.churchpresenter.strings.generated.resources.shortcut_unsaved_many
 import org.churchpresenter.strings.generated.resources.shortcut_unsaved_one
-import org.churchpresenter.core.models.shortcuts.KeyChord
-import org.churchpresenter.sharedui.models.ShortcutAction
-import org.churchpresenter.sharedui.models.ShortcutScope
-import org.churchpresenter.sharedui.utils.ShortcutMap
-import org.churchpresenter.sharedui.utils.label
-import org.churchpresenter.sharedui.utils.searchText
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.sunken
-import org.churchpresenter.theme.elevationPalette
-import androidx.compose.runtime.Stable
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.chip.FilterChip
-import org.churchpresenter.hosanna.composables.field.SearchField
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.strings.generated.resources.search_clear
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing24
+import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.theme.sunken
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * What the shortcut list is narrowed by. "Press key" mode filters by pressing a combination rather
@@ -204,7 +204,7 @@ internal fun ShortcutsToolbar(filter: ShortcutFilter, conflictCount: Int, pressF
             .background(AppTheme.colors.surface)
             .padding(horizontal = spacing12, vertical = spacing10),
         horizontalArrangement = Arrangement.spacedBy(spacing08),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         if (filter.pressMode) {
             // While listening, the box shows what was filter.pressed rather than accepting text —
@@ -240,7 +240,10 @@ internal fun ShortcutsToolbar(filter: ShortcutFilter, conflictCount: Int, pressF
         } else {
             SearchField(
                 query = filter.query,
-                onQueryChange = { filter.query = it; filter.conflictsOnly = false },
+                onQueryChange = {
+                    filter.query = it
+                    filter.conflictsOnly = false
+                },
                 placeholder = stringResource(Res.string.shortcut_search_placeholder),
                 clearContentDescription = stringResource(Res.string.search_clear),
                 modifier = Modifier.weight(1f),
@@ -285,7 +288,9 @@ internal fun ShortcutRows(
 ) {
     visible.actions.forEach { action ->
         val clashes = conflicts[action]
-        val clashLabel = if (clashes == null) null else {
+        val clashLabel = if (clashes == null) {
+            null
+        } else {
             // Resolved with a loop rather than joinToString: its transform is
             // not a composable context and these are string resources.
             val names = mutableListOf<String>()
@@ -364,7 +369,7 @@ internal fun ShortcutsFooter(
             .background(AppTheme.colors.surface)
             .padding(spacing12),
         horizontalArrangement = Arrangement.spacedBy(spacing08),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         StandardButton(
             text = stringResource(Res.string.shortcut_settings_reset_all),
@@ -380,7 +385,7 @@ internal fun ShortcutsFooter(
                 } else {
                     stringResource(Res.string.shortcut_unsaved_many, unsavedCount)
                 },
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.primary,
                 modifier = Modifier.testTag(SHORTCUT_UNSAVED_TAG),
             )

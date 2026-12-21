@@ -56,7 +56,11 @@ class ManifestBuilderTest {
         val off = buildManifest(screen, "owner", SignageSettings(), playlists, "UTC", diagnostics = false)
         assertEquals(false, off.first.diagnostics)
         val empty = buildManifest(
-            screen, "owner", SignageSettings(screens = mapOf("p" to ScreenPlan(ScreenPlan.NOTHING))), playlists, "UTC",
+            screen,
+            "owner",
+            SignageSettings(screens = mapOf("p" to ScreenPlan(ScreenPlan.NOTHING))),
+            playlists,
+            "UTC",
             diagnostics = false,
         )
         assertEquals(false, empty.first.diagnostics)

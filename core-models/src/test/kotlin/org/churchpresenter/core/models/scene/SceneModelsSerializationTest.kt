@@ -5,8 +5,8 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNotEquals
 import kotlin.test.assertIs
+import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 
 /**
@@ -108,8 +108,13 @@ class SceneModelsSerializationTest {
     @Test
     fun `an image source keeps its file and how it is scaled`() {
         val image = SceneSource.ImageSource(
-            id = "i1", name = "Backdrop", filePath = "/media/backdrop.png", contentScale = "CROP",
-            transform = SourceTransform(x = 0.1f, width = 0.8f), visible = false, locked = true,
+            id = "i1",
+            name = "Backdrop",
+            filePath = "/media/backdrop.png",
+            contentScale = "CROP",
+            transform = SourceTransform(x = 0.1f, width = 0.8f),
+            visible = false,
+            locked = true,
         )
 
         val back = roundTrip(image)
@@ -156,7 +161,11 @@ class SceneModelsSerializationTest {
     @Test
     fun `a video source keeps its loop and volume`() {
         val video = SceneSource.VideoSource(
-            id = "v1", name = "Loop", filePath = "/media/loop.mp4", loop = true, volume = 0f,
+            id = "v1",
+            name = "Loop",
+            filePath = "/media/loop.mp4",
+            loop = true,
+            volume = 0f,
         )
 
         val back = roundTrip(video)
@@ -275,8 +284,12 @@ class SceneModelsSerializationTest {
     @Test
     fun `a clock source keeps the time of day it counts to and its expiry message`() {
         val clock = SceneSource.ClockSource(
-            id = "cl2", name = "Service start", mode = ClockModes.TARGET_TIME,
-            targetTimeHour = 10, targetTimeMinute = 30, targetTimeSecond = 15,
+            id = "cl2",
+            name = "Service start",
+            mode = ClockModes.TARGET_TIME,
+            targetTimeHour = 10,
+            targetTimeMinute = 30,
+            targetTimeSecond = 15,
             expiredText = "Time's up!",
         )
 
@@ -322,8 +335,14 @@ class SceneModelsSerializationTest {
     @Test
     fun `a camera source keeps which device it was pointed at`() {
         val decklink = SceneSource.CameraSource(
-            id = "cam1", name = "Stage cam", devicePath = "/dev/video2", deviceName = "DeckLink Mini",
-            videoFormat = "1080p60", videoConnection = 3, isDeckLink = true, deckLinkIndex = 1,
+            id = "cam1",
+            name = "Stage cam",
+            devicePath = "/dev/video2",
+            deviceName = "DeckLink Mini",
+            videoFormat = "1080p60",
+            videoConnection = 3,
+            isDeckLink = true,
+            deckLinkIndex = 1,
         )
 
         val back = roundTrip(decklink)
@@ -417,8 +436,11 @@ class SceneModelsSerializationTest {
     @Test
     fun `an NDI source keeps the source it was pointed at and its bandwidth choice`() {
         val ndi = SceneSource.NdiSource(
-            id = "ndi1", name = "Stage camera", sourceName = "BOOTH (Camera 1)",
-            sourceAddress = "192.168.1.20:5961", lowBandwidth = true,
+            id = "ndi1",
+            name = "Stage camera",
+            sourceName = "BOOTH (Camera 1)",
+            sourceAddress = "192.168.1.20:5961",
+            lowBandwidth = true,
         )
 
         val back = roundTrip(ndi)
@@ -441,7 +463,10 @@ class SceneModelsSerializationTest {
     @Test
     fun `an OMT source keeps its address and its preview choice`() {
         val omt = SceneSource.OmtSource(
-            id = "omt1", name = "Overflow", sourceAddress = "omt://10.0.0.5:6400", preview = true,
+            id = "omt1",
+            name = "Overflow",
+            sourceAddress = "omt://10.0.0.5:6400",
+            preview = true,
         )
 
         val back = roundTrip(omt)
@@ -511,7 +536,10 @@ class SceneModelsSerializationTest {
     fun `a source written by an encoder that omits defaults still reads back the same`() {
         // Not every path through the app encodes with `encodeDefaults` on — the companion API and
         // instance link both send scene payloads. Dropping a field at its default has to be lossless.
-        val terse = Json { ignoreUnknownKeys = true; encodeDefaults = false }
+        val terse = Json {
+            ignoreUnknownKeys = true
+            encodeDefaults = false
+        }
         val sources: List<SceneSource> = listOf(
             SceneSource.ImageSource(id = "1", name = "Image", filePath = "/f"),
             SceneSource.TextSource(id = "2", name = "Text", text = "Hi"),
@@ -560,7 +588,10 @@ class SceneModelsSerializationTest {
     @Test
     fun `a scene keeps its mixed sources in layer order`() {
         val scene = Scene(
-            id = "scene-1", name = "Welcome", canvasWidth = 3840, canvasHeight = 2160,
+            id = "scene-1",
+            name = "Welcome",
+            canvasWidth = 3840,
+            canvasHeight = 2160,
             sources = listOf(
                 SceneSource.ColorSource(id = "back", name = "Background", color = "#000000"),
                 SceneSource.ImageSource(id = "logo", name = "Logo", filePath = "/logo.png"),
@@ -612,9 +643,13 @@ class SceneModelsSerializationTest {
 
     @Test
     fun `a scene written by an encoder that omits defaults still reads back the same`() {
-        val terse = Json { ignoreUnknownKeys = true; encodeDefaults = false }
+        val terse = Json {
+            ignoreUnknownKeys = true
+            encodeDefaults = false
+        }
         val scene = Scene(
-            id = "scene-1", name = "Welcome",
+            id = "scene-1",
+            name = "Welcome",
             sources = listOf(SceneSource.TextSource(id = "t", name = "Title", text = "Welcome")),
         )
 

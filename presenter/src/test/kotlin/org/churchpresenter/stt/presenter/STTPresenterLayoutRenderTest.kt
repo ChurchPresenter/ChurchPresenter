@@ -8,12 +8,12 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.core.models.stt.STTSegment
 import org.churchpresenter.settings.CAPTION_TRANSCRIPT_BOX
 import org.churchpresenter.settings.STTSettings
 import org.churchpresenter.settings.TextBox
 import org.churchpresenter.settings.textBoxKey
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.core.models.stt.STTSegment
 import kotlin.test.Test
 import kotlin.test.assertTrue
 
@@ -86,8 +86,8 @@ class STTPresenterLayoutRenderTest {
         val translationBounds = onNodeWithText("Gnade und Frieden", substring = true).fetchSemanticsNode().boundsInRoot
         assertTrue(
             translationBounds.top < transcriptionBounds.top,
-                "the inverse layout must place the translation above the transcription, was $translationBounds vs " +
-                    "$transcriptionBounds",
+            "the inverse layout must place the translation above the transcription, was $translationBounds vs " +
+                "$transcriptionBounds",
         )
     }
 

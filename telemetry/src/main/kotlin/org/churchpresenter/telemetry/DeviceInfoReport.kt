@@ -2,17 +2,17 @@ package org.churchpresenter.telemetry
 
 import org.churchpresenter.canvas.CameraDeviceCatalog
 import org.churchpresenter.canvas.DeckLinkManager
-import org.churchpresenter.media.composables.isVlcAvailable
-import org.churchpresenter.media.composables.vlcUnavailableReason
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.web.presenter.CefManager
-import org.churchpresenter.profiles.FileManager
-import java.awt.GraphicsEnvironment
-import java.time.LocalDateTime
-import java.time.format.DateTimeFormatter
 import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.liveoutput.NdiManager
 import org.churchpresenter.liveoutput.OmtManager
+import org.churchpresenter.media.composables.isVlcAvailable
+import org.churchpresenter.media.composables.vlcUnavailableReason
+import org.churchpresenter.profiles.FileManager
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.web.presenter.CefManager
+import java.awt.GraphicsEnvironment
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
 /**
  * Builds a plain-text snapshot of the machine/app configuration for bug reports — OS, display
  * layout, VLC/DeckLink/JCEF availability, and a redacted summary of output/integration settings
@@ -72,7 +72,9 @@ object DeviceInfoReport {
             } catch (_: Exception) {
                 emptyList()
             }
-        } else emptyList()
+        } else {
+            emptyList()
+        }
 
         val vlcAvailable = try { isVlcAvailable } catch (_: Exception) { false }
 
@@ -126,10 +128,10 @@ object DeviceInfoReport {
         appendLine("-- System --")
         appendLine(
             "OS: ${System.getProperty("os.name", "unknown")} ${System.getProperty("os.version", "")} " +
-                "(${System.getProperty("os.arch", "unknown")})"
+                "(${System.getProperty("os.arch", "unknown")})",
         )
         appendLine(
-            "Java: ${System.getProperty("java.version", "unknown")} (${System.getProperty("java.vendor", "unknown")})"
+            "Java: ${System.getProperty("java.version", "unknown")} (${System.getProperty("java.vendor", "unknown")})",
         )
         appendLine("Renderer: ${facts.renderApi}")
         // Beside the renderer, because the pair is the question a GPU fault asks: which
@@ -149,8 +151,11 @@ object DeviceInfoReport {
         appendLine("-- DeckLink --")
         appendLine("Driver available: ${facts.deckLinkAvailable}")
         if (facts.deckLinkAvailable) {
-            if (facts.deckLinkDevices.isEmpty()) appendLine("  (no devices detected)")
-            else facts.deckLinkDevices.forEach { appendLine(it) }
+            if (facts.deckLinkDevices.isEmpty()) {
+                appendLine("  (no devices detected)")
+            } else {
+                facts.deckLinkDevices.forEach { appendLine(it) }
+            }
         }
         appendLine()
 
@@ -178,7 +183,7 @@ object DeviceInfoReport {
         appendLine("VLC: $vlcStatus")
         appendLine(
             "Web browser (JCEF): ${if (facts.jcefInitialized) "initialized" else "not initialized"}" +
-                if (facts.jcefMacUnsupported) " (macOS version too old)" else ""
+                if (facts.jcefMacUnsupported) " (macOS version too old)" else "",
         )
         appendLine()
 

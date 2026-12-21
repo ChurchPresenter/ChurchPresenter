@@ -50,14 +50,16 @@ internal fun outlineToContours(path: PathIterator): List<Contour> {
 /** Promotes a quadratic segment to a cubic: c = p + 2/3 (q - p) at both ends. */
 private fun Contour.addQuad(coords: DoubleArray) {
     val last = v.last()
-    val qx = coords[0]; val qy = coords[1]
-    val px = coords[2]; val py = coords[3]
+    val qx = coords[0]
+    val qy = coords[1]
+    val px = coords[2]
+    val py = coords[3]
     outTan[outTan.size - 1] = doubleArrayOf(
-        (qx - last[0]) * QUAD_TO_CUBIC, (qy - last[1]) * QUAD_TO_CUBIC
+        (qx - last[0]) * QUAD_TO_CUBIC, (qy - last[1]) * QUAD_TO_CUBIC,
     )
     addVertex(this, px, py)
     inTan[inTan.size - 1] = doubleArrayOf(
-        (qx - px) * QUAD_TO_CUBIC, (qy - py) * QUAD_TO_CUBIC
+        (qx - px) * QUAD_TO_CUBIC, (qy - py) * QUAD_TO_CUBIC,
     )
 }
 

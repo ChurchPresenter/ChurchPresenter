@@ -5,8 +5,8 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.toComposeImageBitmap
 import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.server.DrawingFrame
-import org.jetbrains.skia.Image
 import org.churchpresenter.theme.FallbackColors
+import org.jetbrains.skia.Image
 
 /*
  * A page drawn on a phone or tablet's canvas, as the app puts it on the outputs. The server holds the

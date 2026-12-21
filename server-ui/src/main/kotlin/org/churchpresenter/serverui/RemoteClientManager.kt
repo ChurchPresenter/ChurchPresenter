@@ -49,7 +49,7 @@ class RemoteClientManager {
         if (clientId.isBlank()) return
         _lists = _lists.copy(
             allowedClients = _lists.allowedClients + clientId,
-            blockedClients = _lists.blockedClients - clientId
+            blockedClients = _lists.blockedClients - clientId,
         )
         file.save(_lists)
     }
@@ -100,8 +100,11 @@ class RemoteClientManager {
         if (clientId.isBlank()) return
         val trimmed = label.trim()
         _lists = _lists.copy(
-            clientLabels = if (trimmed.isEmpty()) _lists.clientLabels - clientId
-                           else _lists.clientLabels + (clientId to trimmed)
+            clientLabels = if (trimmed.isEmpty()) {
+                _lists.clientLabels - clientId
+            } else {
+                _lists.clientLabels + (clientId to trimmed)
+            },
         )
         file.save(_lists)
     }
@@ -121,14 +124,20 @@ private class RemoteClientsFile {
     private val appDataDir = File(System.getProperty("user.home"), ".churchpresenter")
     private val clientsFile = File(appDataDir, "remote_clients.json")
 
-    private val jsonFormat = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+    private val jsonFormat = Json {
+        ignoreUnknownKeys = true
+        encodeDefaults = true
+    }
 
     fun load(): RemoteClientLists {
         // What was queued for the file is what it holds, as far as a reader is concerned.
         LatestWriteQueue.shared.flush(clientsFile)
         return try {
-            if (clientsFile.exists()) jsonFormat.decodeFromString(clientsFile.readText())
-            else RemoteClientLists()
+            if (clientsFile.exists()) {
+                jsonFormat.decodeFromString(clientsFile.readText())
+            } else {
+                RemoteClientLists()
+            }
         } catch (_: Exception) { RemoteClientLists() }
     }
 

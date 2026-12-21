@@ -5,12 +5,12 @@ package org.churchpresenter.canvas
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.ui.Modifier
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -72,7 +72,10 @@ class ScreenCaptureWindowPickerTest {
     @Test
     fun `refreshing asks the desktop again`() {
         var asked = 0
-        panel({ asked++; open }) { _ ->
+        panel({
+            asked++
+            open
+        }) { _ ->
             onNodeWithText("Refresh Window List").performClick()
             waitForIdle()
         }

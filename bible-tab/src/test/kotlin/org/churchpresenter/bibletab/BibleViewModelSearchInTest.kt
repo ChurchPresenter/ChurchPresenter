@@ -209,7 +209,8 @@ class BibleViewModelSearchInTest {
     @Test
     fun `a module with no verses is not searched, and the primary is`() {
         SpbFixture.spbFile(
-            dir, name = "empty.spb",
+            dir,
+            name = "empty.spb",
             content = SpbFixture.buildContent("Empty", listOf(SpbFixture.Book(1, "Genesis", 1)), emptyList()),
         )
         val vm = viewModel(settings(file = "empty.spb"))

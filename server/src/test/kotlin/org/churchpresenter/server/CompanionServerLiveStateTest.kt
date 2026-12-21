@@ -12,8 +12,8 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonPrimitive
-import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.core.models.bible.SelectedVerse
+import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.settings.utils.Constants
 import org.junit.AfterClass
 import org.junit.BeforeClass
@@ -144,7 +144,7 @@ class CompanionServerLiveStateTest {
                         frame == null -> done = true
                         obj?.get("type")?.jsonPrimitive?.content == Constants.WS_EVENT_LIVE_STATE_CHANGED -> {
                             payload = json.parseToJsonElement(
-                                obj["payload"]!!.jsonPrimitive.content
+                                obj["payload"]!!.jsonPrimitive.content,
                             ) as JsonObject
                             done = true
                         }
@@ -351,7 +351,7 @@ class CompanionServerLiveStateTest {
         val states = liveStatesAfter(
             syncOn = { it.str("websiteTitle") == "First" },
             change = {
-                website("First")   // identical to what is already live — must be swallowed
+                website("First") // identical to what is already live — must be swallowed
                 website("Second")
             },
             until = { it.str("websiteTitle") == "Second" },

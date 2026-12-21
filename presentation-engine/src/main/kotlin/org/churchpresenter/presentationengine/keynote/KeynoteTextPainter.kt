@@ -157,9 +157,9 @@ internal object KeynoteTextPainter {
                 y += layout.ascent
                 val lineX = when {
                     context.autoSized -> 0f
-                    paragraph.alignment == 1 -> context.width - layout.advance      // right
+                    paragraph.alignment == 1 -> context.width - layout.advance // right
                     paragraph.alignment == 2 -> (context.width - layout.advance) / 2f // center
-                    else -> 0f                                                      // left / justified
+                    else -> 0f // left / justified
                 }
                 if (paint) layout.draw(graphics, context.left + lineX, y)
                 y += layout.descent + layout.leading
@@ -203,7 +203,8 @@ internal object KeynoteTextPainter {
         for (char in text) {
             when (Character.getDirectionality(char)) {
                 Character.DIRECTIONALITY_RIGHT_TO_LEFT,
-                Character.DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC -> return true
+                Character.DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC,
+                -> return true
                 Character.DIRECTIONALITY_LEFT_TO_RIGHT -> return false
                 else -> {}
             }

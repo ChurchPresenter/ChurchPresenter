@@ -1,8 +1,5 @@
 package org.churchpresenter.lottiegen.editor.ui
 
-import org.churchpresenter.lottiegen.render.rememberTextGrouping
-import org.churchpresenter.lottiegen.render.rememberShapedLottiePainter
-import org.churchpresenter.lottiegen.lottie.PERCENT_SCALE
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -17,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -26,18 +22,22 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import io.github.alexzhirkevich.compottie.LottieCompositionSpec
 import io.github.alexzhirkevich.compottie.animateLottieCompositionAsState
 import io.github.alexzhirkevich.compottie.rememberLottieComposition
-import org.churchpresenter.lottiegen.ui.Strings
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.NumberRange
 import org.churchpresenter.hosanna.composables.selection.Slider
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.lottiegen.lottie.PERCENT_SCALE
+import org.churchpresenter.lottiegen.render.rememberShapedLottiePainter
+import org.churchpresenter.lottiegen.render.rememberTextGrouping
+import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
@@ -63,16 +63,16 @@ fun EditorPreview(
     seek: Float,
     onPlayingChange: (Boolean) -> Unit,
     onSeekChange: (Float) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Column(
         modifier = modifier.padding(spacing16),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(spacing12)
+        verticalArrangement = Arrangement.spacedBy(spacing12),
     ) {
         Box(
             modifier = Modifier.weight(1f).fillMaxWidth(),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             Box(
                 modifier = Modifier
@@ -81,7 +81,7 @@ fun EditorPreview(
                     .clip(AppTheme.shapes.tag)
                     .border(1.dp, PREVIEW_BORDER, AppTheme.shapes.tag)
                     .background(PREVIEW_BACKDROP),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 if (jsonString != null) {
                     val composition by rememberLottieComposition(jsonString) {
@@ -90,7 +90,7 @@ fun EditorPreview(
                     val progress by animateLottieCompositionAsState(
                         composition = composition,
                         isPlaying = isPlaying,
-                        iterations = Int.MAX_VALUE
+                        iterations = Int.MAX_VALUE,
                     )
 
                     LaunchedEffect(progress) {
@@ -109,7 +109,7 @@ fun EditorPreview(
                             ),
                             contentDescription = null,
                             contentScale = ContentScale.Fit,
-                            modifier = Modifier.fillMaxSize()
+                            modifier = Modifier.fillMaxSize(),
                         )
                     }
                 } else {
@@ -125,7 +125,7 @@ fun EditorPreview(
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(spacing08)
+            horizontalArrangement = Arrangement.spacedBy(spacing08),
         ) {
             IconButton(
                 icon = rememberVectorPainter(if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow),

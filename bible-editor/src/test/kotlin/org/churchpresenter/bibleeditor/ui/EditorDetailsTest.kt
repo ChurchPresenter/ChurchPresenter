@@ -2,26 +2,26 @@
 
 package org.churchpresenter.bibleeditor.ui
 
-import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performMouseInput
+import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import androidx.compose.ui.test.withKeyDown
 import kotlinx.coroutines.Dispatchers
 import org.churchpresenter.bibleeditor.EditorFixture
 import org.churchpresenter.theme.ChurchPresenterTheme
 import org.churchpresenter.theme.ThemeMode
-import kotlin.test.assertEquals
-import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performKeyInput
-import androidx.compose.ui.test.performTextReplacement
-import androidx.compose.ui.test.pressKey
-import androidx.compose.ui.test.withKeyDown
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
@@ -29,7 +29,8 @@ class EditorDetailsTest {
 
     @Test
     fun `the history names every kind of change and when it was made`() = withEditor(EditorFixture.everyKind()) { _,
-        _ ->
+                                                                                                                  _,
+        ->
         listOf("EDITED", "ADDED", "REMOVED", "RESTORED", "REVERTED").forEach { assertTrue(isShowing(it), it) }
         assertTrue(isShowing("5 min ago"))
         assertTrue(isShowing("30 min ago"))
@@ -41,11 +42,11 @@ class EditorDetailsTest {
     @Test
     fun `while every Bible is listed, another Bible's books are shown by number`() =
         withEditor(EditorFixture.everyKind()) { _, _ ->
-        click("All Bibles")
-        click("Russian Synodal")
-        click("King James Version")
-        assertTrue(isShowing("40 17:4 · RS"))
-    }
+            click("All Bibles")
+            click("Russian Synodal")
+            click("King James Version")
+            assertTrue(isShowing("40 17:4 · RS"))
+        }
 
     @Test
     fun `picking the Bible already open changes nothing`() = withEditor { _, _ ->
@@ -127,8 +128,13 @@ class EditorDismissTest {
             runDesktopComposeUiTest(width = WINDOW_WIDTH, height = 1800) {
                 setContent {
                     ChurchPresenterTheme(themeMode = ThemeMode.LIGHT) {
-                        BibleEditorApp(fixture.bibles, fixture.data, onClose = {}, io = Dispatchers.Unconfined,
-                            tickClock = false)
+                        BibleEditorApp(
+                            fixture.bibles,
+                            fixture.data,
+                            onClose = {},
+                            io = Dispatchers.Unconfined,
+                            tickClock = false,
+                        )
                     }
                 }
                 awaitText("Matthew 1")

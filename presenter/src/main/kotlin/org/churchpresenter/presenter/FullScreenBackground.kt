@@ -1,6 +1,5 @@
 package org.churchpresenter.presenter
 
-import org.churchpresenter.sharedui.utils.rememberFileExists
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.snap
@@ -13,11 +12,12 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.ui.graphics.ImageBitmap
-import org.churchpresenter.settings.utils.Constants
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.Dp
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.utils.rememberFileExists
 
 /**
  * A presenter's fade-in on its first appearance: 0 to 1 over [durationMs] when [fadeIn] is on,
@@ -57,7 +57,7 @@ internal fun FullScreenBackdropBox(
         modifier
             .fillMaxSize()
             .graphicsLayer { this.alpha = alpha() }
-            .then(if (paintsModifier) backdrop.bgModifier else Modifier)
+            .then(if (paintsModifier) backdrop.bgModifier else Modifier),
     ) {
         // The stored radius is in the 1920x1080 reference space the rest of the presenter measures in.
         val blurRadius = backgroundBlurRadius(backdrop.bgBlurReferencePx, maxWidth)

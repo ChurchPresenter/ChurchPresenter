@@ -2,8 +2,8 @@ package org.churchpresenter.sharedui.utils
 
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.input.key.KeyEvent
-import org.churchpresenter.settings.KeyboardShortcutSettings
 import org.churchpresenter.core.models.shortcuts.KeyChord
+import org.churchpresenter.settings.KeyboardShortcutSettings
 import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.sharedui.models.ShortcutScope
 
@@ -86,7 +86,7 @@ class ShortcutMap internal constructor(
                 // Absent key → the default. Present-but-empty → deliberately unbound. An override
                 // naming an action this build no longer has simply never gets looked up.
                 settings.overrides[action.name] ?: action.defaults
-            }
+            },
         )
     }
 }

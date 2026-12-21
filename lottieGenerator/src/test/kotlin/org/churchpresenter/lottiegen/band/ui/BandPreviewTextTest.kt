@@ -9,7 +9,11 @@ import kotlin.test.assertTrue
 class BandPreviewTextTest {
 
     private val t = BandTimeline(
-        bgInFrames = 10, textInFrames = 10, holdFrames = 10, textOutFrames = 10, bgOutFrames = 10,
+        bgInFrames = 10,
+        textInFrames = 10,
+        holdFrames = 10,
+        textOutFrames = 10,
+        bgOutFrames = 10,
     )
 
     @Test

@@ -44,7 +44,10 @@ class PreviewAdjustOverlayDragTest {
             setContent {
                 val model = AdjustModel(
                     margins = Adjustable(state.margins) { state.margins = it },
-                    alignment = Adjustable(state.alignment) { state.alignments++; state.alignment = it },
+                    alignment = Adjustable(state.alignment) {
+                        state.alignments++
+                        state.alignment = it
+                    },
                     region = if (band == null) Adjustable(state.region) { state.region = it } else null,
                     textSize = Adjustable(state.size) { state.size = it },
                     band = state.band?.let { b -> Adjustable(b) { state.band = it } },

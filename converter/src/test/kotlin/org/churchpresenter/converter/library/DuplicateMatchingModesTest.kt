@@ -95,7 +95,9 @@ class DuplicateMatchingModesTest {
     fun `content matching leaves genuinely different songs apart`() {
         song("bookA", "0001 - Amazing Grace", "Amazing Grace", *verse)
         song(
-            "bookB", "0002 - Total Praise", "Total Praise",
+            "bookB",
+            "0002 - Total Praise",
+            "Total Praise",
             "Lord I will lift mine eyes to the hills",
             "Knowing my help is coming from you",
             "Your peace you give me in time of the storm",
@@ -143,8 +145,13 @@ class DuplicateMatchingModesTest {
         // One line differs out of four.
         song("bookA", "0001 - Grace", "Grace", *verse)
         song(
-            "bookB", "0002 - Grace Variant", "Grace Variant",
-            verse[0], verse[1], verse[2], "A different closing line entirely",
+            "bookB",
+            "0002 - Grace Variant",
+            "Grace Variant",
+            verse[0],
+            verse[1],
+            verse[2],
+            "A different closing line entirely",
         )
 
         val strict = DuplicateFinder.findDuplicates(temp, threshold = 0.99, matchByTitle = false)

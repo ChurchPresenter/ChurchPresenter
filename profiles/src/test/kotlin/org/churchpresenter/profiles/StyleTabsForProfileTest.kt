@@ -1,10 +1,10 @@
 package org.churchpresenter.profiles
 
 import org.churchpresenter.settings.OutputLook
-import org.churchpresenter.settings.SlideLook
-import org.churchpresenter.settings.withLook
 import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.SlideLook
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.settings.withLook
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -22,8 +22,13 @@ class StyleTabsForProfileTest {
     fun `a full screen showing everything offers every category`() {
         assertEquals(
             listOf(
-                CustomizePane.BIBLE, CustomizePane.SONGS, CustomizePane.BACKGROUND, CustomizePane.CAPTIONS,
-                CustomizePane.SUBTITLES, CustomizePane.QA, CustomizePane.DICTIONARY,
+                CustomizePane.BIBLE,
+                CustomizePane.SONGS,
+                CustomizePane.BACKGROUND,
+                CustomizePane.CAPTIONS,
+                CustomizePane.SUBTITLES,
+                CustomizePane.QA,
+                CustomizePane.DICTIONARY,
             ),
             stylePanesFor(allOn),
         )

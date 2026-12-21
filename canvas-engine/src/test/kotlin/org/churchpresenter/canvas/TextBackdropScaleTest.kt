@@ -23,10 +23,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.core.models.text.TextBackdrop
+import org.churchpresenter.sharedui.composables.rememberTextBlockBackdrop
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.composables.rememberTextBlockBackdrop
 
 /**
  * What a backdrop draws, in pixels: that it scales with the type when a preview shrinks it, and that
@@ -144,7 +144,7 @@ class TextBackdropScaleTest {
                 val block = rememberTextBlockBackdrop(backdrop)
                 Box(
                     modifier = Modifier.testTag("shot").size(300.dp).background(Color.Black)
-                        .then(block.containerModifier)
+                        .then(block.containerModifier),
                 ) {
                     Text(
                         text = "Hi",

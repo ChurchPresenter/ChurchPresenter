@@ -2,7 +2,6 @@
 
 package org.churchpresenter.dialogs
 
-import org.churchpresenter.liveoutput.CLEARABLE_LAYERS
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.test.ComposeUiTest
@@ -17,6 +16,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runComposeUiTest
+import org.churchpresenter.liveoutput.CLEARABLE_LAYERS
 import org.churchpresenter.liveshow.Layer
 import org.churchpresenter.settings.ClearGroup
 import kotlin.test.Test
@@ -53,7 +53,11 @@ class ClearGroupsDialogContentTest {
             MaterialTheme {
                 Column {
                     ClearLayersMenuItems(
-                        listOf(text), onAir, { seen.cleared += it }, { seen.cleared += it }, CLEARABLE_LAYERS,
+                        listOf(text),
+                        onAir,
+                        { seen.cleared += it },
+                        { seen.cleared += it },
+                        CLEARABLE_LAYERS,
                     ) {
                         seen.edits++
                     }
@@ -82,31 +86,31 @@ class ClearGroupsDialogContentTest {
     @Test
     fun `a new group needs a layer, keeps them in stack order, and is named for them when unnamed`() =
         dialog(emptyList()) { seen ->
-        onNodeWithTag(CLEAR_GROUP_ADD_TAG).performClick()
-        onNodeWithTag(CLEAR_GROUP_SAVE_TAG).assertIsNotEnabled()
-        onNodeWithTag(clearGroupLayerTag(Layer.PROPS)).performClick()
-        onNodeWithTag(clearGroupLayerTag(Layer.GRAPHICS)).performClick()
-        onNodeWithTag(clearGroupLayerTag(Layer.MEDIA)).performClick()
-        onNodeWithTag(clearGroupLayerTag(Layer.MEDIA)).performClick()
-        onNodeWithTag(CLEAR_GROUP_SAVE_TAG).assertIsEnabled().performClick()
-        assertEquals(listOf(ClearGroup("clear1", "Lower third + Props", listOf("GRAPHICS", "PROPS"))), seen.groups)
-    }
+            onNodeWithTag(CLEAR_GROUP_ADD_TAG).performClick()
+            onNodeWithTag(CLEAR_GROUP_SAVE_TAG).assertIsNotEnabled()
+            onNodeWithTag(clearGroupLayerTag(Layer.PROPS)).performClick()
+            onNodeWithTag(clearGroupLayerTag(Layer.GRAPHICS)).performClick()
+            onNodeWithTag(clearGroupLayerTag(Layer.MEDIA)).performClick()
+            onNodeWithTag(clearGroupLayerTag(Layer.MEDIA)).performClick()
+            onNodeWithTag(CLEAR_GROUP_SAVE_TAG).assertIsEnabled().performClick()
+            assertEquals(listOf(ClearGroup("clear1", "Lower third + Props", listOf("GRAPHICS", "PROPS"))), seen.groups)
+        }
 
     @Test
     fun `an edited group keeps its place, and a named one its name`() =
         dialog(listOf(text, ClearGroup("clear2", "Other", listOf("PROPS")))) { seen ->
-        onNodeWithTag(clearGroupEditTag("clear1")).performClick()
-        nameField().performTextReplacement("Words")
-        onNodeWithTag(clearGroupLayerTag(Layer.CAPTIONS)).performClick()
-        onNodeWithTag(CLEAR_GROUP_SAVE_TAG).performClick()
-        assertEquals(
-            listOf(
-                ClearGroup("clear1", "Words", listOf("SLIDE", "CAPTIONS", "MESSAGES")),
-                ClearGroup("clear2", "Other", listOf("PROPS")),
-            ),
-            seen.groups,
-        )
-    }
+            onNodeWithTag(clearGroupEditTag("clear1")).performClick()
+            nameField().performTextReplacement("Words")
+            onNodeWithTag(clearGroupLayerTag(Layer.CAPTIONS)).performClick()
+            onNodeWithTag(CLEAR_GROUP_SAVE_TAG).performClick()
+            assertEquals(
+                listOf(
+                    ClearGroup("clear1", "Words", listOf("SLIDE", "CAPTIONS", "MESSAGES")),
+                    ClearGroup("clear2", "Other", listOf("PROPS")),
+                ),
+                seen.groups,
+            )
+        }
 
     @Test
     fun `a new group is added after the others, and a saved one deleted`() = dialog { seen ->
@@ -123,13 +127,13 @@ class ClearGroupsDialogContentTest {
     @Test
     fun `the menu fires a group, clears a layer that is on air, dims one that is not, and opens the editor`() =
         menu(setOf(Layer.SLIDE)) { seen ->
-        onNodeWithTag(clearGroupItemTag("clear1")).performClick()
-        onNodeWithTag(clearLayerItemTag(Layer.SLIDE)).performClick()
-        onNodeWithTag(clearLayerItemTag(Layer.PROPS)).assertIsNotEnabled()
-        onNodeWithTag(CLEAR_GROUPS_EDIT_TAG).performClick()
-        assertEquals(listOf<Any>(text, Layer.SLIDE), seen.cleared)
-        assertEquals(1, seen.edits)
-    }
+            onNodeWithTag(clearGroupItemTag("clear1")).performClick()
+            onNodeWithTag(clearLayerItemTag(Layer.SLIDE)).performClick()
+            onNodeWithTag(clearLayerItemTag(Layer.PROPS)).assertIsNotEnabled()
+            onNodeWithTag(CLEAR_GROUPS_EDIT_TAG).performClick()
+            assertEquals(listOf<Any>(text, Layer.SLIDE), seen.cleared)
+            assertEquals(1, seen.edits)
+        }
 
     @Test
     fun `each new group gets an id no other has`() {

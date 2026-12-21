@@ -1,12 +1,12 @@
 package org.churchpresenter.helper.intent
 
-import org.churchpresenter.sharedui.models.Tabs
+import org.churchpresenter.helper.action.GuideStep
+import org.churchpresenter.helper.action.GuideTour
 import org.churchpresenter.helper.action.HelperAction
 import org.churchpresenter.helper.helperText
-import org.churchpresenter.helper.action.GuideStep
 import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.helper.action.GuideTour
 import org.churchpresenter.sharedui.guide.SettingsPage
+import org.churchpresenter.sharedui.models.Tabs
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.edit_song
 import org.churchpresenter.strings.generated.resources.helper_hint_pick_and_edit

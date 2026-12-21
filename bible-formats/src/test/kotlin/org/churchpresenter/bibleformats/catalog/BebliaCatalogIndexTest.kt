@@ -9,6 +9,7 @@ import io.ktor.http.headersOf
 import kotlinx.coroutines.runBlocking
 import java.io.File
 import java.nio.file.Files
+import java.security.cert.CertificateException
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -16,7 +17,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
-import java.security.cert.CertificateException
 
 /**
  * Reading the Holy Bible XML archive's `catalog.json`.
@@ -74,7 +74,8 @@ class BebliaCatalogIndexTest {
         nt: Int = 27,
     ) = """{"file":"$file","sha":"$sha","size":$size,"title":"$title","id":"$id","lang":"$lang",
         "langName":"$langName","langFrom":"filename","rights":"$rights",
-        "url":"https://example.invalid/x","ot":$ot,"nt":$nt}""".trimIndent().replace("\n", "")
+        "url":"https://example.invalid/x","ot":$ot,"nt":$nt}
+    """.trimIndent().replace("\n", "")
 
     private fun manifest(vararg entries: String, commit: String = "0".repeat(40)) =
         """{"schemaVersion":1,"commit":"$commit","bibles":[${entries.joinToString(",")}]}"""
@@ -90,8 +91,11 @@ class BebliaCatalogIndexTest {
             respond(
                 content = body,
                 status = status,
-                headers = if (etag.isBlank()) headersOf(HttpHeaders.ContentType, "application/json")
-                else headersOf(HttpHeaders.ETag, etag),
+                headers = if (etag.isBlank()) {
+                    headersOf(HttpHeaders.ContentType, "application/json")
+                } else {
+                    headersOf(HttpHeaders.ETag, etag)
+                },
             )
         },
     )
@@ -112,11 +116,11 @@ class BebliaCatalogIndexTest {
 
         assertEquals(
             "https://raw.githubusercontent.com/ChurchPresenter/Holy-Bible-XML-Format/master/catalog.json",
-            BebliaCatalogIndex.catalogUrl()
+            BebliaCatalogIndex.catalogUrl(),
         )
         assertEquals(
             "https://raw.githubusercontent.com/ChurchPresenter/Holy-Bible-XML-Format/abc/EnglishKJBible.xml",
-            BebliaCatalogIndex.rawUrlFor("abc", "EnglishKJBible.xml")
+            BebliaCatalogIndex.rawUrlFor("abc", "EnglishKJBible.xml"),
         )
     }
 
@@ -161,7 +165,8 @@ class BebliaCatalogIndexTest {
     @Test
     fun `unknown fields are ignored so the archive can add a column without an app release`() {
         val body = """{"schemaVersion":1,"commit":"${"0".repeat(40)}","generatedAt":"2026-08-10",
-            "bibles":[{"file":"x.xml","lang":"ENG","id":"A","somethingNew":42}]}""".trimIndent().replace("\n", "")
+            "bibles":[{"file":"x.xml","lang":"ENG","id":"A","somethingNew":42}]}
+        """.trimIndent().replace("\n", "")
 
         val index = assertIs<BebliaCatalogIndex.IndexOutcome.Success>(BebliaCatalogIndex.parseCatalog(body)).index
         assertEquals("ENG_A", index.modules.single().fileStem)
@@ -175,7 +180,7 @@ class BebliaCatalogIndexTest {
     @Test
     fun `a manifest naming no commit is refused, since downloads have nothing to pin to`() {
         assertIs<BebliaCatalogIndex.IndexOutcome.Failure>(
-            BebliaCatalogIndex.parseCatalog(manifest(entry(), commit = ""))
+            BebliaCatalogIndex.parseCatalog(manifest(entry(), commit = "")),
         )
     }
 
@@ -194,7 +199,7 @@ class BebliaCatalogIndexTest {
     @Test
     fun `an untitled entry falls back to its file name rather than arriving blank`() {
         val index = assertIs<BebliaCatalogIndex.IndexOutcome.Success>(
-            BebliaCatalogIndex.parseCatalog(manifest(entry(title = "")))
+            BebliaCatalogIndex.parseCatalog(manifest(entry(title = ""))),
         ).index
         assertEquals("EnglishKJBible", index.modules.single().displayName)
     }
@@ -202,7 +207,7 @@ class BebliaCatalogIndexTest {
     @Test
     fun `an entry with no language code becomes the unknown code rather than a blank`() {
         val index = assertIs<BebliaCatalogIndex.IndexOutcome.Success>(
-            BebliaCatalogIndex.parseCatalog(manifest(entry(lang = "", id = "")))
+            BebliaCatalogIndex.parseCatalog(manifest(entry(lang = "", id = ""))),
         ).index
         assertEquals("UND", index.modules.single().language)
         assertEquals("UND", index.modules.single().fileStem)
@@ -225,10 +230,10 @@ class BebliaCatalogIndexTest {
         val b = entry(file = "B.xml", lang = "ENG", id = "")
 
         val forwards = assertIs<BebliaCatalogIndex.IndexOutcome.Success>(
-            BebliaCatalogIndex.parseCatalog(manifest(a, b))
+            BebliaCatalogIndex.parseCatalog(manifest(a, b)),
         ).index.modules.associate { it.file to it.fileStem }
         val backwards = assertIs<BebliaCatalogIndex.IndexOutcome.Success>(
-            BebliaCatalogIndex.parseCatalog(manifest(b, a))
+            BebliaCatalogIndex.parseCatalog(manifest(b, a)),
         ).index.modules.associate { it.file to it.fileStem }
 
         assertEquals(forwards, backwards, "the same manifest must name the same files the same way")

@@ -1,5 +1,6 @@
 package org.churchpresenter.bibleeditor.ui
 
+import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -7,6 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -16,7 +18,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -28,29 +30,23 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.bibleeditor.BibleEditorState
 import org.churchpresenter.bibleeditor.ChapterRow
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_close
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_editor_care_body
 import org.churchpresenter.strings.generated.resources.bible_editor_care_title
 import org.churchpresenter.strings.generated.resources.bible_editor_chapter_changes_one
 import org.churchpresenter.strings.generated.resources.bible_editor_chapter_changes_other
-import org.churchpresenter.strings.generated.resources.bible_editor_matches
+import org.churchpresenter.strings.generated.resources.bible_editor_checking
 import org.churchpresenter.strings.generated.resources.bible_editor_double_click_hint
 import org.churchpresenter.strings.generated.resources.bible_editor_hide_note
+import org.churchpresenter.strings.generated.resources.bible_editor_matches
 import org.churchpresenter.strings.generated.resources.bible_editor_missing_one
 import org.churchpresenter.strings.generated.resources.bible_editor_missing_other
-import org.churchpresenter.strings.generated.resources.bible_editor_verses_present
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.bible_editor_numbering_caution
-import org.churchpresenter.strings.generated.resources.bible_editor_checking
-import androidx.compose.foundation.VerticalScrollbar
-import androidx.compose.foundation.rememberScrollbarAdapter
-import androidx.compose.foundation.layout.fillMaxHeight
+import org.churchpresenter.strings.generated.resources.bible_editor_verses_present
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing06
@@ -58,10 +54,12 @@ import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
-import org.churchpresenter.theme.spacing20
 import org.churchpresenter.theme.spacing24
 import org.churchpresenter.theme.spacing28
 import org.churchpresenter.theme.spacing48
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /** Rows before the first verse in the list: the title and the care note. */
 private const val LEADING_ITEMS = 2
@@ -88,10 +86,9 @@ internal fun ChapterView(state: BibleEditorState, rows: List<ChapterRow>, now: L
             item(key = "hint") {
                 Text(
                     stringResource(Res.string.bible_editor_double_click_hint),
-                    Modifier.padding(
-                        start = spacing48, top = spacing20,
-                    ), fontSize = AppTheme.typography.caption.fontSize,
-                        color = editorColors().faint,
+                    Modifier.padding(start = 50.dp, top = 22.dp),
+                    fontSize = AppTheme.typography.caption.fontSize,
+                    color = editorColors().faint,
                 )
             }
         }
@@ -110,16 +107,17 @@ private fun ChapterTitle(state: BibleEditorState, rows: List<ChapterRow>) {
     Column(Modifier.padding(start = spacing48, bottom = spacing16)) {
         Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(spacing12)) {
             Text(
-                "$book ${state.chapter}", color = colors.ink, fontFamily = ScriptureFamily,
-                    fontSize = AppTheme.typography.display.fontSize,
-                fontWeight = FontWeight.SemiBold,
+                "$book ${state.chapter}",
+                color = colors.ink,
+                fontFamily = ScriptureFamily,
+                style = AppTheme.typography.displaySemiBold,
             )
             Text(
                 "${state.selected?.abbreviation.orEmpty()} · " +
                     stringResource(Res.string.bible_editor_verses_present, present, verseRows),
-                Modifier.padding(
-                    bottom = spacing06,
-                ), fontSize = AppTheme.typography.caption.fontSize, color = colors.dim,
+                Modifier.padding(bottom = 6.dp),
+                fontSize = AppTheme.typography.caption.fontSize,
+                color = colors.dim,
             )
         }
         Row(Modifier.padding(top = spacing10), horizontalArrangement = Arrangement.spacedBy(spacing08)) {
@@ -128,21 +126,33 @@ private fun ChapterTitle(state: BibleEditorState, rows: List<ChapterRow>) {
             when {
                 gaps > 0 -> StatusChip(
                     countString(gaps, Res.string.bible_editor_missing_one, Res.string.bible_editor_missing_other),
-                    colors.warnBg, colors.warn, dot = true,
+                    colors.warnBg,
+                    colors.warn,
+                    dot = true,
                 )
                 matched == null -> StatusChip(
-                    stringResource(Res.string.bible_editor_checking), colors.accentBg, colors.accent, dot = true,
+                    stringResource(Res.string.bible_editor_checking),
+                    colors.accentBg,
+                    colors.accent,
+                    dot = true,
                 )
                 else -> StatusChip(
                     stringResource(Res.string.bible_editor_matches, numberingName(matched)),
-                    colors.goodBg, colors.good, dot = true,
+                    colors.goodBg,
+                    colors.good,
+                    dot = true,
                 )
             }
             if (here > 0) {
                 StatusChip(
-                    countString(here, Res.string.bible_editor_chapter_changes_one,
-                        Res.string.bible_editor_chapter_changes_other),
-                    colors.accentBg, colors.accent, dot = false,
+                    countString(
+                        here,
+                        Res.string.bible_editor_chapter_changes_one,
+                        Res.string.bible_editor_chapter_changes_other,
+                    ),
+                    colors.accentBg,
+                    colors.accent,
+                    dot = false,
                 )
             }
         }
@@ -157,7 +167,7 @@ private fun StatusChip(text: String, background: Color, ink: Color, dot: Boolean
         horizontalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         if (dot) Dot(ink)
-        Text(text, color = ink, fontSize = AppTheme.typography.caption.fontSize, fontWeight = FontWeight.Bold)
+        Text(text, color = ink, style = AppTheme.typography.captionBold)
     }
 }
 
@@ -182,12 +192,17 @@ private fun CareNote(onHide: () -> Unit) {
                 append("\n\n")
                 append(stringResource(Res.string.bible_editor_numbering_caution))
             },
-            Modifier.weight(1f), fontSize = AppTheme.typography.caption.fontSize, lineHeight = 19.sp,
-                color = colors.dim,
+            Modifier.weight(1f),
+            fontSize = AppTheme.typography.caption.fontSize,
+            color = colors.dim,
         )
         EditorIconButton(
-            painterResource(IconRes.drawable.ic_close), stringResource(Res.string.bible_editor_hide_note), onHide,
-            tint = colors.faint, size = 24.dp, iconSize = 10.dp,
+            painterResource(IconRes.drawable.ic_close),
+            stringResource(Res.string.bible_editor_hide_note),
+            onHide,
+            tint = colors.faint,
+            size = 24.dp,
+            iconSize = 10.dp,
         )
     }
 }
@@ -198,7 +213,10 @@ private fun ChapterRowView(state: BibleEditorState, row: ChapterRow, now: Long) 
     when {
         typing -> VerseEditorCard(state, row)
         row is ChapterRow.Damaged -> DamagedRowCard(state, row)
-        row is ChapterRow.Gap -> GapRow(row.verse, row.joinedTo) { state.clearEditing(); state.addingAt = row.verse }
+        row is ChapterRow.Gap -> GapRow(row.verse, row.joinedTo) {
+            state.clearEditing()
+            state.addingAt = row.verse
+        }
         row is ChapterRow.Verse -> VerseLine(state, row, now)
     }
 }
@@ -207,7 +225,10 @@ private fun ChapterRowView(state: BibleEditorState, row: ChapterRow, now: Long) 
 @Composable
 internal fun VerseNumber(number: Int, color: Color, top: Int = 4) {
     Box(Modifier.width(44.dp).padding(top = top.dp, end = spacing12), contentAlignment = Alignment.TopEnd) {
-        Text(number.toString(), color = color, fontSize = AppTheme.typography.caption.fontSize,
-            fontWeight = FontWeight.Bold)
+        Text(
+            number.toString(),
+            color = color,
+            style = AppTheme.typography.captionBold,
+        )
     }
 }

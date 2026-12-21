@@ -77,7 +77,10 @@ class AppShowHostMoreStepsTest {
         mediaVolume = { 50 },
         obsOutput = { stream, on -> done += "obs:$stream:$on" },
         controlOut = { message -> (message.kind != TriggerKinds.MIDI_CC).also { done += message } },
-        http = { request -> done += "http:${request.method} ${request.url}"; if ("fail" in request.url) 500 else 200 },
+        http = { request ->
+            done += "http:${request.method} ${request.url}"
+            if ("fail" in request.url) 500 else 200
+        },
         more = MoreSteps(
             bibleStep = { done += it },
             transpose = { steps -> (steps != 0).also { done += "transpose:$steps" } },
@@ -151,7 +154,14 @@ class AppShowHostMoreStepsTest {
         )
         assertEquals(
             listOf<Any>(
-                Tabs.MEDIA, Tabs.BIBLE, "window:CALENDAR", "web:u", "scene:Intro", "qaNext", "qaClear", "captions",
+                Tabs.MEDIA,
+                Tabs.BIBLE,
+                "window:CALENDAR",
+                "web:u",
+                "scene:Intro",
+                "qaNext",
+                "qaClear",
+                "captions",
             ),
             done,
         )
@@ -222,13 +232,18 @@ class AppShowHostMoreStepsTest {
     @Test
     fun `OBS, HTTP, OSC, MIDI and vMix go out, and a bad one is refused`() {
         run(
-            Action.ObsStream(true), Action.ObsRecord(), Action.HttpRequest("http://x/go", "POST"),
-            Action.SendOsc("/go", "1"), Action.SendMidi(number = 60),
+            Action.ObsStream(true),
+            Action.ObsRecord(),
+            Action.HttpRequest("http://x/go", "POST"),
+            Action.SendOsc("/go", "1"),
+            Action.SendMidi(number = 60),
             Action.VmixFunction("10.0.0.2:8088/", "OverlayInput1In", "3", ""),
         )
         assertEquals(
             listOf<Any>(
-                "obs:true:true", "obs:false:null", "http:POST http://x/go",
+                "obs:true:true",
+                "obs:false:null",
+                "http:POST http://x/go",
                 OutMessage(kind = TriggerKinds.OSC, address = "/go", argument = "1"),
                 OutMessage(kind = TriggerKinds.MIDI_NOTE, channel = 1, number = 60, value = 127),
                 "http:GET http://10.0.0.2:8088/api/?Function=OverlayInput1In&Input=3",
@@ -251,14 +266,25 @@ class AppShowHostMoreStepsTest {
         val logo = File(dir, "logo.png")
         val bell = File(dir, "bell.wav").path
         run(
-            Action.StepBible("next_chapter"), Action.TransposeChords(2), Action.StepSongRow(true),
-            Action.AddToSchedule(" Song ", " 12 "), Action.LoadSchedule(cps), Action.ShowPictureFile(logo.path),
-            Action.PlaySound(bell, 150), Action.WaitForEvent(" ROW "),
+            Action.StepBible("next_chapter"),
+            Action.TransposeChords(2),
+            Action.StepSongRow(true),
+            Action.AddToSchedule(" Song ", " 12 "),
+            Action.LoadSchedule(cps),
+            Action.ShowPictureFile(logo.path),
+            Action.PlaySound(bell, 150),
+            Action.WaitForEvent(" ROW "),
         )
         assertEquals(
             listOf<Any>(
-                BibleStep.NEXT_CHAPTER, "transpose:2", "live:b", "add:song:12", "load:a.cps",
-                SlideCommand.ShowFolder(dir.path, "logo.png"), "sound:bell.wav:100", "event:row",
+                BibleStep.NEXT_CHAPTER,
+                "transpose:2",
+                "live:b",
+                "add:song:12",
+                "load:a.cps",
+                SlideCommand.ShowFolder(dir.path, "logo.png"),
+                "sound:bell.wav:100",
+                "event:row",
             ),
             done,
         )

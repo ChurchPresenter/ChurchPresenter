@@ -3,9 +3,9 @@
 package org.churchpresenter.slides.tabs
 
 import androidx.compose.ui.test.performClick
-import org.churchpresenter.sharedui.utils.withPictureScaleEverywhere
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.OutputScaleMode
+import org.churchpresenter.sharedui.utils.withPictureScaleEverywhere
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

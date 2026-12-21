@@ -1,6 +1,5 @@
 package org.churchpresenter.lottiegen.lottie.styles
 
-import org.churchpresenter.lottiegen.lottie.TextRun
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.buildJsonArray
 import org.churchpresenter.lottiegen.lottie.Easing
@@ -8,6 +7,7 @@ import org.churchpresenter.lottiegen.lottie.FULL_PERCENT_D
 import org.churchpresenter.lottiegen.lottie.KeyframeInput
 import org.churchpresenter.lottiegen.lottie.LottieBuilder
 import org.churchpresenter.lottiegen.lottie.PERCENT_SCALE
+import org.churchpresenter.lottiegen.lottie.TextRun
 import org.churchpresenter.lottiegen.lottie.buildKeyframes
 import org.churchpresenter.lottiegen.lottie.emToPx
 import org.churchpresenter.lottiegen.lottie.hexToLottie
@@ -158,15 +158,19 @@ private class TickerGeometry(builder: LottieBuilder, val cfg: LottieGenConfig) {
         isRight -> {
             val bx = -halfBW + bandW * badgeFrac
             listOf(
-                listOf(-halfBW, -halfBH), listOf(bx, -halfBH),
-                listOf(bx - slantW, halfBH), listOf(-halfBW, halfBH),
+                listOf(-halfBW, -halfBH),
+                listOf(bx, -halfBH),
+                listOf(bx - slantW, halfBH),
+                listOf(-halfBW, halfBH),
             )
         }
         else -> {
             val bx = halfBW - bandW * badgeFrac
             listOf(
-                listOf(bx + slantW, -halfBH), listOf(halfBW, -halfBH),
-                listOf(halfBW, halfBH), listOf(bx, halfBH),
+                listOf(bx + slantW, -halfBH),
+                listOf(halfBW, -halfBH),
+                listOf(halfBW, halfBH),
+                listOf(bx, halfBH),
             )
         }
     }
@@ -375,11 +379,15 @@ private fun LottieBuilder.addLogo(g: TickerGeometry) {
     if (!g.hasLogo || g.isCenter || cfg.logoData == null) return
     val scale = (g.logoSizePx / max(cfg.logoW, cfg.logoH).toDouble()) * PERCENT_SCALE
     val cx =
-        if (g.isRight) g.marginHPx + g.bandW * g.badgeFrac / 2
-        else g.canvasW - g.marginHPx - g.bandW * g.badgeFrac / 2
+        if (g.isRight) {
+            g.marginHPx + g.bandW * g.badgeFrac / 2
+        } else {
+            g.canvasW - g.marginHPx - g.bandW * g.badgeFrac / 2
+        }
     addImageAsset("logo", cfg.logoData, cfg.logoW, cfg.logoH)
     addImageLayer(
-        "Logo", "logo",
+        "Logo",
+        "logo",
         LottieBuilder.defaultTransform(
             position = LottieBuilder.animatedProp(g.riseKeyframes(BAND_START_PCT, cx, g.bandCY)),
             anchor = LottieBuilder.staticPropArray(cfg.logoW / 2.0, cfg.logoH / 2.0, 0.0),
@@ -395,8 +403,11 @@ private fun LottieBuilder.addStripes(g: TickerGeometry) {
     val lean = (if (g.isRight) -1.0 else 1.0) * h * STRIPE_LEAN_FACTOR
     val alpha = (g.cfg.accentColorAlpha * STRIPE_ALPHA_FACTOR).roundToInt().toDouble()
     val centreX =
-        if (g.isRight) -g.halfBW + g.bandW * g.badgeFrac * HALF_LEAN
-        else g.halfBW - g.bandW * g.badgeFrac * HALF_LEAN
+        if (g.isRight) {
+            -g.halfBW + g.bandW * g.badgeFrac * HALF_LEAN
+        } else {
+            g.halfBW - g.bandW * g.badgeFrac * HALF_LEAN
+        }
     val spacing = emToPx(STRIPE_SPACING_EM, g.baseSize)
 
     val shapes = buildJsonArray {
@@ -420,7 +431,8 @@ private fun LottieBuilder.addStripes(g: TickerGeometry) {
         }
     }
     addShapeLayer(
-        "Stripes", shapes,
+        "Stripes",
+        shapes,
         LottieBuilder.defaultTransform(position = LottieBuilder.animatedProp(g.bandRise())),
     )
 }
@@ -462,7 +474,9 @@ private fun LottieBuilder.addTickerBar(g: TickerGeometry) {
         makeFill(g.accentLottie, alpha),
     )
     makeStroke(
-        g.borderLottie, g.borderPx * TICKER_BORDER_FACTOR, g.cfg.borderColorAlpha.toDouble(),
+        g.borderLottie,
+        g.borderPx * TICKER_BORDER_FACTOR,
+        g.cfg.borderColorAlpha.toDouble(),
     )?.let { items.add(it) }
     addShapeLayer(
         "Ticker Bar",
@@ -482,7 +496,9 @@ private fun LottieBuilder.addDetailBar(g: TickerGeometry) {
         makeFill(g.accentLottie, alpha),
     )
     makeStroke(
-        g.borderLottie, g.borderPx * TICKER_BORDER_FACTOR, g.cfg.borderColorAlpha.toDouble(),
+        g.borderLottie,
+        g.borderPx * TICKER_BORDER_FACTOR,
+        g.cfg.borderColorAlpha.toDouble(),
     )?.let { items.add(it) }
     addShapeLayer(
         "Detail Bar",

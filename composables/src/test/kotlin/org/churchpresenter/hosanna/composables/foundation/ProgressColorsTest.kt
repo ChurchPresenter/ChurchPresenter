@@ -1,8 +1,8 @@
 package org.churchpresenter.hosanna.composables.foundation
 
-import org.churchpresenter.theme.themeColorsFor
-import org.churchpresenter.theme.ThemeMode
 import org.churchpresenter.hosanna.composables.model.ProgressStatus
+import org.churchpresenter.theme.ThemeMode
+import org.churchpresenter.theme.themeColorsFor
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

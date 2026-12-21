@@ -1,6 +1,5 @@
 package org.churchpresenter.signage.tab
 
-import org.churchpresenter.signage.smugmug.SmugMugProgress
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -20,6 +19,7 @@ import org.churchpresenter.signage.hub.ScreenLink
 import org.churchpresenter.signage.hub.SignageHub
 import org.churchpresenter.signage.smugmug.JdkSmugMugHttp
 import org.churchpresenter.signage.smugmug.SmugMugHttp
+import org.churchpresenter.signage.smugmug.SmugMugProgress
 import org.churchpresenter.signage.smugmug.SmugMugState
 import java.nio.file.Path
 import java.time.ZoneId
@@ -240,7 +240,12 @@ class SignageController(
         val zone = ZoneId.systemDefault().id
         hub.registry.screens.value.forEach { screen ->
             val (manifest, files) = buildManifest(
-                screen, hub.registry.ownerId, settings, hashed, zone, diagnostics.value,
+                screen,
+                hub.registry.ownerId,
+                settings,
+                hashed,
+                zone,
+                diagnostics.value,
                 features = features.of(screen.id),
             )
             hub.publish(screen.id, manifest, files)

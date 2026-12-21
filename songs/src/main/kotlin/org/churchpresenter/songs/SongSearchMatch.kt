@@ -1,16 +1,16 @@
 package org.churchpresenter.songs
 
-import org.churchpresenter.sharedui.utils.isChorusHeader
-import org.churchpresenter.sharedui.utils.isHeaderLine
-import org.churchpresenter.sharedui.utils.isSlideBreak
-import org.churchpresenter.sharedui.utils.sectionLabelOf
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.core.models.songs.SongTranslation
+import org.churchpresenter.sharedui.utils.isChorusHeader
+import org.churchpresenter.sharedui.utils.isHeaderLine
+import org.churchpresenter.sharedui.utils.isLyricDirective
+import org.churchpresenter.sharedui.utils.isSlideBreak
+import org.churchpresenter.sharedui.utils.plainLyricLine
+import org.churchpresenter.sharedui.utils.sectionLabelOf
 import org.churchpresenter.songchords.ChordTransposer
 import org.churchpresenter.songchords.SongSectionWordGroup
 import org.churchpresenter.songchords.SongSectionWords
-import org.churchpresenter.sharedui.utils.isLyricDirective
-import org.churchpresenter.sharedui.utils.plainLyricLine
 
 private val WHITESPACE = Regex("\\s+")
 private const val SNIPPET_BEFORE = 12
@@ -54,7 +54,10 @@ internal fun searchableSections(lyrics: List<String>): List<SearchableSection> {
     }
     for (line in lyrics) {
         when {
-            isHeaderLine(line) -> { flush(); header = line.trim() }
+            isHeaderLine(line) -> {
+                flush()
+                header = line.trim()
+            }
             isSlideBreak(line) || isLyricDirective(line) -> Unit
             else -> lines += plainLyricLine(ChordTransposer.stripChords(line))
         }

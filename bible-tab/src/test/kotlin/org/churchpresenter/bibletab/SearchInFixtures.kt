@@ -21,8 +21,13 @@ val searchInPrimary = SpbFixture.buildContent(
     verses = listOf(
         SpbFixture.Verse(1, 1, 1, "В начале сотворил Бог небо и землю."),
         SpbFixture.Verse(
-            19, 22, 1, "Господь — Пастырь мой; Amen.",
-            codeBook = 19, codeChapter = 23, codeVerse = 1,
+            19,
+            22,
+            1,
+            "Господь — Пастырь мой; Amen.",
+            codeBook = 19,
+            codeChapter = 23,
+            codeVerse = 1,
         ),
         SpbFixture.Verse(43, 3, 16, "Ибо так возлюбил Бог мир."),
     ),

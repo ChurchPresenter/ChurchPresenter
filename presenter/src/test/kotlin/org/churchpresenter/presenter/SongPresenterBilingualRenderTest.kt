@@ -16,12 +16,12 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.core.models.songs.SectionTranslation
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BackgroundConfig
 import org.churchpresenter.settings.BackgroundSettings
 import org.churchpresenter.settings.SongSettings
-import org.churchpresenter.core.models.songs.LyricSection
-import org.churchpresenter.core.models.songs.SectionTranslation
 import org.churchpresenter.settings.utils.Constants
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -74,7 +74,7 @@ class SongPresenterBilingualRenderTest {
             fullscreenLanguageDisplay = fullscreenLanguage,
             lowerThirdLanguageDisplay = lowerThirdLanguage,
             lookAheadLanguageDisplay = lookAheadLanguage,
-        )
+        ),
     )
 
     private fun present(
@@ -164,8 +164,10 @@ class SongPresenterBilingualRenderTest {
     fun `a 2x2 grid shows all four languages, two to a row`() {
         present(multilingual(), settings(layout = Constants.BILINGUAL_GRID_2X2)) {
             listOf(
-                "Amazing grace how sweet the sound", "Chudnaya blagodat",
-                "Erstaunliche Gnade", "Gracia asombrosa",
+                "Amazing grace how sweet the sound",
+                "Chudnaya blagodat",
+                "Erstaunliche Gnade",
+                "Gracia asombrosa",
             ).forEach { onNodeWithText(it, substring = true).assertExists("$it went missing") }
         }
     }
@@ -177,7 +179,9 @@ class SongPresenterBilingualRenderTest {
             settings(layout = Constants.BILINGUAL_GRID_2X2),
         ) {
             listOf(
-                "Amazing grace how sweet the sound", "Chudnaya blagodat", "Erstaunliche Gnade",
+                "Amazing grace how sweet the sound",
+                "Chudnaya blagodat",
+                "Erstaunliche Gnade",
             ).forEach { onNodeWithText(it, substring = true).assertExists("$it went missing") }
         }
     }
@@ -190,8 +194,10 @@ class SongPresenterBilingualRenderTest {
             isLowerThird = true,
         ) {
             listOf(
-                "Amazing grace how sweet the sound", "Chudnaya blagodat",
-                "Erstaunliche Gnade", "Gracia asombrosa",
+                "Amazing grace how sweet the sound",
+                "Chudnaya blagodat",
+                "Erstaunliche Gnade",
+                "Gracia asombrosa",
             ).forEach { onNodeWithText(it, substring = true).assertExists("$it went missing") }
         }
     }
@@ -212,8 +218,10 @@ class SongPresenterBilingualRenderTest {
                 }
             }
             listOf(
-                "Amazing grace how sweet the sound", "Chudnaya blagodat",
-                "Erstaunliche Gnade", "Gracia asombrosa",
+                "Amazing grace how sweet the sound",
+                "Chudnaya blagodat",
+                "Erstaunliche Gnade",
+                "Gracia asombrosa",
             ).forEach { onNodeWithText(it, substring = true).assertExists("$it went missing") }
         }
     }
@@ -222,14 +230,18 @@ class SongPresenterBilingualRenderTest {
     fun `1x3 and 3x1 grids draw three languages`() {
         present(multilingual(), settings(layout = Constants.BILINGUAL_GRID_1X3)) {
             listOf(
-                "Amazing grace how sweet the sound", "Chudnaya blagodat",
-                "Erstaunliche Gnade", "Gracia asombrosa",
+                "Amazing grace how sweet the sound",
+                "Chudnaya blagodat",
+                "Erstaunliche Gnade",
+                "Gracia asombrosa",
             ).forEach { onNodeWithText(it, substring = true).assertExists("$it went missing") }
         }
         present(multilingual(), settings(layout = Constants.BILINGUAL_GRID_3X1)) {
             listOf(
-                "Amazing grace how sweet the sound", "Chudnaya blagodat",
-                "Erstaunliche Gnade", "Gracia asombrosa",
+                "Amazing grace how sweet the sound",
+                "Chudnaya blagodat",
+                "Erstaunliche Gnade",
+                "Gracia asombrosa",
             ).forEach { onNodeWithText(it, substring = true).assertExists("$it went missing") }
         }
     }
@@ -238,14 +250,18 @@ class SongPresenterBilingualRenderTest {
     fun `1x4 and 4x1 grids draw all four languages`() {
         present(multilingual(), settings(layout = Constants.BILINGUAL_GRID_1X4)) {
             listOf(
-                "Amazing grace how sweet the sound", "Chudnaya blagodat",
-                "Erstaunliche Gnade", "Gracia asombrosa",
+                "Amazing grace how sweet the sound",
+                "Chudnaya blagodat",
+                "Erstaunliche Gnade",
+                "Gracia asombrosa",
             ).forEach { onNodeWithText(it, substring = true).assertExists("$it went missing") }
         }
         present(multilingual(), settings(layout = Constants.BILINGUAL_GRID_4X1)) {
             listOf(
-                "Amazing grace how sweet the sound", "Chudnaya blagodat",
-                "Erstaunliche Gnade", "Gracia asombrosa",
+                "Amazing grace how sweet the sound",
+                "Chudnaya blagodat",
+                "Erstaunliche Gnade",
+                "Gracia asombrosa",
             ).forEach { onNodeWithText(it, substring = true).assertExists("$it went missing") }
         }
     }
@@ -260,8 +276,10 @@ class SongPresenterBilingualRenderTest {
             settings(layout = Constants.BILINGUAL_TOP_BOTTOM),
         ) {
             listOf(
-                "first english line", "second english line",
-                "first other line", "second other line",
+                "first english line",
+                "second english line",
+                "first other line",
+                "second other line",
             ).forEach { onNodeWithText(it, substring = true).assertExists("$it went missing") }
         }
     }

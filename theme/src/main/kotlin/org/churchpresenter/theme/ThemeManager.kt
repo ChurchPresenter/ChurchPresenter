@@ -23,7 +23,7 @@ enum class ThemeMode {
     PLUM,
 
     /** Generated from the user's own accent — see [ThemeCustomization] and [customColorScheme]. */
-    CUSTOM
+    CUSTOM,
 }
 
 class ThemeManager {
@@ -41,7 +41,7 @@ val LocalThemeManager = compositionLocalOf { ThemeManager() }
 @Composable
 fun ProvideThemeManager(
     themeManager: ThemeManager = remember { ThemeManager() },
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     CompositionLocalProvider(LocalThemeManager provides themeManager) {
         content()

@@ -9,7 +9,7 @@ panel, and the keyboard navigation that pushes sections and lines to the output.
 and the library on disk (`Songs`, the `.song` folders and Mac SongPresenter `.sps` files) live here,
 and so does the **song editor**, `EditSongDialog`, with its chord preview and chord picker.
 
-A real Gradle module of this build: `include(":songs")`, `implementation(projects.songs)`.
+A real Gradle module of this build: `include(":songs")`, `implementation(project(":songs"))`.
 `:composeApp` is its only consumer. Besides the tab it uses `SongsViewModel` (Planning Center
 import, the tool windows, Instance Link mirroring) and `Songs` (`CompanionLibraryFeed`,
 `SpsConverter`).

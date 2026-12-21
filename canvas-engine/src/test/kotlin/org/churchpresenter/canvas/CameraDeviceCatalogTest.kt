@@ -18,14 +18,21 @@ import kotlin.test.assertTrue
 class CameraDeviceCatalogTest {
 
     private val faceTime = CameraDevice(
-        name = "FaceTime HD Camera", path = "avfoundation://0", displayName = "FaceTime HD Camera",
+        name = "FaceTime HD Camera",
+        path = "avfoundation://0",
+        displayName = "FaceTime HD Camera",
     )
     private val webcam = CameraDevice(
-        name = "Logitech BRIO", path = "avfoundation://1", displayName = "Logitech BRIO",
+        name = "Logitech BRIO",
+        path = "avfoundation://1",
+        displayName = "Logitech BRIO",
     )
     private val card = CameraDevice(
-        name = "DeckLink Mini Recorder", path = "decklink://1", displayName = "DeckLink: Mini Recorder",
-        isDeckLink = true, deckLinkIndex = 1,
+        name = "DeckLink Mini Recorder",
+        path = "decklink://1",
+        displayName = "DeckLink: Mini Recorder",
+        isDeckLink = true,
+        deckLinkIndex = 1,
     )
 
     private fun ref(name: String, path: String) = CameraDeviceRef(devicePath = path, deviceName = name)
@@ -58,7 +65,10 @@ class CameraDeviceCatalogTest {
     @Test
     fun `a DeckLink is matched on the card index, which is its identity`() {
         val onCardOne = CameraDeviceRef(
-            devicePath = "decklink://1", deviceName = "renamed", isDeckLink = true, deckLinkIndex = 1,
+            devicePath = "decklink://1",
+            deviceName = "renamed",
+            isDeckLink = true,
+            deckLinkIndex = 1,
         )
 
         assertTrue(cameraResolves(onCardOne, listOf(card)))
@@ -96,7 +106,10 @@ class CameraDeviceCatalogTest {
     @Test
     fun `a DeckLink card is never matched against a webcam`() {
         val onCardZero = CameraDeviceRef(
-            devicePath = "decklink://0", deviceName = "Logitech BRIO", isDeckLink = true, deckLinkIndex = 0,
+            devicePath = "decklink://0",
+            deviceName = "Logitech BRIO",
+            isDeckLink = true,
+            deckLinkIndex = 0,
         )
 
         assertFalse(cameraResolves(onCardZero, listOf(webcam)))
@@ -105,7 +118,10 @@ class CameraDeviceCatalogTest {
     @Test
     fun `a DeckLink with no card index is matched by name like any camera`() {
         val noIndex = CameraDeviceRef(
-            devicePath = "decklink://", deviceName = "Logitech BRIO", isDeckLink = true, deckLinkIndex = -1,
+            devicePath = "decklink://",
+            deviceName = "Logitech BRIO",
+            isDeckLink = true,
+            deckLinkIndex = -1,
         )
 
         assertTrue(cameraResolves(noIndex, listOf(card, webcam)))
@@ -114,7 +130,9 @@ class CameraDeviceCatalogTest {
     @Test
     fun `displays are not offered as cameras unless one is the saved device`() {
         val display = CameraDevice(
-            name = "Capture screen 0", path = "avfoundation://2", displayName = "Capture screen 0",
+            name = "Capture screen 0",
+            path = "avfoundation://2",
+            displayName = "Capture screen 0",
         )
 
         assertTrue(display !in listOf(faceTime, display).selectableCameras())

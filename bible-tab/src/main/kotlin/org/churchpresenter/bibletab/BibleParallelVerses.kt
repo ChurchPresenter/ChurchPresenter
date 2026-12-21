@@ -59,7 +59,11 @@ internal fun BibleViewModel.numberedParallelVerses(
         translation.bible.getPassageByCodeIds(codeIds)?.let { number to it }
     }
     val printed = found.distinctBy { (_, passage) -> passage.displayChapter to passage.displayVerse }
-    if (found.size > 1 && printed.size == 1) whole else whole.copy(
-        verseText = printed.joinToString(" ") { (number, passage) -> numberedVerse(number, passage.verseText) },
-    )
+    if (found.size > 1 && printed.size == 1) {
+        whole
+    } else {
+        whole.copy(
+            verseText = printed.joinToString(" ") { (number, passage) -> numberedVerse(number, passage.verseText) },
+        )
+    }
 }

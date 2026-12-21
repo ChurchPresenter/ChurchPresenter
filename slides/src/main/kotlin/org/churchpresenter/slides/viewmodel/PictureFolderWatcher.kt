@@ -1,12 +1,12 @@
 package org.churchpresenter.slides.viewmodel
 
-import org.churchpresenter.settings.utils.Constants
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.utils.isSystemArtifact
 import java.io.File
 import java.nio.file.FileSystems
@@ -168,7 +168,7 @@ internal class PictureFolderWatcher(
         // is fully written, so the first decode of it legitimately fails.
         launch {
             thumbnails.reportThumbnailFailures(
-                listOfNotNull(thumbnails.decodeThumbnail(file, attempts = THUMBNAIL_RETRY_ATTEMPTS))
+                listOfNotNull(thumbnails.decodeThumbnail(file, attempts = THUMBNAIL_RETRY_ATTEMPTS)),
             )
         }
         return true

@@ -1,9 +1,5 @@
 package org.churchpresenter.liveoutput.settings
 
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.hosanna.composables.field.MenuItem
-import org.churchpresenter.hosanna.composables.field.Menu
-import org.churchpresenter.sharedui.utils.previewOutputSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,25 +15,62 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.sharedui.composables.NumberSettingsTextField
-import org.churchpresenter.core.models.scene.Scene
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.churchpresenter.canvas.DeckLinkManager
+import org.churchpresenter.core.models.scene.Scene
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.Menu
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.liveoutput.NdiManager
+import org.churchpresenter.liveoutput.OmtManager
+import org.churchpresenter.media.composables.VlcAudioDevice
+import org.churchpresenter.media.composables.detectVlcInstallPath
+import org.churchpresenter.media.composables.isVlcAvailable
+import org.churchpresenter.media.composables.isVlcLoadFailed
+import org.churchpresenter.media.composables.listVlcAudioDevices
+import org.churchpresenter.media.composables.recheckVlcAvailability
+import org.churchpresenter.media.composables.vlcCustomPath
+import org.churchpresenter.ndi.NdiRuntimeStatus
+import org.churchpresenter.omt.OmtRuntimeStatus
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.ProjectionSettings
+import org.churchpresenter.settings.ScreenAssignment
+import org.churchpresenter.settings.isScreenUnused
+import org.churchpresenter.settings.screenKey
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.NumberSettingsTextField
+import org.churchpresenter.sharedui.composables.ScanningRow
+import org.churchpresenter.sharedui.composables.SettingsScrollbar
+import org.churchpresenter.sharedui.composables.SettingsScrollbarGutter
+import org.churchpresenter.sharedui.composables.SettingsSection
+import org.churchpresenter.sharedui.composables.TvScreenBox
+import org.churchpresenter.sharedui.composables.tvScreenBoxWidthFor
+import org.churchpresenter.sharedui.utils.DevFlags
+import org.churchpresenter.sharedui.utils.LocalSimulateMissingOutputs
+import org.churchpresenter.sharedui.utils.previewOutputSize
+import org.churchpresenter.sharedui.utils.simulatedOutputCount
+import org.churchpresenter.sharedui.utils.simulatesOutputs
 import org.churchpresenter.strings.generated.resources.Res
-import org.jetbrains.compose.resources.getString
-import org.churchpresenter.strings.generated.resources.vlc_directory_chooser_title
 import org.churchpresenter.strings.generated.resources.audio_output
 import org.churchpresenter.strings.generated.resources.audio_output_default
 import org.churchpresenter.strings.generated.resources.audio_output_device
@@ -55,50 +88,17 @@ import org.churchpresenter.strings.generated.resources.screen
 import org.churchpresenter.strings.generated.resources.top
 import org.churchpresenter.strings.generated.resources.vlc_browse
 import org.churchpresenter.strings.generated.resources.vlc_custom_path
+import org.churchpresenter.strings.generated.resources.vlc_directory_chooser_title
 import org.churchpresenter.strings.generated.resources.vlc_path_invalid
 import org.churchpresenter.strings.generated.resources.window_position
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import org.churchpresenter.canvas.DeckLinkManager
-import org.churchpresenter.liveoutput.NdiManager
-import org.churchpresenter.liveoutput.OmtManager
-import org.churchpresenter.ndi.NdiRuntimeStatus
-import org.churchpresenter.omt.OmtRuntimeStatus
-import androidx.compose.runtime.collectAsState
-import org.churchpresenter.sharedui.composables.SettingsScrollbar
-import org.churchpresenter.sharedui.composables.SettingsScrollbarGutter
-import org.churchpresenter.sharedui.composables.SettingsSection
-import org.churchpresenter.sharedui.composables.TvScreenBox
-import org.churchpresenter.sharedui.composables.tvScreenBoxWidthFor
-import org.churchpresenter.media.composables.detectVlcInstallPath
-import org.churchpresenter.media.composables.isVlcAvailable
-import org.churchpresenter.media.composables.isVlcLoadFailed
-import org.churchpresenter.media.composables.listVlcAudioDevices
-import org.churchpresenter.sharedui.composables.ScanningRow
-import org.churchpresenter.media.composables.VlcAudioDevice
-import org.churchpresenter.media.composables.recheckVlcAvailability
-import org.churchpresenter.media.composables.vlcCustomPath
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.ProjectionSettings
-import org.churchpresenter.settings.ScreenAssignment
-import org.churchpresenter.settings.isScreenUnused
-import org.churchpresenter.settings.screenKey
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.sharedui.utils.DevFlags
-import org.churchpresenter.sharedui.utils.LocalSimulateMissingOutputs
-import org.churchpresenter.sharedui.utils.simulatedOutputCount
-import org.churchpresenter.sharedui.utils.simulatesOutputs
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
+import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 import java.awt.GraphicsEnvironment
 import kotlin.io.path.Path
 import kotlin.io.path.absolutePathString
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing08
-import org.churchpresenter.theme.spacing12
 
 private const val HALF_WIDTH = 0.5f
 
@@ -118,7 +118,7 @@ data class DetectedScreen(
     val boundsX: Int = Int.MIN_VALUE,
     val boundsY: Int = Int.MIN_VALUE,
     val boundsW: Int = 0,
-    val boundsH: Int = 0
+    val boundsH: Int = 0,
 ) {
     /** What a name typed for this monitor is stored against — see [ProjectionSettings.screenNames]. */
     val key: String get() = screenKey(boundsX, boundsY, boundsW, boundsH)
@@ -143,7 +143,7 @@ fun detectScreensFromAwt(): List<DetectedScreen> {
             boundsX = bounds.x,
             boundsY = bounds.y,
             boundsW = bounds.width,
-            boundsH = bounds.height
+            boundsH = bounds.height,
         )
     }
 }
@@ -170,8 +170,8 @@ internal fun displayShortLabel(name: String, number: Int, screen: DetectedScreen
 data class DisplayOption(
     val label: String,
     val shortLabel: String = label,
-    val targetDisplay: Int,  // -2 = none, 0+ = display/device index
-    val targetType: String,  // "screen" or "decklink"
+    val targetDisplay: Int, // -2 = none, 0+ = display/device index
+    val targetType: String, // "screen" or "decklink"
     val boundsX: Int = Int.MIN_VALUE,
     val boundsY: Int = Int.MIN_VALUE,
     val boundsW: Int = 0,
@@ -244,8 +244,8 @@ fun ProjectionSettingsTab(
     LaunchedEffect(Unit) { withContext(Dispatchers.IO) { DeckLinkManager.listDevices() } }
     val deckLinkDeviceCount = deckLinkDevices.size
     val realWindowCount = screenDevicesAll.count { !it.isPrimary } + deckLinkDeviceCount
-    // Dev convenience: mirrors main.kt's devWindowedFallback — on a single-monitor dev machine
-    // with no DeckLink device, main.kt opens an extra windowed "dev" output at assignment slot 0.
+    // Dev convenience: mirrors Main.kt's devWindowedFallback — on a single-monitor dev machine
+    // with no DeckLink device, Main.kt opens an extra windowed "dev" output at assignment slot 0.
     // Without this, that window would have no row here to configure it.
     val developmentFallback = !isRelease || DevFlags.forceDevWindow
     val simulateMissing = LocalSimulateMissingOutputs.current
@@ -264,8 +264,12 @@ fun ProjectionSettingsTab(
     }
     LaunchedEffect(presenterWindowCount, nonPrimaryDevices) {
         reconcileAssignments(
-            proj.screenAssignments, presenterWindowCount, nonPrimaryDevices, screenDevicesAll,
-            proj.fallbackProfileId, proj.unusedScreens,
+            proj.screenAssignments,
+            presenterWindowCount,
+            nonPrimaryDevices,
+            screenDevicesAll,
+            proj.fallbackProfileId,
+            proj.unusedScreens,
         )
             ?.let { reconciled ->
                 onSettingsChange { s ->
@@ -295,66 +299,66 @@ fun ProjectionSettingsTab(
         modifier = Modifier
             .fillMaxSize()
             .background(AppTheme.colors.surfaceVariant)
-            .padding(spacing12)
+            .padding(spacing12),
     ) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(scrollState)
-            .padding(end = SettingsScrollbarGutter),
-        verticalArrangement = Arrangement.spacedBy(spacing08)
-    ) {
-    ScreenAssignmentCard(
-        settings = settings,
-        onSettingsChange = onSettingsChange,
-        onIdentifyScreen = onIdentifyScreen,
-        scenes = scenes,
-        screenDevicesAll = screenDevicesAll,
-        detectedScreens = detectedScreens,
-        devWindowCount = devWindowCount,
-        devWindowedFallback = devWindowedFallback,
-        simulationOn = simulationOn,
-        realWindowCount = realWindowCount,
-        presenterWindowCount = presenterWindowCount,
-        numScreens = numScreens,
-        screenAssignments = screenAssignments,
-        displayOptions = displayOptions,
-    )
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(scrollState)
+                .padding(end = SettingsScrollbarGutter),
+            verticalArrangement = Arrangement.spacedBy(spacing08),
+        ) {
+            ScreenAssignmentCard(
+                settings = settings,
+                onSettingsChange = onSettingsChange,
+                onIdentifyScreen = onIdentifyScreen,
+                scenes = scenes,
+                screenDevicesAll = screenDevicesAll,
+                detectedScreens = detectedScreens,
+                devWindowCount = devWindowCount,
+                devWindowedFallback = devWindowedFallback,
+                simulationOn = simulationOn,
+                realWindowCount = realWindowCount,
+                presenterWindowCount = presenterWindowCount,
+                numScreens = numScreens,
+                screenAssignments = screenAssignments,
+                displayOptions = displayOptions,
+            )
 
-    BrowserSourceOutputsCard(
-        settings = settings,
-        onSettingsChange = onSettingsChange,
-        serverUrl = serverUrl,
-        onIdentifyBrowserSource = onIdentifyBrowserSource,
-    )
+            BrowserSourceOutputsCard(
+                settings = settings,
+                onSettingsChange = onSettingsChange,
+                serverUrl = serverUrl,
+                onIdentifyBrowserSource = onIdentifyBrowserSource,
+            )
 
-    NdiOutputsCard(
-        onIdentifyNdi = onIdentifyNdi,
-        status = ndiStatus(),
-        receiverCount = ndiReceiverCount,
-        settings = settings,
-        onSettingsChange = onSettingsChange,
-    )
+            NdiOutputsCard(
+                onIdentifyNdi = onIdentifyNdi,
+                status = ndiStatus(),
+                receiverCount = ndiReceiverCount,
+                settings = settings,
+                onSettingsChange = onSettingsChange,
+            )
 
-    OmtOutputsCard(
-        settings = settings,
-        onSettingsChange = onSettingsChange,
-        onIdentifyOmt = onIdentifyOmt,
-        status = omtStatus(),
-        receiverCount = omtReceiverCount,
-        addressOf = omtAddressOf,
-    )
+            OmtOutputsCard(
+                settings = settings,
+                onSettingsChange = onSettingsChange,
+                onIdentifyOmt = onIdentifyOmt,
+                status = omtStatus(),
+                receiverCount = omtReceiverCount,
+                addressOf = omtAddressOf,
+            )
 
-    // ── Card 2: Audio Output ─────────────────────────────────────────────────
-    AudioOutputCard(proj, vlcProbe, audioDeviceProbe, vlcRecheck, onSettingsChange)
+            // ── Card 2: Audio Output ─────────────────────────────────────────────────
+            AudioOutputCard(proj, vlcProbe, audioDeviceProbe, vlcRecheck, onSettingsChange)
 
-    // ── Card 3: Camera Capture ───────────────────────────────────────────────
-    FfmpegCard(settings = settings, onSettingsChange = onSettingsChange, onProbe = ffmpegProbe)
+            // ── Card 3: Camera Capture ───────────────────────────────────────────────
+            FfmpegCard(settings = settings, onSettingsChange = onSettingsChange, onProbe = ffmpegProbe)
 
-    // ── Card 4: Window Position ──────────────────────────────────────────────
-    WindowPositionCard(proj, windowMockAspect, onSettingsChange)
-    }
-    SettingsScrollbar(scrollState)
+            // ── Card 4: Window Position ──────────────────────────────────────────────
+            WindowPositionCard(proj, windowMockAspect, onSettingsChange)
+        }
+        SettingsScrollbar(scrollState)
     }
 }
 
@@ -375,7 +379,7 @@ private fun WindowPositionCard(
         // Visual representation box with position fields
         Column(
             modifier = Modifier.fillMaxWidth(HALF_WIDTH),
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             // Top position
             NumberSettingsTextField(
@@ -386,14 +390,14 @@ private fun WindowPositionCard(
                         s.copy(projectionSettings = s.projectionSettings.copy(windowTop = value))
                     }
                 },
-                range = 0..10000
+                range = 0..10000,
             )
 
             // Middle row - Left, TV, Right
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 // Left position
                 NumberSettingsTextField(
@@ -404,7 +408,7 @@ private fun WindowPositionCard(
                             s.copy(projectionSettings = s.projectionSettings.copy(windowLeft = value))
                         }
                     },
-                    range = 0..10000
+                    range = 0..10000,
                 )
 
                 TvScreenBox(
@@ -420,7 +424,7 @@ private fun WindowPositionCard(
                         Text(
                             text = stringResource(Res.string.screen),
                             style = AppTheme.typography.captionSmall,
-                            color = AppTheme.colors.onSurfaceVariant
+                            color = AppTheme.colors.onSurfaceVariant,
                         )
                     }
                 }
@@ -434,7 +438,7 @@ private fun WindowPositionCard(
                             s.copy(projectionSettings = s.projectionSettings.copy(windowRight = value))
                         }
                     },
-                    range = 0..10000
+                    range = 0..10000,
                 )
             }
 
@@ -447,7 +451,7 @@ private fun WindowPositionCard(
                         s.copy(projectionSettings = s.projectionSettings.copy(windowBottom = value))
                     }
                 },
-                range = 0..10000
+                range = 0..10000,
             )
         }
 
@@ -458,7 +462,7 @@ private fun WindowPositionCard(
             text = stringResource(Res.string.projection_position_help),
             style = AppTheme.typography.caption,
             color = AppTheme.colors.onSurface.copy(alpha = 0.7f),
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         )
     }
 }
@@ -517,59 +521,64 @@ private fun AudioDeviceRow(
         }
         val defaultLabel = stringResource(Res.string.audio_output_default)
 
-        if (audioDevices == null) ScanningRow(stringResource(Res.string.loading))
-        else Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(spacing08)
-        ) {
-            Text(
-                text = stringResource(Res.string.audio_output_device),
-                style = AppTheme.typography.body,
-                color = AppTheme.colors.onSurface
-            )
-
-            Box {
-                var expanded by remember { mutableStateOf(false) }
-                val currentDevice = audioDevices.orEmpty().find { it.id == proj.audioOutputDeviceId }
-                val currentLabel = currentDevice?.description ?: defaultLabel
-
-                // Tagged because the button's own text is the selected device's name, which is
-                // also what the matching menu item reads -- and with no device selected both
-                // read "System Default". There is no text that picks out the button alone.
-                StandardButton(
-                    text = currentLabel,
-                    onClick = { expanded = true },
-                    modifier = Modifier.testTag(AUDIO_DEVICE_BUTTON_TAG),
-                    hierarchy = ButtonHierarchy.Secondary,
-                    intent = ButtonIntent.Neutral,
+        if (audioDevices == null) {
+            ScanningRow(stringResource(Res.string.loading))
+        } else {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(spacing08),
+            ) {
+                Text(
+                    text = stringResource(Res.string.audio_output_device),
+                    style = AppTheme.typography.body,
+                    color = AppTheme.colors.onSurface,
                 )
-                Menu(
-                    expanded = expanded,
-                    onDismiss = { expanded = false },
-                ) {
-                    // System default option
-                    MenuItem(
-                        label = defaultLabel,
-                        onClick = {
-                            expanded = false
-                            onSettingsChange { s ->
-                                s.copy(projectionSettings = s.projectionSettings.copy(audioOutputDeviceId = ""))
-                            }
-                        },
+
+                Box {
+                    var expanded by remember { mutableStateOf(false) }
+                    val currentDevice = audioDevices.orEmpty().find { it.id == proj.audioOutputDeviceId }
+                    val currentLabel = currentDevice?.description ?: defaultLabel
+
+                    // Tagged because the button's own text is the selected device's name, which is
+                    // also what the matching menu item reads -- and with no device selected both
+                    // read "System Default". There is no text that picks out the button alone.
+                    StandardButton(
+                        text = currentLabel,
+                        onClick = { expanded = true },
+                        modifier = Modifier.testTag(AUDIO_DEVICE_BUTTON_TAG),
+                        hierarchy = ButtonHierarchy.Secondary,
+                        intent = ButtonIntent.Neutral,
                     )
-                    // VLC-detected devices
-                    audioDevices.orEmpty().forEach { device ->
+                    Menu(
+                        expanded = expanded,
+                        onDismiss = { expanded = false },
+                    ) {
+                        // System default option
                         MenuItem(
-                            label = device.description,
+                            label = defaultLabel,
                             onClick = {
                                 expanded = false
                                 onSettingsChange { s ->
-                                    s.copy(
-                                        projectionSettings = s.projectionSettings.copy(audioOutputDeviceId = device.id)
-                                    )
+                                    s.copy(projectionSettings = s.projectionSettings.copy(audioOutputDeviceId = ""))
                                 }
                             },
                         )
+                        // VLC-detected devices
+                        audioDevices.orEmpty().forEach { device ->
+                            MenuItem(
+                                label = device.description,
+                                onClick = {
+                                    expanded = false
+                                    onSettingsChange { s ->
+                                        s.copy(
+                                            projectionSettings = s.projectionSettings.copy(
+                                                audioOutputDeviceId = device.id,
+                                            ),
+                                        )
+                                    }
+                                },
+                            )
+                        }
                     }
                 }
             }
@@ -580,17 +589,17 @@ private fun AudioDeviceRow(
                 .fillMaxWidth()
                 .background(
                     AppTheme.colors.errorContainer.copy(alpha = 0.3f),
-                    AppTheme.shapes.tag
+                    AppTheme.shapes.tag,
                 )
                 .padding(spacing12),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(spacing08)
+            horizontalArrangement = Arrangement.spacedBy(spacing08),
         ) {
             Column {
                 Text(
                     text = stringResource(Res.string.media_vlc_required),
                     style = AppTheme.typography.body,
-                    color = AppTheme.colors.onSurface
+                    color = AppTheme.colors.onSurface,
                 )
                 Text(
                     text = if (isVlcLoadFailed) {
@@ -599,7 +608,7 @@ private fun AudioDeviceRow(
                         stringResource(Res.string.media_vlc_install)
                     },
                     style = AppTheme.typography.caption,
-                    color = AppTheme.colors.onSurfaceVariant
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
             }
         }
@@ -627,12 +636,12 @@ private fun VlcPathRow(
     Text(
         text = stringResource(Res.string.vlc_custom_path),
         style = AppTheme.typography.caption,
-        color = AppTheme.colors.onSurfaceVariant
+        color = AppTheme.colors.onSurfaceVariant,
     )
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(spacing08),
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth(),
     ) {
         TextField(
             value = vlcPathText,
@@ -692,7 +701,7 @@ private fun rememberDisplayOptions(
                 label = noneLabel,
                 targetDisplay = Constants.KEY_TARGET_NONE,
                 targetType = Constants.TARGET_TYPE_SCREEN,
-            )
+            ),
         )
         // Add physical displays, skipping the primary monitor
         var displayNum = 1
@@ -715,7 +724,7 @@ private fun rememberDisplayOptions(
                     boundsW = screen.boundsW,
                     boundsH = screen.boundsH,
                     unused = unused,
-                )
+                ),
             )
             displayNum++
         }
@@ -726,8 +735,8 @@ private fun rememberDisplayOptions(
                     label = "DeckLink ${i + 1}: ${device.name}",
                     shortLabel = "DK${i + 1}: ${device.name}",
                     targetDisplay = device.index,
-                    targetType = Constants.TARGET_TYPE_DECKLINK
-                )
+                    targetType = Constants.TARGET_TYPE_DECKLINK,
+                ),
             )
         }
         options.toList()
@@ -765,14 +774,16 @@ internal fun reconcileAssignments(
     while (assignments.size < presenterWindowCount) {
         val npIdx = assignments.size
         val device = usableDevices.getOrNull(npIdx)
-        assignments.add(ScreenAssignment(
-            targetDisplay = device?.index ?: Constants.KEY_TARGET_NONE,
-            targetBoundsX = device?.boundsX ?: Int.MIN_VALUE,
-            targetBoundsY = device?.boundsY ?: Int.MIN_VALUE,
-            targetBoundsW = device?.boundsW ?: 0,
-            targetBoundsH = device?.boundsH ?: 0,
-            activeProfileId = fallbackProfileId,
-        ))
+        assignments.add(
+            ScreenAssignment(
+                targetDisplay = device?.index ?: Constants.KEY_TARGET_NONE,
+                targetBoundsX = device?.boundsX ?: Int.MIN_VALUE,
+                targetBoundsY = device?.boundsY ?: Int.MIN_VALUE,
+                targetBoundsW = device?.boundsW ?: 0,
+                targetBoundsH = device?.boundsH ?: 0,
+                activeProfileId = fallbackProfileId,
+            ),
+        )
         changed = true
     }
     for (idx in assignments.indices) {
@@ -786,7 +797,7 @@ internal fun reconcileAssignments(
                     targetBoundsX = device.boundsX,
                     targetBoundsY = device.boundsY,
                     targetBoundsW = device.boundsW,
-                    targetBoundsH = device.boundsH
+                    targetBoundsH = device.boundsH,
                 )
             } else {
                 // No physical display available for this slot (e.g. DeckLink-only) — set to
@@ -799,7 +810,7 @@ internal fun reconcileAssignments(
                     targetBoundsX = Int.MIN_VALUE,
                     targetBoundsY = Int.MIN_VALUE,
                     targetBoundsW = 0,
-                    targetBoundsH = 0
+                    targetBoundsH = 0,
                 )
             }
             changed = true
@@ -818,7 +829,7 @@ internal fun reconcileAssignments(
                 targetBoundsX = Int.MIN_VALUE,
                 targetBoundsY = Int.MIN_VALUE,
                 targetBoundsW = 0,
-                targetBoundsH = 0
+                targetBoundsH = 0,
             )
             changed = true
         }

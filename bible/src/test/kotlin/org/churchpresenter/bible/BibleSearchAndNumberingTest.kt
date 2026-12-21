@@ -59,7 +59,7 @@ class BibleSearchAndNumberingTest {
                         SpbFixture.Verse(19, 22, 2, "Он покоит меня", codeChapter = 23, codeVerse = 2),
                     ),
                 ),
-            ).absolutePath
+            ).absolutePath,
         )
     }
 
@@ -137,12 +137,14 @@ class BibleSearchAndNumberingTest {
     fun `a chapter with no match returns nothing even though the book matches`() {
         val bible = plainBible()
 
-        assertTrue(bible.searchBible(
-            false,
-            Regex("shepherd", RegexOption.IGNORE_CASE),
-            book = 19,
-            chapter = 1,
-        ).isEmpty())
+        assertTrue(
+            bible.searchBible(
+                false,
+                Regex("shepherd", RegexOption.IGNORE_CASE),
+                book = 19,
+                chapter = 1,
+            ).isEmpty(),
+        )
     }
 
     @Test
@@ -233,8 +235,8 @@ class BibleSearchAndNumberingTest {
         assertEquals(
             22,
             found.displayChapter,
-                "and it must be shown as this Bible's own Psalm 22 — showing 23 would name a psalm the reader is " +
-                    "not looking at",
+            "and it must be shown as this Bible's own Psalm 22 — showing 23 would name a psalm the reader is " +
+                "not looking at",
         )
         assertEquals(1, found.displayVerse)
     }

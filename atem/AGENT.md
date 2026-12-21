@@ -6,7 +6,7 @@ Rules, structure and commands for this module only. The repo-wide rules are in t
 
 **The Blackmagic ATEM protocol client**: the UDP conversation with the switcher — handshake,
 reliable delivery, state dump, keyer cuts and media-pool upload. A real Gradle module of this
-build: `include(":atem")`, `implementation(projects.atem)`.
+build: `include(":atem")`, `implementation(project(":atem"))`.
 
 **The package is `org.churchpresenter.atem`**, across all three source sets — `main`, `test` and
 the `testFixtures` that ship `FakeAtemSwitcher` to `:composeApp`'s suites.
@@ -41,7 +41,7 @@ it is uploading. Those are the two app-side dependencies the client itself does 
 keeping them out is the whole reason this module cuts cleanly. `AtemBridgeTest`,
 `CompanionServerAtemUploadTest`, `CompanionServerAtemKeyTest` and `AtemUploadTracedTest` stay with
 it; they, `:lower-third-engine`'s `LowerThirdSequencerKeyTest`, and `:lower-third`'s
-`LowerThirdAtemUploadTest` and `AtemSettingsTab*` suites, drive `FakeAtemSwitcher` through `testFixtures(projects.atem)`.
+`LowerThirdAtemUploadTest` and `AtemSettingsTab*` suites, drive `FakeAtemSwitcher` through `testFixtures(project(":atem"))`.
 
 **If a change here needs a setting or a ViewModel, it belongs in the bridge, not in this module.**
 
@@ -146,6 +146,6 @@ switcher. Every test binds a loopback `DatagramSocket` on an ephemeral port thro
 
 ## Dependencies
 
-`kotlinx-coroutines-core` and `projects.diagnostics`, and nothing else. `implementation` rather than
+`kotlinx-coroutines-core` and `project(":diagnostics")`, and nothing else. `implementation` rather than
 `api` on both: no ATEM signature mentions a coroutines-only or diagnostics type that a caller has to
 name. No Compose, no `:settings`, no `:core-models`, no Ktor.

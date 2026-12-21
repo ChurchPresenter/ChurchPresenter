@@ -52,7 +52,6 @@ import org.churchpresenter.liveoutput.OffscreenOutputKind
 import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.liveoutput.PresenterTransitionEffects
 import org.churchpresenter.qa.QAManager
-import org.churchpresenter.stt.STTManager
 import org.churchpresenter.schedule.SCHEDULE_ROW_CARD_TAG
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleSettings
@@ -60,6 +59,7 @@ import org.churchpresenter.settings.BibleTranslationSettings
 import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.sharedui.models.Tabs
+import org.churchpresenter.stt.STTManager
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
@@ -163,53 +163,53 @@ abstract class HappyPathHarness {
         block: ComposeUiTest.(HappyApp) -> Unit,
     ) =
         runSkikoComposeUiTest(size = Size(1600f, 1000f), density = Density(1f)) {
-        val presenter = PresenterManager()
-        var actions = ScheduleActions()
-        var schedule = emptyList<ScheduleItem>()
-        val outputShown = mutableStateOf(false)
-        // What the main window keeps: every change the screen asks for is applied and handed back.
-        val current = mutableStateOf(appSettings)
-        setContent {
-            val appSettings = current.value
-            MaterialTheme {
-                Box {
-                    MainDesktop(
-                        appSettings = appSettings,
-                        presenterManager = presenter,
-                        companionSatelliteViewModel = CompanionSatelliteViewModel(),
-                        qaManager = qaManager,
-                        sttManager = sttManager,
-                        web = WebAccessState(serverUrl = serverUrl),
-                        onSettingsChange = { change -> current.value = change(current.value) },
-                        live = liveWiring(presenter),
-                        publish = MainDesktopPublishers(
-                            onScheduleActionsReady = { actions = it },
-                            onScheduleChanged = { schedule = it },
-                        ),
-                    )
-                    PresenterTransitionEffects(presenter, appSettings)
-                    if (outputShown.value) {
-                        val mode = remember { derivedStateOf { presenter.slideContent.value } }
-                        Box(Modifier.size(480.dp, 270.dp).testTag(OUTPUT_TAG)) {
-                            OffscreenOutputContent(
-                                OffscreenOutputContext(
-                                    presenterManager = presenter,
-                                    appSettingsState = current,
-                                    screenAssignmentState = remember { mutableStateOf(ScreenAssignment()) },
-                                    effectiveModeState = mode,
-                                    kind = OffscreenOutputKind.NDI,
-                                    sttManager = sttManager,
-                                ),
-                                transparentBlanking = false,
-                            )
+            val presenter = PresenterManager()
+            var actions = ScheduleActions()
+            var schedule = emptyList<ScheduleItem>()
+            val outputShown = mutableStateOf(false)
+            // What the main window keeps: every change the screen asks for is applied and handed back.
+            val current = mutableStateOf(appSettings)
+            setContent {
+                val appSettings = current.value
+                MaterialTheme {
+                    Box {
+                        MainDesktop(
+                            appSettings = appSettings,
+                            presenterManager = presenter,
+                            companionSatelliteViewModel = CompanionSatelliteViewModel(),
+                            qaManager = qaManager,
+                            sttManager = sttManager,
+                            web = WebAccessState(serverUrl = serverUrl),
+                            onSettingsChange = { change -> current.value = change(current.value) },
+                            live = liveWiring(presenter),
+                            publish = MainDesktopPublishers(
+                                onScheduleActionsReady = { actions = it },
+                                onScheduleChanged = { schedule = it },
+                            ),
+                        )
+                        PresenterTransitionEffects(presenter, appSettings)
+                        if (outputShown.value) {
+                            val mode = remember { derivedStateOf { presenter.slideContent.value } }
+                            Box(Modifier.size(480.dp, 270.dp).testTag(OUTPUT_TAG)) {
+                                OffscreenOutputContent(
+                                    OffscreenOutputContext(
+                                        presenterManager = presenter,
+                                        appSettingsState = current,
+                                        screenAssignmentState = remember { mutableStateOf(ScreenAssignment()) },
+                                        effectiveModeState = mode,
+                                        kind = OffscreenOutputKind.NDI,
+                                        sttManager = sttManager,
+                                    ),
+                                    transparentBlanking = false,
+                                )
+                            }
                         }
                     }
                 }
             }
+            waitForIdle()
+            block(HappyApp(presenter, { actions }, { schedule }, { current.value }, outputShown))
         }
-        waitForIdle()
-        block(HappyApp(presenter, { actions }, { schedule }, { current.value }, outputShown))
-    }
 
     /** As `MainWindowChrome.liveOutputCallbacks` wires them, less the window and the row timing. */
     private fun liveWiring(presenter: PresenterManager) = LiveOutputCallbacks(

@@ -1,15 +1,21 @@
 package org.churchpresenter.calendar.ui
 
-import org.churchpresenter.hosanna.composables.text.Text
-import org.churchpresenter.calendar.generated.resources.calendar_copy_sub
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import kotlinx.coroutines.launch
+import org.churchpresenter.calendar.CalendarBibleBook
 import org.churchpresenter.calendar.CalendarHost
-import org.churchpresenter.calendar.CalendarUsage
 import org.churchpresenter.calendar.CalendarState
+import org.churchpresenter.calendar.CalendarUsage
 import org.churchpresenter.calendar.generated.resources.Res
 import org.churchpresenter.calendar.generated.resources.calendar_cancel
+import org.churchpresenter.calendar.generated.resources.calendar_copy_sub
 import org.churchpresenter.calendar.generated.resources.calendar_load_append
 import org.churchpresenter.calendar.generated.resources.calendar_load_body
 import org.churchpresenter.calendar.generated.resources.calendar_load_replace
@@ -22,30 +28,24 @@ import org.churchpresenter.calendar.generated.resources.calendar_template_schedu
 import org.churchpresenter.calendar.model.PlannedService
 import org.churchpresenter.calendar.model.ServiceRepeat
 import org.churchpresenter.calendar.model.ServiceTemplate
-import org.churchpresenter.calendar.model.storedDate
-import java.time.LocalDate
 import org.churchpresenter.calendar.model.parseStoredDate
 import org.churchpresenter.calendar.model.rowsForSchedule
 import org.churchpresenter.calendar.model.sectionItem
+import org.churchpresenter.calendar.model.storedDate
 import org.churchpresenter.calendar.model.timerSeconds
 import org.churchpresenter.calendar.model.timingForSchedule
-import org.churchpresenter.core.models.schedule.RowTiming
-import org.churchpresenter.calendar.CalendarBibleBook
 import org.churchpresenter.calendar.model.withBook
+import org.churchpresenter.core.models.schedule.RowTiming
 import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.padding
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
+import org.jetbrains.compose.resources.stringResource
+import java.time.LocalDate
 
 /**
  * The window's dialogs, lifted out of [CalendarApp].
@@ -146,26 +146,7 @@ internal fun CalendarDialogs(
         )
     }
 
-    dialogs.loadConfirmFor?.let { service ->
-        LoadServiceConfirm(
-            currentCount = host.currentSchedule().size,
-            onReplace = {
-                host.loadIntoSchedule(
-                    service.rowsForSchedule(), service.timingForSchedule(), true, service.armed, service.startTime,
-                )
-                dialogs.loadConfirmFor = null
-                onLoaded()
-            },
-            onAppend = {
-                host.loadIntoSchedule(
-                    service.rowsForSchedule(), service.timingForSchedule(), false, service.armed, service.startTime,
-                )
-                dialogs.loadConfirmFor = null
-                onLoaded()
-            },
-            onDismiss = { dialogs.loadConfirmFor = null },
-        )
-    }
+    LoadConfirmation(host, dialogs, onLoaded)
 }
 
 /** The service sheet: a new service on the selected day, or [existing] being edited. */
@@ -209,7 +190,8 @@ private fun ServiceDialog(
             onClose()
         },
         onDelete = existing?.let {
-            { wholeSeries ->
+            {
+                    wholeSeries ->
                 state.deleteService(it.id, wholeSeries)
                 onClose()
             }
@@ -251,36 +233,44 @@ private fun AddItemDialog(
                 state.setPlannedSeconds(target.id, row.id, seconds)
             }
         },
-        onAdd = { picked, plannedSeconds, timing -> dialogScope.launch {
-            // A typed reference knows only the name it was typed as; settle its book now, the
-            // way go-live would, so the row carries the id and the Bible's own spelling.
-            val items = picked.map { it.withBookResolved(state.bibleBooks, host.resolveBookId) }
-            if (replacing != null) {
-                state.replaceItem(target.id, replacing.id, items)
-            } else {
-                state.addItems(target.id, items)
-            }
-            // The panel's length and timing apply to what was just added; a countdown's own
-            // length is its planned length whether or not one was typed.
-            items.forEach { item ->
-                (plannedSeconds ?: item.timerSeconds())?.let { state.setPlannedSeconds(target.id, item.id, it) }
-                // A song has usually been sung here before, a clip knows how long it is, and a
-                // picture folder is its count times the slideshow interval; nobody should have
-                // to type any of them in. Failing all of those, the preferences' default for
-                // its kind. Only for a row that arrived without a length, and off the composing
-                // thread.
-                if (plannedSeconds == null && item.timerSeconds() == null) {
-                    val fallback = state.document.preferences.defaultLengthFor(item)
-                    dialogScope.launch {
-                        (host.itemRunSeconds(item) ?: fallback)?.let { state.setPlannedSeconds(target.id, item.id, it) }
+        onAdd = { picked, plannedSeconds, timing ->
+            dialogScope.launch {
+                // A typed reference knows only the name it was typed as; settle its book now, the
+                // way go-live would, so the row carries the id and the Bible's own spelling.
+                val items = picked.map { it.withBookResolved(state.bibleBooks, host.resolveBookId) }
+                if (replacing != null) {
+                    state.replaceItem(target.id, replacing.id, items)
+                } else {
+                    state.addItems(target.id, items)
+                }
+                // The panel's length and timing apply to what was just added; a countdown's own
+                // length is its planned length whether or not one was typed.
+                items.forEach { item ->
+                    (plannedSeconds ?: item.timerSeconds())?.let { state.setPlannedSeconds(target.id, item.id, it) }
+                    // A song has usually been sung here before, a clip knows how long it is, and a
+                    // picture folder is its count times the slideshow interval; nobody should have
+                    // to type any of them in. Failing all of those, the preferences' default for
+                    // its kind. Only for a row that arrived without a length, and off the composing
+                    // thread.
+                    if (plannedSeconds == null && item.timerSeconds() == null) {
+                        val fallback = state.document.preferences.defaultLengthFor(item)
+                        dialogScope.launch {
+                            (host.itemRunSeconds(item) ?: fallback)?.let {
+                                state.setPlannedSeconds(
+                                    target.id,
+                                    item.id,
+                                    it,
+                                )
+                            }
+                        }
+                    }
+                    if (!timing.isDefault() && item !is ScheduleItem.LabelItem) {
+                        state.setTiming(target.id, item.id, timing)
                     }
                 }
-                if (!timing.isDefault() && item !is ScheduleItem.LabelItem) {
-                    state.setTiming(target.id, item.id, timing)
-                }
+                onClose()
             }
-            onClose()
-        } },
+        },
         onDismiss = onClose,
     )
 }
@@ -360,3 +350,36 @@ private suspend fun ScheduleItem.withBookResolved(
 }
 
 private val CONFIRM_WIDTH = 420.dp
+
+/** Asked before a run of show goes into a Schedule tab: replace what is there, or add to it. */
+@Composable
+private fun LoadConfirmation(host: CalendarHost, dialogs: CalendarDialogState, onLoaded: () -> Unit) {
+    dialogs.loadConfirmFor?.let { service ->
+        LoadServiceConfirm(
+            currentCount = host.currentSchedule().size,
+            onReplace = {
+                host.loadIntoSchedule(
+                    service.rowsForSchedule(),
+                    service.timingForSchedule(),
+                    true,
+                    service.armed,
+                    service.startTime,
+                )
+                dialogs.loadConfirmFor = null
+                onLoaded()
+            },
+            onAppend = {
+                host.loadIntoSchedule(
+                    service.rowsForSchedule(),
+                    service.timingForSchedule(),
+                    false,
+                    service.armed,
+                    service.startTime,
+                )
+                dialogs.loadConfirmFor = null
+                onLoaded()
+            },
+            onDismiss = { dialogs.loadConfirmFor = null },
+        )
+    }
+}

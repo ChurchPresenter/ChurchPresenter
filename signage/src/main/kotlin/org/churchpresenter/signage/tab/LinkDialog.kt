@@ -1,18 +1,18 @@
 package org.churchpresenter.signage.tab
 
-import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.surface.AlertDialog
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -26,6 +26,10 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.sharedui.composables.DropdownSettingsField
 import org.churchpresenter.sharedui.composables.NumberSettingsTextField
 import org.churchpresenter.sharedui.composables.SettingsScrollbar
@@ -39,6 +43,7 @@ import org.churchpresenter.strings.generated.resources.signage_link_allowed_site
 import org.churchpresenter.strings.generated.resources.signage_link_allowed_sites_hint
 import org.churchpresenter.strings.generated.resources.signage_link_any_site
 import org.churchpresenter.strings.generated.resources.signage_link_any_site_hint
+import org.churchpresenter.strings.generated.resources.signage_link_idle_caption
 import org.churchpresenter.strings.generated.resources.signage_link_idle_hint
 import org.churchpresenter.strings.generated.resources.signage_link_idle_no_playlists
 import org.churchpresenter.strings.generated.resources.signage_link_idle_playlist
@@ -54,8 +59,12 @@ import org.churchpresenter.strings.generated.resources.signage_link_idle_web
 import org.churchpresenter.strings.generated.resources.signage_link_interactive
 import org.churchpresenter.strings.generated.resources.signage_link_interactive_hint
 import org.churchpresenter.strings.generated.resources.signage_link_internet
-import org.churchpresenter.strings.generated.resources.signage_link_idle_caption
+import org.churchpresenter.strings.generated.resources.signage_link_kind
+import org.churchpresenter.strings.generated.resources.signage_link_motion
+import org.churchpresenter.strings.generated.resources.signage_link_motion_hint
 import org.churchpresenter.strings.generated.resources.signage_link_name
+import org.churchpresenter.strings.generated.resources.signage_link_normal
+import org.churchpresenter.strings.generated.resources.signage_link_normal_desc
 import org.churchpresenter.strings.generated.resources.signage_link_older_player
 import org.churchpresenter.strings.generated.resources.signage_link_page_code
 import org.churchpresenter.strings.generated.resources.signage_link_page_code_hint
@@ -65,29 +74,20 @@ import org.churchpresenter.strings.generated.resources.signage_link_page_script
 import org.churchpresenter.strings.generated.resources.signage_link_page_script_hint
 import org.churchpresenter.strings.generated.resources.signage_link_refresh
 import org.churchpresenter.strings.generated.resources.signage_link_smooth
-import org.churchpresenter.strings.generated.resources.signage_link_kind
-import org.churchpresenter.strings.generated.resources.signage_link_motion
-import org.churchpresenter.strings.generated.resources.signage_link_motion_hint
-import org.churchpresenter.strings.generated.resources.signage_link_normal
-import org.churchpresenter.strings.generated.resources.signage_link_normal_desc
 import org.churchpresenter.strings.generated.resources.signage_link_smooth_desc
+import org.churchpresenter.strings.generated.resources.signage_link_stream
 import org.churchpresenter.strings.generated.resources.signage_link_stream_desc
 import org.churchpresenter.strings.generated.resources.signage_link_subtitle
-import org.churchpresenter.strings.generated.resources.signage_link_web_desc
-import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.height
-import org.churchpresenter.strings.generated.resources.signage_link_stream
 import org.churchpresenter.strings.generated.resources.signage_link_title
 import org.churchpresenter.strings.generated.resources.signage_link_title_edit
 import org.churchpresenter.strings.generated.resources.signage_link_touch_reload_hint
 import org.churchpresenter.strings.generated.resources.signage_link_web
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.strings.generated.resources.signage_link_web_desc
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * Adds a link playlist, or edits [initial]: its address, a name, and whether it is a web page or a
@@ -372,7 +372,10 @@ private fun PageCodeFields(page: WebOptions) {
     if (!page.codeOn) return
     CodeField(page.css, { page.css = it }, stringResource(Res.string.signage_link_page_css), CSS_EXAMPLE, LINK_CSS_TAG)
     CodeField(
-        page.script, { page.script = it }, stringResource(Res.string.signage_link_page_script), SCRIPT_EXAMPLE,
+        page.script,
+        { page.script = it },
+        stringResource(Res.string.signage_link_page_script),
+        SCRIPT_EXAMPLE,
         LINK_SCRIPT_TAG,
     )
     val idlePage = page.touch && page.idleChoice == IdleChoice.WEB

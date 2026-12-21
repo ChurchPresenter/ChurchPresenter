@@ -2,10 +2,10 @@
 
 package org.churchpresenter.media.composables
 
-import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.test.v2.runComposeUiTest
 import io.mockk.every
 import io.mockk.mockk
@@ -52,7 +52,11 @@ class SoftwarePlaybackTest {
         setContent {
             if (shown) {
                 SoftwarePlayback(
-                    vm, player.mp, mutableStateOf(false), audioEnabled = false, release = { released = true },
+                    vm,
+                    player.mp,
+                    mutableStateOf(false),
+                    audioEnabled = false,
+                    release = { released = true },
                     stopOn = Runnable::run,
                 )
             }
@@ -99,7 +103,10 @@ class SoftwarePlaybackTest {
     @Test
     fun `a load with sound sets the volume first`() = runComposeUiTest {
         val player = Player()
-        val vm = MediaViewModel().apply { loadMedia(url, "url"); audio.setVolume(0.25f) }
+        val vm = MediaViewModel().apply {
+            loadMedia(url, "url")
+            audio.setVolume(0.25f)
+        }
         setContent { SoftwarePlayback(vm, player.mp, mutableStateOf(false), audioEnabled = true) }
         waitForIdle()
         verify { player.mp.audio().setVolume(25) }
@@ -109,7 +116,10 @@ class SoftwarePlaybackTest {
     @Test
     fun `a subtitle VLC must burn in reopens the clip where the operator was`() = runComposeUiTest {
         val player = Player()
-        val vm = MediaViewModel().apply { loadMedia(url, "url"); position.setDuration(60_000L) }
+        val vm = MediaViewModel().apply {
+            loadMedia(url, "url")
+            position.setDuration(60_000L)
+        }
         setContent {
             SoftwarePlayback(vm, player.mp, mutableStateOf(false), audioEnabled = false, stopOn = Runnable::run)
         }

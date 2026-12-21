@@ -176,7 +176,9 @@ class KeynoteLegacyStaticTest {
         val file = File(temp, "modern.key")
         ZipOutputStream(file.outputStream()).use { zip ->
             for (id in listOf(1L, 2L)) {
-                zip.putNextEntry(ZipEntry("Index/Slide-$id.iwa")); zip.write(ByteArray(4)); zip.closeEntry()
+                zip.putNextEntry(ZipEntry("Index/Slide-$id.iwa"))
+                zip.write(ByteArray(4))
+                zip.closeEntry()
             }
             for (n in listOf(1, 2)) {
                 zip.putNextEntry(ZipEntry("Data/st-UUID-$n.jpg"))

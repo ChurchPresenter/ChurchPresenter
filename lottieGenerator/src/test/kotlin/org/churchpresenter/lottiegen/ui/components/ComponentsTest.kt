@@ -67,8 +67,14 @@ class ComponentsTest {
                 LottieTextField("off", {}, label = "Disabled", enabled = false, readOnly = true)
                 LottieTextField("bad", {}, label = "Broken", isError = true, singleLine = false)
                 LottieTextField(
-                    text, { text = it; edits++ }, singleLine = false,
-                    placeholder = "type here", trailingIcon = { Text("end") },
+                    text,
+                    {
+                        text = it
+                        edits++
+                    },
+                    singleLine = false,
+                    placeholder = "type here",
+                    trailingIcon = { Text("end") },
                 )
             }
         }

@@ -1,27 +1,27 @@
 package org.churchpresenter.presenter
 
-import androidx.compose.ui.unit.Dp
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.core.models.songs.SectionTranslation
+import org.churchpresenter.core.models.songs.shownNumber
+import org.churchpresenter.settings.sideBySideLanguageGap
+import org.churchpresenter.settings.stackedLanguageGap
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.settings.utils.bilingualGrid
 import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
 import org.churchpresenter.sharedui.utils.calculateAutoFitForAllSections
 import org.churchpresenter.sharedui.utils.spacingEm
 import org.churchpresenter.sharedui.utils.voicedDisplayText
 import org.churchpresenter.songchords.SecondVoice
-import org.churchpresenter.core.models.songs.LyricSection
-import org.churchpresenter.core.models.songs.SectionTranslation
-import org.churchpresenter.settings.sideBySideLanguageGap
-import org.churchpresenter.settings.stackedLanguageGap
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.settings.utils.bilingualGrid
-import androidx.compose.ui.text.TextMeasurer
-import org.churchpresenter.core.models.songs.shownNumber
 
 /*
  * The song's auto-fit: the largest lyric size at which every slide (or, slide by slide, the one on
@@ -85,8 +85,8 @@ private fun SongLook.songFitFrame(maxWidth: Dp, maxHeight: Dp, scaleFactor: Floa
     val referenceBoxWidth = maxWidth.value / scaleFactor
     val referenceBoxHeight = maxHeight.value / scaleFactor
     val fullWidth = referenceBoxWidth.toInt() - appSettings.projectionSettings.windowLeft -
-            appSettings.projectionSettings.windowRight -
-            appSettings.songSettings.marginLeft - appSettings.songSettings.marginRight
+        appSettings.projectionSettings.windowRight -
+        appSettings.songSettings.marginLeft - appSettings.songSettings.marginRight
     // Side by side, each language gets a column; the fit has to hold in the narrowest
     // of them, which with equal weights is every one of them. A 2x2 grid's columns are
     // narrower still, but only ever two of them regardless of how many languages fill it.
@@ -98,12 +98,12 @@ private fun SongLook.songFitFrame(maxWidth: Dp, maxHeight: Dp, scaleFactor: Floa
     }
     val fullHeight = if (isLowerThird) {
         (referenceBoxHeight * appSettings.songSettings.lowerThirdHeightPercent / 100).toInt() -
-                appSettings.projectionSettings.windowTop - appSettings.projectionSettings.windowBottom -
-                appSettings.songSettings.marginTop - appSettings.songSettings.marginBottom
+            appSettings.projectionSettings.windowTop - appSettings.projectionSettings.windowBottom -
+            appSettings.songSettings.marginTop - appSettings.songSettings.marginBottom
     } else {
         referenceBoxHeight.toInt() - appSettings.projectionSettings.windowTop -
-                appSettings.projectionSettings.windowBottom -
-                appSettings.songSettings.marginTop - appSettings.songSettings.marginBottom
+            appSettings.projectionSettings.windowBottom -
+            appSettings.songSettings.marginTop - appSettings.songSettings.marginBottom
     }
     // Stacked, each language gets a band of the height on the same reasoning.
     val refHeight = when {
@@ -142,8 +142,11 @@ private fun SongLook.sectionsForFit(): Pair<Boolean, List<LyricSection>> {
             LyricSection(
                 lines = pages[i],
                 translations = languagePages.drop(1).map { pagesOfLanguage ->
-                    if (pagesOfLanguage.isEmpty()) SectionTranslation()
-                    else SectionTranslation(lines = pagesOfLanguage.getOrElse(i) { pagesOfLanguage.last() })
+                    if (pagesOfLanguage.isEmpty()) {
+                        SectionTranslation()
+                    } else {
+                        SectionTranslation(lines = pagesOfLanguage.getOrElse(i) { pagesOfLanguage.last() })
+                    }
                 },
             )
         }
@@ -161,9 +164,13 @@ private fun SongLook.sectionsForFit(): Pair<Boolean, List<LyricSection>> {
                         SectionTranslation(title = own?.title.orEmpty(), lines = joined)
                     },
                 )
-            } else section
+            } else {
+                section
+            }
         }
-    } else allLyricSections
+    } else {
+        allLyricSections
+    }
     return fitIsLineMode to sectionsForFit
 }
 
@@ -186,14 +193,14 @@ private fun SongLook.reservedFitHeight(
     sectionLabelToReserve(fitLabel, allLyricSections, isLowerThird)
         ?.takeUnless { ss.isBoxed(SongStyleElement.SECTION_LABEL, isLowerThird) }
         ?.let { longestLabel ->
-        val labelProfile = ss.elementStyle(SongStyleElement.SECTION_LABEL, songTarget)
-        val labelStyle = TextStyle(
-            fontSize = labelProfile.fontSize.sp,
-            fontFamily = systemFontFamilyOrDefault(labelProfile.fontType),
-        )
-        reserved += autoFitTextMeasurer
-            .measure(longestLabel, labelStyle, density = referenceDensity).size.height
-    }
+            val labelProfile = ss.elementStyle(SongStyleElement.SECTION_LABEL, songTarget)
+            val labelStyle = TextStyle(
+                fontSize = labelProfile.fontSize.sp,
+                fontFamily = systemFontFamilyOrDefault(labelProfile.fontType),
+            )
+            reserved += autoFitTextMeasurer
+                .measure(longestLabel, labelStyle, density = referenceDensity).size.height
+        }
     // The fixed dp gaps the real layout draws that a section's own measured lines don't
     // account for: the spacer before the look-ahead line (`LookAheadSpacer`, drawn once
     // per language block) and the gaps between stacked-language blocks (`grid2x2`'s row
@@ -284,7 +291,7 @@ private fun SongLook.fitSections(
         fontWeight = if (effectiveLyricsBold) FontWeight.Bold else FontWeight.Normal,
         fontStyle = if (effectiveLyricsItalic) FontStyle.Italic else FontStyle.Normal,
         letterSpacing = fitLetterEm.em,
-        fontFamily = lyricsFontFamily
+        fontFamily = lyricsFontFamily,
     )
 
     // Slide by slide, only the slide on screen is measured, so a short verse can grow up
@@ -326,7 +333,7 @@ private fun SongLook.fitSections(
     )
     // Each language on its own: its own lines, in its own font, in the same room.
     val perLanguage = if (ss.layoutExtras.fitLanguagesSeparately && drawnLanguages > 1) {
-                activeLanguages.associateWith { language ->
+        activeLanguages.associateWith { language ->
             val look = ss.elementStyle(SongStyleElement.LYRICS, songTarget, lookOf(language))
             val letterEm = spacingEm(look.letterSpacing, look.fontSize)
             val wordEm = spacingEm(look.wordSpacing, look.fontSize)

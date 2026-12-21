@@ -148,13 +148,14 @@ class RunOfShowRowsTest {
 
     @Test
     fun `a row can be moved down and back up`() = withCalendar(
-        documentWith(service(items = listOf(song("a", "Amazing Grace"), song("b", "Be Thou My Vision"))))
+        documentWith(service(items = listOf(song("a", "Amazing Grace"), song("b", "Be Thou My Vision")))),
     ) { folder ->
         awaitText("Amazing Grace")
 
         clickIcon("Move up")
         assertEquals(
-            listOf("a", "b"), stored(folder).services.single().items.map { it.id },
+            listOf("a", "b"),
+            stored(folder).services.single().items.map { it.id },
             "the first row has nothing above it to swap with",
         )
 

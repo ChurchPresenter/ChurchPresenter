@@ -1,23 +1,23 @@
 package org.churchpresenter.bibleformats.catalog
 
-import org.churchpresenter.bibleformats.BibleCatalogNaming
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.engine.cio.CIO
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.request.get
 import io.ktor.client.request.header
+import io.ktor.client.statement.HttpResponse
 import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import org.churchpresenter.bibleformats.BibleCatalogNaming
 import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.settings.utils.Constants
-import io.ktor.client.statement.HttpResponse
 import java.io.File
-import java.net.URLEncoder
 import java.io.IOException
+import java.net.URLEncoder
 import java.nio.channels.UnresolvedAddressException
 import java.security.GeneralSecurityException
 
@@ -58,7 +58,7 @@ object ZefaniaRepositoryIndex {
          * conversion of the same text.
          */
         val releaseDate: String,
-        val fileStem: String
+        val fileStem: String,
     ) {
         val fileName: String get() = "$fileStem.${Constants.EXTENSION_SPB}"
     }
@@ -82,13 +82,13 @@ object ZefaniaRepositoryIndex {
         val path: String = "",
         val type: String = "",
         val sha: String = "",
-        val size: Long = 0
+        val size: Long = 0,
     )
 
     @Serializable
     internal data class TreeResponse(
         val tree: List<TreeEntry> = emptyList(),
-        val truncated: Boolean = false
+        val truncated: Boolean = false,
     )
 
     private val json = Json { ignoreUnknownKeys = true }
@@ -123,7 +123,7 @@ object ZefaniaRepositoryIndex {
      */
     private val NAME_REGEX = Regex(
         """^SF_(\d{4}[-_]\d{2}[-_]\d{2})_([A-Za-z]{2,8})_(.+?)(?:_\((.*)\))?\.zip$""",
-        RegexOption.IGNORE_CASE
+        RegexOption.IGNORE_CASE,
     )
 
     @Volatile
@@ -245,7 +245,7 @@ object ZefaniaRepositoryIndex {
         if (response.status.value !in HTTP_OK_RANGE) {
             CrashReporter.reportWarning(
                 "Zefania index fetch returned HTTP ${response.status.value}",
-                tags = mapOf("subsystem" to "zefania_index")
+                tags = mapOf("subsystem" to "zefania_index"),
             )
             return cached?.let { IndexOutcome.Success(it, stale = true) } ?: IndexOutcome.Failure
         }
@@ -259,7 +259,7 @@ object ZefaniaRepositoryIndex {
             // A partial list rendered as if complete would silently hide translations.
             CrashReporter.reportWarning(
                 "Zefania index was truncated by the API",
-                tags = mapOf("subsystem" to "zefania_index")
+                tags = mapOf("subsystem" to "zefania_index"),
             )
             IndexOutcome.Failure
         } else {
@@ -336,7 +336,7 @@ object ZefaniaRepositoryIndex {
             identifier = identifier,
             displayName = displayName.ifBlank { fileName.removeSuffix(".zip") },
             releaseDate = releaseDate,
-            fileStem = BibleCatalogNaming.fileStem(language, identifier)
+            fileStem = BibleCatalogNaming.fileStem(language, identifier),
         )
     }
 

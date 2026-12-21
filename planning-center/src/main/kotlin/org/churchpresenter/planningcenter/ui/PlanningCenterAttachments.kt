@@ -1,7 +1,5 @@
 package org.churchpresenter.planningcenter.ui
 
-import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
-import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -24,6 +22,8 @@ import androidx.compose.ui.graphics.toComposeImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import org.jetbrains.skia.Image as SkiaImage
 
 private val IMAGE_EXTENSIONS = setOf("jpg", "jpeg", "png", "gif", "bmp", "webp")
@@ -76,7 +76,7 @@ internal fun AttachmentThumbnail(thumbnailUrl: String, viewModel: PlanningCenter
                 bitmap = loadedBitmap,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier.fillMaxSize(),
             )
         } else {
             ProgressSpinner(size = ProgressSpinnerSize.Small)

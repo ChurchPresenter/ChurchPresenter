@@ -39,9 +39,18 @@ class KeynoteRasterizerTest {
     private fun reference(id: Long) = Fixtures.ProtoWriter().apply { varintField(1, id) }.toByteArray()
 
     private fun geometry(x: Float, y: Float, w: Float, h: Float): ByteArray {
-        val point = Fixtures.ProtoWriter().apply { floatField(1, x); floatField(2, y) }.toByteArray()
-        val size = Fixtures.ProtoWriter().apply { floatField(1, w); floatField(2, h) }.toByteArray()
-        return Fixtures.ProtoWriter().apply { bytesField(1, point); bytesField(2, size) }.toByteArray()
+        val point = Fixtures.ProtoWriter().apply {
+            floatField(1, x)
+            floatField(2, y)
+        }.toByteArray()
+        val size = Fixtures.ProtoWriter().apply {
+            floatField(1, w)
+            floatField(2, h)
+        }.toByteArray()
+        return Fixtures.ProtoWriter().apply {
+            bytesField(1, point)
+            bytesField(2, size)
+        }.toByteArray()
     }
 
     /** ShapeInfo → ShapeArchive → DrawableArchive → Geometry, plus an optional text storage. */
@@ -60,16 +69,28 @@ class KeynoteRasterizerTest {
         height: Float = 1080f,
     ): File {
         val ids = drawables.map { it.first }
-        val size = Fixtures.ProtoWriter().apply { floatField(1, width); floatField(2, height) }.toByteArray()
+        val size = Fixtures.ProtoWriter().apply {
+            floatField(1, width)
+            floatField(2, height)
+        }.toByteArray()
         val tree = Fixtures.ProtoWriter().apply { bytesField(2, reference(100L)) }.toByteArray()
         val objects = listOf(
             Triple(1L, 1, Fixtures.ProtoWriter().apply { bytesField(2, reference(2L)) }.toByteArray()),
-            Triple(2L, 2, Fixtures.ProtoWriter().apply { bytesField(3, tree); bytesField(4, size) }.toByteArray()),
+            Triple(
+                2L, 2,
+                Fixtures.ProtoWriter().apply {
+                    bytesField(3, tree)
+                    bytesField(4, size)
+                }.toByteArray(),
+            ),
             Triple(100L, 4, Fixtures.ProtoWriter().apply { bytesField(2, reference(200L)) }.toByteArray()),
-            Triple(200L, 5, Fixtures.ProtoWriter().apply {
-                ids.forEach { bytesField(7, reference(it)) }
-                ids.forEach { bytesField(42, reference(it)) }
-            }.toByteArray()),
+            Triple(
+                200L, 5,
+                Fixtures.ProtoWriter().apply {
+                    ids.forEach { bytesField(7, reference(it)) }
+                    ids.forEach { bytesField(42, reference(it)) }
+                }.toByteArray(),
+            ),
         ) + drawables.toList()
         return Fixtures.writeKeynoteDir(Files.createTempDirectory(temp.toPath(), "deck").toFile(), objects)
     }
@@ -111,7 +132,7 @@ class KeynoteRasterizerTest {
 
     @Test
     fun `rendering every slide of a deck succeeds`() {
-        val file = sceneOf(Triple(300L, 2011, textShape(0f, 0f, 100f, 100f, 301L)),)
+        val file = sceneOf(Triple(300L, 2011, textShape(0f, 0f, 100f, 100f, 301L)))
         val scene = assertNotNull(KeynoteDeckParser.parse(file))
         KeynoteSceneRasterizer(scene).use { rasterizer ->
             scene.slides.indices.forEach { i ->
@@ -157,13 +178,23 @@ class KeynoteRasterizerTest {
 
     @Test
     fun `an empty slide renders a frame rather than failing`() {
-        val size = Fixtures.ProtoWriter().apply { floatField(1, 1920f); floatField(2, 1080f) }.toByteArray()
+        val size = Fixtures.ProtoWriter().apply {
+            floatField(1, 1920f)
+            floatField(2, 1080f)
+        }.toByteArray()
         val tree = Fixtures.ProtoWriter().apply { bytesField(2, reference(100L)) }.toByteArray()
         val file = Fixtures.writeKeynoteDir(
             Files.createTempDirectory(temp.toPath(), "empty").toFile(),
             listOf(
                 Triple(1L, 1, Fixtures.ProtoWriter().apply { bytesField(2, reference(2L)) }.toByteArray()),
-                Triple(2L, 2, Fixtures.ProtoWriter().apply { bytesField(3, tree); bytesField(4, size) }.toByteArray()),
+                Triple(
+                    2L,
+                    2,
+                    Fixtures.ProtoWriter().apply {
+                        bytesField(3, tree)
+                        bytesField(4, size)
+                    }.toByteArray(),
+                ),
                 Triple(100L, 4, Fixtures.ProtoWriter().apply { bytesField(2, reference(200L)) }.toByteArray()),
                 Triple(200L, 5, Fixtures.ProtoWriter().toByteArray()),
             ),
@@ -188,7 +219,7 @@ class KeynoteRasterizerTest {
     @Test
     fun `the rasterizer can be closed twice without complaint`() {
         val scene = assertNotNull(
-            KeynoteDeckParser.parse(sceneOf(Triple(300L, 2011, textShape(0f, 0f, 10f, 10f, null))))
+            KeynoteDeckParser.parse(sceneOf(Triple(300L, 2011, textShape(0f, 0f, 10f, 10f, null)))),
         )
         val rasterizer = KeynoteSceneRasterizer(scene)
         rasterizer.renderFinalFrame(0, 160)

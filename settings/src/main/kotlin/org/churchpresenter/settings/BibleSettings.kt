@@ -524,7 +524,9 @@ data class BibleSettings(
         if (fileName.isBlank() ||
             current.size >= Constants.MAX_BIBLE_TRANSLATIONS ||
             current.any { it.fileName == fileName }
-        ) return this
+        ) {
+            return this
+        }
         return withTranslations(current + BibleTranslationSettings(fileName = fileName))
     }
 
@@ -535,10 +537,12 @@ data class BibleSettings(
         val target = index + offset
         val current = translationList()
         if (index !in current.indices || target !in current.indices) return this
-        return withTranslations(current.toMutableList().also {
-            val item = it.removeAt(index)
-            it.add(target, item)
-        })
+        return withTranslations(
+            current.toMutableList().also {
+                val item = it.removeAt(index)
+                it.add(target, item)
+            },
+        )
     }
 
     /**

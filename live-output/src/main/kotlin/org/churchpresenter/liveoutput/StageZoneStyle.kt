@@ -6,10 +6,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Shadow
-import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.toComposeImageBitmap
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -19,15 +20,14 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.churchpresenter.settings.StageMonitorZoneStyle
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.composables.OutlinedText
 import org.churchpresenter.sharedui.composables.backdropRoom
 import org.churchpresenter.sharedui.composables.rememberTextBackdropPainter
-import org.churchpresenter.settings.StageMonitorZoneStyle
 import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
-import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.slides.utils.PictureDecoder
-import androidx.compose.ui.graphics.toComposeImageBitmap
 import java.io.File
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
@@ -52,11 +52,11 @@ internal fun CenteredText(text: String, style: StageMonitorZoneStyle) {
             shadow = style.shadow,
             shadowColor = parseHexColor(style.shadowColor),
             shadowSize = style.shadowSize,
-            shadowOpacity = style.shadowOpacity
+            shadowOpacity = style.shadowOpacity,
         ),
         modifier = Modifier.backdropRoom(style.backdrop).then(painter.modifier),
         onTextLayout = painter::onTextLayout,
-        textAlign = TextAlign.Center
+        textAlign = TextAlign.Center,
     )
 }
 
@@ -75,7 +75,7 @@ internal fun buildTextStyle(
     shadow: Boolean = false,
     shadowColor: Color = Color.Black,
     shadowSize: Int = 100,
-    shadowOpacity: Int = 80
+    shadowOpacity: Int = 80,
 ): TextStyle {
     val fontFamily = systemFontFamilyOrDefault(fontType)
     return TextStyle(
@@ -85,11 +85,15 @@ internal fun buildTextStyle(
         fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal,
         fontStyle = if (italic) FontStyle.Italic else FontStyle.Normal,
         textDecoration = if (underline) TextDecoration.Underline else TextDecoration.None,
-        shadow = if (shadow) Shadow(
-            color = shadowColor.copy(alpha = shadowOpacity / 100f),
-            offset = Offset(shadowSize / SHADOW_OFFSET_DIVISOR, shadowSize / SHADOW_OFFSET_DIVISOR),
-            blurRadius = shadowSize / 5f
-        ) else null
+        shadow = if (shadow) {
+            Shadow(
+                color = shadowColor.copy(alpha = shadowOpacity / 100f),
+                offset = Offset(shadowSize / SHADOW_OFFSET_DIVISOR, shadowSize / SHADOW_OFFSET_DIVISOR),
+                blurRadius = shadowSize / 5f,
+            )
+        } else {
+            null
+        },
     )
 }
 

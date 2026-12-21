@@ -1,6 +1,7 @@
 package org.churchpresenter.bibletab
 
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runCurrent
@@ -9,7 +10,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 
 /**
  * The bundled cross-reference dataset and the parsing that turns it into references.
@@ -37,7 +37,10 @@ class CrossReferenceRepositoryTest {
     """.trimIndent()
 
     private fun repository(json: String = fixture, onLoad: () -> Unit = {}) =
-        CrossReferenceRepository { onLoad(); json.toByteArray() }
+        CrossReferenceRepository {
+            onLoad()
+            json.toByteArray()
+        }
 
     @Test
     fun `parses plain targets in the order they are written`() = runTest {
@@ -120,7 +123,10 @@ class CrossReferenceRepositoryTest {
         val first = launch { repository.ensureLoaded() }
         started.await() // the load is genuinely in flight — not merely scheduled
 
-        val second = async { repository.ensureLoaded(); repository.forVerse(43, 3, 16).size }
+        val second = async {
+            repository.ensureLoaded()
+            repository.forVerse(43, 3, 16).size
+        }
         runCurrent() // second gets to run as far as it can while the load is still blocked
 
         release.complete(Unit)
@@ -145,7 +151,7 @@ class CrossReferenceRepositoryTest {
     @Test
     fun `a malformed key or target is skipped rather than taking the load down`() = runTest {
         val repository = repository(
-            """{"v":1,"r":{"43316":"045005008","043003016":"nonsense 045005008"}}"""
+            """{"v":1,"r":{"43316":"045005008","043003016":"nonsense 045005008"}}""",
         )
         repository.ensureLoaded()
 

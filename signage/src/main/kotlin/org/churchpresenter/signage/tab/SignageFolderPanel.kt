@@ -1,8 +1,5 @@
 package org.churchpresenter.signage.tab
 
-import org.churchpresenter.hosanna.composables.progress.LinearProgress
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.getValue
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -17,32 +14,31 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Refresh
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
-import java.time.Clock
-import java.time.Instant
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.progress.LinearProgress
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.sharedui.composables.TooltipIconButton
 import org.churchpresenter.sharedui.composables.bibleListCard
 import org.churchpresenter.signage.smugmug.SmugMugProgress
 import org.churchpresenter.signage.smugmug.SmugMugState
 import org.churchpresenter.signage.smugmug.SmugMugSync
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.signage_copy_failed
 import org.churchpresenter.strings.generated.resources.signage_choose_file
 import org.churchpresenter.strings.generated.resources.signage_choose_playlist_folder
+import org.churchpresenter.strings.generated.resources.signage_copy_failed
 import org.churchpresenter.strings.generated.resources.signage_copying
 import org.churchpresenter.strings.generated.resources.signage_file_missing
 import org.churchpresenter.strings.generated.resources.signage_file_title_edit
@@ -73,15 +69,18 @@ import org.churchpresenter.strings.generated.resources.signage_smugmug_pick_now
 import org.churchpresenter.strings.generated.resources.signage_smugmug_picked
 import org.churchpresenter.strings.generated.resources.signage_smugmug_picking
 import org.churchpresenter.strings.generated.resources.signage_smugmug_title_edit
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing16
+import org.jetbrains.compose.resources.stringResource
+import java.time.Clock
+import java.time.Instant
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 
 /** The playlists screens can play, and the Add menu that makes them. */
 @Composable
@@ -311,8 +310,7 @@ private fun PlaylistName(name: String, beside: String? = null) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(
             name,
-            style = AppTheme.typography.body,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.bodySemiBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f, fill = false),
@@ -359,7 +357,10 @@ private fun SlideshowText(
         failure == SmugMugSync.NO_KEY -> stringResource(Res.string.signage_smugmug_no_key)
         failure != null -> stringResource(Res.string.signage_smugmug_failed, failure, photos)
         state?.pickedAtMs != null -> stringResource(
-            Res.string.signage_smugmug_picked, photos, playlist.seconds, timeOf(state.pickedAtMs, clock),
+            Res.string.signage_smugmug_picked,
+            photos,
+            playlist.seconds,
+            timeOf(state.pickedAtMs, clock),
         )
         else -> playlist.detail.orEmpty()
     }

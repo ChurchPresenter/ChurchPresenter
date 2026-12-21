@@ -1,9 +1,9 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.server.CalendarEnrollDecision
-import org.churchpresenter.server.RemoteAccess
 import org.churchpresenter.core.models.schedule.PictureSoundtrack
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.server.CalendarEnrollDecision
+import org.churchpresenter.server.RemoteAccess
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -16,13 +16,23 @@ class CalendarLogicTest {
     private val announcement = ScheduleItem.AnnouncementItem(id = "a", text = "Welcome")
     private val timer = ScheduleItem.AnnouncementItem(id = "t", text = "", isTimer = true)
     private val media = ScheduleItem.MediaItem(
-        id = "m", mediaUrl = "/clip.mp4", mediaTitle = "Clip", mediaType = "local",
+        id = "m",
+        mediaUrl = "/clip.mp4",
+        mediaTitle = "Clip",
+        mediaType = "local",
     )
     private val pictures = ScheduleItem.PictureItem(
-        id = "p", folderPath = "/pics", folderName = "pics", imageCount = 12,
+        id = "p",
+        folderPath = "/pics",
+        folderName = "pics",
+        imageCount = 12,
     )
     private val deck = ScheduleItem.PresentationItem(
-        id = "d", filePath = "/deck.pptx", fileName = "deck", slideCount = 6, fileType = "pptx",
+        id = "d",
+        filePath = "/deck.pptx",
+        fileName = "deck",
+        slideCount = 6,
+        fileType = "pptx",
     )
 
     @Test

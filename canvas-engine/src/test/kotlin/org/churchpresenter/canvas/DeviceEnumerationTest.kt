@@ -1,12 +1,12 @@
 package org.churchpresenter.canvas
 
+import org.churchpresenter.sharedui.testing.FakeCommandRunner
+import org.churchpresenter.sharedui.utils.CommandResult
+import org.churchpresenter.sharedui.utils.CommandRunner
+import org.churchpresenter.sharedui.utils.FfmpegBinary
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.utils.FfmpegBinary
-import org.churchpresenter.sharedui.utils.CommandResult
-import org.churchpresenter.sharedui.utils.CommandRunner
-import org.churchpresenter.sharedui.testing.FakeCommandRunner
 
 /**
  * How the camera and window listings *drive* the tools whose output
@@ -43,7 +43,8 @@ class DeviceEnumerationTest {
         cameraDevicesFor("windows 11", runner::run)
 
         assertEquals(
-            listOf("ffmpeg", "powershell"), runner.programs,
+            listOf("ffmpeg", "powershell"),
+            runner.programs,
             "the PnP query is the fallback, and an empty ffmpeg listing is what calls for it",
         )
     }
@@ -53,8 +54,11 @@ class DeviceEnumerationTest {
         // Exit code 1 on purpose: `-i dummy` always exits non-zero, and the listing is read off
         // stderr regardless — the code must go on ignoring the exit code.
         val runner = FakeCommandRunner { command ->
-            if (command.isFfmpeg()) CommandResult(1, "[dshow @ 0x1] \"Integrated Webcam\" (video)")
-            else null
+            if (command.isFfmpeg()) {
+                CommandResult(1, "[dshow @ 0x1] \"Integrated Webcam\" (video)")
+            } else {
+                null
+            }
         }
 
         val devices = cameraDevicesFor("windows 11", runner::run)
@@ -74,7 +78,8 @@ class DeviceEnumerationTest {
 
         assertEquals(listOf("ffmpeg", "powershell"), runner.programs)
         assertEquals(
-            listOf("Surface Camera Front"), devices.map { it.name },
+            listOf("Surface Camera Front"),
+            devices.map { it.name },
             "the operator still sees their camera named, beside the hint saying to install ffmpeg",
         )
     }
@@ -86,7 +91,8 @@ class DeviceEnumerationTest {
         cameraDevicesFor("windows 11", runner::run)
 
         assertEquals(
-            listOf(10L, 15L), runner.timeouts,
+            listOf(10L, 15L),
+            runner.timeouts,
             "both used to wait forever, so a DirectShow filter or a slow WMI query hung the caller",
         )
     }
@@ -131,7 +137,8 @@ class DeviceEnumerationTest {
 
         assertEquals(0, facts.ffmpegListedCount)
         assertEquals(
-            0, facts.fallbackListedCount,
+            0,
+            facts.fallbackListedCount,
             "a machine with no camera must be distinguishable from one whose cameras cannot be opened",
         )
     }
@@ -158,8 +165,11 @@ class DeviceEnumerationTest {
     @Test
     fun `a mac listing only system_profiler produced is attributed to the fallback`() {
         val runner = FakeCommandRunner { command ->
-            if (command.first() == "system_profiler") CommandResult(0, "    FaceTime HD Camera:\n")
-            else CommandResult(-1, "")
+            if (command.first() == "system_profiler") {
+                CommandResult(0, "    FaceTime HD Camera:\n")
+            } else {
+                CommandResult(-1, "")
+            }
         }
 
         assertEquals(
@@ -180,7 +190,8 @@ class DeviceEnumerationTest {
         val runner = FakeCommandRunner.alwaysReturning("")
 
         assertEquals(
-            false, enumerateCameras("windows 11", runner::run).facts.ffmpegAvailable,
+            false,
+            enumerateCameras("windows 11", runner::run).facts.ffmpegAvailable,
             "that is the impure caller's to fill in, which is what keeps this function drivable from a fake",
         )
     }
@@ -269,8 +280,11 @@ class DeviceEnumerationTest {
     @Test
     fun `v4l2 falls back to v4l2-ctl when ffmpeg reports no sizes`() {
         val runner = FakeCommandRunner { command ->
-            if (command.isFfmpeg()) CommandResult(0, "no formats here")
-            else CommandResult(0, "Size: Discrete 640x480\n  Interval: 0.033s (30.000 fps)")
+            if (command.isFfmpeg()) {
+                CommandResult(0, "no formats here")
+            } else {
+                CommandResult(0, "Size: Discrete 640x480\n  Interval: 0.033s (30.000 fps)")
+            }
         }
 
         val formats = v4l2FormatsFrom("/dev/video0", runner::run)
@@ -380,8 +394,11 @@ class DeviceEnumerationTest {
     @Test
     fun `wmctrl is consulted only when xprop lists no windows at all`() {
         val runner = FakeCommandRunner { command ->
-            if (command.contains("-root")) CommandResult(0, "no windows here")
-            else CommandResult(0, "0x02400003  0 host Mozilla Firefox")
+            if (command.contains("-root")) {
+                CommandResult(0, "no windows here")
+            } else {
+                CommandResult(0, "0x02400003  0 host Mozilla Firefox")
+            }
         }
 
         val windows = linuxWindowsFrom(runner::run)
@@ -408,8 +425,11 @@ class DeviceEnumerationTest {
         // An absent tool comes back non-zero, and the shell's own "command not found" on stdout
         // would otherwise be split into columns and offered as a window.
         val runner = FakeCommandRunner { command ->
-            if (command.first() == "wmctrl") CommandResult(127, "wmctrl: command not found")
-            else CommandResult(0, "")
+            if (command.first() == "wmctrl") {
+                CommandResult(127, "wmctrl: command not found")
+            } else {
+                CommandResult(0, "")
+            }
         }
 
         assertEquals(emptyList(), linuxWindowsFrom(runner::run))

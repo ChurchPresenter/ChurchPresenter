@@ -3,8 +3,8 @@ package org.churchpresenter.bibletab
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.churchpresenter.core.models.bible.SelectedVerse
 import org.churchpresenter.bibletab.BibleViewModel.Companion.CANONICAL_BOOK_COUNT
+import org.churchpresenter.core.models.bible.SelectedVerse
 
 suspend fun BibleViewModel.getVersesForDisplay(bookName: String, chapter: Int, verseNum: Int): List<SelectedVerse> {
     val primaryBible = _primaryBible.value ?: return emptyList()
@@ -31,7 +31,7 @@ suspend fun BibleViewModel.getVersesForDisplay(bookName: String, chapter: Int, v
                     verseText = primaryVerseText,
 
                     bookId = bookId,
-                )
+                ),
             )
         }
         verseList += parallelVerses(codeIdsOf(primaryBible, bookId, chapter, listOf(verseNum)))
@@ -46,7 +46,7 @@ internal fun BibleViewModel.parseVerseNumbers(rangeStr: String): List<Int> {
         if (trimmed.contains("-")) {
             val bounds = trimmed.split("-")
             val from = bounds.getOrNull(0)?.trim()?.toIntOrNull() ?: return@forEach
-            val to   = bounds.getOrNull(1)?.trim()?.toIntOrNull() ?: return@forEach
+            val to = bounds.getOrNull(1)?.trim()?.toIntOrNull() ?: return@forEach
             for (index in from..to) result.add(index)
         } else {
             trimmed.toIntOrNull()?.let { result.add(it) }
@@ -61,7 +61,7 @@ fun BibleViewModel.selectVerseByDetails(
     verseNumber: Int,
     verseRange: String = "",
     goLiveSource: String? = null,
-    bookId: Int = 0
+    bookId: Int = 0,
 ): Boolean {
     val bookIndex = resolveBookIndex(bookName, bookId)
     if (bookIndex < 0) return false

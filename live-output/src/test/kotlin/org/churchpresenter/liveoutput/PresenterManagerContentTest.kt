@@ -1,9 +1,9 @@
 package org.churchpresenter.liveoutput
 
-import org.churchpresenter.core.models.songs.LyricSection
-import org.churchpresenter.core.models.scene.Scene
-import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.core.models.dictionary.StrongsEntry
+import org.churchpresenter.core.models.scene.Scene
+import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.utils.UsageEvent
 import org.churchpresenter.sharedui.utils.UsageEvents
 import kotlin.test.Test
@@ -101,7 +101,7 @@ class PresenterManagerContentTest {
 
     @Test
     fun `the pause settings a lower third was loaded with are readable back`() {
-        // The playback loop in main.kt holds the frame on `pauseFrame` for `pauseDurationMs`
+        // The playback loop in Main.kt holds the frame on `pauseFrame` for `pauseDurationMs`
         // before playing through. It reads all three off the manager rather than being passed
         // them, so a value recorded but not exposed stops the hold happening at all.
         val pm = manager()

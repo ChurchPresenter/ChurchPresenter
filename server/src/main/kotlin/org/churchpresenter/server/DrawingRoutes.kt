@@ -17,7 +17,14 @@ internal const val DRAWING_MAX_BYTES = 8 * 1024 * 1024
 
 /** The eight bytes every PNG starts with. */
 private val PNG_SIGNATURE = byteArrayOf(
-    0x89.toByte(), 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A,
+    0x89.toByte(),
+    0x50,
+    0x4E,
+    0x47,
+    0x0D,
+    0x0A,
+    0x1A,
+    0x0A,
 )
 
 private val PAPER_COLOUR = Regex("^#[0-9A-Fa-f]{6}$")

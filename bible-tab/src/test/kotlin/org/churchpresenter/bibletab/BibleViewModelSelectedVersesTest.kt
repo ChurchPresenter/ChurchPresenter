@@ -1,14 +1,14 @@
 package org.churchpresenter.bibletab
 
+import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.yield
 import org.churchpresenter.bible.SpbFixture
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.BibleTranslationSettings
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.TimeoutCancellationException
-import kotlinx.coroutines.withTimeout
-import kotlinx.coroutines.yield
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
@@ -57,7 +57,8 @@ class BibleViewModelSelectedVersesTest {
         secondaryHeaderOnly: Boolean = false,
     ): BibleViewModel {
         SpbFixture.spbFile(
-            dir, name = "p.spb",
+            dir,
+            name = "p.spb",
             content = SpbFixture.buildContent(
                 title = "Primary",
                 books = listOf(SpbFixture.Book(43, "John", 3)),
@@ -66,12 +67,16 @@ class BibleViewModelSelectedVersesTest {
         )
         if (secondaryVerses != null || secondaryHeaderOnly) {
             SpbFixture.spbFile(
-                dir, name = "s.spb",
+                dir,
+                name = "s.spb",
                 content = SpbFixture.buildContent(
                     title = "Secondary",
                     books = listOf(SpbFixture.Book(43, "Иоанна", 3)),
-                    verses = if (secondaryHeaderOnly) emptyList()
-                    else secondaryVerses!!.map { SpbFixture.Verse(43, 3, it, "Русский $it") },
+                    verses = if (secondaryHeaderOnly) {
+                        emptyList()
+                    } else {
+                        secondaryVerses!!.map { SpbFixture.Verse(43, 3, it, "Русский $it") }
+                    },
                 ),
             )
         }
@@ -101,7 +106,8 @@ class BibleViewModelSelectedVersesTest {
             Triple("t.spb", "Third", "Deutsch"),
         ).forEach { (file, title, text) ->
             SpbFixture.spbFile(
-                dir, name = file,
+                dir,
+                name = file,
                 content = SpbFixture.buildContent(
                     title = title,
                     books = listOf(SpbFixture.Book(43, "John", 1)),
@@ -133,7 +139,8 @@ class BibleViewModelSelectedVersesTest {
             Triple("t.spb", "Johannes", "Deutsch"),
         ).forEach { (file, bookName, text) ->
             SpbFixture.spbFile(
-                dir, name = file,
+                dir,
+                name = file,
                 content = SpbFixture.buildContent(
                     title = file,
                     books = listOf(SpbFixture.Book(43, bookName, 1)),
@@ -181,7 +188,8 @@ class BibleViewModelSelectedVersesTest {
             Triple("t.spb", "Third", "Deutsch 1"),
         ).forEach { (file, title, text) ->
             SpbFixture.spbFile(
-                dir, name = file,
+                dir,
+                name = file,
                 content = SpbFixture.buildContent(
                     title = title,
                     books = listOf(SpbFixture.Book(43, "John", 1)),
@@ -207,7 +215,8 @@ class BibleViewModelSelectedVersesTest {
     @Test
     fun `a missing primary module never promotes a later translation to primary`() {
         SpbFixture.spbFile(
-            dir, name = "s.spb",
+            dir,
+            name = "s.spb",
             content = SpbFixture.buildContent(
                 title = "Secondary",
                 books = listOf(SpbFixture.Book(43, "John", 1)),

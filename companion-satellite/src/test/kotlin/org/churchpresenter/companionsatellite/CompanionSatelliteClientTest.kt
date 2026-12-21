@@ -4,8 +4,8 @@ import java.util.Base64
 import java.util.Collections
 import kotlin.test.AfterTest
 import kotlin.test.Test
-import kotlin.test.assertEquals
 import kotlin.test.assertContains
+import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -98,9 +98,9 @@ class CompanionSatelliteClientTest {
 
             assertTrue(
                 events.statuses.map { it.first }.containsAll(
-                    listOf(CompanionConnectionStatus.CONNECTING, CompanionConnectionStatus.CONNECTED)
+                    listOf(CompanionConnectionStatus.CONNECTING, CompanionConnectionStatus.CONNECTED),
                 ),
-                "status passes through CONNECTING, got ${events.statuses.map { it.first }}"
+                "status passes through CONNECTING, got ${events.statuses.map { it.first }}",
             )
             val add = fake.linesStartingWith("ADD-DEVICE").single()
             assertContains(add, "DEVICEID=\"$DEVICE\"")
@@ -206,8 +206,13 @@ class CompanionSatelliteClientTest {
             // Field set, encodings and the "page/row/column" LOCATION form are what the real
             // Companion sent; "Prog\nCAM1" is a real label from the captured instance.
             fake.sendKeyState(
-                DEVICE, controlId = 1, text = "Prog\nCAM1", color = "#ff0000",
-                page = 1, row = 0, column = 1,
+                DEVICE,
+                controlId = 1,
+                text = "Prog\nCAM1",
+                color = "#ff0000",
+                page = 1,
+                row = 0,
+                column = 1,
             )
             waitFor("button update") { events.buttons.isNotEmpty() }
 
@@ -268,7 +273,7 @@ class CompanionSatelliteClientTest {
         FakeCompanion().use { fake ->
             val events = Events()
             connected(fake, events)
-            fake.sendKeyState(DEVICE, controlId = 0, text = "CAM1")   // encodes to "Q0FNMQ=="
+            fake.sendKeyState(DEVICE, controlId = 0, text = "CAM1") // encodes to "Q0FNMQ=="
             waitFor("button update") { events.buttons.isNotEmpty() }
             assertEquals("CAM1", events.buttons.single().text)
         }
@@ -402,7 +407,7 @@ class CompanionSatelliteClientTest {
     fun `a device id containing a quote cannot break out of its quoted slot`() {
         FakeCompanion().use { fake ->
             val events = Events()
-            val evil = "we\"ird\\id"                       // on the wire: we"ird\id
+            val evil = "we\"ird\\id" // on the wire: we"ird\id
             connected(fake, events, deviceId = evil)
 
             val add = fake.linesStartingWith("ADD-DEVICE").single()

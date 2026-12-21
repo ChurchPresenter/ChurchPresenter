@@ -1,16 +1,16 @@
 package org.churchpresenter.bibletab
 
-import org.churchpresenter.core.models.schedule.ScheduleItem
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.focus.focusRequester
+import kotlinx.coroutines.launch
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.utils.SystemClipboard
 import org.churchpresenter.strings.generated.resources.book
 import org.churchpresenter.strings.generated.resources.chapter
 import org.churchpresenter.strings.generated.resources.scope
 import org.churchpresenter.strings.generated.resources.verse
-import kotlinx.coroutines.launch
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.sharedui.utils.SystemClipboard
 
 /* What the Bible tab's clicks do, pulled out of the browser pane's long argument list. */
 
@@ -87,22 +87,28 @@ internal fun BibleTabScope.liveVerseClicked(viewModel: BibleViewModel, verseNum:
                 primary.verseText,
                 primary.verseRange,
             )
-            bibleOutput?.let { if (it.bibleHold.value) {
-                it.setBibleHold(false)
-                onInstanceLinkSendBibleHold?.invoke(false)
-            } }
+            bibleOutput?.let {
+                if (it.bibleHold.value) {
+                    it.setBibleHold(false)
+                    onInstanceLinkSendBibleHold?.invoke(false)
+                }
+            }
             onPresenting(Presenting.BIBLE)
-            viewModel.logLiveReference(LiveReference(
-                displayBookIndex = viewModel.displayIndexForBookName(liveBookName)
-                    .takeIf { it >= 0 } ?: viewModel.selectedBookIndex.value,
-                chapter    = primary.chapter,
-                verseStart = primary.verseNumber,
-                verseEnd   = null,
-                source     = "manual",
-                autoFollow = viewModel.autoFollowEnabled.value,
-            ))
+            viewModel.logLiveReference(
+                LiveReference(
+                    displayBookIndex = viewModel.displayIndexForBookName(liveBookName)
+                        .takeIf { it >= 0 } ?: viewModel.selectedBookIndex.value,
+                    chapter = primary.chapter,
+                    verseStart = primary.verseNumber,
+                    verseEnd = null,
+                    source = "manual",
+                    autoFollow = viewModel.autoFollowEnabled.value,
+                ),
+            )
             viewModel.canonicalRefForBookName(
-                liveBookName, primary.chapter, primary.verseNumber,
+                liveBookName,
+                primary.chapter,
+                primary.verseNumber,
             )?.let(crossRefs::anchorLiveVerse)
         }
     }
@@ -124,8 +130,11 @@ internal fun BibleTabScope.toggleHoldLive() {
 }
 
 internal fun BibleTabScope.toggleStt() {
-    if (sttConnected) sttManager?.disconnect()
-    else sttManager?.connect(appSettings.sttSettings.serverUrl)
+    if (sttConnected) {
+        sttManager?.disconnect()
+    } else {
+        sttManager?.connect(appSettings.sttSettings.serverUrl)
+    }
     focusRequester.requestFocus()
 }
 

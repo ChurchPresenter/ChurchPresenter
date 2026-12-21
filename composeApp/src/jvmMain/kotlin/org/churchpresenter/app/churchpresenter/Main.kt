@@ -1,80 +1,79 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.media.composables.warmVlcInBackground
-import org.churchpresenter.sharedui.utils.LocalSimulateMissingOutputs
-import org.churchpresenter.app.churchpresenter.utils.appTelemetryIdentity
-import org.churchpresenter.dialogs.showAlreadyRunningDialog
-import androidx.compose.ui.window.ApplicationScope
-import androidx.compose.ui.window.application
-import androidx.compose.ui.ExperimentalComposeUiApi
-import androidx.compose.ui.window.LocalWindowExceptionHandlerFactory
-import org.churchpresenter.app.churchpresenter.utils.toleratingDisposedOwnerRace
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import org.churchpresenter.profiles.LocalDevelopmentBuild
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import org.churchpresenter.diagnostics.Log
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.window.ApplicationScope
+import androidx.compose.ui.window.LocalWindowExceptionHandlerFactory
+import androidx.compose.ui.window.application
+import churchpresenter.composeapp.generated.resources.Res
+import kotlinx.coroutines.CoroutineExceptionHandler
+import kotlinx.coroutines.runBlocking
+import org.churchpresenter.app.churchpresenter.ui.theme.themeCustomizationFrom
 import org.churchpresenter.app.churchpresenter.utils.AppWindowIcons
+import org.churchpresenter.app.churchpresenter.utils.WebEngineUse
+import org.churchpresenter.app.churchpresenter.utils.appTelemetryIdentity
+import org.churchpresenter.app.churchpresenter.utils.toleratingDisposedOwnerRace
+import org.churchpresenter.appsettings.AutoStartManager
+import org.churchpresenter.canvas.NetworkInputs
+import org.churchpresenter.diagnostics.CrashReporter
+import org.churchpresenter.diagnostics.EventThreadIoMonitor
+import org.churchpresenter.diagnostics.Log
+import org.churchpresenter.diagnostics.StartupProbe
+import org.churchpresenter.diagnostics.StartupTimeline
+import org.churchpresenter.diagnostics.UiStallInjector
+import org.churchpresenter.diagnostics.UiStallReporter
+import org.churchpresenter.diagnostics.UiStallSpec
+import org.churchpresenter.diagnostics.UiWatchdog
+import org.churchpresenter.dialogs.showAlreadyRunningDialog
+import org.churchpresenter.liveoutput.AppNetworkInputs
+import org.churchpresenter.lowerthird.render.LottieFonts
+import org.churchpresenter.lowerthird.render.LottieRenderCache
+import org.churchpresenter.media.composables.vlcCustomPath
+import org.churchpresenter.media.composables.warmVlcInBackground
+import org.churchpresenter.outputguard.OUTPUT_GUARD_ARGUMENT
+import org.churchpresenter.outputguard.RELAUNCHED_ARGUMENT
+import org.churchpresenter.outputguard.runOutputGuard
+import org.churchpresenter.presentationengine.fonts.SlideFontRegistry
+import org.churchpresenter.profiles.LocalDevelopmentBuild
+import org.churchpresenter.server.CalendarSyncService
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.SettingsManager
+import org.churchpresenter.settings.calendarFolder
+import org.churchpresenter.settings.signageFolder
+import org.churchpresenter.settings.utils.AppDataDir
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.settings.withBundledBible
+import org.churchpresenter.sharedui.utils.DevFlags
+import org.churchpresenter.sharedui.utils.FfmpegBinary
+import org.churchpresenter.sharedui.utils.LocalSimulateMissingOutputs
+import org.churchpresenter.sharedui.utils.SystemFonts
+import org.churchpresenter.sharedui.utils.UsageEvents
+import org.churchpresenter.signage.hub.SignageHub
+import org.churchpresenter.statistics.asDurationRow
+import org.churchpresenter.telemetry.GpuInfo
+import org.churchpresenter.telemetry.LibraryTally
+import org.churchpresenter.telemetry.LiveMapReporter
+import org.churchpresenter.theme.LocalThemeCustomization
+import org.churchpresenter.theme.ThemeCustomization
 import org.churchpresenter.updater.StorePackage
 import org.churchpresenter.updater.UpdateChecker
 import org.churchpresenter.updater.UpdaterIdentity
 import org.churchpresenter.updater.deleteLeftoverUpdateInstallers
-import org.churchpresenter.sharedui.utils.DevFlags
-import org.churchpresenter.telemetry.GpuInfo
-import org.churchpresenter.lowerthird.render.LottieFonts
-import org.churchpresenter.sharedui.utils.SystemFonts
-import org.churchpresenter.presentationengine.fonts.SlideFontRegistry
-import churchpresenter.composeapp.generated.resources.Res
-import kotlinx.coroutines.runBlocking
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.withBundledBible
-import org.churchpresenter.statistics.asDurationRow
-import org.churchpresenter.settings.SettingsManager
-import org.churchpresenter.app.churchpresenter.utils.WebEngineUse
 import org.churchpresenter.web.presenter.CefManager
-import org.churchpresenter.app.churchpresenter.ui.theme.themeCustomizationFrom
-import org.churchpresenter.theme.LocalThemeCustomization
-import org.churchpresenter.theme.ThemeCustomization
-import org.churchpresenter.sharedui.utils.FfmpegBinary
-import org.churchpresenter.media.composables.vlcCustomPath
-import org.churchpresenter.lowerthird.render.LottieRenderCache
-import org.churchpresenter.server.CalendarSyncService
-import org.churchpresenter.settings.calendarFolder
-import org.churchpresenter.settings.signageFolder
-import org.churchpresenter.settings.utils.AppDataDir
-import org.churchpresenter.signage.hub.SignageHub
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.telemetry.LibraryTally
-import org.churchpresenter.appsettings.AutoStartManager
-import org.churchpresenter.diagnostics.CrashReporter
-import org.churchpresenter.diagnostics.EventThreadIoMonitor
-import org.churchpresenter.diagnostics.StartupProbe
-import org.churchpresenter.diagnostics.StartupTimeline
-import kotlin.system.exitProcess
-import org.churchpresenter.diagnostics.UiStallInjector
-import org.churchpresenter.diagnostics.UiStallReporter
-import org.churchpresenter.outputguard.OUTPUT_GUARD_ARGUMENT
-import org.churchpresenter.outputguard.RELAUNCHED_ARGUMENT
-import org.churchpresenter.outputguard.runOutputGuard
-import org.churchpresenter.diagnostics.UiStallSpec
-import org.churchpresenter.diagnostics.UiWatchdog
-import org.churchpresenter.telemetry.LiveMapReporter
-import org.churchpresenter.sharedui.utils.UsageEvents
+import org.jetbrains.compose.resources.MissingResourceException
 import java.awt.SplashScreen
 import java.io.File
-import java.lang.invoke.MethodHandles
 import java.io.IOException
-import kotlinx.coroutines.CoroutineExceptionHandler
-import org.churchpresenter.liveoutput.AppNetworkInputs
-import org.churchpresenter.canvas.CameraDeviceCatalog
-import org.churchpresenter.canvas.NetworkInputs
-import org.jetbrains.compose.resources.MissingResourceException
+import java.lang.invoke.MethodHandles
+import kotlin.system.exitProcess
 
 internal const val OPTIONS_TAB_BACKGROUND = 2
 
@@ -146,7 +145,7 @@ private fun bundleDefaultBible(settings: AppSettings) {
         if (problem != null) {
             CrashReporter.reportWarning(
                 "Bundled KJV skipped: Bibles folder $problem",
-                tags = mapOf("subsystem" to "bible_bundle", "reason" to problem)
+                tags = mapOf("subsystem" to "bible_bundle", "reason" to problem),
             )
             return
         }
@@ -155,7 +154,7 @@ private fun bundleDefaultBible(settings: AppSettings) {
             targetFile.writeBytes(runBlocking { Res.readBytes("files/bible_samples/$BUNDLED_BIBLE_FILE") })
         }
         SettingsManager().saveSettings(
-            settings.withBundledBible(defaultBibleDir.absolutePath, BUNDLED_BIBLE_FILE)
+            settings.withBundledBible(defaultBibleDir.absolutePath, BUNDLED_BIBLE_FILE),
         )
     } catch (e: IOException) {
         // Writing the Bible or the settings.
@@ -347,7 +346,7 @@ fun main(args: Array<String>) {
             // primary's share (see eventsToReport), and that share must not pile up for later.
             UsageEvents.markReported(unreportedEvents)
             if (!previousRun.isEmpty) UsageEvents.clearLastRun()
-        }
+        },
     )
 
     // One camera enumeration at startup, so a capture that fails before any picker has been opened
@@ -357,9 +356,7 @@ fun main(args: Array<String>) {
     //
     // Its own daemon thread, like the font warm-up above: this shells out to ffmpeg, and on Windows
     // to PowerShell as well, so it must not be on the path that opens the window.
-    Thread {
-        runCatching { runBlocking { CameraDeviceCatalog.refresh() } }
-    }.apply { isDaemon = true }.start()
+    refreshCamerasInBackground()
 
     StartupTimeline.mark("usage ping scheduled")
     val startedAt = System.currentTimeMillis()
@@ -372,10 +369,7 @@ fun main(args: Array<String>) {
 
     CefManager.init(offscreen = offscreenWeb)
     WebEngineUse.markOnFirstClient() // so the next launch can start the web engine early
-    CrashReporter.setTag("jcef.available", CefManager.initialized.toString())
-    CrashReporter.setTag("web.render", if (CefManager.offscreen) "offscreen" else "windowed")
-    if (CefManager.macOsUnsupported) CrashReporter.setTag("jcef.macos_unsupported", "true")
-    if (CefManager.windowsUnsupported) CrashReporter.setTag("jcef.windows_unsupported", "true")
+    tagWebEngine()
 
     StartupTimeline.mark("web engine (CefManager) initialised")
 
@@ -391,13 +385,16 @@ fun main(args: Array<String>) {
 
     LottieRenderCache.ensureForFolder(
         startupSettings.streamingSettings.lowerThirdFolder,
-        startupSettings.atemSettings
+        startupSettings.atemSettings,
     )
 
     StartupTimeline.mark("lower-third render cache ready")
     exitIfSystemFontsUnavailable(olderThanWindows10 = CefManager.windowsUnsupported)
     runApplication(
-        startupSettings, coroutineExceptionHandler, relaunchedByGuard = RELAUNCHED_ARGUMENT in args, libraryTally,
+        startupSettings,
+        coroutineExceptionHandler,
+        relaunchedByGuard = RELAUNCHED_ARGUMENT in args,
+        libraryTally,
     )
 }
 
@@ -456,7 +453,10 @@ private fun ApplicationScope.ChurchPresenterApp(
     val application = this
     val root = remember {
         AppRootState(
-            application, coroutineScope, settingsManager = settingsManager, libraryTally = libraryTally,
+            application,
+            coroutineScope,
+            settingsManager = settingsManager,
+            libraryTally = libraryTally,
         ).also { StartupTimeline.mark("app state built (view models created)") }
     }
     with(root) {

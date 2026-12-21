@@ -11,7 +11,7 @@ import kotlin.test.assertNull
  *
  * This runs once at startup, before the UI renders, and decides **which physical screen each output
  * goes to**. Getting it wrong is not a cosmetic bug: the congregation sees the wrong thing, or an
- * output lands on the operator's own laptop screen mid-service. It lived in `main.kt` inside a
+ * output lands on the operator's own laptop screen mid-service. It lived in `Main.kt` inside a
  * `remember { }` at 0% coverage, mixed in with the `GraphicsEnvironment` calls that made it look
  * untestable — those stay at the call site; everything below is the decision.
  *
@@ -50,7 +50,7 @@ class ScreenAssignmentReconcileTest {
     @Test
     fun `a slot is created for each non-primary display, carrying its bounds`() {
         val result = assertNotNull(
-            reconcile(emptyList(), listOf(display(1, x = 1920), display(2, x = 3840)), 0)
+            reconcile(emptyList(), listOf(display(1, x = 1920), display(2, x = 3840)), 0),
         )
 
         assertEquals(2, result.size)
@@ -64,7 +64,8 @@ class ScreenAssignmentReconcileTest {
         val result = assertNotNull(reconcile(listOf(auto()), listOf(display(1), display(2)), deckLinkCount = 1))
 
         assertEquals(
-            listOf(null, FALLBACK_PROFILE, FALLBACK_PROFILE), result.map { it.activeProfileId },
+            listOf(null, FALLBACK_PROFILE, FALLBACK_PROFILE),
+            result.map { it.activeProfileId },
             "a slot with no profile draws with factory defaults and shows no selection in its picker; " +
                 "the saved slot's own reference is not this function's to change",
         )
@@ -76,7 +77,8 @@ class ScreenAssignmentReconcileTest {
 
         assertEquals(2, result.size)
         assertEquals(
-            listOf(Constants.KEY_TARGET_NONE, Constants.KEY_TARGET_NONE), result.map { it.targetDisplay },
+            listOf(Constants.KEY_TARGET_NONE, Constants.KEY_TARGET_NONE),
+            result.map { it.targetDisplay },
             "an unresolved slot renders as if pointed at a screen — this is why it runs before the UI",
         )
     }
@@ -84,7 +86,7 @@ class ScreenAssignmentReconcileTest {
     @Test
     fun `displays fill the first slots and DeckLinks take the rest`() {
         val result = assertNotNull(
-            reconcile(emptyList(), listOf(display(1)), deckLinkCount = 1)
+            reconcile(emptyList(), listOf(display(1)), deckLinkCount = 1),
         )
 
         assertEquals(listOf(1, Constants.KEY_TARGET_NONE), result.map { it.targetDisplay })
@@ -95,7 +97,7 @@ class ScreenAssignmentReconcileTest {
     @Test
     fun `auto takes the display in its own position`() {
         val result = assertNotNull(
-            reconcile(listOf(auto(), auto()), listOf(display(1, x = 100), display(3, x = 200)), 0)
+            reconcile(listOf(auto(), auto()), listOf(display(1, x = 100), display(3, x = 200)), 0),
         )
 
         assertEquals(listOf(1, 3), result.map { it.targetDisplay })
@@ -112,14 +114,17 @@ class ScreenAssignmentReconcileTest {
     @Test
     fun `the device index is the one in the full device list, not the non-primary list`() {
         // Primary is device 0, so the two extra screens are devices 1 and 2 — never 0 and 1.
-        val result = assertNotNull(reconcile(
-            listOf(auto(), auto()),
-            listOf(display(1), display(2)),
-            0,
-        ))
+        val result = assertNotNull(
+            reconcile(
+                listOf(auto(), auto()),
+                listOf(display(1), display(2)),
+                0,
+            ),
+        )
 
         assertEquals(
-            listOf(1, 2), result.map { it.targetDisplay },
+            listOf(1, 2),
+            result.map { it.targetDisplay },
             "using the non-primary position here sends every output to the wrong screen",
         )
     }
@@ -165,10 +170,15 @@ class ScreenAssignmentReconcileTest {
     @Test
     fun `an unused monitor still counts as a slot but is never handed to one`() {
         val unused = display(1, x = 1920)
-        val result = assertNotNull(reconcileScreenAssignments(
-            emptyList(), listOf(unused, display(2, x = 3840)), 0, FALLBACK_PROFILE,
-            unusedScreens = listOf(screenKey(1920, 0, 1920, 1080)),
-        ))
+        val result = assertNotNull(
+            reconcileScreenAssignments(
+                emptyList(),
+                listOf(unused, display(2, x = 3840)),
+                0,
+                FALLBACK_PROFILE,
+                unusedScreens = listOf(screenKey(1920, 0, 1920, 1080)),
+            ),
+        )
 
         assertEquals(2, result.size, "the unused monitor keeps its slot")
         assertEquals(listOf(2, Constants.KEY_TARGET_NONE), result.map { it.targetDisplay })
@@ -177,10 +187,15 @@ class ScreenAssignmentReconcileTest {
 
     @Test
     fun `auto skips an unused monitor and takes the next usable one, or None`() {
-        val result = assertNotNull(reconcileScreenAssignments(
-            listOf(auto(), auto()), listOf(display(1, x = 1920), display(2, x = 3840)), 0, FALLBACK_PROFILE,
-            unusedScreens = listOf(screenKey(1920, 0, 1920, 1080)),
-        ))
+        val result = assertNotNull(
+            reconcileScreenAssignments(
+                listOf(auto(), auto()),
+                listOf(display(1, x = 1920), display(2, x = 3840)),
+                0,
+                FALLBACK_PROFILE,
+                unusedScreens = listOf(screenKey(1920, 0, 1920, 1080)),
+            ),
+        )
 
         assertEquals(listOf(2, Constants.KEY_TARGET_NONE), result.map { it.targetDisplay })
         assertEquals(3840, result[0].targetBoundsX)
@@ -188,10 +203,15 @@ class ScreenAssignmentReconcileTest {
 
     @Test
     fun `an unused monitor no assignment names changes nothing about the others`() {
-        val result = assertNotNull(reconcileScreenAssignments(
-            listOf(auto()), listOf(display(1, x = 1920)), 0, FALLBACK_PROFILE,
-            unusedScreens = listOf(screenKey(9999, 0, 1920, 1080)),
-        ))
+        val result = assertNotNull(
+            reconcileScreenAssignments(
+                listOf(auto()),
+                listOf(display(1, x = 1920)),
+                0,
+                FALLBACK_PROFILE,
+                unusedScreens = listOf(screenKey(9999, 0, 1920, 1080)),
+            ),
+        )
 
         assertEquals(1, result.single().targetDisplay)
     }

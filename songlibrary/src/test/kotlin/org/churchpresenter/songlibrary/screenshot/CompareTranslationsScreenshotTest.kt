@@ -10,14 +10,14 @@ import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.core.models.songs.SongTranslation
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureTo
 import org.churchpresenter.songlibrary.ui.COMPARE_WINDOW_HEIGHT
 import org.churchpresenter.songlibrary.ui.COMPARE_WINDOW_WIDTH
 import org.churchpresenter.songlibrary.ui.CompareTranslationsContent
 import org.churchpresenter.theme.ChurchPresenterTheme
 import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.sharedui.screenshot.bothThemes
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
 
 /**
  * The Compare Translations window the Song Library Manager opens from a row, in both themes.
@@ -124,7 +124,8 @@ class CompareTranslationsScreenshotTest {
         ).withTranslations(
             listOf(
                 language(
-                    "Русский", "О благодать",
+                    "Русский",
+                    "О благодать",
                     verses(
                         listOf(
                             "О благодать, спасён тобой",
@@ -152,7 +153,8 @@ class CompareTranslationsScreenshotTest {
                     ),
                 ),
                 language(
-                    "Українська", "О благодать",
+                    "Українська",
+                    "О благодать",
                     verses(
                         listOf(
                             "О благодать, мене знайшла,",
@@ -175,7 +177,8 @@ class CompareTranslationsScreenshotTest {
                     ),
                 ),
                 language(
-                    "Кыргызча", "Оо ырайым",
+                    "Кыргызча",
+                    "Оо ырайым",
                     verses(
                         listOf(
                             "Оо ырайым, кандай таттуу үн,",
@@ -218,7 +221,8 @@ class CompareTranslationsScreenshotTest {
         ).withTranslations(
             listOf(
                 language(
-                    "Русский", "Тихая ночь",
+                    "Русский",
+                    "Тихая ночь",
                     verses(
                         listOf("Тихая ночь, дивная ночь,", "Всё вокруг спит"),
                         listOf("Пастухи", "Видят свет"),

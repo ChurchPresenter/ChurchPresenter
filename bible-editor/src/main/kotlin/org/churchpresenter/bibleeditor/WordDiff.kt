@@ -35,9 +35,19 @@ fun wordDiff(before: String, after: String): List<DiffSpan> {
     var j = 0
     while (i < a.size && j < b.size) {
         when {
-            a[i] == b[j] -> { push(a[i], DiffKind.SAME); i++; j++ }
-            lcs[i + 1][j] >= lcs[i][j + 1] -> { push(a[i], DiffKind.DELETED); i++ }
-            else -> { push(b[j], DiffKind.INSERTED); j++ }
+            a[i] == b[j] -> {
+                push(a[i], DiffKind.SAME)
+                i++
+                j++
+            }
+            lcs[i + 1][j] >= lcs[i][j + 1] -> {
+                push(a[i], DiffKind.DELETED)
+                i++
+            }
+            else -> {
+                push(b[j], DiffKind.INSERTED)
+                j++
+            }
         }
     }
     while (i < a.size) push(a[i++], DiffKind.DELETED)

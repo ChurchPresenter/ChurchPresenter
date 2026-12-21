@@ -13,9 +13,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -28,19 +25,39 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.SegmentedButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.ColorField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ColorFieldLabels
+import org.churchpresenter.hosanna.composables.model.SegmentedOption
+import org.churchpresenter.hosanna.composables.selection.Switch
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.CustomThemeColors
+import org.churchpresenter.settings.ListRowSpacing
+import org.churchpresenter.sharedui.composables.FontSettingsDropdown
+import org.churchpresenter.sharedui.composables.SettingsSection
+import org.churchpresenter.sharedui.composables.cpColorToHex
+import org.churchpresenter.sharedui.composables.cpTryParseHex
+import org.churchpresenter.sharedui.utils.LocalMainWindowState
+import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
+import org.churchpresenter.sharedui.utils.rememberSystemFonts
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.apply
 import org.churchpresenter.strings.generated.resources.cancel
+import org.churchpresenter.strings.generated.resources.canvas_opacity
+import org.churchpresenter.strings.generated.resources.color_field_invalid
+import org.churchpresenter.strings.generated.resources.color_field_recent
 import org.churchpresenter.strings.generated.resources.customize_theme_accent
 import org.churchpresenter.strings.generated.resources.customize_theme_auto
-import org.churchpresenter.strings.generated.resources.profile_bg_row
 import org.churchpresenter.strings.generated.resources.customize_theme_base
-import org.churchpresenter.strings.generated.resources.setup_theme_section_dark
-import org.churchpresenter.strings.generated.resources.setup_theme_section_light
 import org.churchpresenter.strings.generated.resources.customize_theme_colors
 import org.churchpresenter.strings.generated.resources.customize_theme_error
-import org.churchpresenter.strings.generated.resources.profile_text_font
 import org.churchpresenter.strings.generated.resources.customize_theme_font_default
+import org.churchpresenter.strings.generated.resources.customize_theme_interface_size
 import org.churchpresenter.strings.generated.resources.customize_theme_margin
 import org.churchpresenter.strings.generated.resources.customize_theme_margin_normal
 import org.churchpresenter.strings.generated.resources.customize_theme_margin_thin
@@ -51,61 +68,44 @@ import org.churchpresenter.strings.generated.resources.customize_theme_reset_col
 import org.churchpresenter.strings.generated.resources.customize_theme_secondary
 import org.churchpresenter.strings.generated.resources.customize_theme_selection
 import org.churchpresenter.strings.generated.resources.customize_theme_success
-import org.churchpresenter.strings.generated.resources.profile_group_text
-import org.churchpresenter.strings.generated.resources.profile_box_size
-import org.churchpresenter.strings.generated.resources.profile_default_value
 import org.churchpresenter.strings.generated.resources.customize_theme_text_size_extra_large
 import org.churchpresenter.strings.generated.resources.customize_theme_text_size_hint
-import org.churchpresenter.strings.generated.resources.schedule_icon_size_large
-import org.churchpresenter.strings.generated.resources.schedule_icon_size_small
 import org.churchpresenter.strings.generated.resources.customize_theme_title
 import org.churchpresenter.strings.generated.resources.customize_theme_use_custom_colors
 import org.churchpresenter.strings.generated.resources.customize_theme_use_custom_colors_hint
 import org.churchpresenter.strings.generated.resources.customize_theme_use_default_font
 import org.churchpresenter.strings.generated.resources.customize_theme_warning
-import org.churchpresenter.strings.generated.resources.ok
-import org.churchpresenter.strings.generated.resources.preview
-import org.churchpresenter.sharedui.utils.LocalMainWindowState
-import org.churchpresenter.sharedui.composables.FontSettingsDropdown
-import org.churchpresenter.sharedui.composables.SettingsSection
-import org.churchpresenter.sharedui.composables.cpColorToHex
-import org.churchpresenter.sharedui.utils.rememberSystemFonts
-import org.churchpresenter.settings.CustomThemeColors
-import org.churchpresenter.settings.ListRowSpacing
-import org.churchpresenter.theme.ChurchPresenterTheme
-import org.churchpresenter.theme.LocalThemeCustomization
-import org.churchpresenter.theme.ThemeMode
-import org.churchpresenter.theme.UI_FONT_SCALES
-import org.churchpresenter.strings.generated.resources.customize_theme_interface_size
-import kotlin.math.roundToInt
-import kotlin.math.abs
-import org.churchpresenter.theme.uiScaleSteps
-import org.churchpresenter.theme.UI_SCALES
-import org.churchpresenter.theme.customColorScheme
-import org.churchpresenter.theme.customSemanticColorsFor
-import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.button.SegmentedButton
-import org.churchpresenter.hosanna.composables.model.SegmentedOption
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.selection.Switch
-import org.churchpresenter.hosanna.composables.field.ColorField
-import org.churchpresenter.hosanna.composables.model.ColorFieldLabels
-import org.churchpresenter.sharedui.composables.cpTryParseHex
 import org.churchpresenter.strings.generated.resources.dialog_choose_color
 import org.churchpresenter.strings.generated.resources.none
-import org.churchpresenter.strings.generated.resources.canvas_opacity
+import org.churchpresenter.strings.generated.resources.ok
+import org.churchpresenter.strings.generated.resources.preview
+import org.churchpresenter.strings.generated.resources.profile_bg_row
+import org.churchpresenter.strings.generated.resources.profile_box_size
+import org.churchpresenter.strings.generated.resources.profile_default_value
+import org.churchpresenter.strings.generated.resources.profile_group_text
+import org.churchpresenter.strings.generated.resources.profile_text_font
+import org.churchpresenter.strings.generated.resources.schedule_icon_size_large
+import org.churchpresenter.strings.generated.resources.schedule_icon_size_small
+import org.churchpresenter.strings.generated.resources.setup_theme_section_dark
+import org.churchpresenter.strings.generated.resources.setup_theme_section_light
 import org.churchpresenter.strings.generated.resources.theme
-import org.churchpresenter.strings.generated.resources.color_field_recent
-import org.churchpresenter.strings.generated.resources.color_field_invalid
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.ChurchPresenterTheme
+import org.churchpresenter.theme.LocalThemeCustomization
+import org.churchpresenter.theme.ThemeMode
+import org.churchpresenter.theme.UI_FONT_SCALES
+import org.churchpresenter.theme.UI_SCALES
+import org.churchpresenter.theme.customColorScheme
+import org.churchpresenter.theme.customSemanticColorsFor
+import org.churchpresenter.theme.uiScaleSteps
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
+import kotlin.math.abs
+import kotlin.math.roundToInt
 
 private val PREVIEW_COLUMN_WIDTH = 320.dp
 private val SECTION_GAP = spacing08
@@ -384,7 +384,8 @@ private fun MoreColorsGrid(
                 modifier = modifier,
             )
         }) + entries.map { entry ->
-            { modifier: Modifier ->
+            {
+                    modifier: Modifier ->
                 OptionalColorCell(
                     entry = entry,
                     enabled = enabled,

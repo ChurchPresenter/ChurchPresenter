@@ -12,14 +12,14 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.media.composables.SharedVideoOutput
-import org.churchpresenter.sharedui.utils.contentScale
 import org.churchpresenter.media.viewmodel.LocalMediaViewModel
 import org.churchpresenter.media.viewmodel.MediaViewModel
 import org.churchpresenter.settings.OutputScaleMode
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.testing.OutputScaleFixture
+import org.churchpresenter.sharedui.utils.contentScale
 import kotlin.test.AfterTest
 import kotlin.test.Test
-import org.churchpresenter.sharedui.testing.OutputScaleFixture
 
 /**
  * The Media tab's scale button, as the output draws it: a 4:3 video frame on a 16:9 screen, once per

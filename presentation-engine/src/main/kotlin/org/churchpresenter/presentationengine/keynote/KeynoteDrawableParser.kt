@@ -1,9 +1,9 @@
 package org.churchpresenter.presentationengine.keynote
 
-import org.churchpresenter.presentationengine.keynote.KnFields as F
 import java.awt.geom.Path2D
 import kotlin.math.PI
 import kotlin.math.abs
+import org.churchpresenter.presentationengine.keynote.KnFields as F
 
 /** The first reason a slide cannot be drawn natively; later ones are not recorded. */
 internal class KnGate {
@@ -76,7 +76,8 @@ internal object KeynoteDrawableParser {
     private fun parseShapeCore(index: ObjectIndex, message: IwaMessage): KnDrawable.Shape {
         val geometry = geometryOf(message.message(F.SHAPE_SUPER))
         val style = KeynoteStyleResolver.resolveShapeStyle(
-            index, message.message(F.SHAPE_STYLE)?.varint(F.REFERENCE_IDENTIFIER),
+            index,
+            message.message(F.SHAPE_STYLE)?.varint(F.REFERENCE_IDENTIFIER),
         )
         val path = message.message(F.SHAPE_PATHSOURCE)?.let { parsePathSource(it) }
         return KnDrawable.Shape(
@@ -85,7 +86,7 @@ internal object KeynoteDrawableParser {
             fill = style?.fill,
             strokeColor = style?.strokeColor,
             strokeWidthPt = style?.strokeWidthPt ?: 0.0,
-            opacity = style?.opacity ?: 1.0
+            opacity = style?.opacity ?: 1.0,
         )
     }
 
@@ -100,10 +101,16 @@ internal object KeynoteDrawableParser {
         val paragraphs = storage?.let { KeynoteTextParser.parseParagraphs(index, it) } ?: emptyList()
         return if (paragraphs.any { it.text.isNotBlank() }) {
             val layout = KeynoteTextBoxStyle.resolveTextBoxLayout(
-                index, shapeArchive.message(F.SHAPE_STYLE)?.varint(F.REFERENCE_IDENTIFIER),
+                index,
+                shapeArchive.message(F.SHAPE_STYLE)?.varint(F.REFERENCE_IDENTIFIER),
             )
             KnDrawable.Text(
-                shape.geometry, shape, paragraphs, layout.shrinkToFit, layout.verticalAlignment, layout.padding,
+                shape.geometry,
+                shape,
+                paragraphs,
+                layout.shrinkToFit,
+                layout.verticalAlignment,
+                layout.padding,
             )
         } else {
             shape
@@ -151,7 +158,7 @@ internal object KeynoteDrawableParser {
             h = size?.float(F.SIZE_HEIGHT)?.toDouble() ?: 0.0,
             angle = angle,
             hFlip = false,
-            vFlip = false
+            vFlip = false,
         )
     }
 
@@ -178,17 +185,26 @@ internal object KeynoteDrawableParser {
                     ((p.float(F.POINT_Y)?.toDouble() ?: 0.0) / naturalH)
             }
             when (type) {
-                PATH_MOVE_TO -> points.getOrNull(0)?.let { result.moveTo(it.first, it.second); hasContent = true }
-                PATH_LINE_TO -> points.getOrNull(0)?.let { result.lineTo(it.first, it.second); hasContent = true }
+                PATH_MOVE_TO -> points.getOrNull(0)?.let {
+                    result.moveTo(it.first, it.second)
+                    hasContent = true
+                }
+                PATH_LINE_TO -> points.getOrNull(0)?.let {
+                    result.lineTo(it.first, it.second)
+                    hasContent = true
+                }
                 PATH_QUAD_TO -> if (points.size >= QUAD_POINTS) {
                     result.quadTo(points[0].first, points[0].second, points[1].first, points[1].second)
                     hasContent = true
                 }
                 PATH_CURVE_TO -> if (points.size >= CURVE_POINTS) {
                     result.curveTo(
-                        points[0].first, points[0].second,
-                        points[1].first, points[1].second,
-                        points[2].first, points[2].second
+                        points[0].first,
+                        points[0].second,
+                        points[1].first,
+                        points[1].second,
+                        points[2].first,
+                        points[2].second,
                     )
                     hasContent = true
                 }

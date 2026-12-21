@@ -13,45 +13,44 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bolt
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.calendar.generated.resources.Res
 import org.churchpresenter.calendar.generated.resources.calendar_cue_fire_now
 import org.churchpresenter.calendar.generated.resources.calendar_cue_fired_at
-import org.churchpresenter.calendar.generated.resources.calendar_cue_skipped_at
 import org.churchpresenter.calendar.generated.resources.calendar_cue_next_in
 import org.churchpresenter.calendar.generated.resources.calendar_cue_skip_tip
+import org.churchpresenter.calendar.generated.resources.calendar_cue_skipped_at
 import org.churchpresenter.calendar.model.CueStatus
 import org.churchpresenter.calendar.model.PreflightProblem
 import org.churchpresenter.calendar.model.ProblemFix
 import org.churchpresenter.calendar.model.fix
 import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.selection.Checkbox
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_play
-import org.jetbrains.compose.resources.painterResource
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.contentDescription
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /*
  * A cue row of the run of show -- what a cue looks like inside the list.
@@ -130,8 +129,9 @@ private fun CueBadge(action: String, ink: Float) {
     val scheme = AppTheme.colors
     Text(
         text = badge.uppercase(),
-        style = AppTheme.typography.captionSmall.copy(fontSize = AppTheme.typography.micro.fontSize,
-            letterSpacing = 0.4.sp),
+        style = AppTheme.typography.captionSmall.copy(
+            fontSize = AppTheme.typography.micro.fontSize,
+        ),
         fontWeight = FontWeight.ExtraBold,
         color = scheme.tertiary.copy(alpha = ink),
         modifier = Modifier

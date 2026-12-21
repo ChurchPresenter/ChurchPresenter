@@ -608,7 +608,11 @@
     <string name="schedule_density_normal">सामान्य</string>
     <string name="schedule_density_detailed">विस्तृत</string>
     <string name="tooltip_schedule_options">कार्यक्रम विकल्प</string>
-    <string name="schedule_show_buttons_under_title">बटन शीर्षक के नीचे दिखाएँ</string>
+    <string name="schedule_row_buttons">पंक्ति के बटन</string>
+    <string name="schedule_row_buttons_over_title">शीर्षक पर</string>
+    <string name="schedule_row_buttons_play_menu">मेनू</string>
+    <string name="schedule_row_buttons_under_title">शीर्षक के नीचे</string>
+    <string name="schedule_row_more">और विकल्प</string>
     <string name="schedule_option_item_count">आइटम गिनती</string>
     <string name="schedule_option_zoom">ज़ूम नियंत्रण</string>
     <string name="schedule_option_icon_size">टूलबार आइकन का आकार</string>

@@ -1,9 +1,5 @@
 package org.churchpresenter.planningcenter.ui
 
-import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
-import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
-import org.churchpresenter.sharedui.guide.guideTarget
-import org.churchpresenter.sharedui.guide.GuideTargets
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -22,11 +18,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -38,29 +29,38 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
+import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.planningcenter.OAuthAttempt
+import org.churchpresenter.planningcenter.PlanningCenterAuthServer
+import org.churchpresenter.planningcenter.PlanningCenterClient
+import org.churchpresenter.settings.PlanningCenterSettings
+import org.churchpresenter.sharedui.composables.cpColorToHex
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
+import org.churchpresenter.sharedui.utils.UrlOpener
+import org.churchpresenter.sharedui.utils.UsageEvent
+import org.churchpresenter.sharedui.utils.UsageEvents
 import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.atem_status_error
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.planning_center_connect
 import org.churchpresenter.strings.generated.resources.planning_center_description
 import org.churchpresenter.strings.generated.resources.planning_center_import_no_plans
 import org.churchpresenter.strings.generated.resources.planning_center_import_title
 import org.churchpresenter.strings.generated.resources.planning_center_status_connecting
-import org.churchpresenter.strings.generated.resources.atem_status_error
-import kotlinx.coroutines.launch
-import org.churchpresenter.sharedui.composables.cpColorToHex
-import org.churchpresenter.sharedui.utils.UsageEvent
-import org.churchpresenter.sharedui.utils.UsageEvents
-import org.churchpresenter.core.models.songs.SongItem
-import org.churchpresenter.planningcenter.OAuthAttempt
-import org.churchpresenter.planningcenter.PlanningCenterAuthServer
-import org.churchpresenter.planningcenter.PlanningCenterClient
-import org.churchpresenter.settings.PlanningCenterSettings
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.utils.UrlOpener
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
+import org.jetbrains.compose.resources.stringResource
 
 /** The small window that connects to Planning Center before anything can be imported. */
 @Composable
@@ -95,7 +95,7 @@ private fun PlanningCenterConnectWindow(
                         isConnecting = false
                     }
                 }
-            }
+            },
         )
     }
 }
@@ -148,10 +148,16 @@ fun PlanningCenterImportDialog(
     onAddPicture: (folderPath: String, folderName: String, imageCount: Int) -> Unit,
     onAddMedia: (mediaUrl: String, mediaTitle: String, mediaType: String) -> Unit,
     onAddAnnouncement: (text: String) -> Unit,
-    onAddBibleVerse: (bookName: String, chapter: Int, verseNumber: Int, verseText: String,
-        verseRange: String, bookId: Int) -> Unit,
+    onAddBibleVerse: (
+        bookName: String,
+        chapter: Int,
+        verseNumber: Int,
+        verseText: String,
+        verseRange: String,
+        bookId: Int,
+    ) -> Unit,
     onConnected: (accessToken: String, refreshToken: String, expiresAtEpochMs: Long, personName: String) -> Unit,
-    onDisconnect: () -> Unit
+    onDisconnect: () -> Unit,
 ) {
     if (!isVisible) return
 
@@ -202,7 +208,7 @@ fun PlanningCenterImportDialog(
             onAddSongRequested = { pco, prefill ->
                 addSongForItem = pco
                 addSongPrefill = prefill
-            }
+            },
         )
     }
 
@@ -236,7 +242,7 @@ internal suspend fun connectToPlanningCenter(
     services: PlanningCenterImportServices,
     browse: (java.net.URI) -> Unit = { UrlOpener.open(it.toString()) },
     onConnected: (accessToken: String, refreshToken: String, expiresAtEpochMs: Long, personName: String) -> Unit,
-    onError: (String) -> Unit
+    onError: (String) -> Unit,
 ) {
     val attempt = OAuthAttempt.create()
     val authUrl = PlanningCenterClient.buildAuthorizationUrl(services.clientId, attempt)
@@ -276,21 +282,21 @@ internal fun PlanningCenterConnectDialogContent(
     isConnecting: Boolean,
     connectionError: String?,
     onDismiss: () -> Unit,
-    onConnectClick: () -> Unit
+    onConnectClick: () -> Unit,
 ) {
     Panel(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.background) {
         Column(modifier = Modifier.fillMaxSize().padding(spacing16), verticalArrangement = Arrangement.SpaceBetween) {
             Column {
                 Text(
                     stringResource(Res.string.planning_center_description),
-                    style = AppTheme.typography.body
+                    style = AppTheme.typography.body,
                 )
                 Spacer(Modifier.height(12.dp))
                 connectionError?.let {
                     Text(
                         stringResource(Res.string.atem_status_error, it),
                         color = AppTheme.colors.error,
-                        style = AppTheme.typography.caption
+                        style = AppTheme.typography.caption,
                     )
                 }
             }
@@ -329,9 +335,15 @@ internal fun PlanningCenterImportDialogContent(
     onAddPicture: (folderPath: String, folderName: String, imageCount: Int) -> Unit,
     onAddMedia: (mediaUrl: String, mediaTitle: String, mediaType: String) -> Unit,
     onAddAnnouncement: (text: String) -> Unit,
-    onAddBibleVerse: (bookName: String, chapter: Int, verseNumber: Int, verseText: String,
-        verseRange: String, bookId: Int) -> Unit,
-    onAddSongRequested: (pco: PlanningCenterClient.PlanItem, prefill: SongItem) -> Unit
+    onAddBibleVerse: (
+        bookName: String,
+        chapter: Int,
+        verseNumber: Int,
+        verseText: String,
+        verseRange: String,
+        bookId: Int,
+    ) -> Unit,
+    onAddSongRequested: (pco: PlanningCenterClient.PlanItem, prefill: SongItem) -> Unit,
 ) {
     var isFetchingArrangement by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
@@ -361,7 +373,7 @@ internal fun PlanningCenterImportDialogContent(
                 Text(
                     stringResource(Res.string.planning_center_import_no_plans),
                     style = AppTheme.typography.body,
-                    color = AppTheme.colors.onSurface.copy(alpha = 0.7f)
+                    color = AppTheme.colors.onSurface.copy(alpha = 0.7f),
                 )
             }
 
@@ -376,24 +388,24 @@ internal fun PlanningCenterImportDialogContent(
                 } else {
                     val itemsListState = rememberLazyListState()
                     Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
-                    LazyColumn(
-                        state = itemsListState,
-                        modifier = Modifier.fillMaxSize().padding(end = spacing12)
-                    ) {
-                        items(viewModel.planItems) { entry ->
-                            PcoPlanItemRow(entry, viewModel, isFetchingArrangement) { pco ->
-                                isFetchingArrangement = pco.id
-                                scope.launch {
-                                    onAddSongRequested(pco, newSongPrefill(viewModel, pco))
-                                    isFetchingArrangement = null
+                        LazyColumn(
+                            state = itemsListState,
+                            modifier = Modifier.fillMaxSize().padding(end = spacing12),
+                        ) {
+                            items(viewModel.planItems) { entry ->
+                                PcoPlanItemRow(entry, viewModel, isFetchingArrangement) { pco ->
+                                    isFetchingArrangement = pco.id
+                                    scope.launch {
+                                        onAddSongRequested(pco, newSongPrefill(viewModel, pco))
+                                        isFetchingArrangement = null
+                                    }
                                 }
                             }
                         }
-                    }
-                    VerticalScrollbar(
-                        modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-                        adapter = rememberScrollbarAdapter(scrollState = itemsListState)
-                    )
+                        VerticalScrollbar(
+                            modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
+                            adapter = rememberScrollbarAdapter(scrollState = itemsListState),
+                        )
                     }
                 }
             } else {

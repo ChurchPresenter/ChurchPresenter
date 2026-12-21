@@ -20,7 +20,7 @@ The Compose face of `:server`, which deliberately has no UI toolkit. It holds:
   failure toast (`InstanceLinkToastHost`) and the status row the schedule sidebar shows
   (`ConnectionStatusRow`).
 
-A real Gradle module of this build: `include(":server-ui")`, `implementation(projects.serverUi)`.
+A real Gradle module of this build: `include(":server-ui")`, `implementation(project(":server-ui"))`.
 `:composeApp` is its only consumer: `OptionsDialog` draws the Server page, `MainWindowDialogs` the
 Instance Link windows, `ScheduleSidebar` the status row, `CalendarManagerWindow` the invite, and
 `MainWindowScope` holds the `RemoteClientManager`.

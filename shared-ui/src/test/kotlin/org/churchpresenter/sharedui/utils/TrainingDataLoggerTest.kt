@@ -1,10 +1,10 @@
 package org.churchpresenter.sharedui.utils
 
-import org.churchpresenter.diagnostics.LogRetention
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import org.churchpresenter.diagnostics.LogRetention
 import java.io.File
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
@@ -71,8 +71,14 @@ class TrainingDataLoggerTest {
     fun `a live reference row carries the whole reference and is valid JSON`() {
         val s = useSession("live-basic")
         TrainingDataLogger.logLiveReference(
-            book = 43, chapter = 3, verseStart = 16, verseEnd = 17,
-            source = "manual", segmentId = "seg-1", autoFollow = true, matchType = "explicit",
+            book = 43,
+            chapter = 3,
+            verseStart = 16,
+            verseEnd = 17,
+            source = "manual",
+            segmentId = "seg-1",
+            autoFollow = true,
+            matchType = "explicit",
         )
         val all = rows("live-references-", s)
         val header = all.first()
@@ -96,12 +102,21 @@ class TrainingDataLoggerTest {
         // Analysis joins on these keys, so a missing key and a null key are not equivalent.
         val s = useSession("live-nulls")
         TrainingDataLogger.logLiveReference(
-            book = 1, chapter = 1, verseStart = null, verseEnd = null, source = "auto",
+            book = 1,
+            chapter = 1,
+            verseStart = null,
+            verseEnd = null,
+            source = "auto",
         )
         val row = rows("live-references-", s).last()
         for (key in listOf(
-            "verseStart", "verseEnd", "segmentId", "matchType",
-            "displayChapter", "displayVerseStart", "displayVerseEnd",
+            "verseStart",
+            "verseEnd",
+            "segmentId",
+            "matchType",
+            "displayChapter",
+            "displayVerseStart",
+            "displayVerseEnd",
         )) {
             assertTrue(row.containsKey(key), "$key should be present")
             assertTrue(row.isNull(key), "$key should be null")
@@ -115,8 +130,14 @@ class TrainingDataLoggerTest {
         // operator saw. See BibleViewModelTrainingLogTest for the mapping itself.
         val s = useSession("live-display-numbering")
         TrainingDataLogger.logLiveReference(
-            book = 19, chapter = 23, verseStart = 5, verseEnd = 6, source = "manual",
-            displayChapter = 22, displayVerseStart = 5, displayVerseEnd = 6,
+            book = 19,
+            chapter = 23,
+            verseStart = 5,
+            verseEnd = 6,
+            source = "manual",
+            displayChapter = 22,
+            displayVerseStart = 5,
+            displayVerseEnd = 6,
         )
         val row = rows("live-references-", s).last()
         assertEquals("23", row.str("chapter"))
@@ -129,12 +150,20 @@ class TrainingDataLoggerTest {
     fun `an outcome and a flag carry the displayed numbering too`() {
         val s = useSession("display-numbering-other-logs")
         TrainingDataLogger.logSuggestionOutcome(
-            suggestedBook = 19, suggestedChapter = 23, suggestedVerse = 1, action = "accepted",
-            displayChapter = 22, displayVerse = 1,
+            suggestedBook = 19,
+            suggestedChapter = 23,
+            suggestedVerse = 1,
+            action = "accepted",
+            displayChapter = 22,
+            displayVerse = 1,
         )
         TrainingDataLogger.logOperatorFlag(
-            kind = "wrong_passage", book = 19, chapter = 23, verseStart = 1,
-            displayChapter = 22, displayVerseStart = 1,
+            kind = "wrong_passage",
+            book = 19,
+            chapter = 23,
+            verseStart = 1,
+            displayChapter = 22,
+            displayVerseStart = 1,
         )
         assertEquals("22", rows("suggestion-outcomes-", s).last().str("displayChapter"))
         assertEquals("22", rows("operator-flags-", s).last().str("displayChapter"))
@@ -145,7 +174,11 @@ class TrainingDataLoggerTest {
         val s = useSession("live-append")
         repeat(3) { i ->
             TrainingDataLogger.logLiveReference(
-                book = i + 1, chapter = 1, verseStart = 1, verseEnd = 1, source = "manual",
+                book = i + 1,
+                chapter = 1,
+                verseStart = 1,
+                verseEnd = 1,
+                source = "manual",
             )
         }
         val all = rows("live-references-", s)
@@ -158,7 +191,7 @@ class TrainingDataLoggerTest {
         val s = useSession("live-one-header")
         repeat(3) {
             TrainingDataLogger.logLiveReference(1, 1, 1, 1, "manual")
-        TrainingDataLogger.flush()
+            TrainingDataLogger.flush()
         }
         val headers = rows("live-references-", s).count { it.str("type") == "session" }
         assertEquals(1, headers, "a re-attached file must not gain a second header")
@@ -170,7 +203,11 @@ class TrainingDataLoggerTest {
     fun `quotes backslashes and newlines are escaped rather than breaking the row`() {
         val s = useSession("live-escaping")
         TrainingDataLogger.logLiveReference(
-            book = 1, chapter = 1, verseStart = 1, verseEnd = 1, source = "manual",
+            book = 1,
+            chapter = 1,
+            verseStart = 1,
+            verseEnd = 1,
+            source = "manual",
             // A raw quote or backslash here would produce unparseable JSON.
             segmentId = """seg "quoted" with \backslash and
 newline""",
@@ -218,8 +255,11 @@ newline""",
     fun `a suggestion outcome records the suggestion, the action and the tier`() {
         val s = useSession("outcome-basic")
         TrainingDataLogger.logSuggestionOutcome(
-            suggestedBook = 19, suggestedChapter = 23, suggestedVerse = 1,
-            action = "accepted", matchType = "chapter-history",
+            suggestedBook = 19,
+            suggestedChapter = 23,
+            suggestedVerse = 1,
+            action = "accepted",
+            matchType = "chapter-history",
         )
         val row = rows("suggestion-outcomes-", s).last()
         assertEquals("19", row.str("suggestedBook"))
@@ -234,8 +274,12 @@ newline""",
     fun `a corrected outcome carries what actually went live`() {
         val s = useSession("outcome-corrected")
         TrainingDataLogger.logSuggestionOutcome(
-            suggestedBook = 19, suggestedChapter = 23, suggestedVerse = 1,
-            action = "corrected", correctedRef = "Psalm 23:4", matchType = "reverse",
+            suggestedBook = 19,
+            suggestedChapter = 23,
+            suggestedVerse = 1,
+            action = "corrected",
+            correctedRef = "Psalm 23:4",
+            matchType = "reverse",
         )
         val row = rows("suggestion-outcomes-", s).last()
         assertEquals("corrected", row.str("action"))
@@ -257,7 +301,10 @@ newline""",
     fun `a chapter-level suggestion records suggestedVerse null`() {
         val s = useSession("outcome-noverse")
         TrainingDataLogger.logSuggestionOutcome(
-            suggestedBook = 19, suggestedChapter = 23, suggestedVerse = null, action = "accepted",
+            suggestedBook = 19,
+            suggestedChapter = 23,
+            suggestedVerse = null,
+            action = "accepted",
         )
         val row = rows("suggestion-outcomes-", s).last()
         assertTrue(row.containsKey("suggestedVerse") && row.isNull("suggestedVerse"))
@@ -269,8 +316,13 @@ newline""",
     fun `an operator flag records the flagged reference`() {
         val s = useSession("flag-basic")
         TrainingDataLogger.logOperatorFlag(
-            kind = "wrong_passage", book = 40, chapter = 5, verseStart = 3, verseEnd = 4,
-            segmentId = "seg-9", matchType = "reverse",
+            kind = "wrong_passage",
+            book = 40,
+            chapter = 5,
+            verseStart = 3,
+            verseEnd = 4,
+            segmentId = "seg-9",
+            matchType = "reverse",
         )
         val row = rows("operator-flags-", s).last()
         assertEquals("wrong_passage", row.str("kind"))

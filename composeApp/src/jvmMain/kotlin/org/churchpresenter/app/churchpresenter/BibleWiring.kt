@@ -1,20 +1,20 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.bibletab.BibleOnAirFollowsStack
-import org.churchpresenter.bibletab.EngineStart
-import org.churchpresenter.bibletab.resolveVerseSelection
-import org.churchpresenter.bibletab.LiveReference
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import org.churchpresenter.sharedui.composables.rememberTokenGate
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.sharedui.models.Tabs
+import org.churchpresenter.bibletab.BibleOnAirFollowsStack
+import org.churchpresenter.bibletab.EngineStart
+import org.churchpresenter.bibletab.LiveReference
 import org.churchpresenter.bibletab.clearDetectedReferences
 import org.churchpresenter.bibletab.getSelectedVerses
 import org.churchpresenter.bibletab.logLiveReference
+import org.churchpresenter.bibletab.resolveVerseSelection
 import org.churchpresenter.diagnostics.CrashReporter
+import org.churchpresenter.sharedui.composables.rememberTokenGate
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.models.Tabs
 
 /**
  * The Bible work that has to go on while the Bible tab is not composed: the Lookup Engine's
@@ -38,21 +38,27 @@ internal fun MainDesktopScope.BibleWiring() {
     // corpus that is built once at start and never rebuilt. engineBibles does not cover it, being
     // file NAMES: move to another folder holding the same names and the set never changes.
     LaunchedEffect(
-        sttConnected, bibleEngineSettings.enabled, bibleEngineSettings.runLocal,
-        bibleEngineSettings.host, bibleEngineSettings.port, engineBibles,
+        sttConnected,
+        bibleEngineSettings.enabled,
+        bibleEngineSettings.runLocal,
+        bibleEngineSettings.host,
+        bibleEngineSettings.port,
+        engineBibles,
         appSettings.bibleSettings.storageDirectory,
     ) {
         if (shouldRunBibleEngine(sttConnected, bibleEngineSettings.enabled, engineBibles)) {
-            bibleEngineClient.start(EngineStart(
-                sttUrl = appSettings.sttSettings.serverUrl,
-                bibleRoot = appSettings.bibleSettings.storageDirectory,
-                bibleFiles = engineBibles,
-                runLocal = bibleEngineSettings.runLocal,
-                host = bibleEngineSettings.host,
-                port = bibleEngineSettings.port,
-                level = bibleViewModel.textMatchLevel.value.name.lowercase(),
-                continuationSpeed = bibleViewModel.continuationSpeed.value.name.lowercase(),
-            ))
+            bibleEngineClient.start(
+                EngineStart(
+                    sttUrl = appSettings.sttSettings.serverUrl,
+                    bibleRoot = appSettings.bibleSettings.storageDirectory,
+                    bibleFiles = engineBibles,
+                    runLocal = bibleEngineSettings.runLocal,
+                    host = bibleEngineSettings.host,
+                    port = bibleEngineSettings.port,
+                    level = bibleViewModel.textMatchLevel.value.name.lowercase(),
+                    continuationSpeed = bibleViewModel.continuationSpeed.value.name.lowercase(),
+                ),
+            )
         } else {
             bibleEngineClient.stop()
             bibleViewModel.clearDetectedReferences(reason = "expired")
@@ -105,20 +111,24 @@ private fun MainDesktopScope.AutoFollowWiring() {
                 bibleTabIndex = visibleTabs.indexOf(Tabs.BIBLE),
                 slideContent = slideContent,
             )
-        ) return@LaunchedEffect
+        ) {
+            return@LaunchedEffect
+        }
         val verses = bibleViewModel.getSelectedVerses()
         if (verses.isNotEmpty()) {
             live.onVerseSelected(verses)
             val primary = verses.first()
-            bibleViewModel.logLiveReference(LiveReference(
-                displayBookIndex = bibleViewModel.selectedBookIndex.value,
-                chapter    = primary.chapter,
-                verseStart = primary.verseNumber,
-                verseEnd   = null,
-                source     = "auto",
-                autoFollow = true,
-                matchType  = bibleViewModel.autoFollowLiveMatchType.value,
-            ))
+            bibleViewModel.logLiveReference(
+                LiveReference(
+                    displayBookIndex = bibleViewModel.selectedBookIndex.value,
+                    chapter = primary.chapter,
+                    verseStart = primary.verseNumber,
+                    verseEnd = null,
+                    source = "auto",
+                    autoFollow = true,
+                    matchType = bibleViewModel.autoFollowLiveMatchType.value,
+                ),
+            )
         }
     }
 }
@@ -140,7 +150,9 @@ private fun MainDesktopScope.ScheduleVerseWiring() {
                 activeTabIndex = effectiveTabIndex,
                 bibleTabIndex = visibleTabs.indexOf(Tabs.BIBLE),
             )
-        ) return@LaunchedEffect
+        ) {
+            return@LaunchedEffect
+        }
         val verses = bibleViewModel.resolveVerseSelection(
             bookName = item.bookName,
             chapter = item.chapter,

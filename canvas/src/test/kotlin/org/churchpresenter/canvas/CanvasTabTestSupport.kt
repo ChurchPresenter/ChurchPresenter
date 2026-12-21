@@ -6,32 +6,31 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.Dp
-import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.core.models.scene.Scene
 import org.churchpresenter.core.models.scene.SceneSource
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.sharedui.composables.LocalWentLive
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
 import org.churchpresenter.theme.ChurchPresenterTheme
 import org.churchpresenter.theme.ThemeMode
-import org.churchpresenter.core.models.scene.Scene
-
 import java.io.File
 import java.nio.file.Files
-import org.churchpresenter.sharedui.composables.LocalWentLive
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.test.isRoot
-import androidx.compose.ui.test.performMouseInput
-import androidx.compose.ui.test.click
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
 
 /**
  * Harness and fixtures shared by the `CanvasTab` test classes.
@@ -120,23 +119,23 @@ internal fun canvasTab(
                     ThemedForTest(themeMode) {
                         Box(modifier = width?.let { Modifier.width(it) } ?: Modifier) {
                             CompositionLocalProvider(LocalWentLive provides { reports.wentLive += it }) {
-                            CanvasTab(
-                                appSettings = settings(AppSettings()),
-                                onSettingsChange = { change ->
-                                    reports.settingsChanges++
-                                    reports.settings = change(reports.settings)
-                                },
-                                onPresentScene = { reports.presented += it },
-                                sceneViewModel = vm,
-                                onAddToSchedule = { id, name -> reports.scheduled += id to name },
-                                onSavePreset = if (offerSavePreset) {
-                                    { id, name -> reports.presets += id to name }
-                                } else {
-                                    null
-                                },
-                                liveSceneId = liveSceneId(vm),
-                                cameraHost = cameraHost,
-                            )
+                                CanvasTab(
+                                    appSettings = settings(AppSettings()),
+                                    onSettingsChange = { change ->
+                                        reports.settingsChanges++
+                                        reports.settings = change(reports.settings)
+                                    },
+                                    onPresentScene = { reports.presented += it },
+                                    sceneViewModel = vm,
+                                    onAddToSchedule = { id, name -> reports.scheduled += id to name },
+                                    onSavePreset = if (offerSavePreset) {
+                                        { id, name -> reports.presets += id to name }
+                                    } else {
+                                        null
+                                    },
+                                    liveSceneId = liveSceneId(vm),
+                                    cameraHost = cameraHost,
+                                )
                             }
                         }
                     }
@@ -152,8 +151,11 @@ internal fun canvasTab(
 
 @Composable
 private fun ThemedForTest(themeMode: ThemeMode?, content: @Composable () -> Unit) {
-    if (themeMode == null) MaterialTheme(content = content)
-    else ChurchPresenterTheme(themeMode = themeMode, content = content)
+    if (themeMode == null) {
+        MaterialTheme(content = content)
+    } else {
+        ChurchPresenterTheme(themeMode = themeMode, content = content)
+    }
 }
 
 // ── Labels, as the tab renders them ─────────────────────────────────────────────────────────────

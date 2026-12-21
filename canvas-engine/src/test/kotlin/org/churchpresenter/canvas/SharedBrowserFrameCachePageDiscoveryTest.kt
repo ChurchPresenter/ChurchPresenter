@@ -78,7 +78,7 @@ class SharedBrowserFrameCachePageDiscoveryTest {
               {"type":"background_page","webSocketDebuggerUrl":"ws://localhost/devtools/page/EXT"},
               {"type":"page","webSocketDebuggerUrl":"ws://localhost/devtools/page/REAL"}
             ]
-            """.trimIndent()
+            """.trimIndent(),
         )
 
         assertEquals(
@@ -96,7 +96,7 @@ class SharedBrowserFrameCachePageDiscoveryTest {
               {"type":"service_worker","webSocketDebuggerUrl":"ws://localhost/devtools/page/SW"},
               {"type":"page","webSocketDebuggerUrl":"ws://localhost/devtools/page/REAL"}
             ]
-            """.trimIndent()
+            """.trimIndent(),
         )
 
         assertEquals("ws://localhost/devtools/page/REAL", BrowserProcesses.getPageWebSocketUrl(port))
@@ -105,7 +105,7 @@ class SharedBrowserFrameCachePageDiscoveryTest {
     @Test
     fun `with no page-typed target at all it falls back to the first one`() {
         val port = serving(
-            """[{"type":"other","webSocketDebuggerUrl":"ws://localhost/devtools/page/ONLY"}]"""
+            """[{"type":"other","webSocketDebuggerUrl":"ws://localhost/devtools/page/ONLY"}]""",
         )
 
         // Deliberate: a browser build that labels its tab something unexpected should still render
@@ -146,7 +146,7 @@ class SharedBrowserFrameCachePageDiscoveryTest {
     fun `targets that do not say what they are fall back to the first one`() {
         val port = serving(
             """[{"webSocketDebuggerUrl":"ws://localhost/devtools/page/UNTYPED"},""" +
-                """{"type":null,"webSocketDebuggerUrl":"x"}]"""
+                """{"type":null,"webSocketDebuggerUrl":"x"}]""",
         )
 
         assertEquals("ws://localhost/devtools/page/UNTYPED", BrowserProcesses.getPageWebSocketUrl(port))

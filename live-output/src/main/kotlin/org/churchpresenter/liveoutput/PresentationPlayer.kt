@@ -8,8 +8,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
-import org.churchpresenter.slides.utils.reportDegradedSlide
 import org.churchpresenter.diagnostics.CrashReporter
+import org.churchpresenter.media.presenter.EmbeddedVideoDecoder
 import org.churchpresenter.presentationengine.DeckRasterizer
 import org.churchpresenter.presentationengine.model.Deck
 import org.churchpresenter.presentationengine.model.LayerSpec
@@ -17,13 +17,13 @@ import org.churchpresenter.presentationengine.model.LayerState
 import org.churchpresenter.presentationengine.model.SlideTransitionSpec
 import org.churchpresenter.presentationengine.model.TransitionType
 import org.churchpresenter.presentationengine.timeline.TimelineEvaluator
-import java.awt.Rectangle
-import java.awt.image.BufferedImage
-import java.util.concurrent.ConcurrentHashMap
 import org.churchpresenter.slides.presenter.PlacedLayer
 import org.churchpresenter.slides.presenter.PresentationFrame
 import org.churchpresenter.slides.presenter.TransitionOverlay
-import org.churchpresenter.media.presenter.EmbeddedVideoDecoder
+import org.churchpresenter.slides.utils.reportDegradedSlide
+import java.awt.Rectangle
+import java.awt.image.BufferedImage
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Playback runtime for animated decks. Owns the layer bitmaps of the current slide (rasterized
@@ -35,12 +35,12 @@ import org.churchpresenter.media.presenter.EmbeddedVideoDecoder
  */
 class PresentationPlayer(
     val deck: Deck,
-    private val renderWidthPx: Int = DeckRasterizer.DEFAULT_TARGET_WIDTH_PX
+    private val renderWidthPx: Int = DeckRasterizer.DEFAULT_TARGET_WIDTH_PX,
 ) {
 
     private class SlideLayers(
         val layers: List<RawLayer>,
-        val evaluator: TimelineEvaluator?
+        val evaluator: TimelineEvaluator?,
     ) {
         /** The step a slide stepped back onto lands on: its build complete. */
         val lastStep: Int get() = ((evaluator?.stepCount ?: 0) - 1).coerceAtLeast(-1)
@@ -50,7 +50,7 @@ class PresentationPlayer(
         val spec: LayerSpec,
         val bitmap: ImageBitmap,
         val offsetXPx: Int,
-        val offsetYPx: Int
+        val offsetYPx: Int,
     )
 
     private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
@@ -230,7 +230,7 @@ class PresentationPlayer(
             layers = placed,
             completedSteps = (stepIndex + 1).coerceAtMost(evaluator?.stepCount ?: 0),
             stepCount = evaluator?.stepCount ?: 0,
-            transition = slideTransition.overlay(nowNanos)
+            transition = slideTransition.overlay(nowNanos),
         )
     }
 
@@ -265,7 +265,7 @@ class PresentationPlayer(
             ((mediaSpec.contentRectPt.x - mediaSpec.boundsPt.x) * scalePxPerPt).toInt(),
             ((mediaSpec.contentRectPt.y - mediaSpec.boundsPt.y) * scalePxPerPt).toInt(),
             (mediaSpec.contentRectPt.w * scalePxPerPt).toInt().coerceAtLeast(1),
-            (mediaSpec.contentRectPt.h * scalePxPerPt).toInt().coerceAtLeast(1)
+            (mediaSpec.contentRectPt.h * scalePxPerPt).toInt().coerceAtLeast(1),
         )
         movieDecoder = EmbeddedVideoDecoder(videoFile, poster, contentRectPx).also { it.start() }
     }
@@ -290,7 +290,7 @@ class PresentationPlayer(
                             spec = layer.spec,
                             bitmap = layer.image.toComposeImageBitmap(),
                             offsetXPx = layer.offsetXPx,
-                            offsetYPx = layer.offsetYPx
+                            offsetYPx = layer.offsetYPx,
                         )
                     }
                     val evaluator = slide.timeline?.let { timeline ->
@@ -299,7 +299,8 @@ class PresentationPlayer(
                             slideWidthPt = deck.slideWidthPt,
                             slideHeightPt = deck.slideHeightPt,
                             layerBounds = slide.layers.associate { it.id to it.boundsPt },
-                            initiallyHiddenLayerIds = slide.layers.filter { !it.initiallyVisible }.map { it.id }.toSet()
+                            initiallyHiddenLayerIds =
+                            slide.layers.filter { !it.initiallyVisible }.map { it.id }.toSet(),
                         )
                     }
                     val loaded = SlideLayers(raws, evaluator)
@@ -361,7 +362,7 @@ private class SlideTransition {
             type = spec.type,
             direction = spec.direction,
             progress = progress.coerceIn(0f, 1f),
-            fromLayers = fromLayers
+            fromLayers = fromLayers,
         )
     }
 }

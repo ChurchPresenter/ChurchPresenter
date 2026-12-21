@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.Videocam
-import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -35,12 +34,13 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import org.churchpresenter.sharedui.utils.Utils.parseHexColor
+import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.settings.BackgroundConfig
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.utils.Utils.parseHexColor
+import org.churchpresenter.theme.AppTheme
 import java.io.File
 import kotlin.math.ceil
-import org.churchpresenter.theme.AppTheme
 
 /**
  * Draws a [BackgroundConfig] as far as a still tile can — the color, the gradient or the picture,
@@ -69,7 +69,10 @@ internal fun BackgroundConfigFill(
     // The caller's modifier sizes and places the tile; the blur and the fade belong to what is
     // drawn inside it, so a blurred picture's overscan stays within the tile's own bounds.
     val blurred = if (blurRadius > 0.dp) {
-        Modifier.graphicsLayer { scaleX = BLUR_OVERSCAN; scaleY = BLUR_OVERSCAN }.blur(blurRadius)
+        Modifier.graphicsLayer {
+            scaleX = BLUR_OVERSCAN
+            scaleY = BLUR_OVERSCAN
+        }.blur(blurRadius)
     } else {
         Modifier
     }
@@ -78,7 +81,10 @@ internal fun BackgroundConfigFill(
     Box(modifier = modifier) {
         when (config.backgroundType) {
             Constants.BACKGROUND_IMAGE -> StillFill(
-                shaped, Icons.Default.Movie, glyph = false, key = config.backgroundImage,
+                shaped,
+                Icons.Default.Movie,
+                glyph = false,
+                key = config.backgroundImage,
             ) { w, h ->
                 PreviewStills.picture(File(config.backgroundImage), w, h)
             }

@@ -2,10 +2,10 @@ package org.churchpresenter.server
 
 import io.ktor.client.network.sockets.ConnectTimeoutException
 import io.ktor.client.plugins.websocket.WebSocketException
+import java.io.IOException
 import java.net.ConnectException
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
-import java.io.IOException
 import java.nio.channels.UnresolvedAddressException
 import javax.net.ssl.SSLException
 

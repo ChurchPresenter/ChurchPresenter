@@ -125,13 +125,18 @@ class BibleAndPresetsTest {
         seedPresets(
             folder,
             ItemPreset(
-                id = "p1", name = "Countdown",
+                id = "p1",
+                name = "Countdown",
                 item = ScheduleItem.AnnouncementItem(id = "t", text = "", isTimer = true, timerMinutes = 5),
             ),
             ItemPreset(
-                id = "p2", name = "Welcome clip",
+                id = "p2",
+                name = "Welcome clip",
                 item = ScheduleItem.MediaItem(
-                    id = "m", mediaUrl = "/c.mp4", mediaTitle = "Welcome", mediaType = "local",
+                    id = "m",
+                    mediaUrl = "/c.mp4",
+                    mediaTitle = "Welcome",
+                    mediaType = "local",
                 ),
             ),
         )
@@ -152,7 +157,8 @@ class BibleAndPresetsTest {
         seedPresets(
             folder,
             ItemPreset(
-                id = "p1", name = "Countdown",
+                id = "p1",
+                name = "Countdown",
                 item = ScheduleItem.AnnouncementItem(id = "t", text = "", isTimer = true, timerMinutes = 5),
             ),
         )

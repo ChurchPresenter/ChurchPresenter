@@ -4,8 +4,8 @@ import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockkConstructor
 import io.mockk.unmockkConstructor
-import org.churchpresenter.dictionary.data.InterlinearRepository
 import org.churchpresenter.bible.SpbFixture
+import org.churchpresenter.dictionary.data.InterlinearRepository
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
@@ -261,7 +261,7 @@ class DictionaryViewModelBiblePickerTest {
         val first = writeBible("first.spb", "First Bible")
         val second = writeBible(
             "second.spb",
-            "Second Bible"
+            "Second Bible",
         )
         val d = vm()
         d.setDictBible(first.absolutePath)

@@ -1,7 +1,7 @@
 package org.churchpresenter.server
 
-import kotlinx.serialization.SerializationException
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import org.churchpresenter.calendar.sync.Envelope
 import org.churchpresenter.calendar.sync.Sanitize
@@ -41,7 +41,10 @@ data class CalendarJoin(
         private const val MIN_TOKEN_CHARS = 16
         private const val MAX_TOKEN_CHARS = 128
         private val TOKEN = Regex("^[A-Za-z0-9_-]+$")
-        private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+        private val json = Json {
+            ignoreUnknownKeys = true
+            encodeDefaults = true
+        }
 
         /**
          * [text] -- a join file's contents or a pasted code -- read and checked: every field the

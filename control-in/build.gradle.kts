@@ -5,7 +5,7 @@ plugins {
 
 dependencies {
     // A mapping runs a list of show-control actions.
-    api(projects.showControl)
+    api(project(":show-control"))
     api(libs.kotlinx.serialization.json)
     api(libs.kotlinx.coroutines.core)
 

@@ -39,7 +39,11 @@ class ScheduleItemDisplayTextTest {
     @Test
     fun `a single verse shows its reference`() {
         val verse = ScheduleItem.BibleVerseItem(
-            id = "1", bookName = "John", chapter = 3, verseNumber = 16, verseText = "For God so loved…",
+            id = "1",
+            bookName = "John",
+            chapter = 3,
+            verseNumber = 16,
+            verseText = "For God so loved…",
         )
 
         assertEquals("John 3:16", verse.displayText)
@@ -48,7 +52,12 @@ class ScheduleItemDisplayTextTest {
     @Test
     fun `a verse range shows the range rather than the first verse`() {
         val range = ScheduleItem.BibleVerseItem(
-            id = "1", bookName = "John", chapter = 3, verseNumber = 16, verseText = "…", verseRange = "16-18",
+            id = "1",
+            bookName = "John",
+            chapter = 3,
+            verseNumber = 16,
+            verseText = "…",
+            verseRange = "16-18",
         )
 
         assertEquals("John 3:16-18", range.displayText, "the row must say how much will be read")
@@ -57,7 +66,12 @@ class ScheduleItemDisplayTextTest {
     @Test
     fun `a discontinuous range is shown as written`() {
         val range = ScheduleItem.BibleVerseItem(
-            id = "1", bookName = "Psalms", chapter = 23, verseNumber = 1, verseText = "…", verseRange = "1,4,6",
+            id = "1",
+            bookName = "Psalms",
+            chapter = 23,
+            verseNumber = 1,
+            verseText = "…",
+            verseRange = "1,4,6",
         )
 
         assertEquals("Psalms 23:1,4,6", range.displayText)
@@ -82,7 +96,11 @@ class ScheduleItemDisplayTextTest {
     @Test
     fun `a presentation shows how many slides it has`() {
         val deck = ScheduleItem.PresentationItem(
-            id = "1", filePath = "/d.pptx", fileName = "Sermon.pptx", slideCount = 12, fileType = "pptx",
+            id = "1",
+            filePath = "/d.pptx",
+            fileName = "Sermon.pptx",
+            slideCount = 12,
+            fileType = "pptx",
         )
 
         assertEquals("Sermon.pptx (12 slides)", deck.displayText)
@@ -97,7 +115,11 @@ class ScheduleItemDisplayTextTest {
             mediaType = "local",
         )
         val lowerThird = ScheduleItem.LowerThirdItem(
-            id = "2", presetId = "p", presetLabel = "Guest speaker", pauseAtFrame = false, pauseDurationMs = 0,
+            id = "2",
+            presetId = "p",
+            presetLabel = "Guest speaker",
+            pauseAtFrame = false,
+            pauseDurationMs = 0,
         )
 
         // These two were the only kinds that prefixed a glyph, which the schedule row's type chip
@@ -110,7 +132,11 @@ class ScheduleItemDisplayTextTest {
     fun `a scene and a dictionary entry name themselves`() {
         val scene = ScheduleItem.SceneItem(id = "1", sceneId = "s", sceneName = "Welcome loop")
         val word = ScheduleItem.DictionaryItem(
-            id = "2", number = "G26", word = "agape", transliteration = "agapē", definition = "love",
+            id = "2",
+            number = "G26",
+            word = "agape",
+            transliteration = "agapē",
+            definition = "love",
         )
 
         assertEquals("Scene: Welcome loop", scene.displayText)
@@ -213,7 +239,9 @@ class ScheduleItemDisplayTextTest {
         val timer = announcement(
             isTimer = true,
             timerMode = TimerModes.CLOCK,
-            targetHour = 9, targetMinute = 5, targetSecond = 0,
+            targetHour = 9,
+            targetMinute = 5,
+            targetSecond = 0,
         )
 
         assertEquals("Until 09:05:00", timer.displayText, "'service starts at' is the whole point of the row")

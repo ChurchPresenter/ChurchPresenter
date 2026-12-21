@@ -154,12 +154,16 @@ internal class LottieOutputFrames(
     /** Starts a stream for every size now held and closes those no longer held, largest first. */
     private fun reconcile() {
         val content = json
-        val needed = if (content == null || !enabled) emptyMap() else holds.keys
-            .mapNotNull(::variantFor)
-            .associateBy { IntSize(it.width, it.height) }
-            .entries.sortedByDescending { it.key.width.toLong() * it.key.height }
-            .take(MAX_OUTPUT_VARIANTS)
-            .associate { it.key to it.value }
+        val needed = if (content == null || !enabled) {
+            emptyMap()
+        } else {
+            holds.keys
+                .mapNotNull(::variantFor)
+                .associateBy { IntSize(it.width, it.height) }
+                .entries.sortedByDescending { it.key.width.toLong() * it.key.height }
+                .take(MAX_OUTPUT_VARIANTS)
+                .associate { it.key to it.value }
+        }
         (entries.keys - needed.keys).forEach(::closeEntry)
         if (content == null) return
         (needed - entries.keys).forEach { (size, variant) -> open(size, Entry(variant), content) }
@@ -232,13 +236,13 @@ internal suspend fun openUnlessBlank(
         tags = mapOf(
             "subsystem" to "lower_third",
             "lottie.clip" to variant.clip.toString(),
-            "lottie.empty_cache_file" to (file.length() == 0L).toString()
+            "lottie.empty_cache_file" to (file.length() == 0L).toString(),
         ),
         extras = mapOf(
             "variant" to "${variant.width}x${variant.height} " +
                 "@${variant.fps}fps, ${variant.frameCount} frames",
-            "cacheFileBytes" to file.length().toString()
-        )
+            "cacheFileBytes" to file.length().toString(),
+        ),
     )
     return false
 }

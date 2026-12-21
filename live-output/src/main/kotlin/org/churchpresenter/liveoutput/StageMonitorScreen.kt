@@ -1,16 +1,14 @@
 package org.churchpresenter.liveoutput
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -24,9 +22,16 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
+import org.churchpresenter.core.models.bible.SelectedVerse
 import org.churchpresenter.core.models.dictionary.StrongsEntry
-import org.churchpresenter.sharedui.presenter.BoxedItem
-import org.churchpresenter.sharedui.presenter.rectIn
+import org.churchpresenter.core.models.qa.Question
+import org.churchpresenter.core.models.scene.Scene
+import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.core.models.songs.nextSungSection
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.VerticalDivider
+import org.churchpresenter.media.viewmodel.LocalMediaViewModel
+import org.churchpresenter.media.viewmodel.MediaViewModel
 import org.churchpresenter.settings.DictionarySettings
 import org.churchpresenter.settings.QASettings
 import org.churchpresenter.settings.StageMonitorContentType
@@ -35,31 +40,26 @@ import org.churchpresenter.settings.StageMonitorStyleZone
 import org.churchpresenter.settings.StageMonitorZone
 import org.churchpresenter.settings.TextBox
 import org.churchpresenter.settings.boxAt
+import org.churchpresenter.settings.layoutSizes
 import org.churchpresenter.settings.textBoxKey
 import org.churchpresenter.settings.toStyleZone
 import org.churchpresenter.settings.toZone
-import org.churchpresenter.core.models.songs.LyricSection
-import org.churchpresenter.core.models.songs.nextSungSection
-import org.churchpresenter.core.models.qa.Question
-import org.churchpresenter.core.models.scene.Scene
-import org.churchpresenter.core.models.bible.SelectedVerse
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.settings.utils.isSystemUsing24HourFormat
-import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.strings.generated.resources.song_key
-import org.churchpresenter.strings.generated.resources.song_capo
-import org.churchpresenter.strings.generated.resources.song_play
-import org.churchpresenter.strings.generated.resources.unit_bpm
-import org.churchpresenter.strings.generated.resources.Res
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.settings.utils.isSystemUsing24HourFormat
 import org.churchpresenter.sharedui.composables.MetronomeDot
 import org.churchpresenter.sharedui.composables.toAlignment
-import org.churchpresenter.media.viewmodel.LocalMediaViewModel
-import org.churchpresenter.media.viewmodel.MediaViewModel
-import java.time.LocalTime
-import org.churchpresenter.settings.layoutSizes
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.presenter.BoxedItem
+import org.churchpresenter.sharedui.presenter.rectIn
+import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.churchpresenter.songchords.SecondVoice
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.song_capo
+import org.churchpresenter.strings.generated.resources.song_key
+import org.churchpresenter.strings.generated.resources.song_play
+import org.churchpresenter.strings.generated.resources.unit_bpm
+import org.jetbrains.compose.resources.stringResource
+import java.time.LocalTime
 
 private const val CLOCK_TICK_MS = 1000L
 
@@ -116,10 +116,19 @@ internal fun activeStageTypes(
     announcementActive: Boolean,
 ): Set<StageMonitorContentType> = buildSet {
     when (slideContent) {
-        Presenting.BIBLE -> { add(StageMonitorContentType.BIBLE); add(StageMonitorContentType.NEXT) }
-        Presenting.LYRICS -> { add(StageMonitorContentType.SONGS); add(StageMonitorContentType.NEXT) }
+        Presenting.BIBLE -> {
+            add(StageMonitorContentType.BIBLE)
+            add(StageMonitorContentType.NEXT)
+        }
+        Presenting.LYRICS -> {
+            add(StageMonitorContentType.SONGS)
+            add(StageMonitorContentType.NEXT)
+        }
         Presenting.PRESENTATION ->
-            { add(StageMonitorContentType.PRESENTATION); add(StageMonitorContentType.PRESENTATION_NOTES) }
+            {
+                add(StageMonitorContentType.PRESENTATION)
+                add(StageMonitorContentType.PRESENTATION_NOTES)
+            }
         Presenting.PICTURES -> add(StageMonitorContentType.PICTURES)
         Presenting.MEDIA -> add(StageMonitorContentType.MEDIA)
         Presenting.LOWER_THIRD -> add(StageMonitorContentType.LOWER_THIRD)
@@ -131,7 +140,8 @@ internal fun activeStageTypes(
         // A remote device's drawing has no stage zone: the Pictures zone draws a picture file, and
         // the drawing is a page for the congregation rather than a cue for the stage.
         Presenting.DRAWING,
-        Presenting.ANNOUNCEMENTS, Presenting.MESSAGE, Presenting.PROPS, Presenting.NONE -> {}
+        Presenting.ANNOUNCEMENTS, Presenting.MESSAGE, Presenting.PROPS, Presenting.NONE,
+        -> {}
     }
     if (announcementActive) add(StageMonitorContentType.ANNOUNCEMENT_TEXT)
 }
@@ -185,7 +195,7 @@ fun StageMonitorScreen(
      */
     now: () -> LocalTime = { LocalTime.now() },
     use24Hour: Boolean = isSystemUsing24HourFormat(),
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val currentText = stageCurrentText(slideContent, currentLyricSection, displayedVerses, sm.bibleAllTranslations)
     val nextText = stageNextText(slideContent, allLyricSections, songDisplaySectionIndex, nextVerses)
@@ -249,7 +259,7 @@ fun StageMonitorScreen(
         displayedQuestion = displayedQuestion,
         qaSettings = qaSettings,
         displayedDictionaryEntry = displayedDictionaryEntry,
-        dictionarySettings = dictionarySettings
+        dictionarySettings = dictionarySettings,
     )
 
     val activeTypes = activeStageTypes(slideContent, announcementActive)
@@ -270,7 +280,7 @@ fun StageMonitorScreen(
     BoxWithConstraints(
         modifier = modifier
             .fillMaxSize()
-            .background(Color.Black)
+            .background(Color.Black),
     ) {
         val area = Rect(0f, 0f, maxWidth.value, maxHeight.value)
         val fullScreenBox = zoneBox(StageMonitorStyleZone.FULL_SCREEN)
@@ -289,8 +299,12 @@ fun StageMonitorScreen(
                         layoutRow.cells.forEachIndexed { cellIndex, cell ->
                             if (cellIndex > 0) VerticalDivider(color = Color.DarkGray, thickness = 1.dp)
                             StageZoneBox(
-                                sm, cell.slot.toZone(), renderData, mediaViewModel, ::inCell,
-                                Modifier.weight(sizes.rowCellWidths[rowIndex][cellIndex])
+                                sm,
+                                cell.slot.toZone(),
+                                renderData,
+                                mediaViewModel,
+                                ::inCell,
+                                Modifier.weight(sizes.rowCellWidths[rowIndex][cellIndex]),
                             )
                         }
                     }
@@ -306,7 +320,7 @@ fun StageMonitorScreen(
                 bpm = currentLyricSection.bpm,
                 active = true,
                 size = 36.dp,
-                modifier = Modifier.align(metronomeAlignment).padding(24.dp).testTag("stage_metronome")
+                modifier = Modifier.align(metronomeAlignment).padding(24.dp).testTag("stage_metronome"),
             )
         }
     }
@@ -326,7 +340,7 @@ private fun StageFullScreenZone(
     val zone: @Composable (Modifier) -> Unit = { placed ->
         Box(
             modifier = placed.background(parseHexColor(style.bgColor)).padding(12.dp),
-            contentAlignment = zoneContentAlignment(style)
+            contentAlignment = zoneContentAlignment(style),
         ) {
             ZoneContent(sm, content, style, data, mediaViewModel)
         }
@@ -366,7 +380,7 @@ private fun StageZoneBox(
     data: ZoneRenderData,
     mediaViewModel: MediaViewModel?,
     contentFor: (StageMonitorZone) -> StageMonitorContentType?,
-    modifier: Modifier
+    modifier: Modifier,
 ) {
     val styleZone = zone.toStyleZone() ?: return
     val style = sm.styleFor(styleZone)
@@ -376,7 +390,7 @@ private fun StageZoneBox(
             .fillMaxHeight()
             .background(parseHexColor(style.bgColor))
             .padding(12.dp),
-        contentAlignment = zoneContentAlignment(style)
+        contentAlignment = zoneContentAlignment(style),
     ) {
         if (content != null) {
             ZoneContent(sm, content, style, data, mediaViewModel)
@@ -400,5 +414,5 @@ internal data class ZoneRenderData(
     val displayedQuestion: Question?,
     val qaSettings: QASettings,
     val displayedDictionaryEntry: StrongsEntry?,
-    val dictionarySettings: DictionarySettings
+    val dictionarySettings: DictionarySettings,
 )

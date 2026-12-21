@@ -20,7 +20,7 @@ The Profiles settings pages and what they are built from:
   `HintTooltip`, `MetronomeDot`, `previewOutputSize`) are `:shared-ui`'s;
 - `FileManager`, which the Bible page lists translations with.
 
-A real Gradle module of this build: `include(":profiles")`, `implementation(projects.profiles)`. Its
+A real Gradle module of this build: `include(":profiles")`, `implementation(project(":profiles"))`. Its
 consumers are `:composeApp`, `:app-settings`, `:dialogs`, `:server-ui` and `:telemetry` — not
 `:live-output`, which is a layer below it (see the root AGENT.md, "Layers"). The app keeps the settings pages that need app
 services — Projection, Server, System, Companion — and the Options dialog that hosts every page.
@@ -32,7 +32,7 @@ It takes `:shared-ui`, `:strings`, `:icons`, `:core-models`, `:settings`, `:them
 ## Seams to the app
 
 - **`LocalDevelopmentBuild`**: whether this is a development build, which decides whether the
-  preview-output picker lists the dev windows `main.kt` opens. The app provides it from its
+  preview-output picker lists the dev windows `Main.kt` opens. The app provides it from its
   `BuildConfig` at the root of its composition; unprovided, it answers as an unpackaged run does,
   which is what every test is.
 
@@ -46,7 +46,7 @@ It takes `:shared-ui`, `:strings`, `:icons`, `:core-models`, `:settings`, `:them
 
 `src/testFixtures` holds the colour-field helpers (`ColorPickerFieldTestSupport`), the Lottie folder
 helpers (`LottieFolderTestSupport`) and the settings control locators (`SettingsTabControlLocators`),
-which `:composeApp`'s dialog and settings suites use too (`testFixtures(projects.profiles)`).
+which `:composeApp`'s dialog and settings suites use too (`testFixtures(project(":profiles"))`).
 
 ## Rules
 

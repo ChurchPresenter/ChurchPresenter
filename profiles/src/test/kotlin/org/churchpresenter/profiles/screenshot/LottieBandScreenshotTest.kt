@@ -2,8 +2,6 @@
 
 package org.churchpresenter.profiles.screenshot
 
-import org.churchpresenter.core.models.songs.SectionTranslation
-import org.churchpresenter.core.models.songs.SongTranslation
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
@@ -31,18 +29,11 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
-import org.churchpresenter.profiles.TestSingletons
-import org.churchpresenter.profiles.BackgroundScope
-import org.churchpresenter.profiles.lottieBandSeed
-import org.churchpresenter.presenter.BibleBandClock
-import org.churchpresenter.presenter.BibleBandPhase
-import org.churchpresenter.presenter.BiblePresenter
-import org.churchpresenter.presenter.LocalLottieBandClock
-import org.churchpresenter.presenter.SongPresenter
-import org.churchpresenter.presenter.titleSlideSection
 import org.churchpresenter.core.models.bible.SelectedVerse
 import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.core.models.songs.SectionTranslation
 import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.core.models.songs.SongTranslation
 import org.churchpresenter.core.models.songs.SongTuning
 import org.churchpresenter.lottiegen.band.BandColorRole
 import org.churchpresenter.lottiegen.band.BandContentKind
@@ -57,12 +48,26 @@ import org.churchpresenter.lottiegen.band.SlotLayout
 import org.churchpresenter.lottiegen.band.TextAnimation
 import org.churchpresenter.lottiegen.band.ui.STYLE_THUMBNAIL_TAG
 import org.churchpresenter.lottiegen.ui.Strings
+import org.churchpresenter.presenter.BibleBandClock
+import org.churchpresenter.presenter.BibleBandPhase
+import org.churchpresenter.presenter.BiblePresenter
+import org.churchpresenter.presenter.LocalLottieBandClock
+import org.churchpresenter.presenter.SongPresenter
+import org.churchpresenter.presenter.titleSlideSection
+import org.churchpresenter.profiles.BackgroundScope
+import org.churchpresenter.profiles.TestSingletons
+import org.churchpresenter.profiles.lottieBandSeed
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BackgroundConfig
 import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.BibleTranslationSettings
 import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.sharedui.screenshot.RENDER_TIMEOUT_MS
+import org.churchpresenter.sharedui.screenshot.SCREENSHOT_ROOT
+import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureTo
 import org.churchpresenter.theme.ChurchPresenterTheme
 import java.awt.GradientPaint
 import java.awt.image.BufferedImage
@@ -73,11 +78,6 @@ import java.util.Locale
 import javax.imageio.ImageIO
 import kotlin.test.AfterTest
 import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.RENDER_TIMEOUT_MS
-import org.churchpresenter.sharedui.screenshot.SCREENSHOT_ROOT
-import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.sharedui.screenshot.bothThemes
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
 
 /**
  * The Lottie lower third: the generated band the Bible and Songs presenters play instead of the
@@ -279,22 +279,22 @@ class LottieBandScreenshotTest {
 
     private fun shoot(name: String, clock: BibleBandClock, content: @Composable () -> Unit) =
         runSkikoComposeUiTest(size = frame, density = Density(1f)) {
-        setContent {
-            PinnedFonts {
-                MaterialTheme {
-                    CompositionLocalProvider(LocalLottieBandClock provides mutableStateOf(clock)) {
-                        Box(screen) { content() }
+            setContent {
+                PinnedFonts {
+                    MaterialTheme {
+                        CompositionLocalProvider(LocalLottieBandClock provides mutableStateOf(clock)) {
+                            Box(screen) { content() }
+                        }
                     }
                 }
             }
+            waitForIdle()
+            // The template is read and the composition parsed off the test's clock, so the band is
+            // waited for by its pixels: once the band's own fill has replaced the clear frame at its foot
+            // the painter has drawn it, and the shot is the same frame every run.
+            waitUntil("the band rendered", RENDER_TIMEOUT_MS) { bandPixel().alpha > 0f }
+            captureTo(File("$SCREENSHOT_ROOT/$SECTION/$name.png"))
         }
-        waitForIdle()
-        // The template is read and the composition parsed off the test's clock, so the band is
-        // waited for by its pixels: once the band's own fill has replaced the clear frame at its foot
-        // the painter has drawn it, and the shot is the same frame every run.
-        waitUntil("the band rendered", RENDER_TIMEOUT_MS) { bandPixel().alpha > 0f }
-        captureTo(File("$SCREENSHOT_ROOT/$SECTION/$name.png"))
-    }
 
     private fun ComposeUiTest.bandPixel(): Color =
         onRoot().captureToImage().toPixelMap()[BAND_PROBE_X, BAND_PROBE_Y]

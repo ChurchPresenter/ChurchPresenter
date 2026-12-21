@@ -5,11 +5,11 @@ import io.mockk.mockk
 import io.mockk.verify
 import org.apache.pdfbox.pdmodel.PDDocument
 import org.apache.pdfbox.pdmodel.PDPage
-import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.presentationengine.LoadResult
 import org.churchpresenter.presentationengine.PresentationLoader
 import org.churchpresenter.presentationengine.model.Deck
 import org.churchpresenter.presentationengine.model.Slide
+import org.churchpresenter.sharedui.models.Presenting
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
@@ -92,7 +92,8 @@ class PresenterManagerPresentationStepTest {
         pm.presentationShowSlide(deck, slideIndex = 0) // same slide, visible -> idempotent
 
         assertSame(
-            player, pm.playback.presentationPlayer,
+            player,
+            pm.playback.presentationPlayer,
             "the live slide's animation must not be torn down and restarted",
         )
         verify(exactly = 0) { player.close() }

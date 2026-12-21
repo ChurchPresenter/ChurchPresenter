@@ -1,8 +1,5 @@
 package org.churchpresenter.lottiegen.editor.ui
 
-import org.churchpresenter.hosanna.composables.interaction.rowClick
-import org.churchpresenter.hosanna.composables.field.MenuItem
-import org.churchpresenter.hosanna.composables.field.Menu
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -23,8 +20,6 @@ import androidx.compose.material.icons.filled.Rectangle
 import androidx.compose.material.icons.filled.TextFields
 import androidx.compose.material.icons.outlined.ChangeHistory
 import androidx.compose.material.icons.outlined.Photo
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -33,7 +28,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.Menu
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.rowClick
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.lottiegen.editor.EditorState
 import org.churchpresenter.lottiegen.editor.NewElementKind
 import org.churchpresenter.lottiegen.editor.addElement
@@ -49,12 +55,6 @@ import org.churchpresenter.lottiegen.spec.PolygonElement
 import org.churchpresenter.lottiegen.spec.RectElement
 import org.churchpresenter.lottiegen.spec.TextElement
 import org.churchpresenter.lottiegen.ui.Strings
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
@@ -70,12 +70,12 @@ fun ElementListPanel(state: EditorState) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Text(
                 Strings.editorElements,
                 style = AppTheme.typography.subtitle,
-                color = AppTheme.colors.onSurfaceVariant
+                color = AppTheme.colors.onSurfaceVariant,
             )
             AddElementButton(state)
         }
@@ -122,27 +122,36 @@ private fun ElementRow(state: EditorState, element: ElementSpec) {
         modifier = Modifier
             .fillMaxWidth()
             .background(
-                if (selected) AppTheme.colors.primary.copy(alpha = 0.12f)
-                else AppTheme.colors.surface,
-                AppTheme.shapes.tag
+                if (selected) {
+                    AppTheme.colors.primary.copy(alpha = 0.12f)
+                } else {
+                    AppTheme.colors.surface
+                },
+                AppTheme.shapes.tag,
             )
             .rowClick { state.selectElement(if (selected) null else element.id) }
             .padding(horizontal = spacing04, vertical = spacing02),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
             imageVector = elementIcon(element),
             contentDescription = null,
-            tint = if (selected) AppTheme.colors.primary
-            else AppTheme.colors.onSurfaceVariant,
-            modifier = Modifier.size(16.dp)
+            tint = if (selected) {
+                AppTheme.colors.primary
+            } else {
+                AppTheme.colors.onSurfaceVariant
+            },
+            modifier = Modifier.size(16.dp),
         )
         Text(
             element.name,
             style = AppTheme.typography.body,
-            color = if (selected) AppTheme.colors.primary
-            else AppTheme.colors.onSurface,
-            modifier = Modifier.weight(1f).padding(start = spacing08)
+            color = if (selected) {
+                AppTheme.colors.primary
+            } else {
+                AppTheme.colors.onSurface
+            },
+            modifier = Modifier.weight(1f).padding(start = spacing08),
         )
         EditorTooltip(Strings.editorTipMoveUp) {
             IconButton(
@@ -169,9 +178,9 @@ private fun ElementRow(state: EditorState, element: ElementSpec) {
                 icon = rememberVectorPainter(Icons.Default.Delete),
                 contentDescription = Strings.editorDelete,
                 onClick = {
-                if (selected) state.selectElement(null)
-                state.updateSpec { it.removeElement(element.id) }
-            },
+                    if (selected) state.selectElement(null)
+                    state.updateSpec { it.removeElement(element.id) }
+                },
                 size = IconButtonSize.Small,
                 hierarchy = ButtonHierarchy.Tertiary,
                 intent = ButtonIntent.Critical,

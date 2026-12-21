@@ -40,34 +40,51 @@ internal enum class DictionaryPart(val showField: String, val names: DictionaryF
     WORD(
         "showWord",
         DictionaryFieldNames(
-            color = "wordColor", size = "wordFontSize", font = "wordFontType", bold = "wordBold",
-            italic = "wordItalic", shadow = "wordShadow", backdrop = "wordBackdrop", outline = "wordOutline",
+            color = "wordColor",
+            size = "wordFontSize",
+            font = "wordFontType",
+            bold = "wordBold",
+            italic = "wordItalic",
+            shadow = "wordShadow",
+            backdrop = "wordBackdrop",
+            outline = "wordOutline",
         ),
     ),
     REFERENCE(
         "showReference",
         DictionaryFieldNames(
-            color = "referenceColor", size = "referenceFontSize", font = "referenceFontType",
-            shadow = "referenceShadow", backdrop = "referenceBackdrop", outline = "referenceOutline",
+            color = "referenceColor",
+            size = "referenceFontSize",
+            font = "referenceFontType",
+            shadow = "referenceShadow",
+            backdrop = "referenceBackdrop",
+            outline = "referenceOutline",
         ),
     ),
     DEFINITION(
         "showDefinition",
         DictionaryFieldNames(
-            color = "definitionColor", size = "definitionFontSize", backdrop = "definitionBackdrop",
+            color = "definitionColor",
+            size = "definitionFontSize",
+            backdrop = "definitionBackdrop",
             outline = "definitionOutline",
         ),
     ),
-    KJV_USAGE("showKjvUsage", DictionaryFieldNames(color = "kjvUsageColor", size = "kjvUsageFontSize"));
+    KJV_USAGE("showKjvUsage", DictionaryFieldNames(color = "kjvUsageColor", size = "kjvUsageFontSize")),
+    ;
 
     /** Every field this part's rows write, for its group's Revert. */
     val fields: List<String>
         get() = with(names) { listOfNotNull(color, size, font, bold, italic, shadow, backdrop, outline) } +
-            if (names.shadow != null) listOf(
-                "${names.shadow}Color",
-                "${names.shadow}Size",
-                "${names.shadow}Opacity",
-            ) else emptyList()
+            if (names.shadow != null) {
+                listOf(
+                    "${names.shadow}Color",
+                    "${names.shadow}Size",
+                    "${names.shadow}Opacity",
+                )
+            } else {
+                emptyList()
+            }
 
     fun shown(ds: DictionarySettings): Boolean = when (this) {
         WORD -> ds.showWord
@@ -94,8 +111,11 @@ internal enum class DictionaryPart(val showField: String, val names: DictionaryF
             shadowOpacity = ds.referenceShadowOpacity, backdrop = ds.referenceBackdrop, outline = ds.referenceOutline,
         )
         DEFINITION -> DictionaryLook(
-            names, ds.definitionColor, ds.definitionFontSize,
-            backdrop = ds.definitionBackdrop, outline = ds.definitionOutline,
+            names,
+            ds.definitionColor,
+            ds.definitionFontSize,
+            backdrop = ds.definitionBackdrop,
+            outline = ds.definitionOutline,
         )
         KJV_USAGE -> DictionaryLook(names, ds.kjvUsageColor, ds.kjvUsageFontSize)
     }
@@ -116,7 +136,8 @@ internal enum class DictionaryPart(val showField: String, val names: DictionaryF
             referenceOutline = l.outline ?: ds.referenceOutline,
         )
         DEFINITION -> ds.copy(
-            definitionColor = l.color, definitionFontSize = l.fontSize,
+            definitionColor = l.color,
+            definitionFontSize = l.fontSize,
             definitionBackdrop = l.backdrop ?: ds.definitionBackdrop,
             definitionOutline = l.outline ?: ds.definitionOutline,
         )

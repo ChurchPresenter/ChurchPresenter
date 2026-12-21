@@ -58,7 +58,7 @@ sealed class SceneSource {
         override val visible: Boolean = true,
         override val locked: Boolean = false,
         val filePath: String,
-        val contentScale: String = "FIT"
+        val contentScale: String = "FIT",
     ) : SceneSource() {
         override fun withId(id: String): SceneSource = copy(id = id)
         override fun withTransform(transform: SourceTransform): SceneSource = copy(transform = transform)
@@ -98,7 +98,7 @@ sealed class SceneSource {
          * circle, -100 cups it under one. A bent line is drawn a glyph at a time, so it is always
          * one line — any newlines in [text] are drawn as spaces.
          */
-        val curve: Float = 0f
+        val curve: Float = 0f,
     ) : SceneSource() {
         override fun withId(id: String): SceneSource = copy(id = id)
         override fun withTransform(transform: SourceTransform): SceneSource = copy(transform = transform)
@@ -118,7 +118,7 @@ sealed class SceneSource {
         val gradientColor2: String = "#FFFFFF",
         val gradientColor2Opacity: Float = 1f,
         val gradientAngle: Float = 0f,
-        val gradientPosition: Float = 0.5f
+        val gradientPosition: Float = 0.5f,
     ) : SceneSource() {
         override fun withId(id: String): SceneSource = copy(id = id)
         override fun withTransform(transform: SourceTransform): SceneSource = copy(transform = transform)
@@ -134,7 +134,7 @@ sealed class SceneSource {
         override val locked: Boolean = false,
         val filePath: String,
         val loop: Boolean = false,
-        val volume: Float = 1f
+        val volume: Float = 1f,
     ) : SceneSource() {
         override fun withId(id: String): SceneSource = copy(id = id)
         override fun withTransform(transform: SourceTransform): SceneSource = copy(transform = transform)
@@ -154,7 +154,7 @@ sealed class SceneSource {
         val renderHeight: Int = 1080,
         val customCss: String = "",
         val fps: Int = 30,
-        val forceTransparent: Boolean = false
+        val forceTransparent: Boolean = false,
     ) : SceneSource() {
         override fun withId(id: String): SceneSource = copy(id = id)
         override fun withTransform(transform: SourceTransform): SceneSource = copy(transform = transform)
@@ -180,7 +180,7 @@ sealed class SceneSource {
         val gradientColor2: String = "#FFFFFF",
         val gradientColor2Opacity: Float = 1f,
         val gradientAngle: Float = 0f,
-        val gradientPosition: Float = 0.5f
+        val gradientPosition: Float = 0.5f,
     ) : SceneSource() {
         override fun withId(id: String): SceneSource = copy(id = id)
         override fun withTransform(transform: SourceTransform): SceneSource = copy(transform = transform)
@@ -223,7 +223,7 @@ sealed class SceneSource {
         /** Space added between letters, as on [TextSource.letterSpacing]. */
         val letterSpacing: Float = 0f,
         /** Bends the read-out around a circle, as on [TextSource.curve]. */
-        val curve: Float = 0f
+        val curve: Float = 0f,
     ) : SceneSource() {
         override fun withId(id: String): SceneSource = copy(id = id)
         override fun withTransform(transform: SourceTransform): SceneSource = copy(transform = transform)
@@ -246,7 +246,7 @@ sealed class SceneSource {
         val foregroundColor: String = "#000000",
         val backgroundColor: String = "#FFFFFF",
         val transparentBackground: Boolean = false,
-        val errorCorrection: String = "M"
+        val errorCorrection: String = "M",
     ) : SceneSource() {
         override fun withId(id: String): SceneSource = copy(id = id)
         override fun withTransform(transform: SourceTransform): SceneSource = copy(transform = transform)
@@ -265,7 +265,7 @@ sealed class SceneSource {
         val videoFormat: String = "",
         val videoConnection: Int = 0,
         val isDeckLink: Boolean = false,
-        val deckLinkIndex: Int = -1
+        val deckLinkIndex: Int = -1,
     ) : SceneSource() {
         override fun withId(id: String): SceneSource = copy(id = id)
         override fun withTransform(transform: SourceTransform): SceneSource = copy(transform = transform)
@@ -286,7 +286,7 @@ sealed class SceneSource {
         val captureHeight: Int = 1080,
         val captureInterval: Int = 100,
         val windowTitle: String = "",
-        val windowId: String = ""
+        val windowId: String = "",
     ) : SceneSource() {
         override fun withId(id: String): SceneSource = copy(id = id)
         override fun withTransform(transform: SourceTransform): SceneSource = copy(transform = transform)
@@ -313,7 +313,7 @@ sealed class SceneSource {
         override val locked: Boolean = false,
         val sourceName: String = "",
         val sourceAddress: String = "",
-        val lowBandwidth: Boolean = false
+        val lowBandwidth: Boolean = false,
     ) : SceneSource() {
         override fun withId(id: String): SceneSource = copy(id = id)
         override fun withTransform(transform: SourceTransform): SceneSource = copy(transform = transform)
@@ -340,7 +340,7 @@ sealed class SceneSource {
         override val visible: Boolean = true,
         override val locked: Boolean = false,
         val sourceAddress: String = "",
-        val preview: Boolean = false
+        val preview: Boolean = false,
     ) : SceneSource() {
         override fun withId(id: String): SceneSource = copy(id = id)
         override fun withTransform(transform: SourceTransform): SceneSource = copy(transform = transform)
@@ -382,7 +382,7 @@ sealed class SceneSource {
         /** Space added between letters, as on [TextSource.letterSpacing]. */
         val letterSpacing: Float = 0f,
         /** Bends the verse and its reference around a circle, as on [TextSource.curve]. */
-        val curve: Float = 0f
+        val curve: Float = 0f,
     ) : SceneSource() {
         override fun withId(id: String): SceneSource = copy(id = id)
         override fun withTransform(transform: SourceTransform): SceneSource = copy(transform = transform)
@@ -403,7 +403,7 @@ data class Scene(
      * A second layout of the same layers for screens of the other orientation, or null for a scene
      * with one canvas. Its canvas is this one turned sideways — see [alternateScene].
      */
-    val alternate: SceneAlternateLayout? = null
+    val alternate: SceneAlternateLayout? = null,
 )
 
 /**
@@ -415,7 +415,7 @@ data class Scene(
  */
 @Serializable
 data class SceneAlternateLayout(
-    val transforms: Map<String, SourceTransform> = emptyMap()
+    val transforms: Map<String, SourceTransform> = emptyMap(),
 )
 
 /** True when the canvas is wider than it is tall. A square counts as landscape. */

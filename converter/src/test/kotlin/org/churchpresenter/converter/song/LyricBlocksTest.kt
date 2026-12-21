@@ -160,7 +160,7 @@ class LyricBlocksTest {
 
             Chorus
             Praise the Lord
-            """.trimIndent()
+            """.trimIndent(),
         )
         assertEquals(listOf("Verse 1", "Chorus"), sections.map { it.label })
         assertEquals(listOf("Amazing grace how sweet the sound"), sections.first().lines)

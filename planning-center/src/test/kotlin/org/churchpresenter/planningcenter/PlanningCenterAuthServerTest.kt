@@ -31,10 +31,14 @@ class PlanningCenterAuthServerTest {
     /** True once something is actually accepting connections on 127.0.0.1:port. Used only to wait
      *  for a server to come *up*, where "a connection is accepted" is the signal we want. */
     private fun isListening(): Boolean =
-        runCatching { Socket().apply { connect(
-            InetSocketAddress("127.0.0.1", Constants.PLANNING_CENTER_OAUTH_PORT),
-            200,
-        ) }.close() }.isSuccess
+        runCatching {
+            Socket().apply {
+                connect(
+                    InetSocketAddress("127.0.0.1", Constants.PLANNING_CENTER_OAUTH_PORT),
+                    200,
+                )
+            }.close()
+        }.isSuccess
 
     /**
      * Waits until the fixed port can actually be **bound**, and fails the test if it never can.
@@ -72,7 +76,7 @@ class PlanningCenterAuthServerTest {
         }
         throw AssertionError(
             "port ${Constants.PLANNING_CENTER_OAUTH_PORT} never became bindable within 10s; " +
-                "last bind failure: ${lastFailure?.message}"
+                "last bind failure: ${lastFailure?.message}",
         )
     }
 

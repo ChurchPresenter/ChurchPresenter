@@ -14,14 +14,14 @@ import androidx.compose.ui.test.isEditable
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
-import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.v2.runComposeUiTest
+import org.churchpresenter.bibletab.catalog.BibleCatalogViewModel.LanguageOption
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
-import org.churchpresenter.bibletab.catalog.BibleCatalogViewModel.LanguageOption
 
 /** The download browser's searchable language field: filtering, picking and clearing. */
 class SearchableDropdownFieldTest {
@@ -40,7 +40,10 @@ class SearchableDropdownFieldTest {
                 SearchableDropdownField(
                     value = value,
                     options = options,
-                    onValueChange = { value = it; committed = it },
+                    onValueChange = {
+                        value = it
+                        committed = it
+                    },
                 )
             }
         }
@@ -48,7 +51,10 @@ class SearchableDropdownFieldTest {
         return { committed }
     }
 
-    private fun ComposeUiTest.open() = onNode(isEditable()).also { it.performClick(); waitForIdle() }
+    private fun ComposeUiTest.open() = onNode(isEditable()).also {
+        it.performClick()
+        waitForIdle()
+    }
 
     /**
      * A row in the menu.

@@ -72,7 +72,7 @@ internal fun Modifier.verseRowGestures(
         }
     } else {
         Modifier
-    }
+    },
 ).pointerInput(Unit) {
     val dragPx = VerseDragDistance.toPx()
     var lastClickTime = 0L

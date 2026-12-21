@@ -4,9 +4,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import org.churchpresenter.bible.Bible
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.font_preview_sample
-import org.churchpresenter.bible.Bible
 import org.jetbrains.compose.resources.stringResource
 
 /** The verse every translation has, and the one nobody has to read to recognise. */

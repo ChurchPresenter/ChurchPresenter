@@ -1,16 +1,15 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.full_screen
 import org.churchpresenter.strings.generated.resources.display_lower_third
 import org.churchpresenter.strings.generated.resources.display_stage_monitor
-import org.churchpresenter.settings.utils.Constants
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.strings.generated.resources.full_screen
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * Small shared pieces of the Profiles tab's editor: the display mode's name and the section caption.
@@ -33,9 +32,7 @@ internal fun displayModeLabel(mode: String): String = when (shownDisplayMode(mod
 internal fun CustomizeCaption(label: String) {
     Text(
         text = label.uppercase(),
-        style = AppTheme.typography.captionSmall,
-        fontWeight = FontWeight.Bold,
-        fontSize = AppTheme.typography.overline.fontSize,
+        style = AppTheme.typography.overlineBold,
         letterSpacing = CAPTION_TRACKING,
         color = AppTheme.colors.tertiary,
     )

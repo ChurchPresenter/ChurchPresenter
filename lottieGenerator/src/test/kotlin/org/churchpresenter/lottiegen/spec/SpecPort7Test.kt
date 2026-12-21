@@ -69,8 +69,8 @@ class SpecPort7Test {
                             logoW = if (logo) 120 else 0,
                             logoH = if (logo) 80 else 0,
                             bgEnabled = bg,
-                            borderThickness = 4f
-                        )
+                            borderThickness = 4f,
+                        ),
                     )
                 }
             }
@@ -93,8 +93,9 @@ class SpecPort7Test {
             val actualLayers = actual["layers"]!!.jsonArray.map { it.jsonObject }
 
             assertEquals(
-                expectedLayers.map { it.name() }, actualLayers.map { it.name() },
-                "layer names/order [$label]"
+                expectedLayers.map { it.name() },
+                actualLayers.map { it.name() },
+                "layer names/order [$label]",
             )
 
             val inFrames = (cfg.animDuration * 60).roundToInt()
@@ -122,7 +123,7 @@ class SpecPort7Test {
                 ) {
                     assertTrue(
                         act["t"]!!.jsonObject["a"]!!.jsonArray.isNotEmpty(),
-                        "text animators present $layerLabel"
+                        "text animators present $layerLabel",
                     )
                 }
             }

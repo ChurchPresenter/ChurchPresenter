@@ -3,11 +3,11 @@ package org.churchpresenter.canvas
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import java.io.File
 import org.churchpresenter.diagnostics.Log
-import org.churchpresenter.sharedui.utils.FfmpegBinary
 import org.churchpresenter.sharedui.utils.CommandRunner
+import org.churchpresenter.sharedui.utils.FfmpegBinary
 import org.churchpresenter.sharedui.utils.readCommandOutput
+import java.io.File
 
 /**
  * One camera or capture device this machine can open.
@@ -21,7 +21,7 @@ data class CameraDevice(
     val path: String,
     val displayName: String,
     val isDeckLink: Boolean = false,
-    val deckLinkIndex: Int = -1
+    val deckLinkIndex: Int = -1,
 )
 
 internal fun listCameraDevicesWithDeckLink(deckLinkDeviceFormat: String = "DeckLink: %1\$s"): List<CameraDevice> =
@@ -37,13 +37,15 @@ internal fun listCameraDevicesWithDeckLinkListing(
         // An output-only card has no input to open, so it is never offered as a camera.
         val deckLinkDevices = DeckLinkManager.listDevices().filter { DeckLinkManager.hasInput(it.index) }
         for (device in deckLinkDevices) {
-            devices.add(CameraDevice(
-                name = device.name,
-                path = "decklink://${device.index}",
-                displayName = deckLinkDeviceFormat.format(device.name),
-                isDeckLink = true,
-                deckLinkIndex = device.index
-            ))
+            devices.add(
+                CameraDevice(
+                    name = device.name,
+                    path = "decklink://${device.index}",
+                    displayName = deckLinkDeviceFormat.format(device.name),
+                    isDeckLink = true,
+                    deckLinkIndex = device.index,
+                ),
+            )
         }
     }
 
@@ -76,7 +78,7 @@ private fun listCameraDevices(): CameraListing {
         facts = listing.facts.copy(
             ffmpegAvailable = isFfmpegAvailable(),
             enumeratedAtMs = System.currentTimeMillis(),
-        )
+        ),
     )
 }
 
@@ -127,7 +129,7 @@ internal fun List<CameraDevice>.asListing(enumerator: CameraEnumerator): CameraL
 
 internal fun listLinuxCameras(
     devDir: File = File("/dev"),
-    v4l2ClassDir: File = File("/sys/class/video4linux")
+    v4l2ClassDir: File = File("/sys/class/video4linux"),
 ): List<CameraDevice> {
     return try {
         devDir.listFiles { f -> f.name.startsWith("video") }
@@ -140,7 +142,7 @@ internal fun listLinuxCameras(
                 CameraDevice(
                     name = name,
                     path = "v4l2://${file.absolutePath}",
-                    displayName = "$name (${file.name})"
+                    displayName = "$name (${file.name})",
                 )
             } ?: emptyList()
     } catch (_: Exception) { emptyList() }

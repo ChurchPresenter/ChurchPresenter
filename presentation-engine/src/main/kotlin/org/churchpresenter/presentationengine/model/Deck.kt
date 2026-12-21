@@ -1,9 +1,9 @@
 package org.churchpresenter.presentationengine.model
 
-import org.churchpresenter.presentationengine.keynote.KeynoteScene
-import java.io.File
 import org.churchpresenter.presentationengine.DeckRasterizer
 import org.churchpresenter.presentationengine.PresentationLoader
+import org.churchpresenter.presentationengine.keynote.KeynoteScene
+import java.io.File
 
 /** Source format of a loaded presentation. */
 enum class DeckFormat { PDF, PPTX, PPT, KEYNOTE }
@@ -38,7 +38,7 @@ class Deck internal constructor(
     val slides: List<Slide>,
     /** Non-fatal problems encountered while parsing (for diagnostics/breadcrumbs). */
     val warnings: List<String> = emptyList(),
-    internal val source: DeckSource
+    internal val source: DeckSource,
 ) {
     val slideCount: Int get() = slides.size
 }
@@ -53,7 +53,7 @@ data class Slide(
     val transition: SlideTransitionSpec?,
     val layers: List<LayerSpec>,
     val timeline: Timeline?,
-    val fidelity: Fidelity
+    val fidelity: Fidelity,
 )
 
 /**
@@ -71,7 +71,7 @@ sealed class LayerSpec {
         override val id: String,
         override val zIndex: Int,
         override val boundsPt: RectPt,
-        override val initiallyVisible: Boolean = true
+        override val initiallyVisible: Boolean = true,
     ) : LayerSpec()
 
     /** The slide background plus a run of consecutive never-animated shapes flattened together. */
@@ -81,7 +81,7 @@ sealed class LayerSpec {
         override val boundsPt: RectPt,
         /** Indexes into the source slide's shape list rendered into this band (empty = background only). */
         val shapeIndexes: List<Int>,
-        override val initiallyVisible: Boolean = true
+        override val initiallyVisible: Boolean = true,
     ) : LayerSpec()
 
     /** A single animated shape (or a whole group when no descendant is individually targeted). */
@@ -91,7 +91,7 @@ sealed class LayerSpec {
         override val boundsPt: RectPt,
         /** Index into the source slide's shape list. */
         val shapeIndex: Int,
-        override val initiallyVisible: Boolean
+        override val initiallyVisible: Boolean,
     ) : LayerSpec()
 
     /** One paragraph of a text shape, for by-paragraph builds. */
@@ -101,7 +101,7 @@ sealed class LayerSpec {
         override val boundsPt: RectPt,
         val shapeIndex: Int,
         val paragraphIndex: Int,
-        override val initiallyVisible: Boolean
+        override val initiallyVisible: Boolean,
     ) : LayerSpec()
 
     /** An embedded audio/video placeholder — rendered as a poster frame by the engine. */
@@ -115,7 +115,7 @@ sealed class LayerSpec {
         val contentRectPt: RectPt,
         /** Path of the extracted media file, when extraction succeeded. */
         val mediaFile: File?,
-        override val initiallyVisible: Boolean = true
+        override val initiallyVisible: Boolean = true,
     ) : LayerSpec()
 }
 
@@ -128,7 +128,7 @@ data class SlideTransitionSpec(
     val durationMs: Long,
     val direction: Direction? = null,
     /** Auto-advance delay from the source file (`advTm`), or null when click-advanced. */
-    val advanceAfterMs: Long? = null
+    val advanceAfterMs: Long? = null,
 )
 
 enum class TransitionType { NONE, FADE, PUSH, WIPE, SPLIT, COVER }
@@ -150,7 +150,7 @@ internal sealed interface DeckSource {
     data class KeynoteStatic(
         val file: File,
         val strategy: KeynoteStaticStrategy,
-        val orderedThumbnailEntries: List<String> = emptyList()
+        val orderedThumbnailEntries: List<String> = emptyList(),
     ) : DeckSource
 
     /**
@@ -160,7 +160,7 @@ internal sealed interface DeckSource {
      */
     class KeynoteNative(
         val scene: KeynoteScene,
-        val staticFallback: KeynoteStatic?
+        val staticFallback: KeynoteStatic?,
     ) : DeckSource
 }
 

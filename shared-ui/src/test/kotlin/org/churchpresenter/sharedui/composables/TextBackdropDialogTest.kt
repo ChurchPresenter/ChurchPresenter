@@ -61,7 +61,10 @@ class TextBackdropDialogTest {
                 var state by remember { mutableStateOf(current) }
                 TextBackdropDialog(
                     backdrop = state,
-                    onChange = { state = it; current = it },
+                    onChange = {
+                        state = it
+                        current = it
+                    },
                     onDismiss = { dismissals++ },
                 )
             }
@@ -288,7 +291,7 @@ class TextBackdropDialogTest {
 
     @Test
     fun `the equal-width toggle turns sharing back off`() = dialog(
-        tuned("fill").copy(lineBackgroundUniformWidth = true)
+        tuned("fill").copy(lineBackgroundUniformWidth = true),
     ) { get, _ ->
         onNodeWithTag(BACKDROP_UNIFORM_WIDTH_TAG).performClick()
 

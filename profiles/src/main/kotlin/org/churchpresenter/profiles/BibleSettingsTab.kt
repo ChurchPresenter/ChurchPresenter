@@ -1,12 +1,5 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.hosanna.composables.button.IconButton
-import androidx.compose.ui.graphics.painter.Painter
-import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,57 +14,61 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.sharedui.guide.guideTarget
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.add_bible_translation
-import org.churchpresenter.strings.generated.resources.bible_cross_references_enable
-import org.churchpresenter.strings.generated.resources.bible_left_off_show
-import org.churchpresenter.strings.generated.resources.bible_list_show
-import org.churchpresenter.strings.generated.resources.bible_search_show_match_only
-import org.churchpresenter.strings.generated.resources.bible_search_in_enable
-import org.churchpresenter.strings.generated.resources.bible_verse_auto_scroll
-import org.churchpresenter.strings.generated.resources.bible_abbreviation_short
-import org.churchpresenter.strings.generated.resources.bible_custom_name
-import org.churchpresenter.strings.generated.resources.bible_italic_brackets
-import org.churchpresenter.strings.generated.resources.bible_miscellaneous
-import org.churchpresenter.strings.generated.resources.bible_split_browse_mode
-import org.churchpresenter.strings.generated.resources.bible_translation
-import org.churchpresenter.strings.generated.resources.bible_translations
-import org.churchpresenter.strings.generated.resources.book_names_hint
+import org.churchpresenter.bible.defaultTranslationAbbreviation
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_arrow_down
 import org.churchpresenter.icons.generated.resources.ic_arrow_up
 import org.churchpresenter.icons.generated.resources.ic_delete
-import org.churchpresenter.strings.generated.resources.move_translation_down
-import org.churchpresenter.strings.generated.resources.move_translation_up
-import org.churchpresenter.strings.generated.resources.none
-import org.churchpresenter.strings.generated.resources.remove
-import org.churchpresenter.strings.generated.resources.scanning_directory
-import org.churchpresenter.sharedui.composables.DropdownSettingsField
-import org.churchpresenter.sharedui.composables.LabeledCheckbox
-import org.churchpresenter.sharedui.composables.SettingsScrollbar
-import org.churchpresenter.sharedui.composables.SettingsScrollbarGutter
-import org.churchpresenter.sharedui.composables.SettingsSection
-import org.churchpresenter.sharedui.composables.rememberDropdownWidthFor
-import org.churchpresenter.bible.defaultTranslationAbbreviation
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleTranslationSettings
 import org.churchpresenter.settings.moveBibleTranslation
 import org.churchpresenter.settings.removeBibleTranslation
 import org.churchpresenter.settings.replaceBibleTranslation
 import org.churchpresenter.settings.utils.Constants
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.sharedui.composables.DropdownSettingsField
+import org.churchpresenter.sharedui.composables.LabeledCheckbox
 import org.churchpresenter.sharedui.composables.ScanningRow
+import org.churchpresenter.sharedui.composables.SettingsScrollbar
+import org.churchpresenter.sharedui.composables.SettingsScrollbarGutter
+import org.churchpresenter.sharedui.composables.SettingsSection
+import org.churchpresenter.sharedui.composables.rememberDropdownWidthFor
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.add_bible_translation
+import org.churchpresenter.strings.generated.resources.bible_abbreviation_short
+import org.churchpresenter.strings.generated.resources.bible_cross_references_enable
+import org.churchpresenter.strings.generated.resources.bible_custom_name
+import org.churchpresenter.strings.generated.resources.bible_italic_brackets
+import org.churchpresenter.strings.generated.resources.bible_left_off_show
+import org.churchpresenter.strings.generated.resources.bible_list_show
+import org.churchpresenter.strings.generated.resources.bible_miscellaneous
+import org.churchpresenter.strings.generated.resources.bible_search_in_enable
+import org.churchpresenter.strings.generated.resources.bible_search_show_match_only
+import org.churchpresenter.strings.generated.resources.bible_split_browse_mode
+import org.churchpresenter.strings.generated.resources.bible_translation
+import org.churchpresenter.strings.generated.resources.bible_translations
+import org.churchpresenter.strings.generated.resources.bible_verse_auto_scroll
+import org.churchpresenter.strings.generated.resources.book_names_hint
+import org.churchpresenter.strings.generated.resources.move_translation_down
+import org.churchpresenter.strings.generated.resources.move_translation_up
+import org.churchpresenter.strings.generated.resources.none
+import org.churchpresenter.strings.generated.resources.remove
+import org.churchpresenter.strings.generated.resources.scanning_directory
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
@@ -79,6 +76,9 @@ import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /** [RowIconButton]'s size, which the picker's width leaves room for. */
 private val REORDER_BUTTON_SIZE = 34.dp
@@ -171,7 +171,7 @@ private fun TranslationsSection(
         headerTrailing = {
             Text(
                 text = translations.size.toString(),
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier.padding(end = spacing10),
             )
@@ -262,60 +262,63 @@ private fun TranslationRow(
         }
         .map { fileName -> bibleFileDisplayNames[fileName] ?: fileName }
     Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(ROW_GAP)) {
-        DropdownSettingsField(
-            width = pickerWidth,
-            label = stringResource(Res.string.bible_translation, index + 1),
-            value = bibleFileDisplayNames[translation.fileName] ?: translation.fileName,
-            options = slotOptions,
-            onValueChange = { displayName ->
-                val fileName = if (displayName == noneStr) "" else
-                    bibleFileDisplayNames.entries.find { it.value == displayName }?.key ?: displayName
-                onSettingsChange { app ->
-                    // Setting a slot to None takes a translation out of the stack, so it has to
-                    // carry the output selections with it exactly as the delete button does.
-                    // Swapping which bible a slot holds does not: the positions are unchanged.
-                    if (fileName.isEmpty()) {
-                        app.removeBibleTranslation(index)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(ROW_GAP)) {
+            DropdownSettingsField(
+                width = pickerWidth,
+                label = stringResource(Res.string.bible_translation, index + 1),
+                value = bibleFileDisplayNames[translation.fileName] ?: translation.fileName,
+                options = slotOptions,
+                onValueChange = { displayName ->
+                    val fileName = if (displayName == noneStr) {
+                        ""
                     } else {
-                        app.replaceBibleTranslation(index, fileName)
+                        bibleFileDisplayNames.entries.find { it.value == displayName }?.key ?: displayName
                     }
-                }
-            },
-        )
-        // Every row shows both arrows, the end ones disabled, so the buttons form one straight
-        // column; a single translation has nothing to move and shows neither.
-        if (translations.size > 1) {
-            RowIconButton(
-                onClick = { onSettingsChange { app -> app.moveBibleTranslation(index, -1) } },
-                text = stringResource(Res.string.move_translation_up),
-                icon = painterResource(IconRes.drawable.ic_arrow_up),
-                intent = ButtonIntent.Subtle,
-                enabled = index > 0,
+                    onSettingsChange { app ->
+                        // Setting a slot to None takes a translation out of the stack, so it has to
+                        // carry the output selections with it exactly as the delete button does.
+                        // Swapping which bible a slot holds does not: the positions are unchanged.
+                        if (fileName.isEmpty()) {
+                            app.removeBibleTranslation(index)
+                        } else {
+                            app.replaceBibleTranslation(index, fileName)
+                        }
+                    }
+                },
             )
+            // Every row shows both arrows, the end ones disabled, so the buttons form one straight
+            // column; a single translation has nothing to move and shows neither.
+            if (translations.size > 1) {
+                RowIconButton(
+                    onClick = { onSettingsChange { app -> app.moveBibleTranslation(index, -1) } },
+                    text = stringResource(Res.string.move_translation_up),
+                    icon = painterResource(IconRes.drawable.ic_arrow_up),
+                    intent = ButtonIntent.Subtle,
+                    enabled = index > 0,
+                )
+                RowIconButton(
+                    onClick = { onSettingsChange { app -> app.moveBibleTranslation(index, 1) } },
+                    text = stringResource(Res.string.move_translation_down),
+                    icon = painterResource(IconRes.drawable.ic_arrow_down),
+                    intent = ButtonIntent.Subtle,
+                    enabled = index < translations.lastIndex,
+                )
+            }
             RowIconButton(
-                onClick = { onSettingsChange { app -> app.moveBibleTranslation(index, 1) } },
-                text = stringResource(Res.string.move_translation_down),
-                icon = painterResource(IconRes.drawable.ic_arrow_down),
-                intent = ButtonIntent.Subtle,
-                enabled = index < translations.lastIndex,
+                onClick = { onSettingsChange { app -> app.removeBibleTranslation(index) } },
+                text = stringResource(Res.string.remove),
+                icon = painterResource(IconRes.drawable.ic_delete),
+                intent = ButtonIntent.Critical,
             )
+            if (damagedCount > 0) DamagedVersesMark(damagedCount)
         }
-        RowIconButton(
-            onClick = { onSettingsChange { app -> app.removeBibleTranslation(index) } },
-            text = stringResource(Res.string.remove),
-            icon = painterResource(IconRes.drawable.ic_delete),
-            intent = ButtonIntent.Critical,
+        TranslationIdentityRow(
+            index = index,
+            translation = translation,
+            moduleTitle = moduleTitle,
+            storageDirectory = storageDirectory,
+            onSettingsChange = onSettingsChange,
         )
-        if (damagedCount > 0) DamagedVersesMark(damagedCount)
-    }
-    TranslationIdentityRow(
-        index = index,
-        translation = translation,
-        moduleTitle = moduleTitle,
-        storageDirectory = storageDirectory,
-        onSettingsChange = onSettingsChange,
-    )
     }
 }
 

@@ -2,12 +2,12 @@
 
 package org.churchpresenter.bibletab.catalog
 
-import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.hasTextExactly
 import androidx.compose.ui.test.isEditable
@@ -164,7 +164,9 @@ class BibleCatalogBrowserContentTest {
         block: ComposeUiTest.(selectSecondTab: ComposeUiTest.() -> Unit) -> Unit,
     ) {
         fun vm(outcome: BibleCatalogOutcome) = BibleCatalogViewModel(
-            FakeSource(outcome, writesInstalledFile = true), dir.absolutePath, dispatcher = Dispatchers.Unconfined
+            FakeSource(outcome, writesInstalledFile = true),
+            dir.absolutePath,
+            dispatcher = Dispatchers.Unconfined,
         ).also { created.add(it) }
 
         val models = listOf(vm(firstTab), vm(secondTab))
@@ -196,7 +198,7 @@ class BibleCatalogBrowserContentTest {
         twoTabDialog(
             firstTab = BibleCatalogOutcome.Success(listOf(module(identifier = "ACV", fileStem = "ENG_ACV"))),
             secondTab = BibleCatalogOutcome.Success(
-                listOf(module(identifier = "SYN", displayName = "Synodal", language = "RUS", fileStem = "RUS_SYN"))
+                listOf(module(identifier = "SYN", displayName = "Synodal", language = "RUS", fileStem = "RUS_SYN")),
             ),
         ) { selectSecondTab ->
             onNodeWithText("0 installed").assertExists()
@@ -244,9 +246,9 @@ class BibleCatalogBrowserContentTest {
     @Test
     fun `a network error shows its own message and a retry button`() =
         dialog(catalogOutcome = BibleCatalogOutcome.NetworkError) { _, _ ->
-        onNodeWithText("Couldn't reach the Bible archive — check your connection").assertExists()
-        onNodeWithText("Retry").assertExists()
-    }
+            onNodeWithText("Couldn't reach the Bible archive — check your connection").assertExists()
+            onNodeWithText("Retry").assertExists()
+        }
 
     @Test
     fun `a listed module shows its name and a Download button`() = dialog(
@@ -258,10 +260,12 @@ class BibleCatalogBrowserContentTest {
 
     @Test
     fun `searching filters the module list by name`() = dialog(
-        catalogOutcome = BibleCatalogOutcome.Success(listOf(
-            module(),
-            module(identifier = "KJV", displayName = "King James Version", fileStem = "ENG_KJV"),
-        )),
+        catalogOutcome = BibleCatalogOutcome.Success(
+            listOf(
+                module(),
+                module(identifier = "KJV", displayName = "King James Version", fileStem = "ENG_KJV"),
+            ),
+        ),
     ) { _, _ ->
         onAllNodes(hasSetTextAction()).onLast().performTextInput("King James")
         waitForIdle()
@@ -341,13 +345,15 @@ class BibleCatalogBrowserContentTest {
             )
         val zefania = FakeSource(
             catalogOutcome = BibleCatalogOutcome.Success(
-                listOf(module(
-                    identifier = "ZEF",
-                    displayName = "Zefania Sample",
-                    fileStem = "ENG_ZEF",
-                    sourceId = BibleSourceId.ZEFANIA,
-                ))
-            )
+                listOf(
+                    module(
+                        identifier = "ZEF",
+                        displayName = "Zefania Sample",
+                        fileStem = "ENG_ZEF",
+                        sourceId = BibleSourceId.ZEFANIA,
+                    ),
+                ),
+            ),
         )
         val vm1 = BibleCatalogViewModel(
             ebible,
@@ -410,8 +416,8 @@ class BibleCatalogBrowserContentTest {
     @Test
     fun `a rate-limited catalogue shows its own message`() =
         dialog(catalogOutcome = BibleCatalogOutcome.RateLimited(null)) { _, _ ->
-        onNodeWithText("GitHub is limiting requests right now. Please try again in a few minutes.").assertExists()
-    }
+            onNodeWithText("GitHub is limiting requests right now. Please try again in a few minutes.").assertExists()
+        }
 
     @Test
     fun `a stale catalogue shows the offline notice`() = dialog(
@@ -422,10 +428,14 @@ class BibleCatalogBrowserContentTest {
 
     @Test
     fun `a module with copyright and file size shows both in the list`() = dialog(
-        catalogOutcome = BibleCatalogOutcome.Success(listOf(module(
-            copyright = "Public Domain",
-            sizeBytes = 2L * 1024 * 1024,
-        ))),
+        catalogOutcome = BibleCatalogOutcome.Success(
+            listOf(
+                module(
+                    copyright = "Public Domain",
+                    sizeBytes = 2L * 1024 * 1024,
+                ),
+            ),
+        ),
     ) { _, _ ->
         onNodeWithText("Public Domain").assertExists()
         onNodeWithText("2.0 MB", substring = true).assertExists()
@@ -434,14 +444,20 @@ class BibleCatalogBrowserContentTest {
     private val twoLanguages = BibleCatalogOutcome.Success(
         listOf(
             module(
-                identifier = "ACV", displayName = "A Conservative Version",
-                language = "ENG", languageName = "English", fileStem = "ENG_ACV"
+                identifier = "ACV",
+                displayName = "A Conservative Version",
+                language = "ENG",
+                languageName = "English",
+                fileStem = "ENG_ACV",
             ),
             module(
-                identifier = "RVA", displayName = "Reina Valera",
-                language = "SPA", languageName = "Spanish", fileStem = "SPA_RVA"
+                identifier = "RVA",
+                displayName = "Reina Valera",
+                language = "SPA",
+                languageName = "Spanish",
+                fileStem = "SPA_RVA",
             ),
-        )
+        ),
     )
 
     @Test
@@ -493,13 +509,13 @@ class BibleCatalogBrowserContentTest {
     @Test
     fun `the language dropdown lists every language until something is typed`() =
         dialog(catalogOutcome = twoLanguages) { _, _ ->
-        openLanguageMenu()
+            openLanguageMenu()
 
-        // Focus clears the field, so the menu opens on the whole list rather than on the one row
-        // the current pick happens to match.
-        onNode(hasTextExactly("English · ENG (1)") and hasClickAction()).assertExists()
-        onNode(hasTextExactly("Spanish · SPA (1)") and hasClickAction()).assertExists()
-    }
+            // Focus clears the field, so the menu opens on the whole list rather than on the one row
+            // the current pick happens to match.
+            onNode(hasTextExactly("English · ENG (1)") and hasClickAction()).assertExists()
+            onNode(hasTextExactly("Spanish · SPA (1)") and hasClickAction()).assertExists()
+        }
 
     @Test
     fun `typing the English name narrows the language dropdown`() = dialog(catalogOutcome = twoLanguages) { _, _ ->
@@ -513,12 +529,12 @@ class BibleCatalogBrowserContentTest {
     @Test
     fun `typing the language code narrows the dropdown just as the name does`() =
         dialog(catalogOutcome = twoLanguages) { _, _ ->
-        openLanguageMenu().performTextInput("spa")
-        waitForIdle()
+            openLanguageMenu().performTextInput("spa")
+            waitForIdle()
 
-        onNode(hasTextExactly("Spanish · SPA (1)") and hasClickAction()).assertExists()
-        onNode(hasTextExactly("English · ENG (1)") and hasClickAction()).assertDoesNotExist()
-    }
+            onNode(hasTextExactly("Spanish · SPA (1)") and hasClickAction()).assertExists()
+            onNode(hasTextExactly("English · ENG (1)") and hasClickAction()).assertDoesNotExist()
+        }
 
     @Test
     fun `typing into the language field replaces the current pick rather than editing it`() = dialog(
@@ -541,10 +557,14 @@ class BibleCatalogBrowserContentTest {
         catalogOutcome = BibleCatalogOutcome.Success(
             listOf(
                 module(
-                    identifier = "SYN", displayName = "Synodal", language = "RUS",
-                    languageName = "Russian", languageNativeName = "русский", fileStem = "RUS_SYN"
-                )
-            )
+                    identifier = "SYN",
+                    displayName = "Synodal",
+                    language = "RUS",
+                    languageName = "Russian",
+                    languageNativeName = "русский",
+                    fileStem = "RUS_SYN",
+                ),
+            ),
         ),
     ) { _, _ ->
         openLanguageMenu()
@@ -557,11 +577,15 @@ class BibleCatalogBrowserContentTest {
         catalogOutcome = BibleCatalogOutcome.Success(
             listOf(
                 module(
-                    identifier = "ZAM", displayName = "Zamenhof", language = "EPO",
+                    identifier = "ZAM",
+                    displayName = "Zamenhof",
+                    language = "EPO",
                     // Differing only in case still counts as the same name.
-                    languageName = "Esperanto", languageNativeName = "esperanto", fileStem = "EPO_ZAM"
-                )
-            )
+                    languageName = "Esperanto",
+                    languageNativeName = "esperanto",
+                    fileStem = "EPO_ZAM",
+                ),
+            ),
         ),
     ) { _, _ ->
         openLanguageMenu()
@@ -574,14 +598,21 @@ class BibleCatalogBrowserContentTest {
         catalogOutcome = BibleCatalogOutcome.Success(
             listOf(
                 module(
-                    identifier = "ACV", displayName = "A Conservative Version", language = "ENG",
-                    languageName = "English", fileStem = "ENG_ACV"
+                    identifier = "ACV",
+                    displayName = "A Conservative Version",
+                    language = "ENG",
+                    languageName = "English",
+                    fileStem = "ENG_ACV",
                 ),
                 module(
-                    identifier = "SYN", displayName = "Synodal", language = "RUS",
-                    languageName = "Russian", languageNativeName = "русский", fileStem = "RUS_SYN"
+                    identifier = "SYN",
+                    displayName = "Synodal",
+                    language = "RUS",
+                    languageName = "Russian",
+                    languageNativeName = "русский",
+                    fileStem = "RUS_SYN",
                 ),
-            )
+            ),
         ),
     ) { _, _ ->
         openLanguageMenu().performTextInput("рус")
@@ -594,13 +625,15 @@ class BibleCatalogBrowserContentTest {
     @Test
     fun `a language with no published name falls back to its bare code`() = dialog(
         catalogOutcome = BibleCatalogOutcome.Success(
-            listOf(module(
-                identifier = "CSP",
-                displayName = "Cesky",
-                language = "CZE",
-                languageName = "",
-                fileStem = "CZE_CSP",
-            ))
+            listOf(
+                module(
+                    identifier = "CSP",
+                    displayName = "Cesky",
+                    language = "CZE",
+                    languageName = "",
+                    fileStem = "CZE_CSP",
+                ),
+            ),
         ),
     ) { _, _ ->
         onNodeWithText("All languages").performClick()
@@ -619,7 +652,7 @@ class BibleCatalogBrowserContentTest {
         // appears twice: once in the list row, once in the dialog's metadata field.
         onAllNodes(hasText("Public Domain")).assertCountEquals(2)
         onNodeWithText(
-            "eBible.org lists this translation as redistributable and publishes the copyright shown above."
+            "eBible.org lists this translation as redistributable and publishes the copyright shown above.",
         ).assertExists()
     }
 
@@ -634,7 +667,7 @@ class BibleCatalogBrowserContentTest {
     @Test
     fun `the licence dialog explains that the Holy Bible XML archive has not checked its copyrights`() = dialog(
         catalogOutcome = BibleCatalogOutcome.Success(
-            listOf(module(sourceId = BibleSourceId.BEBLIA, copyright = "Public Domain"))
+            listOf(module(sourceId = BibleSourceId.BEBLIA, copyright = "Public Domain")),
         ),
     ) { _, _ ->
         onNodeWithText("Download").performClick()
@@ -650,7 +683,7 @@ class BibleCatalogBrowserContentTest {
         // Mizo: real verse text, but no book-name table in the app, and the archive's files name
         // books by number alone.
         catalogOutcome = BibleCatalogOutcome.Success(
-            listOf(module(sourceId = BibleSourceId.BEBLIA, language = "LUS", languageName = "Lushai"))
+            listOf(module(sourceId = BibleSourceId.BEBLIA, language = "LUS", languageName = "Lushai")),
         ),
     ) { _, _ ->
         onNodeWithText("Download").performClick()
@@ -660,7 +693,7 @@ class BibleCatalogBrowserContentTest {
     @Test
     fun `a translation in a language the app has book names for gets no such warning`() = dialog(
         catalogOutcome = BibleCatalogOutcome.Success(
-            listOf(module(sourceId = BibleSourceId.BEBLIA, language = "ENG"))
+            listOf(module(sourceId = BibleSourceId.BEBLIA, language = "ENG")),
         ),
     ) { _, _ ->
         onNodeWithText("Download").performClick()
@@ -670,7 +703,7 @@ class BibleCatalogBrowserContentTest {
     @Test
     fun `the warning is only about that archive, not about every source`() = dialog(
         catalogOutcome = BibleCatalogOutcome.Success(
-            listOf(module(sourceId = BibleSourceId.ZEFANIA, language = "LUS"))
+            listOf(module(sourceId = BibleSourceId.ZEFANIA, language = "LUS")),
         ),
     ) { _, _ ->
         onNodeWithText("Download").performClick()
@@ -680,7 +713,9 @@ class BibleCatalogBrowserContentTest {
     @Test
     fun `a third archive gets its own tab, listing its own translations`() {
         fun vm(outcome: BibleCatalogOutcome) = BibleCatalogViewModel(
-            FakeSource(outcome, writesInstalledFile = true), dir.absolutePath, dispatcher = Dispatchers.Unconfined
+            FakeSource(outcome, writesInstalledFile = true),
+            dir.absolutePath,
+            dispatcher = Dispatchers.Unconfined,
         ).also { created.add(it) }
 
         val models = listOf(

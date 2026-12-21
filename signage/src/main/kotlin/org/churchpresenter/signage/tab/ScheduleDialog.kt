@@ -1,15 +1,16 @@
 package org.churchpresenter.signage.tab
 
-import org.churchpresenter.hosanna.composables.chip.FilterChip
-import org.churchpresenter.hosanna.composables.field.DropdownTrigger
-import org.churchpresenter.hosanna.composables.field.MenuItem
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.hosanna.composables.field.Menu
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -17,18 +18,37 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
-import org.churchpresenter.hosanna.composables.surface.AlertDialog
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.hosanna.composables.field.DropdownTrigger
+import org.churchpresenter.hosanna.composables.field.Menu
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.sharedui.composables.TooltipIconButton
 import org.churchpresenter.sharedui.composables.bibleListCard
 import org.churchpresenter.signage.core.BlockAction
@@ -40,43 +60,15 @@ import org.churchpresenter.strings.generated.resources.save
 import org.churchpresenter.strings.generated.resources.signage_schedule_add
 import org.churchpresenter.strings.generated.resources.signage_schedule_from
 import org.churchpresenter.strings.generated.resources.signage_schedule_hint
+import org.churchpresenter.strings.generated.resources.signage_schedule_next_day
+import org.churchpresenter.strings.generated.resources.signage_schedule_outside
 import org.churchpresenter.strings.generated.resources.signage_schedule_remove
 import org.churchpresenter.strings.generated.resources.signage_schedule_service
 import org.churchpresenter.strings.generated.resources.signage_schedule_shows
 import org.churchpresenter.strings.generated.resources.signage_schedule_title
 import org.churchpresenter.strings.generated.resources.signage_schedule_to
 import org.churchpresenter.strings.generated.resources.signage_schedule_tv_off
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.height
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
-import java.time.LocalTime
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
-import org.churchpresenter.strings.generated.resources.signage_schedule_next_day
-import org.churchpresenter.strings.generated.resources.signage_schedule_outside
 import org.churchpresenter.strings.generated.resources.signage_schedule_week
-import org.jetbrains.compose.resources.stringResource
-import java.time.format.TextStyle
-import java.util.Locale
-import java.util.UUID
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
@@ -84,6 +76,13 @@ import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
+import org.jetbrains.compose.resources.stringResource
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import java.time.format.TextStyle
+import java.util.Locale
+import java.util.UUID
 
 /** One time of a schedule as it is being edited: the times as typed, checked when it is saved. */
 private data class Draft(
@@ -243,8 +242,7 @@ private fun TimeBlock(
             if (draft.block()?.crossesMidnight == true) {
                 Text(
                     stringResource(Res.string.signage_schedule_next_day),
-                    fontSize = AppTheme.typography.captionSmall.fontSize,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.captionSmallBold,
                     color = AppTheme.colors.onSurfaceVariant,
                     maxLines = 1,
                     modifier = Modifier.padding(bottom = spacing10)
@@ -290,28 +288,27 @@ private fun ShowsPicker(
                 Spacer(Modifier.width(7.dp))
                 Text(
                     shows,
-                    style = AppTheme.typography.body,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.bodySemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
         }
-            Menu(
-                expanded = open,
-                onDismiss = { open = false },
-            ) {
-                names.forEach { name ->
-                    MenuItem(
-                        label = name,
-                        leading = { Swatch(colourOf(name)) },
-                        onClick = {
-                            open = false
-                            onShows(name)
-                        },
-                    )
-                }
+        Menu(
+            expanded = open,
+            onDismiss = { open = false },
+        ) {
+            names.forEach { name ->
+                MenuItem(
+                    label = name,
+                    leading = { Swatch(colourOf(name)) },
+                    onClick = {
+                        open = false
+                        onShows(name)
+                    },
+                )
             }
+        }
     }
 }
 
@@ -346,8 +343,7 @@ private fun WeekOverview(blocks: List<ScheduleBlock>, colours: ScheduleColours) 
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     day.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.getDefault()),
-                    fontSize = AppTheme.typography.captionSmall.fontSize,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.captionSmallSemiBold,
                     color = scheme.onSurfaceVariant,
                     modifier = Modifier.width(DAY_LABEL_WIDTH),
                 )
@@ -399,8 +395,11 @@ private fun WeekOverview(blocks: List<ScheduleBlock>, colours: ScheduleColours) 
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Swatch(colour)
                         Spacer(Modifier.width(6.dp))
-                        Text(colours.nameOf(block.action), fontSize = AppTheme.typography.captionSmall.fontSize,
-                            color = scheme.onSurfaceVariant)
+                        Text(
+                            colours.nameOf(block.action),
+                            fontSize = AppTheme.typography.captionSmall.fontSize,
+                            color = scheme.onSurfaceVariant,
+                        )
                     }
                 }
             }

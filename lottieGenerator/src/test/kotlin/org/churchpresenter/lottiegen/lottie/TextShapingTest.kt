@@ -72,22 +72,37 @@ class TextShapingTest {
     fun `the text a file draws is read from every text layer, precompositions included`() {
         fun textLayer(text: String) = buildJsonObject {
             put("ty", JsonPrimitive(5))
-            put("t", buildJsonObject {
-                put("d", buildJsonObject {
-                    put("k", buildJsonArray {
-                        add(buildJsonObject { put("s", buildJsonObject { put("t", JsonPrimitive(text)) }) })
-                    })
-                })
-            })
+            put(
+                "t",
+                buildJsonObject {
+                    put(
+                        "d",
+                        buildJsonObject {
+                            put(
+                                "k",
+                                buildJsonArray {
+                                    add(buildJsonObject { put("s", buildJsonObject { put("t", JsonPrimitive(text)) }) })
+                                },
+                            )
+                        },
+                    )
+                },
+            )
         }
         val lottie = buildJsonObject {
-            put("layers", buildJsonArray {
-                add(textLayer("Name"))
-                add(buildJsonObject { put("ty", JsonPrimitive(4)) })
-            })
-            put("assets", buildJsonArray {
-                add(buildJsonObject { put("layers", buildJsonArray { add(textLayer(TAMIL)) }) })
-            })
+            put(
+                "layers",
+                buildJsonArray {
+                    add(textLayer("Name"))
+                    add(buildJsonObject { put("ty", JsonPrimitive(4)) })
+                },
+            )
+            put(
+                "assets",
+                buildJsonArray {
+                    add(buildJsonObject { put("layers", buildJsonArray { add(textLayer(TAMIL)) }) })
+                },
+            )
         }
         assertEquals(listOf("Name", TAMIL), LottieTextShaping.staticTexts(lottie))
         assertTrue(LottieTextShaping.groupsText(toJson(lottie)), "auto sees the Tamil inside the precomposition")

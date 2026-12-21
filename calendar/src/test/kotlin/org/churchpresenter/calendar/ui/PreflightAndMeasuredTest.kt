@@ -2,18 +2,18 @@ package org.churchpresenter.calendar.ui
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.pressKey
-import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.test.onLast
-import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runComposeUiTest
 import org.churchpresenter.calendar.CalendarHost
 import org.churchpresenter.calendar.CalendarStore
@@ -137,7 +137,10 @@ class PreflightAndMeasuredTest {
         val found = File(pics, "found.mp3").apply { writeText("x") }
         try {
             val row = ScheduleItem.PictureItem(
-                "p", pics.absolutePath, pics.name, 1,
+                "p",
+                pics.absolutePath,
+                pics.name,
+                1,
                 soundtrack = PictureSoundtrack(tracks = listOf("/gone/song.mp3")),
             )
             withCalendar(
@@ -162,7 +165,10 @@ class PreflightAndMeasuredTest {
         val pics = Files.createTempDirectory("preflight-pics").toFile()
         try {
             val row = ScheduleItem.PictureItem(
-                "p", pics.absolutePath, pics.name, 1,
+                "p",
+                pics.absolutePath,
+                pics.name,
+                1,
                 soundtrack = PictureSoundtrack(tracks = listOf("/gone/song.mp3")),
             )
             withCalendar(
@@ -202,7 +208,7 @@ class PreflightAndMeasuredTest {
                 service(
                     items = listOf(ScheduleItem.BibleVerseItem("v", "Nowhere", 1, 1, "", bookId = 0)),
                     planned = emptyMap(),
-                )
+                ),
             ),
             host = CalendarHost(bibleBooks = { BIBLE_BOOKS }),
         ) {
@@ -221,11 +227,14 @@ class PreflightAndMeasuredTest {
                     items = listOf(
                         clip("m", "/gone/a.mp4"),
                         ScheduleItem.CueItem(
-                            "c", CueAction.PROJECT, label = "Play", payload = clip("p", "/gone/b.mp4"),
+                            "c",
+                            CueAction.PROJECT,
+                            label = "Play",
+                            payload = clip("p", "/gone/b.mp4"),
                         ),
                     ),
                     planned = emptyMap(),
-                )
+                ),
             ),
         ) {
             awaitText("2 rows need attention")
@@ -311,8 +320,13 @@ class PreflightAndMeasuredTest {
         }
         waitForIdle()
         listOf(
-            "File not found", "Folder not found", "Audio file not found", "Not in the song library",
-            "Book not in", "Chapter not in", "Verse not in",
+            "File not found",
+            "Folder not found",
+            "Audio file not found",
+            "Not in the song library",
+            "Book not in",
+            "Chapter not in",
+            "Verse not in",
         ).forEach {
             val marked = onAllNodesWithContentDescription(it, substring = true).fetchSemanticsNodes()
             assertTrue(marked.isNotEmpty(), it)

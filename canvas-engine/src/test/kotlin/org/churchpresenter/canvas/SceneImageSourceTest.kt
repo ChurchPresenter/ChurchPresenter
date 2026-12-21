@@ -9,12 +9,12 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
+import kotlinx.coroutines.CompletableDeferred
+import org.churchpresenter.core.models.scene.SceneSource
 import java.awt.image.BufferedImage
 import java.io.File
 import javax.imageio.ImageIO
 import kotlin.test.Test
-import kotlinx.coroutines.CompletableDeferred
-import org.churchpresenter.core.models.scene.SceneSource
 
 /**
  * A scene's picture source: read off the event thread, drawn once read, a placeholder for a file
@@ -69,11 +69,13 @@ class SceneImageSourceTest {
 
             setContent {
                 MaterialTheme {
-                    SceneSourceRenderer(SceneSource.ImageSource(
-                        id = "i1",
-                        name = "Photo",
-                        filePath = file.absolutePath,
-                    ))
+                    SceneSourceRenderer(
+                        SceneSource.ImageSource(
+                            id = "i1",
+                            name = "Photo",
+                            filePath = file.absolutePath,
+                        ),
+                    )
                 }
             }
             awaitPicture("Photo")
@@ -99,11 +101,13 @@ class SceneImageSourceTest {
             file.writeText("this is not image data")
             setContent {
                 MaterialTheme {
-                    SceneSourceRenderer(SceneSource.ImageSource(
-                        id = "i3",
-                        name = "Photo",
-                        filePath = file.absolutePath,
-                    ))
+                    SceneSourceRenderer(
+                        SceneSource.ImageSource(
+                            id = "i3",
+                            name = "Photo",
+                            filePath = file.absolutePath,
+                        ),
+                    )
                 }
             }
             // A corrupt file must be caught, not crash the renderer.
@@ -127,7 +131,7 @@ class SceneImageSourceTest {
                                 name = "P",
                                 filePath = file.absolutePath,
                                 contentScale = scale,
-                            )
+                            ),
                         )
                     }
                 }

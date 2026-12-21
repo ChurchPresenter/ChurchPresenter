@@ -4,11 +4,11 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
-import org.churchpresenter.bibleedits.BibleEditsStore
-import org.churchpresenter.bibleedits.VerseChange
 import org.churchpresenter.bibleeditor.EditorFixture.Companion.KJV_17
 import org.churchpresenter.bibleeditor.EditorFixture.Companion.MATTHEW
 import org.churchpresenter.bibleeditor.EditorFixture.Companion.NOW
+import org.churchpresenter.bibleedits.BibleEditsStore
+import org.churchpresenter.bibleedits.VerseChange
 import java.io.File
 import kotlin.test.AfterTest
 import kotlin.test.Test
@@ -121,7 +121,12 @@ class BibleEditorStateTest {
         val twoRows = EditorFixture(EditorFixture.rst().trimEnd() + "\nB040C017V0120 40 17 12 and more words\n")
         try {
             val state = BibleEditorState(
-                twoRows.bibles, listOf(twoRows.rst), twoRows.store, scope, dispatcher, clock = { NOW },
+                twoRows.bibles,
+                listOf(twoRows.rst),
+                twoRows.store,
+                scope,
+                dispatcher,
+                clock = { NOW },
             ).also { it.start() }
             state.openMatthew17()
             val twelve = state.chapterRows()[11] as ChapterRow.Verse

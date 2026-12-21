@@ -43,8 +43,11 @@ private fun OutputProfile.canMaster(master: OutputProfile?): Boolean =
  * master, and only those in the sections following [masterId] otherwise.
  */
 fun OutputProfile.changesFrom(masterId: String): Int =
-    if (!followsInSection(masterId)) overrides.size
-    else overrideCount(this, sectionsFollowing(masterId).flatMap { it.prefixes })
+    if (!followsInSection(masterId)) {
+        overrides.size
+    } else {
+        overrideCount(this, sectionsFollowing(masterId).flatMap { it.prefixes })
+    }
 
 /**
  * [this] with the linked profile [id]'s [section] following [masterId]: null for its main master,

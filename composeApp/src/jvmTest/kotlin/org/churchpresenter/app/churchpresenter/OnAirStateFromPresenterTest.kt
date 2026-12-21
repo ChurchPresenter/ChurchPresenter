@@ -62,8 +62,12 @@ class OnAirStateFromPresenterTest {
     @Test
     fun `a row whose kind of content is not up is never on air, whatever else matches`() {
         val nothing = OnAirState(
-            content = emptySet(), imagePath = "/pictures/one.jpg", websiteUrl = "https://example.org",
-            sceneId = "scene-1", lowerThirdName = "Pastor", dictionaryWord = "agape",
+            content = emptySet(),
+            imagePath = "/pictures/one.jpg",
+            websiteUrl = "https://example.org",
+            sceneId = "scene-1",
+            lowerThirdName = "Pastor",
+            dictionaryWord = "agape",
         )
         assertFalse(scheduleRowOnAir(ScheduleItem.PictureItem("p", "/pictures", "pictures", 1), nothing))
         assertFalse(scheduleRowOnAir(ScheduleItem.WebsiteItem("w", "https://example.org"), nothing))
@@ -92,7 +96,10 @@ class OnAirStateFromPresenterTest {
     fun `a verse of another book is not the row's verse`() {
         val verse = ScheduleItem.BibleVerseItem("b", "John", 3, 16, "For God so loved the world.")
         val live = OnAirState(
-            content = setOf(Presenting.BIBLE), verseBook = "Luke", verseChapter = 3, verseNumber = 16,
+            content = setOf(Presenting.BIBLE),
+            verseBook = "Luke",
+            verseChapter = 3,
+            verseNumber = 16,
         )
         assertFalse(scheduleRowOnAir(verse, live))
     }

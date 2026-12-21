@@ -1,6 +1,5 @@
 package org.churchpresenter.announcements.presenter
 
-import org.churchpresenter.settings.AnnouncementsSettings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -12,7 +11,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import org.churchpresenter.sharedui.presenter.ReferenceScaledBox
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
@@ -25,15 +23,17 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.churchpresenter.sharedui.composables.rememberTextBackdropPainter
+import org.churchpresenter.settings.AnnouncementsSettings
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.composables.OutlinedText
 import org.churchpresenter.sharedui.composables.SlideAcross
-import org.churchpresenter.sharedui.utils.announcementSecondsMs
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.sharedui.utils.calculateAutoFitFontSize
-import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.rememberTextBackdropPainter
+import org.churchpresenter.sharedui.presenter.ReferenceScaledBox
 import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
+import org.churchpresenter.sharedui.utils.announcementSecondsMs
+import org.churchpresenter.sharedui.utils.calculateAutoFitFontSize
 
 /** The inset the announcement text is drawn inside, and so the inset auto-fit measures against. */
 val ANNOUNCEMENT_TEXT_INSET = 32.dp
@@ -70,25 +70,29 @@ private fun AnnouncementsPresenterContent(
     showBackground: Boolean,
 ) {
     val isKey = outputRole == Constants.OUTPUT_ROLE_KEY
-    val settings   = appSettings.announcementsSettings
-    val textColor  = if (isKey) Color.White else parseHexColor(settings.textColor)
-    val bgColor    = if (!showBackground) Color.Transparent
-                     else if (settings.backgroundColor == Constants.COLOR_VALUE_TRANSPARENT) Color.Transparent
-                     else parseHexColor(settings.backgroundColor)
+    val settings = appSettings.announcementsSettings
+    val textColor = if (isKey) Color.White else parseHexColor(settings.textColor)
+    val bgColor = if (!showBackground) {
+        Color.Transparent
+    } else if (settings.backgroundColor == Constants.COLOR_VALUE_TRANSPARENT) {
+        Color.Transparent
+    } else {
+        parseHexColor(settings.backgroundColor)
+    }
     val textStyle = announcementTextStyle(settings, textColor)
 
     val isDirectional = settings.animationType in listOf(
         Constants.ANIMATION_SLIDE_FROM_LEFT,
         Constants.ANIMATION_SLIDE_FROM_RIGHT,
         Constants.ANIMATION_SLIDE_FROM_TOP,
-        Constants.ANIMATION_SLIDE_FROM_BOTTOM
+        Constants.ANIMATION_SLIDE_FROM_BOTTOM,
     )
 
     val isHorizontal = settings.animationType == Constants.ANIMATION_SLIDE_FROM_LEFT ||
-                       settings.animationType == Constants.ANIMATION_SLIDE_FROM_RIGHT
+        settings.animationType == Constants.ANIMATION_SLIDE_FROM_RIGHT
 
     val movesPositive = settings.animationType == Constants.ANIMATION_SLIDE_FROM_LEFT ||
-                        settings.animationType == Constants.ANIMATION_SLIDE_FROM_TOP
+        settings.animationType == Constants.ANIMATION_SLIDE_FROM_TOP
 
     val slideAlignment = slideAlignmentFor(settings.position, isHorizontal)
 
@@ -98,7 +102,7 @@ private fun AnnouncementsPresenterContent(
         modifier = Modifier
             .fillMaxSize()
             .background(Color.Transparent)
-            .graphicsLayer { alpha = transitionAlpha }
+            .graphicsLayer { alpha = transitionAlpha },
     ) {
         // Measured in dp, not in pixels. `calculateAutoFitFontSize` measures at `Density(1f)` and
         // returns a size that is then drawn as `.sp`, which the platform scales by the output's
@@ -108,7 +112,13 @@ private fun AnnouncementsPresenterContent(
         val availableHeight = (maxHeight - TEXT_PADDING_VERTICAL * 2).value.toInt()
 
         val effectiveFontSize = rememberAnnouncementFontSize(
-            text, textStyle, settings.fontSize, availableWidth, availableHeight, isDirectional, isHorizontal,
+            text,
+            textStyle,
+            settings.fontSize,
+            availableWidth,
+            availableHeight,
+            isDirectional,
+            isHorizontal,
         )
 
         val painter = rememberTextBackdropPainter(settings.backdrop)
@@ -119,7 +129,7 @@ private fun AnnouncementsPresenterContent(
                     .wrapContentHeight()
                     .background(bgColor)
                     .padding(horizontal = ANNOUNCEMENT_TEXT_INSET, vertical = TEXT_PADDING_VERTICAL),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 OutlinedText(
                     modifier = painter.modifier,
@@ -153,51 +163,51 @@ private fun AnnouncementsPresenterContent(
             val boxAlignment = positionToAlignment(settings.position)
             Box(
                 modifier = Modifier.fillMaxSize(),
-                contentAlignment = boxAlignment
+                contentAlignment = boxAlignment,
             ) { textBlock(true) }
         }
     }
 }
 
 private fun positionToAlignment(position: String): Alignment = when (position) {
-    Constants.TOP_LEFT      -> Alignment.TopStart
-    Constants.TOP_CENTER    -> Alignment.TopCenter
-    Constants.TOP_RIGHT     -> Alignment.TopEnd
-    Constants.CENTER_LEFT   -> Alignment.CenterStart
-    Constants.CENTER        -> Alignment.Center
-    Constants.CENTER_RIGHT  -> Alignment.CenterEnd
-    Constants.BOTTOM_LEFT   -> Alignment.BottomStart
+    Constants.TOP_LEFT -> Alignment.TopStart
+    Constants.TOP_CENTER -> Alignment.TopCenter
+    Constants.TOP_RIGHT -> Alignment.TopEnd
+    Constants.CENTER_LEFT -> Alignment.CenterStart
+    Constants.CENTER -> Alignment.Center
+    Constants.CENTER_RIGHT -> Alignment.CenterEnd
+    Constants.BOTTOM_LEFT -> Alignment.BottomStart
     Constants.BOTTOM_CENTER -> Alignment.BottomCenter
-    Constants.BOTTOM_RIGHT  -> Alignment.BottomEnd
-    else                    -> Alignment.Center
+    Constants.BOTTOM_RIGHT -> Alignment.BottomEnd
+    else -> Alignment.Center
 }
 
 /** The announcement's type: its font, weight, style, shadow and alignment, in [textColor]. */
 private fun announcementTextStyle(settings: AnnouncementsSettings, textColor: Color): TextStyle {
-val fontFamily = systemFontFamilyOrDefault(settings.fontType)
+    val fontFamily = systemFontFamilyOrDefault(settings.fontType)
 
-val shadowColorBase = parseHexColor(settings.shadowColor)
-val shadowSizeMul = settings.shadowSize / 100f
-val shadowAlpha = (settings.shadowOpacity / 100f).coerceIn(0f, 1f)
-val announcementShadow = Shadow(
-    color = shadowColorBase.copy(alpha = shadowAlpha),
-    offset = Offset(6f * shadowSizeMul, 6f * shadowSizeMul),
-    blurRadius = 12f * shadowSizeMul
-)
+    val shadowColorBase = parseHexColor(settings.shadowColor)
+    val shadowSizeMul = settings.shadowSize / 100f
+    val shadowAlpha = (settings.shadowOpacity / 100f).coerceIn(0f, 1f)
+    val announcementShadow = Shadow(
+        color = shadowColorBase.copy(alpha = shadowAlpha),
+        offset = Offset(6f * shadowSizeMul, 6f * shadowSizeMul),
+        blurRadius = 12f * shadowSizeMul,
+    )
 
-return TextStyle(
-    fontFamily     = fontFamily,
-    fontWeight     = if (settings.bold) FontWeight.Bold else FontWeight.Normal,
-    fontStyle      = if (settings.italic) FontStyle.Italic else FontStyle.Normal,
-    textDecoration = if (settings.underline) TextDecoration.Underline else TextDecoration.None,
-    shadow         = if (settings.shadow) announcementShadow else null,
-    textAlign = when (settings.horizontalAlignment) {
-        Constants.LEFT -> TextAlign.Left
-        Constants.RIGHT -> TextAlign.Right
-        else -> TextAlign.Center
-    },
-    color     = textColor
-)
+    return TextStyle(
+        fontFamily = fontFamily,
+        fontWeight = if (settings.bold) FontWeight.Bold else FontWeight.Normal,
+        fontStyle = if (settings.italic) FontStyle.Italic else FontStyle.Normal,
+        textDecoration = if (settings.underline) TextDecoration.Underline else TextDecoration.None,
+        shadow = if (settings.shadow) announcementShadow else null,
+        textAlign = when (settings.horizontalAlignment) {
+            Constants.LEFT -> TextAlign.Left
+            Constants.RIGHT -> TextAlign.Right
+            else -> TextAlign.Center
+        },
+        color = textColor,
+    )
 }
 
 /**
@@ -207,19 +217,19 @@ return TextStyle(
 private fun slideAlignmentFor(position: String, isHorizontal: Boolean): Alignment {
 // For horizontal slides: use position's vertical component (top/center/bottom)
 // For vertical slides: use position's horizontal component (left/center/right)
-return if (isHorizontal) {
-    when {
-        position.startsWith("Top")    -> Alignment.TopCenter
-        position.startsWith("Bottom") -> Alignment.BottomCenter
-        else                                   -> Alignment.Center
+    return if (isHorizontal) {
+        when {
+            position.startsWith("Top") -> Alignment.TopCenter
+            position.startsWith("Bottom") -> Alignment.BottomCenter
+            else -> Alignment.Center
+        }
+    } else {
+        when {
+            position.endsWith("Left") -> Alignment.CenterStart
+            position.endsWith("Right") -> Alignment.CenterEnd
+            else -> Alignment.Center
+        }
     }
-} else {
-    when {
-        position.endsWith("Left")  -> Alignment.CenterStart
-        position.endsWith("Right") -> Alignment.CenterEnd
-        else                                -> Alignment.Center
-    }
-}
 }
 
 /**
@@ -246,7 +256,7 @@ private fun rememberAnnouncementFontSize(
             availableWidth,
             availableHeight,
             textStyle.fontFamily,
-            textStyle.fontWeight
+            textStyle.fontWeight,
         ) {
             calculateAutoFitFontSize(rememberedMeasurer, text, textStyle, availableWidth, availableHeight)
                 .coerceAtMost(fontSize)

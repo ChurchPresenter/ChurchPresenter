@@ -2,24 +2,23 @@
 
 package org.churchpresenter.lottiegen.band.ui
 
-import org.churchpresenter.lottiegen.ui.settle
-import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.semantics.getOrNull
-import androidx.compose.ui.semantics.SemanticsProperties
-import androidx.compose.ui.test.performTextReplacement
-import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.Text
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.isPopup
 import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
-import kotlinx.coroutines.CompletableDeferred
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -36,14 +35,15 @@ import org.churchpresenter.lottiegen.band.TextAnimation
 import org.churchpresenter.lottiegen.lottie.TextShaping
 import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.choose
-import org.churchpresenter.lottiegen.ui.components.FakePickers
-import org.churchpresenter.lottiegen.ui.components.LocalLottieGenPickers
 import org.churchpresenter.lottiegen.ui.click
 import org.churchpresenter.lottiegen.ui.clickDescription
+import org.churchpresenter.lottiegen.ui.components.FakePickers
+import org.churchpresenter.lottiegen.ui.components.LocalLottieGenPickers
 import org.churchpresenter.lottiegen.ui.fillEveryField
 import org.churchpresenter.lottiegen.ui.hasNode
 import org.churchpresenter.lottiegen.ui.pick
 import org.churchpresenter.lottiegen.ui.rebindTick
+import org.churchpresenter.lottiegen.ui.settle
 import org.churchpresenter.lottiegen.ui.showDark
 import org.churchpresenter.lottiegen.ui.tapBelow
 import org.churchpresenter.lottiegen.ui.tapRightOf
@@ -92,7 +92,10 @@ class BandControlPanelTest {
     @Test
     fun `the band pane picks a template and edits its colours and measures`() = runDesktopComposeUiTest(700, 1600) {
         val vm = viewModel()
-        showDark { val tick = rebindTick(); BandControlPanel(vm, 460.dp, pickImage = remember(tick) { { null } }) }
+        showDark {
+            val tick = rebindTick()
+            BandControlPanel(vm, 460.dp, pickImage = remember(tick) { { null } })
+        }
         click(Strings.bandTemplate.uppercase())
         pick(Strings.bandEnumLabel("style", BandStyle.GRADIENT_TRIO.name))
         assertEquals(BandStyle.GRADIENT_TRIO, vm.config.bandStyle)
@@ -101,8 +104,11 @@ class BandControlPanelTest {
         val c = vm.config
         assertEquals(List(4) { "#123456" }, listOf(c.bgColor, c.gradientColor, c.accentColor, c.tertiaryColor))
         listOf(
-            Strings.bandGradientPosition, Strings.bandBorderThickness, Strings.bandCornerRadius,
-            Strings.bandInset, Strings.bandPadding,
+            Strings.bandGradientPosition,
+            Strings.bandBorderThickness,
+            Strings.bandCornerRadius,
+            Strings.bandInset,
+            Strings.bandPadding,
         )
             .forEach { tapBelow(it, 13.dp, 0.9f) }
         val m = vm.config
@@ -124,7 +130,10 @@ class BandControlPanelTest {
         val picture = File(temp, "wood.png")
         ImageIO.write(BufferedImage(40, 20, BufferedImage.TYPE_INT_RGB), "png", picture)
         val vm = viewModel()
-        showDark { val tick = rebindTick(); BandControlPanel(vm, 460.dp, pickImage = remember(tick) { { picture } }) }
+        showDark {
+            val tick = rebindTick()
+            BandControlPanel(vm, 460.dp, pickImage = remember(tick) { { picture } })
+        }
         clickDescription(Strings.bandLookTooltip)
         assertTrue(hasNode(Strings.bandLookWash.uppercase()) || hasNode(Strings.bandLookWash))
         click(Strings.bandImageChoose)
@@ -132,8 +141,11 @@ class BandControlPanelTest {
         waitForIdle()
         assertTrue(hasNode("wood.png"))
         listOf(
-            Strings.bandLookBlur, Strings.bandLookOffsetX, Strings.bandLookOffsetY,
-            Strings.bandLookScale, Strings.bandLookRotation,
+            Strings.bandLookBlur,
+            Strings.bandLookOffsetX,
+            Strings.bandLookOffsetY,
+            Strings.bandLookScale,
+            Strings.bandLookRotation,
         )
             .forEach { tapRightOf(it, 60.dp) }
         val image = vm.config.images.getValue(BandColorRole.BACKGROUND)
@@ -155,22 +167,29 @@ class BandControlPanelTest {
     @Test
     fun `without a host chooser the popover asks the generator own chooser for a picture`() =
         runDesktopComposeUiTest(700, 1600) {
-        val picture = File(temp, "stone.png")
-        ImageIO.write(BufferedImage(20, 10, BufferedImage.TYPE_INT_RGB), "png", picture)
-        val pickers = FakePickers(file = picture)
-        val vm = viewModel()
-        showDark { CompositionLocalProvider(LocalLottieGenPickers provides pickers) { BandControlPanel(vm, 460.dp) } }
-        clickDescription(Strings.bandLookTooltip)
-        click(Strings.bandImageChoose)
-        waitUntil(timeoutMillis = 5_000) { vm.config.images.containsKey(BandColorRole.BACKGROUND) }
-        assertEquals("stone.png", vm.config.images.getValue(BandColorRole.BACKGROUND).name)
-        assertEquals(listOf("file ${Strings.bandImage} png,jpg,jpeg,webp"), pickers.asked)
-    }
+            val picture = File(temp, "stone.png")
+            ImageIO.write(BufferedImage(20, 10, BufferedImage.TYPE_INT_RGB), "png", picture)
+            val pickers = FakePickers(file = picture)
+            val vm = viewModel()
+            showDark {
+                CompositionLocalProvider(
+                    LocalLottieGenPickers provides pickers,
+                ) { BandControlPanel(vm, 460.dp) }
+            }
+            clickDescription(Strings.bandLookTooltip)
+            click(Strings.bandImageChoose)
+            waitUntil(timeoutMillis = 5_000) { vm.config.images.containsKey(BandColorRole.BACKGROUND) }
+            assertEquals("stone.png", vm.config.images.getValue(BandColorRole.BACKGROUND).name)
+            assertEquals(listOf("file ${Strings.bandImage} png,jpg,jpeg,webp"), pickers.asked)
+        }
 
     @Test
     fun `the layout pane sets the pickers, the text area and the guides`() = runDesktopComposeUiTest(700, 1600) {
         val vm = viewModel()
-        showDark { val tick = rebindTick(); BandControlPanel(vm, 460.dp, pickImage = remember(tick) { { null } }) }
+        showDark {
+            val tick = rebindTick()
+            BandControlPanel(vm, 460.dp, pickImage = remember(tick) { { null } })
+        }
         click(Strings.bandSectionLayout)
         choose(Strings.bandLayout, Strings.bandEnumLabel("layout", SlotLayout.GRID_2X2.name))
         val above = Strings.bandLabel("reference_${ReferencePlacement.ABOVE.name.lowercase()}", kind)
@@ -201,7 +220,10 @@ class BandControlPanelTest {
     @Test
     fun `the motion pane picks the movements and times each phase`() = runDesktopComposeUiTest(700, 1600) {
         val vm = viewModel()
-        showDark { val tick = rebindTick(); BandControlPanel(vm, 460.dp, pickImage = remember(tick) { { null } }) }
+        showDark {
+            val tick = rebindTick()
+            BandControlPanel(vm, 460.dp, pickImage = remember(tick) { { null } })
+        }
         click(Strings.bandTabMotion)
         choose(Strings.bandEntrance, Strings.bandEnumLabel("entrance", BandEntrance.GROW.name))
         choose(Strings.bandTextAnimation, Strings.bandEnumLabel("text", TextAnimation.TICKER.name))
@@ -219,7 +241,10 @@ class BandControlPanelTest {
     @Test
     fun `the text pane styles the sample and edits each language`() = runDesktopComposeUiTest(700, 1600) {
         val vm = viewModel(BibleLottieGenConfig(layout = SlotLayout.GRID_2X2))
-        showDark { val tick = rebindTick(); BandControlPanel(vm, 460.dp, pickImage = remember(tick) { { null } }) }
+        showDark {
+            val tick = rebindTick()
+            BandControlPanel(vm, 460.dp, pickImage = remember(tick) { { null } })
+        }
         click(Strings.bandTabText)
         choose(Strings.bandPreviewFont, "Poppins")
         // The style keys are checkboxes named for what they do; the letter on each is drawn, not read.
@@ -241,8 +266,10 @@ class BandControlPanelTest {
             listOf("Verse 1", "Verse 2", "Verse 3", "Verse 4"),
             listOf(t.previewText1, t.previewText2, t.previewText3, t.previewText4),
         )
-        assertEquals(listOf("Ref 1", "Ref 2", "Ref 3", "Ref 4"),
-            listOf(t.previewReference1, t.previewReference2, t.previewReference3, t.previewReference4))
+        assertEquals(
+            listOf("Ref 1", "Ref 2", "Ref 3", "Ref 4"),
+            listOf(t.previewReference1, t.previewReference2, t.previewReference3, t.previewReference4),
+        )
         // Each colour carries its opacity as the hex's last byte: 0x1A is a tenth.
         type(t.previewTextColor, "abcdef1a")
         type(t.previewReferenceColor, "#fedcba1a")
@@ -255,7 +282,10 @@ class BandControlPanelTest {
         val out = File(temp, "out")
         var saved: File? = null
         val vm = viewModel(outputDir = out, onSaved = { saved = it })
-        showDark { val tick = rebindTick(); BandControlPanel(vm, 460.dp, pickImage = remember(tick) { { null } }) }
+        showDark {
+            val tick = rebindTick()
+            BandControlPanel(vm, 460.dp, pickImage = remember(tick) { { null } })
+        }
         click(Strings.bandSectionSave)
         assertTrue(hasNode(Strings.bandSummaryTemplate) && hasNode(Strings.bandSummaryDuration))
         type(vm.fileName, "my band")
@@ -269,27 +299,31 @@ class BandControlPanelTest {
     @Test
     fun `the template menu walks the styles with the arrow keys and closes on escape`() =
         runDesktopComposeUiTest(700, 1600) {
-        val vm = viewModel()
-        showDark { BandControlPanel(vm, 460.dp) }
-        click(Strings.bandTemplate.uppercase())
-        val menu = onNode(isPopup())
-        menu.performKeyInput { pressKey(Key.DirectionDown) }
-        waitForIdle()
-        menu.performKeyInput { pressKey(Key.DirectionDown) }
-        waitForIdle()
-        assertEquals(BandStyle.entries[2], vm.config.bandStyle)
-        menu.performKeyInput { pressKey(Key.DirectionUp) }
-        waitForIdle()
-        assertEquals(BandStyle.entries[1], vm.config.bandStyle)
-        menu.performKeyInput { pressKey(Key.A) }
-        menu.performKeyInput { pressKey(Key.Escape) }
-        waitForIdle()
-        assertTrue(onAllNodes(isPopup()).fetchSemanticsNodes().isEmpty())
-        click(Strings.bandTemplate.uppercase())
-        onNode(isPopup()).performKeyInput { pressKey(Key.DirectionUp); pressKey(Key.DirectionUp); pressKey(Key.Enter) }
-        waitForIdle()
-        assertEquals(BandStyle.entries[0], vm.config.bandStyle)
-    }
+            val vm = viewModel()
+            showDark { BandControlPanel(vm, 460.dp) }
+            click(Strings.bandTemplate.uppercase())
+            val menu = onNode(isPopup())
+            menu.performKeyInput { pressKey(Key.DirectionDown) }
+            waitForIdle()
+            menu.performKeyInput { pressKey(Key.DirectionDown) }
+            waitForIdle()
+            assertEquals(BandStyle.entries[2], vm.config.bandStyle)
+            menu.performKeyInput { pressKey(Key.DirectionUp) }
+            waitForIdle()
+            assertEquals(BandStyle.entries[1], vm.config.bandStyle)
+            menu.performKeyInput { pressKey(Key.A) }
+            menu.performKeyInput { pressKey(Key.Escape) }
+            waitForIdle()
+            assertTrue(onAllNodes(isPopup()).fetchSemanticsNodes().isEmpty())
+            click(Strings.bandTemplate.uppercase())
+            onNode(isPopup()).performKeyInput {
+                pressKey(Key.DirectionUp)
+                pressKey(Key.DirectionUp)
+                pressKey(Key.Enter)
+            }
+            waitForIdle()
+            assertEquals(BandStyle.entries[0], vm.config.bandStyle)
+        }
 
     @Test
     fun `the look popover stays up while a picture is being chosen`() = runDesktopComposeUiTest(700, 1600) {
@@ -316,7 +350,8 @@ class BandControlPanelTest {
         val vm = viewModel()
         showDark {
             BandControlPanel(
-                vm, 460.dp,
+                vm,
+                460.dp,
                 fontPicker = { family, onPick, _ -> Text("host:$family", Modifier.clickable { onPick("Lora") }) },
             )
         }

@@ -5,6 +5,10 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import org.churchpresenter.core.models.songs.SongBackground
 import org.churchpresenter.songchords.ChordTransposer
+import org.churchpresenter.songchords.SecondVoice
+import org.churchpresenter.songchords.VOICE_LINE_MARK
+import org.churchpresenter.songchords.VoiceKey
+import org.churchpresenter.songchords.wholeLineKeyOf
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.secondary_title
 import org.churchpresenter.strings.generated.resources.song_named_title
@@ -13,10 +17,6 @@ import org.churchpresenter.strings.generated.resources.song_pane_translation
 import org.churchpresenter.strings.generated.resources.song_title
 import org.churchpresenter.strings.generated.resources.song_translation_title
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.songchords.SecondVoice
-import org.churchpresenter.songchords.VOICE_LINE_MARK
-import org.churchpresenter.songchords.VoiceKey
-import org.churchpresenter.songchords.wholeLineKeyOf
 
 private val SECTION_MARKER_LINE = Regex("""^[\[{][^\]}]*[\]}]$""")
 private val CHORD_MARKER = Regex("""\[[^\]]*]""")
@@ -36,8 +36,11 @@ internal fun translationPaneLabel(index: Int, label: String): String = when {
  */
 @Composable
 internal fun primaryTitleLabel(name: String): String =
-    if (name.isNotBlank()) stringResource(Res.string.song_named_title, name)
-    else stringResource(Res.string.song_title)
+    if (name.isNotBlank()) {
+        stringResource(Res.string.song_named_title, name)
+    } else {
+        stringResource(Res.string.song_title)
+    }
 
 /**
  * What a language's title card says: "<name> Title" where the language has a name -- the same name
@@ -62,12 +65,16 @@ internal fun insertSnippet(value: TextFieldValue, snippet: String, ownLine: Bool
     val end = value.selection.max
     val before = value.text.take(start)
     val after = value.text.drop(end)
-    val piece = if (!ownLine) snippet else buildString {
-        if (before.isNotEmpty() && !before.endsWith("\n\n")) {
-            append(if (before.endsWith("\n")) "\n" else "\n\n")
+    val piece = if (!ownLine) {
+        snippet
+    } else {
+        buildString {
+            if (before.isNotEmpty() && !before.endsWith("\n\n")) {
+                append(if (before.endsWith("\n")) "\n" else "\n\n")
+            }
+            append(snippet)
+            if (!after.startsWith("\n")) append("\n")
         }
-        append(snippet)
-        if (!after.startsWith("\n")) append("\n")
     }
     return TextFieldValue(before + piece + after, TextRange(start + piece.length))
 }

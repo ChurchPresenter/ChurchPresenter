@@ -124,8 +124,8 @@ class SpecPort12Test {
                             logoW = if (logo) 120 else 0,
                             logoH = if (logo) 80 else 0,
                             bgEnabled = bg,
-                            borderThickness = 4f
-                        )
+                            borderThickness = 4f,
+                        ),
                     )
                 }
             }
@@ -149,8 +149,9 @@ class SpecPort12Test {
             val actualLayers = actual["layers"]!!.jsonArray.map { it.jsonObject }
 
             assertEquals(
-                expectedLayers.map { it.name() }, actualLayers.map { it.name() },
-                "layer names/order [$label]"
+                expectedLayers.map { it.name() },
+                actualLayers.map { it.name() },
+                "layer names/order [$label]",
             )
 
             val inFrames = (cfg.animDuration * 60).roundToInt()
@@ -187,10 +188,13 @@ class SpecPort12Test {
         // band-anchors it 37 em inward of that extent center (flow-signed).
         val flowSign = if (cfg.align == "right") -1.0 else 1.0
         if (layerName == "Info Mask") {
-            val justifyHalf = if (cfg.align == "center") 0.0
-            else flowSign * measuredWidth(
-                cfg.infoText, cfg, cfg.infoSize, cfg.infoWeight, cfg.infoTransform, scaledBase,
-            ) / 2.0
+            val justifyHalf = if (cfg.align == "center") {
+                0.0
+            } else {
+                flowSign * measuredWidth(
+                    cfg.infoText, cfg, cfg.infoSize, cfg.infoWeight, cfg.infoTransform, scaledBase,
+                ) / 2.0
+            }
             return justifyHalf - flowSign * 37.0 * scaledBase
         }
         if (cfg.align == "center") return 0.0
@@ -215,9 +219,13 @@ class SpecPort12Test {
         sizeEm: Float,
         weight: Int,
         transform: String,
-        scaledBase: Int
+        scaledBase: Int,
     ): Double = TextMeasurer.measure(
-        text, cfg.fontFamily, sizeEm * scaledBase, weight, transform
+        text,
+        cfg.fontFamily,
+        sizeEm * scaledBase,
+        weight,
+        transform,
     ).width.toDouble()
 
     private fun JsonObject.name(): String = this["nm"]!!.jsonPrimitive.content

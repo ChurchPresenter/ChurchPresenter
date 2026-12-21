@@ -2,10 +2,10 @@
 
 package org.churchpresenter.media.tabs
 
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.media.FakeMediaOutput
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.media.FakeMediaOutput
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.models.Presenting
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

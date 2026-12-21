@@ -36,13 +36,19 @@ internal class DeckLinkCapture(
     private val inputs: DeckLinkInputs = DeckLinkManagerInputs,
 ) {
     suspend fun run() {
-        Log.info("DeckLink Input", "Opening device ${source.deckLinkIndex}, " +
-            "format: ${source.videoFormat.ifEmpty { "auto" }}, connection: ${source.videoConnection}")
+        Log.info(
+            "DeckLink Input",
+            "Opening device ${source.deckLinkIndex}, " +
+                "format: ${source.videoFormat.ifEmpty { "auto" }}, connection: ${source.videoConnection}",
+        )
 
         val index = source.deckLinkIndex
         val device = withContext(Dispatchers.IO) { inputs.findDevice(index) }
-        val inputModes = if (device != null) withContext(Dispatchers.IO) { inputs.inputModes(index) }
-        else emptyList()
+        val inputModes = if (device != null) {
+            withContext(Dispatchers.IO) { inputs.inputModes(index) }
+        } else {
+            emptyList()
+        }
         deckLinkInputBlocker(present = device != null, hasInput = inputModes.isNotEmpty())?.let { blocker ->
             Log.warn("DeckLink Input", "Not opening device $index: $blocker")
             entry.error.value = blocker
@@ -78,7 +84,7 @@ internal class DeckLinkCapture(
             } else {
                 nullCount++
                 if (nullCount > MAX_NULL_FRAMES_BEFORE_CLEAR && entry.frame.value != null) {
-                    entry.frame.value = null  // no signal — clear display
+                    entry.frame.value = null // no signal — clear display
                 }
             }
 

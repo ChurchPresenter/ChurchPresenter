@@ -86,7 +86,8 @@ class SourcePropertiesColorTest {
 
             assertEquals(true, (get() as SceneSource.ColorSource).isGradient)
             assertEquals(
-                Fixture.color().copy(isGradient = true), get(),
+                Fixture.color().copy(isGradient = true),
+                get(),
                 "ticking the box may change only that flag",
             )
             checkboxes()[0].assertIsOn()
@@ -179,7 +180,8 @@ class SourcePropertiesColorTest {
         commitField(Field.ANGLE, "-45")
 
         assertEquals(
-            45f, (get() as SceneSource.ColorSource).gradientAngle,
+            45f,
+            (get() as SceneSource.ColorSource).gradientAngle,
             "the range starts at 0°, so the minus is refused",
         )
     }
@@ -209,7 +211,8 @@ class SourcePropertiesColorTest {
         commitField(Field.POSITION, "80")
 
         assertEquals(
-            0.8f, (get() as SceneSource.ColorSource).gradientPosition,
+            0.8f,
+            (get() as SceneSource.ColorSource).gradientPosition,
             "the input reads 0–100 but the model stores 0–1",
         )
         assertFieldShows("80", "the position input after committing")

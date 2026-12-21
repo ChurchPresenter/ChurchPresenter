@@ -48,8 +48,9 @@ internal class InstanceLinkHttpFetches(
      *  "picture_bytes"), symmetric with the primary's `rest_request` log line for the same hit. */
     private fun logFetch(kind: String, success: Boolean, status: Int? = null, reason: String? = null) {
         InstanceLinkLogger.log(
-            InstanceLinkLogSide.FOLLOWER, "fetch_result",
-            mapOf("kind" to kind, "success" to success, "status" to status, "reason" to reason)
+            InstanceLinkLogSide.FOLLOWER,
+            "fetch_result",
+            mapOf("kind" to kind, "success" to success, "status" to status, "reason" to reason),
         )
     }
 
@@ -89,7 +90,7 @@ internal class InstanceLinkHttpFetches(
         }
         return runCatching {
             val response = httpClient.get(
-                "http://$host:$port${Constants.ENDPOINT_PICTURES}/$folderId/images/$index"
+                "http://$host:$port${Constants.ENDPOINT_PICTURES}/$folderId/images/$index",
             ) {
                 if (apiKey.isNotEmpty()) header(Constants.HEADER_API_KEY, apiKey)
             }
@@ -111,7 +112,7 @@ internal class InstanceLinkHttpFetches(
         }
         return runCatching {
             val response = httpClient.get(
-                "http://$host:$port${Constants.ENDPOINT_PRESENTATIONS}/$id/slides/$index"
+                "http://$host:$port${Constants.ENDPOINT_PRESENTATIONS}/$id/slides/$index",
             ) {
                 if (apiKey.isNotEmpty()) header(Constants.HEADER_API_KEY, apiKey)
             }
@@ -155,7 +156,7 @@ internal class InstanceLinkHttpFetches(
         }
         return runCatching {
             val response = httpClient.get(
-                "http://$host:$port${Constants.ENDPOINT_BIBLE_FILE}/secondary"
+                "http://$host:$port${Constants.ENDPOINT_BIBLE_FILE}/secondary",
             ) {
                 if (apiKey.isNotEmpty()) header(Constants.HEADER_API_KEY, apiKey)
             }
@@ -164,7 +165,7 @@ internal class InstanceLinkHttpFetches(
                     "secondary_bible_file",
                     success = false,
                     status = response.status.value,
-                    reason = "http_status"
+                    reason = "http_status",
                 )
                 return null
             }
@@ -178,7 +179,7 @@ internal class InstanceLinkHttpFetches(
         if (host.isEmpty()) return emptyList()
         return runCatching {
             val manifestResponse = httpClient.get(
-                "http://$host:$port${Constants.ENDPOINT_BIBLE_FILE}/translations"
+                "http://$host:$port${Constants.ENDPOINT_BIBLE_FILE}/translations",
             ) {
                 if (apiKey.isNotEmpty()) header(Constants.HEADER_API_KEY, apiKey)
             }
@@ -186,7 +187,7 @@ internal class InstanceLinkHttpFetches(
             val names = Json.decodeFromString<List<String>>(manifestResponse.bodyAsText())
             names.mapIndexedNotNull { index, name ->
                 val response = httpClient.get(
-                    "http://$host:$port${Constants.ENDPOINT_BIBLE_FILE}/translation/$index"
+                    "http://$host:$port${Constants.ENDPOINT_BIBLE_FILE}/translation/$index",
                 ) {
                     if (apiKey.isNotEmpty()) header(Constants.HEADER_API_KEY, apiKey)
                 }
@@ -209,7 +210,7 @@ internal class InstanceLinkHttpFetches(
         val encodedName = java.net.URLEncoder.encode(name, "UTF-8").replace("+", "%20")
         return runCatching {
             val response = httpClient.get(
-                "http://$host:$port${Constants.ENDPOINT_LOWER_THIRDS}/$encodedName/json"
+                "http://$host:$port${Constants.ENDPOINT_LOWER_THIRDS}/$encodedName/json",
             ) {
                 if (apiKey.isNotEmpty()) header(Constants.HEADER_API_KEY, apiKey)
             }
@@ -252,7 +253,7 @@ internal class InstanceLinkHttpFetches(
         }
         return runCatching {
             val response = httpClient.get(
-                "http://$host:$port${Constants.ENDPOINT_BACKGROUNDS}/asset/$slot"
+                "http://$host:$port${Constants.ENDPOINT_BACKGROUNDS}/asset/$slot",
             ) {
                 if (apiKey.isNotEmpty()) header(Constants.HEADER_API_KEY, apiKey)
                 parameter("type", if (isVideo) "video" else "image")

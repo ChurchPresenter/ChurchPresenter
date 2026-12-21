@@ -1,26 +1,26 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.diagnostics.UiActivity
-import org.churchpresenter.sharedui.models.Tabs
-import androidx.compose.runtime.withFrameNanos
-import org.churchpresenter.bibletab.goLiveWithReference
-import org.churchpresenter.bibletab.searchFor
-import org.churchpresenter.songs.ScheduleSongAction
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.churchpresenter.bibletab.goLiveWithReference
+import org.churchpresenter.bibletab.searchFor
+import org.churchpresenter.diagnostics.CrashReporter
+import org.churchpresenter.diagnostics.UiActivity
 import org.churchpresenter.media.composables.SoftwareVideoPlayer
 import org.churchpresenter.media.composables.VideoPlayer
 import org.churchpresenter.media.composables.isVlcAvailable
 import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.diagnostics.CrashReporter
+import org.churchpresenter.sharedui.models.Tabs
+import org.churchpresenter.songs.ScheduleSongAction
 import java.awt.GraphicsEnvironment
 
 /**
@@ -64,7 +64,7 @@ internal fun MainDesktopScope.LeadingEffects() {
     ) {
         VideoPlayer(
             viewModel = mediaViewModel,
-            modifier = Modifier.size(0.dp)
+            modifier = Modifier.size(0.dp),
         )
     }
     // Master video decoder for video files when away from Media tab.
@@ -79,8 +79,37 @@ internal fun MainDesktopScope.LeadingEffects() {
             // Off the Media tab this is the only decoder, so it carries the sound. Its audio is
             // always on: VLC takes it when the clip opens, and a clip opened paused can still be
             // played from here -- by a macro, a remote or a cue -- which with it off was silent.
-            audioEnabled = true
+            audioEnabled = true,
         )
+    }
+}
+
+/** What is asked for from outside the tabs: a reference to show, a slide command, a Bible search. */
+@Composable
+private fun MainDesktopScope.AskedForEffects() {
+    // The helper's "show John 3:16": the Bible tab's own way in, so the verse is found in any language
+    // and shown with every Bible setting, as if typed in its search box and sent live.
+    // Only the Bible tab puts a verse up from it unless Bible is already live, so it is opened first and
+    // given its frames to come on screen before the reference reaches it.
+    LaunchedEffect(flows.showReferenceFlow) {
+        flows.showReferenceFlow?.collect { reference ->
+            selectTab(Tabs.BIBLE)
+            repeat(BIBLE_TAB_FRAMES) { withFrameNanos { } }
+            bibleViewModel.goLiveWithReference(reference)
+        }
+    }
+
+    // A Search Bible action: the tab is opened first and given its frames, as for the helper's verse.
+    LaunchedEffect(flows.slideCommandFlow) {
+        flows.slideCommandFlow?.collect { command -> runSlideCommand(command) }
+    }
+
+    LaunchedEffect(flows.bibleSearchFlow) {
+        flows.bibleSearchFlow?.collect { query ->
+            selectTab(Tabs.BIBLE)
+            repeat(BIBLE_TAB_FRAMES) { withFrameNanos { } }
+            bibleViewModel.searchFor(query)
+        }
     }
 }
 
@@ -150,30 +179,7 @@ internal fun MainDesktopScope.TrailingEffects() {
         flows.selectTabFlow?.collect { tab -> selectTab(tab) }
     }
 
-    // The helper's "show John 3:16": the Bible tab's own way in, so the verse is found in any language
-    // and shown with every Bible setting, as if typed in its search box and sent live.
-    // Only the Bible tab puts a verse up from it unless Bible is already live, so it is opened first and
-    // given its frames to come on screen before the reference reaches it.
-    LaunchedEffect(flows.showReferenceFlow) {
-        flows.showReferenceFlow?.collect { reference ->
-            selectTab(Tabs.BIBLE)
-            repeat(BIBLE_TAB_FRAMES) { withFrameNanos { } }
-            bibleViewModel.goLiveWithReference(reference)
-        }
-    }
-
-    // A Search Bible action: the tab is opened first and given its frames, as for the helper's verse.
-    LaunchedEffect(flows.slideCommandFlow) {
-        flows.slideCommandFlow?.collect { command -> runSlideCommand(command) }
-    }
-
-    LaunchedEffect(flows.bibleSearchFlow) {
-        flows.bibleSearchFlow?.collect { query ->
-            selectTab(Tabs.BIBLE)
-            repeat(BIBLE_TAB_FRAMES) { withFrameNanos { } }
-            bibleViewModel.searchFor(query)
-        }
-    }
+    AskedForEffects()
 
     LaunchedEffect(state.selectedTabIndex) {
         publish.onTabChange(state.selectedTabIndex)
@@ -199,14 +205,16 @@ internal fun MainDesktopScope.TrailingEffects() {
             val screenCount = try {
                 GraphicsEnvironment.getLocalGraphicsEnvironment().screenDevices.size
             } catch (_: Exception) { 0 }
-            CrashReporter.setConfigTags(mapOf(
-                "vlc.available" to isVlcAvailable.toString(),
-                "screen.count" to screenCount.toString(),
-                "output.count" to appSettings.projectionSettings.screenAssignments.size.toString(),
-                "atem.enabled" to appSettings.atemSettings.host.isNotBlank().toString(),
-                "obs.enabled" to appSettings.obsSettings.enabled.toString(),
-                "server.enabled" to appSettings.serverSettings.enabled.toString()
-            ))
+            CrashReporter.setConfigTags(
+                mapOf(
+                    "vlc.available" to isVlcAvailable.toString(),
+                    "screen.count" to screenCount.toString(),
+                    "output.count" to appSettings.projectionSettings.screenAssignments.size.toString(),
+                    "atem.enabled" to appSettings.atemSettings.host.isNotBlank().toString(),
+                    "obs.enabled" to appSettings.obsSettings.enabled.toString(),
+                    "server.enabled" to appSettings.serverSettings.enabled.toString(),
+                ),
+            )
         }
     }
 }

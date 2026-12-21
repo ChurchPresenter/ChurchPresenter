@@ -2,19 +2,19 @@
 
 package org.churchpresenter.lowerthird
 
-import kotlinx.coroutines.CompletableDeferred
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import kotlinx.coroutines.CompletableDeferred
 import org.churchpresenter.atem.AtemMediaSlot
 import org.churchpresenter.atem.AtemState
+import org.churchpresenter.sharedui.testing.renderedText
+import org.churchpresenter.sharedui.testing.showsContainingText
 import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.testing.renderedText
-import org.churchpresenter.sharedui.testing.showsContainingText
 
 /**
  * The rest of the ATEM upload dialog's content: the design-vs-switcher size warnings, the slot
@@ -113,7 +113,10 @@ class LowerThirdAtemDialogExtraTest {
         val answer = CompletableDeferred<Unit>()
         lowerThirdTab(
             atemReachable = true,
-            queryAtemState = { _, _ -> answer.await(); state(fps = 25.0) },
+            queryAtemState = { _, _ ->
+                answer.await()
+                state(fps = 25.0)
+            },
             settings = { s -> s.copy(atemSettings = s.atemSettings.copy(detectedClipMaxFrames = listOf(600))) },
         ) { _ ->
             openAtemDialog()
@@ -132,7 +135,10 @@ class LowerThirdAtemDialogExtraTest {
         val queried = mutableListOf<String>()
         lowerThirdTab(
             atemReachable = true,
-            queryAtemState = { host, _ -> queried += host; state() },
+            queryAtemState = { host, _ ->
+                queried += host
+                state()
+            },
         ) { _ ->
             openAtemDialog()
             onAllNodes(isSelectable())[1].performClick()

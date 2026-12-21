@@ -48,16 +48,28 @@ class SharedRecomposeTest {
                 val gen = f.generation
                 Column {
                     GoLiveButton(
-                        onClick = { lives++; gen }, tooltipText = "Go Live", enabled = f.enabled, dimmed = f.on,
+                        onClick = {
+                            lives++
+                            gen
+                        },
+                        tooltipText = "Go Live",
+                        enabled = f.enabled,
+                        dimmed = f.on,
                     )
                     AddToScheduleButton(
-                        onClick = { gen }, tooltipText = "Add", enabled = f.enabled, modifier = Modifier,
+                        onClick = { gen },
+                        tooltipText = "Add",
+                        enabled = f.enabled,
+                        modifier = Modifier,
                     )
                     SavePresetButton(onClick = { gen }, tooltipText = "Save", enabled = f.enabled, modifier = Modifier)
                 }
             }
         }
-        repeat(3) { f.flip(); waitForIdle() }
+        repeat(3) {
+            f.flip()
+            waitForIdle()
+        }
         onNodeWithContentDescription("Go Live").performClick()
         waitForIdle()
         assertEquals(1, lives)
@@ -76,21 +88,36 @@ class SharedRecomposeTest {
                 val gen = f.generation
                 Column {
                     LabeledCheckbox(
-                        checked = f.on, onCheckedChange = { f.on = it; gen }, label = "Box",
-                        enabled = f.enabled, supporting = if (f.atEnd) "help" else null,
+                        checked = f.on,
+                        onCheckedChange = {
+                            f.on = it
+                            gen
+                        },
+                        label = "Box",
+                        enabled = f.enabled,
+                        supporting = if (f.atEnd) "help" else null,
                     )
                     LabeledRadioButton(
-                        selected = f.on, onClick = { gen }, label = "Radio",
-                        enabled = f.enabled, supporting = if (f.atEnd) "help" else null,
+                        selected = f.on,
+                        onClick = { gen },
+                        label = "Radio",
+                        enabled = f.enabled,
+                        supporting = if (f.atEnd) "help" else null,
                     )
                     LabeledSwitch(
-                        checked = f.on, onCheckedChange = { gen }, label = "Switch",
-                        enabled = f.enabled, supporting = if (f.atEnd) "help" else null,
+                        checked = f.on,
+                        onCheckedChange = { gen },
+                        label = "Switch",
+                        enabled = f.enabled,
+                        supporting = if (f.atEnd) "help" else null,
                     )
                 }
             }
         }
-        repeat(3) { f.flip(); waitForIdle() }
+        repeat(3) {
+            f.flip()
+            waitForIdle()
+        }
         onNodeWithText("Box").performClick()
         waitForIdle()
         assertEquals(false, f.on)
@@ -116,7 +143,10 @@ class SharedRecomposeTest {
                 )
             }
         }
-        repeat(3) { f.flip(); waitForIdle() }
+        repeat(3) {
+            f.flip()
+            waitForIdle()
+        }
         onNodeWithContentDescription("Bold").assertExists()
     }
 
@@ -128,7 +158,10 @@ class SharedRecomposeTest {
                 val gen = f.generation
                 Column {
                     SettingsSection(
-                        title = "Section $gen", collapsible = f.atEnd, expanded = f.on, onExpandedChange = { gen },
+                        title = "Section $gen",
+                        collapsible = f.atEnd,
+                        expanded = f.on,
+                        onExpandedChange = { gen },
                     ) { DropdownSettingsField("One", listOf("One", "Two"), { gen }, label = if (f.on) "L" else "") }
                     SettingRow("Row", width = if (f.on) 100.dp else 120.dp) { ColorPickerField("#FF0000", { gen }) }
                     SettingSwitchRow("Switch", f.on, { gen })
@@ -136,7 +169,10 @@ class SharedRecomposeTest {
                 }
             }
         }
-        repeat(3) { f.flip(); waitForIdle() }
+        repeat(3) {
+            f.flip()
+            waitForIdle()
+        }
         onNodeWithText("Section 3").assertExists()
     }
 }

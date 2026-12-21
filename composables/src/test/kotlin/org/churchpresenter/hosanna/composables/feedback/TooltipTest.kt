@@ -81,7 +81,10 @@ class TooltipTest {
         start()
         hover("Settings")
         wait(500)
-        onNodeWithContentDescription("Settings").performMouseInput { press(); release() }
+        onNodeWithContentDescription("Settings").performMouseInput {
+            press()
+            release()
+        }
         wait(200)
         onNodeWithText("Settings").assertDoesNotExist()
         wait(1000)

@@ -3,24 +3,24 @@ package org.churchpresenter.app.churchpresenter
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.State
-import org.churchpresenter.settings.utils.AppDataDir
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import org.churchpresenter.bibletab.BibleEngineClient
 import org.churchpresenter.bibletab.BibleViewModel
-import org.churchpresenter.dictionary.DictionaryViewModel
-import org.churchpresenter.slides.viewmodel.PicturesViewModel
-import org.churchpresenter.media.soundtrack.SoundtrackPlayer
-import org.churchpresenter.server.InstanceLinkStatus
-import org.churchpresenter.slides.viewmodel.PresentationViewModel
-import org.churchpresenter.canvas.SceneViewModel
-import org.churchpresenter.schedule.ScheduleViewModel
-import org.churchpresenter.songs.SongsViewModel
-import org.churchpresenter.server.InstanceLinkLogSide
-import org.churchpresenter.server.InstanceLinkLogger
 import org.churchpresenter.bibletab.onEngineScripture
 import org.churchpresenter.bibletab.onEngineVersion
+import org.churchpresenter.canvas.SceneViewModel
+import org.churchpresenter.dictionary.DictionaryViewModel
+import org.churchpresenter.media.soundtrack.SoundtrackPlayer
+import org.churchpresenter.schedule.ScheduleViewModel
+import org.churchpresenter.server.InstanceLinkLogSide
+import org.churchpresenter.server.InstanceLinkLogger
+import org.churchpresenter.server.InstanceLinkStatus
 import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.utils.AppDataDir
+import org.churchpresenter.slides.viewmodel.PicturesViewModel
+import org.churchpresenter.slides.viewmodel.PresentationViewModel
+import org.churchpresenter.songs.SongsViewModel
 
 /**
  * The ViewModels the main screen owns, created once and disposed with it.

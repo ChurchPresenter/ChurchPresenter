@@ -2,14 +2,14 @@
 
 package org.churchpresenter.bibleeditor.screenshot
 
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.performTextReplacement
 import org.churchpresenter.bibleeditor.EditorFixture.Companion.KJV_17
 import org.churchpresenter.bibleeditor.ui.GateDispatcher
 import org.churchpresenter.bibleeditor.ui.click
-import org.churchpresenter.bibleeditor.ui.isShowing
 import org.churchpresenter.bibleeditor.ui.draftField
+import org.churchpresenter.bibleeditor.ui.isShowing
 import org.churchpresenter.bibleeditor.ui.openChapterPicker
 import kotlin.test.Test
 
@@ -77,16 +77,20 @@ class BibleEditorDialogsScreenshotTest {
     fun `the chapter picker`() = shoot("chapter_picker", Shot(rootIndex = 1)) { openChapterPicker() }
 
     @Test
-    fun `the chapter picker in a book with nothing missing`() = shoot("chapter_picker_complete_book",
-        Shot(rootIndex = 1)) {
+    fun `the chapter picker in a book with nothing missing`() = shoot(
+        "chapter_picker_complete_book",
+        Shot(rootIndex = 1),
+    ) {
         click("Matthew")
         click("Mark")
         openChapterPicker()
     }
 
     @Test
-    fun `the chapter picker with nothing left missing`() = shoot("chapter_picker_nothing_missing",
-        Shot(rootIndex = 1)) {
+    fun `the chapter picker with nothing left missing`() = shoot(
+        "chapter_picker_nothing_missing",
+        Shot(rootIndex = 1),
+    ) {
         restoreVerse11()
         openChapterPicker()
     }

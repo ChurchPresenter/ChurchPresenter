@@ -73,8 +73,11 @@ class CaptionTextRenderTest {
         setContent {
             Box(Modifier.width(400.dp)) { BottomAlignedText(AnnotatedString("Grace and peace"), style, maxLines = 3) }
         }
-        assertEquals(listOf("Grace and peace"), onAllNodes(hasText("Grace", substring = true)).fetchSemanticsNodes()
-            .map { n -> n.config.getOrNull(SemanticsProperties.Text).orEmpty().joinToString("") { it.text } })
+        assertEquals(
+            listOf("Grace and peace"),
+            onAllNodes(hasText("Grace", substring = true)).fetchSemanticsNodes()
+                .map { n -> n.config.getOrNull(SemanticsProperties.Text).orEmpty().joinToString("") { it.text } },
+        )
     }
 
     @Test
@@ -92,8 +95,11 @@ class CaptionTextRenderTest {
     fun `a caption given only its text, style and line limit draws with the defaults`() = runComposeUiTest {
         // No backdrop, no outline, 1x, no roll-up, not paged: what a caller that styles nothing gets.
         setContent { Box(Modifier.width(400.dp)) { BottomAlignedText(AnnotatedString("Amen"), style, 2) } }
-        assertEquals(listOf("Amen"), onAllNodes(hasText("Amen")).fetchSemanticsNodes()
-            .map { n -> n.config.getOrNull(SemanticsProperties.Text).orEmpty().joinToString("") { it.text } })
+        assertEquals(
+            listOf("Amen"),
+            onAllNodes(hasText("Amen")).fetchSemanticsNodes()
+                .map { n -> n.config.getOrNull(SemanticsProperties.Text).orEmpty().joinToString("") { it.text } },
+        )
     }
 
     @Test

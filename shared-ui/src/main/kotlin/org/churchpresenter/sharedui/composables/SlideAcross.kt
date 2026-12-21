@@ -71,8 +71,11 @@ fun SlideAcross(
             modifier = Modifier
                 .align(alignment)
                 .then(
-                    if (horizontal) Modifier.wrapContentWidth(unbounded = true)
-                    else Modifier.wrapContentHeight(unbounded = true),
+                    if (horizontal) {
+                        Modifier.wrapContentWidth(unbounded = true)
+                    } else {
+                        Modifier.wrapContentHeight(unbounded = true)
+                    },
                 )
                 .onSizeChanged { contentPx = if (horizontal) it.width else it.height }
                 .graphicsLayer {

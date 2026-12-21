@@ -1,7 +1,5 @@
 package org.churchpresenter.canvas
 
-import androidx.compose.ui.graphics.toArgb
-import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -10,10 +8,10 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -22,18 +20,20 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.scene.PathPoint
@@ -41,7 +41,7 @@ import org.churchpresenter.core.models.scene.Scene
 import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.core.models.scene.SourceTransform
 import org.churchpresenter.core.models.scene.forArea
-import androidx.compose.foundation.shape.CircleShape
+import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import java.awt.Cursor
 import java.util.UUID
 import kotlin.math.abs
@@ -53,7 +53,7 @@ private const val HANDLE_MIDPOINT = 0.5f
 
 data class SnapLine(
     val orientation: SnapOrientation,
-    val position: Float // normalized 0-1
+    val position: Float, // normalized 0-1
 )
 
 enum class SnapOrientation { HORIZONTAL, VERTICAL }
@@ -113,9 +113,7 @@ fun SceneCanvas(
                 .onSizeChanged { canvasSize = it }
                 .then(
                     if (isInteractive && activeTool == "select") {
-                        Modifier.pointerInput(Unit) {
-                            detectTapGestures { onSourceSelected(null) }
-                        }
+                        Modifier.pointerInput(Unit) { detectTapGestures { onSourceSelected(null) } }
                     } else if (isInteractive && activeTool != "select") {
                         // Drawing mode pointer input
                         Modifier.pointerInput(activeTool, drawingStrokeColor, drawingFillColor, drawingStrokeWidth) {
@@ -153,7 +151,9 @@ fun SceneCanvas(
                                         val shape = drawnShape(
                                             tool = activeTool,
                                             stroke = ShapeStroke(
-                                                drawingStrokeColor, drawingFillColor, drawingStrokeWidth,
+                                                drawingStrokeColor,
+                                                drawingFillColor,
+                                                drawingStrokeWidth,
                                             ),
                                             start = drawStartNorm,
                                             end = drawCurrentNorm,
@@ -162,11 +162,11 @@ fun SceneCanvas(
                                         onShapeDrawn?.invoke(shape)
                                         freehandPoints = emptyList()
                                     }
-                                }
+                                },
                             )
                         }
-                    } else Modifier
-                )
+                    } else { Modifier },
+                ),
         ) {
             val density = LocalDensity.current
             val cw = canvasSize.width.toFloat()
@@ -174,22 +174,15 @@ fun SceneCanvas(
             val fontScale =
                 if (drawn.canvasWidth > 0 && cw > 0) (cw / density.density) / drawn.canvasWidth.toFloat() else 1f
 
-            // Render sources in order (first = back, last = front)
-            drawn.sources.forEach { source ->
-                if (!source.visible) return@forEach
-                SceneSourceLayer(
-                    source = source,
-                    canvasPx = Size(cw, ch),
-                    fontScale = fontScale,
-                    isSelected = isInteractive && source.id == selectedSourceId,
-                    isInteractive = isInteractive,
-                    activeTool = activeTool,
-                    onSourceSelected = onSourceSelected,
-                )
-            }
+            SceneLayers(drawn, Size(cw, ch), fontScale, selectedSourceId, isInteractive, activeTool, onSourceSelected)
             // The selected layer's grip goes above them all, so a covered layer can still be moved.
-            SelectedSourceGrip(drawn.sources, selectedSourceId.takeIf { isInteractive }, Size(cw, ch), activeTool,
-                onTransformChanged) { activeSnapLines = it }
+            SelectedSourceGrip(
+                drawn.sources,
+                selectedSourceId.takeIf { isInteractive },
+                Size(cw, ch),
+                activeTool,
+                onTransformChanged,
+            ) { activeSnapLines = it }
 
             // Draw snap guide lines
             if (activeSnapLines.isNotEmpty() && cw > 0 && ch > 0) SnapGuides(activeSnapLines)
@@ -231,9 +224,10 @@ internal fun drawnShape(
                 val maxX = maxOf(start.x, end.x)
                 val maxY = maxOf(start.y, end.y)
                 SourceTransform(
-                    x = minX, y = minY,
+                    x = minX,
+                    y = minY,
                     width = (maxX - minX).coerceAtLeast(MIN_SHAPE_EXTENT),
-                    height = (maxY - minY).coerceAtLeast(MIN_SHAPE_EXTENT)
+                    height = (maxY - minY).coerceAtLeast(MIN_SHAPE_EXTENT),
                 )
             }
             "freehand" -> {
@@ -242,9 +236,10 @@ internal fun drawnShape(
                 val maxX = freehand.maxOf { it.x }
                 val maxY = freehand.maxOf { it.y }
                 SourceTransform(
-                    x = minX, y = minY,
+                    x = minX,
+                    y = minY,
                     width = (maxX - minX).coerceAtLeast(MIN_SHAPE_EXTENT),
-                    height = (maxY - minY).coerceAtLeast(MIN_SHAPE_EXTENT)
+                    height = (maxY - minY).coerceAtLeast(MIN_SHAPE_EXTENT),
                 )
             }
             else -> SourceTransform(x = x, y = y, width = w, height = h)
@@ -267,12 +262,12 @@ internal fun drawnShape(
             listOf(
                 PathPoint(
                     (start.x - minX) / rangeX,
-                    (start.y - minY) / rangeY
+                    (start.y - minY) / rangeY,
                 ),
                 PathPoint(
                     (end.x - minX) / rangeX,
-                    (end.y - minY) / rangeY
-                )
+                    (end.y - minY) / rangeY,
+                ),
             )
         } else if (tool == "freehand") {
             // Normalize points relative to bounding box
@@ -283,7 +278,7 @@ internal fun drawnShape(
             freehand.map { p ->
                 PathPoint((p.x - minX) / rangeX, (p.y - minY) / rangeY)
             }
-        } else emptyList()
+        } else { emptyList() },
     )
 }
 
@@ -300,7 +295,7 @@ private fun SnapGuides(snapLines: List<SnapLine>) {
                         start = Offset(px, 0f),
                         end = Offset(px, size.height),
                         strokeWidth = 1f,
-                        pathEffect = dashEffect
+                        pathEffect = dashEffect,
                     )
                 }
                 SnapOrientation.HORIZONTAL -> {
@@ -310,7 +305,7 @@ private fun SnapGuides(snapLines: List<SnapLine>) {
                         start = Offset(0f, py),
                         end = Offset(size.width, py),
                         strokeWidth = 1f,
-                        pathEffect = dashEffect
+                        pathEffect = dashEffect,
                     )
                 }
             }
@@ -334,7 +329,7 @@ private fun DrawingPreview(tool: String, start: Offset, end: Offset, freehand: L
                     color = previewColor,
                     topLeft = Offset(left, top),
                     size = Size(right - left, bottom - top),
-                    style = previewStroke
+                    style = previewStroke,
                 )
             }
             "ellipse" -> {
@@ -346,7 +341,7 @@ private fun DrawingPreview(tool: String, start: Offset, end: Offset, freehand: L
                     color = previewColor,
                     topLeft = Offset(left, top),
                     size = Size(right - left, bottom - top),
-                    style = previewStroke
+                    style = previewStroke,
                 )
             }
             "line", "arrow" -> {
@@ -354,7 +349,7 @@ private fun DrawingPreview(tool: String, start: Offset, end: Offset, freehand: L
                     color = previewColor,
                     start = Offset(start.x * size.width, start.y * size.height),
                     end = Offset(end.x * size.width, end.y * size.height),
-                    strokeWidth = 2f
+                    strokeWidth = 2f,
                 )
             }
             "freehand" -> {
@@ -467,7 +462,7 @@ internal data class ResizeHandleDef(
     /** 0, 0.5 or 1 along the source's height — 0 is its top edge. */
     val anchorY: Float,
     val cursor: Int,
-    val onDrag: (SourceTransform, Offset) -> SourceTransform
+    val onDrag: (SourceTransform, Offset) -> SourceTransform,
 )
 
 /**
@@ -484,7 +479,8 @@ internal data class ResizeHandleDef(
  */
 internal fun resizeHandles(canvasWidth: Float, canvasHeight: Float): List<ResizeHandleDef> = listOf(
     ResizeHandleDef(0f, 0f, Cursor.NW_RESIZE_CURSOR) { t, d ->
-        val dx = d.x / canvasWidth; val dy = d.y / canvasHeight
+        val dx = d.x / canvasWidth
+        val dy = d.y / canvasHeight
         t.copy(x = t.x + dx, y = t.y + dy, width = t.width - dx, height = t.height - dy)
     },
     ResizeHandleDef(HANDLE_MIDPOINT, 0f, Cursor.N_RESIZE_CURSOR) { t, d ->
@@ -492,7 +488,8 @@ internal fun resizeHandles(canvasWidth: Float, canvasHeight: Float): List<Resize
         t.copy(y = t.y + dy, height = t.height - dy)
     },
     ResizeHandleDef(1f, 0f, Cursor.NE_RESIZE_CURSOR) { t, d ->
-        val dx = d.x / canvasWidth; val dy = d.y / canvasHeight
+        val dx = d.x / canvasWidth
+        val dy = d.y / canvasHeight
         t.copy(y = t.y + dy, width = t.width + dx, height = t.height - dy)
     },
     ResizeHandleDef(0f, HANDLE_MIDPOINT, Cursor.W_RESIZE_CURSOR) { t, d ->
@@ -504,7 +501,8 @@ internal fun resizeHandles(canvasWidth: Float, canvasHeight: Float): List<Resize
         t.copy(width = t.width + dx)
     },
     ResizeHandleDef(0f, 1f, Cursor.SW_RESIZE_CURSOR) { t, d ->
-        val dx = d.x / canvasWidth; val dy = d.y / canvasHeight
+        val dx = d.x / canvasWidth
+        val dy = d.y / canvasHeight
         t.copy(x = t.x + dx, width = t.width - dx, height = t.height + dy)
     },
     ResizeHandleDef(HANDLE_MIDPOINT, 1f, Cursor.S_RESIZE_CURSOR) { t, d ->
@@ -512,9 +510,10 @@ internal fun resizeHandles(canvasWidth: Float, canvasHeight: Float): List<Resize
         t.copy(height = t.height + dy)
     },
     ResizeHandleDef(1f, 1f, Cursor.SE_RESIZE_CURSOR) { t, d ->
-        val dx = d.x / canvasWidth; val dy = d.y / canvasHeight
+        val dx = d.x / canvasWidth
+        val dy = d.y / canvasHeight
         t.copy(width = t.width + dx, height = t.height + dy)
-    }
+    },
 )
 
 @Composable
@@ -522,7 +521,7 @@ internal fun ResizeHandles(
     transform: SourceTransform,
     canvasWidth: Float,
     canvasHeight: Float,
-    onTransformChanged: (SourceTransform) -> Unit
+    onTransformChanged: (SourceTransform) -> Unit,
 ) {
     val handleSize = 8.dp
     val density = LocalDensity.current
@@ -532,7 +531,7 @@ internal fun ResizeHandles(
 
     val centerPx = Offset(
         (transform.x + transform.width / 2f) * canvasWidth,
-        (transform.y + transform.height / 2f) * canvasHeight
+        (transform.y + transform.height / 2f) * canvasHeight,
     )
     val angleRad = Math.toRadians(transform.rotation.toDouble())
     val cosA = cos(angleRad).toFloat()
@@ -565,11 +564,11 @@ internal fun ResizeHandles(
                         onTransformChanged(
                             newTransform.copy(
                                 width = newTransform.width.coerceAtLeast(minSize),
-                                height = newTransform.height.coerceAtLeast(minSize)
-                            )
+                                height = newTransform.height.coerceAtLeast(minSize),
+                            ),
                         )
                     }
-                }
+                },
         )
     }
 }
@@ -579,7 +578,7 @@ internal fun RotateHandle(
     transform: SourceTransform,
     canvasWidth: Float,
     canvasHeight: Float,
-    onTransformChanged: (SourceTransform) -> Unit
+    onTransformChanged: (SourceTransform) -> Unit,
 ) {
     val handleSize = 10.dp
     val handleOffset = 25.dp
@@ -588,7 +587,7 @@ internal fun RotateHandle(
 
     val centerPx = Offset(
         (transform.x + transform.width / 2f) * canvasWidth,
-        (transform.y + transform.height / 2f) * canvasHeight
+        (transform.y + transform.height / 2f) * canvasHeight,
     )
     val angleRad = Math.toRadians(transform.rotation.toDouble())
     val cosA = cos(angleRad).toFloat()
@@ -631,7 +630,7 @@ internal fun RotateHandle(
                         val handleCenterX = cx + dxx * cA - dyy * sA
                         val handleCenterY = cy + dxx * sA + dyy * cA
                         startAngle = Math.toDegrees(
-                            atan2((handleCenterY - cy).toDouble(), (handleCenterX - cx).toDouble())
+                            atan2((handleCenterY - cy).toDouble(), (handleCenterX - cx).toDouble()),
                         ).toFloat()
                         startRotation = ct.rotation
                     },
@@ -646,13 +645,13 @@ internal fun RotateHandle(
                         val pointerX = hxPx + change.position.x + handleSizePx / 2f
                         val pointerY = hyPx + change.position.y + handleSizePx / 2f
                         val currentAngle = Math.toDegrees(
-                            atan2((pointerY - cy).toDouble(), (pointerX - cx).toDouble())
+                            atan2((pointerY - cy).toDouble(), (pointerX - cx).toDouble()),
                         ).toFloat()
                         val delta = currentAngle - startAngle
                         onTransformChanged(ct.copy(rotation = startRotation + delta))
-                    }
+                    },
                 )
-            }
+            },
     )
 }
 
@@ -660,3 +659,28 @@ internal fun RotateHandle(
 private fun solidHex(hex: String): String = "#%06X".format(parseHexColor(hex).toArgb() and RGB_MASK)
 
 private const val RGB_MASK = 0xFFFFFF
+
+/** Every visible source, in order: first at the back, last at the front. */
+@Composable
+private fun SceneLayers(
+    drawn: Scene,
+    canvasPx: Size,
+    fontScale: Float,
+    selectedSourceId: String?,
+    isInteractive: Boolean,
+    activeTool: String,
+    onSourceSelected: (String?) -> Unit,
+) {
+    drawn.sources.forEach { source ->
+        if (!source.visible) return@forEach
+        SceneSourceLayer(
+            source = source,
+            canvasPx = canvasPx,
+            fontScale = fontScale,
+            isSelected = isInteractive && source.id == selectedSourceId,
+            isInteractive = isInteractive,
+            activeTool = activeTool,
+            onSourceSelected = onSourceSelected,
+        )
+    }
+}

@@ -608,7 +608,11 @@
     <string name="schedule_density_normal">معمولی</string>
     <string name="schedule_density_detailed">با جزئیات</string>
     <string name="tooltip_schedule_options">گزینه‌های برنامه</string>
-    <string name="schedule_show_buttons_under_title">نمایش دکمه‌ها زیر عنوان</string>
+    <string name="schedule_row_buttons">دکمه‌های ردیف</string>
+    <string name="schedule_row_buttons_over_title">روی عنوان</string>
+    <string name="schedule_row_buttons_play_menu">منو</string>
+    <string name="schedule_row_buttons_under_title">زیر عنوان</string>
+    <string name="schedule_row_more">گزینه‌های بیشتر</string>
     <string name="schedule_option_item_count">شمار موارد</string>
     <string name="schedule_option_zoom">کنترل‌های بزرگ‌نمایی</string>
     <string name="schedule_option_icon_size">اندازه نمادهای نوار ابزار</string>

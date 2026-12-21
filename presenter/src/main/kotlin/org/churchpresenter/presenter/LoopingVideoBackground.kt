@@ -1,13 +1,10 @@
 package org.churchpresenter.presenter
 
-import org.churchpresenter.sharedui.utils.rememberFileExists
-import org.churchpresenter.canvas.SceneVideoSpec
-import org.churchpresenter.canvas.SharedSceneVideoCache
 import androidx.compose.foundation.Image
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -16,8 +13,11 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import org.churchpresenter.canvas.SceneVideoSpec
+import org.churchpresenter.canvas.SharedSceneVideoCache
 import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.media.composables.isVlcAvailable
+import org.churchpresenter.sharedui.utils.rememberFileExists
 
 /** A background is silent; the file may still carry an audio track. */
 private const val SILENT = 0f
@@ -37,7 +37,7 @@ private const val SILENT = 0f
 @Composable
 fun LoopingVideoBackground(
     videoPath: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val playable = rememberFileExists(videoPath) == true &&
         isVlcAvailable && !CrashReporter.videoBackgroundsDisabled
@@ -62,7 +62,7 @@ fun LoopingVideoBackground(
             bitmap = it,
             contentDescription = null,
             contentScale = ContentScale.Crop,
-            modifier = modifier
+            modifier = modifier,
         )
     }
 }

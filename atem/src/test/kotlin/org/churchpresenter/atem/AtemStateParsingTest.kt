@@ -100,7 +100,7 @@ class AtemStateParsingTest {
     @Test
     fun `a name length longer than the payload is clamped`() {
         val p = stillSlot(0, true, "Hi")
-        p[23] = 99   // device claims 99 bytes of name in a payload that has 2
+        p[23] = 99 // device claims 99 bytes of name in a payload that has 2
         val slots = client.parseStillSlots(mapOf("MPfe" to listOf(p)))
 
         // Clamped rather than throwing: one malformed slot must not take the whole dialog down.
@@ -270,7 +270,7 @@ class AtemStateParsingTest {
     @Test
     fun `a command claiming to run past the packet end stops the scan`() {
         val out = ByteArray(8)
-        u16(999).copyInto(out, 0)   // says 999 bytes in an 8-byte tail
+        u16(999).copyInto(out, 0) // says 999 bytes in an 8-byte tail
         "VidM".toByteArray(Charsets.US_ASCII).copyInto(out, 4)
 
         val commands = client.parseAllCommands(ByteArray(12) + out)
@@ -340,7 +340,7 @@ class AtemStateParsingTest {
         // leave the offset unmoved and spin forever on the same bytes.
         val packet = ByteArray(12 + 8)
         packet[12] = 0
-        packet[13] = 3   // a 3-byte command: shorter than its own header
+        packet[13] = 3 // a 3-byte command: shorter than its own header
 
         assertTrue(client.parseAllCommands(packet).isEmpty())
     }

@@ -1,9 +1,5 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.strings.generated.resources.clear
-import org.churchpresenter.hosanna.composables.field.SearchField
-import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
-import org.churchpresenter.hosanna.composables.chip.FilterChip
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -18,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -34,13 +29,18 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import org.churchpresenter.bibletab.BibleBookNames
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.hosanna.composables.field.SearchField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_close
 import org.churchpresenter.sharedui.composables.TooltipIconButton
 import org.churchpresenter.strings.generated.resources.Res
@@ -48,8 +48,6 @@ import org.churchpresenter.strings.generated.resources.book_names
 import org.churchpresenter.strings.generated.resources.book_names_clear
 import org.churchpresenter.strings.generated.resources.book_names_failed_text
 import org.churchpresenter.strings.generated.resources.book_names_failed_title
-import org.churchpresenter.strings.generated.resources.book_names_some_text
-import org.churchpresenter.strings.generated.resources.book_names_some_title
 import org.churchpresenter.strings.generated.resources.book_names_file_text
 import org.churchpresenter.strings.generated.resources.book_names_file_title
 import org.churchpresenter.strings.generated.resources.book_names_filter_all
@@ -63,15 +61,12 @@ import org.churchpresenter.strings.generated.resources.book_names_old_testament
 import org.churchpresenter.strings.generated.resources.book_names_one_override
 import org.churchpresenter.strings.generated.resources.book_names_overridden
 import org.churchpresenter.strings.generated.resources.book_names_overrides
+import org.churchpresenter.strings.generated.resources.book_names_some_text
+import org.churchpresenter.strings.generated.resources.book_names_some_title
 import org.churchpresenter.strings.generated.resources.cancel
+import org.churchpresenter.strings.generated.resources.clear
 import org.churchpresenter.strings.generated.resources.close
 import org.churchpresenter.strings.generated.resources.save
-import org.churchpresenter.theme.DefaultAppShapes
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
@@ -79,6 +74,10 @@ import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.DefaultAppShapes
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 private val DIALOG_SHAPE = DefaultAppShapes.panel
 private const val BANNER_FILL_ALPHA = 0.08f
@@ -173,8 +172,7 @@ private fun DialogHeader(title: String, onClose: () -> Unit) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 stringResource(Res.string.book_names),
-                fontSize = AppTheme.typography.title.fontSize,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.titleSemiBold,
                 color = AppTheme.colors.onSurface,
             )
             Text(
@@ -223,8 +221,7 @@ private fun SourceBanner(module: ModuleBookNames) {
         Column {
             Text(
                 stringResource(title),
-                fontSize = AppTheme.typography.caption.fontSize,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.onSurface,
             )
             Text(

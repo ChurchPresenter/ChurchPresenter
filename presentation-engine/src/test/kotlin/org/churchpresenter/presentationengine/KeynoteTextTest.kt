@@ -39,9 +39,15 @@ class KeynoteTextTest {
         Fixtures.ProtoWriter().apply { bytesField(2, reference(showId)) }.toByteArray()
 
     private fun show(nodeIds: List<Long>): ByteArray {
-        val size = Fixtures.ProtoWriter().apply { floatField(1, 1920f); floatField(2, 1080f) }.toByteArray()
+        val size = Fixtures.ProtoWriter().apply {
+            floatField(1, 1920f)
+            floatField(2, 1080f)
+        }.toByteArray()
         val tree = Fixtures.ProtoWriter().apply { nodeIds.forEach { bytesField(2, reference(it)) } }.toByteArray()
-        return Fixtures.ProtoWriter().apply { bytesField(3, tree); bytesField(4, size) }.toByteArray()
+        return Fixtures.ProtoWriter().apply {
+            bytesField(3, tree)
+            bytesField(4, size)
+        }.toByteArray()
     }
 
     private fun slideNode(slideId: Long): ByteArray =
@@ -60,9 +66,18 @@ class KeynoteTextTest {
         Fixtures.ProtoWriter().apply { bytesField(1, reference(storageId)) }.toByteArray()
 
     private fun geometry(x: Float, y: Float): ByteArray {
-        val point = Fixtures.ProtoWriter().apply { floatField(1, x); floatField(2, y) }.toByteArray()
-        val size = Fixtures.ProtoWriter().apply { floatField(1, 400f); floatField(2, 200f) }.toByteArray()
-        return Fixtures.ProtoWriter().apply { bytesField(1, point); bytesField(2, size) }.toByteArray()
+        val point = Fixtures.ProtoWriter().apply {
+            floatField(1, x)
+            floatField(2, y)
+        }.toByteArray()
+        val size = Fixtures.ProtoWriter().apply {
+            floatField(1, 400f)
+            floatField(2, 200f)
+        }.toByteArray()
+        return Fixtures.ProtoWriter().apply {
+            bytesField(1, point)
+            bytesField(2, size)
+        }.toByteArray()
     }
 
     /** TSWP.ShapeInfoArchive — geometry hangs off ShapeArchive.super, one level deeper. */

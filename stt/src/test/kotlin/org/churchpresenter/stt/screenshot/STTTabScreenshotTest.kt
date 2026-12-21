@@ -8,7 +8,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.settings.STTSettings
 import org.churchpresenter.settings.STTTabView
+import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureTo
 import org.churchpresenter.stt.STTLabel
+import org.churchpresenter.stt.STTManager
 import org.churchpresenter.stt.highlight
 import org.churchpresenter.stt.live
 import org.churchpresenter.stt.sttButton
@@ -17,10 +20,7 @@ import org.churchpresenter.stt.transcribe
 import org.churchpresenter.stt.transcribeInProgress
 import org.churchpresenter.stt.translate
 import org.churchpresenter.stt.translateInProgress
-import org.churchpresenter.stt.STTManager
 import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.sharedui.screenshot.bothThemes
 
 /**
  * Every state of the live-captions tab, in both themes.
@@ -67,7 +67,10 @@ class STTTabScreenshotTest {
 
     @Test
     fun `the connection dropped and is being retried`() =
-        shoot("reconnecting", seed = { applyConnectError(); applyDisconnected(reason = "transport close") })
+        shoot("reconnecting", seed = {
+            applyConnectError()
+            applyDisconnected(reason = "transport close")
+        })
 
     @Test
     fun `connected, waiting for the first caption`() = shoot("waiting", seed = { applyConnected() })
@@ -82,7 +85,10 @@ class STTTabScreenshotTest {
     fun `a phrase still being spoken`() = shoot(
         "in_progress",
         settings = STTSettings(serverUrl = URL, tab = STTTabView(showInProgress = true)),
-        seed = { live(*SERMON); transcribeInProgress("and he said to them") },
+        seed = {
+            live(*SERMON)
+            transcribeInProgress("and he said to them")
+        },
     )
 
     @Test
@@ -111,7 +117,11 @@ class STTTabScreenshotTest {
     fun `translation only`() = shoot(
         "translate_only",
         settings = STTSettings(serverUrl = URL, tab = STTTabView(shows = "translate")),
-        seed = { applyConnected(); transcribe(*SERMON); translate(*SERMON_ES) },
+        seed = {
+            applyConnected()
+            transcribe(*SERMON)
+            translate(*SERMON_ES)
+        },
     )
 
     // Not shot: translate mode with only a transcription in. The tab draws the same "waiting" panel
@@ -122,7 +132,11 @@ class STTTabScreenshotTest {
     fun `both columns`() = shoot(
         "both_columns",
         settings = STTSettings(serverUrl = URL, tab = STTTabView(shows = "both")),
-        seed = { applyConnected(); transcribe(*SERMON); translate(*SERMON_ES) },
+        seed = {
+            applyConnected()
+            transcribe(*SERMON)
+            translate(*SERMON_ES)
+        },
     )
 
     @Test
@@ -158,7 +172,11 @@ class STTTabScreenshotTest {
     fun `both columns in a narrow panel`() = shoot(
         "narrow_both_columns",
         settings = STTSettings(serverUrl = URL, tab = STTTabView(shows = "both")),
-        seed = { applyConnected(); transcribe(*SERMON); translate(*SERMON_ES) },
+        seed = {
+            applyConnected()
+            transcribe(*SERMON)
+            translate(*SERMON_ES)
+        },
         width = 620.dp,
     )
 

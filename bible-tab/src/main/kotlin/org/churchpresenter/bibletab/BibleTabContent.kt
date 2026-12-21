@@ -1,38 +1,16 @@
 package org.churchpresenter.bibletab
 
-import org.churchpresenter.settings.BracketMarkupFeature
-import org.churchpresenter.theme.spacing04
-import org.churchpresenter.theme.spacing08
-import org.churchpresenter.strings.generated.resources.bible_no_match_inside_words
-import org.churchpresenter.strings.generated.resources.bible_no_match_body_exact
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import org.churchpresenter.sharedui.composables.EmptyStateSecondaryButton
-import org.churchpresenter.strings.generated.resources.bible_no_match_clear
-import org.churchpresenter.strings.generated.resources.bible_no_match_body_book
-import org.churchpresenter.strings.generated.resources.bible_no_match_body
-import org.churchpresenter.strings.generated.resources.bible_no_match_title_book
-import org.churchpresenter.strings.generated.resources.bible_no_match_title
-import org.churchpresenter.strings.generated.resources.bible_empty_open_settings
-import org.churchpresenter.strings.generated.resources.bible_empty_body
-import org.churchpresenter.strings.generated.resources.bible_empty_title
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.icons.generated.resources.ic_close
-import org.churchpresenter.icons.generated.resources.ic_search
-import org.churchpresenter.icons.generated.resources.ic_settings
-import org.churchpresenter.icons.generated.resources.ic_storage_bible
-import org.churchpresenter.sharedui.composables.EmptyStateContent
-import org.churchpresenter.sharedui.composables.EmptyStateButton
-import org.churchpresenter.sharedui.guide.guideTarget
-import org.churchpresenter.sharedui.guide.GuideTargets
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -42,9 +20,35 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.icons.generated.resources.ic_close
+import org.churchpresenter.icons.generated.resources.ic_search
+import org.churchpresenter.icons.generated.resources.ic_settings
+import org.churchpresenter.icons.generated.resources.ic_storage_bible
+import org.churchpresenter.settings.BracketMarkupFeature
+import org.churchpresenter.settings.moveBibleTranslation
+import org.churchpresenter.settings.swapBibleTranslations
+import org.churchpresenter.sharedui.composables.EmptyStateButton
+import org.churchpresenter.sharedui.composables.EmptyStateContent
+import org.churchpresenter.sharedui.composables.EmptyStateSecondaryButton
+import org.churchpresenter.sharedui.composables.FocusLostBanner
+import org.churchpresenter.sharedui.composables.FocusLostRescueState
+import org.churchpresenter.sharedui.composables.SearchKeyboardBanner
+import org.churchpresenter.sharedui.composables.bibleListCard
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_cross_references_count
 import org.churchpresenter.strings.generated.resources.bible_cross_references_popover_title
+import org.churchpresenter.strings.generated.resources.bible_empty_body
+import org.churchpresenter.strings.generated.resources.bible_empty_open_settings
+import org.churchpresenter.strings.generated.resources.bible_empty_title
+import org.churchpresenter.strings.generated.resources.bible_no_match_body
+import org.churchpresenter.strings.generated.resources.bible_no_match_body_book
+import org.churchpresenter.strings.generated.resources.bible_no_match_body_exact
+import org.churchpresenter.strings.generated.resources.bible_no_match_clear
+import org.churchpresenter.strings.generated.resources.bible_no_match_inside_words
+import org.churchpresenter.strings.generated.resources.bible_no_match_title
+import org.churchpresenter.strings.generated.resources.bible_no_match_title_book
 import org.churchpresenter.strings.generated.resources.bible_smart_search_hint
 import org.churchpresenter.strings.generated.resources.chapter
 import org.churchpresenter.strings.generated.resources.contains_phrase
@@ -52,15 +56,11 @@ import org.churchpresenter.strings.generated.resources.current_book
 import org.churchpresenter.strings.generated.resources.entire_bible
 import org.churchpresenter.strings.generated.resources.exact_match
 import org.churchpresenter.strings.generated.resources.tab_focus_lost
-import org.churchpresenter.sharedui.composables.FocusLostBanner
-import org.churchpresenter.sharedui.composables.SearchKeyboardBanner
-import org.churchpresenter.settings.moveBibleTranslation
-import org.churchpresenter.settings.swapBibleTranslations
 import org.churchpresenter.stt.STTManager
 import org.jetbrains.compose.resources.stringResource
-import androidx.compose.foundation.layout.ColumnScope
-import org.churchpresenter.sharedui.composables.FocusLostRescueState
-import org.churchpresenter.sharedui.composables.bibleListCard
+import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 
 /** The tab's body under its key handler: the search row, detections, and the browser or a notice. */
 @Composable
@@ -78,31 +78,7 @@ internal fun ColumnScope.BibleTabContent(
             )
         }
 
-        // Hide lasts until the app restarts; "never remind me" is saved per file name, per install.
-        var hiddenThisSession by remember { mutableStateOf(false) }
-        val hiddenFiles = appSettings.bibleSettings.hiddenRowWarnings
-        val rowWarnings = viewModel.loadWarnings.value.filter { it.fileName !in hiddenFiles }
-        if (rowWarnings.isNotEmpty() && !hiddenThisSession) {
-            BibleRowWarningBanner(
-                warnings = rowWarnings,
-                // Both remove the button just pressed, so the tab takes the keyboard back or the shortcuts go dead.
-                onHide = {
-                    hiddenThisSession = true
-                    focusRequester.requestFocus()
-                },
-                onNeverRemind = {
-                    focusRequester.requestFocus()
-                    val names = rowWarnings.map { it.fileName }
-                    onSettingsChange { s ->
-                        s.copy(bibleSettings = s.bibleSettings.copy(
-                            hiddenRowWarnings = (s.bibleSettings.hiddenRowWarnings + names).distinct(),
-                        ))
-                    }
-                },
-                modifier = Modifier.fillMaxWidth().padding(start = spacing04, end = spacing04, top = spacing04),
-                onFix = onFixDamagedVerses?.let { fix -> { warning -> fix(warning.path) } },
-            )
-        }
+        BibleRowWarnings(viewModel, tab)
 
         val scopeOptions = listOf(
             stringResource(Res.string.entire_bible),
@@ -131,10 +107,19 @@ internal fun ColumnScope.BibleTabContent(
             modeOptions = modeOptions,
             selectedMode = selectedMode,
             onQueryChange = { searchQueryChanged(viewModel, it) },
-            onClear = { viewModel.clearSearch(); focusRequester.requestFocus() },
-            onSubmit = { viewModel.submitSmartQuery(); focusRequester.requestFocus() },
+            onClear = {
+                viewModel.clearSearch()
+                focusRequester.requestFocus()
+            },
+            onSubmit = {
+                viewModel.submitSmartQuery()
+                focusRequester.requestFocus()
+            },
             onFocusChanged = { searchFieldFocused = it },
-            onCycleSearchMode = { viewModel.cycleSearchMode(); focusRequester.requestFocus() },
+            onCycleSearchMode = {
+                viewModel.cycleSearchMode()
+                focusRequester.requestFocus()
+            },
             onScopeSelected = viewModel::updateSelectedScopeIndex,
             onModeSelected = viewModel::updateSelectedModeIndex,
             searchFocus = searchFocus,
@@ -168,8 +153,14 @@ internal fun ColumnScope.BibleTabContent(
                 scopeBook = scopeBook,
                 bookScoped = scopeBookName != null,
                 wholeWords = selectedModeIndex == MODE_EXACT_MATCH,
-                onMatchInsideWords = { viewModel.updateSelectedModeIndex(0); viewModel.performSearch() },
-                onClear = { viewModel.clearSearch(); focusRequester.requestFocus() },
+                onMatchInsideWords = {
+                    viewModel.updateSelectedModeIndex(0)
+                    viewModel.performSearch()
+                },
+                onClear = {
+                    viewModel.clearSearch()
+                    focusRequester.requestFocus()
+                },
             )
         } else {
             BibleBrowser(viewModel, tab, focusRescue, showBibleList)
@@ -264,18 +255,20 @@ private fun BibleTabScope.BibleTabDetection(viewModel: BibleViewModel, sttManage
         appSettings.bibleSettings.secondaryBible.isBlank() &&
         viewModel.primaryBible.value == null
     BibleDetectionPanel(
-        status = bibleSttStatus(BibleSttSignals(
-            engineStartFailed = engineStartFailed,
-            noBibleSelected = noBibleSelected,
-            sttConnected = sttConnected,
-            engineConnected = engineStatus?.connected?.value == true,
-            engineSttDown = engineSttDown,
-            sttReceiving = sttManager.inProgressText.value.isNotBlank() || sttManager.segments.isNotEmpty(),
-            hasDetectedReferences = detectedReferences.isNotEmpty(),
-            sttReconnecting = sttManager.reconnecting.value == true,
-            sttConnectError = sttConnectError,
-            sttConnecting = sttManager.connecting.value == true,
-        )),
+        status = bibleSttStatus(
+            BibleSttSignals(
+                engineStartFailed = engineStartFailed,
+                noBibleSelected = noBibleSelected,
+                sttConnected = sttConnected,
+                engineConnected = engineStatus?.connected?.value == true,
+                engineSttDown = engineSttDown,
+                sttReceiving = sttManager.inProgressText.value.isNotBlank() || sttManager.segments.isNotEmpty(),
+                hasDetectedReferences = detectedReferences.isNotEmpty(),
+                sttReconnecting = sttManager.reconnecting.value == true,
+                sttConnectError = sttConnectError,
+                sttConnecting = sttManager.connecting.value == true,
+            ),
+        ),
         statusIsError = engineStartFailed || noBibleSelected || sttConnectError || engineSttDown,
         autoFollowEnabled = autoFollowEnabled,
         textMatchLevel = textMatchLevel,
@@ -290,27 +283,34 @@ private fun BibleTabScope.BibleTabDetection(viewModel: BibleViewModel, sttManage
         },
         onTextMatchLevelChange = { next ->
             viewModel.setTextMatchLevel(next)
-            onSettingsChange { it.copy(
-                bibleEngineSettings = it.bibleEngineSettings.copy(textMatchLevel = next.name.lowercase()),
-            ) }
+            onSettingsChange {
+                it.copy(
+                    bibleEngineSettings = it.bibleEngineSettings.copy(textMatchLevel = next.name.lowercase()),
+                )
+            }
         },
         onContinuationSpeedChange = { next ->
             viewModel.setContinuationSpeed(next)
-            onSettingsChange { it.copy(
-                bibleEngineSettings = it.bibleEngineSettings.copy(continuationSpeed = next.name.lowercase()),
-            ) }
+            onSettingsChange {
+                it.copy(
+                    bibleEngineSettings = it.bibleEngineSettings.copy(continuationSpeed = next.name.lowercase()),
+                )
+            }
         },
         onFlag = { kind ->
             val live = displayedVerses
-            if (kind == "missed_passage") viewModel.logOperatorFlag(kind = kind)
-            else if (live.isNotEmpty()) viewModel.logOperatorFlag(
-                kind = kind,
-                bookName = live.first().bookName,
-                chapter = live.first().chapter,
-                verseStart = live.minOf { it.verseNumber },
-                verseEnd = live.maxOf { it.verseNumber }.takeIf { live.size > 1 },
-                matchType = viewModel.autoFollowLiveMatchType.value,
-            )
+            if (kind == "missed_passage") {
+                viewModel.logOperatorFlag(kind = kind)
+            } else if (live.isNotEmpty()) {
+                viewModel.logOperatorFlag(
+                    kind = kind,
+                    bookName = live.first().bookName,
+                    chapter = live.first().chapter,
+                    verseStart = live.minOf { it.verseNumber },
+                    verseEnd = live.maxOf { it.verseNumber }.takeIf { live.size > 1 },
+                    matchType = viewModel.autoFollowLiveMatchType.value,
+                )
+            }
         },
         onClearDetections = { viewModel.clearDetectedReferences() },
         onDetectionClick = { idx ->
@@ -369,6 +369,11 @@ private fun ColumnScope.BibleBrowser(
     with(tab) {
         val crossRefCountStr = stringResource(Res.string.bible_cross_references_count)
         val crossRefPopoverTitleStr = stringResource(Res.string.bible_cross_references_popover_title)
+        // Calls [action] with where the [index]-th filtered verse sits in the whole chapter, if it does.
+        val onRealVerse = { index: Int, action: (Int) -> Unit ->
+            val realIndex = filteredVerses.getOrNull(index)?.let(verses::indexOf) ?: -1
+            if (realIndex >= 0) action(realIndex)
+        }
 
         BibleKeyboardBanners(
             focusRescue = focusRescue,
@@ -391,10 +396,15 @@ private fun ColumnScope.BibleBrowser(
                 selectedBookIndex = selectedBookIndex,
                 selectedChapter = selectedChapter,
                 selectedVerseIndices = filteredSelectionIndices(
-                    viewModel.selectedVerseIndices, verses, filteredVerses,
+                    viewModel.selectedVerseIndices,
+                    verses,
+                    filteredVerses,
                 ),
-                selectedVerseInFiltered = if (filteredVerses.isEmpty()) -1 else
-                    filteredVerses.indexOf(verses.getOrNull(selectedVerseIndex)).coerceAtLeast(0),
+                selectedVerseInFiltered = if (filteredVerses.isEmpty()) {
+                    -1
+                } else {
+                    filteredVerses.indexOf(verses.getOrNull(selectedVerseIndex)).coerceAtLeast(0)
+                },
                 verseScrollAhead = appSettings.bibleSettings.verseAutoScroll,
                 verseDragRow = verseDragRow(viewModel),
                 bookWidthPx = colWBook,
@@ -424,32 +434,23 @@ private fun ColumnScope.BibleBrowser(
                     onSettingsChange { s -> withBibleCrossReferencePanel(s, false) }
                     focusRequester.requestFocus()
                 },
-                onDismissPopover = { crossRefs.closePopover(); focusRequester.requestFocus() },
+                onDismissPopover = {
+                    crossRefs.closePopover()
+                    focusRequester.requestFocus()
+                },
                 onRefsChipClicked = { index -> refsChipClicked(viewModel, index) },
                 onBookSelected = { index -> selectFilteredBook(viewModel, index) },
                 onChapterSelected = { index ->
                     filteredChapters.getOrNull(index)?.toIntOrNull()?.let(viewModel::selectChapter)
                 },
                 onVerseSelected = { index -> clickFilteredVerse(viewModel, index) },
-                onVerseCtrlClicked = { index ->
-                    filteredVerses.getOrNull(index)?.let {
-                        val realIndex = verses.indexOf(it)
-                        if (realIndex >= 0) viewModel.ctrlClickVerse(realIndex)
-                    }
+                onVerseCtrlClicked = { onRealVerse(it, viewModel::ctrlClickVerse) },
+                onVerseShiftClicked = { onRealVerse(it, viewModel::shiftClickVerse) },
+                onVerseRightClicked = { onRealVerse(it, viewModel::selectVerse) },
+                onVerseDoubleClicked = {
+                    goLiveWithHistory(viewModel)
+                    focusRequester.requestFocus()
                 },
-                onVerseShiftClicked = { index ->
-                    filteredVerses.getOrNull(index)?.let {
-                        val realIndex = verses.indexOf(it)
-                        if (realIndex >= 0) viewModel.shiftClickVerse(realIndex)
-                    }
-                },
-                onVerseRightClicked = { index ->
-                    filteredVerses.getOrNull(index)?.let {
-                        val realIndex = verses.indexOf(it)
-                        if (realIndex >= 0) viewModel.selectVerse(realIndex)
-                    }
-                },
-                onVerseDoubleClicked = { goLiveWithHistory(viewModel); focusRequester.requestFocus() },
                 onCopyVerse = { copySelectedVerse() },
                 onAddToSchedule = { scheduleCurrentVerse(viewModel) },
                 translationTitle = viewModel.primaryBible.value?.getBibleTitle().orEmpty(),
@@ -494,7 +495,10 @@ private fun BibleTabScope.BibleTabVerseHeader(viewModel: BibleViewModel, showLab
             focusRequester.requestFocus()
         },
         onAddToSchedule = { scheduleCurrentVerse(viewModel) },
-        onGoLive = { goLiveWithHistory(viewModel); focusRequester.requestFocus() },
+        onGoLive = {
+            goLiveWithHistory(viewModel)
+            focusRequester.requestFocus()
+        },
     )
 }
 
@@ -530,7 +534,10 @@ private fun BibleTabScope.BibleTabHistory(viewModel: BibleViewModel) {
                 selectedHistoryIdx = idx
                 viewModel.history.getOrNull(idx)?.let {
                     viewModel.selectVerseByDetails(
-                        it.bookName, it.chapter, it.verseNumber, it.verseRange,
+                        it.bookName,
+                        it.chapter,
+                        it.verseNumber,
+                        it.verseRange,
                         goLiveSource = "history",
                     )
                 }
@@ -542,3 +549,37 @@ private fun BibleTabScope.BibleTabHistory(viewModel: BibleViewModel) {
 
 /** The search mode that matches whole words only; 0 is Contains phrase. */
 private const val MODE_EXACT_MATCH = 1
+
+/** The warning that a Bible file has damaged rows, until it is hidden or silenced for that file. */
+@Composable
+private fun BibleRowWarnings(viewModel: BibleViewModel, tab: BibleTabScope) {
+    with(tab) {
+        // Hide lasts until the app restarts; "never remind me" is saved per file name, per install.
+        var hiddenThisSession by remember { mutableStateOf(false) }
+        val hiddenFiles = appSettings.bibleSettings.hiddenRowWarnings
+        val rowWarnings = viewModel.loadWarnings.value.filter { it.fileName !in hiddenFiles }
+        if (rowWarnings.isNotEmpty() && !hiddenThisSession) {
+            BibleRowWarningBanner(
+                warnings = rowWarnings,
+                // Both remove the button just pressed, so the tab takes the keyboard back or the shortcuts go dead.
+                onHide = {
+                    hiddenThisSession = true
+                    focusRequester.requestFocus()
+                },
+                onNeverRemind = {
+                    focusRequester.requestFocus()
+                    val names = rowWarnings.map { it.fileName }
+                    onSettingsChange { s ->
+                        s.copy(
+                            bibleSettings = s.bibleSettings.copy(
+                                hiddenRowWarnings = (s.bibleSettings.hiddenRowWarnings + names).distinct(),
+                            ),
+                        )
+                    }
+                },
+                modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 4.dp),
+                onFix = onFixDamagedVerses?.let { fix -> { warning -> fix(warning.path) } },
+            )
+        }
+    }
+}

@@ -21,7 +21,10 @@ class OffscreenPageLayoutTest {
 
     private fun open(): OffscreenPage = assertNotNull(
         OffscreenPage.openWith(
-            client, "https://example.org/", {}, {},
+            client,
+            "https://example.org/",
+            {},
+            {},
             OffscreenPage.Options("Mac OS X", reports = false, mobileMode = { mobile }, start = {}, send = {}),
         ),
     ).also { opened += it }

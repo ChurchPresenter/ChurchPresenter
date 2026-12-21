@@ -3,10 +3,10 @@ package org.churchpresenter.canvas
 import io.ktor.server.application.install
 import io.ktor.server.engine.embeddedServer
 import io.ktor.server.netty.Netty
+import io.ktor.server.routing.routing
 import io.ktor.server.websocket.DefaultWebSocketServerSession
 import io.ktor.server.websocket.WebSockets
 import io.ktor.server.websocket.webSocket
-import io.ktor.server.routing.routing
 import io.ktor.websocket.Frame
 import io.ktor.websocket.readText
 import kotlinx.coroutines.awaitCancellation
@@ -14,9 +14,9 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
-import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.put
 import java.io.File
 import java.io.IOException
@@ -138,7 +138,10 @@ class SharedBrowserFrameCacheTest {
         }
     }
 
-    private fun startFakeCdpBrowser(): FakeCdpBrowser = FakeCdpBrowser().also { servers.add(it); it.start() }
+    private fun startFakeCdpBrowser(): FakeCdpBrowser = FakeCdpBrowser().also {
+        servers.add(it)
+        it.start()
+    }
 
     private fun cdpConnection(): SharedBrowserFrameCache.CdpConnection =
         SharedBrowserFrameCache.CdpConnection().also { connections.add(it) }
@@ -175,14 +178,16 @@ class SharedBrowserFrameCacheTest {
         val cdp = cdpConnection()
         cdp.connect("ws://127.0.0.1:${fake.port}/devtools/page/FAKE")
 
-        val result = runBlocking { cdp.sendAsync(
-            "Page.navigate",
-            buildJsonObject { put("url", "https://example.com") },
-        ) }
+        val result = runBlocking {
+            cdp.sendAsync(
+                "Page.navigate",
+                buildJsonObject { put("url", "https://example.com") },
+            )
+        }
 
         assertTrue(result != null, "the fake server always answers with a result object")
         val sent = Json.parseToJsonElement(
-            fake.received.poll(5, TimeUnit.SECONDS) ?: throw AssertionError("the fake server received nothing")
+            fake.received.poll(5, TimeUnit.SECONDS) ?: throw AssertionError("the fake server received nothing"),
         ).jsonObject
         assertEquals("Page.navigate", sent["method"]?.jsonPrimitive?.content)
         assertEquals("https://example.com", sent["params"]?.jsonObject?.get("url")?.jsonPrimitive?.content)
@@ -197,7 +202,7 @@ class SharedBrowserFrameCacheTest {
         runBlocking { cdp.sendAsync("Page.enable", null) }
 
         val sent = Json.parseToJsonElement(
-            fake.received.poll(5, TimeUnit.SECONDS) ?: throw AssertionError("the fake server received nothing")
+            fake.received.poll(5, TimeUnit.SECONDS) ?: throw AssertionError("the fake server received nothing"),
         ).jsonObject
         assertNull(sent["params"], "no params object must be sent when none were given")
     }
@@ -213,7 +218,8 @@ class SharedBrowserFrameCacheTest {
         cdp.connect("ws://127.0.0.1:${fake.port}/devtools/page/FAKE")
 
         fake.sendEvent(
-            """{"method":"Page.frameNavigated","params":{"frame":{"url":"https://example.com/page","parentId":null}}}"""
+            """{"method":"Page.frameNavigated",""" +
+                """"params":{"frame":{"url":"https://example.com/page","parentId":null}}}""",
         )
 
         awaitUntil("onUrlChanged to be invoked") { reportedUrl != null }
@@ -230,7 +236,7 @@ class SharedBrowserFrameCacheTest {
         cdp.connect("ws://127.0.0.1:${fake.port}/devtools/page/FAKE")
 
         fake.sendEvent(
-            """{"method":"Page.frameNavigated","params":{"frame":{"url":"https://ads.example/iframe","parentId":"main-frame-id"}}}"""
+            """{"method":"Page.frameNavigated","params":{"frame":{"url":"https://ads.example/iframe","parentId":"main-frame-id"}}}""",
         )
         // Prove the event was actually processed (not just "not yet arrived") by sending a real
         // command afterward and waiting for its round trip before asserting the negative.
@@ -259,7 +265,7 @@ class SharedBrowserFrameCacheTest {
 
         fake.sendEvent("""{"id":9999,"error":{"code":-32000,"message":"No target"}}""")
         fake.sendEvent(
-            """{"method":"Page.frameNavigated","params":{"frame":{"url":"https://example.com/x","parentId":null}}}"""
+            """{"method":"Page.frameNavigated","params":{"frame":{"url":"https://example.com/x","parentId":null}}}""",
         )
 
         val result = runBlocking { cdp.sendAsync("Page.enable", null) }
@@ -503,7 +509,11 @@ class SharedBrowserFrameCacheTest {
     @Test
     fun `buildBrowserLaunchCommand includes the browser path, debug port, user data dir and window size`() {
         val command = buildBrowserLaunchCommand(
-            "/usr/bin/google-chrome", 9222, "/tmp/cp-browser-xyz", 1920, 1080,
+            "/usr/bin/google-chrome",
+            9222,
+            "/tmp/cp-browser-xyz",
+            1920,
+            1080,
         )
         assertTrue(command.first() == "/usr/bin/google-chrome")
         assertTrue(command.contains("--remote-debugging-port=9222"))
@@ -573,6 +583,10 @@ private const val SESSION_END_TIMEOUT_MS = 5_000L
 private const val SHUTDOWN_TIMEOUT_MS = 5_000L
 
 private val PAGE = SharedBrowserFrameCache.BrowserPage(
-    url = "https://example.org", renderWidth = 640, renderHeight = 360,
-    customCss = "", fps = 30, forceTransparent = false,
+    url = "https://example.org",
+    renderWidth = 640,
+    renderHeight = 360,
+    customCss = "",
+    fps = 30,
+    forceTransparent = false,
 )

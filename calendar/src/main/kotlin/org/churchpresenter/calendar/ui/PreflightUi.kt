@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Warning
-import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -14,25 +13,26 @@ import org.churchpresenter.calendar.generated.resources.calendar_fix_locate_fold
 import org.churchpresenter.calendar.generated.resources.calendar_fix_pick_again
 import org.churchpresenter.calendar.generated.resources.calendar_problem_book_missing
 import org.churchpresenter.calendar.generated.resources.calendar_problem_chapter
+import org.churchpresenter.calendar.generated.resources.calendar_problem_missing_audio
 import org.churchpresenter.calendar.generated.resources.calendar_problem_missing_file
 import org.churchpresenter.calendar.generated.resources.calendar_problem_missing_folder
-import org.churchpresenter.calendar.generated.resources.calendar_problem_missing_audio
 import org.churchpresenter.calendar.generated.resources.calendar_problem_song_missing
 import org.churchpresenter.calendar.generated.resources.calendar_problem_verse
 import org.churchpresenter.calendar.model.PreflightProblem
 import org.churchpresenter.calendar.model.ProblemFix
 import org.churchpresenter.calendar.model.fix
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_warning
-import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /** What a [PreflightProblem] says to the planner -- the hint on the row's warning mark. */
 @Composable
@@ -45,7 +45,7 @@ internal fun problemText(problem: PreflightProblem): String = stringResource(
         PreflightProblem.BOOK_NOT_IN_BIBLE -> Res.string.calendar_problem_book_missing
         PreflightProblem.CHAPTER_OUT_OF_RANGE -> Res.string.calendar_problem_chapter
         PreflightProblem.VERSE_OUT_OF_RANGE -> Res.string.calendar_problem_verse
-    }
+    },
 )
 
 /** What is wrong and what a click does about it -- `File not found — click to find the file`. */
@@ -58,7 +58,7 @@ internal fun problemHint(problem: PreflightProblem, fixable: Boolean): String {
             ProblemFix.LOCATE_FILE -> Res.string.calendar_fix_locate_file
             ProblemFix.LOCATE_FOLDER -> Res.string.calendar_fix_locate_folder
             ProblemFix.PICK_AGAIN -> Res.string.calendar_fix_pick_again
-        }
+        },
     )
     return "$what — $how"
 }

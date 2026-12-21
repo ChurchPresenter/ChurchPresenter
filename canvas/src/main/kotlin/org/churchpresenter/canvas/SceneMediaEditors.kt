@@ -1,12 +1,6 @@
 package org.churchpresenter.canvas
 
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.hosanna.composables.interaction.linkClick
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.hosanna.composables.model.MenuEntry
-import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.background
-import org.churchpresenter.hosanna.composables.surface.Panel
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -16,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -27,71 +20,78 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.theme.ProvideUiScale
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import androidx.compose.ui.window.rememberDialogState
+import kotlinx.coroutines.launch
+import org.churchpresenter.core.models.scene.SceneSource
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.interaction.linkClick
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_folder
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.FontSettingsDropdown
+import org.churchpresenter.sharedui.composables.LabeledCheckbox
+import org.churchpresenter.sharedui.composables.PropertyTextField
+import org.churchpresenter.sharedui.filechooser.FileChooser
+import org.churchpresenter.sharedui.utils.OwnedDialogWindow
+import org.churchpresenter.sharedui.utils.rememberSystemFonts
+import org.churchpresenter.sharedui.utils.uiScaledWindowSize
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.background
+import org.churchpresenter.strings.generated.resources.canvas_angle
+import org.churchpresenter.strings.generated.resources.canvas_clock_font_size
 import org.churchpresenter.strings.generated.resources.canvas_color_1
 import org.churchpresenter.strings.generated.resources.canvas_color_2
-import org.churchpresenter.strings.generated.resources.canvas_gradient
-import org.churchpresenter.strings.generated.resources.canvas_angle
-import org.churchpresenter.strings.generated.resources.canvas_source_browser
-import org.churchpresenter.strings.generated.resources.canvas_clock_font_size
-import org.churchpresenter.strings.generated.resources.position
-import org.churchpresenter.strings.generated.resources.canvas_file_path
-import org.churchpresenter.strings.generated.resources.vlc_browse
-import org.churchpresenter.strings.generated.resources.canvas_scale
-import org.churchpresenter.strings.generated.resources.canvas_scale_fit
-import org.churchpresenter.strings.generated.resources.canvas_scale_fill
-import org.churchpresenter.strings.generated.resources.canvas_scale_stretch
-import org.churchpresenter.strings.generated.resources.canvas_scale_none
-import org.churchpresenter.strings.generated.resources.canvas_expand_text_field
-import org.churchpresenter.strings.generated.resources.canvas_text_content
-import org.churchpresenter.strings.generated.resources.close
-import org.churchpresenter.strings.generated.resources.canvas_letter_spacing
-import org.churchpresenter.strings.generated.resources.canvas_text_curve
-import org.churchpresenter.strings.generated.resources.canvas_font
-import org.churchpresenter.strings.generated.resources.canvas_render_width
-import org.churchpresenter.strings.generated.resources.canvas_render_height
-import org.churchpresenter.strings.generated.resources.canvas_fps
 import org.churchpresenter.strings.generated.resources.canvas_custom_css
-import org.churchpresenter.strings.generated.resources.website_url_label
+import org.churchpresenter.strings.generated.resources.canvas_expand_text_field
+import org.churchpresenter.strings.generated.resources.canvas_file_path
+import org.churchpresenter.strings.generated.resources.canvas_font
+import org.churchpresenter.strings.generated.resources.canvas_fps
+import org.churchpresenter.strings.generated.resources.canvas_gradient
+import org.churchpresenter.strings.generated.resources.canvas_image_files
+import org.churchpresenter.strings.generated.resources.canvas_letter_spacing
+import org.churchpresenter.strings.generated.resources.canvas_render_height
+import org.churchpresenter.strings.generated.resources.canvas_render_width
+import org.churchpresenter.strings.generated.resources.canvas_scale
+import org.churchpresenter.strings.generated.resources.canvas_scale_fill
+import org.churchpresenter.strings.generated.resources.canvas_scale_fit
+import org.churchpresenter.strings.generated.resources.canvas_scale_none
+import org.churchpresenter.strings.generated.resources.canvas_scale_stretch
 import org.churchpresenter.strings.generated.resources.canvas_select_image_title
 import org.churchpresenter.strings.generated.resources.canvas_select_video_title
-import org.churchpresenter.strings.generated.resources.canvas_image_files
-import org.churchpresenter.strings.generated.resources.canvas_video_files
+import org.churchpresenter.strings.generated.resources.canvas_source_browser
 import org.churchpresenter.strings.generated.resources.canvas_source_color
 import org.churchpresenter.strings.generated.resources.canvas_source_image
 import org.churchpresenter.strings.generated.resources.canvas_source_text
 import org.churchpresenter.strings.generated.resources.canvas_source_video
+import org.churchpresenter.strings.generated.resources.canvas_text_content
+import org.churchpresenter.strings.generated.resources.canvas_text_curve
+import org.churchpresenter.strings.generated.resources.canvas_transparent_bg
+import org.churchpresenter.strings.generated.resources.canvas_video_files
 import org.churchpresenter.strings.generated.resources.canvas_video_loop
 import org.churchpresenter.strings.generated.resources.canvas_video_volume
-import org.churchpresenter.strings.generated.resources.canvas_transparent_bg
-import org.churchpresenter.icons.generated.resources.ic_folder
-import kotlinx.coroutines.launch
-import org.churchpresenter.sharedui.filechooser.FileChooser
-import org.churchpresenter.core.models.scene.SceneSource
-import org.churchpresenter.sharedui.utils.rememberSystemFonts
-import org.churchpresenter.sharedui.utils.OwnedDialogWindow
-import androidx.compose.ui.window.rememberDialogState
-import org.jetbrains.compose.resources.painterResource
-import javax.swing.filechooser.FileNameExtensionFilter
-import kotlin.io.path.Path
-import kotlin.io.path.absolutePathString
-import org.churchpresenter.sharedui.composables.FontSettingsDropdown
-import org.churchpresenter.sharedui.composables.LabeledCheckbox
-import org.churchpresenter.sharedui.composables.PropertyTextField
-import org.churchpresenter.sharedui.utils.uiScaledWindowSize
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.strings.generated.resources.close
+import org.churchpresenter.strings.generated.resources.position
+import org.churchpresenter.strings.generated.resources.vlc_browse
+import org.churchpresenter.strings.generated.resources.website_url_label
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.ProvideUiScale
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import javax.swing.filechooser.FileNameExtensionFilter
+import kotlin.io.path.Path
+import kotlin.io.path.absolutePathString
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /** Two full turns of curve either way; past that the line runs into itself. */
 private const val MAX_TEXT_CURVE = 200f
@@ -121,7 +121,7 @@ private const val NO_BACKGROUND = "#00000000"
 internal fun ImageProperties(
     source: SceneSource.ImageSource,
     onUpdate: (SceneSource) -> Unit,
-    fileChooser: FileChooser
+    fileChooser: FileChooser,
 ) {
     val scope = rememberCoroutineScope()
     val strFilePath = stringResource(Res.string.canvas_file_path)
@@ -135,12 +135,12 @@ internal fun ImageProperties(
 
     Text(
         stringResource(Res.string.canvas_source_image),
-        style = AppTheme.typography.captionStrong,
-        color = AppTheme.colors.onSurfaceVariant
+        style = AppTheme.typography.captionSemiBold,
+        color = AppTheme.colors.onSurfaceVariant,
     )
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing04)
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         PropertyTextField(strFilePath, source.filePath, Modifier.weight(1f)) { v ->
             onUpdate(source.copy(filePath = v))
@@ -152,16 +152,18 @@ internal fun ImageProperties(
                 scope.launch {
                     val imageFilter = FileNameExtensionFilter(
                         strImageFiles,
-                        "png", "jpg", "jpeg", "gif", "bmp", "webp", "heic", "heif", "svg"
+                        "png", "jpg", "jpeg", "gif", "bmp", "webp", "heic", "heif", "svg",
                     )
                     val startPath = if (source.filePath.isNotEmpty()) {
                         try { Path(source.filePath).parent } catch (_: Exception) { null }
-                    } else null
+                    } else {
+                        null
+                    }
                     val file = fileChooser.chooseSingle(
                         path = startPath,
                         filters = listOf(imageFilter),
                         title = strSelectImage,
-                        selectDirectory = false
+                        selectDirectory = false,
                     )
                     if (file != null) {
                         onUpdate(source.copy(filePath = file.absolutePathString()))
@@ -190,28 +192,31 @@ internal fun TextProperties(source: SceneSource.TextSource, onUpdate: (SceneSour
 
     Text(
         stringResource(Res.string.canvas_source_text),
-        style = AppTheme.typography.captionStrong,
-        color = AppTheme.colors.onSurfaceVariant
+        style = AppTheme.typography.captionSemiBold,
+        color = AppTheme.colors.onSurfaceVariant,
     )
 
     TextContentEditor(source, onUpdate)
     PropertySliderWithInput(
         stringResource(Res.string.canvas_letter_spacing),
-        source.letterSpacing, MIN_LETTER_SPACING, MAX_LETTER_SPACING, "%"
+        source.letterSpacing,
+        MIN_LETTER_SPACING,
+        MAX_LETTER_SPACING,
+        "%",
     ) { v -> onUpdate(source.copy(letterSpacing = v)) }
     PropertySliderWithInput(
         stringResource(Res.string.canvas_text_curve),
         source.curve,
         -MAX_TEXT_CURVE,
         MAX_TEXT_CURVE,
-        "%"
+        "%",
     ) { v ->
         onUpdate(source.copy(curve = v))
     }
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(spacing04),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         FontSettingsDropdown(
             label = stringResource(Res.string.canvas_font),
@@ -219,13 +224,13 @@ internal fun TextProperties(source: SceneSource.TextSource, onUpdate: (SceneSour
             fonts = availableFonts,
             fillWidth = true,
             onValueChange = { onUpdate(source.copy(fontFamily = it)) },
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         )
         PropertyIntField(
             stringResource(Res.string.canvas_clock_font_size),
             source.fontSize,
             MIN_FONT_SIZE..MAX_FONT_SIZE,
-            Modifier.weight(1f)
+            Modifier.weight(1f),
         ) { onUpdate(source.copy(fontSize = it)) }
     }
     val style = CanvasTextStyle(
@@ -243,14 +248,14 @@ internal fun TextProperties(source: SceneSource.TextSource, onUpdate: (SceneSour
                 underline = it.underline,
                 strikethrough = it.strikethrough,
                 outline = it.outline,
-            )
+            ),
         )
     }
     TextAlignmentRow(source, onUpdate)
     CanvasColorField(
         color = source.fontColor,
         onColorChange = { onUpdate(source.copy(fontColor = it)) },
-        label = stringResource(Res.string.canvas_font)
+        label = stringResource(Res.string.canvas_font),
     )
     // One field for the background: None leaves it out, and a color may be see-through.
     CanvasColorField(
@@ -278,25 +283,25 @@ private fun TextContentEditor(source: SceneSource.TextSource, onUpdate: (SceneSo
         },
         label = stringResource(Res.string.canvas_text_content),
         multiline = true,
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth(),
     )
     Text(
         text = stringResource(Res.string.canvas_expand_text_field),
         style = AppTheme.typography.captionSmall,
         color = AppTheme.colors.primary,
-        modifier = Modifier.linkClick { showTextDialog = true }.padding(vertical = spacing02)
+        modifier = Modifier.linkClick { showTextDialog = true }.padding(vertical = spacing02),
     )
     if (showTextDialog) {
         OwnedDialogWindow(
             onCloseRequest = { showTextDialog = false },
             state = rememberDialogState(size = uiScaledWindowSize(600.dp, 450.dp)),
             title = stringResource(Res.string.canvas_text_content),
-            resizable = true
+            resizable = true,
         ) {
             ProvideUiScale {
                 Panel(
                     modifier = Modifier.fillMaxSize(),
-                    color = AppTheme.colors.background
+                    color = AppTheme.colors.background,
                 ) {
                     Column(modifier = Modifier.fillMaxSize().padding(spacing16)) {
                         TextField(
@@ -338,8 +343,8 @@ private fun TextAlignmentRow(source: SceneSource.TextSource, onUpdate: (SceneSou
 internal fun ColorProperties(source: SceneSource.ColorSource, onUpdate: (SceneSource) -> Unit) {
     Text(
         stringResource(Res.string.canvas_source_color),
-        style = AppTheme.typography.captionStrong,
-        color = AppTheme.colors.onSurfaceVariant
+        style = AppTheme.typography.captionSemiBold,
+        color = AppTheme.colors.onSurfaceVariant,
     )
     CanvasColorOpacityField(
         source.color,
@@ -366,7 +371,7 @@ internal fun ColorProperties(source: SceneSource.ColorSource, onUpdate: (SceneSo
             source.gradientAngle,
             0f,
             MAX_ANGLE_DEGREES,
-            "°"
+            "°",
         ) { v ->
             onUpdate(source.copy(gradientAngle = v))
         }
@@ -375,7 +380,7 @@ internal fun ColorProperties(source: SceneSource.ColorSource, onUpdate: (SceneSo
             source.gradientPosition * PERCENT_SCALE,
             0f,
             PERCENT_SCALE,
-            "%"
+            "%",
         ) { v ->
             onUpdate(source.copy(gradientPosition = (v / 100f).coerceIn(0f, 1f)))
         }
@@ -386,7 +391,7 @@ internal fun ColorProperties(source: SceneSource.ColorSource, onUpdate: (SceneSo
 internal fun VideoProperties(
     source: SceneSource.VideoSource,
     onUpdate: (SceneSource) -> Unit,
-    fileChooser: FileChooser
+    fileChooser: FileChooser,
 ) {
     val scope = rememberCoroutineScope()
     val strFilePath = stringResource(Res.string.canvas_file_path)
@@ -396,12 +401,12 @@ internal fun VideoProperties(
 
     Text(
         stringResource(Res.string.canvas_source_video),
-        style = AppTheme.typography.captionStrong,
-        color = AppTheme.colors.onSurfaceVariant
+        style = AppTheme.typography.captionSemiBold,
+        color = AppTheme.colors.onSurfaceVariant,
     )
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing04)
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         PropertyTextField(strFilePath, source.filePath, Modifier.weight(1f)) { v ->
             onUpdate(source.copy(filePath = v))
@@ -413,16 +418,18 @@ internal fun VideoProperties(
                 scope.launch {
                     val videoFilter = FileNameExtensionFilter(
                         strVideoFiles,
-                        "mp4", "mov", "avi", "mkv", "wmv", "flv", "webm", "m4v"
+                        "mp4", "mov", "avi", "mkv", "wmv", "flv", "webm", "m4v",
                     )
                     val startPath = if (source.filePath.isNotEmpty()) {
                         try { Path(source.filePath).parent } catch (_: Exception) { null }
-                    } else null
+                    } else {
+                        null
+                    }
                     val file = fileChooser.chooseSingle(
                         path = startPath,
                         filters = listOf(videoFilter),
                         title = strSelectVideo,
-                        selectDirectory = false
+                        selectDirectory = false,
                     )
                     if (file != null) {
                         onUpdate(source.copy(filePath = file.absolutePathString()))
@@ -449,8 +456,8 @@ internal fun VideoProperties(
 internal fun BrowserProperties(source: SceneSource.BrowserSource, onUpdate: (SceneSource) -> Unit) {
     Text(
         stringResource(Res.string.canvas_source_browser),
-        style = AppTheme.typography.captionStrong,
-        color = AppTheme.colors.onSurfaceVariant
+        style = AppTheme.typography.captionSemiBold,
+        color = AppTheme.colors.onSurfaceVariant,
     )
     PropertyTextField(stringResource(Res.string.website_url_label), source.url) { v ->
         onUpdate(source.copy(url = v))
@@ -465,7 +472,7 @@ internal fun BrowserProperties(source: SceneSource.BrowserSource, onUpdate: (Sce
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
                 maxLines = 1,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             )
         }
     }
@@ -474,13 +481,13 @@ internal fun BrowserProperties(source: SceneSource.BrowserSource, onUpdate: (Sce
             stringResource(Res.string.canvas_render_width),
             source.renderWidth,
             MIN_RENDER_WIDTH..MAX_RENDER_WIDTH,
-            Modifier.weight(1f)
+            Modifier.weight(1f),
         ) { onUpdate(source.copy(renderWidth = it)) }
         PropertyIntField(
             stringResource(Res.string.canvas_render_height),
             source.renderHeight,
             MIN_RENDER_HEIGHT..MAX_RENDER_HEIGHT,
-            Modifier.weight(1f)
+            Modifier.weight(1f),
         ) { onUpdate(source.copy(renderHeight = it)) }
     }
     PropertyIntField(stringResource(Res.string.canvas_fps), source.fps, 1..MAX_FPS) {

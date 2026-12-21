@@ -6,6 +6,7 @@ import io.ktor.http.HttpMethod
 import io.ktor.serialization.kotlinx.json.json
 import io.ktor.server.application.Application
 import io.ktor.server.application.install
+import io.ktor.server.application.pluginOrNull
 import io.ktor.server.engine.EmbeddedServer
 import io.ktor.server.engine.connector
 import io.ktor.server.engine.embeddedServer
@@ -16,17 +17,12 @@ import io.ktor.server.plugins.cors.routing.CORS
 import io.ktor.server.plugins.partialcontent.PartialContent
 import io.ktor.server.plugins.statuspages.StatusPages
 import io.ktor.server.response.respondText
-import io.ktor.server.application.pluginOrNull
 import io.ktor.server.routing.RoutingNode
 import io.ktor.server.routing.RoutingRoot
 import io.ktor.server.routing.get
 import io.ktor.server.routing.getAllRoutes
 import io.ktor.server.routing.routing
 import io.ktor.server.websocket.WebSockets
-import java.io.File
-import java.io.IOException
-import java.net.ServerSocket
-import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -43,19 +39,23 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 import org.churchpresenter.bible.Bible
-import org.churchpresenter.qa.QAManager
 import org.churchpresenter.core.models.qa.Question
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.diagnostics.CrashReporter
-import org.churchpresenter.settings.MessageTemplate
-import org.churchpresenter.settings.WallCommand
+import org.churchpresenter.qa.QAManager
+import org.churchpresenter.settings.BackgroundSettings
 import org.churchpresenter.settings.ClearGroup
 import org.churchpresenter.settings.Macro
+import org.churchpresenter.settings.MessageTemplate
 import org.churchpresenter.settings.PropDefinition
-import org.churchpresenter.settings.BackgroundSettings
 import org.churchpresenter.settings.SERVER_PORTS
+import org.churchpresenter.settings.WallCommand
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.signage.hub.SignageHub
+import java.io.File
+import java.io.IOException
+import java.net.ServerSocket
+import java.util.concurrent.ConcurrentHashMap
 
 private const val PORT_SCAN_RANGE = 40
 
@@ -125,10 +125,12 @@ class CompanionServer(
             if (value != null) {
                 _qaEventJob = scope.launch {
                     value.events.collect { _ ->
-                        broadcast(WebSocketMessage(
-                            type = Constants.WS_EVENT_QUESTIONS_UPDATED,
-                            payload = ""
-                        ))
+                        broadcast(
+                            WebSocketMessage(
+                                type = Constants.WS_EVENT_QUESTIONS_UPDATED,
+                                payload = "",
+                            ),
+                        )
                     }
                 }
             }
@@ -177,31 +179,31 @@ class CompanionServer(
     /** Emitted when remote taps Go Live. */
     val onPresentationGoLive = MutableSharedFlow<Unit>(
         extraBufferCapacity = 4,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /** Emitted when remote presses freeze/blank. */
     val onPresentationFreezeToggle = MutableSharedFlow<Unit>(
         extraBufferCapacity = 4,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /** Emitted when remote presses play/pause. */
     val onPresentationPlayPause = MutableSharedFlow<Unit>(
         extraBufferCapacity = 4,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /** Emitted when remote presses the loop toggle. */
     val onPresentationLoopToggle = MutableSharedFlow<Unit>(
         extraBufferCapacity = 4,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /** Emitted when remote jumps to a specific slide index. */
     val onPresentationGoto = MutableSharedFlow<Int>(
         extraBufferCapacity = 8,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     // Current data — thread-safe StateFlows
@@ -288,38 +290,38 @@ class CompanionServer(
     // standing up a WebSocket client to read it back.
     internal val broadcastChannel = MutableSharedFlow<String>(
         extraBufferCapacity = 64,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     // Incoming song-selection requests from mobile clients
     val onSongSelected = MutableSharedFlow<ScheduleSongDto>(
         extraBufferCapacity = 8,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /** Emitted when a remote client requests an item to be added to the schedule. */
     val onAddToSchedule = MutableSharedFlow<PendingRemoteRequest>(
         extraBufferCapacity = 16,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /** Emitted when a remote client requests multiple items to be added to the schedule in one call. */
     val onAddBatchToSchedule = MutableSharedFlow<PendingBatchRequest>(
         extraBufferCapacity = 8,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /** Emitted when a remote client requests an item to be removed from the schedule — same
      *  approval flow as [onAddToSchedule], just the reverse operation. */
     val onRemoveFromSchedule = MutableSharedFlow<PendingRemoveRequest>(
         extraBufferCapacity = 16,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /** Emitted when a remote client selects a picture image (POST /api/pictures/select or WS select_picture). */
     val onSelectPicture = MutableSharedFlow<SelectPictureRequest>(
         extraBufferCapacity = 8,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /**
@@ -328,7 +330,7 @@ class CompanionServer(
      */
     val onSelectSongSection = MutableSharedFlow<SelectSongSectionRequest>(
         extraBufferCapacity = 8,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /**
@@ -338,7 +340,7 @@ class CompanionServer(
      */
     val onSelectSlide = MutableSharedFlow<SelectSlideRequest>(
         extraBufferCapacity = 8,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /**
@@ -348,7 +350,7 @@ class CompanionServer(
      */
     val onPresentationUploaded = MutableSharedFlow<File>(
         extraBufferCapacity = 4,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /**
@@ -358,13 +360,13 @@ class CompanionServer(
      */
     val onSelectBibleVerse = MutableSharedFlow<SelectBibleVerseRequest>(
         extraBufferCapacity = 8,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /** Emitted when a remote client requests an item to be sent directly to projection. */
     val onProject = MutableSharedFlow<PendingRemoteRequest>(
         extraBufferCapacity = 16,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /**
@@ -376,7 +378,7 @@ class CompanionServer(
     /** Emitted when a device asks to put its drawing live (POST /api/drawing/frame?takeOver=true). */
     val onDrawingRequest = MutableSharedFlow<PendingDrawingRequest>(
         extraBufferCapacity = 16,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /**
@@ -388,31 +390,31 @@ class CompanionServer(
     /** Emitted with a device's id when it ends the drawing that is live (POST /api/drawing/end). */
     val onDrawingEnd = MutableSharedFlow<String>(
         extraBufferCapacity = 8,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /** Emitted when a phone on the LAN asks to plan the calendar through the relay. */
     val onCalendarEnroll = MutableSharedFlow<PendingCalendarEnroll>(
         extraBufferCapacity = 8,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /** Emitted when a device authenticates against the presentation remote for the first time this session. */
     val onPresentationRemoteConnect = MutableSharedFlow<PendingConnectionRequest>(
         extraBufferCapacity = 8,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /** Emitted when a tablet asks to use a Browser Source page's transpose buttons. */
     val onMusicianConnect = MutableSharedFlow<PendingConnectionRequest>(
         extraBufferCapacity = 8,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /** Emitted when an approved tablet presses a transpose step or resets it. */
     val onBrowserSourceTranspose = MutableSharedFlow<BrowserSourceTransposeCommand>(
         extraBufferCapacity = 8,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /** Emitted when a remote client requests a QA admin operation (add/edit/delete). */
@@ -421,36 +423,36 @@ class CompanionServer(
         val questionId: String = "",
         val text: String = "",
         val clientId: String = "",
-        val decision: CompletableDeferred<Boolean> = CompletableDeferred()
+        val decision: CompletableDeferred<Boolean> = CompletableDeferred(),
     )
 
     val onQAAdminRequest = MutableSharedFlow<PendingQAAdminRequest>(
         extraBufferCapacity = 8,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /** Emitted when a device authenticates against the Q&A admin panel for the first time this session. */
     val onQaAdminConnect = MutableSharedFlow<PendingConnectionRequest>(
         extraBufferCapacity = 8,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /** Emitted when the web admin triggers Go Live or clear display for Q&A. Payload: Question or null. */
     val onQADisplay = MutableSharedFlow<Question?>(
         extraBufferCapacity = 4,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /** Emitted when the web admin edits the displayed question. It changes the text, never what is live. */
     val onQADisplayedEdit = MutableSharedFlow<Question>(
         extraBufferCapacity = 4,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /** Emitted when a remote client calls POST /api/clear or sends WS "clear". Clears the display instantly. */
     val onClear = MutableSharedFlow<Unit>(
         extraBufferCapacity = 4,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /**
@@ -459,19 +461,19 @@ class CompanionServer(
      */
     val onClearLayer = MutableSharedFlow<String>(
         extraBufferCapacity = 4,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /** Emitted when a remote client puts a message up: POST /api/message or WS "message". */
     val onMessage = MutableSharedFlow<RemoteMessage>(
         extraBufferCapacity = 4,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /** Emitted when a remote client drives a video wall: POST /api/wall. */
     val onWall = MutableSharedFlow<WallCommand>(
         extraBufferCapacity = 4,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /** The saved messages a remote client may name -- kept current by the app from its settings. */
@@ -480,7 +482,7 @@ class CompanionServer(
     /** Emitted when a remote client switches a prop: POST /api/props/{id}/on|off|toggle or WS "prop". */
     val onProp = MutableSharedFlow<PropSwitch>(
         extraBufferCapacity = 4,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /** The props a remote client may switch -- kept current by the app from its settings. */
@@ -489,7 +491,7 @@ class CompanionServer(
     /** Emitted with a macro's id when a remote client runs it: POST /api/macro/{name} or WS "macro". */
     val onMacro = MutableSharedFlow<String>(
         extraBufferCapacity = 4,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /**
@@ -550,7 +552,7 @@ class CompanionServer(
     /** Emitted with a clear group's id when a remote client fires it: POST /api/clear?group= or WS "clear". */
     val onClearGroup = MutableSharedFlow<String>(
         extraBufferCapacity = 4,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /** The clear groups a remote client may fire -- kept current by the app from its settings. */
@@ -559,13 +561,13 @@ class CompanionServer(
     /** Emitted when a remote client takes what is cued on Preview to air: POST /api/take or WS "take". */
     val onTake = MutableSharedFlow<Unit>(
         extraBufferCapacity = 4,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /** Emitted when a remote client sends WS "bible_hold". Payload: {"hold": true/false}. */
     val onBibleHold = MutableSharedFlow<Boolean>(
         extraBufferCapacity = 4,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /** ID-less navigation commands (Instance Link Controller mode) — advance/retreat whatever the
@@ -574,36 +576,36 @@ class CompanionServer(
     val onNextPicture = MutableSharedFlow<Unit>(extraBufferCapacity = 4, onBufferOverflow = BufferOverflow.DROP_OLDEST)
     val onPreviousPicture = MutableSharedFlow<Unit>(
         extraBufferCapacity = 4,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
     val onNextSlide = MutableSharedFlow<Unit>(extraBufferCapacity = 4, onBufferOverflow = BufferOverflow.DROP_OLDEST)
     val onPreviousSlide = MutableSharedFlow<Unit>(
         extraBufferCapacity = 4,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     // Media transport controls from a companion remote
     val onMediaPlayPause = MutableSharedFlow<Unit>(
         extraBufferCapacity = 4,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
     val onMediaStop = MutableSharedFlow<Unit>(extraBufferCapacity = 4, onBufferOverflow = BufferOverflow.DROP_OLDEST)
     val onMediaSeekForward = MutableSharedFlow<Unit>(
         extraBufferCapacity = 4,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
     val onMediaSeekBackward = MutableSharedFlow<Unit>(
         extraBufferCapacity = 4,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
     val onMediaSeekTo = MutableSharedFlow<Long>(extraBufferCapacity = 8, onBufferOverflow = BufferOverflow.DROP_OLDEST)
     val onMediaSetVolume = MutableSharedFlow<Float>(
         extraBufferCapacity = 8,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
     val onMediaMuteToggle = MutableSharedFlow<Unit>(
         extraBufferCapacity = 4,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /**
@@ -615,12 +617,12 @@ class CompanionServer(
         val actionType: String,
         val title: RemoteLabel,
         val detail: RemoteLabel = RemoteLabel.EMPTY,
-        val clientId: String = ""
+        val clientId: String = "",
     )
 
     val onInstantAction = MutableSharedFlow<RemoteInstantAction>(
         extraBufferCapacity = 32,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     private val _isRunning = MutableStateFlow(false)
@@ -718,64 +720,69 @@ class CompanionServer(
     }
 
     private fun Application.configurePipeline() {
-            install(ContentNegotiation) { json(json) }
-            // Protocol-level pings on every /ws client (mobile companions answer them
-            // automatically — invisible to application code). A client that stops ponging is
-            // closed within ~timeoutMillis, which both frees its broadcast collector and clears
-            // ghost entries from _connectedInstanceLinkFollowers instead of leaving half-open
-            // TCP sessions "connected" indefinitely.
-            install(WebSockets) {
-                pingPeriodMillis = WEBSOCKET_PING_PERIOD_MS
-                timeoutMillis = WEBSOCKET_TIMEOUT_MS
+        install(ContentNegotiation) { json(json) }
+        // Protocol-level pings on every /ws client (mobile companions answer them
+        // automatically — invisible to application code). A client that stops ponging is
+        // closed within ~timeoutMillis, which both frees its broadcast collector and clears
+        // ghost entries from _connectedInstanceLinkFollowers instead of leaving half-open
+        // TCP sessions "connected" indefinitely.
+        install(WebSockets) {
+            pingPeriodMillis = WEBSOCKET_PING_PERIOD_MS
+            timeoutMillis = WEBSOCKET_TIMEOUT_MS
+        }
+        install(PartialContent)
+        install(CORS) {
+            allowMethod(HttpMethod.Get)
+            allowMethod(HttpMethod.Post)
+            allowMethod(HttpMethod.Delete)
+            allowHeader(HttpHeaders.ContentType)
+            allowHeader(Constants.HEADER_API_KEY)
+            allowHeader(Constants.HEADER_DEVICE_ID)
+            allowHeader(Constants.HEADER_APP_VERSION)
+            allowHeader(Constants.HEADER_CLIENT_ROLE)
+            allowHeader("X-QA-Password")
+            allowHeader(Constants.HEADER_PRESENTATION_PASSWORD)
+            exposeHeader(Constants.HEADER_SERVER_VERSION)
+            anyHost()
+        }
+        install(StatusPages) {
+            exception<Throwable> { call, cause ->
+                cause.printStackTrace()
+                call.respondText("Internal server error")
             }
-            install(PartialContent)
-            install(CORS) {
-                allowMethod(HttpMethod.Get)
-                allowMethod(HttpMethod.Post)
-                allowMethod(HttpMethod.Delete)
-                allowHeader(HttpHeaders.ContentType)
-                allowHeader(Constants.HEADER_API_KEY)
-                allowHeader(Constants.HEADER_DEVICE_ID)
-                allowHeader(Constants.HEADER_APP_VERSION)
-                allowHeader(Constants.HEADER_CLIENT_ROLE)
-                allowHeader("X-QA-Password")
-                allowHeader(Constants.HEADER_PRESENTATION_PASSWORD)
-                exposeHeader(Constants.HEADER_SERVER_VERSION)
-                anyHost()
-            }
-            install(StatusPages) {
-                exception<Throwable> { call, cause ->
-                    cause.printStackTrace()
-                    call.respondText("Internal server error")
-                }
-            }
-            routing {
-                // Outside the API key check — devices must be able to fetch the CA cert first.
-                certificateRoutes()
+        }
+        routing {
+            // Outside the API key check — devices must be able to fetch the CA cert first.
+            certificateRoutes()
 
-                // ── API endpoints (require API key when enabled) ────────────────────────────
-                infoAndSongRoutes(this@CompanionServer, json, scope)
-                scheduleRoutes(this@CompanionServer, _schedule, json, scope)
-                bibleAndDictionaryRoutes(
-                    this@CompanionServer, _bible, _bibleCatalog, json, scope
-                )
-                presentationRoutes(this@CompanionServer, json, scope)
-                presentationRemoteRoutes(this@CompanionServer, presentations._presentationNotes, scope)
-                calendarSyncRoutes(this@CompanionServer, json)
-                mediaAndAssetRoutes(this@CompanionServer, json, scope)
-                webSocketRoute(this@CompanionServer, json, scope)
-                lowerThirdAndAtemRoutes(this@CompanionServer, json, scope)
-                browserSourceRoutes(
-                    this@CompanionServer, browserSource._browserSourceFrameFlows,
-                    browserSource._browserSourceSessions
-                )
-                browserSourceTransposeRoutes(this@CompanionServer)
-                qaRoutes(this@CompanionServer, json, scope)
-                scheduleViewRoutes(this@CompanionServer, json)
-                plannerRoutes(this@CompanionServer)
-                signageRoutes(this@CompanionServer)
-                drawingRoutes(this@CompanionServer, scope)
-            }
+            // ── API endpoints (require API key when enabled) ────────────────────────────
+            infoAndSongRoutes(this@CompanionServer, json, scope)
+            scheduleRoutes(this@CompanionServer, _schedule, json, scope)
+            bibleAndDictionaryRoutes(
+                this@CompanionServer,
+                _bible,
+                _bibleCatalog,
+                json,
+                scope,
+            )
+            presentationRoutes(this@CompanionServer, json, scope)
+            presentationRemoteRoutes(this@CompanionServer, presentations._presentationNotes, scope)
+            calendarSyncRoutes(this@CompanionServer, json)
+            mediaAndAssetRoutes(this@CompanionServer, json, scope)
+            webSocketRoute(this@CompanionServer, json, scope)
+            lowerThirdAndAtemRoutes(this@CompanionServer, json, scope)
+            browserSourceRoutes(
+                this@CompanionServer,
+                browserSource._browserSourceFrameFlows,
+                browserSource._browserSourceSessions,
+            )
+            browserSourceTransposeRoutes(this@CompanionServer)
+            qaRoutes(this@CompanionServer, json, scope)
+            scheduleViewRoutes(this@CompanionServer, json)
+            plannerRoutes(this@CompanionServer)
+            signageRoutes(this@CompanionServer)
+            drawingRoutes(this@CompanionServer, scope)
+        }
     }
 
     /** Every route the running server answers, as Ktor registered them; empty while stopped. */
@@ -816,8 +823,9 @@ class CompanionServer(
      *  fetch_result. [status] is the HTTP status code actually sent. */
     internal fun logRest(endpoint: String, status: Int, reason: String? = null) {
         InstanceLinkLogger.log(
-            InstanceLinkLogSide.PRIMARY, "rest_request",
-            mapOf("endpoint" to endpoint, "status" to status, "reason" to reason)
+            InstanceLinkLogSide.PRIMARY,
+            "rest_request",
+            mapOf("endpoint" to endpoint, "status" to status, "reason" to reason),
         )
     }
 }

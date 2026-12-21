@@ -5,20 +5,20 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.lottiegen.band.BandColorRole
 import org.churchpresenter.lottiegen.band.BibleLottieGenConfig
 import org.churchpresenter.lottiegen.band.BibleLottieGenViewModel
 import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.Tokens
-import java.io.File
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
+import java.io.File
 
 private const val MAX_ALPHA_PCT = 100f
 private const val MAX_BORDER_PX = 20f
@@ -36,7 +36,9 @@ internal fun BandSection(viewModel: BibleLottieGenViewModel, pickImage: (suspend
             Caption(Strings.bandColors, Modifier.weight(1f))
             Text(
                 cfg.roles().joinToString(" · ") { roleLabel(it) },
-                fontSize = AppTheme.typography.micro.fontSize, color = Tokens.HintText, maxLines = 1,
+                fontSize = AppTheme.typography.micro.fontSize,
+                color = Tokens.HintText,
+                maxLines = 1,
             )
         }
         cfg.roles().forEach { role -> ColorRoleRow(viewModel, role, pickImage) }
@@ -46,7 +48,9 @@ internal fun BandSection(viewModel: BibleLottieGenViewModel, pickImage: (suspend
     if (cfg.borderThickness > 0) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             HexAlphaField(
-                Strings.bandBorderColor, cfg.borderColor, cfg.borderAlpha,
+                Strings.bandBorderColor,
+                cfg.borderColor,
+                cfg.borderAlpha,
                 onChange = { c, a -> viewModel.updateConfig { it.copy(borderColor = c, borderAlpha = a) } },
                 modifier = Modifier.weight(1f),
             )
@@ -60,7 +64,9 @@ internal fun BandSection(viewModel: BibleLottieGenViewModel, pickImage: (suspend
             if (cfg.bandStyle.usesGradient) {
                 add(
                     GridSlider(
-                        Strings.bandGradientPosition, cfg.gradientPosition, MAX_ALPHA_PCT,
+                        Strings.bandGradientPosition,
+                        cfg.gradientPosition,
+                        MAX_ALPHA_PCT,
                         unit = Strings.bandUnitPercent,
                     ) { v -> viewModel.updateConfig { it.copy(gradientPosition = v) } },
                 )

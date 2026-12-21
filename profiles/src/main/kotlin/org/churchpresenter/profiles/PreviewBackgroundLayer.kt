@@ -1,6 +1,5 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.canvas.previewShapeLabel
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -14,9 +13,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.canvas.previewShapeLabel
 import org.churchpresenter.presenter.ABOVE_BAND_OVERLAP_FRACTION
 import org.churchpresenter.presenter.AboveBand
-import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.presenter.backgroundBlurRadius
 import org.churchpresenter.presenter.lowerThirdBandFraction
 import org.churchpresenter.presenter.resolveAboveBand
@@ -24,13 +23,14 @@ import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BackgroundConfig
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.utils.Constants
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.profile_preview_note_above_band
 import org.churchpresenter.strings.generated.resources.profile_preview_note_camera
 import org.churchpresenter.strings.generated.resources.profile_preview_note_matches
 import org.churchpresenter.strings.generated.resources.profile_preview_note_video
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * What the preview draws behind the text: the real background, nothing, or a checkerboard in its
@@ -62,8 +62,11 @@ private val PREVIEW_CHECKER_SQUARE = 14.dp
 /** The checkerboard [PreviewBackgroundMode.CHECKER] puts in place of a background. */
 @Composable
 internal fun PreviewCheckerboard(modifier: Modifier) {
-    CheckerboardFill(modifier, square = PREVIEW_CHECKER_SQUARE,
-        colors = AppTheme.colors.checkerLight to AppTheme.colors.checkerDark)
+    CheckerboardFill(
+        modifier,
+        square = PREVIEW_CHECKER_SQUARE,
+        colors = AppTheme.colors.checkerLight to AppTheme.colors.checkerDark,
+    )
 }
 
 /**
@@ -97,8 +100,13 @@ internal fun BoxScope.PreviewBackgroundLayer(
         PreviewBackgroundSurface.SONGS -> if (lowerThird) BackgroundScope.SONG_LOWER_THIRD else BackgroundScope.SONG
     }
     val shown = (if (lowerThird) profile.look.background.lowerThird else profile.look.background.fullscreen) &&
-        (if (surface == PreviewBackgroundSurface.BIBLE) profile.look.background.bible
-        else profile.look.background.songs)
+        (
+            if (surface == PreviewBackgroundSurface.BIBLE) {
+                profile.look.background.bible
+            } else {
+                profile.look.background.songs
+            }
+            )
     BoxWithConstraints(modifier = Modifier.matchParentSize()) {
         val previewWidth = maxWidth
         val checker = mode == PreviewBackgroundMode.CHECKER
@@ -114,8 +122,11 @@ internal fun BoxScope.PreviewBackgroundLayer(
         val fraction = settings.lowerThirdBandFraction(
             if (surface == PreviewBackgroundSurface.BIBLE) Presenting.BIBLE else Presenting.LYRICS,
         )
-        val above = if (checker) AboveBand(fill = null, fillsBehindBand = false) else
+        val above = if (checker) {
+            AboveBand(fill = null, fillsBehindBand = false)
+        } else {
             resolveAboveBand(backgrounds, backgrounds.configFor(scope))
+        }
         val aboveArea = if (above.fillsBehindBand) {
             Modifier.fillMaxSize()
         } else {

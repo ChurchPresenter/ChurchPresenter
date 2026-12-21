@@ -4,13 +4,14 @@ import com.sun.net.httpserver.HttpServer
 import kotlinx.coroutines.runBlocking
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleSettings
-import org.churchpresenter.settings.InstanceLinkSettings
 import org.churchpresenter.settings.BibleTranslationSettings
-import org.churchpresenter.settings.ProjectionSettings
+import org.churchpresenter.settings.InstanceLinkSettings
 import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.ProjectionSettings
 import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.settings.utils.UpdateCheckInterval
+import org.churchpresenter.sharedui.utils.UsageEvent
 import java.net.InetSocketAddress
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -18,7 +19,6 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.time.Duration
-import org.churchpresenter.sharedui.utils.UsageEvent
 
 /**
  * [LiveMapReporter] fires an anonymous city-level ping on launch. The launch/retry is network and
@@ -45,7 +45,10 @@ class LiveMapReporterTest {
     @Test
     fun `the ping url carries platform, os and version`() {
         val url = LiveMapReporter.buildPingUrl(
-            os = "macos", version = "26.1.0", updateCheckInterval = null, isDevBuild = false,
+            os = "macos",
+            version = "26.1.0",
+            updateCheckInterval = null,
+            isDevBuild = false,
         )
         assertTrue(url.startsWith("https://www.churchpresenter.org/api/ping?"), url)
         assertTrue("platform=desktop" in url)
@@ -65,8 +68,13 @@ class LiveMapReporterTest {
     @Test
     fun `build provenance is included when known and omitted when not`() {
         val known = LiveMapReporter.buildPingUrl(
-            "linux", "26.1.0", null, isDevBuild = false,
-            repoSlug = "churchpresenter/churchpresenter", commit = "a1b2c3d", buildType = "release",
+            "linux",
+            "26.1.0",
+            null,
+            isDevBuild = false,
+            repoSlug = "churchpresenter/churchpresenter",
+            commit = "a1b2c3d",
+            buildType = "release",
         )
         assertTrue("repo=churchpresenter/churchpresenter" in known, known)
         assertTrue("commit=a1b2c3d" in known, known)
@@ -75,8 +83,13 @@ class LiveMapReporterTest {
         // A source-tarball build has no git at all — the server treats the
         // missing params the same as unrecognised ones and still counts it.
         val unknown = LiveMapReporter.buildPingUrl(
-            "linux", "26.1.0", null, isDevBuild = false,
-            repoSlug = "unknown", commit = "unknown", buildType = "nogit",
+            "linux",
+            "26.1.0",
+            null,
+            isDevBuild = false,
+            repoSlug = "unknown",
+            commit = "unknown",
+            buildType = "nogit",
         )
         assertFalse("repo=" in unknown, unknown)
         assertFalse("commit=" in unknown, unknown)
@@ -88,8 +101,13 @@ class LiveMapReporterTest {
         // A build made outside git leaves these empty rather than "unknown", and an empty
         // repo=/commit= on the wire would be counted as a value by the server.
         val blank = LiveMapReporter.buildPingUrl(
-            "linux", "26.1.0", null, isDevBuild = false,
-            repoSlug = "", commit = "", buildType = "",
+            "linux",
+            "26.1.0",
+            null,
+            isDevBuild = false,
+            repoSlug = "",
+            commit = "",
+            buildType = "",
         )
         assertFalse("repo=" in blank, blank)
         assertFalse("commit=" in blank, blank)
@@ -99,8 +117,13 @@ class LiveMapReporterTest {
     @Test
     fun `a fork build reports its own repo slug`() {
         val fork = LiveMapReporter.buildPingUrl(
-            "windows", "26.1.0", null, isDevBuild = false,
-            repoSlug = "someone/churchpresenter-fork", commit = "deadbeef", buildType = "release",
+            "windows",
+            "26.1.0",
+            null,
+            isDevBuild = false,
+            repoSlug = "someone/churchpresenter-fork",
+            commit = "deadbeef",
+            buildType = "release",
         )
         assertTrue("repo=someone/churchpresenter-fork" in fork, fork)
     }
@@ -108,7 +131,10 @@ class LiveMapReporterTest {
     @Test
     fun `the configured update-check interval is included when set and omitted when null`() {
         val withInterval = LiveMapReporter.buildPingUrl(
-            "windows", "26.1.0", UpdateCheckInterval.WEEKLY, isDevBuild = false,
+            "windows",
+            "26.1.0",
+            UpdateCheckInterval.WEEKLY,
+            isDevBuild = false,
         )
         assertTrue("updateCheck=weekly" in withInterval, withInterval)
 
@@ -155,7 +181,7 @@ class LiveMapReporterTest {
         // A settings file written before the translation list existed — translationList() falls
         // back to the pair, so the count must too.
         val legacy = AppSettings(
-            bibleSettings = BibleSettings(primaryBible = "kjv1769.spb", secondaryBible = "rst.spb")
+            bibleSettings = BibleSettings(primaryBible = "kjv1769.spb", secondaryBible = "rst.spb"),
         )
         assertEquals(2, LiveMapReporter.setupFacts(legacy, screenCount = 1).bibles)
     }
@@ -168,7 +194,7 @@ class LiveMapReporterTest {
                     output(Constants.DISPLAY_MODE_FULLSCREEN),
                     output(Constants.DISPLAY_MODE_STAGE_MONITOR),
                     output(Constants.DISPLAY_MODE_LOWER_THIRD_VERTICAL),
-                )
+                ),
             ),
             screenCount = 3,
         )
@@ -193,7 +219,7 @@ class LiveMapReporterTest {
                 outputs = listOf(
                     output(Constants.DISPLAY_MODE_STAGE_MONITOR, targetDisplay = Constants.KEY_TARGET_NONE),
                     output(Constants.DISPLAY_MODE_LOWER_THIRD_HORIZONTAL, targetDisplay = Constants.KEY_TARGET_NONE),
-                )
+                ),
             ),
             screenCount = 1,
         )
@@ -218,9 +244,15 @@ class LiveMapReporterTest {
     @Test
     fun `the ping url carries the setup facts that are set`() {
         val url = LiveMapReporter.buildPingUrl(
-            "linux", "26.1.0", null, isDevBuild = false,
+            "linux",
+            "26.1.0",
+            null,
+            isDevBuild = false,
             setup = LiveMapReporter.SetupFacts(
-                screens = 2, bibles = 3, stageMonitor = true, lowerThird = true,
+                screens = 2,
+                bibles = 3,
+                stageMonitor = true,
+                lowerThird = true,
             ),
         )
         assertTrue("screens=2" in url, url)
@@ -241,7 +273,10 @@ class LiveMapReporterTest {
     @Test
     fun `usage events are appended under their own wire names`() {
         val url = LiveMapReporter.buildPingUrl(
-            "linux", "26.1.0", null, isDevBuild = false,
+            "linux",
+            "26.1.0",
+            null,
+            isDevBuild = false,
             events = mapOf(UsageEvent.SONG_DUAL_LANGUAGE to 7),
         )
         assertTrue("${UsageEvent.SONG_DUAL_LANGUAGE.param}=7" in url, url)
@@ -252,7 +287,10 @@ class LiveMapReporterTest {
         // NDI and Browser Source are counted alongside DeckLink, so the three audience output
         // kinds can be compared against each other rather than only SDI being visible.
         val url = LiveMapReporter.buildPingUrl(
-            "linux", "26.1.0", null, isDevBuild = false,
+            "linux",
+            "26.1.0",
+            null,
+            isDevBuild = false,
             events = mapOf(
                 UsageEvent.DECKLINK_OUTPUT to 1,
                 UsageEvent.NDI_OUTPUT to 1,
@@ -270,7 +308,10 @@ class LiveMapReporterTest {
         assertFalse(UsageEvent.SONG_DUAL_LANGUAGE.param in none, none)
 
         val zero = LiveMapReporter.buildPingUrl(
-            "linux", "26.1.0", null, isDevBuild = false,
+            "linux",
+            "26.1.0",
+            null,
+            isDevBuild = false,
             events = mapOf(UsageEvent.SONG_DUAL_LANGUAGE to 0),
         )
         assertFalse(UsageEvent.SONG_DUAL_LANGUAGE.param in zero, zero)
@@ -279,7 +320,10 @@ class LiveMapReporterTest {
     @Test
     fun `the interface language is reported, and omitted when unset`() {
         val ru = LiveMapReporter.buildPingUrl(
-            "linux", "26.1.0", null, isDevBuild = false,
+            "linux",
+            "26.1.0",
+            null,
+            isDevBuild = false,
             setup = LiveMapReporter.SetupFacts(language = "ru"),
         )
         assertTrue("lang=ru" in ru, ru)
@@ -325,7 +369,10 @@ class LiveMapReporterTest {
     @Test
     fun `library size and the previous session length are reported when known`() {
         val url = LiveMapReporter.buildPingUrl(
-            "linux", "26.1.0", null, isDevBuild = false,
+            "linux",
+            "26.1.0",
+            null,
+            isDevBuild = false,
             setup = LiveMapReporter.SetupFacts(songbooks = 3, songs = 812, sessionMinutes = 95),
         )
         assertTrue("songbooks=3" in url, url)
@@ -340,7 +387,10 @@ class LiveMapReporterTest {
     @Test
     fun `setup facts carry the song counts and session length they are given`() {
         val facts = LiveMapReporter.setupFacts(
-            AppSettings(), screenCount = 2, songCounts = 4 to 900, sessionMinutes = 12,
+            AppSettings(),
+            screenCount = 2,
+            songCounts = 4 to 900,
+            sessionMinutes = 12,
         )
         assertEquals(4, facts.songbooks)
         assertEquals(900, facts.songs)
@@ -350,14 +400,20 @@ class LiveMapReporterTest {
     @Test
     fun `the previous run's live time and live stalls are reported when it had any`() {
         val url = LiveMapReporter.buildPingUrl(
-            "linux", "26.1.0", null, isDevBuild = false,
+            "linux",
+            "26.1.0",
+            null,
+            isDevBuild = false,
             setup = LiveMapReporter.SetupFacts(liveMinutes = 80, liveStalls = 3),
         )
         assertTrue("liveMinutes=80" in url, url)
         assertTrue("liveStalls=3" in url, url)
 
         val nothingLive = LiveMapReporter.buildPingUrl(
-            "linux", "26.1.0", null, isDevBuild = false,
+            "linux",
+            "26.1.0",
+            null,
+            isDevBuild = false,
             setup = LiveMapReporter.SetupFacts(sessionMinutes = 20),
         )
         assertFalse("liveMinutes" in nothingLive, nothingLive)
@@ -375,7 +431,8 @@ class LiveMapReporterTest {
     @Test
     fun `paired signage screens are sent as a total and a count per platform`() {
         val facts = LiveMapReporter.setupFacts(
-            AppSettings(), screenCount = 1,
+            AppSettings(),
+            screenCount = 1,
             signageScreens = mapOf("linux_arm64" to 2, "windows_x64" to 1, "riscv64" to 1),
         )
         val url = LiveMapReporter.buildPingUrl("linux", "26.1.0", null, isDevBuild = false, setup = facts)
@@ -391,7 +448,10 @@ class LiveMapReporterTest {
     @Test
     fun `an install with no signage screens sends nothing about signage`() {
         val url = LiveMapReporter.buildPingUrl(
-            "linux", "26.1.0", null, isDevBuild = false,
+            "linux",
+            "26.1.0",
+            null,
+            isDevBuild = false,
             setup = LiveMapReporter.SetupFacts(signageScreens = mapOf("linux_x64" to 0)),
         )
         assertFalse("signage" in url, url)
@@ -435,8 +495,10 @@ class LiveMapReporterTest {
     private fun retry(ping: suspend () -> Boolean, quick: Int = 3, slow: Int = 15) = runBlocking {
         LiveMapReporter.pingWithRetry(
             ping,
-            quickAttempts = quick, quickDelay = Duration.ZERO,
-            slowAttempts = slow, slowDelay = Duration.ZERO,
+            quickAttempts = quick,
+            quickDelay = Duration.ZERO,
+            slowAttempts = slow,
+            slowDelay = Duration.ZERO,
         )
     }
 

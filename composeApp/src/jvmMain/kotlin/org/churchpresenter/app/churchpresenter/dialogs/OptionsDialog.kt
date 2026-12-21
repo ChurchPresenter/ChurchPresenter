@@ -1,11 +1,5 @@
 package org.churchpresenter.app.churchpresenter.dialogs
 
-import org.churchpresenter.hosanna.composables.navigation.ScrollableTabStrip
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.dialogs.DialogFrame
-import org.churchpresenter.dialogs.DialogFrameSpec
-import org.churchpresenter.dialogs.appDialogFrame
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -17,91 +11,97 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.surface.Panel
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.DesktopWindows
 import androidx.compose.material.icons.filled.Dns
-import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Palette
-import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.SettingsRemote
 import androidx.compose.material.icons.filled.SwitchVideo
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Videocam
 import androidx.compose.material.icons.filled.Wallpaper
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.runtime.Composable
-import org.churchpresenter.helper.ui.GuideSpotlightHost
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.sharedui.guide.SettingsPage
-import org.churchpresenter.sharedui.guide.LocalWickPlace
-import org.churchpresenter.sharedui.guide.WickPlace
-import org.churchpresenter.sharedui.guide.guideTarget
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.sharedui.utils.LocalMainWindowState
-import org.churchpresenter.sharedui.utils.dialogSizeWithin
-import org.churchpresenter.sharedui.utils.primaryScreenSizeDp
-import org.churchpresenter.core.models.scene.Scene
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.appearance
-import org.churchpresenter.strings.generated.resources.background
-import org.churchpresenter.strings.generated.resources.bible
-import org.churchpresenter.strings.generated.resources.cancel
-import org.churchpresenter.strings.generated.resources.symbol_cancel
-import org.churchpresenter.strings.generated.resources.symbol_ok
-import org.churchpresenter.strings.generated.resources.apply
-import org.churchpresenter.strings.generated.resources.ok
-import org.churchpresenter.strings.generated.resources.options
-import org.churchpresenter.strings.generated.resources.projection
-import org.churchpresenter.strings.generated.resources.server_settings
-import org.churchpresenter.strings.generated.resources.songs
-import org.churchpresenter.strings.generated.resources.output_profiles_tab
-import org.churchpresenter.strings.generated.resources.obs_settings
-import org.churchpresenter.strings.generated.resources.atem_settings
-import org.churchpresenter.strings.generated.resources.companion_satellite_settings
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.TabLabelMargin
-import org.churchpresenter.settings.TabLabelStyle
-import org.churchpresenter.serverui.RemoteClientManager
-import org.churchpresenter.settings.SettingsManager
-import org.churchpresenter.server.CalendarSyncService
-import org.churchpresenter.server.CompanionServer
-import org.churchpresenter.lowerthird.AtemSettingsTab
-import org.churchpresenter.companionsurface.CompanionSatelliteSettingsTab
-import org.churchpresenter.companionsurface.CompanionSatelliteViewModel
-import org.churchpresenter.obs.OBSSettingsTab
-import org.churchpresenter.appsettings.SystemSettingsTab
-import org.churchpresenter.profiles.BackgroundSettingsTab
-import org.churchpresenter.profiles.BibleSettingsTab
 import org.churchpresenter.app.churchpresenter.BuildConfig
 import org.churchpresenter.app.churchpresenter.builtInRelayEndpoints
-import org.churchpresenter.liveoutput.settings.DetectedScreen
-import org.churchpresenter.profiles.ProfilesSettingsTab
-import org.churchpresenter.profiles.SongsSettingsTab
-import org.churchpresenter.liveoutput.settings.ProjectionSettingsTab
-import org.churchpresenter.liveoutput.settings.detectScreensFromAwt
-import org.churchpresenter.serverui.ServerSettingsTab
 import org.churchpresenter.app.churchpresenter.composables.LabeledTab
 import org.churchpresenter.app.churchpresenter.composables.TabStripBackArrow
 import org.churchpresenter.app.churchpresenter.composables.TabStripForwardArrow
-import org.churchpresenter.sharedui.utils.AppWindowRoot
-import org.churchpresenter.theme.ThemeMode
+import org.churchpresenter.appsettings.SystemSettingsTab
+import org.churchpresenter.companionsurface.CompanionSatelliteSettingsTab
+import org.churchpresenter.companionsurface.CompanionSatelliteViewModel
+import org.churchpresenter.core.models.scene.Scene
+import org.churchpresenter.dialogs.DialogFrame
+import org.churchpresenter.dialogs.DialogFrameSpec
+import org.churchpresenter.dialogs.appDialogFrame
+import org.churchpresenter.helper.ui.GuideSpotlightHost
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.navigation.ScrollableTabStrip
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.liveoutput.settings.DetectedScreen
+import org.churchpresenter.liveoutput.settings.ProjectionSettingsTab
+import org.churchpresenter.liveoutput.settings.detectScreensFromAwt
+import org.churchpresenter.lowerthird.AtemSettingsTab
+import org.churchpresenter.obs.OBSSettingsTab
 import org.churchpresenter.obs.OBSWebSocketManager
-import org.jetbrains.compose.resources.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import org.churchpresenter.profiles.LocalSettingsDevMode
+import org.churchpresenter.profiles.BackgroundSettingsTab
+import org.churchpresenter.profiles.BibleSettingsTab
 import org.churchpresenter.profiles.LocalApplySettings
-import androidx.compose.runtime.collectAsState
+import org.churchpresenter.profiles.LocalSettingsDevMode
+import org.churchpresenter.profiles.ProfilesSettingsTab
+import org.churchpresenter.profiles.SongsSettingsTab
+import org.churchpresenter.server.CalendarSyncService
+import org.churchpresenter.server.CompanionServer
+import org.churchpresenter.serverui.RemoteClientManager
+import org.churchpresenter.serverui.ServerSettingsTab
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.SettingsManager
+import org.churchpresenter.settings.TabLabelMargin
+import org.churchpresenter.settings.TabLabelStyle
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.LocalWickPlace
+import org.churchpresenter.sharedui.guide.SettingsPage
+import org.churchpresenter.sharedui.guide.WickPlace
+import org.churchpresenter.sharedui.guide.guideTarget
+import org.churchpresenter.sharedui.utils.AppWindowRoot
+import org.churchpresenter.sharedui.utils.LocalMainWindowState
+import org.churchpresenter.sharedui.utils.dialogSizeWithin
+import org.churchpresenter.sharedui.utils.primaryScreenSizeDp
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.appearance
+import org.churchpresenter.strings.generated.resources.apply
+import org.churchpresenter.strings.generated.resources.atem_settings
+import org.churchpresenter.strings.generated.resources.background
+import org.churchpresenter.strings.generated.resources.bible
+import org.churchpresenter.strings.generated.resources.cancel
+import org.churchpresenter.strings.generated.resources.companion_satellite_settings
+import org.churchpresenter.strings.generated.resources.obs_settings
+import org.churchpresenter.strings.generated.resources.ok
+import org.churchpresenter.strings.generated.resources.options
+import org.churchpresenter.strings.generated.resources.output_profiles_tab
+import org.churchpresenter.strings.generated.resources.projection
+import org.churchpresenter.strings.generated.resources.server_settings
+import org.churchpresenter.strings.generated.resources.songs
+import org.churchpresenter.strings.generated.resources.symbol_cancel
+import org.churchpresenter.strings.generated.resources.symbol_ok
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.ThemeMode
+import org.jetbrains.compose.resources.stringResource
 
 /** The Options dialog's size when the screen has not reported a real one. */
 private val FALLBACK_WIDTH = 1400.dp
@@ -247,7 +247,7 @@ internal fun OptionsDialogContent(
             GuideSpotlightHost(Modifier.fillMaxSize()) {
                 Panel(
                     modifier = Modifier.fillMaxSize(),
-                    color = AppTheme.colors.background
+                    color = AppTheme.colors.background,
                 ) {
                     Column(modifier = Modifier.fillMaxSize()) {
                         SettingsTabStrip(
@@ -265,7 +265,7 @@ internal fun OptionsDialogContent(
                             modifier = Modifier
                                 .weight(1f)
                                 .fillMaxWidth()
-                                .background(AppTheme.colors.background)
+                                .background(AppTheme.colors.background),
                         ) {
                             CompositionLocalProvider(
                                 LocalApplySettings provides applySettings,
@@ -325,7 +325,7 @@ private fun SettingsTabStrip(
         modifier = Modifier
             .fillMaxWidth()
             .background(AppTheme.colors.surface),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         TabStripBackArrow(scrollState)
         ScrollableTabStrip(scrollState, Modifier.weight(1f), divider = true) {
@@ -451,7 +451,7 @@ private fun SettingsTabContent(
             CompanionSatelliteSettingsTab(
                 settings = settings,
                 onSettingsChange = onSettingsChange,
-                viewModel = companionSatelliteViewModel
+                viewModel = companionSatelliteViewModel,
             )
         }
         // Past the OBS tab the numbering depends on whether it is
@@ -460,7 +460,7 @@ private fun SettingsTabContent(
         companionSatelliteTabIndex -> CompanionSatelliteSettingsTab(
             settings = settings,
             onSettingsChange = onSettingsChange,
-            viewModel = companionSatelliteViewModel
+            viewModel = companionSatelliteViewModel,
         )
     }
 }
@@ -473,7 +473,7 @@ private fun SettingsDialogButtons(onCancel: () -> Unit, onApply: () -> Unit, onO
             .background(AppTheme.colors.surface)
             .padding(spacing16),
         horizontalArrangement = Arrangement.End,
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         StandardButton(
             text = "${stringResource(Res.string.symbol_cancel)} ${stringResource(Res.string.cancel)}",
@@ -521,7 +521,7 @@ private fun SettingsTab(
         modifier = tab.page?.let { Modifier.guideTarget(GuideTargets.settingsPage(it)) } ?: Modifier,
         // The main window's tab labels, so the two tab rows read as one family.
         textStyle = AppTheme.typography.subtitle.copy(
-            fontWeight = if (selectedIndex == index) FontWeight.SemiBold else FontWeight.Normal
+            fontWeight = if (selectedIndex == index) FontWeight.SemiBold else FontWeight.Normal,
         ),
     )
 }

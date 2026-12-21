@@ -4,9 +4,9 @@ import org.churchpresenter.core.models.camera.CameraDeviceRef
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BackgroundConfig
 import org.churchpresenter.settings.BackgroundSettings
-import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.SongSettings
+import org.churchpresenter.settings.utils.Constants
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -44,7 +44,9 @@ class BackgroundScopesTest {
     @Test
     fun `a camera survives being written to a surface and read back`() {
         val camera = CameraDeviceRef(
-            devicePath = "avfoundation://1", deviceName = "Logitech BRIO", videoFormat = "1920x1080@30",
+            devicePath = "avfoundation://1",
+            deviceName = "Logitech BRIO",
+            videoFormat = "1920x1080@30",
         )
         val config = BackgroundConfig(backgroundType = Constants.BACKGROUND_CAMERA, camera = camera)
 

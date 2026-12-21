@@ -32,8 +32,13 @@ import kotlin.test.assertTrue
 class ScheduleTabToolbarWrapTest {
 
     private val allButtons = listOf(
-        ScheduleLabel.NEW, "Open Schedule", "Save Schedule", ScheduleLabel.CLEAR,
-        ScheduleLabel.UNDO, ScheduleLabel.REDO, ScheduleLabel.ADD_LABEL,
+        ScheduleLabel.NEW,
+        "Open Schedule",
+        "Save Schedule",
+        ScheduleLabel.CLEAR,
+        ScheduleLabel.UNDO,
+        ScheduleLabel.REDO,
+        ScheduleLabel.ADD_LABEL,
     )
 
     // Undo/Redo are addressed by test tag rather than tooltip text — their tooltips name the live
@@ -59,7 +64,8 @@ class ScheduleTabToolbarWrapTest {
 
             assertEquals(2, rows.distinct().size, "it must wrap rather than clip: $rows")
             assertEquals(
-                1, rows.count { it == rows.max() },
+                1,
+                rows.count { it == rows.max() },
                 "only the button that no longer fits moves down, not a whole group: $rows",
             )
         }

@@ -38,12 +38,18 @@ class RichTooltipScreenshotTest {
     private fun Help(action: String?, state: ButtonState = ButtonState.Rest) {
         Box(Modifier.padding(start = 140.dp)) {
             RichTooltip(
-                "Companion port", body, actionText = action,
+                "Companion port",
+                body,
+                actionText = action,
                 actionInteractionSource = remember { frozenSource(state) },
             ) {
                 IconButton(
-                    testIcon(), "Help", {},
-                    size = IconButtonSize.Small, hierarchy = ButtonHierarchy.Tertiary, intent = ButtonIntent.Neutral,
+                    testIcon(),
+                    "Help",
+                    {},
+                    size = IconButtonSize.Small,
+                    hierarchy = ButtonHierarchy.Tertiary,
+                    intent = ButtonIntent.Neutral,
                 )
             }
         }

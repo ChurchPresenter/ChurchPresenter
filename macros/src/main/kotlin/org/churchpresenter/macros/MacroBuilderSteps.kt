@@ -1,14 +1,5 @@
 package org.churchpresenter.macros
 
-import org.churchpresenter.hosanna.composables.interaction.rowClick
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.icons.generated.resources.ic_delete
-import org.jetbrains.compose.resources.painterResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -24,9 +15,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.DragIndicator
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -46,8 +34,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.rowClick
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_delete
 import org.churchpresenter.schedule.actionDetail
 import org.churchpresenter.schedule.kind
 import org.churchpresenter.showcontrol.Action
@@ -60,8 +57,6 @@ import org.churchpresenter.strings.generated.resources.macro_builder_step_remove
 import org.churchpresenter.strings.generated.resources.macro_builder_steps
 import org.churchpresenter.strings.generated.resources.macro_builder_steps_hint
 import org.churchpresenter.strings.generated.resources.macro_builder_undo
-import org.churchpresenter.theme.keyboardFocusRing
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
@@ -69,6 +64,10 @@ import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.keyboardFocusRing
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /** The macro's steps, top to bottom: picked to edit, dragged to reorder, removed with an Undo. */
 @Composable
@@ -77,8 +76,10 @@ internal fun MacroBuilderSteps(model: MacroBuilderModel, rows: List<ScheduleItem
     Column(verticalArrangement = Arrangement.spacedBy(spacing08), modifier = modifier) {
         HorizontalDivider(color = AppTheme.colors.outlineVariant)
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(Res.string.macro_builder_steps), fontSize = AppTheme.typography.subtitle.fontSize,
-                fontWeight = FontWeight.Bold)
+            Text(
+                stringResource(Res.string.macro_builder_steps),
+                style = AppTheme.typography.subtitleBold,
+            )
             Spacer(Modifier.weight(1f))
             Text(
                 stringResource(Res.string.macro_builder_steps_hint),
@@ -167,14 +168,17 @@ private fun StepRow(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier.size(22.dp).clip(CircleShape)
                     .background(AppTheme.colors.surfaceContainerHigh),
-            ) { Text((index + 1).toString(), fontSize = AppTheme.typography.captionSmall.fontSize,
-                fontWeight = FontWeight.Bold) }
+            ) {
+                Text(
+                    (index + 1).toString(),
+                    style = AppTheme.typography.captionSmallBold,
+                )
+            }
             GroupBadge(group)
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing02)) {
                 Text(
                     title,
-                    fontSize = AppTheme.typography.label.fontSize,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.labelSemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -209,7 +213,6 @@ internal fun GroupBadge(group: MacroActionGroup) {
         stringResource(group.title),
         fontSize = AppTheme.typography.overline.fontSize,
         fontWeight = FontWeight.ExtraBold,
-        letterSpacing = 0.6.sp,
         maxLines = 1,
         color = group.color,
         textAlign = TextAlign.Center,
@@ -228,8 +231,12 @@ private fun UndoBar(text: String, onUndo: () -> Unit) {
             .border(1.dp, AppTheme.colors.outlineVariant, shape)
             .padding(start = spacing12, end = spacing04),
     ) {
-        Text(text, fontSize = AppTheme.typography.caption.fontSize, color = AppTheme.colors.onSurface,
-            modifier = Modifier.weight(1f))
+        Text(
+            text,
+            fontSize = AppTheme.typography.caption.fontSize,
+            color = AppTheme.colors.onSurface,
+            modifier = Modifier.weight(1f),
+        )
         StandardButton(
             text = stringResource(Res.string.macro_builder_undo),
             onClick = onUndo,

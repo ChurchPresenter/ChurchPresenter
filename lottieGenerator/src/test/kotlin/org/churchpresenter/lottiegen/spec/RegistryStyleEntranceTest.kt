@@ -59,7 +59,7 @@ class RegistryStyleEntranceTest {
         for (entry in StyleRegistry.load().entries) {
             val spec = SpecJson.decode(
                 javaClass.getResourceAsStream(entry.resource)!!
-                    .bufferedReader(Charsets.UTF_8).use { it.readText() }
+                    .bufferedReader(Charsets.UTF_8).use { it.readText() },
             )
             for (element in spec.elements) {
                 if (!element.startsFromNothing()) {
@@ -71,7 +71,7 @@ class RegistryStyleEntranceTest {
         assertTrue(
             offenders.isEmpty(),
             "these elements are fully painted at frame 0, so they pop in and pop out " +
-                "instead of resolving:\n  " + offenders.joinToString("\n  ")
+                "instead of resolving:\n  " + offenders.joinToString("\n  "),
         )
     }
 }

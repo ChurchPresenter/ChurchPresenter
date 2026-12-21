@@ -18,11 +18,11 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.test.v2.runComposeUiTest
+import org.churchpresenter.hosanna.composables.testing.HosannaSurface
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.churchpresenter.hosanna.composables.testing.HosannaSurface
 
 class TextEffectTogglesTest {
 
@@ -36,7 +36,12 @@ class TextEffectTogglesTest {
         setContent {
             HosannaSurface {
                 TextOutlineToggle(
-                    checked, { checked = it }, { opened++ }, "Outline", "Outline options", color = Color.Red,
+                    checked,
+                    { checked = it },
+                    { opened++ },
+                    "Outline",
+                    "Outline options",
+                    color = Color.Red,
                 )
             }
         }
@@ -57,7 +62,12 @@ class TextEffectTogglesTest {
         setContent {
             HosannaSurface {
                 TextBackingToggle(
-                    checked, { checked = it }, { opened++ }, "Backing", "Backing options", color = Color.Blue,
+                    checked,
+                    { checked = it },
+                    { opened++ },
+                    "Backing",
+                    "Backing options",
+                    color = Color.Blue,
                 )
             }
         }

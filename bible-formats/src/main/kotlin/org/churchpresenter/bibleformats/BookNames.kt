@@ -17,7 +17,7 @@ object BookNames {
         51 to "Colossians", 52 to "1 Thessalonians", 53 to "2 Thessalonians",
         54 to "1 Timothy", 55 to "2 Timothy", 56 to "Titus", 57 to "Philemon",
         58 to "Hebrews", 59 to "James", 60 to "1 Peter", 61 to "2 Peter",
-        62 to "1 John", 63 to "2 John", 64 to "3 John", 65 to "Jude", 66 to "Revelation"
+        62 to "1 John", 63 to "2 John", 64 to "3 John", 65 to "Jude", 66 to "Revelation",
     )
 
     val UKRAINIAN = mapOf(
@@ -35,7 +35,7 @@ object BookNames {
         51 to "До Колосян", 52 to "1-е до Солунян", 53 to "2-е до Солунян",
         54 to "1-е до Тимофія", 55 to "2-е до Тимофія", 56 to "До Тита", 57 to "До Филимона",
         58 to "До Євреїв", 59 to "Якова", 60 to "1-е Петра", 61 to "2-е Петра",
-        62 to "1-е Івана", 63 to "2-е Івана", 64 to "3-е Івана", 65 to "Юди", 66 to "Об'явлення"
+        62 to "1-е Івана", 63 to "2-е Івана", 64 to "3-е Івана", 65 to "Юди", 66 to "Об'явлення",
     )
 
     val RUSSIAN = mapOf(
@@ -53,7 +53,7 @@ object BookNames {
         51 to "К Колоссянам", 52 to "1-е Фессалоникийцам", 53 to "2-е Фессалоникийцам",
         54 to "1-е Тимофею", 55 to "2-е Тимофею", 56 to "К Титу", 57 to "К Филимону",
         58 to "К Евреям", 59 to "Иакова", 60 to "1-е Петра", 61 to "2-е Петра",
-        62 to "1-е Иоанна", 63 to "2-е Иоанна", 64 to "3-е Иоанна", 65 to "Иуды", 66 to "Откровение"
+        62 to "1-е Иоанна", 63 to "2-е Иоанна", 64 to "3-е Иоанна", 65 to "Иуды", 66 to "Откровение",
     )
 
     val GERMAN = mapOf(
@@ -71,7 +71,7 @@ object BookNames {
         51 to "Kolosser", 52 to "1. Thessalonicher", 53 to "2. Thessalonicher",
         54 to "1. Timotheus", 55 to "2. Timotheus", 56 to "Titus", 57 to "Philemon",
         58 to "Hebräer", 59 to "Jakobus", 60 to "1. Petrus", 61 to "2. Petrus",
-        62 to "1. Johannes", 63 to "2. Johannes", 64 to "3. Johannes", 65 to "Judas", 66 to "Offenbarung"
+        62 to "1. Johannes", 63 to "2. Johannes", 64 to "3. Johannes", 65 to "Judas", 66 to "Offenbarung",
     )
 
     val FRENCH = mapOf(
@@ -89,7 +89,7 @@ object BookNames {
         51 to "Colossiens", 52 to "1 Thessaloniciens", 53 to "2 Thessaloniciens",
         54 to "1 Timothée", 55 to "2 Timothée", 56 to "Tite", 57 to "Philémon",
         58 to "Hébreux", 59 to "Jacques", 60 to "1 Pierre", 61 to "2 Pierre",
-        62 to "1 Jean", 63 to "2 Jean", 64 to "3 Jean", 65 to "Jude", 66 to "Apocalypse"
+        62 to "1 Jean", 63 to "2 Jean", 64 to "3 Jean", 65 to "Jude", 66 to "Apocalypse",
     )
 
     val SPANISH = mapOf(
@@ -107,7 +107,7 @@ object BookNames {
         51 to "Colosenses", 52 to "1 Tesalonicenses", 53 to "2 Tesalonicenses",
         54 to "1 Timoteo", 55 to "2 Timoteo", 56 to "Tito", 57 to "Filemón",
         58 to "Hebreos", 59 to "Santiago", 60 to "1 Pedro", 61 to "2 Pedro",
-        62 to "1 Juan", 63 to "2 Juan", 64 to "3 Juan", 65 to "Judas", 66 to "Apocalipsis"
+        62 to "1 Juan", 63 to "2 Juan", 64 to "3 Juan", 65 to "Judas", 66 to "Apocalipsis",
     )
 
     val PORTUGUESE = mapOf(
@@ -125,7 +125,7 @@ object BookNames {
         51 to "Colossenses", 52 to "1 Tessalonicenses", 53 to "2 Tessalonicenses",
         54 to "1 Timóteo", 55 to "2 Timóteo", 56 to "Tito", 57 to "Filemón",
         58 to "Hebreus", 59 to "Tiago", 60 to "1 Pedro", 61 to "2 Pedro",
-        62 to "1 João", 63 to "2 João", 64 to "3 João", 65 to "Judas", 66 to "Apocalipse"
+        62 to "1 João", 63 to "2 João", 64 to "3 João", 65 to "Judas", 66 to "Apocalipse",
     )
 
     val ITALIAN = mapOf(
@@ -143,7 +143,7 @@ object BookNames {
         51 to "Colossesi", 52 to "1 Tessalonicenses", 53 to "2 Tessalonicenses",
         54 to "1 Timoteo", 55 to "2 Timoteo", 56 to "Tito", 57 to "Filemone",
         58 to "Ebrei", 59 to "Giacomo", 60 to "1 Pietro", 61 to "2 Pietro",
-        62 to "1 Giovanni", 63 to "2 Giovanni", 64 to "3 Giovanni", 65 to "Giuda", 66 to "Apocalisse"
+        62 to "1 Giovanni", 63 to "2 Giovanni", 64 to "3 Giovanni", 65 to "Giuda", 66 to "Apocalisse",
     )
 
     val DUTCH = mapOf(
@@ -161,7 +161,7 @@ object BookNames {
         51 to "Kolossenzen", 52 to "1 Tessalonicenzen", 53 to "2 Tessalonicenzen",
         54 to "1 Timoteus", 55 to "2 Timoteus", 56 to "Titus", 57 to "Filemon",
         58 to "Hebreeën", 59 to "Jakobus", 60 to "1 Petrus", 61 to "2 Petrus",
-        62 to "1 Johannes", 63 to "2 Johannes", 64 to "3 Johannes", 65 to "Judas", 66 to "Openbaring"
+        62 to "1 Johannes", 63 to "2 Johannes", 64 to "3 Johannes", 65 to "Judas", 66 to "Openbaring",
     )
 
     val POLISH = mapOf(
@@ -184,7 +184,7 @@ object BookNames {
         56 to "List do Tytusa", 57 to "List do Filemona", 58 to "List do Hebrajczyków",
         59 to "List świętego Jakuba", 60 to "1 List świętego Piotra", 61 to "2 List świętego Piotra",
         62 to "1 List świętego Jana", 63 to "2 List świętego Jana", 64 to "3 List świętego Jana",
-        65 to "List Judy", 66 to "Księga Apokalipsy"
+        65 to "List Judy", 66 to "Księga Apokalipsy",
     )
 
     val CHINESE = mapOf(
@@ -202,7 +202,7 @@ object BookNames {
         51 to "歌罗西书", 52 to "帖撒罗尼迦前书", 53 to "帖撒罗尼迦后书",
         54 to "提摩太前书", 55 to "提摩太后书", 56 to "提多书", 57 to "腓利门书",
         58 to "希伯来书", 59 to "雅各书", 60 to "彼得前书", 61 to "彼得后书",
-        62 to "约翰一书", 63 to "约翰二书", 64 to "约翰三书", 65 to "犹大书", 66 to "启示录"
+        62 to "约翰一书", 63 to "约翰二书", 64 to "约翰三书", 65 to "犹大书", 66 to "启示录",
     )
 
     val KOREAN = mapOf(
@@ -220,7 +220,7 @@ object BookNames {
         51 to "골로새서", 52 to "데살로니가전서", 53 to "데살로니가후서",
         54 to "디모데전서", 55 to "디모데후서", 56 to "디도서", 57 to "빌레몬서",
         58 to "히브리서", 59 to "야고보서", 60 to "베드로전서", 61 to "베드로후서",
-        62 to "요한일서", 63 to "요한이서", 64 to "요한삼서", 65 to "유다서", 66 to "요한계시록"
+        62 to "요한일서", 63 to "요한이서", 64 to "요한삼서", 65 to "유다서", 66 to "요한계시록",
     )
 
     val ARABIC = mapOf(
@@ -238,7 +238,7 @@ object BookNames {
         51 to "كولوسي", 52 to "تسالونيكي الأولى", 53 to "تسالونيكي الثانية",
         54 to "تيموثاوس الأولى", 55 to "تيموثاوس الثانية", 56 to "تيطس", 57 to "فليمون",
         58 to "العبرانيين", 59 to "يعقوب", 60 to "بطرس الأولى", 61 to "بطرس الثانية",
-        62 to "يوحنا الأولى", 63 to "يوحنا الثانية", 64 to "يوحنا الثالثة", 65 to "يهوذا", 66 to "الرؤيا"
+        62 to "يوحنا الأولى", 63 to "يوحنا الثانية", 64 to "يوحنا الثالثة", 65 to "يهوذا", 66 to "الرؤيا",
     )
 
     val HEBREW = mapOf(
@@ -256,7 +256,7 @@ object BookNames {
         51 to "אל הקולוסים", 52 to "הראשונה אל התסלוניקים", 53 to "השנייה אל התסלוניקים",
         54 to "הראשונה אל טימותיאוס", 55 to "השנייה אל טימותיאוס", 56 to "אל טיטוס", 57 to "אל פילימון",
         58 to "אל העברים", 59 to "יעקב", 60 to "כיפא א", 61 to "כיפא ב",
-        62 to "יוחנן א", 63 to "יוחנן ב", 64 to "יוחנן ג", 65 to "יהודה", 66 to "חזון יוחנן"
+        62 to "יוחנן א", 63 to "יוחנן ב", 64 to "יוחנן ג", 65 to "יהודה", 66 to "חזון יוחנן",
     )
 
     val CZECH = mapOf(
@@ -271,7 +271,7 @@ object BookNames {
         47 to "2. Korintským", 48 to "Galatským", 49 to "Efezským", 50 to "Filipským", 51 to "Koloským",
         52 to "1. Tesalonickým", 53 to "2. Tesalonickým", 54 to "1. Timoteovi", 55 to "2. Timoteovi", 56 to "Titovi",
         57 to "Filemonovi", 58 to "Židům", 59 to "Jakubův", 60 to "1. Petrův", 61 to "2. Petrův", 62 to "1. Janův",
-        63 to "2. Janův", 64 to "3. Janův", 65 to "Judův", 66 to "Zjevení"
+        63 to "2. Janův", 64 to "3. Janův", 65 to "Judův", 66 to "Zjevení",
     )
 
     val SLOVAK = mapOf(
@@ -286,7 +286,7 @@ object BookNames {
         49 to "Efezanom", 50 to "Filipanom", 51 to "Kolosanom", 52 to "1. Tesaloničanom", 53 to "2. Tesaloničanom",
         54 to "1. Timotejovi", 55 to "2. Timotejovi", 56 to "Títovi", 57 to "Filemonovi", 58 to "Hebrejom",
         59 to "Jakubov", 60 to "1. Petrov", 61 to "2. Petrov", 62 to "1. Jánov", 63 to "2. Jánov", 64 to "3. Jánov",
-        65 to "Júdov", 66 to "Zjavenie"
+        65 to "Júdov", 66 to "Zjavenie",
     )
 
     val CROATIAN = mapOf(
@@ -301,7 +301,7 @@ object BookNames {
         46 to "1. Korinćanima", 47 to "2. Korinćanima", 48 to "Galaćanima", 49 to "Efežanima", 50 to "Filipljanima",
         51 to "Kološanima", 52 to "1. Solunjanima", 53 to "2. Solunjanima", 54 to "1. Timoteju", 55 to "2. Timoteju",
         56 to "Titu", 57 to "Filemonu", 58 to "Hebrejima", 59 to "Jakovljeva", 60 to "1. Petrova", 61 to "2. Petrova",
-        62 to "1. Ivanova", 63 to "2. Ivanova", 64 to "3. Ivanova", 65 to "Judina", 66 to "Otkrivenje"
+        62 to "1. Ivanova", 63 to "2. Ivanova", 64 to "3. Ivanova", 65 to "Judina", 66 to "Otkrivenje",
     )
 
     val ROMANIAN = mapOf(
@@ -316,7 +316,7 @@ object BookNames {
         49 to "Efeseni", 50 to "Filipeni", 51 to "Coloseni", 52 to "1 Tesaloniceni", 53 to "2 Tesaloniceni",
         54 to "1 Timotei", 55 to "2 Timotei", 56 to "Tit", 57 to "Filimon", 58 to "Evrei", 59 to "Iacov",
         60 to "1 Petru", 61 to "2 Petru", 62 to "1 Ioan", 63 to "2 Ioan", 64 to "3 Ioan", 65 to "Iuda",
-        66 to "Apocalipsa"
+        66 to "Apocalipsa",
     )
 
     val SWEDISH = mapOf(
@@ -334,7 +334,7 @@ object BookNames {
         54 to "Första Timotheosbrevet", 55 to "Andra Timotheosbrevet", 56 to "Titusbrevet", 57 to "Filemonbrevet",
         58 to "Hebreerbrevet", 59 to "Jakobsbrevet", 60 to "Första Petrusbrevet", 61 to "Andra Petrusbrevet",
         62 to "Första Johannesbrevet", 63 to "Andra Johannesbrevet", 64 to "Tredje Johannesbrevet",
-        65 to "Judasbrevet", 66 to "Uppenbarelseboken"
+        65 to "Judasbrevet", 66 to "Uppenbarelseboken",
     )
 
     val NORWEGIAN = mapOf(
@@ -350,7 +350,7 @@ object BookNames {
         48 to "Galaterne", 49 to "Efeserne", 50 to "Filipperne", 51 to "Kolosserne", 52 to "Første Tessalonikerbrev",
         53 to "Andre Tessalonikerbrev", 54 to "Første Timoteus", 55 to "Andre Timoteus", 56 to "Titus",
         57 to "Filemon", 58 to "Hebreerne", 59 to "Jakobs brev", 60 to "Første Peter", 61 to "Andre Peter",
-        62 to "Første Johannes", 63 to "Andre Johannes", 64 to "Tredje Johannes", 65 to "Judas", 66 to "Åpenbaringen"
+        62 to "Første Johannes", 63 to "Andre Johannes", 64 to "Tredje Johannes", 65 to "Judas", 66 to "Åpenbaringen",
     )
 
     val FINNISH = mapOf(
@@ -367,7 +367,7 @@ object BookNames {
         52 to "1. Tessalonikalaiskirje", 53 to "2. Tessalonikalaiskirje", 54 to "1. Timoteuskirje",
         55 to "2. Timoteuskirje", 56 to "Tiituskirje", 57 to "Filemonkirje", 58 to "Heprealaiskirje",
         59 to "Jaakobin kirje", 60 to "1. Pietarin kirje", 61 to "2. Pietarin kirje", 62 to "1. Johanneksen kirje",
-        63 to "2. Johanneksen kirje", 64 to "3. Johanneksen kirje", 65 to "Juudaksen kirje", 66 to "Ilmestyskirja"
+        63 to "2. Johanneksen kirje", 64 to "3. Johanneksen kirje", 65 to "Juudaksen kirje", 66 to "Ilmestyskirja",
     )
 
     val ESTONIAN = mapOf(
@@ -383,7 +383,7 @@ object BookNames {
         51 to "Koloslastele", 52 to "1. Tessalooniklastele", 53 to "2. Tessalooniklastele", 54 to "1. Timoteosele",
         55 to "2. Timoteosele", 56 to "Tiitusele", 57 to "Fileemonile", 58 to "Heebrealastele", 59 to "Jaakobuse",
         60 to "1. Peetruse", 61 to "2. Peetruse", 62 to "1. Johannese", 63 to "2. Johannese", 64 to "3. Johannese",
-        65 to "Juuda", 66 to "Ilmutuse"
+        65 to "Juuda", 66 to "Ilmutuse",
     )
 
     val LATVIAN = mapOf(
@@ -398,7 +398,7 @@ object BookNames {
         48 to "Galatiešiem", 49 to "Efeziešiem", 50 to "Filipiešiem", 51 to "Kolosiešiem", 52 to "1. Tesaloniķiešiem",
         53 to "2. Tesaloniķiešiem", 54 to "1. Timotejam", 55 to "2. Timotejam", 56 to "Titam", 57 to "Filemonam",
         58 to "Ebrejiem", 59 to "Jēkaba", 60 to "1. Pētera", 61 to "2. Pētera", 62 to "1. Jāņa", 63 to "2. Jāņa",
-        64 to "3. Jāņa", 65 to "Jūdas", 66 to "Atklāsmes grāmata"
+        64 to "3. Jāņa", 65 to "Jūdas", 66 to "Atklāsmes grāmata",
     )
 
     // Authored from reference editions rather than checked against a printed Bible by a
@@ -417,7 +417,7 @@ object BookNames {
         50 to "Да Філіпянаў", 51 to "Да Каласянаў", 52 to "1-е да Фесаланікійцаў", 53 to "2-е да Фесаланікійцаў",
         54 to "1-е да Цімафея", 55 to "2-е да Цімафея", 56 to "Да Ціта", 57 to "Да Філімона", 58 to "Да Габрэяў",
         59 to "Якава", 60 to "1-е Пятра", 61 to "2-е Пятра", 62 to "1-е Яна", 63 to "2-е Яна", 64 to "3-е Яна",
-        65 to "Юды", 66 to "Адкрыцьцё"
+        65 to "Юды", 66 to "Адкрыцьцё",
     )
 
     // Authored from reference editions rather than checked against a printed Bible by a
@@ -435,7 +435,7 @@ object BookNames {
         48 to "Ғалаттықтарға", 49 to "Ефестіктерге", 50 to "Філіпіліктерге", 51 to "Қолостықтарға",
         52 to "1 Салониқалықтарға", 53 to "2 Салониқалықтарға", 54 to "1 Тімотеге", 55 to "2 Тімотеге", 56 to "Титке",
         57 to "Філімонға", 58 to "Еврейлерге", 59 to "Жақып", 60 to "1 Петір", 61 to "2 Петір", 62 to "1 Жохан",
-        63 to "2 Жохан", 64 to "3 Жохан", 65 to "Яһуда", 66 to "Аян"
+        63 to "2 Жохан", 64 to "3 Жохан", 65 to "Яһуда", 66 to "Аян",
     )
 
     // Authored from reference editions rather than checked against a printed Bible by a
@@ -453,7 +453,7 @@ object BookNames {
         48 to "Galatiyaliklarga", 49 to "Efesliklarga", 50 to "Filippiliklarga", 51 to "Kolosaliklarga",
         52 to "1 Salonikaliklarga", 53 to "2 Salonikaliklarga", 54 to "1 Timotiyga", 55 to "2 Timotiyga",
         56 to "Titusga", 57 to "Filimonga", 58 to "Ibroniylarga", 59 to "Yoqub", 60 to "1 Butrus", 61 to "2 Butrus",
-        62 to "1 Yuhanno", 63 to "2 Yuhanno", 64 to "3 Yuhanno", 65 to "Yahudo", 66 to "Vahiy"
+        62 to "1 Yuhanno", 63 to "2 Yuhanno", 64 to "3 Yuhanno", 65 to "Yahudo", 66 to "Vahiy",
     )
 
     val TURKISH = mapOf(
@@ -468,7 +468,7 @@ object BookNames {
         48 to "Galatyalılar", 49 to "Efesliler", 50 to "Filipililer", 51 to "Koloseliler", 52 to "1. Selanikliler",
         53 to "2. Selanikliler", 54 to "1. Timoteos", 55 to "2. Timoteos", 56 to "Titus", 57 to "Filimon",
         58 to "İbraniler", 59 to "Yakup", 60 to "1. Petrus", 61 to "2. Petrus", 62 to "1. Yuhanna",
-        63 to "2. Yuhanna", 64 to "3. Yuhanna", 65 to "Yahuda", 66 to "Vahiy"
+        63 to "2. Yuhanna", 64 to "3. Yuhanna", 65 to "Yahuda", 66 to "Vahiy",
     )
 
     val PERSIAN = mapOf(
@@ -482,7 +482,7 @@ object BookNames {
         47 to "دوم قرنتیان", 48 to "غلاطیان", 49 to "افسسیان", 50 to "فیلیپیان", 51 to "کولسیان",
         52 to "اول تسالونیکیان", 53 to "دوم تسالونیکیان", 54 to "اول تیموتائوس", 55 to "دوم تیموتائوس", 56 to "تیطس",
         57 to "فلیمون", 58 to "عبرانیان", 59 to "یعقوب", 60 to "اول پطرس", 61 to "دوم پطرس", 62 to "اول یوحنا",
-        63 to "دوم یوحنا", 64 to "سوم یوحنا", 65 to "یهودا", 66 to "مکاشفه"
+        63 to "دوم یوحنا", 64 to "سوم یوحنا", 65 to "یهودا", 66 to "مکاشفه",
     )
 
     val HINDI = mapOf(
@@ -497,7 +497,7 @@ object BookNames {
         49 to "इफिसियों", 50 to "फिलिप्पियों", 51 to "कुलुस्सियों", 52 to "1 थिस्सलुनीकियों",
         53 to "2 थिस्सलुनीकियों", 54 to "1 तीमुथियुस", 55 to "2 तीमुथियुस", 56 to "तीतुस", 57 to "फिलेमोन",
         58 to "इब्रानियों", 59 to "याकूब", 60 to "1 पतरस", 61 to "2 पतरस", 62 to "1 यूहन्ना", 63 to "2 यूहन्ना",
-        64 to "3 यूहन्ना", 65 to "यहूदा", 66 to "प्रकाशितवाक्य"
+        64 to "3 यूहन्ना", 65 to "यहूदा", 66 to "प्रकाशितवाक्य",
     )
 
     // Authored from reference editions rather than checked against a printed Bible by a
@@ -514,7 +514,7 @@ object BookNames {
         46 to "1 कोरिन्थी", 47 to "2 कोरिन्थी", 48 to "गलाती", 49 to "एफिसी", 50 to "फिलिप्पी", 51 to "कलस्सी",
         52 to "1 थिस्सलोनिकी", 53 to "2 थिस्सलोनिकी", 54 to "1 तिमोथी", 55 to "2 तिमोथी", 56 to "तीतस",
         57 to "फिलेमोन", 58 to "हिब्रू", 59 to "याकूब", 60 to "1 पत्रुस", 61 to "2 पत्रुस", 62 to "1 यूहन्ना",
-        63 to "2 यूहन्ना", 64 to "3 यूहन्ना", 65 to "यहूदा", 66 to "प्रकाश"
+        63 to "2 यूहन्ना", 64 to "3 यूहन्ना", 65 to "यहूदा", 66 to "प्रकाश",
     )
 
     val THAI = mapOf(
@@ -529,7 +529,7 @@ object BookNames {
         47 to "2 โครินธ์", 48 to "กาลาเทีย", 49 to "เอเฟซัส", 50 to "ฟีลิปปี", 51 to "โคโลสี", 52 to "1 เธสะโลนิกา",
         53 to "2 เธสะโลนิกา", 54 to "1 ทิโมธี", 55 to "2 ทิโมธี", 56 to "ทิตัส", 57 to "ฟีเลโมน", 58 to "ฮีบรู",
         59 to "ยากอบ", 60 to "1 เปโตร", 61 to "2 เปโตร", 62 to "1 ยอห์น", 63 to "2 ยอห์น", 64 to "3 ยอห์น",
-        65 to "ยูดา", 66 to "วิวรณ์"
+        65 to "ยูดา", 66 to "วิวรณ์",
     )
 
     // Authored from reference editions rather than checked against a printed Bible by a
@@ -546,7 +546,7 @@ object BookNames {
         44 to "ກິດຈະການ", 45 to "ໂຣມ", 46 to "1 ໂກຣິນໂທ", 47 to "2 ໂກຣິນໂທ", 48 to "ຄາລາເຕຍ", 49 to "ເອເຟໂຊ",
         50 to "ຟີລິບປອຍ", 51 to "ໂກໂລດຊາຍ", 52 to "1 ເທຊະໂລນີກ", 53 to "2 ເທຊະໂລນີກ", 54 to "1 ຕີໂມທຽວ",
         55 to "2 ຕີໂມທຽວ", 56 to "ຕີໂຕ", 57 to "ຟີເລໂມນ", 58 to "ເຮັບເຣີ", 59 to "ຢາໂກໂບ", 60 to "1 ເປໂຕຣ",
-        61 to "2 ເປໂຕຣ", 62 to "1 ໂຢຮັນ", 63 to "2 ໂຢຮັນ", 64 to "3 ໂຢຮັນ", 65 to "ຢູດາ", 66 to "ວິວອນ"
+        61 to "2 ເປໂຕຣ", 62 to "1 ໂຢຮັນ", 63 to "2 ໂຢຮັນ", 64 to "3 ໂຢຮັນ", 65 to "ຢູດາ", 66 to "ວິວອນ",
     )
 
     val JAPANESE = mapOf(
@@ -560,7 +560,7 @@ object BookNames {
         49 to "エフェソの信徒への手紙", 50 to "フィリピの信徒への手紙", 51 to "コロサイの信徒への手紙", 52 to "テサロニケの信徒への手紙一", 53 to "テサロニケの信徒への手紙二",
         54 to "テモテへの手紙一", 55 to "テモテへの手紙二", 56 to "テトスへの手紙", 57 to "フィレモンへの手紙", 58 to "ヘブライ人への手紙", 59 to "ヤコブの手紙",
         60 to "ペトロの手紙一", 61 to "ペトロの手紙二", 62 to "ヨハネの手紙一", 63 to "ヨハネの手紙二", 64 to "ヨハネの手紙三", 65 to "ユダの手紙",
-        66 to "ヨハネの黙示録"
+        66 to "ヨハネの黙示録",
     )
 
     val INDONESIAN = mapOf(
@@ -575,7 +575,7 @@ object BookNames {
         49 to "Efesus", 50 to "Filipi", 51 to "Kolose", 52 to "1 Tesalonika", 53 to "2 Tesalonika",
         54 to "1 Timotius", 55 to "2 Timotius", 56 to "Titus", 57 to "Filemon", 58 to "Ibrani", 59 to "Yakobus",
         60 to "1 Petrus", 61 to "2 Petrus", 62 to "1 Yohanes", 63 to "2 Yohanes", 64 to "3 Yohanes", 65 to "Yudas",
-        66 to "Wahyu"
+        66 to "Wahyu",
     )
 
     val MALAY = mapOf(
@@ -590,7 +590,7 @@ object BookNames {
         49 to "Efesus", 50 to "Filipi", 51 to "Kolose", 52 to "1 Tesalonika", 53 to "2 Tesalonika",
         54 to "1 Timotius", 55 to "2 Timotius", 56 to "Titus", 57 to "Filemon", 58 to "Ibrani", 59 to "Yakobus",
         60 to "1 Petrus", 61 to "2 Petrus", 62 to "1 Yohanes", 63 to "2 Yohanes", 64 to "3 Yohanes", 65 to "Yudas",
-        66 to "Wahyu"
+        66 to "Wahyu",
     )
 
     val TAGALOG = mapOf(
@@ -605,7 +605,7 @@ object BookNames {
         48 to "Mga Taga-Galacia", 49 to "Mga Taga-Efeso", 50 to "Mga Taga-Filipos", 51 to "Mga Taga-Colosas",
         52 to "1 Mga Taga-Tesalonica", 53 to "2 Mga Taga-Tesalonica", 54 to "1 Timoteo", 55 to "2 Timoteo",
         56 to "Tito", 57 to "Filemon", 58 to "Mga Hebreo", 59 to "Santiago", 60 to "1 Pedro", 61 to "2 Pedro",
-        62 to "1 Juan", 63 to "2 Juan", 64 to "3 Juan", 65 to "Judas", 66 to "Pahayag"
+        62 to "1 Juan", 63 to "2 Juan", 64 to "3 Juan", 65 to "Judas", 66 to "Pahayag",
     )
 
     val SWAHILI = mapOf(
@@ -620,7 +620,7 @@ object BookNames {
         48 to "Wagalatia", 49 to "Waefeso", 50 to "Wafilipi", 51 to "Wakolosai", 52 to "1 Wathesalonike",
         53 to "2 Wathesalonike", 54 to "1 Timotheo", 55 to "2 Timotheo", 56 to "Tito", 57 to "Filemoni",
         58 to "Waebrania", 59 to "Yakobo", 60 to "1 Petro", 61 to "2 Petro", 62 to "1 Yohana", 63 to "2 Yohana",
-        64 to "3 Yohana", 65 to "Yuda", 66 to "Ufunuo"
+        64 to "3 Yohana", 65 to "Yuda", 66 to "Ufunuo",
     )
 
     val TAMIL = mapOf(
@@ -638,7 +638,7 @@ object BookNames {
         51 to "கொலோசெயர்", 52 to "1 தெசலோனிக்கேயர்", 53 to "2 தெசலோனிக்கேயர்",
         54 to "1 தீமோத்தேயு", 55 to "2 தீமோத்தேயு", 56 to "தீத்து", 57 to "பிலேமோன்",
         58 to "எபிரெயர்", 59 to "யாக்கோபு", 60 to "1 பேதுரு", 61 to "2 பேதுரு",
-        62 to "1 யோவான்", 63 to "2 யோவான்", 64 to "3 யோவான்", 65 to "யூதா", 66 to "வெளிப்படுத்தின விசேஷம்"
+        62 to "1 யோவான்", 63 to "2 யோவான்", 64 to "3 யோவான்", 65 to "யூதா", 66 to "வெளிப்படுத்தின விசேஷம்",
     )
 
     /**
@@ -705,7 +705,7 @@ object BookNames {
         "TGL" to TAGALOG,
         "FIL" to TAGALOG,
         "SWA" to SWAHILI,
-        "ENG" to ENGLISH
+        "ENG" to ENGLISH,
     )
 
     val RTL_LANGUAGES = setOf("ARA", "HEB", "SYR", "CKB", "SHU", "ARC", "FAS", "PER", "URD", "PUS", "DIV", "YID")

@@ -2,7 +2,6 @@ package org.churchpresenter.converter.song
 
 import org.churchpresenter.converter.library.TextUtils
 import org.churchpresenter.core.models.songs.decodeUtf8OrCyrillic
-
 import java.io.File
 import java.nio.charset.Charset
 
@@ -12,13 +11,13 @@ data class SngSong(
     val copyright: String,
     val verseOrder: List<String>,
     val sections: List<SngSection>,
-    val headers: Map<String, String>
+    val headers: Map<String, String>,
 )
 
 data class SngSection(
     val type: String,
     val name: String,
-    val text: String
+    val text: String,
 )
 
 object SngToSongConverter {
@@ -123,7 +122,9 @@ object SngToSongConverter {
                 if (section != null) {
                     val key = "${section.type}|${section.name}".lowercase()
                     if (seen.add(key)) section else null
-                } else null
+                } else {
+                    null
+                }
             }
         } else {
             song.sections
@@ -144,8 +145,8 @@ object SngToSongConverter {
         val sectionTypeOnly = section.type.lowercase().trim()
 
         return sectionKey == normalized ||
-                sectionTypeOnly == normalized ||
-                section.name.lowercase().trim() == normalized
+            sectionTypeOnly == normalized ||
+            section.name.lowercase().trim() == normalized
     }
 
     private fun formatSectionName(type: String, name: String): String {

@@ -7,13 +7,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import org.churchpresenter.helper.action.ActionOutcome
 import org.churchpresenter.helper.action.GuideTour
-import org.churchpresenter.sharedui.guide.WickPlace
 import org.churchpresenter.helper.action.HelperAction
 import org.churchpresenter.helper.action.UndoStack
 import org.churchpresenter.helper.display.DisplaySetupFlow
 import org.churchpresenter.helper.intent.Resolution
 import org.churchpresenter.helper.suggest.SuggestedRequest
 import org.churchpresenter.sharedui.guide.GuideSession
+import org.churchpresenter.sharedui.guide.WickPlace
 import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.helper_done

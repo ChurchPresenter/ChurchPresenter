@@ -1,56 +1,56 @@
 package org.churchpresenter.helper.suggest
 
 import org.churchpresenter.helper.HelperText
-import org.churchpresenter.helper.pack.WickPack
-import java.util.Locale
-import org.churchpresenter.strings.generated.resources.helper_tip_presets
-import org.churchpresenter.strings.generated.resources.helper_tip_compare_translations
-import org.churchpresenter.strings.generated.resources.helper_tip_song_library
-import org.churchpresenter.strings.generated.resources.helper_tip_stt
-import org.churchpresenter.strings.generated.resources.helper_tip_song_features
-import org.churchpresenter.strings.generated.resources.helper_tip_metronome
-import org.churchpresenter.strings.generated.resources.helper_hint_song_tempo
-import org.churchpresenter.strings.generated.resources.helper_hint_pick_and_edit
-import org.churchpresenter.strings.generated.resources.edit_song
-import org.churchpresenter.strings.generated.resources.song_tempo
-import org.churchpresenter.strings.generated.resources.helper_tip_hide_slides
-import org.churchpresenter.strings.generated.resources.helper_hint_hide_slides
-import org.churchpresenter.strings.generated.resources.helper_tip_two_translations
-import org.churchpresenter.strings.generated.resources.helper_tip_lottie_background
-import org.churchpresenter.helper.intent.tabStep
-import org.churchpresenter.sharedui.models.Tabs
-import org.churchpresenter.strings.generated.resources.helper_tip_qa_tunnel
-import org.churchpresenter.strings.generated.resources.helper_hint_qa_remote
-import org.churchpresenter.strings.generated.resources.helper_hint_qa_public_access
-import org.churchpresenter.strings.generated.resources.tooltip_qa_remote
-import org.churchpresenter.strings.generated.resources.qa_enable_public_access
 import org.churchpresenter.helper.action.CalendarTopic
-import org.churchpresenter.strings.generated.resources.helper_tip_calendar_cues
-import org.churchpresenter.strings.generated.resources.helper_tip_calendar
-import org.churchpresenter.strings.generated.resources.helper_tip_calendar_sync
-import org.churchpresenter.strings.generated.resources.helper_hint_calendar_sync
-import org.churchpresenter.strings.generated.resources.calendar_sync_enable
 import org.churchpresenter.helper.action.GuideStep
 import org.churchpresenter.helper.action.GuideTour
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.strings.generated.resources.helper_hint_identify
-import org.churchpresenter.strings.generated.resources.identify_screen
 import org.churchpresenter.helper.action.HelperAction
 import org.churchpresenter.helper.helperText
+import org.churchpresenter.helper.intent.tabStep
+import org.churchpresenter.helper.pack.WickPack
+import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.SettingsPage
 import org.churchpresenter.sharedui.guide.WickPlace
 import org.churchpresenter.sharedui.models.ShortcutAction
+import org.churchpresenter.sharedui.models.Tabs
 import org.churchpresenter.sharedui.utils.ShortcutMap
 import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.calendar_sync_enable
+import org.churchpresenter.strings.generated.resources.edit_song
+import org.churchpresenter.strings.generated.resources.helper_hint_calendar_sync
+import org.churchpresenter.strings.generated.resources.helper_hint_hide_slides
+import org.churchpresenter.strings.generated.resources.helper_hint_identify
+import org.churchpresenter.strings.generated.resources.helper_hint_pick_and_edit
+import org.churchpresenter.strings.generated.resources.helper_hint_qa_public_access
+import org.churchpresenter.strings.generated.resources.helper_hint_qa_remote
+import org.churchpresenter.strings.generated.resources.helper_hint_song_tempo
 import org.churchpresenter.strings.generated.resources.helper_tip_auto_fit
+import org.churchpresenter.strings.generated.resources.helper_tip_calendar
+import org.churchpresenter.strings.generated.resources.helper_tip_calendar_cues
+import org.churchpresenter.strings.generated.resources.helper_tip_calendar_sync
+import org.churchpresenter.strings.generated.resources.helper_tip_compare_translations
+import org.churchpresenter.strings.generated.resources.helper_tip_hide_slides
 import org.churchpresenter.strings.generated.resources.helper_tip_identify
+import org.churchpresenter.strings.generated.resources.helper_tip_lottie_background
+import org.churchpresenter.strings.generated.resources.helper_tip_metronome
+import org.churchpresenter.strings.generated.resources.helper_tip_presets
 import org.churchpresenter.strings.generated.resources.helper_tip_profiles
+import org.churchpresenter.strings.generated.resources.helper_tip_qa_tunnel
 import org.churchpresenter.strings.generated.resources.helper_tip_quick_background
 import org.churchpresenter.strings.generated.resources.helper_tip_remote
 import org.churchpresenter.strings.generated.resources.helper_tip_schedule_drag
 import org.churchpresenter.strings.generated.resources.helper_tip_shortcut
+import org.churchpresenter.strings.generated.resources.helper_tip_song_features
+import org.churchpresenter.strings.generated.resources.helper_tip_song_library
+import org.churchpresenter.strings.generated.resources.helper_tip_stt
 import org.churchpresenter.strings.generated.resources.helper_tip_tell_me
+import org.churchpresenter.strings.generated.resources.helper_tip_two_translations
 import org.churchpresenter.strings.generated.resources.helper_tip_verse_typing
+import org.churchpresenter.strings.generated.resources.identify_screen
+import org.churchpresenter.strings.generated.resources.qa_enable_public_access
+import org.churchpresenter.strings.generated.resources.song_tempo
+import org.churchpresenter.strings.generated.resources.tooltip_qa_remote
+import java.util.Locale
 
 /**
  * A tip of the day, with what the helper can open to show it. [tabs] are the main tabs it is about and
@@ -96,25 +96,30 @@ private val FEATURE_TIPS = listOf(
     ),
     Tip(helperText(Res.string.helper_tip_quick_background)),
     Tip(
-        helperText(Res.string.helper_tip_profiles), HelperAction.OpenSettings(SettingsPage.PROFILES),
+        helperText(Res.string.helper_tip_profiles),
+        HelperAction.OpenSettings(SettingsPage.PROFILES),
         pages = setOf(SettingsPage.PROFILES),
     ),
     Tip(helperText(Res.string.helper_tip_auto_fit), pages = setOf(SettingsPage.PROFILES)),
     Tip(helperText(Res.string.helper_tip_schedule_drag)),
     Tip(helperText(Res.string.helper_tip_verse_typing), tabs = setOf(Tabs.BIBLE)),
     Tip(
-        helperText(Res.string.helper_tip_remote), HelperAction.OpenSettings(SettingsPage.SERVER),
+        helperText(Res.string.helper_tip_remote),
+        HelperAction.OpenSettings(SettingsPage.SERVER),
         pages = setOf(SettingsPage.SERVER),
     ),
     Tip(helperText(Res.string.helper_tip_calendar), HelperAction.OpenCalendar()),
     Tip(helperText(Res.string.helper_tip_presets), HelperAction.OpenCalendar()),
     Tip(
-        helperText(Res.string.helper_tip_lottie_background), HelperAction.OpenSettings(SettingsPage.BACKGROUND),
+        helperText(Res.string.helper_tip_lottie_background),
+        HelperAction.OpenSettings(SettingsPage.BACKGROUND),
         pages = setOf(SettingsPage.BACKGROUND, SettingsPage.PROFILES),
     ),
     Tip(
-        helperText(Res.string.helper_tip_two_translations), HelperAction.OpenSettings(SettingsPage.PROFILES),
-        tabs = setOf(Tabs.BIBLE, Tabs.SONGS), pages = setOf(SettingsPage.PROFILES),
+        helperText(Res.string.helper_tip_two_translations),
+        HelperAction.OpenSettings(SettingsPage.PROFILES),
+        tabs = setOf(Tabs.BIBLE, Tabs.SONGS),
+        pages = setOf(SettingsPage.PROFILES),
     ),
     // Shows where: the eye is on a thumbnail, so with no pictures yet the tour starts at choosing them.
     Tip(
@@ -137,7 +142,8 @@ private val FEATURE_TIPS = listOf(
     Tip(helperText(Res.string.helper_tip_stt), HelperAction.SelectTab(Tabs.STT), tabs = setOf(Tabs.STT)),
     Tip(helperText(Res.string.helper_tip_song_library), HelperAction.OpenSongLibrary(), tabs = setOf(Tabs.SONGS)),
     Tip(
-        helperText(Res.string.helper_tip_compare_translations), HelperAction.OpenSongLibrary(compare = true),
+        helperText(Res.string.helper_tip_compare_translations),
+        HelperAction.OpenSongLibrary(compare = true),
         tabs = setOf(Tabs.SONGS),
     ),
     // Shows where: the song editor's Tempo, reached through the Songs tab and Edit Song.

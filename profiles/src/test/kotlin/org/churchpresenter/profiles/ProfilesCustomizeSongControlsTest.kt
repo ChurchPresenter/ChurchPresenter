@@ -9,11 +9,11 @@ import androidx.compose.ui.test.performScrollTo
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.testing.retypeNumberField
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.testing.retypeNumberField
 
 /**
  * Driving the Song pane's controls, and reading back what each one stored.

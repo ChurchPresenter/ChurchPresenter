@@ -1,8 +1,8 @@
 package org.churchpresenter.sharedui.composables
 
 import androidx.compose.ui.graphics.vector.ImageVector
-import org.churchpresenter.sharedui.guide.GuideTarget
 import androidx.compose.ui.unit.Dp
+import org.churchpresenter.sharedui.guide.GuideTarget
 
 data class SegmentedButtonItem<T>(
     val value: T,

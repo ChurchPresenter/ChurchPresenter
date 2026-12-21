@@ -2,25 +2,25 @@
 
 package org.churchpresenter.announcements.screenshot
 
-import org.churchpresenter.settings.stageMonitorScreenIndices
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.announcements.AnnouncementLabel
+import org.churchpresenter.announcements.annButton
+import org.churchpresenter.announcements.announcementsTab
+import org.churchpresenter.announcements.timerButton
 import org.churchpresenter.core.models.text.TextBackdrop
 import org.churchpresenter.settings.AnnouncementsSettings
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.ProjectionSettings
 import org.churchpresenter.settings.ScreenAssignment
-import org.churchpresenter.announcements.AnnouncementLabel
-import org.churchpresenter.announcements.annButton
-import org.churchpresenter.announcements.announcementsTab
-import org.churchpresenter.announcements.timerButton
+import org.churchpresenter.settings.stageMonitorScreenIndices
 import org.churchpresenter.settings.utils.Constants
-import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.captureTo
 import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureTo
+import kotlin.test.Test
 
 /**
  * Every state of the Announcements tab, in both themes.

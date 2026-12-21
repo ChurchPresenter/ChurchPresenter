@@ -2,12 +2,13 @@
 
 package org.churchpresenter.web.tabs
 
-import org.churchpresenter.web.offscreen.OffscreenPage
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsNodeInteraction
@@ -15,15 +16,14 @@ import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.Dp
-import org.churchpresenter.settings.AppSettings
+import org.cef.browser.CefBrowser
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.theme.ChurchPresenterTheme
 import org.churchpresenter.theme.ThemeMode
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.ui.graphics.ImageBitmap
-import org.cef.browser.CefBrowser
-import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.web.WebOutput
+import org.churchpresenter.web.offscreen.OffscreenPage
 
 /**
  * A [WebOutput] that only remembers what it is told, standing in for the app's `PresenterManager`.
@@ -113,7 +113,7 @@ internal fun webTab(
                             reports.settingsAfterChange = transform(reports.settingsAfterChange ?: appSettings)
                         },
                         onAddToSchedule =
-                            if (includeAddToSchedule) { url, title -> reports.scheduled += url to title } else null,
+                        if (includeAddToSchedule) { url, title -> reports.scheduled += url to title } else null,
                         onUpdateScheduleTitle = { url, title -> reports.titleUpdates += url to title },
                         cefInitialized = cefInitialized,
                         cefMacOsUnsupported = cefMacOsUnsupported,
@@ -170,8 +170,11 @@ internal fun webTabWithoutPresenter(
 
 @Composable
 private fun ThemedForTest(themeMode: ThemeMode?, content: @Composable () -> Unit) {
-    if (themeMode == null) MaterialTheme(content = content)
-    else ChurchPresenterTheme(themeMode = themeMode, content = content)
+    if (themeMode == null) {
+        MaterialTheme(content = content)
+    } else {
+        ChurchPresenterTheme(themeMode = themeMode, content = content)
+    }
 }
 
 internal object WebLabel {
@@ -199,21 +202,21 @@ internal object WebLabel {
     const val TYPE_TO_PAGE_PLACEHOLDER = "Click an input on the live page first"
     const val ENGINE_UNAVAILABLE_TITLE = "Web browser unavailable"
     const val ENGINE_UNAVAILABLE_BODY =
-            "The browser engine could not start. Install the Microsoft Visual C++ Redistributable (x64) and restart " +
-                "the app."
+        "The browser engine could not start. Install the Microsoft Visual C++ Redistributable (x64) and restart " +
+            "the app."
     const val ENGINE_UNAVAILABLE_MACOS_TITLE = "Web browser requires a newer macOS"
     const val ENGINE_UNAVAILABLE_MACOS_BODY =
-            "ChurchPresenter's browser engine no longer supports this version of macOS. Update to macOS 12 " +
-                "(Monterey) or later to use the Web tab and browser sources."
+        "ChurchPresenter's browser engine no longer supports this version of macOS. Update to macOS 12 " +
+            "(Monterey) or later to use the Web tab and browser sources."
     const val ENGINE_UNAVAILABLE_WINDOWS_TITLE = "Web browser requires Windows 10 or later"
     const val ENGINE_UNAVAILABLE_WINDOWS_BODY =
-            "ChurchPresenter's browser engine no longer supports this version of Windows. Update to Windows 10 " +
-                "or later to use the Web tab and browser sources."
+        "ChurchPresenter's browser engine no longer supports this version of Windows. Update to Windows 10 " +
+            "or later to use the Web tab and browser sources."
     const val ENGINE_UNAVAILABLE_POLICY_TITLE = "Web browser blocked by a policy on this computer"
     const val ENGINE_UNAVAILABLE_POLICY_BODY =
-            "A software policy on this computer is blocking the browser engine ChurchPresenter downloads. Ask " +
-                "whoever manages the computer to allow ChurchPresenter, or use a computer without that " +
-                "restriction — the Web tab and browser sources need it."
+        "A software policy on this computer is blocking the browser engine ChurchPresenter downloads. Ask " +
+            "whoever manages the computer to allow ChurchPresenter, or use a computer without that " +
+            "restriction — the Web tab and browser sources need it."
     const val SNAPSHOT_WAITING = "Waiting for snapshot..."
     const val SNAPSHOT_SCREEN_RECORDING_HINT =
         "If this persists, grant Screen Recording permission\n" +

@@ -1,9 +1,5 @@
 package org.churchpresenter.songs
 
-import org.churchpresenter.hosanna.composables.field.MenuItem
-import org.churchpresenter.hosanna.composables.field.Menu
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -22,9 +18,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DragIndicator
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -42,10 +35,20 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.Menu
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_add
 import org.churchpresenter.sharedui.composables.SectionInk
 import org.churchpresenter.sharedui.composables.SectionLabelRow
 import org.churchpresenter.sharedui.composables.SettingsScrollbar
@@ -66,15 +69,6 @@ import org.churchpresenter.strings.generated.resources.song_order_remove
 import org.churchpresenter.strings.generated.resources.song_order_repeat
 import org.churchpresenter.strings.generated.resources.song_order_slides
 import org.churchpresenter.strings.generated.resources.song_order_unused
-import org.churchpresenter.theme.DefaultAppShapes
-import org.jetbrains.compose.resources.stringResource
-import kotlin.math.roundToInt
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.jetbrains.compose.resources.painterResource
-import org.churchpresenter.icons.generated.resources.ic_add
-import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
@@ -84,6 +78,11 @@ import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.spacing24
+import org.churchpresenter.theme.DefaultAppShapes
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import kotlin.math.roundToInt
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 private val PRESET_MENU_WIDTH = 300.dp
 private val SECTION_MENU_WIDTH = 320.dp
@@ -190,8 +189,14 @@ private fun OrderChips(
                     .pointerHoverIcon(PointerIcon.Hand)
                     .pointerInput(effective, index) {
                         detectDragGestures(
-                            onDragStart = { dragged = index; dragOffset = 0f },
-                            onDrag = { change, amount -> change.consume(); dragOffset += amount.y },
+                            onDragStart = {
+                                dragged = index
+                                dragOffset = 0f
+                            },
+                            onDrag = { change, amount ->
+                                change.consume()
+                                dragOffset += amount.y
+                            },
                             onDragEnd = {
                                 val target = (index + (dragOffset / slotPx).roundToInt())
                                     .coerceIn(0, effective.lastIndex)
@@ -203,7 +208,10 @@ private fun OrderChips(
                                     onOrderChange(next)
                                 }
                             },
-                            onDragCancel = { dragged = -1; dragOffset = 0f },
+                            onDragCancel = {
+                                dragged = -1
+                                dragOffset = 0f
+                            },
                         )
                     },
             )
@@ -241,8 +249,7 @@ private fun OrderChip(key: String, section: WrittenSection?, onRemove: () -> Uni
         Text(
             text = section?.abbreviation.orEmpty().ifEmpty { "·" },
             fontFamily = AppTheme.typography.code.fontFamily,
-            fontSize = AppTheme.typography.caption.fontSize,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.captionBold,
             color = ink,
             modifier = Modifier.width(24.dp),
         )
@@ -281,7 +288,10 @@ private fun PresetsButton(state: EditSongState, sections: EditSongSections) {
                 val sequence = preset.keys.ifEmpty { sections.defaultOrder }
                 MenuItem(
                     label = presetName(preset.kind),
-                    onClick = { state.order = preset.keys; open = false },
+                    onClick = {
+                        state.order = preset.keys
+                        open = false
+                    },
                     supporting = sequenceOf(sections, sequence),
                     selected = selected,
                 )
@@ -303,7 +313,7 @@ private fun presetName(kind: OrderPresetKind): String = stringResource(
         OrderPresetKind.START_WITH_CHORUS -> Res.string.song_order_preset_start_chorus
         OrderPresetKind.END_WITH_DOUBLE_CHORUS -> Res.string.song_order_preset_double_chorus
         OrderPresetKind.BRIDGE_BEFORE_LAST_CHORUS -> Res.string.song_order_preset_bridge
-    }
+    },
 )
 
 /** Add section: every written section, with its first line and how often the order plays it. */
@@ -327,14 +337,16 @@ private fun AddSectionButton(sections: EditSongSections, effective: List<String>
                 val count = effective.count { it == section.key }
                 MenuItem(
                     label = section.label.ifBlank { untitled },
-                    onClick = { onAdd(section.key); open = false },
+                    onClick = {
+                        onAdd(section.key)
+                        open = false
+                    },
                     supporting = section.lines.firstOrNull().orEmpty(),
                     leading = {
                         Text(
                             text = section.abbreviation.ifEmpty { "·" },
                             fontFamily = AppTheme.typography.code.fontFamily,
-                            fontSize = AppTheme.typography.captionSmall.fontSize,
-                            fontWeight = FontWeight.Bold,
+                            style = AppTheme.typography.captionSmallBold,
                             color = ink,
                             modifier = Modifier.background(ink.copy(alpha = 0.16f), AppTheme.shapes.tag)
                                 .padding(horizontal = spacing04, vertical = spacing02),
@@ -343,8 +355,7 @@ private fun AddSectionButton(sections: EditSongSections, effective: List<String>
                     trailing = {
                         Text(
                             text = if (count > 0) "×$count" else stringResource(Res.string.song_order_unused),
-                            fontSize = AppTheme.typography.overline.fontSize,
-                            fontWeight = FontWeight.SemiBold,
+                            style = AppTheme.typography.overlineSemiBold,
                             color = if (count > 0) {
                                 AppTheme.colors.onSurfaceVariant
                             } else {
@@ -418,8 +429,11 @@ private fun OrderPreviewSections(state: EditSongState, sections: EditSongSection
                         key = key,
                         cue = state.sectionNotes[key].orEmpty(),
                         onCueChange = { cue ->
-                            state.sectionNotes = if (cue.isEmpty()) state.sectionNotes - key
-                            else state.sectionNotes + (key to cue)
+                            state.sectionNotes = if (cue.isEmpty()) {
+                                state.sectionNotes - key
+                            } else {
+                                state.sectionNotes + (key to cue)
+                            }
                         },
                         modifier = Modifier.padding(start = spacing24),
                     )

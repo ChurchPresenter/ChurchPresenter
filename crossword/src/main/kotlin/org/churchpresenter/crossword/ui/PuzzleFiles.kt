@@ -1,12 +1,12 @@
 package org.churchpresenter.crossword.ui
 
-import java.io.File
 import org.churchpresenter.crossword.data.ClueEntry
 import org.churchpresenter.crossword.data.CrosswordEngine
 import org.churchpresenter.crossword.data.decode
 import org.churchpresenter.crossword.data.encode
 import org.churchpresenter.crossword.data.fromPlaintext
 import org.churchpresenter.crossword.data.toPlaintext
+import java.io.File
 
 // Reading the puzzle folder, and the two batch operations that run over everything in it.
 

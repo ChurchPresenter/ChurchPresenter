@@ -1,10 +1,10 @@
 package org.churchpresenter.planningcenter
 
-import org.churchpresenter.bible.Bible
-import org.churchpresenter.bible.BibleVerse
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.runBlocking
+import org.churchpresenter.bible.Bible
+import org.churchpresenter.bible.BibleVerse
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -207,12 +207,14 @@ class PlanningCenterScriptureDetectorTest {
     fun `resolving a single verse returns its text`() {
         val bible = bible(
             verses = mapOf(
-                (43 to 3) to listOf(BibleVerse(
-                    book = 43,
-                    chapter = 3,
-                    verseNumber = 16,
-                    verseText = "For God so loved the world",
-                )),
+                (43 to 3) to listOf(
+                    BibleVerse(
+                        book = 43,
+                        chapter = 3,
+                        verseNumber = 16,
+                        verseText = "For God so loved the world",
+                    ),
+                ),
             ),
         )
         val ref = detect("John 3:16", bible).single()

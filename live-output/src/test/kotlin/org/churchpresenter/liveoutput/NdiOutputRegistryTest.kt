@@ -1,15 +1,16 @@
 package org.churchpresenter.liveoutput
 
 import androidx.compose.runtime.mutableStateOf
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import org.churchpresenter.ndi.FakeNdiLibrary
 import org.churchpresenter.ndi.NdiRuntimeHost
 import org.churchpresenter.ndi.NdiRuntimeStatus
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.ScreenAssignment
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancel
+import org.churchpresenter.sharedui.models.Presenting
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -17,7 +18,6 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.models.Presenting
 
 private const val LIB_PATH = "/opt/ndi/libndi.dylib"
 

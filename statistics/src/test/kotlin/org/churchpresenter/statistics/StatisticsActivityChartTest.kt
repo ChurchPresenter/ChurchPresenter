@@ -32,8 +32,11 @@ class StatisticsActivityChartTest {
 
     private fun recordOneOfEach() {
         manager.recordSongDisplay(
-            songId = "song-1", songNumber = 1, title = "Amazing Grace",
-            songbook = "Hymnal", author = "John Newton",
+            songId = "song-1",
+            songNumber = 1,
+            title = "Amazing Grace",
+            songbook = "Hymnal",
+            author = "John Newton",
         )
         manager.recordVerseDisplay("KJV", "John", 3, 16)
     }
@@ -124,8 +127,11 @@ class StatisticsActivityChartTest {
     fun `several songs in the same period are added up`() {
         recordOneOfEach()
         manager.recordSongDisplay(
-            songId = "song-2", songNumber = 2, title = "Be Thou My Vision",
-            songbook = "Hymnal", author = "Dallan Forgaill",
+            songId = "song-2",
+            songNumber = 2,
+            title = "Be Thou My Vision",
+            songbook = "Hymnal",
+            author = "Dallan Forgaill",
         )
 
         assertEquals(2, activityOver(30).sumOf { it.songCount })

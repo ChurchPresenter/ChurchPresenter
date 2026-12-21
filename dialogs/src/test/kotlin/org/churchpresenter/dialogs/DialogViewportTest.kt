@@ -2,8 +2,6 @@
 
 package org.churchpresenter.dialogs
 
-import org.churchpresenter.server.RemoteEvent
-import org.churchpresenter.server.RemoteEventType
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -12,6 +10,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.Dp
+import org.churchpresenter.server.RemoteEvent
+import org.churchpresenter.server.RemoteEventType
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.theme.ThemeMode
 import kotlin.test.Test
@@ -113,7 +113,10 @@ class DialogViewportTest {
     @Test
     fun `About content fits its 420x490 window`() = fits(ABOUT_DIALOG_WIDTH, ABOUT_DIALOG_HEIGHT) {
         AboutDialogContent(
-            onDismiss = {}, appSettings = AppSettings(), identity = TEST_IDENTITY, theme = ThemeMode.LIGHT,
+            onDismiss = {},
+            appSettings = AppSettings(),
+            identity = TEST_IDENTITY,
+            theme = ThemeMode.LIGHT,
         )
     }
 
@@ -186,7 +189,10 @@ class DialogViewportTest {
     @Test
     fun `About content still fits when its text grows`() = fitsWhenTextGrows(ABOUT_DIALOG_WIDTH, ABOUT_DIALOG_HEIGHT) {
         AboutDialogContent(
-            onDismiss = {}, appSettings = AppSettings(), identity = TEST_IDENTITY, theme = ThemeMode.LIGHT,
+            onDismiss = {},
+            appSettings = AppSettings(),
+            identity = TEST_IDENTITY,
+            theme = ThemeMode.LIGHT,
         )
     }
 

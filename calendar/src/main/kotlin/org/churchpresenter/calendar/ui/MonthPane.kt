@@ -16,17 +16,17 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -41,15 +41,11 @@ import org.churchpresenter.calendar.model.monthGrid
 import org.churchpresenter.calendar.model.monthHeading
 import org.churchpresenter.calendar.model.weekdayName
 import org.churchpresenter.calendar.model.weekdayOrder
-import org.jetbrains.compose.resources.stringResource
-import java.time.LocalDate
-import java.time.YearMonth
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
@@ -57,6 +53,10 @@ import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.elevationPalette
+import org.jetbrains.compose.resources.stringResource
+import java.time.LocalDate
+import java.time.YearMonth
 
 private const val WEEK_LENGTH = 7
 private const val MAX_DOTS = 3
@@ -224,7 +224,7 @@ private fun DayCell(
                         .background(background)
                         .border(1.dp, border, CalendarMetrics.dayCellRadius)
                         .clickable(onClick = onClick)
-                }
+                },
             ),
         contentAlignment = Alignment.Center,
     ) {
@@ -250,7 +250,7 @@ private fun DayCell(
                         Modifier
                             .size(CalendarMetrics.dayDot)
                             .clip(CircleShape)
-                            .background(kindColor(ServiceKind.from(service.kind)))
+                            .background(kindColor(ServiceKind.from(service.kind))),
                     )
                 }
             }
@@ -264,7 +264,7 @@ private fun DayCell(
                     .padding(bottom = CELL_GAP)
                     .size(width = CalendarMetrics.todayBarWidth, height = CalendarMetrics.todayBarHeight)
                     .clip(AppTheme.shapes.hairline)
-                    .background(if (isSelected) scheme.onPrimaryContainer else scheme.primary)
+                    .background(if (isSelected) scheme.onPrimaryContainer else scheme.primary),
             )
         }
     }

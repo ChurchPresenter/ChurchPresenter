@@ -2,7 +2,6 @@ package org.churchpresenter.canvas
 
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.toComposeImageBitmap
-import java.io.IOException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -12,15 +11,16 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.sharedui.utils.FfmpegBinary
+import java.io.IOException
 
 private const val STDERR_TAIL_LINES = 50
 private const val DEVICE_RELEASE_DELAY_MS = 500L
@@ -72,7 +72,7 @@ object SharedCameraFrameCache {
 
     data class CameraFlows(
         val frame: StateFlow<ImageBitmap?>,
-        val error: StateFlow<CameraFailure?>
+        val error: StateFlow<CameraFailure?>,
     )
 
     /**
@@ -226,7 +226,7 @@ object SharedCameraFrameCache {
 
     /** Frames read into [entry] until the stream stops; the count is the caller's success signal. */
     private suspend fun readFramesInto(process: Process, entry: CacheEntry, videoW: Int, videoH: Int): Int {
-        val frameBytes = videoW * videoH * 4  // BGRA = 4 bytes per pixel
+        val frameBytes = videoW * videoH * 4 // BGRA = 4 bytes per pixel
         Log.info("Camera", "Capturing ${videoW}x$videoH rawvideo BGRA ($frameBytes bytes/frame)")
 
         val inputStream = process.inputStream
@@ -330,7 +330,7 @@ object SharedCameraFrameCache {
         val path = source.devicePath
         Log.info(
             "Camera",
-            "Starting camera capture for device: $path, format: ${source.videoFormat.ifEmpty { "auto" }}"
+            "Starting camera capture for device: $path, format: ${source.videoFormat.ifEmpty { "auto" }}",
         )
 
         if (buildFfmpegCommand(source) == null) {
@@ -377,7 +377,7 @@ class CacheEntry(
     val error: MutableStateFlow<CameraFailure?> = MutableStateFlow(null),
     var refCount: Int = 0,
     var captureJob: Job? = null,
-    var ffmpegProcess: Process? = null
+    var ffmpegProcess: Process? = null,
 )
 
 /**
@@ -496,10 +496,14 @@ internal fun deviceScheme(devicePath: String): String =
  */
 fun applyCaptureOverride(requested: List<String>, override: CaptureOverride): List<String> {
     if (override.useDeviceDefaults) return emptyList()
-    val withoutFramerate = if (override.framerate == null) requested else buildList {
-        var i = 0
-        while (i < requested.size) {
-            if (requested[i] == "-framerate") i += 2 else add(requested[i++])
+    val withoutFramerate = if (override.framerate == null) {
+        requested
+    } else {
+        buildList {
+            var i = 0
+            while (i < requested.size) {
+                if (requested[i] == "-framerate") i += 2 else add(requested[i++])
+            }
         }
     }
     return withoutFramerate +
@@ -529,29 +533,39 @@ internal fun buildFfmpegCommand(
         if (match != null) {
             val (w, h, fps) = match.destructured
             listOf("-video_size", "${w}x$h", "-framerate", fps)
-        } else emptyList()
-    } else emptyList()
+        } else {
+            emptyList()
+        }
+    } else {
+        emptyList()
+    }
 
     val formatArgs = applyCaptureOverride(requested, override)
 
     return when {
         path.startsWith("dshow://") -> {
             val deviceName = path.removePrefix("dshow://").removePrefix(":dshow-vdev=")
-            listOf(FfmpegBinary.path, "-f", "dshow") + formatArgs + listOf("-i", "video=$deviceName",
+            listOf(FfmpegBinary.path, "-f", "dshow") + formatArgs + listOf(
+                "-i", "video=$deviceName",
                 "-an", "-vf", "fps=30", "-pix_fmt", "bgra",
-                "-f", "rawvideo", "-")
+                "-f", "rawvideo", "-",
+            )
         }
         path.startsWith("v4l2://") -> {
             val device = path.removePrefix("v4l2://")
-            listOf(FfmpegBinary.path, "-f", "v4l2") + formatArgs + listOf("-i", device,
+            listOf(FfmpegBinary.path, "-f", "v4l2") + formatArgs + listOf(
+                "-i", device,
                 "-an", "-vf", "fps=30", "-pix_fmt", "bgra",
-                "-f", "rawvideo", "-")
+                "-f", "rawvideo", "-",
+            )
         }
         path.startsWith("avfoundation://") -> {
             val index = path.removePrefix("avfoundation://")
-            listOf(FfmpegBinary.path, "-f", "avfoundation") + formatArgs + listOf("-i", "$index:none",
+            listOf(FfmpegBinary.path, "-f", "avfoundation") + formatArgs + listOf(
+                "-i", "$index:none",
                 "-an", "-vf", "fps=30", "-pix_fmt", "bgra",
-                "-f", "rawvideo", "-")
+                "-f", "rawvideo", "-",
+            )
         }
         else -> null
     }

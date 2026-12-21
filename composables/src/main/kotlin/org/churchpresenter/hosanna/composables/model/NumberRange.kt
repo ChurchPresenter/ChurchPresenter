@@ -1,9 +1,9 @@
 package org.churchpresenter.hosanna.composables.model
 
 import androidx.compose.runtime.Immutable
+import org.churchpresenter.hosanna.composables.defaults.NumberFieldDefaults
 import java.math.BigDecimal
 import java.math.RoundingMode
-import org.churchpresenter.hosanna.composables.defaults.NumberFieldDefaults
 
 /**
  * The values a number field or slider allows.

@@ -2,10 +2,10 @@ package org.churchpresenter.presenter
 
 import org.churchpresenter.settings.MediaLook
 import org.churchpresenter.settings.OutputLook
-import org.churchpresenter.settings.SlideLook
-import org.churchpresenter.settings.withLook
 import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.SlideLook
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.settings.withLook
 import org.churchpresenter.sharedui.models.Presenting
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -15,7 +15,8 @@ import kotlin.test.assertTrue
 class OutputContentRoutingTest {
 
     private val nothing = OutputProfile(
-        bibleMode = Constants.SONG_LANG_OFF, songMode = Constants.SONG_LANG_OFF,
+        bibleMode = Constants.SONG_LANG_OFF,
+        songMode = Constants.SONG_LANG_OFF,
         look = OutputLook(
             media = MediaLook(pictures = false, video = false),
             slide = SlideLook(web = false, canvas = false, qa = false, dictionary = false),

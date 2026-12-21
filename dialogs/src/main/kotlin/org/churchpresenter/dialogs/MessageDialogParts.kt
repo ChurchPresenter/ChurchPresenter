@@ -1,10 +1,5 @@
 package org.churchpresenter.dialogs
 
-import org.churchpresenter.hosanna.composables.interaction.chipClick
-import org.churchpresenter.hosanna.composables.model.SegmentedButtonSize
-import org.churchpresenter.hosanna.composables.model.SegmentedOption
-import org.churchpresenter.hosanna.composables.button.SegmentedButton
-import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,7 +8,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -26,8 +20,13 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import org.churchpresenter.hosanna.composables.button.SegmentedButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.interaction.chipClick
+import org.churchpresenter.hosanna.composables.model.SegmentedButtonSize
+import org.churchpresenter.hosanna.composables.model.SegmentedOption
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.message_duration
 import org.churchpresenter.strings.generated.resources.message_duration_custom
@@ -36,7 +35,6 @@ import org.churchpresenter.strings.generated.resources.message_insert_blank
 import org.churchpresenter.strings.generated.resources.message_one_minute
 import org.churchpresenter.strings.generated.resources.message_preview_empty
 import org.churchpresenter.strings.generated.resources.message_seconds_short
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing06
@@ -44,6 +42,7 @@ import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
+import org.jetbrains.compose.resources.stringResource
 
 /** The blanks a message is most often written with, one click each to add to the text. */
 @Composable
@@ -58,8 +57,7 @@ internal fun InsertBlank(onInsert: (String) -> Unit) {
         COMMON_BLANKS.forEach { blank ->
             Text(
                 blank,
-                fontSize = AppTheme.typography.captionSmall.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.captionSmallBold,
                 fontFamily = AppTheme.typography.code.fontFamily,
                 color = AppTheme.colors.primary,
                 modifier = Modifier
@@ -134,15 +132,13 @@ internal fun MessagePreview(shown: String, seconds: Int?) {
     ) {
         Text(
             seconds?.let { "$it s" } ?: stringResource(Res.string.message_duration_hint),
-            fontSize = AppTheme.typography.overline.fontSize,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.overlineBold,
             color = AppTheme.colors.shine.copy(alpha = PREVIEW_NOTE_ALPHA),
             modifier = Modifier.align(Alignment.TopEnd).padding(top = spacing08, end = spacing10),
         )
         Text(
             shown.ifEmpty { stringResource(Res.string.message_preview_empty) },
-            fontSize = AppTheme.typography.subtitle.fontSize,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.subtitleSemiBold,
             color = AppTheme.colors.shine,
             textAlign = TextAlign.Center,
             modifier = Modifier

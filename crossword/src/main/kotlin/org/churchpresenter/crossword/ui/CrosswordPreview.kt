@@ -11,15 +11,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.crossword.data.ClueEntry
 import org.churchpresenter.crossword.data.CrosswordEngine
 import org.churchpresenter.crossword.data.Direction
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing12
@@ -30,8 +29,11 @@ fun CrosswordPreview(clues: List<ClueEntry>, modifier: Modifier = Modifier) {
 
     Column(modifier = modifier.padding(spacing12).verticalScroll(rememberScrollState())) {
         if (puzzle == null) {
-            Text(Strings.previewEmpty, style = AppTheme.typography.caption,
-                color = AppTheme.colors.onSurfaceVariant)
+            Text(
+                Strings.previewEmpty,
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
+            )
         } else {
             for (r in 0 until puzzle.rows) {
                 Row {
@@ -48,12 +50,12 @@ fun CrosswordPreview(clues: List<ClueEntry>, modifier: Modifier = Modifier) {
             val down = clues.filter { it.direction == Direction.DOWN && it.answer.isNotBlank() }
 
             if (across.isNotEmpty()) {
-                Text(Strings.cluesAcross, fontWeight = FontWeight.Bold, style = AppTheme.typography.captionStrong)
+                Text(Strings.cluesAcross, style = AppTheme.typography.captionBold)
                 across.forEach { Text("${it.number}. ${it.clue}", style = AppTheme.typography.caption) }
                 Spacer(Modifier.height(8.dp))
             }
             if (down.isNotEmpty()) {
-                Text(Strings.cluesDown, fontWeight = FontWeight.Bold, style = AppTheme.typography.captionStrong)
+                Text(Strings.cluesDown, style = AppTheme.typography.captionBold)
                 down.forEach { Text("${it.number}. ${it.clue}", style = AppTheme.typography.caption) }
             }
         }
@@ -67,7 +69,7 @@ private fun PreviewCell(letter: Char?, clueNumber: Int?) {
         modifier = Modifier
             .size(cellSize)
             .background(if (letter != null) AppTheme.colors.paper else AppTheme.colors.onPaper)
-            .border(0.5.dp, AppTheme.colors.paperLine)
+            .border(0.5.dp, AppTheme.colors.paperLine),
     ) {
         if (letter != null) {
             if (clueNumber != null) {
@@ -75,15 +77,14 @@ private fun PreviewCell(letter: Char?, clueNumber: Int?) {
                     text = clueNumber.toString(),
                     fontSize = AppTheme.typography.gridNumber.fontSize,
                     color = AppTheme.colors.onPaper,
-                    modifier = Modifier.align(Alignment.TopStart).padding(spacing01)
+                    modifier = Modifier.align(Alignment.TopStart).padding(spacing01),
                 )
             }
             Text(
                 text = letter.toString(),
-                fontSize = AppTheme.typography.caption.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.captionBold,
                 color = AppTheme.colors.primary,
-                modifier = Modifier.align(Alignment.Center)
+                modifier = Modifier.align(Alignment.Center),
             )
         }
     }

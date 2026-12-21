@@ -1,6 +1,5 @@
 package org.churchpresenter.lottiegen.editor.ui
 
-import org.churchpresenter.lottiegen.ui.EditorStrings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -8,17 +7,24 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.NumberField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.lottiegen.editor.ImageImport
 import org.churchpresenter.lottiegen.spec.ColorRole
+import org.churchpresenter.lottiegen.spec.CurveVertex
 import org.churchpresenter.lottiegen.spec.FillSpec
 import org.churchpresenter.lottiegen.spec.GradientSpec
 import org.churchpresenter.lottiegen.spec.ImageElement
 import org.churchpresenter.lottiegen.spec.ImageScaleMode
-import org.churchpresenter.lottiegen.spec.CurveVertex
 import org.churchpresenter.lottiegen.spec.MaskRevealSpec
 import org.churchpresenter.lottiegen.spec.PaintSpec
 import org.churchpresenter.lottiegen.spec.PathElement
@@ -31,15 +37,9 @@ import org.churchpresenter.lottiegen.spec.TextAnimatorSpec
 import org.churchpresenter.lottiegen.spec.TextElement
 import org.churchpresenter.lottiegen.spec.TextFieldRef
 import org.churchpresenter.lottiegen.spec.WidthBasis
+import org.churchpresenter.lottiegen.ui.EditorStrings
 import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.components.LocalLottieGenPickers
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.field.NumberField
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing08
 
@@ -63,37 +63,47 @@ internal fun PolygonEditor(element: PolygonElement, onChange: (PolygonElement) -
     Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
         Text(
             Strings.editorVertices,
-            style = AppTheme.typography.captionStrong,
-            color = AppTheme.colors.onSurfaceVariant
+            style = AppTheme.typography.captionSemiBold,
+            color = AppTheme.colors.onSurfaceVariant,
         )
         element.verticesEm.forEachIndexed { index, vertex ->
             Row(
                 horizontalArrangement = Arrangement.spacedBy(spacing08), verticalAlignment = Alignment.CenterVertically,
             ) {
                 NumberField(
-                    Strings.editorOffsetX, vertex.getOrElse(0) { 0.0 },
+                    Strings.editorOffsetX,
+                    vertex.getOrElse(0) { 0.0 },
                     onCommit = { new ->
-                        onChange(element.copy(verticesEm = element.verticesEm.replaceAt(index) {
-                            listOf(new, it.getOrElse(1) { 0.0 })
-                        }))
+                        onChange(
+                            element.copy(
+                                verticesEm = element.verticesEm.replaceAt(index) {
+                                    listOf(new, it.getOrElse(1) { 0.0 })
+                                },
+                            ),
+                        )
                     },
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
                 )
                 NumberField(
-                    Strings.editorOffsetY, vertex.getOrElse(1) { 0.0 },
+                    Strings.editorOffsetY,
+                    vertex.getOrElse(1) { 0.0 },
                     onCommit = { new ->
-                        onChange(element.copy(verticesEm = element.verticesEm.replaceAt(index) {
-                            listOf(it.getOrElse(0) { 0.0 }, new)
-                        }))
+                        onChange(
+                            element.copy(
+                                verticesEm = element.verticesEm.replaceAt(index) {
+                                    listOf(it.getOrElse(0) { 0.0 }, new)
+                                },
+                            ),
+                        )
                     },
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
                 )
                 IconButton(
                     icon = rememberVectorPainter(Icons.Default.Delete),
                     contentDescription = Strings.editorDelete,
                     onClick = {
-                    onChange(element.copy(verticesEm = element.verticesEm.filterIndexed { i, _ -> i != index }))
-                },
+                        onChange(element.copy(verticesEm = element.verticesEm.filterIndexed { i, _ -> i != index }))
+                    },
                     size = IconButtonSize.Small,
                     hierarchy = ButtonHierarchy.Tertiary,
                     intent = ButtonIntent.Critical,
@@ -108,7 +118,7 @@ internal fun PolygonEditor(element: PolygonElement, onChange: (PolygonElement) -
         CheckboxRow(
             label = Strings.editorClosedPath,
             checked = element.closed,
-            onCheckedChange = { onChange(element.copy(closed = it)) }
+            onCheckedChange = { onChange(element.copy(closed = it)) },
         )
         FitWidthDropdown(element.fitWidthTo) { onChange(element.copy(fitWidthTo = it)) }
     }
@@ -118,7 +128,7 @@ internal fun PolygonEditor(element: PolygonElement, onChange: (PolygonElement) -
 internal fun FitWidthDropdown(
     selected: WidthBasis?,
     label: String = Strings.editorFitWidth,
-    onSelect: (WidthBasis?) -> Unit
+    onSelect: (WidthBasis?) -> Unit,
 ) {
     OptionDropdown(
         label = label,
@@ -133,7 +143,7 @@ internal fun FitWidthDropdown(
                 WidthBasis.TEXT_BLOCK -> Strings.editorFitTextBlock
             }
         },
-        onSelect = onSelect
+        onSelect = onSelect,
     )
 }
 
@@ -152,26 +162,27 @@ internal fun ImageOptionsEditor(element: ImageElement, onChange: (ImageElement) 
             } else {
                 // base64 length × 3/4 ≈ decoded bytes; close enough for an info line.
                 EditorStrings.imageInfo(
-                    element.naturalW, element.naturalH,
-                    element.dataUri.length * BASE64_NUM / BASE64_DEN / BYTES_PER_KB
+                    element.naturalW,
+                    element.naturalH,
+                    element.dataUri.length * BASE64_NUM / BASE64_DEN / BYTES_PER_KB,
                 )
             },
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.onSurfaceVariant
+            color = AppTheme.colors.onSurfaceVariant,
         )
         StandardButton(
             text = Strings.editorImageImport,
             onClick = {
-            pickers.openFile("Images", "png", "jpg", "jpeg")?.let { ImageImport.import(it) }?.let { imported ->
-                onChange(
-                    element.copy(
-                        dataUri = imported.dataUri,
-                        naturalW = imported.width,
-                        naturalH = imported.height
+                pickers.openFile("Images", "png", "jpg", "jpeg")?.let { ImageImport.import(it) }?.let { imported ->
+                    onChange(
+                        element.copy(
+                            dataUri = imported.dataUri,
+                            naturalW = imported.width,
+                            naturalH = imported.height,
+                        ),
                     )
-                )
-            }
-        },
+                }
+            },
             hierarchy = ButtonHierarchy.Tertiary,
         )
         OptionDropdown(
@@ -185,11 +196,12 @@ internal fun ImageOptionsEditor(element: ImageElement, onChange: (ImageElement) 
                     ImageScaleMode.COVER -> Strings.editorImageCover
                 }
             },
-            onSelect = { onChange(element.copy(scaleMode = it)) }
+            onSelect = { onChange(element.copy(scaleMode = it)) },
         )
         NumberField(
-            Strings.editorImageAlpha, element.alphaFactor,
-            onCommit = { new -> onChange(element.copy(alphaFactor = new.coerceIn(0.0, 1.0))) }
+            Strings.editorImageAlpha,
+            element.alphaFactor,
+            onCommit = { new -> onChange(element.copy(alphaFactor = new.coerceIn(0.0, 1.0))) },
         )
     }
 }
@@ -199,8 +211,8 @@ internal fun PathVerticesEditor(element: PathElement, onChange: (PathElement) ->
     Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
         Text(
             Strings.editorVertices,
-            style = AppTheme.typography.captionStrong,
-            color = AppTheme.colors.onSurfaceVariant
+            style = AppTheme.typography.captionSemiBold,
+            color = AppTheme.colors.onSurfaceVariant,
         )
         element.verticesEm.forEachIndexed { index, vertex ->
             fun edit(transform: (CurveVertex) -> CurveVertex) {
@@ -210,21 +222,23 @@ internal fun PathVerticesEditor(element: PathElement, onChange: (PathElement) ->
                 horizontalArrangement = Arrangement.spacedBy(spacing08), verticalAlignment = Alignment.CenterVertically,
             ) {
                 NumberField(
-                    Strings.editorOffsetX, vertex.x,
+                    Strings.editorOffsetX,
+                    vertex.x,
                     onCommit = { new -> edit { it.copy(x = new) } },
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
                 )
                 NumberField(
-                    Strings.editorOffsetY, vertex.y,
+                    Strings.editorOffsetY,
+                    vertex.y,
                     onCommit = { new -> edit { it.copy(y = new) } },
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
                 )
                 IconButton(
                     icon = rememberVectorPainter(Icons.Default.Delete),
                     contentDescription = Strings.editorDelete,
                     onClick = {
-                    onChange(element.copy(verticesEm = element.verticesEm.filterIndexed { i, _ -> i != index }))
-                },
+                        onChange(element.copy(verticesEm = element.verticesEm.filterIndexed { i, _ -> i != index }))
+                    },
                     size = IconButtonSize.Small,
                     hierarchy = ButtonHierarchy.Tertiary,
                     intent = ButtonIntent.Critical,
@@ -232,39 +246,43 @@ internal fun PathVerticesEditor(element: PathElement, onChange: (PathElement) ->
             }
             Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
                 NumberField(
-                    "${Strings.editorVertexIn} X", vertex.inX,
+                    "${Strings.editorVertexIn} X",
+                    vertex.inX,
                     onCommit = { new -> edit { it.copy(inX = new) } },
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
                 )
                 NumberField(
-                    "${Strings.editorVertexIn} Y", vertex.inY,
+                    "${Strings.editorVertexIn} Y",
+                    vertex.inY,
                     onCommit = { new -> edit { it.copy(inY = new) } },
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
                 )
                 NumberField(
-                    "${Strings.editorVertexOut} X", vertex.outX,
+                    "${Strings.editorVertexOut} X",
+                    vertex.outX,
                     onCommit = { new -> edit { it.copy(outX = new) } },
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
                 )
                 NumberField(
-                    "${Strings.editorVertexOut} Y", vertex.outY,
+                    "${Strings.editorVertexOut} Y",
+                    vertex.outY,
                     onCommit = { new -> edit { it.copy(outY = new) } },
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
                 )
             }
         }
         StandardButton(
             text = Strings.editorAddVertex,
             onClick = {
-            val last = element.verticesEm.lastOrNull() ?: CurveVertex(0.0, 0.0)
-            onChange(element.copy(verticesEm = element.verticesEm + CurveVertex(last.x + 1.0, last.y)))
-        },
+                val last = element.verticesEm.lastOrNull() ?: CurveVertex(0.0, 0.0)
+                onChange(element.copy(verticesEm = element.verticesEm + CurveVertex(last.x + 1.0, last.y)))
+            },
             hierarchy = ButtonHierarchy.Tertiary,
         )
         CheckboxRow(
             label = Strings.editorClosedPath,
             checked = element.closed,
-            onCheckedChange = { onChange(element.copy(closed = it)) }
+            onCheckedChange = { onChange(element.copy(closed = it)) },
         )
     }
 }
@@ -275,36 +293,41 @@ internal fun RepeatEditor(repeat: RepeatSpec?, onChange: (RepeatSpec?) -> Unit) 
         CheckboxRow(
             label = Strings.editorRepeat,
             checked = repeat != null,
-            onCheckedChange = { onChange(if (it) RepeatSpec() else null) }
+            onCheckedChange = { onChange(if (it) RepeatSpec() else null) },
         )
         if (repeat != null) {
             Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
                 NumberField(
-                    Strings.editorRepeatCopies, repeat.copies.toDouble(),
+                    Strings.editorRepeatCopies,
+                    repeat.copies.toDouble(),
                     onCommit = { onChange(repeat.copy(copies = it.toInt().coerceAtLeast(1))) },
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
                 )
                 NumberField(
-                    Strings.editorRepeatRotation, repeat.rotationDeg,
+                    Strings.editorRepeatRotation,
+                    repeat.rotationDeg,
                     onCommit = { onChange(repeat.copy(rotationDeg = it)) },
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
                 )
                 NumberField(
-                    Strings.editorRepeatScale, repeat.scalePct,
+                    Strings.editorRepeatScale,
+                    repeat.scalePct,
                     onCommit = { onChange(repeat.copy(scalePct = it)) },
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
                 )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
                 NumberField(
-                    Strings.editorRepeatOffsetX, repeat.offsetXEm,
+                    Strings.editorRepeatOffsetX,
+                    repeat.offsetXEm,
                     onCommit = { onChange(repeat.copy(offsetXEm = it)) },
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
                 )
                 NumberField(
-                    Strings.editorRepeatOffsetY, repeat.offsetYEm,
+                    Strings.editorRepeatOffsetY,
+                    repeat.offsetYEm,
                     onCommit = { onChange(repeat.copy(offsetYEm = it)) },
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
                 )
             }
             FitWidthDropdown(repeat.fitWidthTo, label = Strings.editorRepeatFitWidth) {
@@ -313,7 +336,7 @@ internal fun RepeatEditor(repeat: RepeatSpec?, onChange: (RepeatSpec?) -> Unit) 
             CheckboxRow(
                 label = Strings.editorRepeatFade,
                 checked = repeat.fadeOut,
-                onCheckedChange = { onChange(repeat.copy(fadeOut = it)) }
+                onCheckedChange = { onChange(repeat.copy(fadeOut = it)) },
             )
         }
     }
@@ -337,7 +360,7 @@ private fun FillEditor(paint: PaintSpec, onChange: (PaintSpec) -> Unit) {
         CheckboxRow(
             label = Strings.editorFill,
             checked = fill != null,
-            onCheckedChange = { onChange(paint.copy(fill = if (it) FillSpec() else null)) }
+            onCheckedChange = { onChange(paint.copy(fill = if (it) FillSpec() else null)) },
         )
         if (fill != null) {
             OptionDropdown(
@@ -345,7 +368,7 @@ private fun FillEditor(paint: PaintSpec, onChange: (PaintSpec) -> Unit) {
                 options = ColorRole.entries,
                 selected = fill.role,
                 display = { EditorLabels.role(it) },
-                onSelect = { onChange(paint.copy(fill = fill.copy(role = it))) }
+                onSelect = { onChange(paint.copy(fill = fill.copy(role = it))) },
             )
             CheckboxRow(
                 label = Strings.editorGradient,
@@ -355,34 +378,38 @@ private fun FillEditor(paint: PaintSpec, onChange: (PaintSpec) -> Unit) {
                         paint.copy(
                             fill = fill.copy(
                                 gradient = if (it) GradientSpec(0.0, 0.0, NEW_GRADIENT_SPAN, 0.0) else null,
-                            )
-                        )
+                            ),
+                        ),
                     )
-                }
+                },
             )
             fill.gradient?.let { gradient ->
                 Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
                     NumberField(
-                        Strings.editorStartX, gradient.startXEm,
+                        Strings.editorStartX,
+                        gradient.startXEm,
                         onCommit = { onChange(paint.copy(fill = fill.copy(gradient = gradient.copy(startXEm = it)))) },
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier.weight(1f),
                     )
                     NumberField(
-                        Strings.editorStartY, gradient.startYEm,
+                        Strings.editorStartY,
+                        gradient.startYEm,
                         onCommit = { onChange(paint.copy(fill = fill.copy(gradient = gradient.copy(startYEm = it)))) },
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier.weight(1f),
                     )
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
                     NumberField(
-                        Strings.editorEndX, gradient.endXEm,
+                        Strings.editorEndX,
+                        gradient.endXEm,
                         onCommit = { onChange(paint.copy(fill = fill.copy(gradient = gradient.copy(endXEm = it)))) },
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier.weight(1f),
                     )
                     NumberField(
-                        Strings.editorEndY, gradient.endYEm,
+                        Strings.editorEndY,
+                        gradient.endYEm,
                         onCommit = { onChange(paint.copy(fill = fill.copy(gradient = gradient.copy(endYEm = it)))) },
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier.weight(1f),
                     )
                 }
             }
@@ -398,7 +425,7 @@ private fun StrokeEditor(paint: PaintSpec, onChange: (PaintSpec) -> Unit) {
         CheckboxRow(
             label = Strings.editorStroke,
             checked = stroke != null,
-            onCheckedChange = { onChange(paint.copy(stroke = if (it) StrokeSpec() else null)) }
+            onCheckedChange = { onChange(paint.copy(stroke = if (it) StrokeSpec() else null)) },
         )
         if (stroke != null) {
             OptionDropdown(
@@ -406,7 +433,7 @@ private fun StrokeEditor(paint: PaintSpec, onChange: (PaintSpec) -> Unit) {
                 options = ColorRole.entries,
                 selected = stroke.role,
                 display = { EditorLabels.role(it) },
-                onSelect = { onChange(paint.copy(stroke = stroke.copy(role = it))) }
+                onSelect = { onChange(paint.copy(stroke = stroke.copy(role = it))) },
             )
             OptionDropdown(
                 label = Strings.editorStrokeWidthType,
@@ -420,24 +447,29 @@ private fun StrokeEditor(paint: PaintSpec, onChange: (PaintSpec) -> Unit) {
                     onChange(
                         paint.copy(
                             stroke = stroke.copy(
-                                width = if (label == Strings.editorStrokeEm) StrokeWidthSpec.Em(NEW_STROKE_EM)
-                                else StrokeWidthSpec.FromConfig
-                            )
-                        )
+                                width = if (label == Strings.editorStrokeEm) {
+                                    StrokeWidthSpec.Em(NEW_STROKE_EM)
+                                } else {
+                                    StrokeWidthSpec.FromConfig
+                                },
+                            ),
+                        ),
                     )
-                }
+                },
             )
             (stroke.width as? StrokeWidthSpec.Em)?.let { width ->
                 NumberField(
-                    Strings.editorWidthEm, width.em,
+                    Strings.editorWidthEm,
+                    width.em,
                     onCommit = { onChange(paint.copy(stroke = stroke.copy(width = StrokeWidthSpec.Em(it)))) },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 )
             }
             NumberField(
-                Strings.editorDash, stroke.dashEm,
+                Strings.editorDash,
+                stroke.dashEm,
                 onCommit = { onChange(paint.copy(stroke = stroke.copy(dashEm = it))) },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             )
         }
     }
@@ -453,31 +485,34 @@ internal fun TextOptionsEditor(element: TextElement, onChange: (TextElement) -> 
             options = TextFieldRef.entries,
             selected = element.field,
             display = { EditorLabels.textField(it) },
-            onSelect = { onChange(element.copy(field = it)) }
+            onSelect = { onChange(element.copy(field = it)) },
         )
 
         val mask = element.maskReveal
         CheckboxRow(
             label = Strings.editorMaskReveal,
             checked = mask != null,
-            onCheckedChange = { onChange(element.copy(maskReveal = if (it) MaskRevealSpec() else null)) }
+            onCheckedChange = { onChange(element.copy(maskReveal = if (it) MaskRevealSpec() else null)) },
         )
         if (mask != null) {
             Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
                 NumberField(
-                    Strings.editorMaskPad, mask.padPx,
+                    Strings.editorMaskPad,
+                    mask.padPx,
                     onCommit = { onChange(element.copy(maskReveal = mask.copy(padPx = it))) },
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
                 )
                 NumberField(
-                    Strings.editorMaskHeight, mask.heightFactor,
+                    Strings.editorMaskHeight,
+                    mask.heightFactor,
                     onCommit = { onChange(element.copy(maskReveal = mask.copy(heightFactor = it))) },
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
                 )
                 NumberField(
-                    Strings.editorMaskYOffset, mask.yOffsetFactor,
+                    Strings.editorMaskYOffset,
+                    mask.yOffsetFactor,
                     onCommit = { onChange(element.copy(maskReveal = mask.copy(yOffsetFactor = it))) },
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
                 )
             }
         }
@@ -489,13 +524,19 @@ internal fun TextOptionsEditor(element: TextElement, onChange: (TextElement) -> 
             onCheckedChange = {
                 onChange(
                     element.copy(
-                        animator = if (it) TextAnimatorSpec(
-                            TextAnimatorKind.SEQUENTIAL_REVEAL, 0.0, NEW_REVEAL_SPAN_PCT, NEW_REVEAL_EASE,
-                        )
-                        else null
-                    )
+                        animator = if (it) {
+                            TextAnimatorSpec(
+                                TextAnimatorKind.SEQUENTIAL_REVEAL,
+                                0.0,
+                                NEW_REVEAL_SPAN_PCT,
+                                NEW_REVEAL_EASE,
+                            )
+                        } else {
+                            null
+                        },
+                    ),
                 )
-            }
+            },
         )
         if (animator != null) {
             OptionDropdown(
@@ -503,23 +544,26 @@ internal fun TextOptionsEditor(element: TextElement, onChange: (TextElement) -> 
                 options = TextAnimatorKind.entries,
                 selected = animator.kind,
                 display = { TrackLabels.animatorKind(it) },
-                onSelect = { onChange(element.copy(animator = animator.copy(kind = it))) }
+                onSelect = { onChange(element.copy(animator = animator.copy(kind = it))) },
             )
             Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
                 NumberField(
-                    Strings.editorStartPct, animator.startPct,
+                    Strings.editorStartPct,
+                    animator.startPct,
                     onCommit = { onChange(element.copy(animator = animator.copy(startPct = it))) },
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
                 )
                 NumberField(
-                    Strings.editorEndPct, animator.endPct,
+                    Strings.editorEndPct,
+                    animator.endPct,
                     onCommit = { onChange(element.copy(animator = animator.copy(endPct = it))) },
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
                 )
                 NumberField(
-                    Strings.editorPosOffsetEm, animator.posOffsetEm,
+                    Strings.editorPosOffsetEm,
+                    animator.posOffsetEm,
                     onCommit = { onChange(element.copy(animator = animator.copy(posOffsetEm = it))) },
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
                 )
             }
         }

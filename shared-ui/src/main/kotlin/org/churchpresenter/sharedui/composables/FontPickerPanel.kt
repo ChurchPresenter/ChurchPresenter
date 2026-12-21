@@ -1,7 +1,5 @@
 package org.churchpresenter.sharedui.composables
 
-import org.churchpresenter.hosanna.composables.interaction.rowClick
-import org.churchpresenter.hosanna.composables.field.SearchField as HosannaSearchField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.hoverable
@@ -17,8 +15,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -32,8 +28,13 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.rowClick
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_check
+import org.churchpresenter.icons.generated.resources.ic_warning
+import org.churchpresenter.sharedui.utils.FontCategory
+import org.churchpresenter.sharedui.utils.FontFace
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.font_category_display
 import org.churchpresenter.strings.generated.resources.font_category_mono
@@ -42,20 +43,18 @@ import org.churchpresenter.strings.generated.resources.font_category_serif
 import org.churchpresenter.strings.generated.resources.font_picker_clear_search
 import org.churchpresenter.strings.generated.resources.font_picker_keys
 import org.churchpresenter.strings.generated.resources.font_picker_search
-import org.churchpresenter.strings.generated.resources.preview
 import org.churchpresenter.strings.generated.resources.font_warning_no_cyrillic
 import org.churchpresenter.strings.generated.resources.font_warning_no_hebrew
-import org.churchpresenter.icons.generated.resources.ic_check
-import org.churchpresenter.icons.generated.resources.ic_warning
-import org.churchpresenter.sharedui.utils.FontCategory
-import org.churchpresenter.sharedui.utils.FontFace
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.strings.generated.resources.preview
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.field.SearchField as HosannaSearchField
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /** The panel is a fixed slab: the names it lists are long and must not resize as they are filtered. */
 internal val FONT_PANEL_WIDTH = 378.dp
@@ -95,9 +94,7 @@ internal fun FontGroupHeader(header: FontRow.Header) {
         Text(
             text = groupLabel(header.kind).uppercase(),
             fontSize = AppTheme.typography.micro.fontSize,
-            lineHeight = 10.sp,
             fontWeight = FontWeight.ExtraBold,
-            letterSpacing = 1.sp,
             color = groupColor(header.kind),
         )
         Spacer(Modifier.width(6.dp))
@@ -111,7 +108,6 @@ internal fun FontGroupHeader(header: FontRow.Header) {
         Text(
             text = header.count.toString(),
             fontSize = AppTheme.typography.micro.fontSize,
-            lineHeight = 10.sp,
             color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
         )
     }
@@ -174,7 +170,6 @@ internal fun FontFamilyRow(
         Text(
             text = categoryLabel(face.category),
             fontSize = AppTheme.typography.micro.fontSize,
-            lineHeight = 10.sp,
             color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
             maxLines = 1,
             // Wide enough for the translated terms: "Bezszeryfowa", "Моноширинный", "Schreefloos"
@@ -223,16 +218,13 @@ internal fun FontPreviewPane(face: FontFace, measured: Boolean, lines: List<Stri
             Text(
                 text = stringResource(Res.string.preview).uppercase(),
                 fontSize = AppTheme.typography.micro.fontSize,
-                lineHeight = 10.sp,
                 fontWeight = FontWeight.ExtraBold,
-                letterSpacing = 1.sp,
                 color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
             )
             Spacer(Modifier.width(6.dp))
             Text(
                 text = face.name,
                 fontSize = AppTheme.typography.overline.fontSize,
-                lineHeight = 11.sp,
                 fontFamily = family,
                 color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 1,
@@ -255,7 +247,6 @@ internal fun FontPreviewPane(face: FontFace, measured: Boolean, lines: List<Stri
                 Text(
                     text = line,
                     fontSize = AppTheme.typography.title.fontSize,
-                    lineHeight = 19.sp,
                     fontFamily = if (drawable || !measured) family else null,
                     color = AppTheme.colors.shine.let {
                         if (drawable || !measured) it else it.copy(alpha = 0.45f)
@@ -296,7 +287,6 @@ private fun FontScriptWarning(name: String, script: PreviewScript) {
                 PreviewScript.HEBREW -> stringResource(Res.string.font_warning_no_hebrew, name)
             },
             fontSize = AppTheme.typography.overline.fontSize,
-            lineHeight = 15.sp,
             color = semantic.onWarningContainer,
         )
     }
@@ -315,7 +305,6 @@ internal fun FontPickerFooter(note: String) {
         Text(
             text = note,
             fontSize = AppTheme.typography.micro.fontSize,
-            lineHeight = 11.sp,
             color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -325,7 +314,6 @@ internal fun FontPickerFooter(note: String) {
         Text(
             text = stringResource(Res.string.font_picker_keys),
             fontSize = AppTheme.typography.micro.fontSize,
-            lineHeight = 11.sp,
             color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.55f),
             maxLines = 1,
         )

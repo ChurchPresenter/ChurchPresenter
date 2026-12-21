@@ -5,33 +5,30 @@
  */
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.interaction.chipClick
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
@@ -40,20 +37,22 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.cancel
-import org.churchpresenter.strings.generated.resources.save
-import org.churchpresenter.strings.generated.resources.background
 import org.churchpresenter.core.models.songs.SongBackground
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.interaction.chipClick
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.background
+import org.churchpresenter.strings.generated.resources.cancel
+import org.churchpresenter.strings.generated.resources.save
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
+import org.jetbrains.compose.resources.stringResource
 
 const val SONG_BACKGROUND_BUTTON_TAG = "song_background_button"
 
@@ -88,8 +87,11 @@ fun SongBackgroundButton(
         custom -> AppTheme.colors.primary.copy(alpha = QUIET_TINT_ALPHA)
         else -> AppTheme.colors.outlineVariant
     }
-    val ink = if (custom || expanded) AppTheme.colors.primary
-              else AppTheme.colors.onSurfaceVariant
+    val ink = if (custom || expanded) {
+        AppTheme.colors.primary
+    } else {
+        AppTheme.colors.onSurfaceVariant
+    }
     val caret by animateFloatAsState(if (expanded) CARET_OPEN_DEGREES else 0f, label = "bgCaret")
 
     Box {
@@ -99,8 +101,11 @@ fun SongBackgroundButton(
                 .height(28.dp)
                 .clip(AppTheme.shapes.control)
                 .background(
-                    if (expanded || custom) AppTheme.colors.primary.copy(alpha = CHIP_FILL_ALPHA)
-                    else AppTheme.colors.surfaceContainerHigh
+                    if (expanded || custom) {
+                        AppTheme.colors.primary.copy(alpha = CHIP_FILL_ALPHA)
+                    } else {
+                        AppTheme.colors.surfaceContainerHigh
+                    },
                 )
                 .border(1.dp, tint, AppTheme.shapes.control)
                 .chipClick { onExpandedChange(!expanded) }
@@ -111,8 +116,7 @@ fun SongBackgroundButton(
             BackgroundChipSwatch(shown)
             Text(
                 text = stringResource(Res.string.background),
-                fontSize = AppTheme.typography.caption.fontSize,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.captionSemiBold,
                 maxLines = 1,
                 color = ink,
             )
@@ -131,7 +135,7 @@ fun SongBackgroundButton(
             ) {
                 val panelHeight = songBackgroundPanelHeight(
                     SONG_BACKGROUND_PANEL_HEIGHT + SONG_BACKGROUND_FOOTER_HEIGHT +
-                        if (scopes.size > 1) SONG_BACKGROUND_SCOPE_ROW_HEIGHT else 0.dp
+                        if (scopes.size > 1) SONG_BACKGROUND_SCOPE_ROW_HEIGHT else 0.dp,
                 )
                 // What the panel was opened on, so Cancel can put it back.
                 //
@@ -158,13 +162,19 @@ fun SongBackgroundButton(
                         onApplyToSongbook = onApplyToSongbook,
                         // Closing by the X or by clicking away is a cancel, as it is for a quick
                         // tray tile: Save is the only route that keeps an edit.
-                        onDismiss = { revert(); onExpandedChange(false) },
+                        onDismiss = {
+                            revert()
+                            onExpandedChange(false)
+                        },
                         scopes = scopes,
                         scopeIndex = scopeIndex,
                         onScopeChange = onScopeChange,
                         footer = {
                             SongBackgroundPanelFooter(
-                                onCancel = { revert(); onExpandedChange(false) },
+                                onCancel = {
+                                    revert()
+                                    onExpandedChange(false)
+                                },
                                 onSave = { onExpandedChange(false) },
                             )
                         },
@@ -226,7 +236,7 @@ private fun BackgroundChipSwatch(background: SongBackground) {
                         strokeWidth = 1.1.dp.toPx(),
                         cap = StrokeCap.Round,
                     )
-                }
+                },
             )
         }
     }

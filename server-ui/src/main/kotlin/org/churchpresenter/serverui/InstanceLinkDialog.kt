@@ -1,8 +1,5 @@
 package org.churchpresenter.serverui
 
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.settings.LinkLayers
-import androidx.compose.runtime.Stable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -13,20 +10,37 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
-import org.churchpresenter.hosanna.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.surface.VerticalDivider
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.server.InstanceLinkStatus
+import org.churchpresenter.server.LiveStateDto
+import org.churchpresenter.server.normalizePrimaryHost
+import org.churchpresenter.settings.BibleSyncMode
+import org.churchpresenter.settings.InstanceLinkRole
+import org.churchpresenter.settings.InstanceLinkSettings
+import org.churchpresenter.settings.LinkLayers
+import org.churchpresenter.sharedui.composables.LabeledRadioButton
+import org.churchpresenter.sharedui.composables.LabeledSwitch
+import org.churchpresenter.sharedui.composables.SettingRow
+import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import org.churchpresenter.sharedui.utils.OwnedDialogWindow
+import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.api_key_hint
 import org.churchpresenter.strings.generated.resources.api_key_label
@@ -34,16 +48,15 @@ import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.connect
 import org.churchpresenter.strings.generated.resources.instance_link_allow_push_to_schedule
 import org.churchpresenter.strings.generated.resources.instance_link_autoconnect
-import org.churchpresenter.strings.generated.resources.instance_link_description
-import org.churchpresenter.strings.generated.resources.instance_link_host
-import org.churchpresenter.strings.generated.resources.instance_link_host_hint
 import org.churchpresenter.strings.generated.resources.instance_link_bible_sync_full_replica
 import org.churchpresenter.strings.generated.resources.instance_link_bible_sync_mode
 import org.churchpresenter.strings.generated.resources.instance_link_bible_sync_reference_only
+import org.churchpresenter.strings.generated.resources.instance_link_description
+import org.churchpresenter.strings.generated.resources.instance_link_host
+import org.churchpresenter.strings.generated.resources.instance_link_host_hint
 import org.churchpresenter.strings.generated.resources.instance_link_last_received
 import org.churchpresenter.strings.generated.resources.instance_link_last_update_age
 import org.churchpresenter.strings.generated.resources.instance_link_mirror_backgrounds
-import org.churchpresenter.strings.generated.resources.server_port
 import org.churchpresenter.strings.generated.resources.instance_link_reconnect_delay
 import org.churchpresenter.strings.generated.resources.instance_link_reconnect_delay_hint
 import org.churchpresenter.strings.generated.resources.instance_link_role
@@ -59,33 +72,17 @@ import org.churchpresenter.strings.generated.resources.obs_mode_lower_third
 import org.churchpresenter.strings.generated.resources.obs_mode_media
 import org.churchpresenter.strings.generated.resources.obs_mode_none
 import org.churchpresenter.strings.generated.resources.obs_mode_pictures
-import org.churchpresenter.strings.generated.resources.presentation
 import org.churchpresenter.strings.generated.resources.obs_mode_qa
 import org.churchpresenter.strings.generated.resources.obs_mode_songs
 import org.churchpresenter.strings.generated.resources.obs_mode_website
+import org.churchpresenter.strings.generated.resources.presentation
 import org.churchpresenter.strings.generated.resources.save
+import org.churchpresenter.strings.generated.resources.server_port
 import org.churchpresenter.strings.generated.resources.tab_dictionary
 import org.churchpresenter.strings.generated.resources.unit_ms
-import org.churchpresenter.sharedui.utils.LocalMainWindowState
-import kotlinx.coroutines.delay
-import org.churchpresenter.sharedui.composables.SettingRow
-import org.churchpresenter.theme.ProvideUiScale
-import org.churchpresenter.settings.BibleSyncMode
-import org.churchpresenter.settings.InstanceLinkRole
-import org.churchpresenter.settings.InstanceLinkSettings
-import org.churchpresenter.server.InstanceLinkStatus
-import org.churchpresenter.server.LiveStateDto
-import org.churchpresenter.server.normalizePrimaryHost
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.composables.LabeledSwitch
-import org.churchpresenter.sharedui.composables.LabeledRadioButton
-import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing12
-import org.churchpresenter.theme.spacing16
-import org.churchpresenter.theme.spacing24
+import org.churchpresenter.theme.ProvideUiScale
+import org.jetbrains.compose.resources.stringResource
 
 private const val STATUS_POLL_MS = 1000L
 private const val SECONDS_PER_MINUTE = 60
@@ -104,7 +101,7 @@ fun InstanceLinkDialog(
     /** Persists the edited settings without touching the connection — see [InstanceLinkDialogContent]. */
     onSave: (InstanceLinkSettings) -> Unit,
     onDisconnect: () -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
 ) {
     if (!isVisible) return
 
@@ -115,7 +112,7 @@ fun InstanceLinkDialog(
         onCloseRequest = onDismiss,
         state = dialogState,
         title = stringResource(Res.string.instance_link_title),
-        resizable = false
+        resizable = false,
     ) {
         ProvideUiScale {
             InstanceLinkDialogContent(
@@ -172,78 +169,81 @@ fun InstanceLinkDialogContent(
      */
     onSave: (InstanceLinkSettings) -> Unit,
     onDisconnect: () -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
 ) {
     val form = remember(isVisible) { InstanceLinkForm(settings) }
 
-        Panel(
-            modifier = Modifier.fillMaxWidth(),
-            color = AppTheme.colors.surface
+    Panel(
+        modifier = Modifier.fillMaxWidth(),
+        color = AppTheme.colors.surface,
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(24.dp),
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(spacing24)
+            Text(
+                text = stringResource(Res.string.instance_link_title),
+                style = AppTheme.typography.headline,
+                color = AppTheme.colors.onSurface,
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = stringResource(Res.string.instance_link_description),
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+            HorizontalDivider()
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Row(
+                modifier = Modifier.weight(1f),
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                Text(
-                    text = stringResource(Res.string.instance_link_title),
-                    style = AppTheme.typography.headline,
-                    color = AppTheme.colors.onSurface
-                )
-
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = stringResource(Res.string.instance_link_description),
-                    style = AppTheme.typography.caption,
-                    color = AppTheme.colors.onSurfaceVariant
-                )
-
-                Spacer(modifier = Modifier.height(16.dp))
-                HorizontalDivider()
-                Spacer(modifier = Modifier.height(16.dp))
-
-                Row(
-                    modifier = Modifier.weight(1f),
-                    horizontalArrangement = Arrangement.spacedBy(spacing16)
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    Column(
-                        modifier = Modifier
-                            .weight(1f)
-                            .verticalScroll(rememberScrollState()),
-                        verticalArrangement = Arrangement.spacedBy(spacing12)
-                    ) {
-                        ConnectionStatusRow(connectionStatus)
-                        if (connectionStatus == InstanceLinkStatus.CONNECTED) {
-                            LinkStatusLines(remoteScheduleCount, lastMessageAtMs, remoteLiveState)
-                        }
-                        ConnectionFields(form)
+                    ConnectionStatusRow(connectionStatus)
+                    if (connectionStatus == InstanceLinkStatus.CONNECTED) {
+                        LinkStatusLines(remoteScheduleCount, lastMessageAtMs, remoteLiveState)
                     }
-
-                    VerticalDivider()
-
-                    Column(
-                        modifier = Modifier
-                            .weight(1f)
-                            .verticalScroll(rememberScrollState()),
-                        verticalArrangement = Arrangement.spacedBy(spacing12)
-                    ) {
-                        RoleOptions(form)
-                    }
+                    ConnectionFields(form)
                 }
 
-                Spacer(modifier = Modifier.height(16.dp))
-                HorizontalDivider()
-                Spacer(modifier = Modifier.height(16.dp))
+                VerticalDivider()
 
-                InstanceLinkButtons(form, connectionStatus, onConnect, onSave, onDisconnect, onDismiss)
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    RoleOptions(form)
+                }
             }
+
+            Spacer(modifier = Modifier.height(16.dp))
+            HorizontalDivider()
+            Spacer(modifier = Modifier.height(16.dp))
+
+            InstanceLinkButtons(form, connectionStatus, onConnect, onSave, onDisconnect, onDismiss)
         }
     }
+}
 
 /** Formats an elapsed-seconds count for the "Last update N ago" readout. */
 internal fun formatInstanceLinkAge(ageSeconds: Long): String =
-    if (ageSeconds < SECONDS_PER_MINUTE) "${ageSeconds}s"
-    else "${ageSeconds / SECONDS_PER_MINUTE}m ${ageSeconds % SECONDS_PER_MINUTE}s"
+    if (ageSeconds < SECONDS_PER_MINUTE) {
+        "${ageSeconds}s"
+    } else {
+        "${ageSeconds / SECONDS_PER_MINUTE}m ${ageSeconds % SECONDS_PER_MINUTE}s"
+    }
 
 /** Short human-readable summary of a [LiveStateDto] for the "Last received" readout. */
 @Composable
@@ -315,7 +315,7 @@ private fun LinkStatusLines(remoteScheduleCount: Int, lastMessageAtMs: Long?, re
     Text(
         text = stringResource(Res.string.instance_link_schedule_count, remoteScheduleCount),
         style = AppTheme.typography.caption,
-        color = AppTheme.colors.onSurfaceVariant
+        color = AppTheme.colors.onSurfaceVariant,
     )
     if (lastMessageAtMs != null) {
         // 1s ticker keeps the age readout current while the dialog is open
@@ -331,17 +331,17 @@ private fun LinkStatusLines(remoteScheduleCount: Int, lastMessageAtMs: Long?, re
         Text(
             text = stringResource(Res.string.instance_link_last_update_age, ageText),
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.onSurfaceVariant
+            color = AppTheme.colors.onSurfaceVariant,
         )
     }
     remoteLiveState?.let { state ->
         Text(
             text = stringResource(
                 Res.string.instance_link_last_received,
-                liveStateSummary(state)
+                liveStateSummary(state),
             ),
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.onSurfaceVariant
+            color = AppTheme.colors.onSurfaceVariant,
         )
     }
 }
@@ -349,118 +349,118 @@ private fun LinkStatusLines(remoteScheduleCount: Int, lastMessageAtMs: Long?, re
 /** Where the primary is, its API key, and how this instance reconnects to it. */
 @Composable
 private fun ConnectionFields(form: InstanceLinkForm) {
-SettingRow(label = stringResource(Res.string.instance_link_host)) {
-    TextField(
-        value = form.host,
-        onValueChange = { form.host = it },
-        placeholder = stringResource(Res.string.instance_link_host_hint),
+    SettingRow(label = stringResource(Res.string.instance_link_host)) {
+        TextField(
+            value = form.host,
+            onValueChange = { form.host = it },
+            placeholder = stringResource(Res.string.instance_link_host_hint),
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+
+    SettingRow(label = stringResource(Res.string.server_port)) {
+        TextField(
+            value = form.portText,
+            onValueChange = { new -> if (new.all(Char::isDigit)) form.portText = new },
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+
+    SettingRow(label = stringResource(Res.string.api_key_label)) {
+        TextField(
+            value = form.apiKey,
+            onValueChange = { form.apiKey = it },
+            placeholder = stringResource(Res.string.api_key_hint),
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+
+    LabeledSwitch(
+        checked = form.autoConnect,
+        onCheckedChange = { form.autoConnect = it },
+        label = stringResource(Res.string.instance_link_autoconnect),
         modifier = Modifier.fillMaxWidth(),
     )
-}
 
-SettingRow(label = stringResource(Res.string.server_port)) {
-    TextField(
-        value = form.portText,
-        onValueChange = { new -> if (new.all(Char::isDigit)) form.portText = new },
-        modifier = Modifier.fillMaxWidth(),
+    SettingRow(label = stringResource(Res.string.instance_link_reconnect_delay)) {
+        TextField(
+            value = form.reconnectDelayText,
+            onValueChange = { new -> if (new.all(Char::isDigit)) form.reconnectDelayText = new },
+            placeholder = stringResource(Res.string.unit_ms),
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+    Text(
+        text = stringResource(Res.string.instance_link_reconnect_delay_hint),
+        style = AppTheme.typography.caption,
+        color = AppTheme.colors.onSurfaceVariant,
     )
-}
-
-SettingRow(label = stringResource(Res.string.api_key_label)) {
-    TextField(
-        value = form.apiKey,
-        onValueChange = { form.apiKey = it },
-        placeholder = stringResource(Res.string.api_key_hint),
-        modifier = Modifier.fillMaxWidth(),
-    )
-}
-
-LabeledSwitch(
-    checked = form.autoConnect,
-    onCheckedChange = { form.autoConnect = it },
-    label = stringResource(Res.string.instance_link_autoconnect),
-    modifier = Modifier.fillMaxWidth(),
-)
-
-SettingRow(label = stringResource(Res.string.instance_link_reconnect_delay)) {
-    TextField(
-        value = form.reconnectDelayText,
-        onValueChange = { new -> if (new.all(Char::isDigit)) form.reconnectDelayText = new },
-        placeholder = stringResource(Res.string.unit_ms),
-        modifier = Modifier.fillMaxWidth(),
-    )
-}
-Text(
-    text = stringResource(Res.string.instance_link_reconnect_delay_hint),
-    style = AppTheme.typography.caption,
-    color = AppTheme.colors.onSurfaceVariant
-)
 }
 
 /** Controlled or controller, and what a controlled instance follows. */
 @Composable
 private fun RoleOptions(form: InstanceLinkForm) {
-Text(
-    stringResource(Res.string.instance_link_role),
-    style = AppTheme.typography.label,
-    color = AppTheme.colors.onSurfaceVariant
-)
+    Text(
+        stringResource(Res.string.instance_link_role),
+        style = AppTheme.typography.label,
+        color = AppTheme.colors.onSurfaceVariant,
+    )
 
-LabeledRadioButton(
-    selected = form.role == InstanceLinkRole.CONTROLLED,
-    onClick = { form.role = InstanceLinkRole.CONTROLLED },
-    label = stringResource(Res.string.instance_link_role_controlled),
-    modifier = Modifier.fillMaxWidth(),
-)
+    LabeledRadioButton(
+        selected = form.role == InstanceLinkRole.CONTROLLED,
+        onClick = { form.role = InstanceLinkRole.CONTROLLED },
+        label = stringResource(Res.string.instance_link_role_controlled),
+        modifier = Modifier.fillMaxWidth(),
+    )
 
-LabeledRadioButton(
-    selected = form.role == InstanceLinkRole.CONTROLLER,
-    onClick = { form.role = InstanceLinkRole.CONTROLLER },
-    label = stringResource(Res.string.instance_link_role_controller),
-    modifier = Modifier.fillMaxWidth(),
-)
+    LabeledRadioButton(
+        selected = form.role == InstanceLinkRole.CONTROLLER,
+        onClick = { form.role = InstanceLinkRole.CONTROLLER },
+        label = stringResource(Res.string.instance_link_role_controller),
+        modifier = Modifier.fillMaxWidth(),
+    )
 
 // Pushing to the schedule, the Bible sync mode and background mirroring only
 // matter in Controlled mode — a Controller keeps its own local content
 // entirely, and its schedule is never the primary's, so a push has nothing
 // to push to. Shown only where they do something.
-if (form.role == InstanceLinkRole.CONTROLLED) {
-    LabeledSwitch(
-        checked = form.allowPushToSchedule,
-        onCheckedChange = { form.allowPushToSchedule = it },
-        label = stringResource(Res.string.instance_link_allow_push_to_schedule),
-        modifier = Modifier.fillMaxWidth(),
-    )
+    if (form.role == InstanceLinkRole.CONTROLLED) {
+        LabeledSwitch(
+            checked = form.allowPushToSchedule,
+            onCheckedChange = { form.allowPushToSchedule = it },
+            label = stringResource(Res.string.instance_link_allow_push_to_schedule),
+            modifier = Modifier.fillMaxWidth(),
+        )
 
-    Text(
-        stringResource(Res.string.instance_link_bible_sync_mode),
-        style = AppTheme.typography.label,
-        color = AppTheme.colors.onSurfaceVariant
-    )
+        Text(
+            stringResource(Res.string.instance_link_bible_sync_mode),
+            style = AppTheme.typography.label,
+            color = AppTheme.colors.onSurfaceVariant,
+        )
 
-    LabeledRadioButton(
-        selected = form.bibleSyncMode == BibleSyncMode.FULL_REPLICA,
-        onClick = { form.bibleSyncMode = BibleSyncMode.FULL_REPLICA },
-        label = stringResource(Res.string.instance_link_bible_sync_full_replica),
-        modifier = Modifier.fillMaxWidth(),
-    )
+        LabeledRadioButton(
+            selected = form.bibleSyncMode == BibleSyncMode.FULL_REPLICA,
+            onClick = { form.bibleSyncMode = BibleSyncMode.FULL_REPLICA },
+            label = stringResource(Res.string.instance_link_bible_sync_full_replica),
+            modifier = Modifier.fillMaxWidth(),
+        )
 
-    LabeledRadioButton(
-        selected = form.bibleSyncMode == BibleSyncMode.REFERENCE_ONLY,
-        onClick = { form.bibleSyncMode = BibleSyncMode.REFERENCE_ONLY },
-        label = stringResource(Res.string.instance_link_bible_sync_reference_only),
-        modifier = Modifier.fillMaxWidth(),
-    )
+        LabeledRadioButton(
+            selected = form.bibleSyncMode == BibleSyncMode.REFERENCE_ONLY,
+            onClick = { form.bibleSyncMode = BibleSyncMode.REFERENCE_ONLY },
+            label = stringResource(Res.string.instance_link_bible_sync_reference_only),
+            modifier = Modifier.fillMaxWidth(),
+        )
 
-    LabeledSwitch(
-        checked = form.mirrorBackgrounds,
-        onCheckedChange = { form.mirrorBackgrounds = it },
-        label = stringResource(Res.string.instance_link_mirror_backgrounds),
-        modifier = Modifier.fillMaxWidth(),
-    )
+        LabeledSwitch(
+            checked = form.mirrorBackgrounds,
+            onCheckedChange = { form.mirrorBackgrounds = it },
+            label = stringResource(Res.string.instance_link_mirror_backgrounds),
+            modifier = Modifier.fillMaxWidth(),
+        )
 
-    FollowedLayers(form.followedLayers, form::follow)
-}
+        FollowedLayers(form.followedLayers, form::follow)
+    }
 }
 
 /** Disconnect while linked, cancel, save without reconnecting, and connect. */
@@ -473,50 +473,50 @@ private fun InstanceLinkButtons(
     onDisconnect: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-Row(
-    modifier = Modifier.fillMaxWidth(),
-    horizontalArrangement = Arrangement.End,
-    verticalAlignment = Alignment.CenterVertically
-) {
-    if (connectionStatus != InstanceLinkStatus.DISCONNECTED) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.End,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (connectionStatus != InstanceLinkStatus.DISCONNECTED) {
+            StandardButton(
+                text = stringResource(Res.string.menu_disconnect),
+                onClick = onDisconnect,
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+        }
+
         StandardButton(
-            text = stringResource(Res.string.menu_disconnect),
-            onClick = onDisconnect,
+            text = stringResource(Res.string.cancel),
+            onClick = onDismiss,
             hierarchy = ButtonHierarchy.Tertiary,
         )
+
         Spacer(modifier = Modifier.width(8.dp))
+
+        // Always available, including with no form.host yet: turning form.autoConnect back off, or
+        // switching form.role, is a legitimate edit on its own and must not require a live
+        // connection to persist.
+        StandardButton(
+            text = stringResource(Res.string.save),
+            onClick = {
+                onSave(form.edited())
+                onDismiss()
+            },
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
+
+        Spacer(modifier = Modifier.width(8.dp))
+
+        StandardButton(
+            text = stringResource(Res.string.connect),
+            onClick = {
+                if (form.port() == null) return@StandardButton
+                onConnect(form.edited())
+                onDismiss()
+            },
+            enabled = form.host.isNotBlank() && form.port() != null,
+        )
     }
-
-    StandardButton(
-        text = stringResource(Res.string.cancel),
-        onClick = onDismiss,
-        hierarchy = ButtonHierarchy.Tertiary,
-    )
-
-    Spacer(modifier = Modifier.width(8.dp))
-
-    // Always available, including with no form.host yet: turning form.autoConnect back off, or
-    // switching form.role, is a legitimate edit on its own and must not require a live
-    // connection to persist.
-    StandardButton(
-        text = stringResource(Res.string.save),
-        onClick = {
-            onSave(form.edited())
-            onDismiss()
-        },
-        hierarchy = ButtonHierarchy.Tertiary,
-    )
-
-    Spacer(modifier = Modifier.width(8.dp))
-
-    StandardButton(
-        text = stringResource(Res.string.connect),
-        onClick = {
-            if (form.port() == null) return@StandardButton
-            onConnect(form.edited())
-            onDismiss()
-        },
-        enabled = form.host.isNotBlank() && form.port() != null,
-    )
-}
 }

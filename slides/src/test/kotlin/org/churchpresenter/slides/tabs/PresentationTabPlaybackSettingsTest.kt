@@ -78,7 +78,7 @@ class PresentationTabPlaybackSettingsTest {
     @Test
     fun `Fade renders as the current animation label`() = presentationTab(
         settings =
-            { it.copy(presentationSettings = it.presentationSettings.copy(animationType = Constants.ANIMATION_FADE)) },
+        { it.copy(presentationSettings = it.presentationSettings.copy(animationType = Constants.ANIMATION_FADE)) },
     ) { _, _ ->
         onNodeWithText("Fade").assertExists()
     }
@@ -86,9 +86,11 @@ class PresentationTabPlaybackSettingsTest {
     @Test
     fun `Slide Left renders as the current animation label`() = presentationTab(
         settings =
-            { it.copy(
+        {
+            it.copy(
                 presentationSettings = it.presentationSettings.copy(animationType = Constants.ANIMATION_SLIDE_LEFT),
-            ) },
+            )
+        },
     ) { _, _ ->
         onNodeWithText("Slide Left").assertExists()
     }
@@ -96,9 +98,11 @@ class PresentationTabPlaybackSettingsTest {
     @Test
     fun `Slide Right renders as the current animation label`() = presentationTab(
         settings =
-            { it.copy(
+        {
+            it.copy(
                 presentationSettings = it.presentationSettings.copy(animationType = Constants.ANIMATION_SLIDE_RIGHT),
-            ) },
+            )
+        },
     ) { _, _ ->
         onNodeWithText("Slide Right").assertExists()
     }
@@ -106,7 +110,7 @@ class PresentationTabPlaybackSettingsTest {
     @Test
     fun `None renders as the current animation label`() = presentationTab(
         settings =
-            { it.copy(presentationSettings = it.presentationSettings.copy(animationType = Constants.ANIMATION_NONE)) },
+        { it.copy(presentationSettings = it.presentationSettings.copy(animationType = Constants.ANIMATION_NONE)) },
     ) { _, _ ->
         onNodeWithText("None").assertExists()
     }
@@ -114,7 +118,7 @@ class PresentationTabPlaybackSettingsTest {
     @Test
     fun `selecting Crossfade after another type applies it now and asks for it to be remembered`() = presentationTab(
         settings =
-            { it.copy(presentationSettings = it.presentationSettings.copy(animationType = Constants.ANIMATION_FADE)) },
+        { it.copy(presentationSettings = it.presentationSettings.copy(animationType = Constants.ANIMATION_FADE)) },
     ) { vm, reports ->
         onNodeWithText("ANIMATION TYPE", substring = true).performClick()
         waitForIdle()

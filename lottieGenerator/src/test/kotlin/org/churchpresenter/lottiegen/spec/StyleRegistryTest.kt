@@ -4,12 +4,12 @@ import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.churchpresenter.lottiegen.lottie.LottieGenerator
-import org.churchpresenter.lottiegen.model.AnimationStyle
-import org.churchpresenter.lottiegen.model.StyleCatalog
-import org.churchpresenter.lottiegen.model.StyleInfo
 import org.churchpresenter.lottiegen.lottie.styles.Style1Bar
 import org.churchpresenter.lottiegen.lottie.styles.StyleGenerator
+import org.churchpresenter.lottiegen.model.AnimationStyle
 import org.churchpresenter.lottiegen.model.LottieGenConfig
+import org.churchpresenter.lottiegen.model.StyleCatalog
+import org.churchpresenter.lottiegen.model.StyleInfo
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -25,8 +25,8 @@ class StyleRegistryTest {
         val registry = StyleRegistry(
             listOf(
                 RegistryEntry("13", "Ribbon", "/styles/style13_ribbon.json"),
-                RegistryEntry("3", "Circular v2", "/styles/style3_circular_port.json")
-            )
+                RegistryEntry("3", "Circular v2", "/styles/style3_circular_port.json"),
+            ),
         )
         assertEquals(registry, StyleRegistry.decode(StyleRegistry.encode(registry)))
     }
@@ -48,8 +48,8 @@ class StyleRegistryTest {
                 // Adds a new style id from an existing bundled spec.
                 RegistryEntry("13", "Vine", "/styles/demo_vine.json"),
                 // Corrupt: missing resource must be skipped without throwing.
-                RegistryEntry("14", "Ghost", "/styles/does_not_exist.json")
-            )
+                RegistryEntry("14", "Ghost", "/styles/does_not_exist.json"),
+            ),
         )
         assertTrue(overlaid["1"] is SpecStyleGenerator, "registry entry must replace the compiled style")
         assertTrue(overlaid["13"] is SpecStyleGenerator, "registry entry must add a new style")
@@ -61,7 +61,7 @@ class StyleRegistryTest {
         assertEquals(
             "Vine",
             json["layers"]!!.jsonArray.map { it.jsonObject }
-                .first { it["nm"]!!.jsonPrimitive.content == "Vine" }["nm"]!!.jsonPrimitive.content
+                .first { it["nm"]!!.jsonPrimitive.content == "Vine" }["nm"]!!.jsonPrimitive.content,
         )
     }
 
@@ -74,8 +74,8 @@ class StyleRegistryTest {
                 // Collides with compiled Style 2: renderer swap only, no extra picker row.
                 RegistryEntry("2", "Boxed v2", "/styles/b.json"),
                 // Duplicate new id: first one wins.
-                RegistryEntry("13", "Ribbon Again", "/styles/c.json")
-            )
+                RegistryEntry("13", "Ribbon Again", "/styles/c.json"),
+            ),
         )
         assertEquals(13, entries.size, "12 compiled + 1 new registry id")
         assertEquals(List(13) { (it + 1).toString() }, entries.map { it.id }, "numeric ordering")

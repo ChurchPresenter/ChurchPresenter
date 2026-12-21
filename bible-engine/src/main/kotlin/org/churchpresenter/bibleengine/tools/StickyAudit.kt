@@ -1,12 +1,12 @@
 package org.churchpresenter.bibleengine.tools
 
-import org.churchpresenter.bibleengine.detection.BookResolver
-import org.churchpresenter.bibleengine.detection.ReferenceWatcher
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import org.churchpresenter.bibleengine.detection.BookResolver
+import org.churchpresenter.bibleengine.detection.ReferenceWatcher
 import java.io.File
 import java.io.PrintStream
 
@@ -154,9 +154,12 @@ private object JumpClassifier {
         val stemToken = tokens.firstOrNull { BookResolver.resolveStem(it)?.bookNum == newBook } ?: return null
         val extension = extensionOverBestStem(stemToken, newBook)
         return if (extension >= STEM_OVEREXTENSION_CHARS) {
-            Verdict(row, Category.STEM_OVEREXTENSION,
+            Verdict(
+                row,
+                Category.STEM_OVEREXTENSION,
                 "\"$stemToken\" extends $extension chars past its matched book alias's stem — " +
-                    "confirm this wasn't an unrelated word")
+                    "confirm this wasn't an unrelated word",
+            )
         } else {
             Verdict(row, Category.CONFIDENT, "")
         }
@@ -226,7 +229,7 @@ private fun printReport(path: String, verdicts: List<Verdict>, out: PrintStream)
         "=== sticky-audit $label  jumps=${verdicts.size}  " +
             "unexplained=${unexplained.size} chapter-cleared=${chapterCleared.size} " +
             "short-alias=${shortAlias.size} stem-overext=${stemOverext.size} " +
-            "confident=${confident.size} other=${other.size} ==="
+            "confident=${confident.size} other=${other.size} ===",
     )
     out.println()
 
@@ -235,7 +238,7 @@ private fun printReport(path: String, verdicts: List<Verdict>, out: PrintStream)
             "UNEXPLAINED (${unexplained.size}) — no alias/stem match found for the new book anywhere " +
                 "in the text; likely a NEW, undiagnosed bug pattern. (One benign cause: the live " +
                 "engine also resolves book names the loaded SPB modules register at startup, which " +
-                "this tool cannot see — e.g. the Russian Synodal names book 65 «Иуда».)"
+                "this tool cannot see — e.g. the Russian Synodal names book 65 «Иуда».)",
         )
         unexplained.forEach { printRow(it, out) }
         out.println()
@@ -243,7 +246,7 @@ private fun printReport(path: String, verdicts: List<Verdict>, out: PrintStream)
     if (chapterCleared.isNotEmpty()) {
         out.println(
             "CHAPTER-CLEARED SAME-BOOK (${chapterCleared.size}) — should be ~zero after the " +
-                "same-book-reflush fix; any hit is a regression or a new variant:"
+                "same-book-reflush fix; any hit is a regression or a new variant:",
         )
         chapterCleared.forEach { printRow(it, out) }
         out.println()
@@ -251,7 +254,7 @@ private fun printReport(path: String, verdicts: List<Verdict>, out: PrintStream)
     if (shortAlias.isNotEmpty()) {
         out.println(
             "SHORT ALIAS (${shortAlias.size}) — matched only via a short (<6-char) exact alias, the " +
-                "shape of the \"бытие\" bug — consider adding to AMBIGUOUS_BOOK_FORMS if this recurs:"
+                "shape of the \"бытие\" bug — consider adding to AMBIGUOUS_BOOK_FORMS if this recurs:",
         )
         shortAlias.forEach { printRow(it, out) }
         out.println()
@@ -260,14 +263,14 @@ private fun printReport(path: String, verdicts: List<Verdict>, out: PrintStream)
         out.println(
             "STEM OVER-EXTENSION (${stemOverext.size}) — matched word extends well past its book " +
                 "alias's stem, the shape of the \"открывает\"/\"откр\" bug — consider adding to " +
-                "AMBIGUOUS_BOOK_FORMS if this recurs:"
+                "AMBIGUOUS_BOOK_FORMS if this recurs:",
         )
         stemOverext.forEach { printRow(it, out) }
         out.println()
     }
     out.println(
         "CONFIDENT (${confident.size}) — resolved via an explicit/long alias or a normal " +
-            "grammatical ending, no review needed."
+            "grammatical ending, no review needed.",
     )
     if (other.isNotEmpty()) {
         out.println("OTHER (${other.size}) — same book, or a book-only prime with no change of note.")

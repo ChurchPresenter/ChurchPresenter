@@ -45,8 +45,10 @@ internal fun drawSplashDots(graphics: Graphics2D, atMs: Long) {
     graphics.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON)
     graphics.composite = AlphaComposite.Clear
     graphics.fillRect(
-        (FIRST_DOT_X - DOT_DIAMETER).toInt(), (DOT_Y - DOT_DIAMETER).toInt(),
-        WIPE_WIDTH.toInt(), WIPE_HEIGHT.toInt(),
+        (FIRST_DOT_X - DOT_DIAMETER).toInt(),
+        (DOT_Y - DOT_DIAMETER).toInt(),
+        WIPE_WIDTH.toInt(),
+        WIPE_HEIGHT.toInt(),
     )
     graphics.composite = AlphaComposite.SrcOver
     repeat(DOT_COUNT) { index ->

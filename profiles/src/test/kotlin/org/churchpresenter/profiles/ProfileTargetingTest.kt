@@ -1,12 +1,12 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.presenter.SongStyleElement
-import org.churchpresenter.presenter.songShiftKey
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import org.churchpresenter.presenter.SongStyleElement
+import org.churchpresenter.presenter.songShiftKey
 import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.BibleTranslationSettings
 import org.churchpresenter.settings.utils.Constants
@@ -87,8 +87,14 @@ class ProfileTargetingTest {
             tap(songLanguageTag(SongStyleLanguage.SECONDARY))
             typeInRow("Size", 50)
             assertEquals(50, get().song().translations[0].lyrics.fontSize)
-            assertTrue(onAllNodes(androidx.compose.ui.test.hasText("Only ",
-                    substring = true)).fetchSemanticsNodes().isNotEmpty())
+            assertTrue(
+                onAllNodes(
+                    androidx.compose.ui.test.hasText(
+                        "Only ",
+                        substring = true,
+                    ),
+                ).fetchSemanticsNodes().isNotEmpty(),
+            )
             tap(SONG_ALL_LANGUAGES_TAG)
             typeInRow("Size", 80)
             assertEquals(80, get().song().lyricsFontSize)

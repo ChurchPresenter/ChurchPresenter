@@ -1,58 +1,58 @@
 package org.churchpresenter.canvas
 
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.hosanna.composables.model.MenuEntry
-import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.background
-import org.churchpresenter.strings.generated.resources.canvas_source_bible
-import org.churchpresenter.strings.generated.resources.canvas_bible_version
-import org.churchpresenter.strings.generated.resources.canvas_bible_verse_text
-import org.churchpresenter.strings.generated.resources.canvas_bible_reference
-import org.churchpresenter.strings.generated.resources.canvas_bible_insert
-import org.churchpresenter.strings.generated.resources.canvas_bible_start_verse
-import org.churchpresenter.strings.generated.resources.canvas_bible_end_verse
-import org.churchpresenter.strings.generated.resources.canvas_bible_ref_font_size
-import org.churchpresenter.strings.generated.resources.bible_no_primary_title
-import org.churchpresenter.strings.generated.resources.book
-import org.churchpresenter.strings.generated.resources.chapter
-import org.churchpresenter.strings.generated.resources.canvas_clock_font_size
-import org.churchpresenter.strings.generated.resources.canvas_letter_spacing
-import org.churchpresenter.strings.generated.resources.canvas_text_curve
-import org.churchpresenter.strings.generated.resources.canvas_font
-import org.churchpresenter.strings.generated.resources.canvas_verse_style
-import org.churchpresenter.strings.generated.resources.canvas_reference_style
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.core.models.scene.SceneSource
-import org.churchpresenter.sharedui.utils.rememberSystemFonts
 import org.churchpresenter.bible.Bible
-import androidx.compose.runtime.produceState
-import java.io.File
 import org.churchpresenter.bible.readTranslationTitle
+import org.churchpresenter.core.models.scene.SceneSource
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.sharedui.composables.FontSettingsDropdown
 import org.churchpresenter.sharedui.composables.previewLinesFrom
-import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.sharedui.utils.rememberSystemFonts
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.background
+import org.churchpresenter.strings.generated.resources.bible_no_primary_title
+import org.churchpresenter.strings.generated.resources.book
+import org.churchpresenter.strings.generated.resources.canvas_bible_end_verse
+import org.churchpresenter.strings.generated.resources.canvas_bible_insert
+import org.churchpresenter.strings.generated.resources.canvas_bible_ref_font_size
+import org.churchpresenter.strings.generated.resources.canvas_bible_reference
+import org.churchpresenter.strings.generated.resources.canvas_bible_start_verse
+import org.churchpresenter.strings.generated.resources.canvas_bible_verse_text
+import org.churchpresenter.strings.generated.resources.canvas_bible_version
+import org.churchpresenter.strings.generated.resources.canvas_clock_font_size
+import org.churchpresenter.strings.generated.resources.canvas_font
+import org.churchpresenter.strings.generated.resources.canvas_letter_spacing
+import org.churchpresenter.strings.generated.resources.canvas_reference_style
+import org.churchpresenter.strings.generated.resources.canvas_source_bible
+import org.churchpresenter.strings.generated.resources.canvas_text_curve
+import org.churchpresenter.strings.generated.resources.canvas_verse_style
+import org.churchpresenter.strings.generated.resources.chapter
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.jetbrains.compose.resources.stringResource
+import java.io.File
 
 /** Two full turns of curve either way; past that the line runs into itself. */
 /** The book name needs the room; a chapter is a few digits. */
@@ -67,7 +67,7 @@ private const val MAX_LETTER_SPACING = 100f
 internal fun BibleProperties(
     source: SceneSource.BibleSource,
     onUpdate: (SceneSource) -> Unit,
-    appSettings: AppSettings?
+    appSettings: AppSettings?,
 ) {
     val availableFonts = rememberSystemFonts()
 
@@ -75,11 +75,14 @@ internal fun BibleProperties(
     val customNames = appSettings?.bibleSettings?.customNames().orEmpty()
     val bibleOptions by produceState(emptyList<Pair<String, String>>(), storageDir, customNames) {
         value = withContext(Dispatchers.IO) {
-            if (storageDir.isEmpty()) emptyList()
-            else bibleFilesInDirectory(storageDir)
-                .map { fileName ->
-                    fileName to readTranslationTitle(File(storageDir, fileName), customNames[fileName])
-                }
+            if (storageDir.isEmpty()) {
+                emptyList()
+            } else {
+                bibleFilesInDirectory(storageDir)
+                    .map { fileName ->
+                        fileName to readTranslationTitle(File(storageDir, fileName), customNames[fileName])
+                    }
+            }
         }
     }
 
@@ -95,8 +98,8 @@ internal fun BibleProperties(
 
     Text(
         stringResource(Res.string.canvas_source_bible),
-        style = AppTheme.typography.captionStrong,
-        color = AppTheme.colors.onSurfaceVariant
+        style = AppTheme.typography.captionSemiBold,
+        color = AppTheme.colors.onSurfaceVariant,
     )
 
     if (bibleOptions.isNotEmpty()) {
@@ -160,7 +163,7 @@ private fun BibleVersePicker(
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(spacing04),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             Dropdown(
                 entries = books.map { it to it }.map { MenuEntry.Item(key = it.first, label = it.second) },
@@ -227,7 +230,7 @@ private fun BibleVersePicker(
         Text(
             stringResource(Res.string.bible_no_primary_title),
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.onSurfaceVariant
+            color = AppTheme.colors.onSurfaceVariant,
         )
     }
 }
@@ -244,7 +247,7 @@ private fun BibleTextFields(source: SceneSource.BibleSource, onUpdate: (SceneSou
         },
         label = stringResource(Res.string.canvas_bible_verse_text),
         multiline = true,
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth(),
     )
 
     var refTextValue by remember(source.referenceText) { mutableStateOf(source.referenceText) }
@@ -269,14 +272,14 @@ private fun BibleVerseStyle(
 ) {
     Text(
         stringResource(Res.string.canvas_verse_style),
-        style = AppTheme.typography.captionStrong,
-        color = AppTheme.colors.onSurfaceVariant
+        style = AppTheme.typography.captionSemiBold,
+        color = AppTheme.colors.onSurfaceVariant,
     )
     // Half the line each: with less, the size's label wraps in the narrow panel.
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(spacing04),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         FontSettingsDropdown(
             label = stringResource(Res.string.canvas_font),
@@ -287,35 +290,41 @@ private fun BibleVerseStyle(
             // the font preview quotes that rather than whatever the main window happens to have open.
             previewLines = remember(bible) { previewLinesFrom(listOfNotNull(bible)) },
             onValueChange = { onUpdate(source.copy(fontFamily = it)) },
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         )
         PropertyIntField(
             stringResource(Res.string.canvas_clock_font_size),
             source.fontSize,
             MIN_FONT_SIZE..MAX_FONT_SIZE,
-            Modifier.weight(1f)
+            Modifier.weight(1f),
         ) { onUpdate(source.copy(fontSize = it)) }
     }
     PropertySliderWithInput(
         stringResource(Res.string.canvas_letter_spacing),
-        source.letterSpacing, MIN_LETTER_SPACING, MAX_LETTER_SPACING, "%"
+        source.letterSpacing,
+        MIN_LETTER_SPACING,
+        MAX_LETTER_SPACING,
+        "%",
     ) { v -> onUpdate(source.copy(letterSpacing = v)) }
     PropertySliderWithInput(
         stringResource(Res.string.canvas_text_curve),
-        source.curve, -MAX_TEXT_CURVE, MAX_TEXT_CURVE, "%"
+        source.curve,
+        -MAX_TEXT_CURVE,
+        MAX_TEXT_CURVE,
+        "%",
     ) { v -> onUpdate(source.copy(curve = v)) }
     CanvasColorField(
         color = source.fontColor,
         onColorChange = { onUpdate(source.copy(fontColor = it)) },
         modifier = Modifier.fillMaxWidth(),
-        label = stringResource(Res.string.canvas_font)
+        label = stringResource(Res.string.canvas_font),
     )
     CanvasColorField(
         color = source.backgroundColor,
         onColorChange = { onUpdate(source.copy(backgroundColor = it)) },
         modifier = Modifier.fillMaxWidth(),
         label = stringResource(Res.string.background),
-        allowNone = true
+        allowNone = true,
     )
     // The same four faces the Bible settings tab offers, and no shadow button: a canvas source
     // has no shadow to turn on.
@@ -334,7 +343,7 @@ private fun BibleVerseStyle(
                 underline = it.underline,
                 strikethrough = it.strikethrough,
                 outline = it.outline,
-            )
+            ),
         )
     }
 }
@@ -344,20 +353,20 @@ private fun BibleVerseStyle(
 private fun BibleReferenceStyle(source: SceneSource.BibleSource, onUpdate: (SceneSource) -> Unit) {
     Text(
         stringResource(Res.string.canvas_reference_style),
-        style = AppTheme.typography.captionStrong,
-        color = AppTheme.colors.onSurfaceVariant
+        style = AppTheme.typography.captionSemiBold,
+        color = AppTheme.colors.onSurfaceVariant,
     )
     PropertyIntField(
         stringResource(Res.string.canvas_bible_ref_font_size),
         source.referenceFontSize,
         MIN_FONT_SIZE..MAX_FONT_SIZE,
-        Modifier.fillMaxWidth()
+        Modifier.fillMaxWidth(),
     ) { onUpdate(source.copy(referenceFontSize = it)) }
     CanvasColorField(
         color = source.referenceFontColor,
         onColorChange = { onUpdate(source.copy(referenceFontColor = it)) },
         modifier = Modifier.fillMaxWidth(),
-        label = stringResource(Res.string.canvas_bible_reference)
+        label = stringResource(Res.string.canvas_bible_reference),
     )
     val style = CanvasTextStyle(
         source.referenceBold,
@@ -374,7 +383,7 @@ private fun BibleReferenceStyle(source: SceneSource.BibleSource, onUpdate: (Scen
                 referenceUnderline = it.underline,
                 referenceStrikethrough = it.strikethrough,
                 referenceOutline = it.outline,
-            )
+            ),
         )
     }
 }

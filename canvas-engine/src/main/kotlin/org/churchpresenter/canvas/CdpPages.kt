@@ -10,10 +10,10 @@ import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 import org.churchpresenter.diagnostics.CrashReporter
+import org.churchpresenter.diagnostics.Log
 import java.io.ByteArrayInputStream
 import java.util.Base64
 import javax.imageio.ImageIO
-import org.churchpresenter.diagnostics.Log
 
 /** One browser source's page over DevTools: connecting to it, setting it up, and screenshotting it. */
 internal object CdpPages {
@@ -27,7 +27,7 @@ internal object CdpPages {
             Log.warn("BrowserSource", "CDP did not become ready in time")
             CrashReporter.reportWarning(
                 "BrowserSource: CDP did not become ready in time",
-                tags = mapOf("subsystem" to "browser-source")
+                tags = mapOf("subsystem" to "browser-source"),
             )
             entry.error.value = "Browser failed to start"
             return null
@@ -42,7 +42,7 @@ internal object CdpPages {
             Log.warn("BrowserSource", "Could not get page WebSocket URL")
             CrashReporter.reportWarning(
                 "BrowserSource: Could not get page WebSocket URL",
-                tags = mapOf("subsystem" to "browser-source")
+                tags = mapOf("subsystem" to "browser-source"),
             )
             return null
         }
@@ -53,7 +53,7 @@ internal object CdpPages {
             Log.warn("BrowserSource", "WebSocket connection failed")
             CrashReporter.reportWarning(
                 "BrowserSource: WebSocket connection to CDP failed",
-                tags = mapOf("subsystem" to "browser-source")
+                tags = mapOf("subsystem" to "browser-source"),
             )
             return null
         }
@@ -72,23 +72,32 @@ internal object CdpPages {
         val customCss = page.customCss
         val forceTransparent = page.forceTransparent
         // Configure viewport and transparency
-        var resp = cdp.sendAsync("Emulation.setDeviceMetricsOverride", buildJsonObject {
-            put("width", renderWidth)
-            put("height", renderHeight)
-            put("deviceScaleFactor", 1)
-            put("mobile", false)
-        })
+        var resp = cdp.sendAsync(
+            "Emulation.setDeviceMetricsOverride",
+            buildJsonObject {
+                put("width", renderWidth)
+                put("height", renderHeight)
+                put("deviceScaleFactor", 1)
+                put("mobile", false)
+            },
+        )
         Log.info("BrowserSource", "setDeviceMetricsOverride: $resp")
 
         if (forceTransparent) {
-            resp = cdp.sendAsync("Emulation.setDefaultBackgroundColorOverride", buildJsonObject {
-                put("color", buildJsonObject {
-                    put("r", 0)
-                    put("g", 0)
-                    put("b", 0)
-                    put("a", 0)
-                })
-            })
+            resp = cdp.sendAsync(
+                "Emulation.setDefaultBackgroundColorOverride",
+                buildJsonObject {
+                    put(
+                        "color",
+                        buildJsonObject {
+                            put("r", 0)
+                            put("g", 0)
+                            put("b", 0)
+                            put("a", 0)
+                        },
+                    )
+                },
+            )
             Log.info("BrowserSource", "setDefaultBackgroundColorOverride: $resp")
         }
 
@@ -104,22 +113,28 @@ internal object CdpPages {
 
             // Inject transparency CSS
             if (forceTransparent) {
-                cdp.sendAsync("Runtime.evaluate", buildJsonObject {
-                    put(
-                        "expression",
-                        "document.documentElement.style.background='transparent';" +
-                            "document.body.style.background='transparent';"
-                    )
-                })
+                cdp.sendAsync(
+                    "Runtime.evaluate",
+                    buildJsonObject {
+                        put(
+                            "expression",
+                            "document.documentElement.style.background='transparent';" +
+                                "document.body.style.background='transparent';",
+                        )
+                    },
+                )
             }
             if (customCss.isNotBlank()) {
-                cdp.sendAsync("Runtime.evaluate", buildJsonObject {
-                    put(
-                        "expression",
-                        "var s=document.createElement('style');" +
-                            "s.textContent='${escapeForJsStringLiteral(customCss)}';document.head.appendChild(s);"
-                    )
-                })
+                cdp.sendAsync(
+                    "Runtime.evaluate",
+                    buildJsonObject {
+                        put(
+                            "expression",
+                            "var s=document.createElement('style');" +
+                                "s.textContent='${escapeForJsStringLiteral(customCss)}';document.head.appendChild(s);",
+                        )
+                    },
+                )
             }
         }
     }

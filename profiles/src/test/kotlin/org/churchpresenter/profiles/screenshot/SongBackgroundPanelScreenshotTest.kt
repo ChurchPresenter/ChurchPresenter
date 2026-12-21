@@ -2,14 +2,11 @@
 
 package org.churchpresenter.profiles.screenshot
 
-import kotlin.test.assertTrue
-import org.churchpresenter.profiles.LocalThumbnailContext
-import kotlinx.coroutines.Dispatchers
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.hasScrollToIndexAction
@@ -20,22 +17,25 @@ import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
+import org.churchpresenter.core.models.songs.SongBackground
+import org.churchpresenter.core.models.songs.SongBackgroundType
+import org.churchpresenter.profiles.LocalThumbnailContext
 import org.churchpresenter.profiles.SONG_BACKGROUND_COLORS
 import org.churchpresenter.profiles.SONG_BACKGROUND_PANEL_HEIGHT
 import org.churchpresenter.profiles.SONG_BACKGROUND_PANEL_WIDTH
 import org.churchpresenter.profiles.SONG_BACKGROUND_THUMBNAIL_LOADING_TAG
 import org.churchpresenter.profiles.SONG_BACKGROUND_THUMBNAIL_TAG
 import org.churchpresenter.profiles.SongBackgroundPanel
-import org.churchpresenter.core.models.songs.SongBackground
-import org.churchpresenter.core.models.songs.SongBackgroundType
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.sharedui.screenshot.PinnedRecentColors
+import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureTo
 import org.churchpresenter.theme.ChurchPresenterTheme
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.PinnedRecentColors
-import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.sharedui.screenshot.bothThemes
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import kotlin.test.assertTrue
 
 /**
  * The Background panel on its own, at the size it really opens at.
@@ -72,21 +72,21 @@ class SongBackgroundPanelScreenshotTest {
                 PinnedFonts {
                     // Thumbnails decode inside the composition's own work, so waitForIdle covers them
                     CompositionLocalProvider(LocalThumbnailContext provides Dispatchers.Unconfined) {
-                    ChurchPresenterTheme(themeMode = mode) {
-                        Surface(color = MaterialTheme.colorScheme.background) {
-                            Box(Modifier.size(SONG_BACKGROUND_PANEL_WIDTH, height)) {
-                                SongBackgroundPanel(
-                                    background = background,
-                                    lowerThirdBackground = lowerThirdBackground,
-                                    onBackgroundChange = {},
-                                    onLowerThirdBackgroundChange = {},
-                                    sampleLine = SAMPLE_LINE,
-                                    onApplyToSongbook = applyToSongbook,
-                                    onDismiss = {},
-                                )
+                        ChurchPresenterTheme(themeMode = mode) {
+                            Surface(color = MaterialTheme.colorScheme.background) {
+                                Box(Modifier.size(SONG_BACKGROUND_PANEL_WIDTH, height)) {
+                                    SongBackgroundPanel(
+                                        background = background,
+                                        lowerThirdBackground = lowerThirdBackground,
+                                        onBackgroundChange = {},
+                                        onLowerThirdBackgroundChange = {},
+                                        sampleLine = SAMPLE_LINE,
+                                        onApplyToSongbook = applyToSongbook,
+                                        onDismiss = {},
+                                    )
+                                }
                             }
                         }
-                    }
                     }
                 }
             }
@@ -193,7 +193,11 @@ class SongBackgroundPanelScreenshotTest {
 
         val NAVY = SongBackground(type = SongBackgroundType.COLOR, color = "#0d1b2a", dim = 25, blur = 3)
         val DUSK = SongBackground(
-            type = SongBackgroundType.GRADIENT, color = "#131a3a", colorEnd = "#3a2352", dim = 45, blur = 6,
+            type = SongBackgroundType.GRADIENT,
+            color = "#131a3a",
+            colorEnd = "#3a2352",
+            dim = 45,
+            blur = 6,
         )
         val BAND = SongBackground(type = SongBackgroundType.COLOR, color = "#2a1130", dim = 65)
     }

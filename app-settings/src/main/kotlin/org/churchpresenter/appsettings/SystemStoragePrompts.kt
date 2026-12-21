@@ -44,7 +44,10 @@ internal class SongSamplePrompts(
 
     fun reportCopied(count: Int) {
         JOptionPane.showMessageDialog(
-            null, String.format(copiedFormat, count), samplesTitle, JOptionPane.INFORMATION_MESSAGE,
+            null,
+            String.format(copiedFormat, count),
+            samplesTitle,
+            JOptionPane.INFORMATION_MESSAGE,
         )
     }
 }

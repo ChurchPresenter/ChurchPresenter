@@ -1,9 +1,5 @@
 package org.churchpresenter.songs
 
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,35 +10,37 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.songs.SongTextOverrides
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.field.ColorField
+import org.churchpresenter.hosanna.composables.field.NumberField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ColorFieldLabels
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.model.NumberFieldActions
+import org.churchpresenter.hosanna.composables.model.NumberRange
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_close
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.songSettingsFor
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
-import org.churchpresenter.hosanna.composables.field.ColorField
-import org.churchpresenter.hosanna.composables.model.ColorFieldLabels
+import org.churchpresenter.sharedui.composables.FontSettingsDropdown
+import org.churchpresenter.sharedui.utils.rememberSystemFonts
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.canvas_opacity
 import org.churchpresenter.strings.generated.resources.color_field_invalid
 import org.churchpresenter.strings.generated.resources.color_field_recent
 import org.churchpresenter.strings.generated.resources.dialog_choose_color
 import org.churchpresenter.strings.generated.resources.none
-import org.churchpresenter.strings.generated.resources.canvas_opacity
-import org.churchpresenter.strings.generated.resources.theme
-import org.churchpresenter.hosanna.composables.field.NumberField
-import org.churchpresenter.hosanna.composables.model.NumberFieldActions
-import org.churchpresenter.hosanna.composables.model.NumberRange
-import kotlin.math.roundToInt
-import org.churchpresenter.sharedui.composables.FontSettingsDropdown
-import org.churchpresenter.sharedui.utils.rememberSystemFonts
-import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.song_look_color
 import org.churchpresenter.strings.generated.resources.song_look_font
 import org.churchpresenter.strings.generated.resources.song_look_size
@@ -53,15 +51,17 @@ import org.churchpresenter.strings.generated.resources.song_look_title
 import org.churchpresenter.strings.generated.resources.song_look_use_profile
 import org.churchpresenter.strings.generated.resources.song_look_voice2
 import org.churchpresenter.strings.generated.resources.song_look_voice3
-import org.churchpresenter.theme.DefaultAppShapes
-import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.strings.generated.resources.theme
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.DefaultAppShapes
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import kotlin.math.roundToInt
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /** Test handles for the song look card's controls. */
 internal const val SONG_LOOK_SIZE_TAG = "song_look_size"
@@ -95,8 +95,7 @@ internal fun SongLookCard(state: EditSongState, appSettings: AppSettings, profil
     ) {
         Text(
             text = stringResource(Res.string.song_look_title),
-            fontWeight = FontWeight.SemiBold,
-            style = AppTheme.typography.body,
+            style = AppTheme.typography.bodySemiBold,
         )
         Text(
             text = stringResource(Res.string.song_look_sub),
@@ -199,7 +198,7 @@ private fun LookRow(
 
 /** A look color stored as `#RRGGBB`, edited with the kit's color field; its name sits in the row beside it. */
 @Composable
-private fun SongColorField(color: String, onColorChange: (String) -> Unit, modifier: Modifier) {
+internal fun SongColorField(color: String, onColorChange: (String) -> Unit, modifier: Modifier = Modifier) {
     ColorField(
         color = parseSongColor(color),
         onColorChange = { picked -> picked?.let { onColorChange(songColorHex(it)) } },

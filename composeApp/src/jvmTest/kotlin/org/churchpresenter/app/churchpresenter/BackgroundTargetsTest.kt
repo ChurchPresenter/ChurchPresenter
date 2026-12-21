@@ -12,15 +12,15 @@ import androidx.compose.ui.test.v2.runComposeUiTest
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BLANK_OUTPUT_PROFILE_ID
 import org.churchpresenter.settings.BackgroundContent
+import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.ProjectionSettings
+import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.composables.BackgroundTarget
 import java.io.File
-import kotlin.test.assertFalse
-import org.churchpresenter.settings.ScreenAssignment
-import org.churchpresenter.settings.ProjectionSettings
-import org.churchpresenter.settings.OutputProfile
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -79,7 +79,10 @@ class BackgroundTargetsTest {
             MaterialTheme {
                 SetBackgroundConfirmDialog(
                     pending = pending,
-                    onConfirm = { confirmed += it; pending = null },
+                    onConfirm = {
+                        confirmed += it
+                        pending = null
+                    },
                     onDismiss = { pending = null },
                 )
             }

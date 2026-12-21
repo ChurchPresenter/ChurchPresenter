@@ -112,10 +112,16 @@ class ShapeHelpersTest {
     fun `a group with no transform gets an identity transform`() {
         val tr = makeGroup(listOf(makeRect(4.0, 4.0))).groupTransform()
 
-        assertEquals(listOf(0.0, 0.0), tr.getValue("p").jsonObject.getValue("k").jsonArray
-            .map { it.jsonPrimitive.content.toDouble() })
-        assertEquals(listOf(100.0, 100.0), tr.getValue("s").jsonObject.getValue("k").jsonArray
-            .map { it.jsonPrimitive.content.toDouble() })
+        assertEquals(
+            listOf(0.0, 0.0),
+            tr.getValue("p").jsonObject.getValue("k").jsonArray
+                .map { it.jsonPrimitive.content.toDouble() },
+        )
+        assertEquals(
+            listOf(100.0, 100.0),
+            tr.getValue("s").jsonObject.getValue("k").jsonArray
+                .map { it.jsonPrimitive.content.toDouble() },
+        )
         assertEquals(100, tr.getValue("o").jsonObject.getValue("k").jsonPrimitive.content.toInt())
         assertEquals(0, tr.getValue("r").jsonObject.getValue("k").jsonPrimitive.content.toInt())
     }
@@ -123,17 +129,40 @@ class ShapeHelpersTest {
     @Test
     fun `a supplied transform overrides every channel it provides`() {
         val supplied = buildJsonObject {
-            put("p", buildJsonObject { put("a", JsonPrimitive(0)); put("k", buildJsonArray {
-                add(JsonPrimitive(9.0)); add(JsonPrimitive(9.0)) }) })
-            put("o", buildJsonObject { put("a", JsonPrimitive(0)); put("k", JsonPrimitive(25)) })
+            put(
+                "p",
+                buildJsonObject {
+                    put("a", JsonPrimitive(0))
+                    put(
+                        "k",
+                        buildJsonArray {
+                            add(JsonPrimitive(9.0))
+                            add(JsonPrimitive(9.0))
+                        },
+                    )
+                },
+            )
+            put(
+                "o",
+                buildJsonObject {
+                    put("a", JsonPrimitive(0))
+                    put("k", JsonPrimitive(25))
+                },
+            )
         }
         val tr = makeGroup(listOf(makeRect(4.0, 4.0)), transform = supplied).groupTransform()
 
-        assertEquals(listOf(9.0, 9.0), tr.getValue("p").jsonObject.getValue("k").jsonArray
-            .map { it.jsonPrimitive.content.toDouble() })
+        assertEquals(
+            listOf(9.0, 9.0),
+            tr.getValue("p").jsonObject.getValue("k").jsonArray
+                .map { it.jsonPrimitive.content.toDouble() },
+        )
         assertEquals(25, tr.getValue("o").jsonObject.getValue("k").jsonPrimitive.content.toInt())
-        assertEquals(listOf(100.0, 100.0), tr.getValue("s").jsonObject.getValue("k").jsonArray
-            .map { it.jsonPrimitive.content.toDouble() })
+        assertEquals(
+            listOf(100.0, 100.0),
+            tr.getValue("s").jsonObject.getValue("k").jsonArray
+                .map { it.jsonPrimitive.content.toDouble() },
+        )
     }
 
     @Test

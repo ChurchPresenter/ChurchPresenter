@@ -1,7 +1,7 @@
 package org.churchpresenter.appsettings
 
-import org.churchpresenter.songs.Songs
 import org.churchpresenter.core.models.songs.SongFileParser
+import org.churchpresenter.songs.Songs
 import java.io.File
 import java.io.IOException
 import java.sql.SQLException
@@ -9,7 +9,7 @@ import java.sql.SQLException
 data class ConversionResult(
     val songsConverted: Int,
     val songbookFolder: String,
-    val errors: List<String>
+    val errors: List<String>,
 )
 
 class SpsConverter {

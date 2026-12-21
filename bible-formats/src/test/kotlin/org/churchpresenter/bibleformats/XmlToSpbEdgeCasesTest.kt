@@ -34,7 +34,7 @@ class XmlToSpbEdgeCasesTest {
                 chapters.map { (num, verses) ->
                     BibleChapter(num, verses.mapIndexed { i, t -> BibleVerse(i + 1, t) })
                 },
-            )
+            ),
         )
         val out = File(temp, "psalms.spb")
         XmlToSpbConverter.write(ParsedBible("Синодальный", "", "RUS", books), out)
@@ -131,7 +131,7 @@ class XmlToSpbEdgeCasesTest {
         // The bracketed title is stripped before the length check, but what follows is the psalm
         // itself, so the verse is content and must keep its number.
         val lines = psalter(
-            1 to listOf("«Псалом Давида.» Блажен муж, который не ходит на совет нечестивых и не стоит на пути грешных")
+            1 to listOf("«Псалом Давида.» Блажен муж, который не ходит на совет нечестивых и не стоит на пути грешных"),
         )
         assertEquals("B019C001V001", codeFor(lines, 1, 1))
     }
@@ -179,7 +179,9 @@ class XmlToSpbEdgeCasesTest {
         val patched = XmlToSpbConverter.applyPatch(
             "Сына [одной] женщины из дочерей Дановых, — а отец его Тирянин, — умеющего делать",
             "rus",
-            14, 2, 14,
+            14,
+            2,
+            14,
         )
         assertTrue(patched.endsWith("отца твоего."), "got '$patched'")
     }
@@ -316,7 +318,9 @@ class XmlToSpbEdgeCasesTest {
         val reported = mutableListOf<Float>()
         XmlToSpbConverter.write(
             ParsedBible(
-                "Two Books", "", "ENG",
+                "Two Books",
+                "",
+                "ENG",
                 listOf(BibleBook(1, "Genesis", emptyList()), BibleBook(2, "Exodus", emptyList())),
             ),
             File(temp, "progress.spb"),

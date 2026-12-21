@@ -15,7 +15,10 @@ import java.util.Locale
 fun isSystemUsing24HourFormat(): Boolean {
     val locale = Locale.getDefault()
     val pattern = DateTimeFormatterBuilder.getLocalizedDateTimePattern(
-        null, FormatStyle.SHORT, Chronology.ofLocale(locale), locale
+        null,
+        FormatStyle.SHORT,
+        Chronology.ofLocale(locale),
+        locale,
     )
     return !pattern.contains('h')
 }

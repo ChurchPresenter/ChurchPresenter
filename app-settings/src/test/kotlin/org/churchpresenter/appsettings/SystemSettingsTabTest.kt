@@ -1,10 +1,11 @@
 package org.churchpresenter.appsettings
 
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertCountEquals
@@ -15,19 +16,19 @@ import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.onRoot
-import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performMouseInput
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import io.mockk.every
-import kotlinx.serialization.decodeFromString
-import kotlinx.serialization.json.Json
 import io.mockk.mockkObject
 import io.mockk.mockkStatic
 import io.mockk.unmockkAll
+import kotlinx.serialization.decodeFromString
+import kotlinx.serialization.json.Json
+import org.churchpresenter.profiles.LocalSettingsDevMode
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.KeyboardShortcutSettings
 import org.churchpresenter.settings.ProjectionSettings
@@ -40,15 +41,14 @@ import javax.swing.JOptionPane
 import javax.swing.SwingUtilities
 import javax.swing.filechooser.FileNameExtensionFilter
 import kotlin.io.path.Path
+import kotlin.math.abs
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
-import kotlin.math.abs
 import kotlin.test.assertTrue
 import java.nio.file.Path as NioPath
-import org.churchpresenter.profiles.LocalSettingsDevMode
 
 /** Reads settings the way the app does, ignoring keys this build does not know. */
 private val lenientJson = Json { ignoreUnknownKeys = true }
@@ -128,14 +128,14 @@ class SystemSettingsTabTest {
             filters: List<FileNameExtensionFilter>,
             title: String,
             selectDirectory: Boolean,
-            multiple: Boolean
+            multiple: Boolean,
         ): List<NioPath>? = picked?.let { listOf(Path(it)) }
 
         override suspend fun saveImpl(
             location: NioPath,
             suggestedName: String,
             filters: List<FileNameExtensionFilter>,
-            title: String
+            title: String,
         ): NioPath? = picked?.let { Path(it) }
     }
 
@@ -238,8 +238,11 @@ class SystemSettingsTabTest {
         val settings = statefulSystemTab(AppSettings(tabLabelMargin = TabLabelMargin.SMALL))
         val names = listOf("Medium-small", "Normal", "Medium-large", "Large", "Small")
         val expected = listOf(
-            TabLabelMargin.SMALL_NORMAL, TabLabelMargin.NORMAL, TabLabelMargin.NORMAL_LARGE,
-            TabLabelMargin.LARGE, TabLabelMargin.SMALL,
+            TabLabelMargin.SMALL_NORMAL,
+            TabLabelMargin.NORMAL,
+            TabLabelMargin.NORMAL_LARGE,
+            TabLabelMargin.LARGE,
+            TabLabelMargin.SMALL,
         )
 
         onNode(hasText("Small") and hasClickAction()).assertExists()
@@ -343,7 +346,7 @@ class SystemSettingsTabTest {
     fun `launch at login stays off when autostart is not supported`() = runComposeUiTest {
         assertFalse(
             AutoStartManager.isSupported,
-            "a Gradle run has no jpackage launcher path, so autostart cannot be registered"
+            "a Gradle run has no jpackage launcher path, so autostart cannot be registered",
         )
         setContent {
             MaterialTheme {
@@ -403,8 +406,11 @@ class SystemSettingsTabTest {
     /** Asserts the browsed path landed in picker [index]'s own setting and nowhere else. */
     private fun assertOnlyPickerChanged(index: Int, picked: String, settings: AppSettings) {
         storagePaths(settings).forEachIndexed { i, path ->
-            if (i == index) assertEquals(picked, path, "picker $index must store the browsed path")
-            else assertEquals("", path, "picker $i must be left alone")
+            if (i == index) {
+                assertEquals(picked, path, "picker $index must store the browsed path")
+            } else {
+                assertEquals("", path, "picker $i must be left alone")
+            }
         }
     }
 
@@ -459,7 +465,10 @@ class SystemSettingsTabTest {
             MaterialTheme {
                 SystemSettingsTab(
                     settings = current,
-                    onSettingsChange = { transform -> changes++; current = transform(current) },
+                    onSettingsChange = { transform ->
+                        changes++
+                        current = transform(current)
+                    },
                 )
             }
         }
@@ -536,7 +545,7 @@ class SystemSettingsTabTest {
             MaterialTheme {
                 SystemSettingsTab(
                     settings = AppSettings(
-                        bibleSettings = AppSettings().bibleSettings.copy(storageDirectory = dir.path)
+                        bibleSettings = AppSettings().bibleSettings.copy(storageDirectory = dir.path),
                     ),
                 )
             }
@@ -559,7 +568,7 @@ class SystemSettingsTabTest {
             MaterialTheme {
                 SystemSettingsTab(
                     settings = AppSettings(
-                        bibleSettings = AppSettings().bibleSettings.copy(storageDirectory = dir.path)
+                        bibleSettings = AppSettings().bibleSettings.copy(storageDirectory = dir.path),
                     ),
                 )
             }
@@ -582,7 +591,7 @@ class SystemSettingsTabTest {
             MaterialTheme {
                 SystemSettingsTab(
                     settings = AppSettings(
-                        songSettings = AppSettings().songSettings.copy(storageDirectory = dir.path)
+                        songSettings = AppSettings().songSettings.copy(storageDirectory = dir.path),
                     ),
                 )
             }
@@ -605,7 +614,7 @@ class SystemSettingsTabTest {
             MaterialTheme {
                 SystemSettingsTab(
                     settings = AppSettings(
-                        songSettings = AppSettings().songSettings.copy(storageDirectory = dir.path)
+                        songSettings = AppSettings().songSettings.copy(storageDirectory = dir.path),
                     ),
                 )
             }
@@ -624,7 +633,7 @@ class SystemSettingsTabTest {
             MaterialTheme {
                 SystemSettingsTab(
                     settings = AppSettings(
-                        songSettings = AppSettings().songSettings.copy(storageDirectory = dir.path)
+                        songSettings = AppSettings().songSettings.copy(storageDirectory = dir.path),
                     ),
                 )
             }
@@ -649,7 +658,7 @@ class SystemSettingsTabTest {
             MaterialTheme {
                 SystemSettingsTab(
                     settings = AppSettings(
-                        songSettings = AppSettings().songSettings.copy(storageDirectory = dir.path)
+                        songSettings = AppSettings().songSettings.copy(storageDirectory = dir.path),
                     ),
                 )
             }
@@ -678,7 +687,7 @@ class SystemSettingsTabTest {
         // cannot succeed — the button must say so rather than claim it worked.
         assertEquals(
             "Could not send test event. Crash reporting is disabled or no DSN is configured.",
-            told.single()
+            told.single(),
         )
     }
 
@@ -704,7 +713,7 @@ class SystemSettingsTabTest {
             MaterialTheme {
                 SystemSettingsTab(
                     settings = AppSettings(
-                        songSettings = AppSettings().songSettings.copy(storageDirectory = dir.path)
+                        songSettings = AppSettings().songSettings.copy(storageDirectory = dir.path),
                     ),
                 )
             }
@@ -735,7 +744,7 @@ class SystemSettingsTabTest {
             MaterialTheme {
                 SystemSettingsTab(
                     settings = AppSettings(
-                        bibleSettings = AppSettings().bibleSettings.copy(storageDirectory = dir.path)
+                        bibleSettings = AppSettings().bibleSettings.copy(storageDirectory = dir.path),
                     ),
                 )
             }
@@ -744,7 +753,7 @@ class SystemSettingsTabTest {
         // The folder is scanned off the UI thread; the button appears once that scan is done.
         waitUntil(timeoutMillis = 5_000) { onAllNodesWithText("Download Bibles…").fetchSemanticsNodes().isNotEmpty() }
         onAllNodesWithText("Download Bibles…").onFirst().performScrollTo().assertExists(
-            "the Bible folder section is where someone with no Bibles goes, so the downloader lives there"
+            "the Bible folder section is where someone with no Bibles goes, so the downloader lives there",
         )
     }
 
@@ -773,7 +782,7 @@ class SystemSettingsTabTest {
             MaterialTheme {
                 SystemSettingsTab(
                     settings = AppSettings(
-                        songSettings = AppSettings().songSettings.copy(storageDirectory = dir.path)
+                        songSettings = AppSettings().songSettings.copy(storageDirectory = dir.path),
                     ),
                 )
             }
@@ -788,7 +797,7 @@ class SystemSettingsTabTest {
         assertEquals(
             listOf(mine.name),
             samples.listFiles()?.map { it.name },
-            "declining copies nothing into the existing folder"
+            "declining copies nothing into the existing folder",
         )
         assertTrue(told.isEmpty(), "and reports no copy that never happened")
     }
@@ -813,7 +822,7 @@ class SystemSettingsTabTest {
             MaterialTheme {
                 SystemSettingsTab(
                     settings = AppSettings(
-                        songSettings = AppSettings().songSettings.copy(storageDirectory = dir.path)
+                        songSettings = AppSettings().songSettings.copy(storageDirectory = dir.path),
                     ),
                 )
             }
@@ -875,7 +884,7 @@ class SystemSettingsTabTest {
         assertEquals(
             "keep",
             unrelated.readText(),
-            "confirming writes into the folder rather than clearing it — anything else in there survives"
+            "confirming writes into the folder rather than clearing it — anything else in there survives",
         )
     }
 
@@ -891,12 +900,12 @@ class SystemSettingsTabTest {
 
         assertTrue(
             "No songs found in file" in told.single(),
-            "a conversion that produced nothing says why instead of claiming success: ${told.single()}"
+            "a conversion that produced nothing says why instead of claiming success: ${told.single()}",
         )
         assertEquals(
             emptyList(),
             dir.listFiles { f -> f.isDirectory }?.map { it.name },
-            "and no songbook folder is left behind"
+            "and no songbook folder is left behind",
         )
     }
 
@@ -908,7 +917,7 @@ class SystemSettingsTabTest {
 
     @Test
     fun `Export Settings writes the settings to the chosen file as json`() = runComposeUiTest {
-        val target = File(tempDir(), "backup")   // no extension: the export must add one
+        val target = File(tempDir(), "backup") // no extension: the export must add one
         givenFolderChooserReturns(target.path)
         stubSwingDialogs()
         setContent {
@@ -924,7 +933,7 @@ class SystemSettingsTabTest {
         assertTrue(written.exists(), "the export lands on a .json file even when the chosen name had none")
         val json = written.readText()
         assertTrue("\n" in json, "the export is pretty-printed for humans")
-        lenientJson.decodeFromString<AppSettings>(json)   // throws if malformed
+        lenientJson.decodeFromString<AppSettings>(json) // throws if malformed
         assertEquals("Settings exported successfully.", told.single())
     }
 
@@ -1088,7 +1097,7 @@ class SystemSettingsTabTest {
         val dotCentre = Offset(bounds.left - 11.5f * pathText.layoutInfo.density.density, bounds.center.y)
 
         onRoot().performMouseInput { moveTo(dotCentre) }
-        mainClock.advanceTimeBy(1_000)   // TooltipArea holds the tooltip back for 500ms
+        mainClock.advanceTimeBy(1_000) // TooltipArea holds the tooltip back for 500ms
         waitForIdle()
     }
 
@@ -1097,7 +1106,7 @@ class SystemSettingsTabTest {
             MaterialTheme {
                 SystemSettingsTab(
                     settings = AppSettings(
-                        bibleSettings = AppSettings().bibleSettings.copy(storageDirectory = path)
+                        bibleSettings = AppSettings().bibleSettings.copy(storageDirectory = path),
                     ),
                 )
             }
@@ -1139,7 +1148,7 @@ class SystemSettingsTabTest {
         hoverStatusDotBeside(dir.path)
 
         onAllNodesWithText(
-            "Cannot write to this directory. Choose a different location or change permissions."
+            "Cannot write to this directory. Choose a different location or change permissions.",
         ).onFirst().assertExists("an amber dot names the permission problem")
     }
 
@@ -1171,7 +1180,7 @@ class SystemSettingsTabTest {
         hoverStatusDotBeside(dir.path)
 
         onAllNodesWithText(
-            "Cannot write to this directory. Choose a different location or change permissions."
+            "Cannot write to this directory. Choose a different location or change permissions.",
         ).onFirst().assertExists()
         onAllNodesWithText("No files detected").onFirst()
             .assertExists("and the section reports nothing found rather than failing")
@@ -1258,7 +1267,7 @@ class SystemSettingsTabTest {
             MaterialTheme {
                 SystemSettingsTab(
                     settings = AppSettings(
-                        songSettings = AppSettings().songSettings.copy(storageDirectory = dir.path)
+                        songSettings = AppSettings().songSettings.copy(storageDirectory = dir.path),
                     ),
                 )
             }

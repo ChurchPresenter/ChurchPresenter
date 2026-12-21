@@ -1,15 +1,8 @@
 package org.churchpresenter.canvas
 
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.strings.generated.resources.preview_merged_label
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import org.churchpresenter.sharedui.composables.initialPassClickable
-import org.churchpresenter.sharedui.composables.initialPassCombinedClickable
+import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -21,11 +14,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.ui.draw.clip
-import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.lazy.items
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.LockOpen
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -33,16 +29,20 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.LockOpen
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Warning
+import org.churchpresenter.core.models.scene.Scene
+import org.churchpresenter.core.models.scene.SceneSource
+import org.churchpresenter.core.models.scene.forArea
+import org.churchpresenter.core.models.scene.isLandscape
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_add
 import org.churchpresenter.icons.generated.resources.ic_arrow_down
 import org.churchpresenter.icons.generated.resources.ic_arrow_up
@@ -50,40 +50,40 @@ import org.churchpresenter.icons.generated.resources.ic_close
 import org.churchpresenter.icons.generated.resources.ic_copy
 import org.churchpresenter.icons.generated.resources.ic_delete
 import org.churchpresenter.icons.generated.resources.ic_edit
-import org.churchpresenter.strings.generated.resources.canvas_new_scene
-import org.churchpresenter.strings.generated.resources.canvas_scenes
-import org.churchpresenter.strings.generated.resources.canvas_sources
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.sharedui.utils.assignedDisplayBounds
-import org.churchpresenter.core.models.scene.SceneSource
-import org.churchpresenter.core.models.scene.forArea
-import org.churchpresenter.core.models.scene.isLandscape
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.strings.generated.resources.canvas_rename_confirm
-import org.churchpresenter.strings.generated.resources.canvas_rename_scene
-import org.churchpresenter.strings.generated.resources.tooltip_remove
-import org.churchpresenter.strings.generated.resources.canvas_size_screen
-import org.churchpresenter.strings.generated.resources.canvas_duplicate_scene
-import org.churchpresenter.strings.generated.resources.canvas_scene_copy_name
-import org.churchpresenter.strings.generated.resources.canvas_delete_source
-import org.churchpresenter.strings.generated.resources.canvas_source_move_forward
-import org.churchpresenter.strings.generated.resources.canvas_source_move_backward
-import org.churchpresenter.strings.generated.resources.canvas_toggle_visibility
-import org.churchpresenter.strings.generated.resources.canvas_toggle_lock
-import java.awt.Rectangle
-import org.churchpresenter.core.models.scene.Scene
 import org.churchpresenter.sharedui.composables.BibleListRowShape
 import org.churchpresenter.sharedui.composables.bibleListCard
 import org.churchpresenter.sharedui.composables.bibleRowColors
+import org.churchpresenter.sharedui.composables.initialPassClickable
+import org.churchpresenter.sharedui.composables.initialPassCombinedClickable
 import org.churchpresenter.sharedui.composables.rememberRowHover
 import org.churchpresenter.sharedui.composables.rowPad
-import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.sharedui.utils.assignedDisplayBounds
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.canvas_delete_source
+import org.churchpresenter.strings.generated.resources.canvas_duplicate_scene
+import org.churchpresenter.strings.generated.resources.canvas_new_scene
+import org.churchpresenter.strings.generated.resources.canvas_rename_confirm
+import org.churchpresenter.strings.generated.resources.canvas_rename_scene
+import org.churchpresenter.strings.generated.resources.canvas_scene_copy_name
+import org.churchpresenter.strings.generated.resources.canvas_scenes
+import org.churchpresenter.strings.generated.resources.canvas_size_screen
+import org.churchpresenter.strings.generated.resources.canvas_source_move_backward
+import org.churchpresenter.strings.generated.resources.canvas_source_move_forward
+import org.churchpresenter.strings.generated.resources.canvas_sources
+import org.churchpresenter.strings.generated.resources.canvas_toggle_lock
+import org.churchpresenter.strings.generated.resources.canvas_toggle_visibility
+import org.churchpresenter.strings.generated.resources.preview_merged_label
+import org.churchpresenter.strings.generated.resources.tooltip_remove
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import java.awt.Rectangle
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /* The Canvas tab's left panel: the scenes, and the selected scene's sources. */
 
@@ -95,13 +95,13 @@ internal fun CanvasTabScope.CanvasLeftPanel(sceneViewModel: SceneViewModel) {
             .fillMaxHeight()
             .padding(start = spacing04, top = spacing04, bottom = spacing04)
             .bibleListCard()
-            .padding(spacing08)
+            .padding(spacing08),
     ) {
         // Scene selector section
         Text(
             stringResource(Res.string.canvas_scenes),
             style = AppTheme.typography.subtitle,
-            color = AppTheme.colors.onSurface
+            color = AppTheme.colors.onSurface,
         )
         Spacer(Modifier.height(4.dp))
         CanvasSceneList(sceneViewModel, Modifier.weight(CANVAS_SCENE_LIST_WEIGHT).fillMaxWidth())
@@ -121,7 +121,7 @@ internal fun CanvasTabScope.CanvasLeftPanel(sceneViewModel: SceneViewModel) {
         Text(
             stringResource(Res.string.canvas_sources),
             style = AppTheme.typography.subtitle,
-            color = AppTheme.colors.onSurface
+            color = AppTheme.colors.onSurface,
         )
         Spacer(Modifier.height(4.dp))
 
@@ -161,18 +161,18 @@ private fun CanvasTabScope.CanvasSceneList(sceneViewModel: SceneViewModel, listM
     }
     val canvasOutputs =
         mergedOutputs + assignments.zip(assignmentBounds).mapIndexedNotNull { index, (assignment, bounds) ->
-        if (assignment.targetDisplay == Constants.KEY_TARGET_NONE || bounds.width <= 0 || bounds.height <= 0) {
-            null
-        } else {
-            CanvasOutputSize(
-                label = assignment.screenName.ifBlank {
-                    stringResource(Res.string.canvas_size_screen, index + 1)
-                },
-                width = bounds.width,
-                height = bounds.height,
-            )
+            if (assignment.targetDisplay == Constants.KEY_TARGET_NONE || bounds.width <= 0 || bounds.height <= 0) {
+                null
+            } else {
+                CanvasOutputSize(
+                    label = assignment.screenName.ifBlank {
+                        stringResource(Res.string.canvas_size_screen, index + 1)
+                    },
+                    width = bounds.width,
+                    height = bounds.height,
+                )
+            }
         }
-    }
 
     @OptIn(ExperimentalFoundationApi::class)
     LazyColumn(
@@ -214,7 +214,7 @@ private fun CanvasTabScope.SceneRow(
             .background(sceneColors.background)
             .hoverable(sceneHover)
             .padding(start = spacing10, end = spacing08, top = rowPad(spacing04), bottom = rowPad(spacing04)),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         if (isRenaming) {
             TextField(
@@ -244,8 +244,8 @@ private fun CanvasTabScope.SceneRow(
                         onDoubleClick = {
                             renamingSceneId = scene.id
                             renameText = scene.name
-                        }
-                    )
+                        },
+                    ),
             )
             if (isMismatched) {
                 Icon(
@@ -347,7 +347,7 @@ private fun CanvasTabScope.CanvasSourcePanel(
     // Source toolbar
     Row(
         horizontalArrangement = Arrangement.spacedBy(spacing02),
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth(),
     ) {
         AddSourceButton(sceneViewModel)
         SelectedSourceButtons(sceneViewModel)
@@ -374,7 +374,7 @@ private fun CanvasTabScope.SourceRow(
             .background(sourceColors.background)
             .hoverable(sourceHover)
             .padding(start = spacing04, end = spacing04, top = rowPad(spacing02), bottom = rowPad(spacing02)),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         SourceRowToggles(sceneViewModel, source)
 
@@ -383,7 +383,7 @@ private fun CanvasTabScope.SourceRow(
             style = AppTheme.typography.caption,
             color = AppTheme.colors.onSurface,
             modifier = Modifier.weight(1f).alpha(if (source.visible) 1f else CANVAS_HIDDEN_SOURCE_ALPHA)
-                .initialPassClickable { sceneViewModel.selectSource(source.id) }
+                .initialPassClickable { sceneViewModel.selectSource(source.id) },
         )
         // The canvas clips what it draws, so a layer past an edge is cut off or gone
         // with nothing else on screen saying it is still there.
@@ -399,7 +399,7 @@ private fun CanvasTabScope.SourceRow(
                     Icons.Filled.Warning,
                     contentDescription = placementText,
                     modifier = Modifier.size(14.dp),
-                    tint = AppTheme.colors.error
+                    tint = AppTheme.colors.error,
                 )
             }
         }

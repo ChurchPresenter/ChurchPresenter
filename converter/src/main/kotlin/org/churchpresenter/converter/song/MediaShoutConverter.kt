@@ -1,6 +1,5 @@
 package org.churchpresenter.converter.song
 
-import org.churchpresenter.converter.library.RtfText
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -8,6 +7,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.intOrNull
+import org.churchpresenter.converter.library.RtfText
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -52,7 +52,10 @@ object MediaShoutConverter {
     private const val CUE_TYPE_LYRIC = 1
     private const val TEXT_ITEM = "VisualItem+Text"
 
-    private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+        isLenient = true
+    }
 
     fun isScript(file: File): Boolean {
         if (!file.isFile || file.length() < HEADER_SIZE) return false

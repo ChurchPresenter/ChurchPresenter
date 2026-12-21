@@ -1,8 +1,8 @@
 package org.churchpresenter.settings
 
+import kotlinx.serialization.Serializable
 import kotlin.math.floor
 import kotlin.math.roundToInt
-import kotlinx.serialization.Serializable
 
 /** The whole of a row's height, or of a row's width — every share below is a percentage of it. */
 const val STAGE_ZONE_FULL_PERCENT = 100f
@@ -28,7 +28,7 @@ const val STAGE_ZONE_MIN_HEIGHT_PERCENT = 15f
 @Serializable
 data class StageMonitorZoneSizes(
     val rowHeights: List<Float> = emptyList(),
-    val rowCellWidths: List<List<Float>> = emptyList()
+    val rowCellWidths: List<List<Float>> = emptyList(),
 ) {
     /** True when this sizing describes [layout]'s actual grid — same rows, same cells in each. */
     fun fits(layout: StageMonitorLayout): Boolean =
@@ -40,13 +40,13 @@ data class StageMonitorZoneSizes(
         /** [layout]'s own weights, expressed as percentages. */
         fun of(layout: StageMonitorLayout): StageMonitorZoneSizes = StageMonitorZoneSizes(
             rowHeights = layout.rows.map { it.weight }.asPercentages(),
-            rowCellWidths = layout.rows.map { r -> r.cells.map { it.weight }.asPercentages() }
+            rowCellWidths = layout.rows.map { r -> r.cells.map { it.weight }.asPercentages() },
         )
 
         /** Every row and every cell of [layout] given an equal share. */
         fun evenOver(layout: StageMonitorLayout): StageMonitorZoneSizes = StageMonitorZoneSizes(
             rowHeights = evenShares(layout.rows.size),
-            rowCellWidths = layout.rows.map { evenShares(it.cells.size) }
+            rowCellWidths = layout.rows.map { evenShares(it.cells.size) },
         )
     }
 }

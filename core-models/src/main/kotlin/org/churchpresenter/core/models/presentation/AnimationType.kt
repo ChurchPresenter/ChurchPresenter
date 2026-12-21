@@ -5,5 +5,5 @@ enum class AnimationType {
     FADE,
     SLIDE_LEFT,
     SLIDE_RIGHT,
-    NONE
+    NONE,
 }

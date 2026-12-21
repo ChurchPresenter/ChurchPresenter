@@ -2,8 +2,8 @@
 
 package org.churchpresenter.liveoutput.screenshot
 
-import java.time.LocalTime
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Canvas
@@ -12,8 +12,17 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.onAllNodesWithTag
-import org.churchpresenter.liveoutput.StageMonitorScreen
+import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import org.churchpresenter.core.models.bible.SelectedVerse
 import org.churchpresenter.core.models.dictionary.StrongsEntry
+import org.churchpresenter.core.models.qa.Question
+import org.churchpresenter.core.models.qa.QuestionStatus
+import org.churchpresenter.core.models.scene.Scene
+import org.churchpresenter.core.models.scene.SceneSource
+import org.churchpresenter.core.models.scene.SourceTransform
+import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.core.models.text.TextBackdrop
+import org.churchpresenter.liveoutput.StageMonitorScreen
 import org.churchpresenter.settings.DictionarySettings
 import org.churchpresenter.settings.MetronomePosition
 import org.churchpresenter.settings.QASettings
@@ -22,28 +31,19 @@ import org.churchpresenter.settings.StageMonitorLayout
 import org.churchpresenter.settings.StageMonitorSettings
 import org.churchpresenter.settings.StageMonitorStyleZone
 import org.churchpresenter.settings.StageMonitorZone
-import org.churchpresenter.core.models.text.TextBackdrop
 import org.churchpresenter.settings.StageMonitorZoneStyle
 import org.churchpresenter.settings.toZone
-import org.churchpresenter.core.models.songs.LyricSection
-import org.churchpresenter.core.models.qa.Question
-import org.churchpresenter.core.models.qa.QuestionStatus
-import org.churchpresenter.core.models.scene.Scene
-import org.churchpresenter.core.models.scene.SceneSource
-import org.churchpresenter.core.models.bible.SelectedVerse
-import org.churchpresenter.core.models.scene.SourceTransform
-import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.settings.utils.Constants
-import kotlin.test.Test
-import org.churchpresenter.settings.withZoneWidth
 import org.churchpresenter.settings.withZoneHeight
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import org.churchpresenter.settings.withZoneWidth
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
 import org.churchpresenter.sharedui.screenshot.RENDER_TIMEOUT_MS
 import org.churchpresenter.sharedui.screenshot.SCREENSHOT_ROOT
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
 import org.churchpresenter.sharedui.screenshot.captureTo
 import java.io.File
+import java.time.LocalTime
+import kotlin.test.Test
 
 /**
  * The stage monitor — the screen the worship leader and the speaker read from.
@@ -248,7 +248,7 @@ class StageMonitorScreenshotTest {
             zones = mapOf(
                 StageMonitorContentType.PRESENTATION to StageMonitorZone.A,
                 StageMonitorContentType.PRESENTATION_NOTES to StageMonitorZone.D,
-            )
+            ),
         ),
         presenting = Presenting.PRESENTATION,
         section = LyricSection(),
@@ -322,7 +322,7 @@ class StageMonitorScreenshotTest {
             zones = mapOf(
                 StageMonitorContentType.SONGS to StageMonitorZone.FULL_SCREEN,
                 StageMonitorContentType.NEXT to StageMonitorZone.NONE,
-            )
+            ),
         ),
         sections = SONG_SECTIONS,
     )
@@ -337,7 +337,7 @@ class StageMonitorScreenshotTest {
                 StageMonitorContentType.NEXT to StageMonitorZone.B,
                 StageMonitorContentType.ANNOUNCEMENT_TEXT to StageMonitorZone.C,
                 StageMonitorContentType.PRESENTATION_NOTES to StageMonitorZone.E,
-            )
+            ),
         ),
         announcementActive = true,
         announcementText = "Offering after the second song",
@@ -352,7 +352,7 @@ class StageMonitorScreenshotTest {
             zones = mapOf(
                 StageMonitorContentType.SONGS to StageMonitorZone.D,
                 StageMonitorContentType.NEXT to StageMonitorZone.A,
-            )
+            ),
         ),
         sections = SONG_SECTIONS,
     )
@@ -375,7 +375,7 @@ class StageMonitorScreenshotTest {
             zones = mapOf(
                 StageMonitorContentType.PICTURES to StageMonitorZone.E,
                 StageMonitorContentType.SONGS to StageMonitorZone.A,
-            )
+            ),
         ),
         presenting = Presenting.PICTURES,
         imagePath = photo().absolutePath,
@@ -428,7 +428,7 @@ class StageMonitorScreenshotTest {
             zones = mapOf(
                 StageMonitorContentType.SONGS to StageMonitorZone.NONE,
                 StageMonitorContentType.NEXT to StageMonitorZone.B,
-            )
+            ),
         ),
         sections = SONG_SECTIONS,
     )
@@ -498,7 +498,7 @@ class StageMonitorScreenshotTest {
             zones = mapOf(
                 StageMonitorContentType.PRESENTATION to StageMonitorZone.A,
                 StageMonitorContentType.PRESENTATION_NOTES to StageMonitorZone.D,
-            )
+            ),
         ),
         presenting = Presenting.PRESENTATION,
         section = LyricSection(),
@@ -551,7 +551,7 @@ class StageMonitorScreenshotTest {
                     fontSize = 28, color = "#8FB3F5", bgColor = "#10131A", italic = true,
                     verticalAlignment = Constants.MIDDLE, horizontalAlignment = Constants.CENTER,
                 ),
-            )
+            ),
         ),
         sections = SONG_SECTIONS,
     )
@@ -581,7 +581,7 @@ class StageMonitorScreenshotTest {
                     horizontalAlignment = Constants.LEFT,
                     backdrop = BORDER_BOX,
                 ),
-            )
+            ),
         ),
         sections = SONG_SECTIONS,
     )
@@ -599,7 +599,7 @@ class StageMonitorScreenshotTest {
                     fontType = "Courier New", fontSize = 32, color = "#8FB3F5", bgColor = "#000000",
                     verticalAlignment = Constants.MIDDLE, horizontalAlignment = Constants.CENTER,
                 ),
-            )
+            ),
         ),
         sections = SONG_SECTIONS,
     )
@@ -614,7 +614,7 @@ class StageMonitorScreenshotTest {
                     fontSize = 44, color = "#FFFFFF", bgColor = "#1B2A5B",
                     bold = true, italic = true, underline = true, shadow = true,
                 ),
-            )
+            ),
         ),
         sections = SONG_SECTIONS,
     )
@@ -633,7 +633,7 @@ class StageMonitorScreenshotTest {
                     fontSize = 40, color = "#FFFFFF", bgColor = "#000000",
                     verticalAlignment = Constants.TOP, horizontalAlignment = Constants.LEFT,
                 ),
-            )
+            ),
         ),
         sections = SONG_SECTIONS,
     )
@@ -697,7 +697,7 @@ class StageMonitorScreenshotTest {
                     color = "#FFFFFF",
                     bgColor = "#000000",
                 ),
-            )
+            ),
         ),
         sections = SONG_SECTIONS,
     )
@@ -1230,14 +1230,22 @@ class StageMonitorScreenshotTest {
         /** The same verse in two translations, primary first. */
         val TWO_TRANSLATIONS = listOf(
             SelectedVerse(
-                translationFileName = "kjv.spb", bibleAbbreviation = "KJV", bibleName = "KJV",
-                bookName = "John", chapter = 3, verseNumber = 16,
+                translationFileName = "kjv.spb",
+                bibleAbbreviation = "KJV",
+                bibleName = "KJV",
+                bookName = "John",
+                chapter = 3,
+                verseNumber = 16,
                 verseText = "For God so loved the world, that he gave his only begotten Son, that " +
                     "whosoever believeth in him should not perish, but have everlasting life.",
             ),
             SelectedVerse(
-                translationFileName = "rst.spb", bibleAbbreviation = "RST", bibleName = "RST",
-                bookName = "John", chapter = 3, verseNumber = 16,
+                translationFileName = "rst.spb",
+                bibleAbbreviation = "RST",
+                bibleName = "RST",
+                bookName = "John",
+                chapter = 3,
+                verseNumber = 16,
                 verseText = "Ибо так возлюбил Бог мир, что отдал Сына Своего Единородного, дабы " +
                     "всякий верующий в Него, не погиб, но имел жизнь вечную.",
             ),

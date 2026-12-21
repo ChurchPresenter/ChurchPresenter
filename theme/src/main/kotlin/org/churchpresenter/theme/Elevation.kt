@@ -2,34 +2,34 @@ package org.churchpresenter.theme
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.hoverable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.input.key.key
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.hoverable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsHoveredAsState
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
-import androidx.compose.ui.composed
-import androidx.compose.ui.input.key.key
 
 /**
  * The two-sided fill of a raised control: a vertical gradient from [top] to [bottom], the [ink]
@@ -193,8 +193,8 @@ fun Modifier.sunken(
                 listOf(lerp(fill, Color.Black, FILL_WELL_SHADE), fill)
             } else {
                 listOf(palette.wellTop, palette.wellBottom)
-            }
-        )
+            },
+        ),
     )
     .drawBehind {
         val depth = INNER_SHADOW_DEPTH.toPx()
@@ -290,7 +290,7 @@ fun Modifier.raised(
             }
         }
         .then(
-            if (palette.keyEdge.alpha > 0f) Modifier.border(HAIRLINE, palette.keyEdge, shape) else Modifier
+            if (palette.keyEdge.alpha > 0f) Modifier.border(HAIRLINE, palette.keyEdge, shape) else Modifier,
         )
         .then(if (ring.isSpecified) Modifier.border(RING_WIDTH, ring, shape) else Modifier)
 }
@@ -351,7 +351,7 @@ fun Modifier.hoverTint(shape: Shape): Modifier = composed {
                 Modifier.drawBehind { drawOutline(shape.createOutline(size, layoutDirection, this), tint) }
             } else {
                 Modifier
-            }
+            },
         )
 }
 

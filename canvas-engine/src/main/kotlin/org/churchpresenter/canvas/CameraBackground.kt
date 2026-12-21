@@ -43,10 +43,16 @@ fun CameraBackground(camera: CameraDeviceRef, modifier: Modifier = Modifier) {
     // releases a key that was never acquired and leaves the real capture running for ever.
     val source = remember(camera) { camera.asCameraSource() }
     val flows = remember(
-        camera.devicePath, camera.videoFormat, camera.videoConnection, camera.deckLinkIndex
+        camera.devicePath,
+        camera.videoFormat,
+        camera.videoConnection,
+        camera.deckLinkIndex,
     ) { SharedCameraFrameCache.acquire(source) }
     DisposableEffect(
-        camera.devicePath, camera.videoFormat, camera.videoConnection, camera.deckLinkIndex
+        camera.devicePath,
+        camera.videoFormat,
+        camera.videoConnection,
+        camera.deckLinkIndex,
     ) { onDispose { SharedCameraFrameCache.release(source) } }
 
     val frame by flows.frame.collectAsState()

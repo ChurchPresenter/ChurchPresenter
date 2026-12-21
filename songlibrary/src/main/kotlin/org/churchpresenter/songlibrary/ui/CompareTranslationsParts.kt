@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -25,8 +24,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.hosanna.composables.list.ListRow
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.SwitchLayout
+import org.churchpresenter.hosanna.composables.selection.Switch
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.songlibrary.SectionStatus
 import org.churchpresenter.songlibrary.generated.resources.Res
 import org.churchpresenter.songlibrary.generated.resources.cancel
@@ -44,14 +50,6 @@ import org.churchpresenter.songlibrary.generated.resources.compare_summary_probl
 import org.churchpresenter.songlibrary.generated.resources.done
 import org.churchpresenter.songlibrary.generated.resources.no_song_book
 import org.churchpresenter.songlibrary.generated.resources.save_changes
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.chip.FilterChip
-import org.churchpresenter.hosanna.composables.selection.Switch
-import org.churchpresenter.hosanna.composables.list.ListRow
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.model.SwitchLayout
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
@@ -60,6 +58,7 @@ import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
+import org.jetbrains.compose.resources.stringResource
 
 // The chrome around the comparison's cards: the header, the section rail, the footer, and the
 // small controls they are built from.
@@ -82,8 +81,10 @@ internal fun CompareHeader(
         Column(Modifier.weight(1f)) {
             Text(
                 song.title,
-                style = LibraryType.bodyStrong.copy(fontSize = AppTheme.typography.title.fontSize,
-                    fontWeight = FontWeight.Bold),
+                style = LibraryType.bodyStrong.copy(
+                    fontSize = AppTheme.typography.title.fontSize,
+                    fontWeight = FontWeight.Bold,
+                ),
                 color = scheme.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -160,8 +161,11 @@ internal fun SectionRail(rows: List<CompareRow>, onJump: (Int) -> Unit) {
                 color = scheme.onSurfaceVariant.copy(alpha = FAINT_TEXT_ALPHA),
             )
             Text(
-                if (problems == 0) stringResource(Res.string.compare_summary_ok)
-                else stringResource(Res.string.compare_summary_problems, problems, rows.size),
+                if (problems == 0) {
+                    stringResource(Res.string.compare_summary_ok)
+                } else {
+                    stringResource(Res.string.compare_summary_problems, problems, rows.size)
+                },
                 style = LibraryType.small,
                 color = if (problems == 0) AppTheme.colors.success else AppTheme.colors.warning,
                 modifier = Modifier.padding(top = spacing04),
@@ -210,8 +214,10 @@ internal fun ColumnHead(language: CompareLanguage, isReference: Boolean, modifie
         if (isReference) {
             Text(
                 stringResource(Res.string.compare_reference),
-                style = LibraryType.small.copy(fontSize = AppTheme.typography.overline.fontSize,
-                    fontWeight = FontWeight.Bold),
+                style = LibraryType.small.copy(
+                    fontSize = AppTheme.typography.overline.fontSize,
+                    fontWeight = FontWeight.Bold,
+                ),
                 color = scheme.onSurfaceVariant.copy(alpha = FAINT_TEXT_ALPHA),
                 maxLines = 1,
             )
@@ -243,7 +249,7 @@ private fun LanguageTag(language: CompareLanguage) {
     ) {
         Text(
             language.code,
-            style = LibraryType.columnHead.copy(fontSize = AppTheme.typography.overline.fontSize, letterSpacing = 0.sp),
+            style = LibraryType.columnHead.copy(fontSize = AppTheme.typography.overline.fontSize),
             color = language.accent,
         )
     }

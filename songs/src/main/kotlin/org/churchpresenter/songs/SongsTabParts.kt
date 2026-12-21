@@ -1,21 +1,16 @@
 package org.churchpresenter.songs
 
-import kotlinx.coroutines.launch
-import org.churchpresenter.settings.withPanelLanguageShown
-import org.churchpresenter.sharedui.models.Presenting
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import org.churchpresenter.settings.SongColumnId
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.Spacer
-import org.churchpresenter.hosanna.composables.surface.AlertDialog
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -24,51 +19,56 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
-import kotlinx.coroutines.flow.first
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.RectangleShape
-import org.churchpresenter.theme.keyboardFocusRing
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import org.churchpresenter.sharedui.composables.focusRescuePressHook
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.all_song_books
-import org.churchpresenter.strings.generated.resources.contains
-import org.churchpresenter.strings.generated.resources.song_folder_choose_title
-import org.churchpresenter.strings.generated.resources.song_save_failed
-import org.churchpresenter.strings.generated.resources.song_save_remote
-import org.churchpresenter.strings.generated.resources.exact_match
-import org.churchpresenter.strings.generated.resources.back_to_live
-import org.churchpresenter.strings.generated.resources.line_navigation_hint
-import org.churchpresenter.strings.generated.resources.new_song
-import org.churchpresenter.strings.generated.resources.delete_saved_string
-import org.churchpresenter.strings.generated.resources.confirm_delete
-import org.churchpresenter.strings.generated.resources.cancel
-import org.churchpresenter.strings.generated.resources.starts_with
-import org.churchpresenter.strings.generated.resources.title
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import org.churchpresenter.core.models.songs.MAX_SONG_TRANSLATIONS
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.core.models.songs.SongTuning
-import org.churchpresenter.sharedui.models.ShortcutAction
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.sharedui.utils.LocalShortcuts
-import org.churchpresenter.sharedui.utils.pairLabel
-import org.churchpresenter.sharedui.utils.UsageEvent
-import org.churchpresenter.sharedui.utils.UsageEvents
-import org.churchpresenter.settings.languageLabel
-import org.churchpresenter.settings.withLanguageName
-import org.churchpresenter.settings.moveSongLanguageAmong
-import org.churchpresenter.core.models.songs.MAX_SONG_TRANSLATIONS
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.composables.DragHandle
-import androidx.compose.foundation.layout.RowScope
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.SongColumnId
+import org.churchpresenter.settings.languageLabel
+import org.churchpresenter.settings.moveSongLanguageAmong
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.settings.withLanguageName
+import org.churchpresenter.settings.withPanelLanguageShown
+import org.churchpresenter.sharedui.composables.DragHandle
+import org.churchpresenter.sharedui.composables.focusRescuePressHook
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.models.ShortcutAction
+import org.churchpresenter.sharedui.utils.LocalShortcuts
+import org.churchpresenter.sharedui.utils.UsageEvent
+import org.churchpresenter.sharedui.utils.UsageEvents
+import org.churchpresenter.sharedui.utils.pairLabel
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.all_song_books
+import org.churchpresenter.strings.generated.resources.back_to_live
+import org.churchpresenter.strings.generated.resources.cancel
+import org.churchpresenter.strings.generated.resources.confirm_delete
+import org.churchpresenter.strings.generated.resources.contains
+import org.churchpresenter.strings.generated.resources.delete_saved_string
+import org.churchpresenter.strings.generated.resources.exact_match
+import org.churchpresenter.strings.generated.resources.line_navigation_hint
+import org.churchpresenter.strings.generated.resources.new_song
+import org.churchpresenter.strings.generated.resources.song_folder_choose_title
+import org.churchpresenter.strings.generated.resources.song_save_failed
+import org.churchpresenter.strings.generated.resources.song_save_remote
+import org.churchpresenter.strings.generated.resources.starts_with
+import org.churchpresenter.strings.generated.resources.title
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.keyboardFocusRing
+import org.jetbrains.compose.resources.stringResource
 
 /** The tab's effects: play counts, a storage-folder change, schedule selection, opening focus and remote lyrics. */
 @Composable
@@ -184,7 +184,7 @@ internal fun SongsTabController.SongsTabPanes(modifier: Modifier) {
             // The handler sits on the tab root, so it sees every key before the search field
             // does. While the caret is in that field the keys belong to the text — left/right
             // move it, and nothing here may swallow them. Same rule as BibleTab.
-            .onPreviewKeyEvent { keyEvent -> handleKey(keyEvent, shortcuts) }
+            .onPreviewKeyEvent { keyEvent -> handleKey(keyEvent, shortcuts) },
     ) {
         // Left panel — Search and song list (fills remaining space)
         SongListSide(this)
@@ -194,7 +194,7 @@ internal fun SongsTabController.SongsTabPanes(modifier: Modifier) {
             lyricsPanelPx = (lyricsPanelPx - delta)
                 .coerceIn(
                     with(density) { 150.dp.toPx() },
-                    with(density) { 800.dp.toPx() }
+                    with(density) { 800.dp.toPx() },
                 )
         }
 
@@ -229,12 +229,12 @@ private fun SongsTabController.SongListSide(row: RowScope) = with(row) {
     val filterTypeMap = mapOf(
         containsText to Constants.CONTAINS,
         startsWithText to Constants.STARTS_WITH,
-        exactMatchText to Constants.EXACT_MATCH
+        exactMatchText to Constants.EXACT_MATCH,
     )
     val filterTypeDisplayMap = mapOf(
         Constants.CONTAINS to containsText,
         Constants.STARTS_WITH to startsWithText,
-        Constants.EXACT_MATCH to exactMatchText
+        Constants.EXACT_MATCH to exactMatchText,
     )
 
     val actionCols = setOf(SongColumnId.FAVORITES, SongColumnId.ADD_TO_SCHEDULE)
@@ -272,35 +272,32 @@ private fun SongsTabController.SongListSide(row: RowScope) = with(row) {
         favoriteSongs = { viewModel.getFavoriteSongs() },
         playCountFor = { id -> playCounts?.getSongPlayCount(id) },
         searchMatchFor = viewModel::searchMatchFor,
-        onSearchQueryChange = { libraryJustLoaded = false; searchFor(it) },
+        onSearchQueryChange = {
+            libraryJustLoaded = false
+            searchFor(it)
+        },
         onSearchFocusChanged = { searchFieldFocused = it },
         onFilterTypeChange = { viewModel.updateFilterType(it) },
         onSongbookChange = { pickSongbook(it) },
         onSortChange = { viewModel.updateSort(it) },
-        onSelectSong = { libraryJustLoaded = false; viewModel.selectSong(it) },
+        onSelectSong = {
+            libraryJustLoaded = false
+            viewModel.selectSong(it)
+        },
         onSelectSongByDetails = { number, title, songbook, songId ->
             viewModel.selectSongByDetails(number, title, songbook, songId)
         },
-        onSelectSection = { libraryJustLoaded = false; viewModel.selectSection(it) },
-        onToggleFavorite = { songId ->
-            viewModel.toggleFavorite(songId)
-            onSettingsChange { s -> s.copy(songFavorites = viewModel.favorites.value.toList()) }
+        onSelectSection = {
+            libraryJustLoaded = false
+            viewModel.selectSection(it)
         },
-        onClearFavorites = {
-            viewModel.clearFavorites()
-            onSettingsChange { s -> s.copy(songFavorites = emptyList()) }
-        },
+        onToggleFavorite = ::toggleFavorite,
+        onClearFavorites = ::clearFavorites,
         onReloadSongs = { viewModel.loadSongs() },
         onSaveColumnWidths = ::saveColWidths,
         onSaveColumnOrder = { onSettingsChange { s -> s.copy(songColOrder = columns.order) } },
-        onSaveHiddenColumns = {
-            onSettingsChange { s -> s.copy(songColOrder = columns.order, songHiddenCols = columns.hidden) }
-        },
-        onSaveFavPanelHeight = {
-            onSettingsChange { s ->
-                s.copy(songFavoritesPanelHeightDp = with(density) { favPanelHeightPx.toDp().value.toInt() })
-            }
-        },
+        onSaveHiddenColumns = ::saveHiddenColumns,
+        onSaveFavPanelHeight = ::saveFavPanelHeight,
         onFavoritesExpandedChange = { favoritesExpanded = it },
         onFavPanelHeightChange = { favPanelHeightPx = it },
         onAddToSchedule = onAddToSchedule,
@@ -409,21 +406,21 @@ internal fun SongsTabController.SongEditorDialogs() {
                 dialogs.editing?.let { oldSong ->
                     val wasLive = isPresenting && live.songId == oldSong.songId
                     save.run { folder ->
-                    viewModel.editInBackground({ updateSong(oldSong, updatedSong, folder) }) { success ->
-                        if (success) {
-                            UsageEvents.record(UsageEvent.SONG_EDITED)
-                            onSettingsChange { s -> s.withTuning(updatedSong.songId, tuning) }
-                            dialogs.closeEditor()
-                            dialogs.closeEditor()
-                            if (wasLive) sendEditedSongToPresenter(updatedSong, tuning)
-                        } else {
-                            save.failed()
+                        viewModel.editInBackground({ updateSong(oldSong, updatedSong, folder) }) { success ->
+                            if (success) {
+                                UsageEvents.record(UsageEvent.SONG_EDITED)
+                                onSettingsChange { s -> s.withTuning(updatedSong.songId, tuning) }
+                                dialogs.closeEditor()
+                                dialogs.closeEditor()
+                                if (wasLive) sendEditedSongToPresenter(updatedSong, tuning)
+                            } else {
+                                save.failed()
+                            }
                         }
-                    }
                     }
                 }
             },
-        )
+        ),
     )
 
     // New Song Dialog -- in the song book the last new song went into, while that book is still
@@ -437,7 +434,7 @@ internal fun SongsTabController.SongEditorDialogs() {
             title = "",
             songbook = lastSongbook.takeIf { it in songbooks }.orEmpty(),
             lyrics = templateLyrics,
-            secondaryLyrics = templateLyrics
+            secondaryLyrics = templateLyrics,
         )
     }
     songEditor(
@@ -456,20 +453,27 @@ internal fun SongsTabController.SongEditorDialogs() {
             onDismiss = { dialogs.closeNew() },
             onSave = { newSong, tuning ->
                 save.run { folder ->
-                viewModel.editInBackground({ createSong(newSong, folder) }) { success ->
-                    if (success) {
-                        onSettingsChange { s ->
-                            val remembered = s.copy(newSongSongbook = newSong.songbook)
-                            if (tuning != SongTuning()) remembered.withTuning(newSong.songId, tuning) else remembered
+                    viewModel.editInBackground({ createSong(newSong, folder) }) { success ->
+                        if (success) {
+                            onSettingsChange { s ->
+                                val remembered = s.copy(newSongSongbook = newSong.songbook)
+                                if (tuning != SongTuning()) {
+                                    remembered.withTuning(
+                                        newSong.songId,
+                                        tuning,
+                                    )
+                                } else {
+                                    remembered
+                                }
+                            }
+                            dialogs.closeNew()
+                        } else {
+                            save.failed()
                         }
-                        dialogs.closeNew()
-                    } else {
-                        save.failed()
                     }
                 }
-                }
             },
-        )
+        ),
     )
 }
 
@@ -481,7 +485,10 @@ internal fun SongsTabController.DeleteSongDialog() {
         val s = dialogs.deleting
         if (s != null) {
             AlertDialog(
-                onDismissRequest = { dialogs.closeDelete(); dialogs.closeDelete() },
+                onDismissRequest = {
+                    dialogs.closeDelete()
+                    dialogs.closeDelete()
+                },
                 title = { Text(stringResource(Res.string.confirm_delete)) },
                 text = {
                     Column {
@@ -491,7 +498,7 @@ internal fun SongsTabController.DeleteSongDialog() {
                             Text(
                                 s.sourceFile,
                                 style = AppTheme.typography.caption,
-                                color = AppTheme.colors.onSurfaceVariant
+                                color = AppTheme.colors.onSurfaceVariant,
                             )
                         }
                     }
@@ -510,10 +517,13 @@ internal fun SongsTabController.DeleteSongDialog() {
                 dismissButton = {
                     StandardButton(
                         text = stringResource(Res.string.cancel),
-                        onClick = { dialogs.closeDelete(); dialogs.closeDelete() },
+                        onClick = {
+                            dialogs.closeDelete()
+                            dialogs.closeDelete()
+                        },
                         hierarchy = ButtonHierarchy.Tertiary,
                     )
-                }
+                },
             )
         }
     }

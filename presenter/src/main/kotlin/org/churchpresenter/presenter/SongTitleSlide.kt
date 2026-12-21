@@ -2,8 +2,8 @@ package org.churchpresenter.presenter
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.wrapContentHeight
@@ -18,24 +18,24 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.core.models.songs.shownNumber
+import org.churchpresenter.core.models.text.TextOutline
+import org.churchpresenter.settings.SongSettings
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.composables.rememberTextBackdropPainter
 import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
 import org.churchpresenter.sharedui.utils.combinedTextDecoration
 import org.churchpresenter.sharedui.utils.spacingEm
 import org.churchpresenter.sharedui.utils.styledDisplayText
-import org.churchpresenter.core.models.songs.LyricSection
-import org.churchpresenter.core.models.text.TextOutline
-import org.churchpresenter.settings.SongSettings
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.core.models.songs.shownNumber
 
 /** In the presenter's 1920x1080 reference space: between the heading and the credits, and between credits. */
 private const val HEADING_GAP_PX = 22
@@ -170,9 +170,13 @@ internal fun SongTitleSlideContent(
     // app read as plain text and the number belongs in what they read.
     // A boxed line is drawn in its box by the presenter's box layer, and leaves the slide here.
     val unboxed = allLines.filterNot { settings.titleSlideBox(it.element, target.isLowerThird, it.language).enabled }
-    val lines = if (!cornered) unboxed else unboxed
-        .filterNot { it.element == SongStyleElement.TITLE_SLIDE_NUMBER }
-        .map { it.copy(number = null) }
+    val lines = if (!cornered) {
+        unboxed
+    } else {
+        unboxed
+            .filterNot { it.element == SongStyleElement.TITLE_SLIDE_NUMBER }
+            .map { it.copy(number = null) }
+    }
     val fallbackTitleFont =
         if (target.isLowerThird) settings.titleLowerThirdFontType else settings.titleFontType
     // Fills the box it is given -- the whole slide, or the band -- so the vertical alignment the
@@ -298,21 +302,25 @@ private fun TitleSlideText(
             val numberSpan = spanStyleOf(numberStyle, numberStyle.fontType.ifBlank { fallbackFont }, isKey, scaleFactor)
                 .let { if (dropShadow) it.copy(shadow = null) else it }
             withStyle(outlineColor?.let { numberSpan.copy(color = it) } ?: numberSpan) {
-                append(styledDisplayText(
-                    number,
-                    numberStyle.transform,
-                    spacingEm(numberStyle.letterSpacing, numberStyle.fontSize),
-                    spacingEm(numberStyle.wordSpacing, numberStyle.fontSize),
-                ))
+                append(
+                    styledDisplayText(
+                        number,
+                        numberStyle.transform,
+                        spacingEm(numberStyle.letterSpacing, numberStyle.fontSize),
+                        spacingEm(numberStyle.wordSpacing, numberStyle.fontSize),
+                    ),
+                )
             }
             append(NUMBER_GAP)
         }
-        append(styledDisplayText(
-            line.text,
-            style.transform,
-            spacingEm(style.letterSpacing, style.fontSize),
-            spacingEm(style.wordSpacing, style.fontSize),
-        ))
+        append(
+            styledDisplayText(
+                line.text,
+                style.transform,
+                spacingEm(style.letterSpacing, style.fontSize),
+                spacingEm(style.wordSpacing, style.fontSize),
+            ),
+        )
     }
     // The number's outline where it shares this line: the two elements are drawn as one paragraph,
     // and `drawStyle` is a property of the whole text rather than of a span, so they cannot be

@@ -45,5 +45,5 @@ data class AtemSettings(
      *  Separate from [defaultStillSlot] so a background upload never overwrites the lower-third still. */
     val backgroundSlot1: Int = 1,
     /** Still-store slot for the second background image upload button (0-based; shown 1-based). */
-    val backgroundSlot2: Int = 2
+    val backgroundSlot2: Int = 2,
 )

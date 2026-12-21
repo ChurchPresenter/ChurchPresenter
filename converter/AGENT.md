@@ -11,7 +11,7 @@ Tools menu opens. It is not released on its own; `./gradlew :converter:run` star
 development.
 
 A real Gradle module of this build: `include(":converter")` in `settings.gradle.kts`, and
-`:composeApp` takes it as `implementation(projects.converter)`. Not a submodule, not a mounted
+`:composeApp` takes it as `implementation(project(":converter"))`. Not a submodule, not a mounted
 source directory.
 
 ## What `:composeApp` uses from it
@@ -20,7 +20,7 @@ Only these symbols — keep them public, and treat a signature change here as an
 
 | Symbol | Used by |
 |---|---|
-| `ui.App` (as `ConverterApp`), `ui.Strings`, `ui.ConverterTab` | `dialogs/AboutDialog.kt`, `main.kt` — the Help-menu window |
+| `ui.App` (as `ConverterApp`), `ui.Strings`, `ui.ConverterTab` | `dialogs/AboutDialog.kt`, `Main.kt` — the Help-menu window |
 | `ui.SongSources`, `ui.BIBLE_CONVERSION` | `utils/UsageEventMappings.kt` — naming a conversion in usage events |
 
 The Bible converters (`XmlToSpbConverter`, `UsfxToSpbConverter`, the catalogue

@@ -414,8 +414,14 @@ class ActionRunnerTest {
         val host = recorder()
         ActionRunner(host, this).run(
             listOf(
-                Action.IfLive("LYRICS"), Action.NextItem, Action.IfLive("BIBLE"), Action.PreviousItem,
-                Action.IfLive("LYRICS", live = false), Action.PreviousItem, Action.IfLive("BOOM"), Action.ClearAll,
+                Action.IfLive("LYRICS"),
+                Action.NextItem,
+                Action.IfLive("BIBLE"),
+                Action.PreviousItem,
+                Action.IfLive("LYRICS", live = false),
+                Action.PreviousItem,
+                Action.IfLive("BOOM"),
+                Action.ClearAll,
             ),
         )
         advanceUntilIdle()

@@ -3,7 +3,6 @@ package org.churchpresenter.presentationengine
 import org.churchpresenter.presentationengine.Fixtures.ProtoWriter
 import org.churchpresenter.presentationengine.keynote.KeynoteDeckParser
 import org.churchpresenter.presentationengine.keynote.KnDrawable
-import org.churchpresenter.presentationengine.keynote.KnFields as F
 import java.awt.Color
 import java.awt.geom.PathIterator
 import java.io.File
@@ -15,6 +14,7 @@ import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import org.churchpresenter.presentationengine.keynote.KnFields as F
 
 /**
  * The detail inside a Keynote shape: its outline, its grouping, and the character styling of its
@@ -41,13 +41,25 @@ class KeynoteShapeDetailTest {
     private fun reference(id: Long) = ProtoWriter().apply { varintField(F.REFERENCE_IDENTIFIER, id) }.toByteArray()
 
     private fun geometry(x: Float = 0f, y: Float = 0f, w: Float = 400f, h: Float = 200f): ByteArray {
-        val point = ProtoWriter().apply { floatField(F.POINT_X, x); floatField(F.POINT_Y, y) }.toByteArray()
-        val size = ProtoWriter().apply { floatField(F.SIZE_WIDTH, w); floatField(F.SIZE_HEIGHT, h) }.toByteArray()
-        return ProtoWriter().apply { bytesField(1, point); bytesField(2, size) }.toByteArray()
+        val point = ProtoWriter().apply {
+            floatField(F.POINT_X, x)
+            floatField(F.POINT_Y, y)
+        }.toByteArray()
+        val size = ProtoWriter().apply {
+            floatField(F.SIZE_WIDTH, w)
+            floatField(F.SIZE_HEIGHT, h)
+        }.toByteArray()
+        return ProtoWriter().apply {
+            bytesField(1, point)
+            bytesField(2, size)
+        }.toByteArray()
     }
 
     private fun point(x: Float, y: Float) =
-        ProtoWriter().apply { floatField(F.POINT_X, x); floatField(F.POINT_Y, y) }.toByteArray()
+        ProtoWriter().apply {
+            floatField(F.POINT_X, x)
+            floatField(F.POINT_Y, y)
+        }.toByteArray()
 
     private fun pathElement(type: Int, vararg points: ByteArray) = ProtoWriter().apply {
         varintField(F.PATH_ELEMENT_TYPE, type.toLong())
@@ -199,7 +211,7 @@ class KeynoteShapeDetailTest {
                         }.toByteArray(),
                     ),
                 ) + drawables + extra,
-            )
+            ),
         ),
         "the fixture scene did not parse",
     ).slides.single()
@@ -228,16 +240,17 @@ class KeynoteShapeDetailTest {
                     F.TYPE_TSD_SHAPE,
                     shape(
                         bezierPathSource(
-                            200f, 100f,
+                            200f,
+                            100f,
                             listOf(
                                 pathElement(1, point(0f, 0f)),
                                 pathElement(2, point(100f, 50f)),
                                 pathElement(2, point(200f, 100f)),
                             ),
-                        )
+                        ),
                     ),
-                )
-            )
+                ),
+            ),
         )
         val outline = assertNotNull(assertIs<KnDrawable.Shape>(slide.drawables.single().drawable).path)
         val points = segments(outline)
@@ -256,17 +269,18 @@ class KeynoteShapeDetailTest {
                     F.TYPE_TSD_SHAPE,
                     shape(
                         bezierPathSource(
-                            100f, 100f,
+                            100f,
+                            100f,
                             listOf(
                                 pathElement(1, point(0f, 0f)),
                                 pathElement(3, point(50f, 0f), point(100f, 50f)),
                                 pathElement(4, point(100f, 75f), point(50f, 100f), point(0f, 100f)),
                                 pathElement(5),
                             ),
-                        )
+                        ),
                     ),
-                )
-            )
+                ),
+            ),
         )
         val outline = assertNotNull(assertIs<KnDrawable.Shape>(slide.drawables.single().drawable).path)
         val kinds = segments(outline).map { it.first }
@@ -284,16 +298,17 @@ class KeynoteShapeDetailTest {
                     F.TYPE_TSD_SHAPE,
                     shape(
                         bezierPathSource(
-                            100f, 100f,
+                            100f,
+                            100f,
                             listOf(
                                 pathElement(1, point(0f, 0f)),
                                 pathElement(4, point(10f, 10f)),
                                 pathElement(2, point(100f, 100f)),
                             ),
-                        )
+                        ),
                     ),
-                )
-            )
+                ),
+            ),
         )
         val outline = assertNotNull(assertIs<KnDrawable.Shape>(slide.drawables.single().drawable).path)
         val kinds = segments(outline).map { it.first }
@@ -310,12 +325,13 @@ class KeynoteShapeDetailTest {
                     F.TYPE_TSD_SHAPE,
                     shape(
                         bezierPathSource(
-                            100f, 100f,
+                            100f,
+                            100f,
                             listOf(pathElement(1, point(0f, 0f)), pathElement(99, point(50f, 50f))),
-                        )
+                        ),
                     ),
-                )
-            )
+                ),
+            ),
         )
         // No outline means "draw the shape as its rectangle" — the documented degrade.
         assertNull(assertIs<KnDrawable.Shape>(slide.drawables.single().drawable).path)
@@ -330,12 +346,13 @@ class KeynoteShapeDetailTest {
                     F.TYPE_TSD_SHAPE,
                     shape(
                         bezierPathSource(
-                            0f, 0f,
+                            0f,
+                            0f,
                             listOf(pathElement(1, point(0f, 0f)), pathElement(2, point(1f, 1f))),
-                        )
+                        ),
                     ),
-                )
-            )
+                ),
+            ),
         )
         val outline = assertNotNull(assertIs<KnDrawable.Shape>(slide.drawables.single().drawable).path)
         assertTrue(

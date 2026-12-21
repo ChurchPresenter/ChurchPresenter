@@ -4,9 +4,9 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import org.churchpresenter.core.models.dictionary.StrongsEntry
 import org.churchpresenter.dictionary.data.DictionaryFiles
 import org.churchpresenter.dictionary.data.InterlinearRepository
-import org.churchpresenter.core.models.dictionary.StrongsEntry
 
 private const val MAX_SEARCH_RESULTS = 500
 private const val MAX_OCCURRENCE_RESULTS = 200
@@ -61,7 +61,10 @@ data class DictionaryVersesResponse(
  * test builds its own over a fixture.
  */
 class StrongsDictionaryRepository(private val files: DictionaryFiles = DictionaryFiles.Bundled) {
-    private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+        isLenient = true
+    }
     private val mutex = Mutex()
     private val cache = mutableMapOf<String, List<StrongsEntry>>()
 
@@ -145,22 +148,24 @@ class StrongsDictionaryRepository(private val files: DictionaryFiles = Dictionar
         val byRef = if (book != null) {
             val valid = interlinear.getStrongsForBookChapter(book, chapter, verse)
             byLang.filter { it.number in valid }
-        } else byLang
+        } else {
+            byLang
+        }
         val q = query.trim().lowercase()
         val matched = if (q.isEmpty()) {
             byRef
         } else {
             byRef.filter { e ->
                 e.number.lowercase() == q ||
-                e.number.lowercase().contains(q) ||
-                e.word.lowercase().contains(q) ||
-                e.transliteration.lowercase().contains(q) ||
-                e.definition.lowercase().contains(q) ||
-                e.kjvUsage.lowercase().contains(q)
+                    e.number.lowercase().contains(q) ||
+                    e.word.lowercase().contains(q) ||
+                    e.transliteration.lowercase().contains(q) ||
+                    e.definition.lowercase().contains(q) ||
+                    e.kjvUsage.lowercase().contains(q)
             }.sortedWith(
                 // Exact number / word matches first, then by Strong's number order.
                 compareByDescending<StrongsEntry> { it.number.lowercase() == q || it.word.lowercase() == q }
-                    .thenBy { it.numericValue }
+                    .thenBy { it.numericValue },
             )
         }
         return matched.take(limit.coerceIn(1, MAX_SEARCH_RESULTS)).map { it.toDto() }

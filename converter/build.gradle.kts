@@ -11,17 +11,17 @@ extra["coverageExcludes"] = listOf("**/ComposableSingletons*")
 dependencies {
     // The .spb converters and Bible catalogues this window offers — extracted so the app can
     // use them without depending on this Compose application module.
-    implementation(projects.bibleFormats)
-    implementation(projects.theme)
-    implementation(projects.sharedUi)
-    implementation(projects.composables)
+    implementation(project(":bible-formats"))
+    implementation(project(":theme"))
+    implementation(project(":shared-ui"))
+    implementation(project(":composables"))
     // The chord grammar songs are written in, shared with the app rather than repeated here.
-    implementation(projects.songChords)
+    implementation(project(":song-chords"))
     // The song-file decode (UTF-8, else Windows-1251), shared with the app's song library.
-    implementation(projects.coreModels)
+    implementation(project(":core-models"))
     // Keynote text, for the Documents source. The IWA reader that answers it lives there already;
     // this module takes it rather than parsing the format a second time.
-    implementation(projects.presentationEngine)
+    implementation(project(":presentation-engine"))
     implementation(compose.desktop.currentOs)
     implementation(libs.compose.material3)
     implementation(libs.compose.material.icons.extended)

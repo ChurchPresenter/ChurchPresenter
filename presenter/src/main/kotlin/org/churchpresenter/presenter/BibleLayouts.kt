@@ -1,16 +1,16 @@
 package org.churchpresenter.presenter
 
-import androidx.compose.ui.unit.TextUnit
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.VerticalDivider
@@ -21,20 +21,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.churchpresenter.sharedui.composables.OutlinedText
-import org.churchpresenter.sharedui.composables.backdropRoom
-import org.churchpresenter.settings.BibleTranslationSettings
 import org.churchpresenter.core.models.bible.SelectedVerse
+import org.churchpresenter.settings.BibleTranslationSettings
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.settings.utils.bilingualColumns
-import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
-import androidx.compose.foundation.layout.BoxWithConstraintsScope
+import org.churchpresenter.sharedui.composables.OutlinedText
+import org.churchpresenter.sharedui.composables.backdropRoom
 import org.churchpresenter.sharedui.presenter.PresentedBlock
 import org.churchpresenter.sharedui.presenter.reportsBlock
+import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
 
 /*
  * The ways one output lays out its verses: the full-screen stack, the lower third's grid of three
@@ -136,7 +136,14 @@ internal fun BoxWithConstraintsScope.BibleFullScreenStack(
         // measurement and returns 1f when it fits, so gating here measured every
         // translation twice over.
         val fitScale = rememberFitScale(
-            visible, bs, isLowerThird, scaleFactor, density, textMeasurer, constraints.maxWidth, constraints.maxHeight,
+            visible,
+            bs,
+            isLowerThird,
+            scaleFactor,
+            density,
+            textMeasurer,
+            constraints.maxWidth,
+            constraints.maxHeight,
         ) { scale -> everyBlockFits(scale) }
         val dividerColor = if (isKey) Color.White else Color.White.copy(alpha = BIBLE_DIVIDER_ALPHA)
         // Half the spacing either side of the divider, so the rule sits on the centre line of
@@ -256,8 +263,14 @@ internal fun BoxWithConstraintsScope.BibleLowerThirdGrid(slide: BibleSlide) {
             }
         }
         val fitScale = rememberFitScale(
-            lowerThirdMultiVisible, bs, isLowerThird, scaleFactor, density, textMeasurer,
-            constraints.maxWidth, constraints.maxHeight,
+            lowerThirdMultiVisible,
+            bs,
+            isLowerThird,
+            scaleFactor,
+            density,
+            textMeasurer,
+            constraints.maxWidth,
+            constraints.maxHeight,
         ) { scale -> everyBlockFits(scale) }
         val gap = with(density) { gapPx(fitScale).toDp() }
         Column(modifier = Modifier.fillMaxWidth().wrapContentHeight()) {
@@ -483,7 +496,9 @@ private fun BibleSlide.bandSplitFit(constraints: Constraints, sec: SelectedVerse
             halfFits(pRefH, pH, pRefBoxed, pTextBoxed) &&
                 halfFits(sRefH, sH, sRefBoxed, sTextBoxed)
         }
-    } else 1f
+    } else {
+        1f
+    }
     return BandFit(pTextBoxed, pRefBoxed, sTextBoxed, sRefBoxed, matchedScale)
 }
 
@@ -621,7 +636,9 @@ private fun BibleSlide.bandStackFit(constraints: Constraints): BandFit {
                 ),
                 constraints = widthConstraint,
             ).size.height
-        } else 0
+        } else {
+            0
+        }
         val sH = if (showSecondary) {
             textMeasurer.measure(
                 sText(secondary?.verseText.orEmpty(), secondary?.italicSpans.orEmpty()),
@@ -631,7 +648,9 @@ private fun BibleSlide.bandStackFit(constraints: Constraints): BandFit {
                 ),
                 constraints = widthConstraint,
             ).size.height
-        } else 0
+        } else {
+            0
+        }
         columnFits(pRefH, pH, sRefH, sH)
     }
     return BandFit(colPTextBoxed, colPRefBoxed, colSTextBoxed, colSRefBoxed, fitScale)
@@ -651,7 +670,7 @@ private class BandFit(
 private fun BibleSlide.BandSplitRow(pRef: BandElement, pVerse: BandElement, sRef: BandElement, sVerse: BandElement) {
     Row(
         modifier = Modifier.fillMaxSize(),
-        horizontalArrangement = Arrangement.spacedBy(16.dp)
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         // Left half: primary bible
         BibleBandHalf(
@@ -659,7 +678,7 @@ private fun BibleSlide.BandSplitRow(pRef: BandElement, pVerse: BandElement, sRef
                 listOf(pRef, pVerse)
             } else {
                 listOf(pVerse, pRef)
-            }
+            },
         )
         // Right half: secondary bible
         BibleBandHalf(
@@ -667,7 +686,7 @@ private fun BibleSlide.BandSplitRow(pRef: BandElement, pVerse: BandElement, sRef
                 listOf(sRef, sVerse)
             } else {
                 listOf(sVerse, sRef)
-            }
+            },
         )
     }
 }

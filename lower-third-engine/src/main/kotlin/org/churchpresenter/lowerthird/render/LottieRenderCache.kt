@@ -2,8 +2,8 @@ package org.churchpresenter.lowerthird.render
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -11,11 +11,11 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import org.churchpresenter.diagnostics.Log
-import org.churchpresenter.settings.AtemSettings
-import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.atem.AtemFrameEncoder
 import org.churchpresenter.atem.EncodedFrame
+import org.churchpresenter.diagnostics.CrashReporter
+import org.churchpresenter.diagnostics.Log
+import org.churchpresenter.settings.AtemSettings
 import java.io.BufferedOutputStream
 import java.io.Closeable
 import java.io.DataOutputStream
@@ -95,7 +95,7 @@ object LottieRenderCache : LottieRenderPolicy by LottieRenderSizes {
         val width: Int,
         val height: Int,
         val fps: Double = 0.0,
-        val frameCount: Int = 1
+        val frameCount: Int = 1,
     )
 
     // ── Preparation ────────────────────────────────────────────────────────────
@@ -202,7 +202,7 @@ object LottieRenderCache : LottieRenderPolicy by LottieRenderSizes {
         CrashReporter.reportWarning(
             "Failed to prepare lottie render cache for ${file.name}",
             throwable = e,
-            tags = mapOf("subsystem" to "lower_third")
+            tags = mapOf("subsystem" to "lower_third"),
         )
     }
 

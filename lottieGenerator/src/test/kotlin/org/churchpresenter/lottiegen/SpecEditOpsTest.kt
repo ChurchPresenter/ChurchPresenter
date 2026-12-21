@@ -7,8 +7,8 @@ import org.churchpresenter.lottiegen.editor.removeElement
 import org.churchpresenter.lottiegen.editor.replaceElement
 import org.churchpresenter.lottiegen.editor.uniqueElementId
 import org.churchpresenter.lottiegen.editor.withCommon
-import org.churchpresenter.lottiegen.spec.EllipseElement
 import org.churchpresenter.lottiegen.spec.ElementSpec
+import org.churchpresenter.lottiegen.spec.EllipseElement
 import org.churchpresenter.lottiegen.spec.Placement
 import org.churchpresenter.lottiegen.spec.RectElement
 import org.churchpresenter.lottiegen.spec.StyleSpec
@@ -30,7 +30,7 @@ import kotlin.test.assertTrue
 class SpecEditOpsTest {
 
     private fun spec(vararg ids: String) = StyleSpec(
-        elements = ids.map { RectElement(id = it, name = "Element $it") }
+        elements = ids.map { RectElement(id = it, name = "Element $it") },
     )
 
     // ── withCommon ────────────────────────────────────────────────────────────

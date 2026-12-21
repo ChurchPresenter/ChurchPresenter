@@ -37,7 +37,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.converter.library.DuplicateFinder
 import org.churchpresenter.converter.library.TextUtils
@@ -317,7 +316,7 @@ private fun DuplicateFinderState.DuplicateControlsPanel() {
     ) {
         Text(
             Strings.dupesTitle,
-            style = AppTheme.typography.title.copy(fontWeight = FontWeight.Bold)
+            style = AppTheme.typography.titleBold
         )
         Text(
             Strings.dupesDesc,
@@ -594,7 +593,7 @@ private fun DuplicateFinderState.DuplicateSanitizeSection() {
 private fun DuplicateFinderState.DuplicateFilters() {
     // Filters
     HorizontalDivider()
-    Text(Strings.filters, style = AppTheme.typography.captionStrong)
+    Text(Strings.filters, style = AppTheme.typography.captionSemiBold)
 
     val allCategories = listOf("Same song number", "Same title", "Similar lyrics")
     val categoryLabels = mapOf("Same song number" to Strings.catSameNumber, "Same title" to Strings.catSameTitle,

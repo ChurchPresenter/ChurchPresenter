@@ -1,6 +1,5 @@
 package org.churchpresenter.dialogs
 
-import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
@@ -17,8 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -26,32 +23,34 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.BibleEngineSettings
+import org.churchpresenter.settings.STTSettings
+import org.churchpresenter.sharedui.composables.LabeledCheckbox
+import org.churchpresenter.sharedui.utils.LocalMainWindowState
+import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_engine_detect
 import org.churchpresenter.strings.generated.resources.bible_engine_host
-import org.churchpresenter.strings.generated.resources.server_port
 import org.churchpresenter.strings.generated.resources.bible_engine_run_local
 import org.churchpresenter.strings.generated.resources.close
-import org.churchpresenter.strings.generated.resources.stt_help_dev_mode
-import org.churchpresenter.strings.generated.resources.stt_settings_dialog_title
-import org.churchpresenter.sharedui.utils.LocalMainWindowState
-import org.churchpresenter.theme.ProvideUiScale
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.BibleEngineSettings
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.composables.LabeledCheckbox
-import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
-import org.churchpresenter.settings.STTSettings
+import org.churchpresenter.strings.generated.resources.server_port
 import org.churchpresenter.strings.generated.resources.stt_connect_on_startup
 import org.churchpresenter.strings.generated.resources.stt_go_live_on_startup
 import org.churchpresenter.strings.generated.resources.stt_go_live_on_startup_hint
-import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.strings.generated.resources.stt_help_dev_mode
+import org.churchpresenter.strings.generated.resources.stt_settings_dialog_title
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
-import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.spacing24
 import org.churchpresenter.theme.spacing48
+import org.churchpresenter.theme.ProvideUiScale
+import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -115,29 +114,29 @@ internal fun STTSettingsDialogContent(
     val sttSettings = appSettings.sttSettings
     val engine = appSettings.bibleEngineSettings
 
-        Panel(
-            modifier = Modifier.fillMaxSize(),
-            color = AppTheme.colors.background
+    Panel(
+        modifier = Modifier.fillMaxSize(),
+        color = AppTheme.colors.background,
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(scrollState)
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(scrollState)
-                    .padding(spacing16),
-                verticalArrangement = Arrangement.spacedBy(spacing08)
-            ) {
-                SttStartupFields(sttSettings, onSettingsChange)
-                STTTabViewFields(sttSettings.tab, onSettingsChange)
-                BibleEngineFields(engine, onSettingsChange)
-                Spacer(Modifier.height(4.dp))
-                StandardButton(
-                    text = stringResource(Res.string.close),
-                    onClick = onDismiss,
-                    modifier = Modifier.align(Alignment.CenterHorizontally),
-                )
-            }
+            SttStartupFields(sttSettings, onSettingsChange)
+            STTTabViewFields(sttSettings.tab, onSettingsChange)
+            BibleEngineFields(engine, onSettingsChange)
+            Spacer(Modifier.height(4.dp))
+            StandardButton(
+                text = stringResource(Res.string.close),
+                onClick = onDismiss,
+                modifier = Modifier.align(Alignment.CenterHorizontally),
+            )
         }
     }
+}
 
 /** Captions on startup: connect when the app starts, and then put captions on air. */
 @Composable
@@ -183,7 +182,7 @@ private fun ColumnScope.BibleEngineFields(
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing04)
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         LabeledCheckbox(
             checked = engine.enabled,
@@ -228,7 +227,7 @@ private fun ColumnScope.BibleEngineFields(
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(spacing08),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             TextField(
                 value = engine.host,

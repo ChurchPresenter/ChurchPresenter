@@ -21,6 +21,7 @@ import androidx.compose.ui.window.DialogState
 import androidx.compose.ui.window.DialogWindowScope
 import androidx.compose.ui.window.WindowPosition
 import kotlinx.coroutines.flow.Flow
+import org.churchpresenter.diagnostics.UiActivity
 import java.awt.Dialog
 import java.awt.Window
 import java.awt.event.ComponentAdapter
@@ -28,7 +29,6 @@ import java.awt.event.ComponentEvent
 import java.awt.event.WindowAdapter
 import java.awt.event.WindowEvent
 import javax.swing.WindowConstants
-import org.churchpresenter.diagnostics.UiActivity
 
 /**
  * The window the app's dialogs and tool windows are owned by. Provided once where the main window's

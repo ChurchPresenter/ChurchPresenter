@@ -1,26 +1,13 @@
 package org.churchpresenter.schedule
 
-import org.churchpresenter.hosanna.composables.model.IconTone
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.hosanna.composables.button.FlatIconButton
-import androidx.compose.foundation.layout.size
-import org.churchpresenter.sharedui.guide.guideTarget
-import org.churchpresenter.sharedui.guide.GuideTargets
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.strings.generated.resources.add_label
-import org.churchpresenter.strings.generated.resources.menu_clear_schedule
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
-import androidx.compose.material.icons.filled.RestartAlt
 import androidx.compose.material.icons.filled.CloudDownload
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.material.icons.filled.RestartAlt
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,9 +16,15 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.text.font.FontWeight
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.hosanna.composables.button.FlatIconButton
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.model.IconTone
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_add
 import org.churchpresenter.icons.generated.resources.ic_delete
 import org.churchpresenter.icons.generated.resources.ic_folder
@@ -40,12 +33,20 @@ import org.churchpresenter.icons.generated.resources.ic_redo
 import org.churchpresenter.icons.generated.resources.ic_remove
 import org.churchpresenter.icons.generated.resources.ic_save
 import org.churchpresenter.icons.generated.resources.ic_undo
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
+import org.churchpresenter.sharedui.models.ShortcutAction
+import org.churchpresenter.sharedui.utils.LocalShortcuts
+import org.churchpresenter.sharedui.utils.label
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.add_label
+import org.churchpresenter.strings.generated.resources.menu_clear_schedule
 import org.churchpresenter.strings.generated.resources.open_calendar_manager
 import org.churchpresenter.strings.generated.resources.planning_center_import_title
 import org.churchpresenter.strings.generated.resources.schedule_density_compact
-import org.churchpresenter.strings.generated.resources.schedule_reset_progress
 import org.churchpresenter.strings.generated.resources.schedule_density_detailed
 import org.churchpresenter.strings.generated.resources.schedule_density_normal
+import org.churchpresenter.strings.generated.resources.schedule_reset_progress
 import org.churchpresenter.strings.generated.resources.tooltip_new_schedule
 import org.churchpresenter.strings.generated.resources.tooltip_open_schedule
 import org.churchpresenter.strings.generated.resources.tooltip_redo
@@ -55,16 +56,14 @@ import org.churchpresenter.strings.generated.resources.tooltip_schedule_zoom_in
 import org.churchpresenter.strings.generated.resources.tooltip_schedule_zoom_out
 import org.churchpresenter.strings.generated.resources.tooltip_undo
 import org.churchpresenter.strings.generated.resources.tooltip_undo_unbound
-import org.churchpresenter.sharedui.models.ShortcutAction
-import org.churchpresenter.sharedui.utils.LocalShortcuts
-import org.churchpresenter.sharedui.utils.label
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.sunken
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.theme.sunken
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 // The pills of the Schedule header's two rows -- each group of its toolbar, and the zoom pill --
 // drawn by ScheduleHeader in the order TOOLBAR_GROUPS gives them.
@@ -103,26 +102,24 @@ internal fun ScheduleZoomPill(
         }
         Box(
             modifier = Modifier.padding(horizontal = spacing04),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             // The three names are laid out invisibly so the pill keeps one width whichever is shown.
             listOf(compactName, normalName, detailedName).forEach { name ->
                 Text(
                     text = name,
-                    style = AppTheme.typography.captionSmall,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.captionSmallBold,
                     maxLines = 1,
                     softWrap = false,
-                    modifier = Modifier.alpha(0f).clearAndSetSemantics {}
+                    modifier = Modifier.alpha(0f).clearAndSetSemantics {},
                 )
             }
             Text(
                 text = densityName,
-                style = AppTheme.typography.captionSmall,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.captionSmallBold,
                 color = AppTheme.colors.onSurface,
                 maxLines = 1,
-                softWrap = false
+                softWrap = false,
             )
         }
         ZoomButton(
@@ -147,7 +144,9 @@ internal fun ScheduleFileButtons(
 ) {
     if (ScheduleToolbarButton.NEW.shownIn(hiddenButtons)) {
         ToolbarButton(
-            painterResource(IconRes.drawable.ic_add), stringResource(Res.string.tooltip_new_schedule), onNewSchedule,
+            painterResource(IconRes.drawable.ic_add),
+            stringResource(Res.string.tooltip_new_schedule),
+            onNewSchedule,
             size = size,
             modifier = Modifier.guideTarget(GuideTargets.SCHEDULE_NEW),
         )
@@ -163,7 +162,9 @@ internal fun ScheduleFileButtons(
     }
     if (ScheduleToolbarButton.SAVE.shownIn(hiddenButtons)) {
         ToolbarButton(
-            painterResource(IconRes.drawable.ic_save), stringResource(Res.string.tooltip_save_schedule), onSaveSchedule,
+            painterResource(IconRes.drawable.ic_save),
+            stringResource(Res.string.tooltip_save_schedule),
+            onSaveSchedule,
             size = size,
             modifier = Modifier.guideTarget(GuideTargets.SCHEDULE_SAVE),
         )
@@ -197,8 +198,11 @@ internal fun ScheduleHistoryButtons(
         if (ScheduleToolbarButton.UNDO.shownIn(hiddenButtons)) {
             ToolbarButton(
                 painter = painterResource(IconRes.drawable.ic_undo),
-                text = if (undoKeys.isEmpty()) stringResource(Res.string.tooltip_undo_unbound)
-                       else stringResource(Res.string.tooltip_undo, undoKeys),
+                text = if (undoKeys.isEmpty()) {
+                    stringResource(Res.string.tooltip_undo_unbound)
+                } else {
+                    stringResource(Res.string.tooltip_undo, undoKeys)
+                },
                 onClick = onUndo,
                 modifier = Modifier.testTag(ScheduleToolbarTags.UNDO),
                 enabled = canUndo,
@@ -208,8 +212,11 @@ internal fun ScheduleHistoryButtons(
         if (ScheduleToolbarButton.REDO.shownIn(hiddenButtons)) {
             ToolbarButton(
                 painter = painterResource(IconRes.drawable.ic_redo),
-                text = if (redoKeys.isEmpty()) stringResource(Res.string.tooltip_redo_unbound)
-                       else stringResource(Res.string.tooltip_redo, redoKeys),
+                text = if (redoKeys.isEmpty()) {
+                    stringResource(Res.string.tooltip_redo_unbound)
+                } else {
+                    stringResource(Res.string.tooltip_redo, redoKeys)
+                },
                 onClick = onRedo,
                 modifier = Modifier.testTag(ScheduleToolbarTags.REDO),
                 enabled = canRedo,
@@ -236,7 +243,9 @@ internal fun SchedulePlanningButtons(
 ) {
     if (ScheduleToolbarButton.ADD_LABEL.shownIn(hiddenButtons)) {
         ToolbarButton(
-            painterResource(IconRes.drawable.ic_label), stringResource(Res.string.add_label), onAddLabel,
+            painterResource(IconRes.drawable.ic_label),
+            stringResource(Res.string.add_label),
+            onAddLabel,
             size = size,
         )
     }

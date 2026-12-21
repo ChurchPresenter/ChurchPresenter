@@ -6,13 +6,13 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Matrix
-import org.churchpresenter.songchords.VoiceKey
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.IntSize
 import io.github.alexzhirkevich.compottie.internal.helpers.text.TextJustify
+import org.churchpresenter.songchords.VoiceKey
 import kotlin.math.roundToInt
 
 /*

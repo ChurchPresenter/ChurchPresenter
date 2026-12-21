@@ -4,9 +4,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import org.churchpresenter.bible.Bible
+import org.churchpresenter.core.models.dictionary.StrongsEntry
 import org.churchpresenter.dictionary.data.InterlinearRepository
 import org.churchpresenter.dictionary.data.InterlinearVerse
-import org.churchpresenter.core.models.dictionary.StrongsEntry
 
 /**
  * Everything [DictionaryViewModel] and its parts read and write. The parts are separate classes, but

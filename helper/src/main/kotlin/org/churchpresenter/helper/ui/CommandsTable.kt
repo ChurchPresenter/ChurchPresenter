@@ -1,6 +1,5 @@
 package org.churchpresenter.helper.ui
 
-import org.churchpresenter.hosanna.composables.interaction.rowClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.hoverable
@@ -11,8 +10,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -26,11 +23,13 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.helper.HelperText
 import org.churchpresenter.helper.suggest.HELPER_COMMANDS
 import org.churchpresenter.helper.suggest.HelperCommand
+import org.churchpresenter.hosanna.composables.interaction.rowClick
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.helper_commands_intro
 import org.churchpresenter.strings.generated.resources.helper_commands_wick_does
 import org.churchpresenter.strings.generated.resources.helper_commands_you_type
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
@@ -38,6 +37,7 @@ import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.DefaultAppShapes
+import org.jetbrains.compose.resources.stringResource
 
 private val TableShape = DefaultAppShapes.l
 private const val EXAMPLE_WEIGHT = 0.52f
@@ -66,8 +66,7 @@ internal fun CommandsTable(ask: Ask) {
             HorizontalDivider(color = colors.outlineVariant.copy(alpha = DIVIDER_ALPHA))
             Text(
                 stringResource(section.title),
-                style = AppTheme.typography.captionStrong,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.captionSemiBold,
                 color = colors.primary,
                 modifier = Modifier.padding(start = spacing12, end = spacing12, top = spacing10, bottom = spacing04),
             )
@@ -80,8 +79,7 @@ internal fun CommandsTable(ask: Ask) {
 private fun HeaderCell(text: String, modifier: Modifier) {
     Text(
         text,
-        style = AppTheme.typography.captionSmall,
-        fontWeight = FontWeight.SemiBold,
+        style = AppTheme.typography.captionSmallSemiBold,
         color = AppTheme.colors.onSurfaceVariant,
         modifier = modifier,
     )

@@ -65,14 +65,22 @@ class SongsViewModelSortingTest {
     }
 
     private fun song(
-        songbook: String, number: String, title: String,
-        author: String = "", composer: String = "", tune: String = "",
+        songbook: String,
+        number: String,
+        title: String,
+        author: String = "",
+        composer: String = "",
+        tune: String = "",
     ) {
         val target = File(File(dir, songbook), "$number - $title.song")
         SongFileParser().writeSongFile(
             SongItem(
-                number = number, title = title, songbook = songbook,
-                author = author, composer = composer, tune = tune,
+                number = number,
+                title = title,
+                songbook = songbook,
+                author = author,
+                composer = composer,
+                tune = tune,
                 lyrics = listOf("[Verse 1]", "a line"),
             ),
             target.absolutePath,

@@ -3,8 +3,8 @@ package org.churchpresenter.server
 import org.bouncycastle.asn1.DEROctetString
 import org.bouncycastle.asn1.x500.X500Name
 import org.bouncycastle.asn1.x509.BasicConstraints
-import org.bouncycastle.asn1.x509.Extension
 import org.bouncycastle.asn1.x509.ExtendedKeyUsage
+import org.bouncycastle.asn1.x509.Extension
 import org.bouncycastle.asn1.x509.GeneralName
 import org.bouncycastle.asn1.x509.GeneralNames
 import org.bouncycastle.asn1.x509.KeyPurposeId
@@ -20,10 +20,11 @@ import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.settings.utils.Constants
 import java.io.File
-import java.io.StringWriter
 import java.io.IOException
+import java.io.StringWriter
 import java.math.BigInteger
 import java.net.InetAddress
+import java.security.GeneralSecurityException
 import java.security.KeyPair
 import java.security.KeyPairGenerator
 import java.security.KeyStore
@@ -33,7 +34,6 @@ import java.security.SecureRandom
 import java.security.Security
 import java.security.cert.X509Certificate
 import java.security.spec.ECGenParameterSpec
-import java.security.GeneralSecurityException
 import java.time.Instant
 import java.time.temporal.ChronoUnit
 import java.util.Date
@@ -67,7 +67,7 @@ private val PASSWORD = Constants.SSL_KEYSTORE_PASSWORD.toCharArray()
 object SslCertificateManager {
 
     private val baseDir = File(System.getProperty("user.home"), ".churchpresenter").also { it.mkdirs() }
-    private val caKeystoreFile     = File(baseDir, "ca.jks")
+    private val caKeystoreFile = File(baseDir, "ca.jks")
     private val serverKeystoreFile = File(baseDir, "server.jks")
 
     /** DER-encoded CA certificate — served at GET /ca.crt for mobile installation. */
@@ -150,7 +150,7 @@ object SslCertificateManager {
         CrashReporter.reportWarning(
             "SSL: Existing CA keystore unreadable, regenerating",
             throwable = e,
-            tags = mapOf("subsystem" to "ssl")
+            tags = mapOf("subsystem" to "ssl"),
         )
         return null
     }
@@ -175,8 +175,8 @@ object SslCertificateManager {
         }
 
         val caKeyPair = generateEcKeyPair()
-        val now       = Instant.now()
-        val subject   = X500Name("CN=ChurchPresenter CA, O=ChurchPresenter, C=US")
+        val now = Instant.now()
+        val subject = X500Name("CN=ChurchPresenter CA, O=ChurchPresenter, C=US")
 
         val caCert = sign(
             JcaX509v3CertificateBuilder(
@@ -185,21 +185,24 @@ object SslCertificateManager {
                 Date.from(now),
                 Date.from(now.plus(3650, ChronoUnit.DAYS)),
                 subject,
-                caKeyPair.public
+                caKeyPair.public,
             ).apply {
-                addExtension(Extension.basicConstraints,      true, BasicConstraints(0))
-                addExtension(Extension.keyUsage,              true, KeyUsage(KeyUsage.keyCertSign or KeyUsage.cRLSign))
-                addExtension(Extension.subjectKeyIdentifier, false,
-                    JcaX509ExtensionUtils().createSubjectKeyIdentifier(caKeyPair.public))
+                addExtension(Extension.basicConstraints, true, BasicConstraints(0))
+                addExtension(Extension.keyUsage, true, KeyUsage(KeyUsage.keyCertSign or KeyUsage.cRLSign))
+                addExtension(
+                    Extension.subjectKeyIdentifier,
+                    false,
+                    JcaX509ExtensionUtils().createSubjectKeyIdentifier(caKeyPair.public),
+                )
             },
-            caKeyPair.private
+            caKeyPair.private,
         )
 
         val ks = newKeyStore()
         ks.setKeyEntry(CA_ALIAS, caKeyPair.private, PASSWORD, arrayOf(caCert))
         caKeystoreFile.outputStream().use { ks.store(it, PASSWORD) }
-        caCertFile.writeBytes(caCert.encoded)   // DER for GET /ca.crt
-        serverKeystoreFile.delete()             // old cert was signed by previous CA
+        caCertFile.writeBytes(caCert.encoded) // DER for GET /ca.crt
+        serverKeystoreFile.delete() // old cert was signed by previous CA
 
         return caKeyPair.private to caCert
     }
@@ -207,7 +210,9 @@ object SslCertificateManager {
     // ── Server cert generation ────────────────────────────────────────────────
 
     private fun getOrCreateServerKeyStore(
-        caKey: PrivateKey, caCert: X509Certificate, serverHost: String
+        caKey: PrivateKey,
+        caCert: X509Certificate,
+        serverHost: String,
     ): KeyStore {
         if (serverKeystoreFile.exists()) {
             reusableServerKeyStore(serverHost)?.let { return it }
@@ -217,42 +222,62 @@ object SslCertificateManager {
     }
 
     private fun generateServerKeyStore(
-        caKey: PrivateKey, caCert: X509Certificate, serverHost: String
+        caKey: PrivateKey,
+        caCert: X509Certificate,
+        serverHost: String,
     ): KeyStore {
         val serverKeyPair = generateEcKeyPair()
-        val now           = Instant.now()
+        val now = Instant.now()
 
         val sanList = mutableListOf(
             GeneralName(GeneralName.dNSName, "localhost"),
-            ipSan("127.0.0.1")
+            ipSan("127.0.0.1"),
         )
-        if (isIpAddress(serverHost)) sanList += ipSan(serverHost)
-        else                          sanList += GeneralName(GeneralName.dNSName, serverHost)
+        if (isIpAddress(serverHost)) {
+            sanList += ipSan(serverHost)
+        } else {
+            sanList += GeneralName(GeneralName.dNSName, serverHost)
+        }
 
         val serverCert = sign(
             JcaX509v3CertificateBuilder(
                 X500Name("CN=ChurchPresenter CA, O=ChurchPresenter, C=US"),
                 BigInteger.valueOf(now.toEpochMilli()),
                 Date.from(now),
-                Date.from(now.plus(825, ChronoUnit.DAYS)),   // ~2 years (Apple max)
+                Date.from(now.plus(825, ChronoUnit.DAYS)), // ~2 years (Apple max)
                 X500Name("CN=ChurchPresenter, O=ChurchPresenter, C=US"),
-                serverKeyPair.public
+                serverKeyPair.public,
             ).apply {
-                addExtension(Extension.basicConstraints,       false, BasicConstraints(false))
+                addExtension(Extension.basicConstraints, false, BasicConstraints(false))
                 // ECDSA uses digitalSignature only; keyEncipherment is only for RSA key-exchange
                 // which is non-forward-secret and disabled on modern TLS stacks.
-                addExtension(Extension.keyUsage,               true,
-                    KeyUsage(KeyUsage.digitalSignature))
-                addExtension(Extension.extendedKeyUsage,       false,
-                    ExtendedKeyUsage(arrayOf(KeyPurposeId.id_kp_serverAuth)))
-                addExtension(Extension.subjectAlternativeName, false,
-                    GeneralNames(sanList.toTypedArray()))
-                addExtension(Extension.authorityKeyIdentifier, false,
-                    JcaX509ExtensionUtils().createAuthorityKeyIdentifier(caCert))
-                addExtension(Extension.subjectKeyIdentifier,   false,
-                    JcaX509ExtensionUtils().createSubjectKeyIdentifier(serverKeyPair.public))
+                addExtension(
+                    Extension.keyUsage,
+                    true,
+                    KeyUsage(KeyUsage.digitalSignature),
+                )
+                addExtension(
+                    Extension.extendedKeyUsage,
+                    false,
+                    ExtendedKeyUsage(arrayOf(KeyPurposeId.id_kp_serverAuth)),
+                )
+                addExtension(
+                    Extension.subjectAlternativeName,
+                    false,
+                    GeneralNames(sanList.toTypedArray()),
+                )
+                addExtension(
+                    Extension.authorityKeyIdentifier,
+                    false,
+                    JcaX509ExtensionUtils().createAuthorityKeyIdentifier(caCert),
+                )
+                addExtension(
+                    Extension.subjectKeyIdentifier,
+                    false,
+                    JcaX509ExtensionUtils().createSubjectKeyIdentifier(serverKeyPair.public),
+                )
             },
-            caKey
+            caKey,
         )
 
         val ks = newKeyStore()
@@ -277,7 +302,7 @@ private fun generateEcKeyPair(): KeyPair =
 private fun sign(builder: JcaX509v3CertificateBuilder, key: PrivateKey): X509Certificate =
     JcaX509CertificateConverter().setProvider("BC")
         .getCertificate(
-            builder.build(JcaContentSignerBuilder("SHA256withECDSA").setProvider("BC").build(key))
+            builder.build(JcaContentSignerBuilder("SHA256withECDSA").setProvider("BC").build(key)),
         )
 
 private fun newKeyStore() = KeyStore.getInstance("JKS").also { it.load(null, PASSWORD) }

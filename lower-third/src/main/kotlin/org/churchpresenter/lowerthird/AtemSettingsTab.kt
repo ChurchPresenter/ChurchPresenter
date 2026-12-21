@@ -1,9 +1,5 @@
 package org.churchpresenter.lowerthird
 
-import org.churchpresenter.sharedui.guide.guideTarget
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.atem.AtemState
-import org.churchpresenter.atem.formatAtemFps
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -17,19 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import org.churchpresenter.strings.generated.resources.atem_downstream_keyer
-import org.churchpresenter.strings.generated.resources.atem_downstream_keyer_hint
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.hosanna.composables.field.NumberField
-import org.churchpresenter.hosanna.composables.model.NumberFieldActions
-import org.churchpresenter.hosanna.composables.model.NumberRange
-import org.churchpresenter.strings.generated.resources.server_port
-import org.churchpresenter.strings.generated.resources.timer_step_decrease
-import org.churchpresenter.strings.generated.resources.timer_step_increase
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -39,7 +23,32 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.churchpresenter.atem.AtemClient
+import org.churchpresenter.atem.AtemState
+import org.churchpresenter.atem.formatAtemFps
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.NumberField
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.NumberFieldActions
+import org.churchpresenter.hosanna.composables.model.NumberRange
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.AtemSettings
+import org.churchpresenter.sharedui.composables.LabeledSwitch
+import org.churchpresenter.sharedui.composables.SettingRow
+import org.churchpresenter.sharedui.composables.SettingsScrollbar
+import org.churchpresenter.sharedui.composables.SettingsScrollbarGutter
+import org.churchpresenter.sharedui.composables.SettingsSection
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.atem_background_slot_1
+import org.churchpresenter.strings.generated.resources.atem_background_slot_2
 import org.churchpresenter.strings.generated.resources.atem_capacity_equal
 import org.churchpresenter.strings.generated.resources.atem_capacity_mixed
 import org.churchpresenter.strings.generated.resources.atem_capacity_unassigned
@@ -47,49 +56,40 @@ import org.churchpresenter.strings.generated.resources.atem_capacity_unknown
 import org.churchpresenter.strings.generated.resources.atem_clip_fps_unit
 import org.churchpresenter.strings.generated.resources.atem_default_clip_slot
 import org.churchpresenter.strings.generated.resources.atem_default_still_slot
-import org.churchpresenter.strings.generated.resources.atem_section_background_uploads
-import org.churchpresenter.strings.generated.resources.atem_background_slot_1
-import org.churchpresenter.strings.generated.resources.atem_background_slot_2
 import org.churchpresenter.strings.generated.resources.atem_description
 import org.churchpresenter.strings.generated.resources.atem_detected_keyers
 import org.churchpresenter.strings.generated.resources.atem_detected_keyers_unknown
-import org.churchpresenter.strings.generated.resources.atem_key_postroll
-import org.churchpresenter.strings.generated.resources.atem_key_preroll
+import org.churchpresenter.strings.generated.resources.atem_detected_video_mode
+import org.churchpresenter.strings.generated.resources.atem_downstream_keyer
+import org.churchpresenter.strings.generated.resources.atem_downstream_keyer_hint
 import org.churchpresenter.strings.generated.resources.atem_golive_key
 import org.churchpresenter.strings.generated.resources.atem_golive_key_hint
 import org.churchpresenter.strings.generated.resources.atem_host
 import org.churchpresenter.strings.generated.resources.atem_host_hint
+import org.churchpresenter.strings.generated.resources.atem_key_postroll
+import org.churchpresenter.strings.generated.resources.atem_key_preroll
 import org.churchpresenter.strings.generated.resources.atem_quick_upload
 import org.churchpresenter.strings.generated.resources.atem_quick_upload_hint
 import org.churchpresenter.strings.generated.resources.atem_render_height
+import org.churchpresenter.strings.generated.resources.atem_render_resolution
 import org.churchpresenter.strings.generated.resources.atem_render_width
-import org.churchpresenter.strings.generated.resources.atem_detected_video_mode
+import org.churchpresenter.strings.generated.resources.atem_section_background_uploads
+import org.churchpresenter.strings.generated.resources.atem_section_connection
+import org.churchpresenter.strings.generated.resources.atem_section_lower_third_uploads
 import org.churchpresenter.strings.generated.resources.atem_status_connected
 import org.churchpresenter.strings.generated.resources.atem_status_connecting
 import org.churchpresenter.strings.generated.resources.atem_status_disconnected
 import org.churchpresenter.strings.generated.resources.atem_status_error
 import org.churchpresenter.strings.generated.resources.atem_test_connection
-import org.churchpresenter.strings.generated.resources.atem_section_connection
-import org.churchpresenter.strings.generated.resources.atem_section_lower_third_uploads
-import org.churchpresenter.strings.generated.resources.atem_render_resolution
 import org.churchpresenter.strings.generated.resources.atem_test_connection_hint
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import kotlinx.coroutines.CancellationException
-import org.churchpresenter.sharedui.composables.SettingRow
-import org.churchpresenter.sharedui.composables.SettingsScrollbar
-import org.churchpresenter.sharedui.composables.SettingsScrollbarGutter
-import org.churchpresenter.sharedui.composables.SettingsSection
-import org.churchpresenter.atem.AtemClient
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.AtemSettings
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.composables.LabeledSwitch
-import java.io.IOException
+import org.churchpresenter.strings.generated.resources.server_port
+import org.churchpresenter.strings.generated.resources.timer_step_decrease
+import org.churchpresenter.strings.generated.resources.timer_step_increase
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
+import org.jetbrains.compose.resources.stringResource
+import java.io.IOException
 
 private val PORT_RANGE = NumberRange(1.0, 65535.0)
 private val RENDER_SIZE_RANGE = NumberRange(1.0, 7680.0)
@@ -99,7 +99,7 @@ private val ROLL_RANGE = NumberRange(0.0, 10000.0, step = 100.0)
 @Composable
 fun AtemSettingsTab(
     settings: AppSettings,
-    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit
+    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
 ) {
     val atem = settings.atemSettings
     val update: (AtemSettings.() -> AtemSettings) -> Unit = { block ->
@@ -111,21 +111,21 @@ fun AtemSettingsTab(
         modifier = Modifier
             .fillMaxSize()
             .background(AppTheme.colors.surfaceVariant)
-            .padding(spacing12)
+            .padding(spacing12),
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(scrollState)
                 .padding(end = SettingsScrollbarGutter),
-            verticalArrangement = Arrangement.spacedBy(spacing12)
+            verticalArrangement = Arrangement.spacedBy(spacing12),
         ) {
             AtemConnectionCard(atem, update)
 
             // ── Lower Third Uploads + Background Uploads, side by side ──────
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(spacing12)
+                horizontalArrangement = Arrangement.spacedBy(spacing12),
             ) {
                 AtemLowerThirdUploadsCard(atem, update, Modifier.weight(1f))
                 AtemBackgroundUploadsCard(atem, update, Modifier.weight(1f))
@@ -141,19 +141,19 @@ private fun AtemConnectionCard(atem: AtemSettings, update: (AtemSettings.() -> A
     var hostText by remember(atem.host) { mutableStateOf(atem.host) }
     SettingsSection(
         title = stringResource(Res.string.atem_section_connection),
-        modifier = Modifier.fillMaxWidth().widthIn(max = 600.dp)
+        modifier = Modifier.fillMaxWidth().widthIn(max = 600.dp),
     ) {
         Text(
             text = stringResource(Res.string.atem_description),
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.onSurface.copy(alpha = 0.7f)
+            color = AppTheme.colors.onSurface.copy(alpha = 0.7f),
         )
         Spacer(Modifier.height(12.dp))
 
         SettingRow(label = Res.string.atem_host) {
             Row(
                 horizontalArrangement = Arrangement.spacedBy(spacing08),
-                modifier = Modifier.widthIn(max = 350.dp)
+                modifier = Modifier.widthIn(max = 350.dp),
             ) {
                 TextField(
                     value = hostText,
@@ -162,10 +162,13 @@ private fun AtemConnectionCard(atem: AtemSettings, update: (AtemSettings.() -> A
                         update { copy(host = it) }
                     },
                     placeholder = stringResource(Res.string.atem_host_hint),
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
                 )
                 AtemNumberField(
-                    atem.port, "", PORT_RANGE, Modifier.width(110.dp),
+                    atem.port,
+                    "",
+                    PORT_RANGE,
+                    Modifier.width(110.dp),
                     name = stringResource(Res.string.server_port),
                 ) { update { copy(port = it) } }
             }
@@ -175,21 +178,25 @@ private fun AtemConnectionCard(atem: AtemSettings, update: (AtemSettings.() -> A
         Text(
             text = stringResource(Res.string.atem_render_resolution),
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.onSurface.copy(alpha = 0.7f)
+            color = AppTheme.colors.onSurface.copy(alpha = 0.7f),
         )
         Spacer(Modifier.height(6.dp))
         Row(
             modifier = Modifier.widthIn(max = 350.dp),
-            horizontalArrangement = Arrangement.spacedBy(spacing08)
+            horizontalArrangement = Arrangement.spacedBy(spacing08),
         ) {
             AtemNumberField(
-                atem.renderWidth, stringResource(Res.string.atem_render_width), RENDER_SIZE_RANGE,
+                atem.renderWidth,
+                stringResource(Res.string.atem_render_width),
+                RENDER_SIZE_RANGE,
                 Modifier.weight(1f),
             ) {
                 update { copy(renderWidth = it) }
             }
             AtemNumberField(
-                atem.renderHeight, stringResource(Res.string.atem_render_height), RENDER_SIZE_RANGE,
+                atem.renderHeight,
+                stringResource(Res.string.atem_render_height),
+                RENDER_SIZE_RANGE,
                 Modifier.weight(1f),
             ) {
                 update { copy(renderHeight = it) }
@@ -212,7 +219,7 @@ private fun AtemConnectionCard(atem: AtemSettings, update: (AtemSettings.() -> A
         Text(
             stringResource(Res.string.atem_test_connection_hint),
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.primary.copy(alpha = 0.8f)
+            color = AppTheme.colors.primary.copy(alpha = 0.8f),
         )
         Spacer(Modifier.height(8.dp))
 
@@ -226,7 +233,7 @@ private fun AtemConnectionCard(atem: AtemSettings, update: (AtemSettings.() -> A
                     detectedUnassignedFrames = state.unassignedFrames,
                     detectedMixEffects = state.mixEffectCount,
                     detectedKeyersPerMe = state.keyersPerMe,
-                    detectedDownstreamKeyers = state.downstreamKeyers
+                    detectedDownstreamKeyers = state.downstreamKeyers,
                 )
             }
         }
@@ -246,7 +253,7 @@ private fun AtemTestConnectionRow(host: String, port: Int, onDetected: (AtemStat
     val scope = rememberCoroutineScope()
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing12)
+        horizontalArrangement = Arrangement.spacedBy(spacing12),
     ) {
         StandardButton(
             text = if (isTesting) {
@@ -310,7 +317,7 @@ private fun AtemTestConnectionRow(host: String, port: Int, onDetected: (AtemStat
             Text(
                 stringResource(Res.string.atem_detected_video_mode, detectedMode),
                 style = AppTheme.typography.caption,
-                color = AppTheme.colors.success
+                color = AppTheme.colors.success,
             )
         }
     }
@@ -325,22 +332,24 @@ private fun AtemLowerThirdUploadsCard(
 ) {
     SettingsSection(
         title = stringResource(Res.string.atem_section_lower_third_uploads),
-        modifier = modifier
+        modifier = modifier,
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(spacing08)
+            horizontalArrangement = Arrangement.spacedBy(spacing08),
         ) {
             AtemSlotField(
                 stringResource(Res.string.atem_default_still_slot),
-                atem.defaultStillSlot, atem.detectedStillSlots,
+                atem.defaultStillSlot,
+                atem.detectedStillSlots,
                 modifier = Modifier.weight(1f),
             ) {
                 update { copy(defaultStillSlot = it) }
             }
             AtemSlotField(
                 stringResource(Res.string.atem_default_clip_slot),
-                atem.defaultClipSlot, atem.detectedClipSlots,
+                atem.defaultClipSlot,
+                atem.detectedClipSlots,
                 modifier = Modifier.weight(1f),
             ) {
                 update { copy(defaultClipSlot = it) }
@@ -380,22 +389,24 @@ private fun AtemClipCapacity(atem: AtemSettings) {
                 Res.string.atem_capacity_mixed,
                 banks.size,
                 distinct.joinToString(" / "),
-                fpsLabel
+                fpsLabel,
             )
         }
         val suffix = if (atem.detectedUnassignedFrames > 0) {
             stringResource(Res.string.atem_capacity_unassigned, atem.detectedUnassignedFrames)
-        } else ""
+        } else {
+            ""
+        }
         Text(
             base + suffix,
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.onSurface.copy(alpha = 0.7f)
+            color = AppTheme.colors.onSurface.copy(alpha = 0.7f),
         )
     } else {
         Text(
             stringResource(Res.string.atem_capacity_unknown),
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.onSurface.copy(alpha = 0.5f)
+            color = AppTheme.colors.onSurface.copy(alpha = 0.5f),
         )
     }
 }
@@ -413,31 +424,41 @@ private fun AtemKeyFields(atem: AtemSettings, update: (AtemSettings.() -> AtemSe
     val keyersOnMe = atem.detectedKeyersPerMe.getOrNull(atem.keyMixEffect) ?: 0
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(spacing08)
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         if (atem.useDownstreamKey) {
             AtemSlotField(
-                "DSK", atem.dskIndex, atem.detectedDownstreamKeyers,
+                "DSK",
+                atem.dskIndex,
+                atem.detectedDownstreamKeyers,
                 Modifier.weight(SLOT_WEIGHT),
             ) { update { copy(dskIndex = it) } }
         } else {
             AtemSlotField(
-                "M/E", atem.keyMixEffect, atem.detectedMixEffects,
+                "M/E",
+                atem.keyMixEffect,
+                atem.detectedMixEffects,
                 Modifier.weight(SLOT_WEIGHT),
             ) { update { copy(keyMixEffect = it) } }
             AtemSlotField(
-                "Key", atem.keyIndex, keyersOnMe,
+                "Key",
+                atem.keyIndex,
+                keyersOnMe,
                 Modifier.weight(SLOT_WEIGHT),
             ) { update { copy(keyIndex = it) } }
         }
         AtemNumberField(
-            atem.keyPreRollMs, stringResource(Res.string.atem_key_preroll), ROLL_RANGE,
+            atem.keyPreRollMs,
+            stringResource(Res.string.atem_key_preroll),
+            ROLL_RANGE,
             Modifier.weight(ROLL_WEIGHT),
         ) {
             update { copy(keyPreRollMs = it.coerceAtLeast(0)) }
         }
         AtemNumberField(
-            atem.keyPostRollMs, stringResource(Res.string.atem_key_postroll), ROLL_RANGE,
+            atem.keyPostRollMs,
+            stringResource(Res.string.atem_key_postroll),
+            ROLL_RANGE,
             Modifier.weight(ROLL_WEIGHT),
         ) {
             update { copy(keyPostRollMs = it.coerceAtLeast(0)) }
@@ -455,13 +476,13 @@ private fun AtemDetectedKeyers(atem: AtemSettings) {
         Text(
             stringResource(Res.string.atem_detected_keyers, perMe),
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.onSurface.copy(alpha = 0.7f)
+            color = AppTheme.colors.onSurface.copy(alpha = 0.7f),
         )
     } else {
         Text(
             stringResource(Res.string.atem_detected_keyers_unknown),
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.onSurface.copy(alpha = 0.5f)
+            color = AppTheme.colors.onSurface.copy(alpha = 0.5f),
         )
     }
 }
@@ -513,22 +534,24 @@ private fun AtemBackgroundUploadsCard(
 ) {
     SettingsSection(
         title = stringResource(Res.string.atem_section_background_uploads),
-        modifier = modifier
+        modifier = modifier,
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(spacing08)
+            horizontalArrangement = Arrangement.spacedBy(spacing08),
         ) {
             AtemSlotField(
                 stringResource(Res.string.atem_background_slot_1),
-                atem.backgroundSlot1, atem.detectedStillSlots,
+                atem.backgroundSlot1,
+                atem.detectedStillSlots,
                 modifier = Modifier.weight(1f),
             ) {
                 update { copy(backgroundSlot1 = it) }
             }
             AtemSlotField(
                 stringResource(Res.string.atem_background_slot_2),
-                atem.backgroundSlot2, atem.detectedStillSlots,
+                atem.backgroundSlot2,
+                atem.detectedStillSlots,
                 modifier = Modifier.weight(1f),
             ) {
                 update { copy(backgroundSlot2 = it) }

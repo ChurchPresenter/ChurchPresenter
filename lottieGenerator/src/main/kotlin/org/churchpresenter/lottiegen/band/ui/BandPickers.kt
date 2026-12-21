@@ -1,7 +1,5 @@
 package org.churchpresenter.lottiegen.band.ui
 
-import org.churchpresenter.hosanna.composables.interaction.menuItemClick
-import org.churchpresenter.hosanna.composables.interaction.buttonClick
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -9,8 +7,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -22,23 +20,21 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.KeyboardArrowDown
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -48,13 +44,17 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import kotlinx.coroutines.flow.first
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.buttonClick
+import org.churchpresenter.hosanna.composables.interaction.menuItemClick
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.lottiegen.ui.Tokens
-import org.churchpresenter.theme.sunken
-import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.theme.sunken
 
 /*
  * The choosers of the band generator: the captioned field a menu drops from, the menu itself,
@@ -93,19 +93,26 @@ internal fun CaptionedButton(
         leading?.invoke()
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing01)) {
             Text(
-                caption.uppercase(), fontSize = AppTheme.typography.micro.fontSize, lineHeight = 10.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                letterSpacing = (8.5f * CAPTION_TRACKING).sp, color = Tokens.HintText, maxLines = 1,
+                caption.uppercase(),
+                fontSize = AppTheme.typography.micro.fontSize,
+                fontWeight = FontWeight.ExtraBold,
+                letterSpacing = (8.5f * CAPTION_TRACKING).sp,
+                color = Tokens.HintText,
+                maxLines = 1,
             )
             Text(
-                value, fontSize = AppTheme.typography.caption.fontSize, lineHeight = 15.sp,
-                    fontWeight = FontWeight.SemiBold,
-                color = Tokens.PrimaryText, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                value,
+                style = AppTheme.typography.captionSemiBold,
+                color = Tokens.PrimaryText,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         }
         trailing?.invoke()
         Icon(
-            Icons.Default.KeyboardArrowDown, contentDescription = null, tint = Tokens.Caret,
+            Icons.Default.KeyboardArrowDown,
+            contentDescription = null,
+            tint = Tokens.Caret,
             modifier = Modifier.size(14.dp),
         )
     }

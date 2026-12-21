@@ -33,16 +33,23 @@ class SongsViewModelNavigationEdgeTest {
         dir = Files.createTempDirectory("cp-songs-nav-edge-test").toFile()
         // Verse 1 (two lines) — Bridge (no lines) — Verse 2 (one line).
         writeSong(
-            songbook = "Hymnal", number = "0001", title = "Empty Middle",
+            songbook = "Hymnal",
+            number = "0001",
+            title = "Empty Middle",
             lyrics = listOf(
-                "[Verse 1]", "V1 line one", "V1 line two",
-                "[Bridge]",            // header with no lines -> an empty section
-                "[Verse 2]", "V2 line one",
+                "[Verse 1]",
+                "V1 line one",
+                "V1 line two",
+                "[Bridge]", // header with no lines -> an empty section
+                "[Verse 2]",
+                "V2 line one",
             ),
         )
         // Five sections, so a selection late in this song is out of range in the one above.
         writeSong(
-            songbook = "Hymnal", number = "0002", title = "Long Song",
+            songbook = "Hymnal",
+            number = "0002",
+            title = "Long Song",
             lyrics = (1..5).flatMap { listOf("[Verse $it]", "V$it line one") },
         )
     }

@@ -1,8 +1,5 @@
 package org.churchpresenter.canvas
 
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.hosanna.composables.model.MenuEntry
-import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -11,8 +8,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -20,71 +15,71 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-
 import org.churchpresenter.core.models.scene.ClockModes
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.background
-import org.churchpresenter.strings.generated.resources.canvas_source_text
-import org.churchpresenter.strings.generated.resources.canvas_color_2
-import org.churchpresenter.strings.generated.resources.canvas_gradient
-import org.churchpresenter.strings.generated.resources.canvas_source_shape
-import org.churchpresenter.strings.generated.resources.canvas_shape_show_stroke
-import org.churchpresenter.strings.generated.resources.canvas_shape_stroke_color
-import org.churchpresenter.strings.generated.resources.canvas_shape_fill_color
-import org.churchpresenter.strings.generated.resources.canvas_shape_stroke_width
-import org.churchpresenter.strings.generated.resources.canvas_angle
-import org.churchpresenter.strings.generated.resources.canvas_source_timer
-import org.churchpresenter.strings.generated.resources.canvas_source_qrcode
-import org.churchpresenter.strings.generated.resources.canvas_clock_mode
-import org.churchpresenter.strings.generated.resources.canvas_clock_format
-import org.churchpresenter.strings.generated.resources.canvas_clock_show_hours
-import org.churchpresenter.strings.generated.resources.canvas_clock_show_seconds
-import org.churchpresenter.strings.generated.resources.canvas_clock_font_size
-import org.churchpresenter.strings.generated.resources.canvas_clock_mode_count_up
-import org.churchpresenter.strings.generated.resources.timer_mode_clock
-import org.churchpresenter.strings.generated.resources.timer_hours
-import org.churchpresenter.strings.generated.resources.timer_minutes
-import org.churchpresenter.strings.generated.resources.timer_seconds
-import org.churchpresenter.strings.generated.resources.timer_target_time
-import org.churchpresenter.strings.generated.resources.timer_expired_text_label
-import org.churchpresenter.strings.generated.resources.canvas_letter_spacing
-import org.churchpresenter.strings.generated.resources.canvas_text_curve
-import org.churchpresenter.strings.generated.resources.canvas_qr_type
-import org.churchpresenter.strings.generated.resources.canvas_qr_content
-import org.churchpresenter.strings.generated.resources.canvas_qr_foreground
-import org.churchpresenter.strings.generated.resources.canvas_qr_background
-import org.churchpresenter.strings.generated.resources.canvas_qr_wifi_ssid
-import org.churchpresenter.strings.generated.resources.canvas_qr_wifi_password
-import org.churchpresenter.strings.generated.resources.canvas_qr_wifi_encryption
-import org.churchpresenter.strings.generated.resources.canvas_qr_wifi_hidden
-import org.churchpresenter.strings.generated.resources.canvas_qr_error_correction
-import org.churchpresenter.strings.generated.resources.position
-import org.churchpresenter.strings.generated.resources.canvas_qr_type_url
-import org.churchpresenter.strings.generated.resources.canvas_qr_type_text
-import org.churchpresenter.strings.generated.resources.canvas_qr_type_email
-import org.churchpresenter.strings.generated.resources.canvas_qr_type_phone
-import org.churchpresenter.strings.generated.resources.canvas_qr_type_sms
-import org.churchpresenter.strings.generated.resources.canvas_qr_type_wifi
-import org.churchpresenter.strings.generated.resources.canvas_qr_type_vcard
-import org.churchpresenter.strings.generated.resources.canvas_source_clock
-import org.churchpresenter.strings.generated.resources.canvas_clock_mode_countdown
-import org.churchpresenter.strings.generated.resources.canvas_clock_format_24h
-import org.churchpresenter.strings.generated.resources.canvas_clock_format_12h
-import org.churchpresenter.strings.generated.resources.canvas_qr_default_text
-import org.churchpresenter.strings.generated.resources.timer_start
-import org.churchpresenter.strings.generated.resources.timer_reset
-import org.churchpresenter.strings.generated.resources.pause
 import org.churchpresenter.core.models.scene.SceneSource
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.composables.LabeledCheckbox
 import org.churchpresenter.sharedui.composables.PropertyTextField
 import org.churchpresenter.sharedui.composables.mode
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.background
+import org.churchpresenter.strings.generated.resources.canvas_angle
+import org.churchpresenter.strings.generated.resources.canvas_clock_font_size
+import org.churchpresenter.strings.generated.resources.canvas_clock_format
+import org.churchpresenter.strings.generated.resources.canvas_clock_format_12h
+import org.churchpresenter.strings.generated.resources.canvas_clock_format_24h
+import org.churchpresenter.strings.generated.resources.canvas_clock_mode
+import org.churchpresenter.strings.generated.resources.canvas_clock_mode_count_up
+import org.churchpresenter.strings.generated.resources.canvas_clock_mode_countdown
+import org.churchpresenter.strings.generated.resources.canvas_clock_show_hours
+import org.churchpresenter.strings.generated.resources.canvas_clock_show_seconds
+import org.churchpresenter.strings.generated.resources.canvas_color_2
+import org.churchpresenter.strings.generated.resources.canvas_gradient
+import org.churchpresenter.strings.generated.resources.canvas_letter_spacing
+import org.churchpresenter.strings.generated.resources.canvas_qr_background
+import org.churchpresenter.strings.generated.resources.canvas_qr_content
+import org.churchpresenter.strings.generated.resources.canvas_qr_default_text
+import org.churchpresenter.strings.generated.resources.canvas_qr_error_correction
+import org.churchpresenter.strings.generated.resources.canvas_qr_foreground
+import org.churchpresenter.strings.generated.resources.canvas_qr_type
+import org.churchpresenter.strings.generated.resources.canvas_qr_type_email
+import org.churchpresenter.strings.generated.resources.canvas_qr_type_phone
+import org.churchpresenter.strings.generated.resources.canvas_qr_type_sms
+import org.churchpresenter.strings.generated.resources.canvas_qr_type_text
+import org.churchpresenter.strings.generated.resources.canvas_qr_type_url
+import org.churchpresenter.strings.generated.resources.canvas_qr_type_vcard
+import org.churchpresenter.strings.generated.resources.canvas_qr_type_wifi
+import org.churchpresenter.strings.generated.resources.canvas_shape_fill_color
+import org.churchpresenter.strings.generated.resources.canvas_shape_show_stroke
+import org.churchpresenter.strings.generated.resources.canvas_shape_stroke_color
+import org.churchpresenter.strings.generated.resources.canvas_shape_stroke_width
+import org.churchpresenter.strings.generated.resources.canvas_source_clock
+import org.churchpresenter.strings.generated.resources.canvas_source_qrcode
+import org.churchpresenter.strings.generated.resources.canvas_source_shape
+import org.churchpresenter.strings.generated.resources.canvas_source_text
+import org.churchpresenter.strings.generated.resources.canvas_source_timer
+import org.churchpresenter.strings.generated.resources.canvas_text_curve
+import org.churchpresenter.strings.generated.resources.pause
+import org.churchpresenter.strings.generated.resources.position
+import org.churchpresenter.strings.generated.resources.timer_expired_text_label
+import org.churchpresenter.strings.generated.resources.timer_hours
+import org.churchpresenter.strings.generated.resources.timer_minutes
+import org.churchpresenter.strings.generated.resources.timer_mode_clock
+import org.churchpresenter.strings.generated.resources.timer_reset
+import org.churchpresenter.strings.generated.resources.timer_seconds
+import org.churchpresenter.strings.generated.resources.timer_start
+import org.churchpresenter.strings.generated.resources.timer_target_time
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing12
+import org.jetbrains.compose.resources.stringResource
 
 private const val MAX_STROKE_WIDTH = 20f
 private const val MAX_ANGLE_DEGREES = 360f
@@ -114,8 +109,8 @@ private const val SECONDS_PER_HOUR = 3600
 internal fun ShapeProperties(source: SceneSource.ShapeSource, onUpdate: (SceneSource) -> Unit) {
     Text(
         stringResource(Res.string.canvas_source_shape),
-        style = AppTheme.typography.captionStrong,
-        color = AppTheme.colors.onSurfaceVariant
+        style = AppTheme.typography.captionSemiBold,
+        color = AppTheme.colors.onSurfaceVariant,
     )
     val isStrokeOnly = source.shapeType in listOf("line", "arrow", "freehand")
 
@@ -151,7 +146,10 @@ internal fun ShapeProperties(source: SceneSource.ShapeSource, onUpdate: (SceneSo
     if (isStrokeOnly || source.showStroke) {
         PropertySliderWithInput(
             stringResource(Res.string.canvas_shape_stroke_width),
-            source.strokeWidth, 1f, MAX_STROKE_WIDTH, "px"
+            source.strokeWidth,
+            1f,
+            MAX_STROKE_WIDTH,
+            "px",
         ) { v ->
             onUpdate(source.copy(strokeWidth = v))
         }
@@ -178,7 +176,7 @@ internal fun ShapeProperties(source: SceneSource.ShapeSource, onUpdate: (SceneSo
                 source.gradientAngle,
                 0f,
                 MAX_ANGLE_DEGREES,
-                "\u00B0"
+                "\u00B0",
             ) { v ->
                 onUpdate(source.copy(gradientAngle = v))
             }
@@ -187,7 +185,7 @@ internal fun ShapeProperties(source: SceneSource.ShapeSource, onUpdate: (SceneSo
                 source.gradientPosition * PERCENT_SCALE,
                 0f,
                 PERCENT_SCALE,
-                "%"
+                "%",
             ) { v ->
                 onUpdate(source.copy(gradientPosition = (v / 100f).coerceIn(0f, 1f)))
             }
@@ -200,8 +198,8 @@ internal fun ShapeProperties(source: SceneSource.ShapeSource, onUpdate: (SceneSo
 internal fun ClockProperties(source: SceneSource.ClockSource, onUpdate: (SceneSource) -> Unit) {
     Text(
         stringResource(Res.string.canvas_source_timer),
-        style = AppTheme.typography.captionStrong,
-        color = AppTheme.colors.onSurfaceVariant
+        style = AppTheme.typography.captionSemiBold,
+        color = AppTheme.colors.onSurfaceVariant,
     )
     val format24hLabel = stringResource(Res.string.canvas_clock_format_24h)
     val format12hLabel = stringResource(Res.string.canvas_clock_format_12h)
@@ -249,35 +247,41 @@ internal fun ClockProperties(source: SceneSource.ClockSource, onUpdate: (SceneSo
                 underline = it.underline,
                 strikethrough = it.strikethrough,
                 outline = it.outline,
-            )
+            ),
         )
     }
     PropertySliderWithInput(
         stringResource(Res.string.canvas_letter_spacing),
-        source.letterSpacing, MIN_LETTER_SPACING, MAX_LETTER_SPACING, "%"
+        source.letterSpacing,
+        MIN_LETTER_SPACING,
+        MAX_LETTER_SPACING,
+        "%",
     ) { v -> onUpdate(source.copy(letterSpacing = v)) }
     PropertySliderWithInput(
         stringResource(Res.string.canvas_text_curve),
-        source.curve, -MAX_TEXT_CURVE, MAX_TEXT_CURVE, "%"
+        source.curve,
+        -MAX_TEXT_CURVE,
+        MAX_TEXT_CURVE,
+        "%",
     ) { v -> onUpdate(source.copy(curve = v)) }
     PropertyIntField(
         stringResource(Res.string.canvas_clock_font_size),
         source.fontSize,
         MIN_FONT_SIZE..MAX_FONT_SIZE,
-        Modifier.fillMaxWidth()
+        Modifier.fillMaxWidth(),
     ) { onUpdate(source.copy(fontSize = it)) }
     CanvasColorField(
         color = source.fontColor,
         onColorChange = { onUpdate(source.copy(fontColor = it)) },
         modifier = Modifier.fillMaxWidth(),
-        label = stringResource(Res.string.canvas_source_text)
+        label = stringResource(Res.string.canvas_source_text),
     )
     CanvasColorField(
         color = source.backgroundColor,
         onColorChange = { onUpdate(source.copy(backgroundColor = it)) },
         modifier = Modifier.fillMaxWidth(),
         label = stringResource(Res.string.background),
-        allowNone = true
+        allowNone = true,
     )
     when (source.mode) {
         ClockModes.COUNTDOWN -> ClockCountdownControls(source, onUpdate)
@@ -326,7 +330,7 @@ private fun ClockCountdownControls(source: SceneSource.ClockSource, onUpdate: (S
             TimeField(stringResource(Res.string.timer_seconds), source.targetSecond, MAX_MINUTE_OR_SECOND) {
                 onUpdate(source.copy(targetSecond = it))
             },
-        )
+        ),
     )
     PropertyTextField(stringResource(Res.string.timer_expired_text_label), source.expiredText) { v ->
         onUpdate(source.copy(expiredText = v))
@@ -336,7 +340,7 @@ private fun ClockCountdownControls(source: SceneSource.ClockSource, onUpdate: (S
     ClockTimerTransport(
         sourceId = source.id,
         seedSeconds = totalSeconds,
-        canStart = totalSeconds > 0
+        canStart = totalSeconds > 0,
     )
 }
 
@@ -360,18 +364,20 @@ private fun ClockTargetTimeFields(source: SceneSource.ClockSource, onUpdate: (Sc
             TimeField(stringResource(Res.string.timer_seconds), source.targetTimeSecond, MAX_MINUTE_OR_SECOND) {
                 onUpdate(source.copy(targetTimeSecond = it))
             },
-        )
+        ),
     )
     Spacer(Modifier.height(8.dp))
     Text(
         "%s %02d:%02d:%02d".format(
             stringResource(Res.string.timer_target_time),
-            source.targetTimeHour, source.targetTimeMinute, source.targetTimeSecond
+            source.targetTimeHour,
+            source.targetTimeMinute,
+            source.targetTimeSecond,
         ),
-        style = AppTheme.typography.captionStrong,
+        style = AppTheme.typography.captionSemiBold,
         color = AppTheme.colors.primary,
         modifier = Modifier.fillMaxWidth(),
-        textAlign = TextAlign.Center
+        textAlign = TextAlign.Center,
     )
 }
 
@@ -387,14 +393,14 @@ private fun TimeFieldRow(fields: List<TimeField>) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(spacing04),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         fields.forEachIndexed { index, field ->
             if (index > 0) {
                 Text(
                     ":",
                     style = AppTheme.typography.title,
-                    color = AppTheme.colors.onSurfaceVariant
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
             }
             PropertyIntField(field.label, field.value, 0..field.max, Modifier.weight(1f)) { field.onChange(it) }
@@ -411,7 +417,7 @@ private fun ClockTimerTransport(
     sourceId: String,
     seedSeconds: Int,
     canStart: Boolean,
-    countUp: Boolean = false
+    countUp: Boolean = false,
 ) {
     val timerState = TimerStateManager.getState(sourceId, seedSeconds)
     val isRunning = timerState.isRunning
@@ -422,17 +428,17 @@ private fun ClockTimerTransport(
         "%02d:%02d:%02d".format(
             seconds / SECONDS_PER_HOUR,
             (seconds % SECONDS_PER_HOUR) / SECONDS_PER_MINUTE,
-            seconds % SECONDS_PER_MINUTE
+            seconds % SECONDS_PER_MINUTE,
         ),
         style = AppTheme.typography.headline,
         color = AppTheme.colors.onSurface,
         modifier = Modifier.fillMaxWidth(),
-        textAlign = TextAlign.Center
+        textAlign = TextAlign.Center,
     )
     Spacer(Modifier.height(4.dp))
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(spacing04)
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         StandardButton(
             text = if (isRunning) stringResource(Res.string.pause) else stringResource(Res.string.timer_start),
@@ -458,25 +464,35 @@ private fun SceneSource.ClockSource.durationSeconds(): Int =
 internal fun QRCodeProperties(source: SceneSource.QRCodeSource, onUpdate: (SceneSource) -> Unit) {
     Text(
         stringResource(Res.string.canvas_source_qrcode),
-        style = AppTheme.typography.captionStrong,
-        color = AppTheme.colors.onSurfaceVariant
+        style = AppTheme.typography.captionSemiBold,
+        color = AppTheme.colors.onSurfaceVariant,
     )
-    val urlLabel    = stringResource(Res.string.canvas_qr_type_url)
-    val textLabel   = stringResource(Res.string.canvas_qr_type_text)
-    val emailLabel  = stringResource(Res.string.canvas_qr_type_email)
-    val phoneLabel  = stringResource(Res.string.canvas_qr_type_phone)
-    val smsLabel    = stringResource(Res.string.canvas_qr_type_sms)
-    val wifiLabel   = stringResource(Res.string.canvas_qr_type_wifi)
-    val vcardLabel  = stringResource(Res.string.canvas_qr_type_vcard)
+    val urlLabel = stringResource(Res.string.canvas_qr_type_url)
+    val textLabel = stringResource(Res.string.canvas_qr_type_text)
+    val emailLabel = stringResource(Res.string.canvas_qr_type_email)
+    val phoneLabel = stringResource(Res.string.canvas_qr_type_phone)
+    val smsLabel = stringResource(Res.string.canvas_qr_type_sms)
+    val wifiLabel = stringResource(Res.string.canvas_qr_type_wifi)
+    val vcardLabel = stringResource(Res.string.canvas_qr_type_vcard)
     val defaultText = stringResource(Res.string.canvas_qr_default_text)
     val typeOptions = listOf(urlLabel, textLabel, emailLabel, phoneLabel, smsLabel, wifiLabel, vcardLabel)
     val typeMap = mapOf(
-        "url" to urlLabel, "text" to textLabel, "email" to emailLabel, "phone" to phoneLabel,
-        "sms" to smsLabel, "wifi" to wifiLabel, "vcard" to vcardLabel
+        "url" to urlLabel,
+        "text" to textLabel,
+        "email" to emailLabel,
+        "phone" to phoneLabel,
+        "sms" to smsLabel,
+        "wifi" to wifiLabel,
+        "vcard" to vcardLabel,
     )
     val reverseTypeMap = mapOf(
-        urlLabel to "url", textLabel to "text", emailLabel to "email", phoneLabel to "phone",
-        smsLabel to "sms", wifiLabel to "wifi", vcardLabel to "vcard"
+        urlLabel to "url",
+        textLabel to "text",
+        emailLabel to "email",
+        phoneLabel to "phone",
+        smsLabel to "sms",
+        wifiLabel to "wifi",
+        vcardLabel to "vcard",
     )
     Dropdown(
         entries = typeOptions.map { MenuEntry.Item(key = it, label = it) },
@@ -499,24 +515,7 @@ internal fun QRCodeProperties(source: SceneSource.QRCodeSource, onUpdate: (Scene
     )
 
     if (source.contentType == "wifi") {
-        PropertyTextField(stringResource(Res.string.canvas_qr_wifi_ssid), source.wifiSsid) { v ->
-            onUpdate(source.copy(wifiSsid = v))
-        }
-        PropertyTextField(stringResource(Res.string.canvas_qr_wifi_password), source.wifiPassword) { v ->
-            onUpdate(source.copy(wifiPassword = v))
-        }
-        Dropdown(
-            entries = listOf("WPA", "WPA2", "WPA3", "WEP", "None").map { MenuEntry.Item(key = it, label = it) },
-            selectedKey = source.wifiEncryption,
-            onSelect = { onUpdate(source.copy(wifiEncryption = it)) },
-            modifier = Modifier.fillMaxWidth(),
-            label = stringResource(Res.string.canvas_qr_wifi_encryption),
-        )
-        LabeledCheckbox(
-            checked = source.wifiHidden,
-            onCheckedChange = { onUpdate(source.copy(wifiHidden = it)) },
-            label = stringResource(Res.string.canvas_qr_wifi_hidden),
-        )
+        QRCodeWifiFields(source, onUpdate)
     } else {
         PropertyTextField(stringResource(Res.string.canvas_qr_content), source.content) { v ->
             onUpdate(source.copy(content = v))
@@ -525,7 +524,7 @@ internal fun QRCodeProperties(source: SceneSource.QRCodeSource, onUpdate: (Scene
     CanvasColorField(
         color = source.foregroundColor,
         onColorChange = { onUpdate(source.copy(foregroundColor = it)) },
-        label = stringResource(Res.string.canvas_qr_foreground)
+        label = stringResource(Res.string.canvas_qr_foreground),
     )
     // One field for the background: None is the transparent background, and a color may be see-through.
     CanvasColorField(
@@ -537,7 +536,7 @@ internal fun QRCodeProperties(source: SceneSource.QRCodeSource, onUpdate: (Scene
                     source.copy(transparentBackground = true)
                 } else {
                     source.copy(transparentBackground = false, backgroundColor = hex)
-                }
+                },
             )
         },
         label = stringResource(Res.string.canvas_qr_background),

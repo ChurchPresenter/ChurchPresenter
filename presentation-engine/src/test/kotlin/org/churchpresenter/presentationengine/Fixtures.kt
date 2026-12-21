@@ -1,5 +1,6 @@
 package org.churchpresenter.presentationengine
 
+import io.airlift.compress.snappy.SnappyCompressor
 import org.apache.pdfbox.pdmodel.PDDocument
 import org.apache.pdfbox.pdmodel.PDPage
 import org.apache.pdfbox.pdmodel.PDPageContentStream
@@ -10,7 +11,6 @@ import org.apache.poi.openxml4j.opc.PackagingURIHelper
 import org.apache.poi.xslf.usermodel.XMLSlideShow
 import org.apache.poi.xslf.usermodel.XSLFSlide
 import org.apache.poi.xslf.usermodel.XSLFTextShape
-import io.airlift.compress.snappy.SnappyCompressor
 import org.apache.xmlbeans.XmlObject
 import java.awt.Color
 import java.awt.Rectangle
@@ -76,12 +76,12 @@ object Fixtures {
         val stream = ByteArrayOutputStream()
         for ((identifier, type, payload) in objects) {
             val messageInfo = ProtoWriter().apply {
-                varintField(1, type.toLong())      // MessageInfo.type
+                varintField(1, type.toLong()) // MessageInfo.type
                 varintField(3, payload.size.toLong()) // MessageInfo.length
             }.toByteArray()
             val archiveInfo = ProtoWriter().apply {
-                varintField(1, identifier)          // ArchiveInfo.identifier
-                bytesField(2, messageInfo)          // ArchiveInfo.message_infos
+                varintField(1, identifier) // ArchiveInfo.identifier
+                bytesField(2, messageInfo) // ArchiveInfo.message_infos
             }.toByteArray()
             val lengthPrefix = ProtoWriter().apply { writeVarint(archiveInfo.size.toLong()) }.toByteArray()
             stream.write(lengthPrefix)
@@ -182,7 +182,7 @@ object Fixtures {
     data class TimingTarget(
         val shapeId: Long,
         /** Paragraph indices when the shape builds by paragraph; empty = whole-shape target. */
-        val paragraphs: List<Int> = emptyList()
+        val paragraphs: List<Int> = emptyList(),
     )
 
     /**
@@ -263,7 +263,7 @@ object Fixtures {
                         </p:par></p:childTnLst>
                       </p:cTn></p:par></p:childTnLst>
                     </p:cTn></p:par>
-                    """.trimIndent()
+                    """.trimIndent(),
                 )
             }
         }
@@ -317,7 +317,7 @@ object Fixtures {
         previewPdf: ByteArray?,
         thumbnails: Map<String, ByteArray>,
         slideIwaIds: List<Long>,
-        name: String = "fixture.key"
+        name: String = "fixture.key",
     ): File {
         val file = File(dir, name)
         ZipOutputStream(file.outputStream()).use { zip ->

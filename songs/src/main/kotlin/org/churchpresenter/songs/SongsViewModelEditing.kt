@@ -1,11 +1,11 @@
 package org.churchpresenter.songs
 
-import org.churchpresenter.core.models.songs.SongFileParser
-import org.churchpresenter.core.models.songs.SongBackground
-import org.churchpresenter.core.models.songs.SongFileName
-import org.churchpresenter.core.models.songs.SongItem
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.churchpresenter.core.models.songs.SongBackground
+import org.churchpresenter.core.models.songs.SongFileName
+import org.churchpresenter.core.models.songs.SongFileParser
+import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.diagnostics.Log
 import java.io.File
 
@@ -180,7 +180,7 @@ fun SongsViewModel.deleteSong(song: SongItem): Boolean {
  * Returns true if successfully added, false otherwise.
  */
 fun SongsViewModel.addCurrentSongToSchedule(
-    onAdd: (songNumber: Int, title: String, songbook: String, songId: String) -> Unit
+    onAdd: (songNumber: Int, title: String, songbook: String, songId: String) -> Unit,
 ): Boolean {
     val items = filteredSongItemsState.value
     val idx = selectedSongIndexState.value
@@ -190,7 +190,7 @@ fun SongsViewModel.addCurrentSongToSchedule(
         song.number.toIntOrNull() ?: 0,
         song.title,
         song.songbook,
-        song.songId
+        song.songId,
     )
     return true
 }

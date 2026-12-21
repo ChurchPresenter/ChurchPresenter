@@ -9,9 +9,6 @@ import io.ktor.server.request.receiveText
 import io.ktor.server.response.respond
 import io.ktor.server.response.respondText
 import io.ktor.server.routing.get
-import java.io.File
-import java.io.IOException
-import java.util.Base64
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
@@ -20,6 +17,9 @@ import kotlinx.serialization.json.JsonPrimitive
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.presentationengine.PresentationLoader
 import org.churchpresenter.settings.utils.Constants
+import java.io.File
+import java.io.IOException
+import java.util.Base64
 
 private const val MAX_UPLOAD_MB = 200
 private const val BYTES_PER_MB = 1024 * 1024
@@ -39,7 +39,7 @@ private val UPLOADABLE_EXTENSIONS = PresentationLoader.SUPPORTED_EXTENSIONS
 internal fun CompanionServer.parseRemoteItem(body: String): ScheduleItem? =
     // 1. flat format: {"item":{"songNumber":42,"title":"…","songbook":"…"}}
     runCatching { parseFlatRemoteItem(body) }.getOrNull()
-    // 2. legacy sealed-class format with discriminator
+        // 2. legacy sealed-class format with discriminator
         ?: runCatching { json.decodeFromString(AddToScheduleRequest.serializer(), body).item }.getOrNull()
 
 private fun CompanionServer.parseFlatRemoteItem(body: String): ScheduleItem? {
@@ -53,10 +53,10 @@ private fun CompanionServer.pictureItemFor(dto: RemoteItemDto): ScheduleItem.Pic
     if (dto.folderId == null || dto.folderPath != null) return null
     val catalog = pictures.catalogs[dto.folderId] ?: return null
     return ScheduleItem.PictureItem(
-        id         = dto.id.ifBlank { java.util.UUID.randomUUID().toString() },
+        id = dto.id.ifBlank { java.util.UUID.randomUUID().toString() },
         folderPath = catalog.folderPath,
         folderName = catalog.folderName,
-        imageCount = catalog.imageTotal
+        imageCount = catalog.imageTotal,
     )
 }
 
@@ -73,17 +73,17 @@ private fun CompanionServer.presentationItemFor(dto: RemoteItemDto): ScheduleIte
         ?: _schedule.value.firstOrNull { s ->
             s.type == "presentation" && (
                 s.id == dto.id ||
-                s.filePath?.hashCode()?.toUInt()?.toString(16) == dto.id
-            )
+                    s.filePath?.hashCode()?.toUInt()?.toString(16) == dto.id
+                )
         }?.filePath
         ?: return null
     val catalog = presentations._presentationCatalogs[dto.id]
     return ScheduleItem.PresentationItem(
-        id         = java.util.UUID.randomUUID().toString(),
-        filePath   = filePath,
-        fileName   = catalog?.fileName ?: dto.title ?: "",
+        id = java.util.UUID.randomUUID().toString(),
+        filePath = filePath,
+        fileName = catalog?.fileName ?: dto.title ?: "",
         slideCount = catalog?.slideTotal ?: 0,
-        fileType   = catalog?.fileType ?: ""
+        fileType = catalog?.fileType ?: "",
     )
 }
 
@@ -95,8 +95,8 @@ private suspend fun CompanionServer.receiveUploadedFile(call: ApplicationCall): 
         return null
     }
     val parsed = json.parseToJsonElement(call.receiveText()) as? JsonObject
-    val name   = (parsed?.get("name") as? JsonPrimitive)?.content
-    val data   = (parsed?.get("data") as? JsonPrimitive)?.content
+    val name = (parsed?.get("name") as? JsonPrimitive)?.content
+    val data = (parsed?.get("data") as? JsonPrimitive)?.content
     if (name.isNullOrBlank() || data.isNullOrBlank()) {
         call.respond(HttpStatusCode.BadRequest, """{"error":"name and data are required"}""")
         return null
@@ -107,7 +107,7 @@ private suspend fun CompanionServer.receiveUploadedFile(call: ApplicationCall): 
 private suspend fun CompanionServer.decodeUploadedFile(
     call: ApplicationCall,
     name: String,
-    data: String
+    data: String,
 ): Pair<String, ByteArray>? {
     val safeName = File(name).name.ifBlank { "upload.pdf" }
     val ext = safeName.substringAfterLast('.', "").lowercase()
@@ -129,10 +129,12 @@ internal suspend fun CompanionServer.handlePresentationFileUpload(call: Applicat
         val ext = safeName.substringAfterLast('.', "").lowercase()
         val uploadDir = deviceUploadDir.also { it.mkdirs() }
         val uniqueName = if (File(uploadDir, safeName).exists()) {
-            val ts   = System.currentTimeMillis()
+            val ts = System.currentTimeMillis()
             val base = safeName.substringBeforeLast('.', safeName)
             "${base}_$ts.$ext"
-        } else safeName
+        } else {
+            safeName
+        }
         val file = File(uploadDir, uniqueName)
         file.writeBytes(fileBytes)
         pruneDeviceUploads()
@@ -142,15 +144,19 @@ internal suspend fun CompanionServer.handlePresentationFileUpload(call: Applicat
         presentations._lastDeviceUploadedPresentationId = id
         val uploadClientId = call.request.headers[Constants.HEADER_DEVICE_ID] ?: ""
         scope.launch { onPresentationUploaded.emit(file) }
-        scope.launch { onInstantAction.emit(CompanionServer.RemoteInstantAction(
-            actionType = "upload",
-            title = RemoteLabel.Text(file.name),
-            detail = RemoteLabel.Size(fileBytes.size.toLong()),
-            clientId = uploadClientId
-        )) }
+        scope.launch {
+            onInstantAction.emit(
+                CompanionServer.RemoteInstantAction(
+                    actionType = "upload",
+                    title = RemoteLabel.Text(file.name),
+                    detail = RemoteLabel.Size(fileBytes.size.toLong()),
+                    clientId = uploadClientId,
+                ),
+            )
+        }
         call.respondText(
             """{"ok":true,"id":"$id","name":"${file.nameWithoutExtension.replace("\"", "\\\"")}"}""",
-            ContentType.Application.Json
+            ContentType.Application.Json,
         )
     } catch (e: CancellationException) {
         throw e
@@ -166,6 +172,6 @@ internal suspend fun CompanionServer.handlePresentationFileUpload(call: Applicat
 private suspend fun CompanionServer.uploadFailed(call: ApplicationCall, e: Exception) {
     call.respond(
         HttpStatusCode.InternalServerError,
-        """{"error":"upload failed: ${e.message?.replace("\"", "\\\"")}"}"""
+        """{"error":"upload failed: ${e.message?.replace("\"", "\\\"")}"}""",
     )
 }

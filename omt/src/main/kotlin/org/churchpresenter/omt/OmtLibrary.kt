@@ -14,7 +14,7 @@ package org.churchpresenter.omt
  * There is no `initialize` here, and that is the library's shape rather than a gap: `libomt` has no
  * runtime to bring up. Its discovery and logging threads start on first use and stop at [shutdown].
  */
-@Suppress("TooManyFunctions")  // One function per native call: the count is the C API's, not a design choice.
+@Suppress("TooManyFunctions") // One function per native call: the count is the C API's, not a design choice.
 interface OmtLibrary {
     /**
      * Where the library writes its own log, or null to write none.

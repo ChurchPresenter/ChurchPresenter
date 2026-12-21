@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -28,21 +27,17 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.WindowPosition
 import androidx.compose.ui.window.rememberWindowState
-import java.awt.GraphicsEnvironment
-import java.awt.Rectangle
-import java.awt.SplashScreen
-import java.util.Locale
-import kotlin.random.Random
 import kotlinx.coroutines.delay
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_app_icon
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.app_name
@@ -65,14 +60,19 @@ import org.churchpresenter.strings.generated.resources.splash_message_pews
 import org.churchpresenter.strings.generated.resources.splash_message_plants
 import org.churchpresenter.strings.generated.resources.splash_message_projector
 import org.churchpresenter.strings.generated.resources.splash_message_seat
-import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.DefaultAppShapes
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import java.awt.GraphicsEnvironment
+import java.awt.Rectangle
+import java.awt.SplashScreen
+import java.util.Locale
+import kotlin.random.Random
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 // The splash looks the same whatever the theme: the launcher shows a picture of it
 // (appResources/common/splash.png) before any setting has been read, and this takes its place.
@@ -146,12 +146,12 @@ internal fun SplashWindow(over: Rectangle?) {
         state = rememberWindowState(
             width = (SPLASH_WIDTH / scale).dp,
             height = (SPLASH_HEIGHT / scale).dp,
-            position = splashPosition(over, scale)
+            position = splashPosition(over, scale),
         ),
         undecorated = true,
         transparent = true,
         resizable = false,
-        alwaysOnTop = true
+        alwaysOnTop = true,
     ) {
         // Drawn at the launcher picture's size too: the card is laid out in dp, so undo the scale.
         val density = LocalDensity.current
@@ -202,41 +202,41 @@ internal fun SplashCard(message: String, dotsAtMs: (() -> Long)? = null) {
                 .size(420.dp, 116.dp)
                 .clip(CARD_SHAPE)
                 .background(Brush.linearGradient(listOf(CARD_TOP_LEFT, CARD_BOTTOM_RIGHT), Offset.Zero))
-                .border(1.dp, CARD_EDGE, CARD_SHAPE)
+                .border(1.dp, CARD_EDGE, CARD_SHAPE),
         ) {
             Image(
                 painter = painterResource(IconRes.drawable.ic_app_icon),
                 contentDescription = null,
-                modifier = Modifier.offset(24.dp, 18.dp).size(80.dp)
+                modifier = Modifier.offset(24.dp, 18.dp).size(80.dp),
             )
             Text(
                 text = stringResource(Res.string.app_name),
                 color = NAME_COLOR,
                 fontSize = 25.sp,
-                lineHeight = 30.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
-                modifier = Modifier.offset(124.dp, 26.dp)
+                modifier = Modifier.offset(124.dp, 26.dp),
             )
             Text(
                 text = message,
                 color = MESSAGE_COLOR,
                 fontSize = AppTheme.typography.caption.fontSize,
-                lineHeight = 18.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.offset(124.dp, 63.dp).width(280.dp)
+                modifier = Modifier.offset(124.dp, 63.dp).width(280.dp),
             )
         }
         // Placed from the splash's corner, as the launcher's are, so they do not move at the handover.
-        if (dotsAtMs != null) Canvas(Modifier.size(SPLASH_WIDTH.dp, SPLASH_HEIGHT.dp)) {
-            val at = dotsAtMs()
-            repeat(DOT_COUNT) { index ->
-                drawCircle(
-                    color = Color(DOT_RGB).copy(alpha = dotAlpha(at, index)),
-                    radius = DOT_RADIUS.dp.toPx(),
-                    center = Offset((FIRST_DOT_X + DOT_SPACING * index).dp.toPx(), DOT_Y.dp.toPx()),
-                )
+        if (dotsAtMs != null) {
+            Canvas(Modifier.size(SPLASH_WIDTH.dp, SPLASH_HEIGHT.dp)) {
+                val at = dotsAtMs()
+                repeat(DOT_COUNT) { index ->
+                    drawCircle(
+                        color = Color(DOT_RGB).copy(alpha = dotAlpha(at, index)),
+                        radius = DOT_RADIUS.dp.toPx(),
+                        center = Offset((FIRST_DOT_X + DOT_SPACING * index).dp.toPx(), DOT_Y.dp.toPx()),
+                    )
+                }
             }
         }
     }

@@ -6,14 +6,14 @@ import org.churchpresenter.calendar.generated.resources.Res
 import org.churchpresenter.calendar.generated.resources.calendar_items_count
 import org.churchpresenter.calendar.generated.resources.calendar_items_count_one
 import org.churchpresenter.calendar.generated.resources.calendar_kind_midweek
-import org.churchpresenter.calendar.generated.resources.calendar_kind_special
 import org.churchpresenter.calendar.generated.resources.calendar_kind_midweek_short
+import org.churchpresenter.calendar.generated.resources.calendar_kind_special
 import org.churchpresenter.calendar.generated.resources.calendar_kind_special_short
 import org.churchpresenter.calendar.generated.resources.calendar_kind_sunday
 import org.churchpresenter.calendar.generated.resources.calendar_kind_sunday_short
 import org.churchpresenter.calendar.model.ServiceKind
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.FallbackColors
+import org.jetbrains.compose.resources.stringResource
 
 private const val HEX_RADIX = 16
 private const val OPAQUE = 0xFF000000L
@@ -34,7 +34,7 @@ fun kindLabel(kind: ServiceKind): String = stringResource(
         ServiceKind.SUNDAY -> Res.string.calendar_kind_sunday
         ServiceKind.MIDWEEK -> Res.string.calendar_kind_midweek
         ServiceKind.SPECIAL -> Res.string.calendar_kind_special
-    }
+    },
 )
 
 /** `#RRGGBB` to an opaque [Color]. Anything unparseable is grey rather than a crash — the file is
@@ -52,7 +52,7 @@ fun kindShortLabel(kind: ServiceKind): String = stringResource(
         ServiceKind.SUNDAY -> Res.string.calendar_kind_sunday_short
         ServiceKind.MIDWEEK -> Res.string.calendar_kind_midweek_short
         ServiceKind.SPECIAL -> Res.string.calendar_kind_special_short
-    }
+    },
 )
 
 /** `1 item` / `4 items` — one place, so the chip and the run-of-show header cannot disagree. */

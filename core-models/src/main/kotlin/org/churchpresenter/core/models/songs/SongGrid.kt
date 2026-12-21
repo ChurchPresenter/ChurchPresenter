@@ -44,8 +44,10 @@ object SongGrid {
     private fun SongItem.matches(query: String): Boolean {
         val words = query.trim().lowercase().split(WHITESPACE).filter { it.isNotEmpty() }
         if (words.isEmpty()) return true
-        val haystack = (listOf(number, title, author, composer, tune, ccliNumber, songbook) +
-            extraTranslations().map { it.title })
+        val haystack = (
+            listOf(number, title, author, composer, tune, ccliNumber, songbook) +
+                extraTranslations().map { it.title }
+            )
             .joinToString(" ") { it.lowercase() }
         return words.all { it in haystack }
     }
@@ -61,7 +63,7 @@ object SongGrid {
         val ordered = when (view.sortBy) {
             // Numbers sort as numbers: by string, song 10 comes before song 2.
             SortColumn.NUMBER -> songs.sortedWith(
-                compareBy({ it.number.toLongOrNull() ?: Long.MAX_VALUE }, { it.number })
+                compareBy({ it.number.toLongOrNull() ?: Long.MAX_VALUE }, { it.number }),
             )
             SortColumn.TITLE -> songs.byText { it.title }
             SortColumn.SECONDARY_TITLE -> songs.byText { it.secondaryTitle }
@@ -73,7 +75,7 @@ object SongGrid {
             SortColumn.CCLI -> songs.byText { it.ccliNumber }
             // Unmeasured songs last, as blanks are everywhere else in this grid.
             SortColumn.DURATION -> songs.sortedWith(
-                compareBy({ durationOf(it) == null }, { durationOf(it) ?: 0 }, { it.title.lowercase() })
+                compareBy({ durationOf(it) == null }, { durationOf(it) ?: 0 }, { it.title.lowercase() }),
             )
             // Within a songbook the number is the order the book itself is in.
             SortColumn.SONGBOOK -> songs.sortedWith(
@@ -81,7 +83,7 @@ object SongGrid {
                     { it.songbook.lowercase() },
                     { it.number.toLongOrNull() ?: Long.MAX_VALUE },
                     { it.title.lowercase() },
-                )
+                ),
             )
         }
         return if (view.ascending) ordered else ordered.reversed()

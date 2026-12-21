@@ -59,7 +59,10 @@ class AvfoundationIndexDriftTest {
 
     /** The capture card as the operator saved it, back when it was at index 2. */
     private fun savedCard(path: String = "avfoundation://2") = SceneSource.CameraSource(
-        id = "layer-1", name = "Camera", devicePath = path, deviceName = "USB3 Video",
+        id = "layer-1",
+        name = "Camera",
+        devicePath = path,
+        deviceName = "USB3 Video",
     )
 
     @Test
@@ -131,7 +134,10 @@ class AvfoundationIndexDriftTest {
     @Test
     fun `a device saved without a name has nothing to match on`() {
         val nameless = SceneSource.CameraSource(
-            id = "layer-1", name = "Camera", devicePath = "avfoundation://2", deviceName = "",
+            id = "layer-1",
+            name = "Camera",
+            devicePath = "avfoundation://2",
+            deviceName = "",
         )
         assertFalse(needsAvfResolution(nameless))
         assertEquals(AvfResolution.NotApplicable, resolveAvfoundationDevice(nameless, devices(fullListing)))
@@ -140,12 +146,18 @@ class AvfoundationIndexDriftTest {
     @Test
     fun `devices in other index spaces are left alone`() {
         val windows = SceneSource.CameraSource(
-            id = "layer-1", name = "Camera",
-            devicePath = "dshow://:dshow-vdev=USB3 Video", deviceName = "USB3 Video",
+            id = "layer-1",
+            name = "Camera",
+            devicePath = "dshow://:dshow-vdev=USB3 Video",
+            deviceName = "USB3 Video",
         )
         val card = SceneSource.CameraSource(
-            id = "layer-1", name = "Camera", devicePath = "decklink://1",
-            deviceName = "DeckLink Mini Recorder", isDeckLink = true, deckLinkIndex = 1,
+            id = "layer-1",
+            name = "Camera",
+            devicePath = "decklink://1",
+            deviceName = "DeckLink Mini Recorder",
+            isDeckLink = true,
+            deckLinkIndex = 1,
         )
         assertFalse(needsAvfResolution(windows))
         assertFalse(needsAvfResolution(card))

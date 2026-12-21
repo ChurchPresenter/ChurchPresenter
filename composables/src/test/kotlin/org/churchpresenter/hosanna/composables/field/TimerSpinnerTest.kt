@@ -22,13 +22,13 @@ import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runComposeUiTest
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 import org.churchpresenter.hosanna.composables.defaults.HoldRepeatDefaults
 import org.churchpresenter.hosanna.composables.model.TimerPreset
 import org.churchpresenter.hosanna.composables.model.TimerSpinnerLabels
 import org.churchpresenter.hosanna.composables.testing.HosannaSurface
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 class TimerSpinnerTest {
 
@@ -69,7 +69,10 @@ class TimerSpinnerTest {
         mainClock.autoAdvance = false
         val value = spinner(0)
         mainClock.advanceTimeByFrame()
-        plus(seconds).performMouseInput { moveTo(center); press() }
+        plus(seconds).performMouseInput {
+            moveTo(center)
+            press()
+        }
         mainClock.advanceTimeBy(HoldRepeatDefaults.DELAY_MILLIS + HoldRepeatDefaults.REPEAT_MILLIS * 2)
         val held = value()
         assertTrue(held >= 2, "held for ${held}s")
@@ -86,7 +89,10 @@ class TimerSpinnerTest {
     @Test
     fun `the wheel steps the unit under it`() = runComposeUiTest {
         val value = spinner(300)
-        onAllNodesWithText("05")[0].performMouseInput { moveTo(center); scroll(-1f) }
+        onAllNodesWithText("05")[0].performMouseInput {
+            moveTo(center)
+            scroll(-1f)
+        }
         waitForIdle()
         assertEquals(360, value())
     }

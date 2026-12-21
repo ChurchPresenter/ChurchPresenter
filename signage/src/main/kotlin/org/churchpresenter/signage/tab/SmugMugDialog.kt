@@ -1,17 +1,7 @@
 package org.churchpresenter.signage.tab
 
-import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
-import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
-import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Error
-import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.ui.text.font.FontWeight
-import org.churchpresenter.strings.generated.resources.signage_smugmug_subtitle
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,11 +9,13 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.surface.AlertDialog
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Error
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -38,6 +30,15 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.sharedui.composables.LabeledCheckbox
 import org.churchpresenter.sharedui.composables.NumberSettingsTextField
 import org.churchpresenter.sharedui.composables.SettingsScrollbar
@@ -48,6 +49,7 @@ import org.churchpresenter.signage.smugmug.SmugMugSite
 import org.churchpresenter.signage.smugmug.SmugMugStatusException
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.save
+import org.churchpresenter.strings.generated.resources.signage_smugmug_found
 import org.churchpresenter.strings.generated.resources.signage_smugmug_galleries
 import org.churchpresenter.strings.generated.resources.signage_smugmug_galleries_hint
 import org.churchpresenter.strings.generated.resources.signage_smugmug_get_key
@@ -56,12 +58,12 @@ import org.churchpresenter.strings.generated.resources.signage_smugmug_key
 import org.churchpresenter.strings.generated.resources.signage_smugmug_key_hint
 import org.churchpresenter.strings.generated.resources.signage_smugmug_looking
 import org.churchpresenter.strings.generated.resources.signage_smugmug_name
-import org.churchpresenter.strings.generated.resources.signage_smugmug_found
 import org.churchpresenter.strings.generated.resources.signage_smugmug_not_found
 import org.churchpresenter.strings.generated.resources.signage_smugmug_photos
 import org.churchpresenter.strings.generated.resources.signage_smugmug_seconds
 import org.churchpresenter.strings.generated.resources.signage_smugmug_site
 import org.churchpresenter.strings.generated.resources.signage_smugmug_site_hint
+import org.churchpresenter.strings.generated.resources.signage_smugmug_subtitle
 import org.churchpresenter.strings.generated.resources.signage_smugmug_test
 import org.churchpresenter.strings.generated.resources.signage_smugmug_title
 import org.churchpresenter.strings.generated.resources.signage_smugmug_title_edit
@@ -69,16 +71,13 @@ import org.churchpresenter.strings.generated.resources.signage_smugmug_unlisted
 import org.churchpresenter.strings.generated.resources.signage_smugmug_unlisted_hint
 import org.churchpresenter.strings.generated.resources.signage_smugmug_unreachable
 import org.churchpresenter.strings.generated.resources.signage_smugmug_wrong_key
-import org.jetbrains.compose.resources.stringResource
-import java.io.IOException
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
+import org.jetbrains.compose.resources.stringResource
+import java.io.IOException
 
 /** Looks a site up for the dialog, with what it found (or why not) in [result]. */
 private class SiteLookup(private val lookUp: suspend (site: String, key: String) -> SmugMugSite) {
@@ -347,8 +346,7 @@ private fun LookupLine(lookup: Lookup, unlisted: Boolean, excluded: Set<String>)
         }
         Text(
             text,
-            style = AppTheme.typography.caption,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.captionSemiBold,
             color = colour,
             modifier = Modifier.testTag(SMUGMUG_LOOKUP_TAG),
         )

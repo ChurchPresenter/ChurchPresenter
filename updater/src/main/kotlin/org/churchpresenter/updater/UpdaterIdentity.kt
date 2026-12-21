@@ -8,7 +8,7 @@ private const val UNKNOWN_VERSION = "unknown"
  * its `User-Agent`, and whether it is a release, which gates the download beacon.
  *
  * A parameter rather than a `BuildConfig` read because `BuildConfig` is generated into
- * `:composeApp` and does not exist here. `main.kt` passes the real values to
+ * `:composeApp` and does not exist here. `Main.kt` passes the real values to
  * [UpdateChecker.initialize]; the defaults are a dev build of an unknown version, which no release
  * can fail to be newer than and which never sends the beacon.
  */

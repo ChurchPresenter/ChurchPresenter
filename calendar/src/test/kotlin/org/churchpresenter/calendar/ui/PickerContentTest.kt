@@ -32,7 +32,11 @@ class PickerContentTest {
         id = "p1",
         name = "Five minute countdown",
         item = ScheduleItem.AnnouncementItem(
-            id = "t", text = "", isTimer = true, timerMode = TimerModes.DURATION, timerMinutes = 5,
+            id = "t",
+            text = "",
+            isTimer = true,
+            timerMode = TimerModes.DURATION,
+            timerMinutes = 5,
         ),
     )
 

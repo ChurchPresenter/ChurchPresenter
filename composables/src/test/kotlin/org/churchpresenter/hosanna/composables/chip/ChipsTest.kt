@@ -6,7 +6,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -17,31 +21,27 @@ import androidx.compose.ui.test.assertHeightIsEqualTo
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
-import androidx.compose.ui.test.onNodeWithContentDescription
-import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.captureToImage
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toPixelMap
-import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.Modifier
-import org.churchpresenter.theme.ThemeMode
-import org.churchpresenter.theme.themeColorsFor
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.test.v2.runComposeUiTest
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertFalse
-import kotlin.test.assertTrue
 import org.churchpresenter.hosanna.composables.button.icon
 import org.churchpresenter.hosanna.composables.defaults.ChipDefaults
 import org.churchpresenter.hosanna.composables.model.ChipColor
 import org.churchpresenter.hosanna.composables.model.ChipSize
 import org.churchpresenter.hosanna.composables.testing.HosannaSurface
 import org.churchpresenter.hosanna.composables.testing.testIcon
+import org.churchpresenter.theme.ThemeMode
+import org.churchpresenter.theme.themeColorsFor
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 private const val FILL_INSET = 4
 
@@ -175,7 +175,12 @@ class ChipsTest {
         setContent {
             HosannaSurface {
                 FavoriteFileChip(
-                    "Old.pptx", { changes++ }, true, { changes++ }, "Remove from favorites", enabled = false,
+                    "Old.pptx",
+                    { changes++ },
+                    true,
+                    { changes++ },
+                    "Remove from favorites",
+                    enabled = false,
                 )
             }
         }

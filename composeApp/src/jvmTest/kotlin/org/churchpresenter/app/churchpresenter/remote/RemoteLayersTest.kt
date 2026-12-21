@@ -1,13 +1,13 @@
 package org.churchpresenter.app.churchpresenter.remote
 
-import org.churchpresenter.liveoutput.setPropsOn
-import org.churchpresenter.liveoutput.propsOnAir
-import org.churchpresenter.liveshow.Cue
-import org.churchpresenter.liveoutput.showMessage
-import org.churchpresenter.liveoutput.messageOnAir
 import kotlinx.coroutines.runBlocking
 import org.churchpresenter.app.churchpresenter.TestSingletons
 import org.churchpresenter.liveoutput.PresenterManager
+import org.churchpresenter.liveoutput.messageOnAir
+import org.churchpresenter.liveoutput.propsOnAir
+import org.churchpresenter.liveoutput.setPropsOn
+import org.churchpresenter.liveoutput.showMessage
+import org.churchpresenter.liveshow.Cue
 import org.churchpresenter.server.InstanceLinkViewModel
 import org.churchpresenter.server.LiveStateDto
 import org.churchpresenter.settings.LinkLayers
@@ -223,8 +223,11 @@ class RemoteLayersTest {
     @Test
     fun `the follower matches the primary's props when it follows them`() {
         follower.setPropsOn(setOf("old"))
-        followProps(LiveStateDto(contentType = "PROPS", overlays = emptyList(), props = listOf("logo", "clock")),
-            follower, everything)
+        followProps(
+            LiveStateDto(contentType = "PROPS", overlays = emptyList(), props = listOf("logo", "clock")),
+            follower,
+            everything,
+        )
         assertEquals(setOf("logo", "clock"), follower.propsOnAir)
         val none = LiveStateDto(contentType = "PROPS", overlays = emptyList(), props = emptyList())
         followProps(none, follower, everything)

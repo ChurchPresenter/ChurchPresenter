@@ -8,7 +8,7 @@ Rules, structure and commands for this module only. The repo-wide rules are in t
 requests ("make the song background blue", "show John 3:16", "where do I add a song?") and the
 spotlight that rings real controls. The lamp is drawn in Compose (`LampMascot`), not an asset.
 
-A real Gradle module of this build: `include(":helper")`, `implementation(projects.helper)`. Its only
+A real Gradle module of this build: `include(":helper")`, `implementation(project(":helper"))`. Its only
 consumer is `:composeApp`. It takes `:shared-ui`, `:strings`, `:icons`, `:core-models`, `:settings`,
 `:theme`, `:calendar` (for `parseReference`) and `:diagnostics`, and nothing of `:composeApp`'s.
 

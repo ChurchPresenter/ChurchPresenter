@@ -1,19 +1,8 @@
 package org.churchpresenter.dialogs
 
-import org.churchpresenter.hosanna.composables.model.IconTone
-import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing08
-import org.churchpresenter.theme.spacing12
-import org.churchpresenter.theme.spacing16
-import org.churchpresenter.theme.spacing20
-import org.churchpresenter.theme.StateAlpha
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,8 +11,7 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,18 +21,29 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
+import org.churchpresenter.hosanna.composables.model.IconTone
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_close
 import org.churchpresenter.sharedui.composables.TooltipIconButton
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.close
-import org.churchpresenter.theme.elevationPalette
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing20
 import org.churchpresenter.theme.LiveToolPalette
 import org.churchpresenter.theme.LiveToolTint
 import org.churchpresenter.theme.LiveToolTints
+import org.churchpresenter.theme.StateAlpha
+import org.churchpresenter.theme.elevationPalette
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /** The live tools, each with its own hue so Message, Props and Macros read as different things. */
 enum class LiveTool(private val tints: LiveToolTints) {
@@ -97,8 +96,11 @@ fun LiveToolDialogHeader(tool: LiveTool, painter: Painter, title: String, purpos
     ) {
         LiveToolChip(tool, painter, size = 36.dp, iconSize = 18.dp)
         Column(modifier = Modifier.weight(1f)) {
-            Text(title, fontSize = AppTheme.typography.reading.fontSize, fontWeight = FontWeight.Bold,
-                color = AppTheme.colors.onSurface)
+            Text(
+                title,
+                style = AppTheme.typography.readingBold,
+                color = AppTheme.colors.onSurface,
+            )
             Text(purpose, fontSize = AppTheme.typography.caption.fontSize, color = AppTheme.colors.onSurfaceVariant)
         }
         TooltipIconButton(
@@ -118,7 +120,6 @@ fun LiveToolSectionLabel(text: String, modifier: Modifier = Modifier) {
         text.uppercase(),
         fontSize = AppTheme.typography.captionSmall.fontSize,
         fontWeight = FontWeight.ExtraBold,
-        letterSpacing = 0.11.em,
         color = AppTheme.colors.onSurfaceVariant,
         modifier = modifier,
     )

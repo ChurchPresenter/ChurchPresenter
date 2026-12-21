@@ -4,8 +4,8 @@ package org.churchpresenter.songs
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onRoot
@@ -24,8 +24,13 @@ import kotlin.test.assertTrue
 class SongTableHeaderSortResizeTest {
 
     private val optional = setOf(
-        SongColumnId.SONGBOOK, SongColumnId.TUNE, SongColumnId.PLAY_COUNT, SongColumnId.AUTHOR, SongColumnId.COMPOSER,
-        SongColumnId.ORDER, SongColumnId.ALIAS,
+        SongColumnId.SONGBOOK,
+        SongColumnId.TUNE,
+        SongColumnId.PLAY_COUNT,
+        SongColumnId.AUTHOR,
+        SongColumnId.COMPOSER,
+        SongColumnId.ORDER,
+        SongColumnId.ALIAS,
     )
 
     private fun showing(colId: String) = optional - colId

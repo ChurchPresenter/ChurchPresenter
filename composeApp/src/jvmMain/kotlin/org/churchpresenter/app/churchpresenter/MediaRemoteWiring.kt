@@ -1,13 +1,13 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.server.broadcastMediaState
-import org.churchpresenter.server.MediaPlaybackState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import kotlinx.coroutines.delay
-import org.churchpresenter.server.CompanionServer
-import org.churchpresenter.media.viewmodel.MediaViewModel
 import org.churchpresenter.liveoutput.PresenterManager
+import org.churchpresenter.media.viewmodel.MediaViewModel
+import org.churchpresenter.server.CompanionServer
+import org.churchpresenter.server.MediaPlaybackState
+import org.churchpresenter.server.broadcastMediaState
 private const val SEEK_SETTLE_MS = 500L
 
 /**
@@ -15,7 +15,7 @@ private const val SEEK_SETTLE_MS = 500L
  * controls do here, and what the desktop reports back as the media state changes.
  *
  * Lifted out of `main()` as a composable. These are ordinary `LaunchedEffect` collectors with no
- * window attached, so unlike the rest of main.kt they can be composed — and therefore tested —
+ * window attached, so unlike the rest of Main.kt they can be composed — and therefore tested —
  * on their own.
  */
 @Composable

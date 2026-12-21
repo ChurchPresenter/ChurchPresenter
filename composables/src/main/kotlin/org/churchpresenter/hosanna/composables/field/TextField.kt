@@ -1,21 +1,11 @@
 package org.churchpresenter.hosanna.composables.field
 
-import androidx.compose.ui.layout.layout
-import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.foundation.ScrollState
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.rememberScrollbarAdapter
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.VerticalScrollbar
-import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -25,48 +15,58 @@ import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.theme.AppRadius
-import org.churchpresenter.theme.StateAlpha
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.asOverline
 import org.churchpresenter.hosanna.composables.button.icon
 import org.churchpresenter.hosanna.composables.defaults.FieldDefaults
 import org.churchpresenter.hosanna.composables.foundation.dashedBorder
 import org.churchpresenter.hosanna.composables.foundation.fieldColors
 import org.churchpresenter.hosanna.composables.foundation.fieldState
 import org.churchpresenter.hosanna.composables.foundation.focusRing
-import org.churchpresenter.theme.tabular
 import org.churchpresenter.icons.generated.resources.Res
 import org.churchpresenter.icons.generated.resources.ic_close
 import org.churchpresenter.icons.generated.resources.ic_warning
+import org.churchpresenter.theme.AppRadius
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.StateAlpha
+import org.churchpresenter.theme.asOverline
+import org.churchpresenter.theme.tabular
 import org.jetbrains.compose.resources.painterResource
 
 private val EaseOut = CubicBezierEasing(0f, 0f, 0.58f, 1f)
@@ -248,7 +248,10 @@ internal fun TextFieldFrame(
     val typography = AppTheme.typography
     val multiline = look.multiline
     val clear = showClear(
-        look.clearContentDescription != null, text, look.enabled && !look.readOnly, hovered || focused,
+        look.clearContentDescription != null,
+        text,
+        look.enabled && !look.readOnly,
+        hovered || focused,
     )
     Column(modifier) {
         val area = if (look.fillHeight) Modifier.weight(1f) else Modifier

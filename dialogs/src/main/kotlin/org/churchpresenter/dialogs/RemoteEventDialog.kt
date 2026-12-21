@@ -1,10 +1,5 @@
 package org.churchpresenter.dialogs
 
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.server.RemoteEvent
-import org.churchpresenter.server.RemoteEventType
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,9 +17,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Block
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Cast
-import androidx.compose.material.icons.filled.Computer
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Computer
 import androidx.compose.material.icons.filled.EventBusy
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.QuestionAnswer
@@ -32,65 +27,68 @@ import androidx.compose.material.icons.filled.RemoveCircle
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Smartphone
 import androidx.compose.material.icons.filled.Star
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.server.RemoteEvent
+import org.churchpresenter.server.RemoteEventType
 import org.churchpresenter.sharedui.utils.LocalMainWindowState
-import org.churchpresenter.theme.ProvideUiScale
+import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.remote_api_calendar_enroll
-import org.churchpresenter.strings.generated.resources.remote_api_calendar_enroll_detail
 import org.churchpresenter.strings.generated.resources.allow
 import org.churchpresenter.strings.generated.resources.allow_for_session
 import org.churchpresenter.strings.generated.resources.allow_permanently
 import org.churchpresenter.strings.generated.resources.block_for_session
 import org.churchpresenter.strings.generated.resources.block_permanently
 import org.churchpresenter.strings.generated.resources.deny
+import org.churchpresenter.strings.generated.resources.instance_link_follower_badge
 import org.churchpresenter.strings.generated.resources.remote_api_add_to_schedule
-import org.churchpresenter.strings.generated.resources.remote_api_presentation_connect
-import org.churchpresenter.strings.generated.resources.remote_api_presentation_connect_detail
-import org.churchpresenter.strings.generated.resources.remote_api_project
-import org.churchpresenter.strings.generated.resources.remote_api_remove_from_schedule
-import org.churchpresenter.strings.generated.resources.remote_api_qa_add
-import org.churchpresenter.strings.generated.resources.remote_api_qa_edit
-import org.churchpresenter.strings.generated.resources.remote_api_qa_delete
-import org.churchpresenter.strings.generated.resources.remote_api_qa_approve
-import org.churchpresenter.strings.generated.resources.remote_api_qa_deny
-import org.churchpresenter.strings.generated.resources.remote_api_qa_done
-import org.churchpresenter.strings.generated.resources.remote_api_qa_display
-import org.churchpresenter.strings.generated.resources.remote_api_qa_clear_display
-import org.churchpresenter.strings.generated.resources.remote_api_qa_clear_all
-import org.churchpresenter.strings.generated.resources.remote_api_qa_admin_connect
-import org.churchpresenter.strings.generated.resources.remote_api_qa_admin_connect_detail
+import org.churchpresenter.strings.generated.resources.remote_api_calendar_enroll
+import org.churchpresenter.strings.generated.resources.remote_api_calendar_enroll_detail
 import org.churchpresenter.strings.generated.resources.remote_api_musician_connect
 import org.churchpresenter.strings.generated.resources.remote_api_musician_connect_detail
 import org.churchpresenter.strings.generated.resources.remote_api_planner_connect
 import org.churchpresenter.strings.generated.resources.remote_api_planner_connect_detail
+import org.churchpresenter.strings.generated.resources.remote_api_presentation_connect
+import org.churchpresenter.strings.generated.resources.remote_api_presentation_connect_detail
+import org.churchpresenter.strings.generated.resources.remote_api_project
+import org.churchpresenter.strings.generated.resources.remote_api_qa_add
+import org.churchpresenter.strings.generated.resources.remote_api_qa_admin_connect
+import org.churchpresenter.strings.generated.resources.remote_api_qa_admin_connect_detail
+import org.churchpresenter.strings.generated.resources.remote_api_qa_approve
+import org.churchpresenter.strings.generated.resources.remote_api_qa_clear_all
+import org.churchpresenter.strings.generated.resources.remote_api_qa_clear_display
+import org.churchpresenter.strings.generated.resources.remote_api_qa_delete
+import org.churchpresenter.strings.generated.resources.remote_api_qa_deny
+import org.churchpresenter.strings.generated.resources.remote_api_qa_display
+import org.churchpresenter.strings.generated.resources.remote_api_qa_done
+import org.churchpresenter.strings.generated.resources.remote_api_qa_edit
+import org.churchpresenter.strings.generated.resources.remote_api_remove_from_schedule
 import org.churchpresenter.strings.generated.resources.remote_api_request_title
 import org.churchpresenter.strings.generated.resources.remote_api_request_title_queued
 import org.churchpresenter.strings.generated.resources.remote_client_allowed_badge
 import org.churchpresenter.strings.generated.resources.remote_client_blocked_badge
-import org.churchpresenter.strings.generated.resources.instance_link_follower_badge
 import org.churchpresenter.strings.generated.resources.remote_client_label
 import org.churchpresenter.strings.generated.resources.remote_queue_waiting_many
 import org.churchpresenter.strings.generated.resources.remote_queue_waiting_one
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
-import org.churchpresenter.theme.spacing20
+import org.churchpresenter.theme.ProvideUiScale
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun resolveRemoteEventPresentation(
@@ -102,31 +100,32 @@ fun resolveRemoteEventPresentation(
     val actionLabel = when (event.type) {
         RemoteEventType.ADD_TO_SCHEDULE -> stringResource(Res.string.remote_api_add_to_schedule)
         RemoteEventType.REMOVE_FROM_SCHEDULE -> stringResource(Res.string.remote_api_remove_from_schedule)
-        RemoteEventType.PROJECT         -> stringResource(Res.string.remote_api_project)
+        RemoteEventType.PROJECT -> stringResource(Res.string.remote_api_project)
         RemoteEventType.PRESENTATION_CONNECT -> stringResource(Res.string.remote_api_presentation_connect)
         RemoteEventType.CALENDAR_ENROLL -> stringResource(Res.string.remote_api_calendar_enroll)
-        RemoteEventType.QA_ADD          -> stringResource(Res.string.remote_api_qa_add)
-        RemoteEventType.QA_EDIT         -> stringResource(Res.string.remote_api_qa_edit)
-        RemoteEventType.QA_DELETE       -> stringResource(Res.string.remote_api_qa_delete)
-        RemoteEventType.QA_APPROVE      -> stringResource(Res.string.remote_api_qa_approve)
-        RemoteEventType.QA_DENY         -> stringResource(Res.string.remote_api_qa_deny)
-        RemoteEventType.QA_DONE         -> stringResource(Res.string.remote_api_qa_done)
-        RemoteEventType.QA_DISPLAY      -> stringResource(Res.string.remote_api_qa_display)
+        RemoteEventType.QA_ADD -> stringResource(Res.string.remote_api_qa_add)
+        RemoteEventType.QA_EDIT -> stringResource(Res.string.remote_api_qa_edit)
+        RemoteEventType.QA_DELETE -> stringResource(Res.string.remote_api_qa_delete)
+        RemoteEventType.QA_APPROVE -> stringResource(Res.string.remote_api_qa_approve)
+        RemoteEventType.QA_DENY -> stringResource(Res.string.remote_api_qa_deny)
+        RemoteEventType.QA_DONE -> stringResource(Res.string.remote_api_qa_done)
+        RemoteEventType.QA_DISPLAY -> stringResource(Res.string.remote_api_qa_display)
         RemoteEventType.QA_CLEAR_DISPLAY -> stringResource(Res.string.remote_api_qa_clear_display)
-        RemoteEventType.QA_CLEAR_ALL    -> stringResource(Res.string.remote_api_qa_clear_all)
+        RemoteEventType.QA_CLEAR_ALL -> stringResource(Res.string.remote_api_qa_clear_all)
         RemoteEventType.QA_ADMIN_CONNECT -> stringResource(Res.string.remote_api_qa_admin_connect)
         RemoteEventType.MUSICIAN_CONNECT -> stringResource(Res.string.remote_api_musician_connect)
         RemoteEventType.PLANNER_CONNECT -> stringResource(Res.string.remote_api_planner_connect)
-        else                            -> stringResource(Res.string.remote_api_request_title)
+        else -> stringResource(Res.string.remote_api_request_title)
     }
     val typeIcon: ImageVector = when (event.type) {
         RemoteEventType.ADD_TO_SCHEDULE -> Icons.Filled.CalendarMonth
         RemoteEventType.REMOVE_FROM_SCHEDULE -> Icons.Filled.EventBusy
-        RemoteEventType.PROJECT         -> Icons.Filled.Cast
+        RemoteEventType.PROJECT -> Icons.Filled.Cast
         RemoteEventType.PRESENTATION_CONNECT,
         RemoteEventType.CALENDAR_ENROLL,
         RemoteEventType.QA_ADMIN_CONNECT,
-        RemoteEventType.MUSICIAN_CONNECT -> Icons.Filled.Smartphone
+        RemoteEventType.MUSICIAN_CONNECT,
+        -> Icons.Filled.Smartphone
         RemoteEventType.PLANNER_CONNECT -> Icons.Filled.Computer
         RemoteEventType.QA_ADD,
         RemoteEventType.QA_EDIT,
@@ -136,13 +135,15 @@ fun resolveRemoteEventPresentation(
         RemoteEventType.QA_DONE,
         RemoteEventType.QA_DISPLAY,
         RemoteEventType.QA_CLEAR_DISPLAY,
-        RemoteEventType.QA_CLEAR_ALL -> Icons.Filled.QuestionAnswer
-        else                            -> Icons.Filled.Notifications
+        RemoteEventType.QA_CLEAR_ALL,
+        -> Icons.Filled.QuestionAnswer
+        else -> Icons.Filled.Notifications
     }
     // Go-live/project actions read as blue; schedule edits read as amber, matching the design.
     val typeAccent: Color = when (event.type) {
         RemoteEventType.ADD_TO_SCHEDULE,
-        RemoteEventType.REMOVE_FROM_SCHEDULE -> AppTheme.colors.warning
+        RemoteEventType.REMOVE_FROM_SCHEDULE,
+        -> AppTheme.colors.warning
         else -> AppTheme.colors.primary
     }
     val bodyTitle = event.title.ifBlank {
@@ -155,15 +156,16 @@ fun resolveRemoteEventPresentation(
             else -> ""
         }
     }
-    val remaining = queueSize - 1  // items behind this one
+    val remaining = queueSize - 1 // items behind this one
 
     // "Allow Permanently" is only shown when the client is not yet in any permanent list
     val showAllowPermanently = !isClientKnownAllowed && !isClientKnownBlocked
 
-    val dialogTitle = if (remaining > 0)
+    val dialogTitle = if (remaining > 0) {
         stringResource(Res.string.remote_api_request_title_queued, queueSize)
-    else
+    } else {
         stringResource(Res.string.remote_api_request_title)
+    }
 
     val dialogHeight = if (remaining > 0) REMOTE_EVENT_DIALOG_HEIGHT_QUEUED else REMOTE_EVENT_DIALOG_HEIGHT
 
@@ -270,103 +272,109 @@ fun RemoteEventDialogContent(
     onBlockPermanently: () -> Unit,
     onDeny: () -> Unit,
 ) {
-        Panel(
-            modifier = Modifier.fillMaxSize(),
-            color = AppTheme.colors.background
+    Panel(
+        modifier = Modifier.fillMaxSize(),
+        color = AppTheme.colors.background,
+    ) {
+        Column(
+            modifier = Modifier.fillMaxSize().padding(20.dp),
+            verticalArrangement = Arrangement.SpaceBetween,
         ) {
-            Column(
-                modifier = Modifier.fillMaxSize().padding(spacing20),
-                verticalArrangement = Arrangement.SpaceBetween
-            ) {
-                // ── Header ────────────────────────────────────────────────────
-                RemoteEventHeader(actionLabel, typeIcon, typeAccent, remaining, onAllow)
-                Spacer(Modifier.height(8.dp))
-                HorizontalDivider()
-                Spacer(Modifier.height(8.dp))
+            // ── Header ────────────────────────────────────────────────────
+            RemoteEventHeader(actionLabel, typeIcon, typeAccent, remaining, onAllow)
+            Spacer(Modifier.height(8.dp))
+            HorizontalDivider()
+            Spacer(Modifier.height(8.dp))
 
-                // ── Item details ──────────────────────────────────────────────
-                Column {
-                    Text(bodyTitle, style = AppTheme.typography.reading, fontWeight = FontWeight.SemiBold)
-                    if (event.detail.isNotBlank()) {
-                        Spacer(Modifier.height(4.dp))
-                        Text(event.detail, style = AppTheme.typography.body,
-                            color = AppTheme.colors.onSurface.copy(alpha = 0.7f))
-                    }
-                    // Show client identity if present
-                    if (event.clientId.isNotBlank()) {
-                        Spacer(Modifier.height(4.dp))
-                        RemoteClientIdentity(event, isClientKnownAllowed, isClientKnownBlocked, isInstanceLinkFollower)
-                    }
-                }
-
-                // "More waiting" hint
-                if (remaining > 0) {
-                    Spacer(Modifier.height(6.dp))
+            // ── Item details ──────────────────────────────────────────────
+            Column {
+                Text(bodyTitle, style = AppTheme.typography.readingSemiBold)
+                if (event.detail.isNotBlank()) {
+                    Spacer(Modifier.height(4.dp))
                     Text(
-                        text = if (remaining == 1) stringResource(Res.string.remote_queue_waiting_one)
-                               else stringResource(Res.string.remote_queue_waiting_many, remaining),
-                        style = AppTheme.typography.captionSmall,
-                        color = AppTheme.colors.onSurface.copy(alpha = 0.5f)
+                        event.detail,
+                        style = AppTheme.typography.body,
+                        color = AppTheme.colors.onSurface.copy(alpha = 0.7f),
+                    )
+                }
+                // Show client identity if present
+                if (event.clientId.isNotBlank()) {
+                    Spacer(Modifier.height(4.dp))
+                    RemoteClientIdentity(event, isClientKnownAllowed, isClientKnownBlocked, isInstanceLinkFollower)
+                }
+            }
+
+            // "More waiting" hint
+            if (remaining > 0) {
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    text = if (remaining == 1) {
+                        stringResource(Res.string.remote_queue_waiting_one)
+                    } else {
+                        stringResource(Res.string.remote_queue_waiting_many, remaining)
+                    },
+                    style = AppTheme.typography.captionSmall,
+                    color = AppTheme.colors.onSurface.copy(alpha = 0.5f),
+                )
+            }
+
+            Spacer(Modifier.weight(1f))
+
+            // ── Button rows ───────────────────────────────────────────────
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                // Left: block actions
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    ActionIconButton(
+                        tooltip = stringResource(Res.string.block_permanently),
+                        onClick = onBlockPermanently,
+                        icon = Icons.Filled.Block,
+                        style = ActionIconStyle.ErrorOutlined,
+                    )
+                    ActionIconButton(
+                        tooltip = stringResource(Res.string.block_for_session),
+                        onClick = onBlockForSession,
+                        icon = Icons.Filled.RemoveCircle,
+                        style = ActionIconStyle.ErrorFilled,
                     )
                 }
 
-                Spacer(Modifier.weight(1f))
-
-                // ── Button rows ───────────────────────────────────────────────
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    // Left: block actions
-                    Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
+                // Right: deny + allow actions
+                Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
+                    ActionIconButton(
+                        tooltip = stringResource(Res.string.deny),
+                        onClick = onDeny,
+                        icon = Icons.Filled.Close,
+                        style = ActionIconStyle.Outlined,
+                    )
+                    ActionIconButton(
+                        tooltip = stringResource(Res.string.allow_for_session),
+                        onClick = onAllowForSession,
+                        icon = Icons.Filled.Schedule,
+                        style = ActionIconStyle.PrimaryOutlined,
+                    )
+                    if (showAllowPermanently) {
                         ActionIconButton(
-                            tooltip = stringResource(Res.string.block_permanently),
-                            onClick = onBlockPermanently,
-                            icon = Icons.Filled.Block,
-                            style = ActionIconStyle.ErrorOutlined
-                        )
-                        ActionIconButton(
-                            tooltip = stringResource(Res.string.block_for_session),
-                            onClick = onBlockForSession,
-                            icon = Icons.Filled.RemoveCircle,
-                            style = ActionIconStyle.ErrorFilled
-                        )
-                    }
-
-                    // Right: deny + allow actions
-                    Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
-                        ActionIconButton(
-                            tooltip = stringResource(Res.string.deny),
-                            onClick = onDeny,
-                            icon = Icons.Filled.Close,
-                            style = ActionIconStyle.Outlined
-                        )
-                        ActionIconButton(
-                            tooltip = stringResource(Res.string.allow_for_session),
-                            onClick = onAllowForSession,
-                            icon = Icons.Filled.Schedule,
-                            style = ActionIconStyle.PrimaryOutlined
-                        )
-                        if (showAllowPermanently) {
-                            ActionIconButton(
-                                tooltip = stringResource(Res.string.allow_permanently),
-                                onClick = onAllowPermanently,
-                                icon = Icons.Filled.Star,
-                                style = ActionIconStyle.SuccessFilled
-                            )
-                        }
-                        ActionIconButton(
-                            tooltip = stringResource(Res.string.allow),
-                            onClick = onAllow,
-                            icon = Icons.Filled.Check,
-                            style = ActionIconStyle.PrimaryFilled
+                            tooltip = stringResource(Res.string.allow_permanently),
+                            onClick = onAllowPermanently,
+                            icon = Icons.Filled.Star,
+                            style = ActionIconStyle.SuccessFilled,
                         )
                     }
+                    ActionIconButton(
+                        tooltip = stringResource(Res.string.allow),
+                        onClick = onAllow,
+                        icon = Icons.Filled.Check,
+                        style = ActionIconStyle.PrimaryFilled,
+                    )
                 }
             }
         }
     }
+}
 
 private enum class ActionIconStyle {
     ErrorOutlined,
@@ -374,7 +382,7 @@ private enum class ActionIconStyle {
     Outlined,
     PrimaryOutlined,
     SuccessFilled,
-    PrimaryFilled
+    PrimaryFilled,
 }
 
 @Composable
@@ -382,7 +390,7 @@ private fun ActionIconButton(
     tooltip: String,
     onClick: () -> Unit,
     icon: ImageVector,
-    style: ActionIconStyle
+    style: ActionIconStyle,
 ) {
     Tooltip(text = tooltip) {
         when (style) {
@@ -446,17 +454,16 @@ private fun RemoteEventHeader(
                 .size(38.dp)
                 .clip(AppTheme.shapes.card)
                 .background(typeAccent.copy(alpha = 0.15f)),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             Icon(typeIcon, contentDescription = null, tint = typeAccent, modifier = Modifier.size(20.dp))
         }
         Spacer(Modifier.width(10.dp))
         Text(
             text = actionLabel,
-            style = AppTheme.typography.title,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.titleBold,
             color = typeAccent,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         )
         // Badge showing how many are queued behind this one
         if (remaining > 0) {
@@ -464,13 +471,12 @@ private fun RemoteEventHeader(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
                     .size(28.dp)
-                    .background(AppTheme.colors.error, CircleShape)
+                    .background(AppTheme.colors.error, CircleShape),
             ) {
                 Text(
                     text = "+$remaining",
-                    style = AppTheme.typography.captionSmall,
+                    style = AppTheme.typography.captionSmallBold,
                     color = AppTheme.colors.onError,
-                    fontWeight = FontWeight.Bold
                 )
             }
             Spacer(Modifier.width(8.dp))
@@ -493,23 +499,25 @@ private fun RemoteClientIdentity(
     isInstanceLinkFollower: Boolean,
 ) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(stringResource(Res.string.remote_client_label),
+        Text(
+            stringResource(Res.string.remote_client_label),
             style = AppTheme.typography.captionSmall,
-            color = AppTheme.colors.onSurface.copy(alpha = 0.5f))
+            color = AppTheme.colors.onSurface.copy(alpha = 0.5f),
+        )
         Spacer(Modifier.width(4.dp))
         Column {
             // Label (if set) shown as primary identifier
             if (event.clientLabel.isNotBlank()) {
                 Text(
                     text = event.clientLabel,
-                    style = AppTheme.typography.caption,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.captionSemiBold,
                     color = when {
                         isClientKnownAllowed -> AppTheme.colors.primary
                         isClientKnownBlocked -> AppTheme.colors.error
                         else -> AppTheme.colors.onSurface
                     },
-                    maxLines = 1, overflow = TextOverflow.Ellipsis
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
             // Raw device ID always shown (smaller when label present)
@@ -522,25 +530,32 @@ private fun RemoteClientIdentity(
                     isClientKnownBlocked -> AppTheme.colors.error
                     else -> AppTheme.colors.onSurface.copy(alpha = 0.7f)
                 },
-                maxLines = 1, overflow = TextOverflow.Ellipsis
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         }
         if (isClientKnownAllowed) {
             Spacer(Modifier.width(4.dp))
-            Text(stringResource(Res.string.remote_client_allowed_badge),
+            Text(
+                stringResource(Res.string.remote_client_allowed_badge),
                 style = AppTheme.typography.captionSmall,
-                color = AppTheme.colors.primary)
+                color = AppTheme.colors.primary,
+            )
         } else if (isClientKnownBlocked) {
             Spacer(Modifier.width(4.dp))
-            Text(stringResource(Res.string.remote_client_blocked_badge),
+            Text(
+                stringResource(Res.string.remote_client_blocked_badge),
                 style = AppTheme.typography.captionSmall,
-                color = AppTheme.colors.error)
+                color = AppTheme.colors.error,
+            )
         }
         if (isInstanceLinkFollower) {
             Spacer(Modifier.width(4.dp))
-            Text(stringResource(Res.string.instance_link_follower_badge),
-                style = AppTheme.typography.captionSmall, fontWeight = FontWeight.SemiBold,
-                color = AppTheme.colors.primary)
+            Text(
+                stringResource(Res.string.instance_link_follower_badge),
+                style = AppTheme.typography.captionSmallSemiBold,
+                color = AppTheme.colors.primary,
+            )
         }
     }
 }

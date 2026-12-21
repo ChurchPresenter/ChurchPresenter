@@ -51,9 +51,12 @@ class CompanionApiDtoDecodingTest {
             """{"items":[{"id":"a","type":"label","displayText":"A"}],"total":1}""",
         )
         assertEquals(1, response.total)
-        assertEquals("s9", json.decodeFromString<ScheduleSongDto>(
-            """{"id":"s9","songNumber":9,"title":"Nine","songbook":"Hymns"}""",
-        ).id)
+        assertEquals(
+            "s9",
+            json.decodeFromString<ScheduleSongDto>(
+                """{"id":"s9","songNumber":9,"title":"Nine","songbook":"Hymns"}""",
+            ).id,
+        )
     }
 
     @Test
@@ -143,9 +146,12 @@ class CompanionApiDtoDecodingTest {
 
     @Test
     fun `a live verse carries its text`() =
-        assertEquals("For God so loved", json.decodeFromString<LiveStateDto>(
-            """{"contentType":"BIBLE","verseText":"For God so loved"}""",
-        ).verseText)
+        assertEquals(
+            "For God so loved",
+            json.decodeFromString<LiveStateDto>(
+                """{"contentType":"BIBLE","verseText":"For God so loved"}""",
+            ).verseText,
+        )
 
     @Test
     fun `requests leave out what the client did not say`() {

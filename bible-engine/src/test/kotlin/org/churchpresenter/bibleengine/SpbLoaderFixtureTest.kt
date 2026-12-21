@@ -87,7 +87,9 @@ class SpbLoaderFixtureTest {
     @Test
     fun `malformed verse lines are skipped rather than failing the load`() {
         spb(
-            "ENG_TST.spb", "Test", "TST",
+            "ENG_TST.spb",
+            "Test",
+            "TST",
             listOf(
                 "not-a-verse-line",
                 "B040\tx\t1\t1\tbad book number",
@@ -120,7 +122,9 @@ class SpbLoaderFixtureTest {
     @Test
     fun `the chapter index groups verses of one chapter`() {
         spb(
-            "ENG_TST.spb", "Test", "TST",
+            "ENG_TST.spb",
+            "Test",
+            "TST",
             listOf(
                 verse("B040C001V001", 40, 1, 1, "one"),
                 verse("B040C001V002", 40, 1, 2, "two"),
@@ -214,9 +218,14 @@ class SpbLoaderFixtureTest {
 
     @Test
     fun `a cyrillic translation is detected as cyrillic and a latin one as latin`() {
-        spb("RUS_TWO.spb", "Two", "TWO", (1..12).joinToString("\n") {
-            verse("B040C009V%03d".format(it), 40, 9, it, "слово номер $it")
-        })
+        spb(
+            "RUS_TWO.spb",
+            "Two",
+            "TWO",
+            (1..12).joinToString("\n") {
+                verse("B040C009V%03d".format(it), 40, 9, it, "слово номер $it")
+            },
+        )
         spb("ENG_ONE.spb", "One", "ONE", pad())
 
         val byId = SpbLoader.loadAll().associateBy { it.abbreviation }
@@ -226,9 +235,14 @@ class SpbLoaderFixtureTest {
 
     @Test
     fun `a translation with no letters at all is neither latin nor cyrillic`() {
-        spb("XXX_NUM.spb", "Numbers", "NUM", (1..12).joinToString("\n") {
-            verse("B040C009V%03d".format(it), 40, 9, it, "123 456 789")
-        })
+        spb(
+            "XXX_NUM.spb",
+            "Numbers",
+            "NUM",
+            (1..12).joinToString("\n") {
+                verse("B040C009V%03d".format(it), 40, 9, it, "123 456 789")
+            },
+        )
 
         assertEquals(Script.OTHER, SpbLoader.loadAll().single().script)
     }
@@ -291,7 +305,9 @@ class SpbLoaderFixtureTest {
     @Test
     fun `verse rows with too few fields or a bad chapter or verse are skipped`() {
         spb(
-            "ENG_TST.spb", "Test", "TST",
+            "ENG_TST.spb",
+            "Test",
+            "TST",
             listOf(
                 "B040C001V002\t40\t1\t2",
                 "B040C001V003\t40\tx\t3\tbad chapter",

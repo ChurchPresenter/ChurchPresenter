@@ -89,7 +89,7 @@ class DbReplayTest {
                     "ADDED (${added.size}):\n" + added.joinToString("\n") { "  + $it" } + "\n" +
                     "REMOVED (${removed.size}):\n" + removed.joinToString("\n") { "  - $it" } + "\n" +
                     "If this change is intentional, regenerate with -Dreplay.updateGolden=true and " +
-                    "summarize the diff in the commit message."
+                    "summarize the diff in the commit message.",
             )
         }
     }
@@ -102,13 +102,13 @@ class DbReplayTest {
                 st.executeUpdate(
                     "CREATE TABLE transcriptions (id INTEGER PRIMARY KEY, ts_ms INTEGER, text TEXT, " +
                         "translated_text TEXT, speech_type TEXT, segment_id TEXT, session_id TEXT, " +
-                        "start_time REAL, is_final INTEGER DEFAULT 1, denied INTEGER DEFAULT 0)"
+                        "start_time REAL, is_final INTEGER DEFAULT 1, denied INTEGER DEFAULT 0)",
                 )
                 var ts = 1_000_000L
                 fun insert(text: String, speechType: String = "Speaking") {
                     st.executeUpdate(
                         "INSERT INTO transcriptions (ts_ms, text, speech_type, segment_id, session_id) " +
-                            "VALUES ($ts, '${text.replace("'", "''")}', '$speechType', 'seg-$ts', 'smoke')"
+                            "VALUES ($ts, '${text.replace("'", "''")}', '$speechType', 'seg-$ts', 'smoke')",
                     )
                     ts += 5_000
                 }
@@ -123,7 +123,7 @@ class DbReplayTest {
             conn.createStatement().use { st ->
                 val rs = st.executeQuery(
                     "SELECT id, ts_ms, text, translated_text, speech_type, segment_id, session_id, " +
-                        "start_time, is_final, denied FROM transcriptions ORDER BY ts_ms, id"
+                        "start_time, is_final, denied FROM transcriptions ORDER BY ts_ms, id",
                 )
                 while (rs.next()) {
                     rows.add(
@@ -138,7 +138,7 @@ class DbReplayTest {
                             startTime = null,
                             isFinal = true,
                             denied = false,
-                        )
+                        ),
                     )
                 }
             }
@@ -154,7 +154,7 @@ class DbReplayTest {
                 result.events.any {
                     it.reference.bookId == 43 && it.reference.chapter == 3 && it.reference.verseStart == 16
                 },
-                "expected John 3:16 to be detected; got: ${result.lines}"
+                "expected John 3:16 to be detected; got: ${result.lines}",
             )
             // Session/segment stamping flows through.
             assertTrue(result.events.all { it.sessionId == "smoke" })
@@ -164,18 +164,19 @@ class DbReplayTest {
     // Three nested `use` blocks: a connection, its statement, and the result set, each of which has
     // to close in order.
     @Suppress("NestedBlockDepth")
-    @Test fun `translation_ts_ms column is honored when present`() {
+    @Test
+    fun `translation_ts_ms column is honored when present`() {
         DriverManager.getConnection("jdbc:sqlite::memory:").use { conn ->
             conn.createStatement().use { st ->
                 st.executeUpdate(
                     "CREATE TABLE transcriptions (id INTEGER PRIMARY KEY, ts_ms INTEGER, text TEXT, " +
                         "translated_text TEXT, speech_type TEXT, segment_id TEXT, session_id TEXT, " +
                         "start_time REAL, is_final INTEGER DEFAULT 1, denied INTEGER DEFAULT 0, " +
-                        "translation_ts_ms INTEGER)"
+                        "translation_ts_ms INTEGER)",
                 )
                 st.executeUpdate(
                     "INSERT INTO transcriptions (ts_ms, text, translated_text, translation_ts_ms, segment_id) " +
-                        "VALUES (1000, 'привет мир', 'hello world', 3500, 'seg-1')"
+                        "VALUES (1000, 'привет мир', 'hello world', 3500, 'seg-1')",
                 )
             }
             val rows = ArrayList<DbReplay.Row>()
@@ -196,16 +197,16 @@ class DbReplayTest {
                             "CREATE TABLE transcriptions (id INTEGER PRIMARY KEY, ts_ms INTEGER, text TEXT, " +
                                 "translated_text TEXT, speech_type TEXT, segment_id TEXT, session_id TEXT, " +
                                 "start_time REAL, is_final INTEGER DEFAULT 1, denied INTEGER DEFAULT 0, " +
-                                "translation_ts_ms INTEGER)"
+                                "translation_ts_ms INTEGER)",
                         )
                         st.executeUpdate(
                             "INSERT INTO transcriptions " +
-                            "(ts_ms, text, translated_text, translation_ts_ms, segment_id) " +
-                                "VALUES (1000, 'привет мир', 'hello world', 3500, 'seg-1')"
+                                "(ts_ms, text, translated_text, translation_ts_ms, segment_id) " +
+                                "VALUES (1000, 'привет мир', 'hello world', 3500, 'seg-1')",
                         )
                         st.executeUpdate(
                             "INSERT INTO transcriptions (ts_ms, text, segment_id) " +
-                            "VALUES (2000, 'вторая строка', 'seg-2')"
+                                "VALUES (2000, 'вторая строка', 'seg-2')",
                         )
                     }
                 }

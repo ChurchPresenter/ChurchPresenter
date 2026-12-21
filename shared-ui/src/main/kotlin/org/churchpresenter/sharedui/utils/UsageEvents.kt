@@ -2,10 +2,10 @@ package org.churchpresenter.sharedui.utils
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import org.churchpresenter.core.models.io.writeTextAtomically
 import java.io.File
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
-import org.churchpresenter.core.models.io.writeTextAtomically
 
 /**
  * Something an operator actually did during a service, as opposed to something they configured.
@@ -315,11 +315,17 @@ open class UsageEventStore(private val fileProvider: () -> File) {
     }
 }
 
-private val usageJson = Json { ignoreUnknownKeys = true; prettyPrint = false }
+private val usageJson = Json {
+    ignoreUnknownKeys = true
+    prettyPrint = false
+}
 
 private fun loadUsageLog(file: File): UsageEventLog = try {
-    if (file.exists()) usageJson.decodeFromString(UsageEventLog.serializer(), file.readText())
-    else UsageEventLog()
+    if (file.exists()) {
+        usageJson.decodeFromString(UsageEventLog.serializer(), file.readText())
+    } else {
+        UsageEventLog()
+    }
 } catch (_: Exception) {
     UsageEventLog()
 }

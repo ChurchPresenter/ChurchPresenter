@@ -16,27 +16,28 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.churchpresenter.sharedui.composables.BottomAlignedText
 import org.churchpresenter.media.subtitles.SubtitleCue
-import org.churchpresenter.sharedui.utils.Utils.parseHexColor
-import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
 import org.churchpresenter.settings.MediaSettings
 import org.churchpresenter.settings.SUBTITLE_BOX
 import org.churchpresenter.settings.boxAt
 import org.churchpresenter.settings.textBoxKey
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.BottomAlignedText
 import org.churchpresenter.sharedui.presenter.BoxedItem
 import org.churchpresenter.sharedui.presenter.presenterScale
 import org.churchpresenter.sharedui.presenter.rectIn
 import org.churchpresenter.sharedui.presenter.sttPositionToAlignment
+import org.churchpresenter.sharedui.utils.Utils.parseHexColor
+import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
+import org.churchpresenter.theme.AppRadius
 
 /**
  * Draws the app-parsed subtitle cue for a video, styled per [mediaSettings].
@@ -72,11 +73,17 @@ fun SubtitleOverlay(
     val isKey = outputRole == Constants.OUTPUT_ROLE_KEY
     val textColor = if (isKey) Color.White else parseHexColor(mediaSettings.textColor)
     val bgOpacity = (mediaSettings.backgroundOpacity / 100f).coerceIn(0f, 1f)
-    val cardBg = if (isKey) Color.White
-                 else parseHexColor(
-                     if (mediaSettings.backgroundColor == Constants.COLOR_VALUE_TRANSPARENT) "#1E1E2E"
-                     else mediaSettings.backgroundColor
-                 ).copy(alpha = bgOpacity)
+    val cardBg = if (isKey) {
+        Color.White
+    } else {
+        parseHexColor(
+            if (mediaSettings.backgroundColor == Constants.COLOR_VALUE_TRANSPARENT) {
+                "#1E1E2E"
+            } else {
+                mediaSettings.backgroundColor
+            },
+        ).copy(alpha = bgOpacity)
+    }
     val fontFamily = systemFontFamilyOrDefault(mediaSettings.fontType)
     val boxAlignment = sttPositionToAlignment(mediaSettings.position)
 
@@ -97,7 +104,7 @@ fun SubtitleOverlay(
                 SHADOW_OFFSET_PX * scaleFactor * shadowSizeMul,
                 SHADOW_OFFSET_PX * scaleFactor * shadowSizeMul,
             ),
-            blurRadius = SHADOW_BLUR_PX * scaleFactor * shadowSizeMul
+            blurRadius = SHADOW_BLUR_PX * scaleFactor * shadowSizeMul,
         )
 
         val lineHeightSp = (scaledFontSize * mediaSettings.lineSpacing / 100f).sp
@@ -115,7 +122,7 @@ fun SubtitleOverlay(
             },
             color = textColor,
             fontSize = scaledFontSize.sp,
-            lineHeight = lineHeightSp
+            lineHeight = lineHeightSp,
         )
 
         // A box places the stack where the operator drew it instead of at the configured position.
@@ -147,9 +154,9 @@ fun SubtitleOverlay(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape((CARD_CORNER_RADIUS_DP * scaleFactor).dp))
+                            .clip(RoundedCornerShape(AppRadius.XL * scaleFactor))
                             .background(cardBg)
-                            .padding((CARD_PADDING_DP * scaleFactor).dp)
+                            .padding((CARD_PADDING_DP * scaleFactor).dp),
                     ) {
                         BottomAlignedText(
                             text = AnnotatedString(drawnCue.text),
@@ -170,7 +177,6 @@ fun SubtitleOverlay(
 private const val SHADOW_OFFSET_PX = 4f
 private const val SHADOW_BLUR_PX = 8f
 private const val OUTER_MARGIN_DP = 32f
-private const val CARD_CORNER_RADIUS_DP = 16f
 private const val CARD_PADDING_DP = 24f
 
 /** Between two tracks stacked on one output, so a bilingual pair reads as two lines, not one block. */

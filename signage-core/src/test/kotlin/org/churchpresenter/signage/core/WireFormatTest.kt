@@ -50,8 +50,14 @@ class WireFormatTest {
     @Test
     fun messagesCarryTheirTypeName() {
         val hello = PlayerMessage.Hello(
-            playerId = "p1", agentVersion = "0.1.0", protocolMin = 1, protocolMax = 1,
-            screenWidth = 1920, screenHeight = 1080, platform = Platform.LINUX_ARM64, pairingCode = "4821",
+            playerId = "p1",
+            agentVersion = "0.1.0",
+            protocolMin = 1,
+            protocolMax = 1,
+            screenWidth = 1920,
+            screenHeight = 1080,
+            platform = Platform.LINUX_ARM64,
+            pairingCode = "4821",
         )
         val encoded = SignageJson.encodeToString(PlayerMessage.serializer(), hello)
         assertTrue("\"type\":\"hello\"" in encoded)
@@ -72,7 +78,13 @@ class WireFormatTest {
             ServerMessage.Unsupported(PROTOCOL_VERSION),
             ServerMessage.UpdateAvailable("0.2.0", 1, 2, "b".repeat(64), "/api/signage/agent/linux_arm64"),
             ServerMessage.UpdateAvailable(
-                "0.2.0", 1, 2, "b".repeat(64), "/a", release = "{}", releaseSignature = "c2ln",
+                "0.2.0",
+                1,
+                2,
+                "b".repeat(64),
+                "/a",
+                release = "{}",
+                releaseSignature = "c2ln",
             ),
             ServerMessage.PreviewRequest(),
             ServerMessage.Wipe,

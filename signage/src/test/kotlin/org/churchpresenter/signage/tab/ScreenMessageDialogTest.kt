@@ -2,8 +2,6 @@
 
 package org.churchpresenter.signage.tab
 
-import androidx.compose.ui.test.assertIsOn
-import androidx.compose.ui.test.assertIsOff
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -11,6 +9,8 @@ import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
@@ -41,7 +41,12 @@ class ScreenMessageDialogTest {
 
     private fun ComposeUiTest.dialog(shown: MutableList<SignageMessage>, current: SignageMessage? = null) = show {
         ScreenMessageDialog(
-            current, screens, onShow = { shown += it }, onDismiss = {}, nowMs = { NOW }, zone = ZoneOffset.UTC,
+            current,
+            screens,
+            onShow = { shown += it },
+            onDismiss = {},
+            nowMs = { NOW },
+            zone = ZoneOffset.UTC,
         )
     }
 
@@ -130,7 +135,12 @@ class ScreenMessageDialogTest {
         val message = SignageMessage("Doors open", untilMs = NOW + 3_600_000, screenIds = listOf("lobby", "old"))
         show {
             ActiveMessageCard(
-                message, screens, onEdit = { edits++ }, onClear = { clears++ }, nowMs = NOW, zone = ZoneOffset.UTC,
+                message,
+                screens,
+                onEdit = { edits++ },
+                onClear = { clears++ },
+                nowMs = NOW,
+                zone = ZoneOffset.UTC,
             )
         }
         // The old TV is named but cannot show it, so it is not counted.

@@ -1,6 +1,5 @@
 package org.churchpresenter.appsettings
 
-import org.churchpresenter.settings.HelperSettings
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -16,17 +15,18 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.v2.runComposeUiTest
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.KeyboardShortcutSettings
-import org.churchpresenter.settings.ProjectionSettings
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.v2.runComposeUiTest
+import org.churchpresenter.profiles.LocalSettingsDevMode
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.HelperSettings
+import org.churchpresenter.settings.KeyboardShortcutSettings
+import org.churchpresenter.settings.ProjectionSettings
+import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import kotlin.test.Test
-import org.churchpresenter.profiles.LocalSettingsDevMode
 
 /** The System tab's Dev mode only card: preview mode, the output guard and the test event, and only in dev mode. */
 @OptIn(ExperimentalTestApi::class)

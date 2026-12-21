@@ -23,7 +23,7 @@ class InstanceLinkToastHostTest {
             MaterialTheme {
                 InstanceLinkToastHost(
                     failures = listOf(
-                        InstanceLinkCommandFailure(commandType = "go_live", reason = "timeout", soft = false)
+                        InstanceLinkCommandFailure(commandType = "go_live", reason = "timeout", soft = false),
                     ),
                     onDismiss = {},
                 )
@@ -41,7 +41,7 @@ class InstanceLinkToastHostTest {
             MaterialTheme {
                 InstanceLinkToastHost(
                     failures = listOf(
-                        InstanceLinkCommandFailure(commandType = "go_live", reason = null, soft = true)
+                        InstanceLinkCommandFailure(commandType = "go_live", reason = null, soft = true),
                     ),
                     onDismiss = {},
                 )

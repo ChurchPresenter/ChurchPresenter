@@ -11,7 +11,10 @@ class ScreenNameTest {
     private fun screen(x: Int = 1920, y: Int = 0, w: Int = 1280, h: Int = 720) =
         ScreenAssignment(
             targetDisplay = 1,
-            targetBoundsX = x, targetBoundsY = y, targetBoundsW = w, targetBoundsH = h,
+            targetBoundsX = x,
+            targetBoundsY = y,
+            targetBoundsW = w,
+            targetBoundsH = h,
         )
 
     private val key = screenKey(1920, 0, 1280, 720)
@@ -149,7 +152,10 @@ class ScreenNameTest {
 
     @Test
     fun `a name survives a settings round trip`() {
-        val json = Json { encodeDefaults = true; ignoreUnknownKeys = true }
+        val json = Json {
+            encodeDefaults = true
+            ignoreUnknownKeys = true
+        }
         val settings = AppSettings(
             projectionSettings = ProjectionSettings().withScreenName(key, "Foyer TV"),
         )

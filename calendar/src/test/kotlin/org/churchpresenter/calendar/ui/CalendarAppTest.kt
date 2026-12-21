@@ -47,7 +47,7 @@ class CalendarAppTest {
     fun `a pinned row says when it starts`() = withCalendar(
         documentWith(
             service(timing = mapOf("a" to RowTiming(startAt = "09:45"))),
-        )
+        ),
     ) {
         awaitText("Amazing Grace")
 

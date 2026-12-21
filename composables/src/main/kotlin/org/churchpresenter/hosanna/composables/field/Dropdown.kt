@@ -41,14 +41,11 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.theme.AppRadius
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.asOverline
 import org.churchpresenter.hosanna.composables.button.icon
 import org.churchpresenter.hosanna.composables.defaults.FieldDefaults
 import org.churchpresenter.hosanna.composables.foundation.FieldState
@@ -60,6 +57,9 @@ import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.model.MenuSearch
 import org.churchpresenter.icons.generated.resources.Res
 import org.churchpresenter.icons.generated.resources.ic_arrow_down
+import org.churchpresenter.theme.AppRadius
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.asOverline
 import org.jetbrains.compose.resources.painterResource
 
 private val EaseOut = CubicBezierEasing(0f, 0f, 0.58f, 1f)

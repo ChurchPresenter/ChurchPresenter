@@ -3,8 +3,8 @@ package org.churchpresenter.liveoutput
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import org.churchpresenter.core.models.bible.SelectedVerse
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.core.models.songs.LyricSection
@@ -16,8 +16,12 @@ import java.io.File
 /** The content that goes through Preview while preview mode is on; everything else still goes straight to air. */
 internal val CUEABLE_MODES =
     setOf(
-        Presenting.BIBLE, Presenting.LYRICS, Presenting.PICTURES, Presenting.PRESENTATION,
-        Presenting.LOWER_THIRD, Presenting.ANNOUNCEMENTS,
+        Presenting.BIBLE,
+        Presenting.LYRICS,
+        Presenting.PICTURES,
+        Presenting.PRESENTATION,
+        Presenting.LOWER_THIRD,
+        Presenting.ANNOUNCEMENTS,
     )
 
 /**

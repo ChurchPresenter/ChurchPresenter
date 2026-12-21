@@ -1,9 +1,5 @@
 package org.churchpresenter.web.tabs
 
-import androidx.compose.runtime.rememberCoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import org.churchpresenter.sharedui.composables.goLiveKeyTarget
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -14,62 +10,66 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
-import org.churchpresenter.core.models.schedule.ScheduleItem
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.desktop_view
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ChipSize
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_arrow_down
 import org.churchpresenter.icons.generated.resources.ic_arrow_left
 import org.churchpresenter.icons.generated.resources.ic_arrow_right
 import org.churchpresenter.icons.generated.resources.ic_arrow_up
 import org.churchpresenter.icons.generated.resources.ic_clear_cache
 import org.churchpresenter.icons.generated.resources.ic_refresh
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.sharedui.composables.goLiveKeyTarget
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.utils.rememberScreenDevices
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.desktop_view
 import org.churchpresenter.strings.generated.resources.mobile_view
 import org.churchpresenter.strings.generated.resources.web_back
+import org.churchpresenter.strings.generated.resources.web_clear_cache
 import org.churchpresenter.strings.generated.resources.web_engine_unavailable_body
 import org.churchpresenter.strings.generated.resources.web_engine_unavailable_library_body
 import org.churchpresenter.strings.generated.resources.web_engine_unavailable_library_title
+import org.churchpresenter.strings.generated.resources.web_engine_unavailable_macos_body
+import org.churchpresenter.strings.generated.resources.web_engine_unavailable_macos_title
 import org.churchpresenter.strings.generated.resources.web_engine_unavailable_policy_body
 import org.churchpresenter.strings.generated.resources.web_engine_unavailable_policy_title
 import org.churchpresenter.strings.generated.resources.web_engine_unavailable_title
-import org.churchpresenter.strings.generated.resources.web_engine_unavailable_macos_body
-import org.churchpresenter.strings.generated.resources.web_engine_unavailable_macos_title
 import org.churchpresenter.strings.generated.resources.web_engine_unavailable_windows_body
 import org.churchpresenter.strings.generated.resources.web_engine_unavailable_windows_title
-import org.churchpresenter.strings.generated.resources.web_clear_cache
 import org.churchpresenter.strings.generated.resources.web_forward
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Warning
 import org.churchpresenter.strings.generated.resources.web_refresh
 import org.churchpresenter.strings.generated.resources.web_zoom_in
 import org.churchpresenter.strings.generated.resources.web_zoom_out
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.web.presenter.CefManager
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.web.presenter.rememberWebNavController
-import org.churchpresenter.web.WebOutput
-import org.churchpresenter.sharedui.utils.rememberScreenDevices
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing32
-import org.churchpresenter.hosanna.composables.chip.FilterChip
-import org.churchpresenter.hosanna.composables.model.ChipSize
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.web.WebOutput
+import org.churchpresenter.web.presenter.CefManager
+import org.churchpresenter.web.presenter.rememberWebNavController
 import org.jetbrains.compose.resources.DrawableResource
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /** A 16:9 output, for a preview with no output to measure. */
 private const val DEFAULT_PREVIEW_ASPECT_RATIO = 16f / 9f
@@ -149,7 +149,7 @@ fun WebTab(
     // pieces new lambdas each time, and a click handler keyed on its lambda would restart.
     val tab = remember(
         output, appSettings, onSettingsChange, onAddToSchedule, onUpdateScheduleTitle, state, isLive,
-        navController, previewAspectRatio, outputPicker, canShowOutput, webCapable
+        navController, previewAspectRatio, outputPicker, canShowOutput, webCapable,
     ) {
         WebTabScope(
             output = output,
@@ -200,13 +200,13 @@ internal fun WebEngineUnavailable(
             .background(AppTheme.colors.surface)
             .padding(spacing32),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+        verticalArrangement = Arrangement.Center,
     ) {
         Icon(
             imageVector = Icons.Outlined.Warning,
             contentDescription = null,
             modifier = Modifier.size(48.dp),
-            tint = AppTheme.colors.onSurfaceVariant
+            tint = AppTheme.colors.onSurfaceVariant,
         )
         Spacer(modifier = Modifier.height(16.dp))
         Text(
@@ -217,11 +217,11 @@ internal fun WebEngineUnavailable(
                     blockedByPolicy -> Res.string.web_engine_unavailable_policy_title
                     missingLibrary != null -> Res.string.web_engine_unavailable_library_title
                     else -> Res.string.web_engine_unavailable_title
-                }
+                },
             ),
             style = AppTheme.typography.title,
             color = AppTheme.colors.onSurface,
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
@@ -235,7 +235,7 @@ internal fun WebEngineUnavailable(
             style = AppTheme.typography.body,
             color = AppTheme.colors.onSurfaceVariant,
             textAlign = TextAlign.Center,
-            modifier = Modifier.widthIn(max = 420.dp)
+            modifier = Modifier.widthIn(max = 420.dp),
         )
     }
 }
@@ -254,7 +254,7 @@ internal fun WebTabScope.NavButtons() {
     Text(
         text = "${(Math.pow(ZOOM_FACTOR, zoomLevel) * PERCENT_SCALE).toInt()}%",
         style = AppTheme.typography.captionSmall,
-        color = AppTheme.colors.onSurfaceVariant
+        color = AppTheme.colors.onSurfaceVariant,
     )
     WebIconButton(IconRes.drawable.ic_arrow_up, stringResource(Res.string.web_zoom_in)) { stepZoom(zoomIn = true) }
     // Mobile / Desktop toggle
@@ -339,7 +339,7 @@ private fun jsEncode(ch: Char): String = buildString {
     append('"')
     when (ch) {
         '\\' -> append("\\\\")
-        '"'  -> append("\\\"")
+        '"' -> append("\\\"")
         '\n' -> append("\\n")
         '\r' -> append("\\r")
         '\t' -> append("\\t")

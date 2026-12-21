@@ -1,7 +1,7 @@
 package org.churchpresenter.planningcenter.ui
 
-import org.churchpresenter.planningcenter.PlanningCenterClient
 import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.planningcenter.PlanningCenterClient
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
@@ -45,8 +45,12 @@ class PlanningCenterSongMatchTest {
         songTitle: String? = null,
         ccli: String? = null,
     ) = PlanningCenterClient.PlanItem(
-        id = "i-1", title = title, itemType = itemType, sequence = 0,
-        songTitle = songTitle, songCcliNumber = ccli,
+        id = "i-1",
+        title = title,
+        itemType = itemType,
+        sequence = 0,
+        songTitle = songTitle,
+        songCcliNumber = ccli,
     )
 
     private val catalog = listOf(

@@ -1,16 +1,5 @@
 package org.churchpresenter.sharedui.composables
 
-import org.churchpresenter.hosanna.composables.interaction.chipClick
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing06
-import org.churchpresenter.theme.spacing08
-import org.churchpresenter.theme.spacing10
-import org.churchpresenter.theme.spacing16
-import org.churchpresenter.theme.spacing20
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -24,8 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -52,6 +39,13 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.chipClick
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_add
 import org.churchpresenter.icons.generated.resources.ic_remove
 import org.churchpresenter.strings.generated.resources.Res
@@ -61,6 +55,12 @@ import org.churchpresenter.strings.generated.resources.value_dialog_decrease
 import org.churchpresenter.strings.generated.resources.value_dialog_increase
 import org.churchpresenter.strings.generated.resources.value_dialog_keys_hint
 import org.churchpresenter.strings.generated.resources.value_dialog_out_of_range
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing20
 import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -123,10 +123,22 @@ fun ValueDialog(
                 .onPreviewKeyEvent { event ->
                     if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
                     when (event.key) {
-                        Key.Enter, Key.NumPadEnter -> { confirm(); true }
-                        Key.Escape -> { onDismiss(); true }
-                        Key.DirectionUp -> { step(spec.step); true }
-                        Key.DirectionDown -> { step(-spec.step); true }
+                        Key.Enter, Key.NumPadEnter -> {
+                            confirm()
+                            true
+                        }
+                        Key.Escape -> {
+                            onDismiss()
+                            true
+                        }
+                        Key.DirectionUp -> {
+                            step(spec.step)
+                            true
+                        }
+                        Key.DirectionDown -> {
+                            step(-spec.step)
+                            true
+                        }
                         else -> false
                     }
                 }
@@ -158,7 +170,7 @@ fun ValueDialog(
                 Text(
                     stringResource(Res.string.value_dialog_out_of_range, spec.min, spec.max, spec.unit),
                     modifier = Modifier.padding(top = spacing08),
-                    style = AppTheme.typography.captionStrong,
+                    style = AppTheme.typography.captionSemiBold,
                     color = AppTheme.colors.error,
                 )
             }
@@ -201,8 +213,7 @@ private fun ValueDialogHeader(title: String, hint: String, icon: Painter, accent
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 title,
-                style = AppTheme.typography.title,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.titleBold,
                 color = AppTheme.colors.onSurface,
             )
             Text(hint, style = AppTheme.typography.caption, color = AppTheme.colors.onSurfaceVariant)
@@ -268,7 +279,7 @@ private fun ValuePresetChip(label: String, selected: Boolean, onClick: () -> Uni
     ) {
         Text(
             label,
-            style = AppTheme.typography.captionStrong.copy(fontFeatureSettings = "tnum"),
+            style = AppTheme.typography.captionSemiBold.copy(fontFeatureSettings = "tnum"),
             fontWeight = FontWeight.SemiBold,
             color = if (selected) scheme.primary else scheme.onSurfaceVariant,
             maxLines = 1,

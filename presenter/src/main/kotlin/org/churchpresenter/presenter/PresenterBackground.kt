@@ -8,8 +8,6 @@
  */
 package org.churchpresenter.presenter
 
-import org.churchpresenter.sharedui.utils.rememberFileExists
-import org.churchpresenter.sharedui.utils.FileExists
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -44,8 +42,6 @@ import kotlinx.coroutines.withContext
 import org.churchpresenter.canvas.CameraBackground
 import org.churchpresenter.canvas.CameraDevice
 import org.churchpresenter.canvas.CameraDeviceCatalog
-import org.churchpresenter.slides.utils.PictureDecoder
-import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.churchpresenter.core.models.camera.CameraDeviceRef
 import org.churchpresenter.core.models.songs.SongBackground
 import org.churchpresenter.core.models.songs.SongBackgroundType
@@ -53,11 +49,15 @@ import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BackgroundConfig
 import org.churchpresenter.settings.BackgroundSettings
 import org.churchpresenter.settings.utils.Constants
-import java.io.File
 import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.presenter.BACKGROUND_REFERENCE_WIDTH
 import org.churchpresenter.sharedui.presenter.REFERENCE_HEIGHT
 import org.churchpresenter.sharedui.presenter.presenterScale
+import org.churchpresenter.sharedui.utils.FileExists
+import org.churchpresenter.sharedui.utils.Utils.parseHexColor
+import org.churchpresenter.sharedui.utils.rememberFileExists
+import org.churchpresenter.slides.utils.PictureDecoder
+import java.io.File
 
 /** How far a blurred background is scaled up so its faded edge lands off screen. */
 const val BACKGROUND_BLUR_OVERSCAN = 1.08f
@@ -209,7 +209,7 @@ internal fun resolveBackground(
             videoPath = live.video,
             color = parseHexColor(live.color),
             gradientEndColor =
-                if (live.type == SongBackgroundType.GRADIENT) parseHexColor(live.colorEnd) else null,
+            if (live.type == SongBackgroundType.GRADIENT) parseHexColor(live.colorEnd) else null,
             opacity = live.opacity / PERCENT,
             dimPercent = live.dim,
             blurReferencePx = live.blur,
@@ -253,25 +253,29 @@ internal fun resolveBackground(
 private fun defaultBackground(settings: BackgroundSettings, isLowerThird: Boolean): ResolvedBackground =
     if (isLowerThird &&
         settings.defaultLowerThirdBackgroundType != Constants.BACKGROUND_FOLLOW_DEFAULT
-    ) ResolvedBackground(
-        type = settings.defaultLowerThirdBackgroundType,
-        imagePath = settings.defaultLowerThirdBackgroundImage,
-        videoPath = settings.defaultLowerThirdBackgroundVideo,
-        color = parseHexColor(settings.defaultLowerThirdBackgroundColor),
-        opacity = settings.defaultLowerThirdBackgroundOpacity,
-        dimPercent = settings.defaultLowerThirdBackgroundDim,
-        blurReferencePx = settings.defaultLowerThirdBackgroundBlur,
-        camera = settings.defaultLowerThirdBackgroundCamera,
-    ) else ResolvedBackground(
-        type = settings.defaultBackgroundType,
-        imagePath = settings.defaultBackgroundImage,
-        videoPath = settings.defaultBackgroundVideo,
-        color = parseHexColor(settings.defaultBackgroundColor),
-        opacity = settings.defaultBackgroundOpacity,
-        dimPercent = settings.defaultBackgroundDim,
-        blurReferencePx = settings.defaultBackgroundBlur,
-        camera = settings.defaultBackgroundCamera,
-    )
+    ) {
+        ResolvedBackground(
+            type = settings.defaultLowerThirdBackgroundType,
+            imagePath = settings.defaultLowerThirdBackgroundImage,
+            videoPath = settings.defaultLowerThirdBackgroundVideo,
+            color = parseHexColor(settings.defaultLowerThirdBackgroundColor),
+            opacity = settings.defaultLowerThirdBackgroundOpacity,
+            dimPercent = settings.defaultLowerThirdBackgroundDim,
+            blurReferencePx = settings.defaultLowerThirdBackgroundBlur,
+            camera = settings.defaultLowerThirdBackgroundCamera,
+        )
+    } else {
+        ResolvedBackground(
+            type = settings.defaultBackgroundType,
+            imagePath = settings.defaultBackgroundImage,
+            videoPath = settings.defaultBackgroundVideo,
+            color = parseHexColor(settings.defaultBackgroundColor),
+            opacity = settings.defaultBackgroundOpacity,
+            dimPercent = settings.defaultBackgroundDim,
+            blurReferencePx = settings.defaultBackgroundBlur,
+            camera = settings.defaultBackgroundCamera,
+        )
+    }
 
 /**
  * The wash's colour (or null for nothing) and whether it is painted behind the band too — see
@@ -486,9 +490,12 @@ internal fun BoxScope.PresenterBackgroundLayers(
                 .matchParentSize()
                 // Overscanned so the blur's own faded edge falls outside the screen instead of
                 // showing as a light border down each side.
-                .graphicsLayer { scaleX = BACKGROUND_BLUR_OVERSCAN; scaleY = BACKGROUND_BLUR_OVERSCAN }
+                .graphicsLayer {
+                    scaleX = BACKGROUND_BLUR_OVERSCAN
+                    scaleY = BACKGROUND_BLUR_OVERSCAN
+                }
                 .blur(blurRadius)
-                .then(backgroundModifier)
+                .then(backgroundModifier),
         )
     }
     if (background.usesVideo) {

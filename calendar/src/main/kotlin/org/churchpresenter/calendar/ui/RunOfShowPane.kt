@@ -1,9 +1,10 @@
 package org.churchpresenter.calendar.ui
 
-import org.churchpresenter.hosanna.composables.interaction.rowClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,45 +18,54 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowUpward
+import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Close
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.Repeat
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.foundation.gestures.detectDragGestures
-import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.zIndex
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
+import org.churchpresenter.calendar.CueFeed
 import org.churchpresenter.calendar.generated.resources.Res
 import org.churchpresenter.calendar.generated.resources.calendar_add_item
+import org.churchpresenter.calendar.generated.resources.calendar_chip_blank
+import org.churchpresenter.calendar.generated.resources.calendar_chip_loop
+import org.churchpresenter.calendar.generated.resources.calendar_chip_next
+import org.churchpresenter.calendar.generated.resources.calendar_chip_times
 import org.churchpresenter.calendar.generated.resources.calendar_copy_last
 import org.churchpresenter.calendar.generated.resources.calendar_duration_hint
 import org.churchpresenter.calendar.generated.resources.calendar_duration_tip
@@ -69,8 +79,6 @@ import org.churchpresenter.calendar.generated.resources.calendar_timing_follows_
 import org.churchpresenter.calendar.generated.resources.calendar_timing_follows_stranded
 import org.churchpresenter.calendar.generated.resources.calendar_usually
 import org.churchpresenter.calendar.generated.resources.calendar_usually_tip
-import org.churchpresenter.calendar.CueFeed
-import androidx.compose.runtime.collectAsState
 import org.churchpresenter.calendar.model.PlannedService
 import org.churchpresenter.calendar.model.PreflightProblem
 import org.churchpresenter.calendar.model.RowClock
@@ -80,35 +88,23 @@ import org.churchpresenter.calendar.model.followsWithoutHandoff
 import org.churchpresenter.calendar.model.formatDuration
 import org.churchpresenter.calendar.model.parseDuration
 import org.churchpresenter.calendar.model.runClocks
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.calendar.generated.resources.calendar_chip_times
-import org.churchpresenter.calendar.generated.resources.calendar_chip_next
-import org.churchpresenter.calendar.generated.resources.calendar_chip_loop
-import org.churchpresenter.calendar.generated.resources.calendar_chip_blank
-import org.churchpresenter.core.models.schedule.RowTiming
 import org.churchpresenter.core.models.schedule.RowEnd
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.graphics.Color
-import androidx.compose.material.icons.filled.Repeat
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.Bolt
-import androidx.compose.material.icons.filled.History
-import org.jetbrains.compose.resources.stringResource
-import java.time.LocalTime
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.churchpresenter.core.models.schedule.RowTiming
+import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.chip.ActionChip
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.rowClick
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.ChipColor
 import org.churchpresenter.hosanna.composables.model.ChipSize
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_add
-import org.jetbrains.compose.resources.painterResource
-import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
@@ -118,6 +114,10 @@ import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing20
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import java.time.LocalTime
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 private const val ROW_ALPHA = 0.45f
 private const val BADGE_ALPHA = 0.18f
@@ -401,7 +401,7 @@ private fun TimingChips(
     if (timing.atEnd != RowEnd.HOLD) {
         RowChip(
             text = stringResource(
-                if (timing.atEnd == RowEnd.NEXT) Res.string.calendar_chip_next else Res.string.calendar_chip_blank
+                if (timing.atEnd == RowEnd.NEXT) Res.string.calendar_chip_next else Res.string.calendar_chip_blank,
             ),
             icon = null,
             tone = if (timing.atEnd == RowEnd.NEXT) scheme.tertiary else scheme.error,
@@ -411,8 +411,8 @@ private fun TimingChips(
     if (timing.followsPrevious && !timing.startsOnItsOwn()) {
         Tooltip(
             stringResource(
-                if (stranded) Res.string.calendar_timing_follows_stranded else Res.string.calendar_timing_follows_hint
-            )
+                if (stranded) Res.string.calendar_timing_follows_stranded else Res.string.calendar_timing_follows_hint,
+            ),
         ) {
             RowChip(
                 text = stringResource(Res.string.calendar_timing_follows),
@@ -503,7 +503,7 @@ private fun DragGrip(reorder: ReorderState, key: Any) {
                         Modifier
                             .size(GRIP_DOT)
                             .clip(CircleShape)
-                            .background(scheme.onSurfaceVariant.copy(alpha = GRIP_ALPHA))
+                            .background(scheme.onSurfaceVariant.copy(alpha = GRIP_ALPHA)),
                     )
                 }
             }
@@ -536,7 +536,7 @@ private fun SectionRow(
             Modifier
                 .size(width = CalendarMetrics.accentBarWidth, height = CalendarMetrics.sectionBarHeight)
                 .clip(AppTheme.shapes.mark)
-                .background(color)
+                .background(color),
         )
         Text(
             text = item.displayText.uppercase(),

@@ -36,7 +36,11 @@ class ServiceAutoLoaderTest {
     }
 
     private fun song(id: String) = ScheduleItem.SongItem(
-        id = id, songNumber = 1, title = "Song", songbook = "", songId = "",
+        id = id,
+        songNumber = 1,
+        title = "Song",
+        songbook = "",
+        songId = "",
     )
 
     private fun service(id: String, start: String, rows: List<ScheduleItem> = listOf(song("$id-1"))) =
@@ -289,7 +293,10 @@ class ServiceAutoLoaderTest {
         val schedule = FakeSchedule()
         var stored = document(service("m", "10:00"), service("e", "18:00"))
         val loader = ServiceAutoLoader(
-            document = { stored }, host = schedule.host(), now = { at(8, 0) }, save = { stored = it },
+            document = { stored },
+            host = schedule.host(),
+            now = { at(8, 0) },
+            save = { stored = it },
         )
         loader.loadNow("m", replace = true)
         schedule.rows = listOf(song("added")) + schedule.rows
@@ -362,7 +369,10 @@ class ServiceAutoLoaderTest {
         assertEquals(16, schedule.rows.size)
 
         clock = at(10, 26)
-        repeat(5) { loader.tick(); clock = clock.plusMinutes(1) }
+        repeat(5) {
+            loader.tick()
+            clock = clock.plusMinutes(1)
+        }
 
         assertEquals(morning.items, schedule.rows, "an empty service has nothing to load")
         assertEquals(1, schedule.loads)
@@ -373,7 +383,8 @@ class ServiceAutoLoaderTest {
         val schedule = FakeSchedule()
         val morning = service("m", "10:00")
         val offScreen = service(
-            "talk", "10:30",
+            "talk",
+            "10:30",
             rows = listOf(ScheduleItem.MinistryItem(id = "talk-1", title = "Announcements")),
         )
         var clock = at(9, 56)

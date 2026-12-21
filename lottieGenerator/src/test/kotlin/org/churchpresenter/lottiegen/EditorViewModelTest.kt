@@ -13,6 +13,7 @@ import org.churchpresenter.lottiegen.editor.addElement
 import org.churchpresenter.lottiegen.spec.AnimProperty
 import org.churchpresenter.lottiegen.spec.AnimTrack
 import org.churchpresenter.lottiegen.spec.RectElement
+import org.churchpresenter.lottiegen.spec.SpecJson
 import org.churchpresenter.lottiegen.spec.SpecKeyframe
 import org.churchpresenter.lottiegen.spec.StyleSpec
 import java.io.File
@@ -24,7 +25,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.churchpresenter.lottiegen.spec.SpecJson
 
 /**
  * The Style Editor's view model — the draft spec, project open/save, and export validation.
@@ -270,7 +270,7 @@ class EditorViewModelTest {
                 RectElement(
                     id = "r1",
                     tracks = listOf(AnimTrack(AnimProperty.OPACITY, listOf(SpecKeyframe(-5.0, listOf(0.0))))),
-                )
+                ),
             ),
         )
         assertTrue(ExportIssue.BAD_KEYFRAMES in validating(bad).validateForExport())
@@ -287,9 +287,9 @@ class EditorViewModelTest {
                         AnimTrack(
                             AnimProperty.OPACITY,
                             listOf(SpecKeyframe(80.0, listOf(0.0)), SpecKeyframe(20.0, listOf(1.0))),
-                        )
+                        ),
                     ),
-                )
+                ),
             ),
         )
         assertTrue(ExportIssue.BAD_KEYFRAMES in validating(bad).validateForExport())
@@ -382,7 +382,7 @@ class EditorViewModelTest {
                 RectElement(
                     id = "r1",
                     tracks = listOf(AnimTrack(AnimProperty.TRIM, listOf(SpecKeyframe(0.0, emptyList())))),
-                )
+                ),
             ),
         )
         val vm = EditorViewModel(scope, broken)

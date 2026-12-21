@@ -25,10 +25,10 @@ import org.churchpresenter.calendar.generated.resources.calendar_preset_kind_tim
 import org.churchpresenter.calendar.model.ItemPreset
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.core.models.songs.SongItem
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun PickChip(label: String, selected: Boolean, onClick: () -> Unit) {
@@ -59,7 +59,7 @@ private fun presetKindLabel(kind: PresetKind): String = stringResource(
         PresetKind.SCENES -> Res.string.calendar_preset_kind_scenes
         PresetKind.LOWER_THIRDS -> Res.string.calendar_preset_kind_lower_thirds
         PresetKind.OTHER -> Res.string.calendar_preset_kind_other
-    }
+    },
 )
 
 /**

@@ -1,12 +1,5 @@
 package org.churchpresenter.liveoutput.preview
 
-import org.churchpresenter.hosanna.composables.interaction.menuItemClick
-import org.churchpresenter.hosanna.composables.field.Menu
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.IconButton
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -26,11 +19,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.SwapHoriz
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -39,22 +32,28 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.field.Menu
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.menuItemClick
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.BLANK_OUTPUT_PROFILE_ID
+import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.collapse_preview
+import org.churchpresenter.strings.generated.resources.expand_preview
 import org.churchpresenter.strings.generated.resources.output_profile_blank
 import org.churchpresenter.strings.generated.resources.output_profile_picker_tooltip
 import org.churchpresenter.strings.generated.resources.output_profile_swap_menu_tooltip
-import org.churchpresenter.strings.generated.resources.collapse_preview
-import org.churchpresenter.strings.generated.resources.expand_preview
-import org.churchpresenter.settings.BLANK_OUTPUT_PROFILE_ID
-import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.theme.keyboardFocusRing
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.keyboardFocusRing
+import org.jetbrains.compose.resources.stringResource
 
 // The line above each preview: the output's name and mode, the fold caret and the profile picker.
 
@@ -91,13 +90,18 @@ internal fun PreviewHeader(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(spacing04),
     ) {
-        if (collapsible) Icon(
-            imageVector = Icons.Default.KeyboardArrowDown,
-            contentDescription = if (expanded) stringResource(Res.string.collapse_preview)
-                                 else stringResource(Res.string.expand_preview),
-            modifier = Modifier.size(14.dp).rotate(if (expanded) 0f else CARET_CLOSED_DEGREES),
-            tint = AppTheme.colors.onSurfaceVariant,
-        )
+        if (collapsible) {
+            Icon(
+                imageVector = Icons.Default.KeyboardArrowDown,
+                contentDescription = if (expanded) {
+                    stringResource(Res.string.collapse_preview)
+                } else {
+                    stringResource(Res.string.expand_preview)
+                },
+                modifier = Modifier.size(14.dp).rotate(if (expanded) 0f else CARET_CLOSED_DEGREES),
+                tint = AppTheme.colors.onSurfaceVariant,
+            )
+        }
         Text(
             text = modeLabel,
             color = AppTheme.colors.onSurfaceVariant,
@@ -175,8 +179,7 @@ internal fun BoxScope.PreviewProfileLabel(
         Text(
             text = name,
             color = AppTheme.colors.shine.copy(alpha = 0.6f),
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.captionSmallSemiBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -209,9 +212,7 @@ private fun ProfileMenu(
         Column {
             Text(
                 text = heading,
-                fontSize = AppTheme.typography.overline.fontSize,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 1.sp,
+                style = AppTheme.typography.overlineBold,
                 color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 1,
                 modifier = Modifier.padding(start = spacing08, end = spacing08, top = spacing02, bottom = spacing04),
@@ -220,13 +221,19 @@ private fun ProfileMenu(
                 name = stringResource(Res.string.output_profile_blank),
                 dot = unusedDot(),
                 selected = activeProfileId == BLANK_OUTPUT_PROFILE_ID,
-            ) { onDismiss(); onPick(BLANK_OUTPUT_PROFILE_ID) }
+            ) {
+                onDismiss()
+                onPick(BLANK_OUTPUT_PROFILE_ID)
+            }
             profiles.forEach { profile ->
                 ProfileMenuItem(
                     name = profile.name.ifBlank { profile.id },
                     dot = AppTheme.colors.success,
                     selected = profile.id == activeProfileId,
-                ) { onDismiss(); onPick(profile.id) }
+                ) {
+                    onDismiss()
+                    onPick(profile.id)
+                }
             }
         }
     }
@@ -265,12 +272,14 @@ private fun ProfileMenuItem(
         )
         Spacer(Modifier.width(6.dp))
         Box(Modifier.size(14.dp)) {
-            if (selected) Icon(
-                imageVector = Icons.Default.Check,
-                contentDescription = null,
-                modifier = Modifier.size(14.dp),
-                tint = AppTheme.colors.primary,
-            )
+            if (selected) {
+                Icon(
+                    imageVector = Icons.Default.Check,
+                    contentDescription = null,
+                    modifier = Modifier.size(14.dp),
+                    tint = AppTheme.colors.primary,
+                )
+            }
         }
     }
 }

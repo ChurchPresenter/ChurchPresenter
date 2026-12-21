@@ -2,15 +2,11 @@
 
 package org.churchpresenter.profiles
 
-import org.churchpresenter.settings.MediaLook
-import org.churchpresenter.settings.OutputLook
-import org.churchpresenter.settings.SlideLook
-import org.churchpresenter.canvas.PreviewShapePreset
 import androidx.compose.ui.test.SkikoComposeUiTest
-import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.hasTextExactly
@@ -20,19 +16,23 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import org.churchpresenter.canvas.PreviewShapePreset
 import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.BibleTranslationSettings
+import org.churchpresenter.settings.MediaLook
+import org.churchpresenter.settings.OutputLook
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.OutputScaleMode
 import org.churchpresenter.settings.STTSettings
 import org.churchpresenter.settings.ScreenAssignment
+import org.churchpresenter.settings.SlideLook
 import org.churchpresenter.settings.WebPageView
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.testing.retypeNumberField
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.testing.retypeNumberField
 
 /**
  * The redesigned Profiles tab's own controls: the content section's Show all / Hide all, the Bible

@@ -9,13 +9,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.test.assertIsNotSelected
-import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
@@ -23,16 +24,15 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.test.hasText
-import org.churchpresenter.settings.TabLabelMargin
 import org.churchpresenter.app.churchpresenter.composables.LABELED_TAB_MIN_WIDTH
 import org.churchpresenter.app.churchpresenter.composables.labeledTabMinWidth
+import org.churchpresenter.settings.TabLabelMargin
 import org.churchpresenter.settings.TabLabelStyle
+import org.churchpresenter.sharedui.models.Tabs
+import org.churchpresenter.sharedui.testing.renderedText
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.models.Tabs
-import org.churchpresenter.sharedui.testing.renderedText
 
 /**
  * The tab bar itself — the row every other tab hangs off, and the one control in the app that is
@@ -101,12 +101,14 @@ class TabSectionTest {
 
             val shown = renderedText()
             assertEquals(
-                Tabs.entries.size, shown.size,
-                "one label per tab, no more and no fewer — saw $shown"
+                Tabs.entries.size,
+                shown.size,
+                "one label per tab, no more and no fewer — saw $shown",
             )
             assertEquals(
-                shown.size, shown.toSet().size,
-                "every tab needs a distinct label or two of them are indistinguishable: $shown"
+                shown.size,
+                shown.toSet().size,
+                "every tab needs a distinct label or two of them are indistinguishable: $shown",
             )
             assertTrue(shown.none { it.isBlank() }, "a tab with no label is unclickable in practice: $shown")
         }
@@ -334,8 +336,9 @@ class TabSectionTest {
             tabBar(width = 300)
 
             assertEquals(
-                1, arrowCount(),
-                "only the forward arrow: the row starts at the left edge, so there is nothing behind it yet"
+                1,
+                arrowCount(),
+                "only the forward arrow: the row starts at the left edge, so there is nothing behind it yet",
             )
         }
     }

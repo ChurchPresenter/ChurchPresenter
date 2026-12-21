@@ -81,7 +81,8 @@ class LowerThirdSequencerKeyTest {
                 pauseDurationMs = 0L,
             ),
             key = LowerThirdKey(mixEffect = mixEffect, keyer = keyer, useDownstreamKey = useDownstreamKey),
-            atem = atem(fake.port), autoEnd = false,
+            atem = atem(fake.port),
+            autoEnd = false,
         )
         withTimeout(5_000) { shown.receive() }
         collector.cancel()
@@ -218,7 +219,8 @@ class LowerThirdSequencerKeyTest {
                         pauseDurationMs = 0L,
                     ),
                     key = LowerThirdKey(mixEffect = 1, keyer = 2),
-                    atem = atem(fake.port), autoEnd = true,
+                    atem = atem(fake.port),
+                    autoEnd = true,
                 )
                 // `run` starts by stopping whatever came before, and that stop sends an onClear of
                 // its own -- so the first clear is not this sequence ending. Its end is the status

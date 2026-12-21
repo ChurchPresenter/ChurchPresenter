@@ -1,33 +1,5 @@
 package org.churchpresenter.appsettings
 
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.getValue
-import org.churchpresenter.settings.isWickAvailable
-import org.churchpresenter.strings.generated.resources.macros_deck_show
-import org.churchpresenter.strings.generated.resources.macros_deck_show_hint
-import org.churchpresenter.strings.generated.resources.settings_helper_title
-import org.churchpresenter.strings.generated.resources.settings_helper_tips
-import org.churchpresenter.strings.generated.resources.settings_helper_show
-import org.churchpresenter.strings.generated.resources.settings_helper_reset
-import org.churchpresenter.settings.resettingSuggestions
-import org.churchpresenter.settings.HelperSettings
-import androidx.compose.ui.platform.testTag
-import org.churchpresenter.strings.generated.resources.dev_mode_only_hint
-import org.churchpresenter.strings.generated.resources.dev_mode_only
-import org.churchpresenter.strings.generated.resources.preview_mode_hint
-import org.churchpresenter.strings.generated.resources.output_guard
-import org.churchpresenter.strings.generated.resources.output_guard_hint
-import org.churchpresenter.strings.generated.resources.output_guard_on_hang
-import org.churchpresenter.strings.generated.resources.output_guard_on_hang_hint
-import org.churchpresenter.strings.generated.resources.preview_mode
-import org.churchpresenter.liveoutput.withPreviewMode
-import androidx.compose.foundation.layout.FlowRowScope
-import org.churchpresenter.strings.generated.resources.cancel
-import org.churchpresenter.strings.generated.resources.export_settings_no_passwords
-import org.churchpresenter.strings.generated.resources.import_settings_keep_secrets
-import org.churchpresenter.strings.generated.resources.import_settings_secrets
-import org.churchpresenter.strings.generated.resources.import_settings_use_file_secrets
-import org.churchpresenter.strings.generated.resources.settings_exported_no_passwords
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -35,6 +7,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.FlowRowScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -42,73 +15,97 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.model.SwitchLayout
-import org.churchpresenter.hosanna.composables.selection.Switch
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.churchpresenter.diagnostics.CrashReporter
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.SwitchLayout
+import org.churchpresenter.hosanna.composables.selection.Switch
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.liveoutput.withPreviewMode
+import org.churchpresenter.profiles.FileManager
+import org.churchpresenter.profiles.LocalSettingsDevMode
+import org.churchpresenter.profiles.SettingsCard
+import org.churchpresenter.server.CompanionServer
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.HelperSettings
+import org.churchpresenter.settings.ProjectionSettings
+import org.churchpresenter.settings.isWickAvailable
+import org.churchpresenter.settings.resettingSuggestions
+import org.churchpresenter.sharedui.composables.SettingsScrollbar
+import org.churchpresenter.sharedui.composables.SettingsScrollbarGutter
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.analytics_reporting
 import org.churchpresenter.strings.generated.resources.analytics_reporting_hint
+import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.clear_lottie_cache_confirm
 import org.churchpresenter.strings.generated.resources.clear_remote_uploads
 import org.churchpresenter.strings.generated.resources.clear_remote_uploads_confirm
+import org.churchpresenter.strings.generated.resources.dev_mode_only
+import org.churchpresenter.strings.generated.resources.dev_mode_only_hint
 import org.churchpresenter.strings.generated.resources.export_settings
+import org.churchpresenter.strings.generated.resources.export_settings_no_passwords
+import org.churchpresenter.strings.generated.resources.focus_search_on_tab_open
+import org.churchpresenter.strings.generated.resources.focus_search_on_tab_open_hint
 import org.churchpresenter.strings.generated.resources.general
+import org.churchpresenter.strings.generated.resources.hide_cursor_on_outputs
+import org.churchpresenter.strings.generated.resources.hide_cursor_on_outputs_hint
 import org.churchpresenter.strings.generated.resources.import_settings
 import org.churchpresenter.strings.generated.resources.import_settings_confirm
+import org.churchpresenter.strings.generated.resources.import_settings_keep_secrets
+import org.churchpresenter.strings.generated.resources.import_settings_secrets
+import org.churchpresenter.strings.generated.resources.import_settings_use_file_secrets
 import org.churchpresenter.strings.generated.resources.launch_on_login
 import org.churchpresenter.strings.generated.resources.launch_on_login_failed
 import org.churchpresenter.strings.generated.resources.launch_on_login_refused
+import org.churchpresenter.strings.generated.resources.macros_deck_show
+import org.churchpresenter.strings.generated.resources.macros_deck_show_hint
+import org.churchpresenter.strings.generated.resources.output_guard
+import org.churchpresenter.strings.generated.resources.output_guard_hint
+import org.churchpresenter.strings.generated.resources.output_guard_on_hang
+import org.churchpresenter.strings.generated.resources.output_guard_on_hang_hint
+import org.churchpresenter.strings.generated.resources.overlay_end_clears_display
+import org.churchpresenter.strings.generated.resources.overlay_end_clears_display_hint
+import org.churchpresenter.strings.generated.resources.preview_mode
+import org.churchpresenter.strings.generated.resources.preview_mode_hint
 import org.churchpresenter.strings.generated.resources.remote_uploads_cleared
 import org.churchpresenter.strings.generated.resources.reset_settings
 import org.churchpresenter.strings.generated.resources.reset_settings_confirm
 import org.churchpresenter.strings.generated.resources.send_test_event
 import org.churchpresenter.strings.generated.resources.settings_export_failed
 import org.churchpresenter.strings.generated.resources.settings_exported
+import org.churchpresenter.strings.generated.resources.settings_exported_no_passwords
+import org.churchpresenter.strings.generated.resources.settings_helper_reset
+import org.churchpresenter.strings.generated.resources.settings_helper_show
+import org.churchpresenter.strings.generated.resources.settings_helper_tips
+import org.churchpresenter.strings.generated.resources.settings_helper_title
 import org.churchpresenter.strings.generated.resources.settings_import_failed
 import org.churchpresenter.strings.generated.resources.start_outputs_hidden
 import org.churchpresenter.strings.generated.resources.start_outputs_hidden_hint
-import org.churchpresenter.strings.generated.resources.hide_cursor_on_outputs
-import org.churchpresenter.strings.generated.resources.focus_search_on_tab_open
-import org.churchpresenter.strings.generated.resources.focus_search_on_tab_open_hint
-import org.churchpresenter.strings.generated.resources.hide_cursor_on_outputs_hint
-import org.churchpresenter.strings.generated.resources.overlay_end_clears_display
-import org.churchpresenter.strings.generated.resources.overlay_end_clears_display_hint
 import org.churchpresenter.strings.generated.resources.system_manage_settings
 import org.churchpresenter.strings.generated.resources.test_event_dev_only
 import org.churchpresenter.strings.generated.resources.test_event_failed
 import org.churchpresenter.strings.generated.resources.test_event_sent
 import org.churchpresenter.strings.generated.resources.test_event_title
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import org.churchpresenter.sharedui.composables.SettingsScrollbar
-import org.churchpresenter.sharedui.composables.SettingsScrollbarGutter
-import org.churchpresenter.server.CompanionServer
-import org.churchpresenter.profiles.FileManager
-import org.churchpresenter.diagnostics.CrashReporter
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.ProjectionSettings
-import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.sharedui.guide.guideTarget
-import javax.swing.JOptionPane
-import org.churchpresenter.profiles.LocalSettingsDevMode
-import org.churchpresenter.profiles.SettingsCard
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
@@ -117,6 +114,9 @@ import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.spacing20
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
+import javax.swing.JOptionPane
 
 @Composable
 fun SystemSettingsTab(
@@ -130,14 +130,14 @@ fun SystemSettingsTab(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(AppTheme.colors.surfaceVariant)
+            .background(AppTheme.colors.surfaceVariant),
     ) {
         BoxWithConstraints(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(scrollState)
                 .padding(start = spacing16, top = spacing16, bottom = spacing20)
-                .padding(end = SettingsScrollbarGutter)
+                .padding(end = SettingsScrollbarGutter),
         ) {
             // Side by side once there is room for the storage rows at full width beside the
             // switches: a folder row is a path plus two buttons, and squeezing it to make space for
@@ -149,7 +149,7 @@ fun SystemSettingsTab(
                 SystemStorageCard(
                     settings = settings,
                     onSettingsChange = onSettingsChange,
-                    fileManager = fileManager
+                    fileManager = fileManager,
                 )
             }
             if (sideBySide) {
@@ -157,7 +157,7 @@ fun SystemSettingsTab(
                     Box(modifier = Modifier.weight(1f)) { storage() }
                     Column(
                         modifier = Modifier.width(SIDE_COLUMN_WIDTH),
-                        verticalArrangement = Arrangement.spacedBy(spacing12)
+                        verticalArrangement = Arrangement.spacedBy(spacing12),
                     ) {
                         GeneralCard(settings, onSettingsChange)
                         if (LocalSettingsDevMode.current) DevModeCard(settings, onSettingsChange)
@@ -183,7 +183,7 @@ fun SystemSettingsTab(
 @Composable
 private fun HelperCard(
     settings: AppSettings,
-    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit
+    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
 ) {
     val helper = settings.helper
     val update: (HelperSettings) -> Unit = { next -> onSettingsChange { s -> s.copy(helper = next) } }
@@ -192,13 +192,13 @@ private fun HelperCard(
             GeneralToggleRow(
                 label = Res.string.settings_helper_show,
                 checked = helper.enabled,
-                onCheckedChange = { update(helper.copy(enabled = it)) }
+                onCheckedChange = { update(helper.copy(enabled = it)) },
             )
             HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
             GeneralToggleRow(
                 label = Res.string.settings_helper_tips,
                 checked = helper.tipsEnabled,
-                onCheckedChange = { update(helper.copy(tipsEnabled = it)) }
+                onCheckedChange = { update(helper.copy(tipsEnabled = it)) },
             )
             HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
             StandardButton(
@@ -226,7 +226,7 @@ internal fun GeneralToggleRow(
     /** Why the last change did not take, shown under the label in the error colour. */
     problem: String? = null,
     checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit
+    onCheckedChange: (Boolean) -> Unit,
 ) {
     Switch(
         checked = checked,
@@ -248,7 +248,7 @@ internal val LocalAutoStart = staticCompositionLocalOf<AutoStartSwitch> { AutoSt
 @Composable
 private fun GeneralCard(
     settings: AppSettings,
-    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit
+    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
 ) {
     val scope = rememberCoroutineScope()
     SettingsCard(title = stringResource(Res.string.general)) {
@@ -275,7 +275,7 @@ private fun GeneralCard(
                         if (change == AutoStartChange.DONE) autoStartEnabled = enabled
                         lastAutoStartChange = change
                     }
-                }
+                },
             )
             HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
             GeneralToggleRow(
@@ -286,7 +286,7 @@ private fun GeneralCard(
                     onSettingsChange { s ->
                         s.copy(projectionSettings = s.projectionSettings.copy(startOutputsHidden = hidden))
                     }
-                }
+                },
             )
             HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
             GeneralToggleRow(
@@ -297,7 +297,7 @@ private fun GeneralCard(
                     onSettingsChange { s ->
                         s.copy(projectionSettings = s.projectionSettings.copy(hideCursorOnOutputs = hide))
                     }
-                }
+                },
             )
             HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
             OffscreenWebRow(settings, onSettingsChange)
@@ -310,7 +310,7 @@ private fun GeneralCard(
                     onSettingsChange { s ->
                         s.copy(projectionSettings = s.projectionSettings.copy(overlayEndClearsDisplay = clears))
                     }
-                }
+                },
             )
             HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
             GeneralToggleRow(
@@ -321,7 +321,7 @@ private fun GeneralCard(
                     onSettingsChange { s ->
                         s.copy(keyboardShortcutSettings = s.keyboardShortcutSettings.copy(focusSearchOnTabOpen = on))
                     }
-                }
+                },
             )
             HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
             TabLabelsRow(
@@ -338,14 +338,14 @@ private fun GeneralCard(
                 onCheckedChange = { enabled ->
                     CrashReporter.setReportingEnabled(enabled)
                     onSettingsChange { s -> s.copy(analyticsReportingEnabled = enabled) }
-                }
+                },
             )
             HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
             GeneralToggleRow(
                 label = Res.string.macros_deck_show,
                 hint = stringResource(Res.string.macros_deck_show_hint),
                 checked = settings.showMacrosDeck,
-                onCheckedChange = { on -> onSettingsChange { s -> s.copy(showMacrosDeck = on) } }
+                onCheckedChange = { on -> onSettingsChange { s -> s.copy(showMacrosDeck = on) } },
             )
         }
     }
@@ -358,7 +358,7 @@ private fun GeneralCard(
 @Composable
 private fun DevModeCard(
     settings: AppSettings,
-    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit
+    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
 ) {
     val scope = rememberCoroutineScope()
     SettingsCard(
@@ -371,7 +371,7 @@ private fun DevModeCard(
                 label = Res.string.preview_mode,
                 hint = stringResource(Res.string.preview_mode_hint),
                 checked = settings.projectionSettings.previewModeEnabled,
-                onCheckedChange = { on -> onSettingsChange { s -> s.withPreviewMode(on) } }
+                onCheckedChange = { on -> onSettingsChange { s -> s.withPreviewMode(on) } },
             )
             HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
             OutputGuardRows(settings.projectionSettings, onSettingsChange)
@@ -422,19 +422,19 @@ private fun TestEventRow(scope: CoroutineScope, enabled: Boolean) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(vertical = spacing10),
         horizontalArrangement = Arrangement.spacedBy(spacing12),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = stringResource(Res.string.send_test_event),
                 style = AppTheme.typography.body,
-                color = AppTheme.colors.onSurface
+                color = AppTheme.colors.onSurface,
             )
             Text(
                 text = stringResource(Res.string.test_event_dev_only),
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurfaceVariant,
-                modifier = Modifier.padding(top = spacing02)
+                modifier = Modifier.padding(top = spacing02),
             )
         }
         StandardButton(
@@ -446,7 +446,7 @@ private fun TestEventRow(scope: CoroutineScope, enabled: Boolean) {
                         activeWindow(),
                         if (ok) testEventSentMsg else testEventFailedMsg,
                         testEventTitle,
-                        if (ok) JOptionPane.INFORMATION_MESSAGE else JOptionPane.WARNING_MESSAGE
+                        if (ok) JOptionPane.INFORMATION_MESSAGE else JOptionPane.WARNING_MESSAGE,
                     )
                 }
             },

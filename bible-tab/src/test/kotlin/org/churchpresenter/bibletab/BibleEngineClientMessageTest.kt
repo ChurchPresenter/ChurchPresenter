@@ -71,7 +71,7 @@ class BibleEngineClientMessageTest {
                 "matchType":"explicit",
                 "segmentId":"seg-9",
                 "sessionId":"service-2026-07-22",
-                "tracks":["transcription","translation"]}"""
+                "tracks":["transcription","translation"]}""",
         )
         val d = detections.single()
         assertEquals(43, d.bookId)
@@ -199,7 +199,7 @@ class BibleEngineClientMessageTest {
         assertEquals(
             "reverse",
             detections.single().matchType,
-            "reverse is the cautious default: it is the tier that stages rather than going straight live"
+            "reverse is the cautious default: it is the tier that stages rather than going straight live",
         )
     }
 
@@ -217,7 +217,7 @@ class BibleEngineClientMessageTest {
         c.receive(
             detection(
                 reference =
-                    """{"bookId":43,"chapter":3,"verseStart":16,"canonicalCodeStart":"","canonicalCodeEnd":""}""",
+                """{"bookId":43,"chapter":3,"verseStart":16,"canonicalCodeStart":"","canonicalCodeEnd":""}""",
             ),
         )
         assertNull(detections.single().canonicalCodeStart)
@@ -231,8 +231,8 @@ class BibleEngineClientMessageTest {
         c.receive(
             detection(
                 reference =
-                    """{"bookId":43,"chapter":3,"verseStart":16,"canonicalCodeStart":"B043C003V016","canonicalCodeEnd":null}""",
-            )
+                """{"bookId":43,"chapter":3,"verseStart":16,"canonicalCodeStart":"B043C003V016","canonicalCodeEnd":null}""",
+            ),
         )
         assertEquals("B043C003V016", detections.single().canonicalCodeStart)
         assertNull(detections.single().canonicalCodeEnd)
@@ -314,10 +314,12 @@ class BibleEngineClientMessageTest {
         c.receive(
             detection(extra = """"detectedVersion":null,"detectedVersionId":null,"detectedVersionConfidence":null"""),
         )
-        c.receive(detection(
-            type = "scripture.continuation",
-            extra = "\"detectedVersion\":\"\",\"detectedVersionId\":\"\"",
-        ))
+        c.receive(
+            detection(
+                type = "scripture.continuation",
+                extra = "\"detectedVersion\":\"\",\"detectedVersionId\":\"\"",
+            ),
+        )
         assertEquals(2, detections.size)
         assertTrue(detections.all { it.detectedVersion == null })
     }
@@ -384,7 +386,7 @@ class BibleEngineClientMessageTest {
         assertEquals(
             true,
             c.engineSttConnected.value,
-            "a websocket-input-only engine has no upstream to lose; flagging it would report a non-error"
+            "a websocket-input-only engine has no upstream to lose; flagging it would report a non-error",
         )
     }
 
@@ -433,10 +435,17 @@ class BibleEngineClientMessageTest {
     @Test
     fun `an in-process engine with no bible folder reports a start failure`() {
         val c = client()
-        c.start(EngineStart(
-            sttUrl = "http://127.0.0.1:9999", bibleRoot = "", bibleFiles = emptyList(),
-            runLocal = true, host = "127.0.0.1", port = 0, level = "off"
-        ))
+        c.start(
+            EngineStart(
+                sttUrl = "http://127.0.0.1:9999",
+                bibleRoot = "",
+                bibleFiles = emptyList(),
+                runLocal = true,
+                host = "127.0.0.1",
+                port = 0,
+                level = "off",
+            ),
+        )
         awaitUntil("the failed start to be reported") { c.startFailed.value }
         assertFalse(c.connected.value, "there is no engine to connect to, so the retry loop must not run")
     }
@@ -444,10 +453,17 @@ class BibleEngineClientMessageTest {
     @Test
     fun `stopping clears a start failure so the next attempt starts clean`() {
         val c = client()
-        c.start(EngineStart(
-            sttUrl = "http://127.0.0.1:9999", bibleRoot = "", bibleFiles = emptyList(),
-            runLocal = true, host = "127.0.0.1", port = 0, level = "off"
-        ))
+        c.start(
+            EngineStart(
+                sttUrl = "http://127.0.0.1:9999",
+                bibleRoot = "",
+                bibleFiles = emptyList(),
+                runLocal = true,
+                host = "127.0.0.1",
+                port = 0,
+                level = "off",
+            ),
+        )
         awaitUntil("the failed start to be reported") { c.startFailed.value }
 
         c.stop()
@@ -472,10 +488,17 @@ class BibleEngineClientMessageTest {
             onVersion = {},
             startEngine = { handle.also { started.countDown() } },
         ).also { created.add(it) }
-        c.start(EngineStart(
-            sttUrl = "", bibleRoot = "unused", bibleFiles = emptyList(),
-            runLocal = true, host = "127.0.0.1", port = ENGINE_PORT, level = "off",
-        ))
+        c.start(
+            EngineStart(
+                sttUrl = "",
+                bibleRoot = "unused",
+                bibleFiles = emptyList(),
+                runLocal = true,
+                host = "127.0.0.1",
+                port = ENGINE_PORT,
+                level = "off",
+            ),
+        )
         assertTrue(started.await(5, TimeUnit.SECONDS), "the engine was started")
         awaitUntil("the client to hold the engine") { c.engineRunning }
 
@@ -504,8 +527,13 @@ class BibleEngineClientMessageTest {
             },
         ).also { created.add(it) }
         val start = EngineStart(
-            sttUrl = "", bibleRoot = "unused", bibleFiles = emptyList(),
-            runLocal = true, host = "127.0.0.1", port = ENGINE_PORT, level = "off",
+            sttUrl = "",
+            bibleRoot = "unused",
+            bibleFiles = emptyList(),
+            runLocal = true,
+            host = "127.0.0.1",
+            port = ENGINE_PORT,
+            level = "off",
         )
         c.start(start)
         awaitUntil("the first engine to start") { synchronized(starts) { starts.size == 1 } }

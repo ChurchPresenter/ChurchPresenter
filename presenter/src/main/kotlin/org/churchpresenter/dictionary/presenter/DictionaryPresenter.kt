@@ -10,13 +10,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import org.churchpresenter.sharedui.presenter.ReferenceScaledBox
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -34,9 +32,6 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.coerceAtLeast
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.churchpresenter.sharedui.composables.OutlinedText
-import org.churchpresenter.sharedui.composables.backdropRoom
-import org.churchpresenter.sharedui.composables.rememberTextBackdropPainter
 import org.churchpresenter.core.models.dictionary.StrongsEntry
 import org.churchpresenter.settings.DICTIONARY_DEFINITION_BOX
 import org.churchpresenter.settings.DICTIONARY_KJV_BOX
@@ -46,12 +41,17 @@ import org.churchpresenter.settings.DictionarySettings
 import org.churchpresenter.settings.boxAt
 import org.churchpresenter.settings.textBoxKey
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.sharedui.utils.Utils.parseHexColor
-import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
+import org.churchpresenter.sharedui.composables.OutlinedText
+import org.churchpresenter.sharedui.composables.backdropRoom
+import org.churchpresenter.sharedui.composables.rememberTextBackdropPainter
 import org.churchpresenter.sharedui.presenter.BoxFitText
 import org.churchpresenter.sharedui.presenter.BoxedItem
+import org.churchpresenter.sharedui.presenter.ReferenceScaledBox
 import org.churchpresenter.sharedui.presenter.fitInBox
 import org.churchpresenter.sharedui.presenter.rectIn
+import org.churchpresenter.sharedui.utils.Utils.parseHexColor
+import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
+import org.churchpresenter.theme.AppTheme
 
 @Composable
 fun DictionaryPresenter(
@@ -121,7 +121,7 @@ private fun DictionaryPresenterContent(
         modifier = modifier
             .fillMaxSize()
             .graphicsLayer { alpha = transitionAlpha },
-        contentAlignment = Alignment.BottomCenter
+        contentAlignment = Alignment.BottomCenter,
     ) {
         if (entry != null) {
             val isSmall = maxHeight < 500.dp
@@ -247,30 +247,32 @@ private fun DictionaryPresenterContent(
             val definitionInCard = showsDefinition && !boxOf(DICTIONARY_DEFINITION_BOX).enabled
             val kjvInCard = showsKjv && !boxOf(DICTIONARY_KJV_BOX).enabled
 
-            if (listOf(referenceInCard, wordInCard, definitionInCard, kjvInCard).any { it }) Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = outerPaddingH, vertical = outerPaddingV)
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(cardBgColor.copy(alpha = ds.cardBackgroundOpacity))
-                    .padding(horizontal = innerPaddingH, vertical = innerPaddingV)
-                    .verticalScroll(rememberScrollState()),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(itemSpacing)
-            ) {
-                // Strong's number badge (part of Reference section)
-                if (referenceInCard) NumberPart(1f)
-                // Original word
-                if (wordInCard) WordPart(1f)
-                // Transliteration · pronunciation (part of Reference section)
-                if (referenceInCard && translit.isNotBlank()) TranslitPart(1f)
-                // Definition
-                if (definitionInCard) {
-                    Spacer(Modifier.height((itemSpacing.value / HALF).coerceAtLeast(MIN_DEFINITION_GAP).dp))
-                    DefinitionPart(1f)
+            if (listOf(referenceInCard, wordInCard, definitionInCard, kjvInCard).any { it }) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = outerPaddingH, vertical = outerPaddingV)
+                        .clip(AppTheme.shapes.xl)
+                        .background(cardBgColor.copy(alpha = ds.cardBackgroundOpacity))
+                        .padding(horizontal = innerPaddingH, vertical = innerPaddingV)
+                        .verticalScroll(rememberScrollState()),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(itemSpacing),
+                ) {
+                    // Strong's number badge (part of Reference section)
+                    if (referenceInCard) NumberPart(1f)
+                    // Original word
+                    if (wordInCard) WordPart(1f)
+                    // Transliteration · pronunciation (part of Reference section)
+                    if (referenceInCard && translit.isNotBlank()) TranslitPart(1f)
+                    // Definition
+                    if (definitionInCard) {
+                        Spacer(Modifier.height((itemSpacing.value / HALF).coerceAtLeast(MIN_DEFINITION_GAP).dp))
+                        DefinitionPart(1f)
+                    }
+                    // KJV usage
+                    if (kjvInCard) KjvPart(1f)
                 }
-                // KJV usage
-                if (kjvInCard) KjvPart(1f)
             }
 
             // Each boxed part in its own box, shrunk to fit it where the box says so.

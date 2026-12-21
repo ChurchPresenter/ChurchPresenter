@@ -1,10 +1,10 @@
 package org.churchpresenter.sharedui.models
 
 import androidx.compose.ui.input.key.Key
+import org.churchpresenter.core.models.shortcuts.KeyChord
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import org.churchpresenter.core.models.shortcuts.KeyChord
 
 /**
  * Guards the shipped bindings.
@@ -21,7 +21,7 @@ class ShortcutActionDefaultsTest {
             action.defaults.mapNotNull { chord ->
                 ShortcutAction.entries.firstOrNull { other ->
                     other != action &&
-                        other.ordinal > action.ordinal &&      // report each pair once
+                        other.ordinal > action.ordinal && // report each pair once
                         other.scope.overlaps(action.scope) &&
                         chord in other.defaults
                 }?.let { "$action and $it both default to $chord" }
@@ -80,10 +80,15 @@ class ShortcutActionDefaultsTest {
 
         assertEquals(
             listOf(
-                Tabs.BIBLE, Tabs.SONGS, Tabs.PICTURES, Tabs.PRESENTATION,
-                Tabs.MEDIA, Tabs.LOWER_THIRD, Tabs.ANNOUNCEMENTS,
+                Tabs.BIBLE,
+                Tabs.SONGS,
+                Tabs.PICTURES,
+                Tabs.PRESENTATION,
+                Tabs.MEDIA,
+                Tabs.LOWER_THIRD,
+                Tabs.ANNOUNCEMENTS,
             ),
-            withTab.map { it.targetTab }
+            withTab.map { it.targetTab },
         )
         assertTrue(withTab.all { it.scope == ShortcutScope.GLOBAL })
     }
@@ -102,15 +107,15 @@ class ShortcutActionDefaultsTest {
         assertEquals(listOf(KeyChord.of(Key.M)), ShortcutAction.MEDIA_MUTE.defaults)
         assertEquals(
             listOf(KeyChord.of(Key.DirectionRight), KeyChord.of(Key.DirectionDown)),
-            ShortcutAction.PRESENTATION_NEXT.defaults
+            ShortcutAction.PRESENTATION_NEXT.defaults,
         )
         assertEquals(
             listOf(KeyChord.of(Key.B), KeyChord.of(Key.Period)),
-            ShortcutAction.PRESENTATION_BLANK.defaults
+            ShortcutAction.PRESENTATION_BLANK.defaults,
         )
         assertEquals(
             listOf(KeyChord.of(Key.Delete), KeyChord.of(Key.Backspace)),
-            ShortcutAction.CANVAS_DELETE_SOURCE.defaults
+            ShortcutAction.CANVAS_DELETE_SOURCE.defaults,
         )
     }
 

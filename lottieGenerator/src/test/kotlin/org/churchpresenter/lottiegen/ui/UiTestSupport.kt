@@ -2,13 +2,6 @@
 
 package org.churchpresenter.lottiegen.ui
 
-import androidx.compose.ui.test.requestFocus
-import androidx.compose.ui.test.pressKey
-import androidx.compose.ui.test.performKeyInput
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.test.onLast
-import androidx.compose.ui.test.performScrollToNode
-import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -18,6 +11,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ComposeUiTest
@@ -25,14 +19,20 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
@@ -94,7 +94,10 @@ internal fun ComposeUiTest.typeAndEnter(current: String, value: String) {
 
 /** Taps [dy] below the bottom of the node showing [text], at [fraction] of its width -- a slider under a label. */
 internal fun ComposeUiTest.tapBelow(text: String, dy: Dp, fraction: Float = 0.5f) {
-    node(text).performTouchInput { val touch = this; touch.click(Offset(width * fraction, height + dy.toPx())) }
+    node(text).performTouchInput {
+        val touch = this
+        touch.click(Offset(width * fraction, height + dy.toPx()))
+    }
     settle()
 }
 

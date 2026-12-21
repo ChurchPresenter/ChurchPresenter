@@ -5,16 +5,16 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
-import org.churchpresenter.presenter.BibleBandPhase
-import org.churchpresenter.presenter.LottieBandTestSupport
-import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.core.models.bible.SelectedVerse
 import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.lottiegen.band.BibleLottieGenConfig
+import org.churchpresenter.presenter.BibleBandPhase
+import org.churchpresenter.presenter.LottieBandTestSupport
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BackgroundConfig
 import org.churchpresenter.settings.BackgroundSettings
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.models.Presenting
 import java.nio.file.Files
 import kotlin.test.AfterTest
 import kotlin.test.Test
@@ -28,8 +28,13 @@ class LottieBandDriverTest {
     private val template = LottieBandTestSupport.writeTemplate(
         dir,
         cfg = BibleLottieGenConfig(
-            canvasW = 960, canvasH = 180,
-            bgInSeconds = 0.1f, textInSeconds = 0.1f, holdSeconds = 0.2f, textOutSeconds = 0.1f, bgOutSeconds = 0.1f,
+            canvasW = 960,
+            canvasH = 180,
+            bgInSeconds = 0.1f,
+            textInSeconds = 0.1f,
+            holdSeconds = 0.2f,
+            textOutSeconds = 0.1f,
+            bgOutSeconds = 0.1f,
         ),
     )
     private val verse =
@@ -39,8 +44,11 @@ class LottieBandDriverTest {
 
     /** The phases a band goes through on go live and then one text change. */
     private val enterThenSwap = listOf(
-        BibleBandPhase.IDLE, BibleBandPhase.ENTER, BibleBandPhase.HOLD,
-        BibleBandPhase.TEXT_SWAP, BibleBandPhase.HOLD,
+        BibleBandPhase.IDLE,
+        BibleBandPhase.ENTER,
+        BibleBandPhase.HOLD,
+        BibleBandPhase.TEXT_SWAP,
+        BibleBandPhase.HOLD,
     )
 
     @AfterTest

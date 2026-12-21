@@ -1,6 +1,8 @@
 package org.churchpresenter.profiles
 
 import androidx.compose.runtime.Composable
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.profile_bg_app_default
 import org.churchpresenter.strings.generated.resources.profile_bg_default_group
@@ -12,8 +14,6 @@ import org.churchpresenter.strings.generated.resources.profile_bg_set_for
 import org.churchpresenter.strings.generated.resources.profile_bg_sub_app_default
 import org.churchpresenter.strings.generated.resources.profile_bg_used_by
 import org.churchpresenter.strings.generated.resources.profile_bg_uses_default
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.OutputProfile
 import org.jetbrains.compose.resources.stringResource
 
 /**

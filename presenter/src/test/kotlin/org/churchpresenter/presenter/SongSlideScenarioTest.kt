@@ -10,14 +10,14 @@ import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.core.models.songs.SectionTranslation
+import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.core.models.songs.SongTuning
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.SongCreditStyle
 import org.churchpresenter.settings.SongLayoutExtras
 import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.settings.SongTitleSlideNumber
 import org.churchpresenter.settings.TextBox
-import org.churchpresenter.core.models.songs.SongItem
-import org.churchpresenter.core.models.songs.SongTuning
 import org.churchpresenter.settings.utils.Constants
 import kotlin.test.Test
 import kotlin.test.assertTrue
@@ -170,7 +170,10 @@ class SongSlideScenarioTest {
     @Test
     fun `a line-mode look-ahead fits languages whose translations run short or are missing`() = runComposeUiTest {
         val first = LyricSection(
-            header = "[Verse 1]", title = "Amazing Grace", songNumber = 0, type = Constants.SECTION_TYPE_VERSE,
+            header = "[Verse 1]",
+            title = "Amazing Grace",
+            songNumber = 0,
+            type = Constants.SECTION_TYPE_VERSE,
             lines = listOf("Amazing grace", "how sweet the sound", "that saved a wretch"),
             translations = listOf(SectionTranslation(lines = listOf("uno")), SectionTranslation()),
         )

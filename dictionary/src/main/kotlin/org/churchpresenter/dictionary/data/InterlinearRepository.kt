@@ -13,30 +13,30 @@ private const val VERSE_KEY_SCALE = 1000
 class InterlinearRepository(private val files: DictionaryFiles = DictionaryFiles.Bundled) {
     private val json = Json { ignoreUnknownKeys = true }
 
-    private val greekIndex  = HashMap<String, MutableList<InterlinearVerse>>()
+    private val greekIndex = HashMap<String, MutableList<InterlinearVerse>>()
     private val hebrewIndex = HashMap<String, MutableList<InterlinearVerse>>()
 
     // book → Strong's numbers
-    private val greekBookIndex   = HashMap<Int, MutableSet<String>>()
-    private val hebrewBookIndex  = HashMap<Int, MutableSet<String>>()
+    private val greekBookIndex = HashMap<Int, MutableSet<String>>()
+    private val hebrewBookIndex = HashMap<Int, MutableSet<String>>()
 
     // (bookId*1000+chapter) → Strong's numbers
-    private val greekChapterIndex  = HashMap<Int, MutableSet<String>>()
+    private val greekChapterIndex = HashMap<Int, MutableSet<String>>()
     private val hebrewChapterIndex = HashMap<Int, MutableSet<String>>()
 
     // (bookId*1000+chapter) → verse numbers present
-    private val greekChapterVerses  = HashMap<Int, MutableSet<Int>>()
+    private val greekChapterVerses = HashMap<Int, MutableSet<Int>>()
     private val hebrewChapterVerses = HashMap<Int, MutableSet<Int>>()
 
     // ref string (BBBCCCVVV) → Strong's numbers
-    private val greekVerseIndex  = HashMap<String, MutableSet<String>>()
+    private val greekVerseIndex = HashMap<String, MutableSet<String>>()
     private val hebrewVerseIndex = HashMap<String, MutableSet<String>>()
 
-    @Volatile private var greekLoaded  = false
+    @Volatile private var greekLoaded = false
 
     @Volatile private var hebrewLoaded = false
 
-    @Volatile private var greekLoading  = false
+    @Volatile private var greekLoading = false
 
     @Volatile private var hebrewLoading = false
 

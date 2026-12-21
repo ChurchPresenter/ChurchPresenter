@@ -50,7 +50,7 @@ class VideoPlayerTest {
     fun `a subtitle path with spaces is passed whole`() {
         assertEquals(
             listOf(":sub-file=/My Media/Sunday Sermon.srt"),
-            subtitleMediaOptions("/My Media/Sunday Sermon.srt").toList()
+            subtitleMediaOptions("/My Media/Sunday Sermon.srt").toList(),
         )
     }
 
@@ -203,8 +203,11 @@ class VideoPlayerTest {
     @AfterTest
     fun restoreVlcState() {
         vlcCustomPath = savedCustomPath
-        if (savedJnaPath != null) System.setProperty("jna.library.path", savedJnaPath!!)
-        else System.clearProperty("jna.library.path")
+        if (savedJnaPath != null) {
+            System.setProperty("jna.library.path", savedJnaPath!!)
+        } else {
+            System.clearProperty("jna.library.path")
+        }
     }
 
     @Test

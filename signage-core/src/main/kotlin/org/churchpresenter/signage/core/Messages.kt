@@ -186,27 +186,35 @@ object Features {
 /** What [ServerMessage.Power] does to the player's machine. */
 @Serializable
 enum class PowerAction {
-    @SerialName("restart") RESTART,
+    @SerialName("restart")
+    RESTART,
 
     /** Off until someone turns its power off and on again: nothing can wake it over the network. */
-    @SerialName("shut_down") SHUT_DOWN,
+    @SerialName("shut_down")
+    SHUT_DOWN,
 }
 
 @Serializable
 enum class UpdateState {
-    @SerialName("downloading") DOWNLOADING,
+    @SerialName("downloading")
+    DOWNLOADING,
 
-    @SerialName("checking") CHECKING,
+    @SerialName("checking")
+    CHECKING,
 
-    @SerialName("installing") INSTALLING,
+    @SerialName("installing")
+    INSTALLING,
 
     /** Installed; the player restarts into it and says hello with the new version. */
-    @SerialName("restarting") RESTARTING,
+    @SerialName("restarting")
+    RESTARTING,
 
-    @SerialName("failed") FAILED,
+    @SerialName("failed")
+    FAILED,
 
     /** The new version did not start healthily, so the player went back to the one before. */
-    @SerialName("rolled_back") ROLLED_BACK,
+    @SerialName("rolled_back")
+    ROLLED_BACK,
 }
 
 /** What ChurchPresenter sends a player. */
@@ -346,26 +354,33 @@ sealed interface ServerMessage {
 
 @Serializable
 enum class Platform {
-    @SerialName("linux_arm64") LINUX_ARM64,
+    @SerialName("linux_arm64")
+    LINUX_ARM64,
 
-    @SerialName("linux_x64") LINUX_X64,
+    @SerialName("linux_x64")
+    LINUX_X64,
 
-    @SerialName("windows_x64") WINDOWS_X64,
+    @SerialName("windows_x64")
+    WINDOWS_X64,
 
     /**
      * ChurchPresenter's mobile app on an Android or Google TV. It never takes [Features.UPDATE]: its
      * updates come from the app store, so a release has no asset for it.
      */
-    @SerialName("android_tv") ANDROID_TV,
+    @SerialName("android_tv")
+    ANDROID_TV,
 }
 
 @Serializable
 enum class CecState {
-    @SerialName("unknown") UNKNOWN,
+    @SerialName("unknown")
+    UNKNOWN,
 
-    @SerialName("working") WORKING,
+    @SerialName("working")
+    WORKING,
 
-    @SerialName("unavailable") UNAVAILABLE,
+    @SerialName("unavailable")
+    UNAVAILABLE,
 }
 
 /** Whether a player speaking [min]..[max] can talk to this build. */

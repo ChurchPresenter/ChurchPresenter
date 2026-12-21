@@ -1,12 +1,5 @@
 package org.churchpresenter.songs
 
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
-import org.churchpresenter.theme.spacing06
-import org.churchpresenter.theme.spacing08
-import org.churchpresenter.theme.spacing10
-import org.churchpresenter.theme.spacing12
-import org.churchpresenter.theme.spacing24
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -28,8 +21,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.text.Text
-import org.churchpresenter.hosanna.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -39,21 +30,23 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.hosanna.composables.surface.VerticalDivider
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.sharedui.composables.PaneTab
-import org.churchpresenter.sharedui.composables.PaneTabRow
 import org.churchpresenter.settings.resolvedFor
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.PaneTab
+import org.churchpresenter.sharedui.composables.PaneTabRow
 import org.churchpresenter.sharedui.utils.previewOutputSize
 import org.churchpresenter.sharedui.utils.sectionLabelOf
 import org.churchpresenter.songchords.SecondVoice
@@ -65,6 +58,14 @@ import org.churchpresenter.strings.generated.resources.simple_editor_untitled_se
 import org.churchpresenter.strings.generated.resources.song_editor_no_preview
 import org.churchpresenter.strings.generated.resources.song_editor_slides
 import org.churchpresenter.strings.generated.resources.song_editor_words
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing24
+import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.stringResource
 
 /** The lyrics box, for tests to type into. */
@@ -188,7 +189,7 @@ private fun SlideCards(slides: List<LyricSection>, selected: Int, onSelect: (Int
             modifier = Modifier.padding(end = spacing12),
         ) {
             itemsIndexed(slides) { index, slide ->
-                SlideCard(index + 1, slideLabel(slide, untitled), slide.lines, index == selected) { onSelect(index) }
+                SlideCard(index, slideLabel(slide, untitled), slide.lines, index == selected) { onSelect(index) }
             }
         }
         VerticalScrollbar(
@@ -204,20 +205,21 @@ private fun slideLabel(slide: LyricSection, untitled: String): String {
 }
 
 @Composable
-private fun SlideCard(position: Int, label: String, lines: List<String>, selected: Boolean, onClick: () -> Unit) {
+private fun SlideCard(index: Int, label: String, lines: List<String>, selected: Boolean, onClick: () -> Unit) {
     val accent = if (selected) AppTheme.colors.primary else AppTheme.colors.outlineVariant
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(AppTheme.colors.surface, AppTheme.shapes.s)
+            .keyboardFocusRing(AppTheme.shapes.s)
+            .clip(AppTheme.shapes.s)
+            .background(AppTheme.colors.surface)
             .border(if (selected) 2.dp else 1.dp, accent, AppTheme.shapes.s)
             .clickable(onClickLabel = label, onClick = onClick)
-            .testTag(SLIDE_CARD_TAG + (position - 1)),
+            .testTag(SLIDE_CARD_TAG + index),
     ) {
         Text(
-            "$position  $label",
-            style = AppTheme.typography.label,
-            fontWeight = FontWeight.SemiBold,
+            label,
+            style = AppTheme.typography.labelSemiBold,
             color = if (selected) AppTheme.colors.onPrimary else AppTheme.colors.primary,
             modifier = Modifier
                 .fillMaxWidth()
@@ -274,7 +276,7 @@ private fun SongStage(
             OutputPreview(settings, output, shown, CaretSlide(shown, index, 0), lowerThird = false)
             val credit = listOf(state.title, state.author).filter { it.isNotBlank() }.joinToString(" - ")
             if (credit.isNotBlank()) {
-                Text(credit, style = AppTheme.typography.label, fontWeight = FontWeight.SemiBold)
+                Text(credit, style = AppTheme.typography.labelSemiBold)
             }
         }
     }

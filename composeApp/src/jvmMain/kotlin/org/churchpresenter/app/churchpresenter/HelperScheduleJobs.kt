@@ -6,7 +6,6 @@ import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.helper.action.ActionOutcome
 import org.churchpresenter.helper.helperText
-import org.jetbrains.compose.resources.StringResource
 import org.churchpresenter.server.SelectBibleVerseRequest
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.helper_schedule_at_end
@@ -16,6 +15,7 @@ import org.churchpresenter.strings.generated.resources.helper_schedule_live
 import org.churchpresenter.strings.generated.resources.helper_schedule_not_found
 import org.churchpresenter.strings.generated.resources.helper_schedule_ready
 import org.churchpresenter.strings.generated.resources.helper_schedule_selected
+import org.jetbrains.compose.resources.StringResource
 
 // The helper stepping through the schedule, as a click on a row would.
 
@@ -86,7 +86,10 @@ private fun AppRootState.readyScheduleRow(item: ScheduleItem): ActionOutcome {
         is ScheduleItem.PictureItem, is ScheduleItem.PresentationItem, is ScheduleItem.MediaItem -> {
             coroutineScope.launch {
                 emitRemoteTabSelection(
-                    item, remoteSelectSongFlow, remoteSelectPictureFlow, remoteSelectPresentationFlow,
+                    item,
+                    remoteSelectSongFlow,
+                    remoteSelectPictureFlow,
+                    remoteSelectPresentationFlow,
                     remoteSelectMediaFlow,
                 )
             }

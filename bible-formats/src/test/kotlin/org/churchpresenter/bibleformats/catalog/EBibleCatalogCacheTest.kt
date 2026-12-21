@@ -108,7 +108,12 @@ class EBibleCatalogCacheTest {
     fun `a network failure that is not a cancellation still yields an outcome`() {
         // The other side of the arm above: a real failure must not start propagating instead of
         // reaching the install dialog with something to show.
-        val client = HttpClient(MockEngine { requests++; throw IOException("connection reset") })
+        val client = HttpClient(
+            MockEngine {
+                requests++
+                throw IOException("connection reset")
+            },
+        )
 
         assertIs<BibleCatalogOutcome.NetworkError>(fetch(client, now = 1_000))
     }

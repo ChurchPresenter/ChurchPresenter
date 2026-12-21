@@ -31,7 +31,10 @@ class WebTestLineTest {
     private val folder =
         SignageFolderState(listOf(PlaylistSummary("folder:", "Signage", 1, 0)), ready = true)
     private val link = ScreenLink(
-        "10.0.0.5", 0, "v", session = 1,
+        "10.0.0.5",
+        0,
+        "v",
+        session = 1,
         features = listOf(Features.WEB, Features.WEB_TEST),
         status = PlayerMessage.Status(showingPlaylistId = "folder:", cec = CecState.WORKING),
     )

@@ -1,6 +1,5 @@
 package org.churchpresenter.sharedui.composables
 
-import org.churchpresenter.hosanna.composables.interaction.tabClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -11,13 +10,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import org.churchpresenter.hosanna.composables.interaction.tabClick
 import org.churchpresenter.hosanna.composables.text.Text
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.sunken
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.theme.sunken
 
 /**
  * The recessed track a set of [PaneTab]s sits on.
@@ -28,7 +28,7 @@ import org.churchpresenter.theme.spacing12
 @Composable
 fun PaneTabRow(
     modifier: Modifier = Modifier,
-    content: @Composable RowScope.() -> Unit
+    content: @Composable RowScope.() -> Unit,
 ) {
     Row(
         modifier = modifier
@@ -36,7 +36,7 @@ fun PaneTabRow(
             .padding(spacing02),
         horizontalArrangement = Arrangement.spacedBy(spacing02),
         verticalAlignment = Alignment.CenterVertically,
-        content = content
+        content = content,
     )
 }
 

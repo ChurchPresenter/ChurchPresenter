@@ -20,7 +20,10 @@ class RecentMediaFilesLogicTest {
 
     private val swap = RecentFilesSwap(
         readPaths = { RecentMediaFiles.file to RecentMediaFiles.pinnedFile },
-        writePaths = { f, p -> RecentMediaFiles.file = f; RecentMediaFiles.pinnedFile = p },
+        writePaths = { f, p ->
+            RecentMediaFiles.file = f
+            RecentMediaFiles.pinnedFile = p
+        },
         entries = RecentMediaFiles.paths,
         pinned = RecentMediaFiles.pinned,
         prefix = "cp-recent-media-files",

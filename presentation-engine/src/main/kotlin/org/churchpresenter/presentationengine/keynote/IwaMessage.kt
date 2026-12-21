@@ -7,7 +7,7 @@ package org.churchpresenter.presentationengine.keynote
  * schema drift across Keynote versions.
  */
 internal class IwaMessage private constructor(
-    private val fields: Map<Int, List<Value>>
+    private val fields: Map<Int, List<Value>>,
 ) {
 
     internal sealed interface Value {
@@ -100,15 +100,24 @@ internal class IwaMessage private constructor(
         private fun readValue(wireType: Int, data: ByteArray, pos: Int, end: Int): Pair<Value, Int>? =
             when (wireType) {
                 WIRE_VARINT -> readVarint(data, pos)?.let { (v, next) -> Value.Varint(v) to next }
-                WIRE_FIXED64 -> if (pos + FIXED64_BYTES > end) null
-                    else Value.Fixed64(littleEndian(data, pos, FIXED64_BYTES)) to pos + FIXED64_BYTES
+                WIRE_FIXED64 -> if (pos + FIXED64_BYTES > end) {
+                    null
+                } else {
+                    Value.Fixed64(littleEndian(data, pos, FIXED64_BYTES)) to pos + FIXED64_BYTES
+                }
                 WIRE_LENGTH_DELIMITED -> readVarint(data, pos)?.let { (len, start) ->
                     val size = len.toInt()
-                    if (size < 0 || start + size > end) null
-                    else Value.Bytes(data.copyOfRange(start, start + size)) to start + size
+                    if (size < 0 || start + size > end) {
+                        null
+                    } else {
+                        Value.Bytes(data.copyOfRange(start, start + size)) to start + size
+                    }
                 }
-                WIRE_FIXED32 -> if (pos + FIXED32_BYTES > end) null
-                    else Value.Fixed32(littleEndian(data, pos, FIXED32_BYTES).toInt()) to pos + FIXED32_BYTES
+                WIRE_FIXED32 -> if (pos + FIXED32_BYTES > end) {
+                    null
+                } else {
+                    Value.Fixed32(littleEndian(data, pos, FIXED32_BYTES).toInt()) to pos + FIXED32_BYTES
+                }
                 else -> null // group wire types are not used by iWork
             }
 

@@ -2,19 +2,19 @@
 
 package org.churchpresenter.web.tabs
 
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
-import org.churchpresenter.settings.WebBookmark
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.settings.WebBookmark
 import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.testing.showsExactly
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.testing.showsExactly
 
 class WebTabTest {
 
@@ -67,17 +67,17 @@ class WebTabTest {
     @Test
     fun `clicking Add to Schedule reports the normalised URL and a title falling back to the URL`() =
         webTab { _, reports ->
-        onNodeWithText(WebLabel.URL_PLACEHOLDER_DEFAULT).performTextReplacement("example.com")
-        webButton(WebLabel.ADD_TO_SCHEDULE).performClick()
+            onNodeWithText(WebLabel.URL_PLACEHOLDER_DEFAULT).performTextReplacement("example.com")
+            webButton(WebLabel.ADD_TO_SCHEDULE).performClick()
 
-        assertEquals(listOf("https://example.com" to "https://example.com"), reports.scheduled)
-    }
+            assertEquals(listOf("https://example.com" to "https://example.com"), reports.scheduled)
+        }
 
     @Test
     fun `Add to Schedule is absent when the tab is given no callback for it`() =
         webTab(includeAddToSchedule = false) { _, _ ->
-        assertTrue(!hasWebButton(WebLabel.ADD_TO_SCHEDULE))
-    }
+            assertTrue(!hasWebButton(WebLabel.ADD_TO_SCHEDULE))
+        }
 
     @Test
     fun `Go Live is disabled with no secondary display attached`() = webTab { _, _ ->
@@ -93,11 +93,23 @@ class WebTabTest {
     @Test
     fun `Back Forward Refresh and Clear Cache are all present and clickable with no browser attached`() =
         webTab { _, _ ->
-        webButton(WebLabel.BACK).apply { assertIsEnabled(); performClick() }
-        webButton(WebLabel.FORWARD).apply { assertIsEnabled(); performClick() }
-        webButton(WebLabel.REFRESH).apply { assertIsEnabled(); performClick() }
-        webButton(WebLabel.CLEAR_CACHE).apply { assertIsEnabled(); performClick() }
-    }
+            webButton(WebLabel.BACK).apply {
+                assertIsEnabled()
+                performClick()
+            }
+            webButton(WebLabel.FORWARD).apply {
+                assertIsEnabled()
+                performClick()
+            }
+            webButton(WebLabel.REFRESH).apply {
+                assertIsEnabled()
+                performClick()
+            }
+            webButton(WebLabel.CLEAR_CACHE).apply {
+                assertIsEnabled()
+                performClick()
+            }
+        }
 
     @Test
     fun `zoom in and out update the displayed percentage using the same formula`() = webTab { _, _ ->

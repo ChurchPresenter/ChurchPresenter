@@ -5,31 +5,24 @@
 
 package org.churchpresenter.media.tabs
 
-import org.churchpresenter.hosanna.composables.selection.SeekBar
-import org.churchpresenter.strings.generated.resources.action_media_seek
-import org.churchpresenter.hosanna.composables.progress.LinearProgress
-import org.churchpresenter.settings.BackgroundContent
-import org.churchpresenter.sharedui.composables.BackgroundTarget
-import java.io.File
-import androidx.compose.runtime.LaunchedEffect
-import org.churchpresenter.sharedui.composables.handleGoLiveKey
-import androidx.compose.ui.focus.onFocusChanged
-import org.churchpresenter.media.viewmodel.MediaViewModel
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Movie
+import androidx.compose.material.icons.filled.Videocam
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -38,14 +31,45 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.RectangleShape
-import org.churchpresenter.theme.keyboardFocusRing
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.progress.LinearProgress
+import org.churchpresenter.hosanna.composables.selection.SeekBar
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.media.MediaOutput
+import org.churchpresenter.media.composables.SharedVideoOutputDisplay
+import org.churchpresenter.media.composables.SoftwareVideoPlayer
+import org.churchpresenter.media.composables.VideoPlayer
+import org.churchpresenter.media.composables.isVlcArchMismatch
+import org.churchpresenter.media.composables.isVlcAvailable
+import org.churchpresenter.media.composables.isVlcLoadFailed
+import org.churchpresenter.media.viewmodel.LocalMediaViewModel
+import org.churchpresenter.media.viewmodel.MediaViewModel
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.BackgroundContent
+import org.churchpresenter.settings.ScreenAssignment
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.BackgroundTarget
+import org.churchpresenter.sharedui.composables.LocalWentLive
+import org.churchpresenter.sharedui.composables.SegmentedButtonItem
+import org.churchpresenter.sharedui.composables.bibleListCard
+import org.churchpresenter.sharedui.composables.handleGoLiveKey
+import org.churchpresenter.sharedui.filechooser.FileChooser
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.utils.FallbackOutputSize
+import org.churchpresenter.sharedui.utils.LocalShortcuts
+import org.churchpresenter.sharedui.utils.PreviewOutput
+import org.churchpresenter.sharedui.utils.contentScale
+import org.churchpresenter.sharedui.utils.label
 import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.action_media_seek
 import org.churchpresenter.strings.generated.resources.media_audio_continues
 import org.churchpresenter.strings.generated.resources.media_files_filter
 import org.churchpresenter.strings.generated.resources.media_local_file
@@ -58,39 +82,15 @@ import org.churchpresenter.strings.generated.resources.media_vlc_arch_mismatch
 import org.churchpresenter.strings.generated.resources.media_vlc_install
 import org.churchpresenter.strings.generated.resources.media_vlc_load_failed
 import org.churchpresenter.strings.generated.resources.media_vlc_required
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Movie
-import androidx.compose.material.icons.filled.Videocam
-import androidx.compose.material.icons.filled.Warning
-import org.churchpresenter.sharedui.composables.LocalWentLive
-import org.churchpresenter.sharedui.composables.SegmentedButtonItem
-import org.churchpresenter.media.composables.SharedVideoOutputDisplay
-import org.churchpresenter.media.composables.SoftwareVideoPlayer
-import org.churchpresenter.media.composables.VideoPlayer
-import org.churchpresenter.media.composables.isVlcArchMismatch
-import org.churchpresenter.media.composables.isVlcAvailable
-import org.churchpresenter.media.composables.isVlcLoadFailed
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.ScreenAssignment
-import org.churchpresenter.sharedui.filechooser.FileChooser
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.sharedui.utils.FallbackOutputSize
-import org.churchpresenter.sharedui.utils.LocalShortcuts
-import org.churchpresenter.sharedui.utils.PreviewOutput
-import org.churchpresenter.sharedui.utils.contentScale
-import org.churchpresenter.sharedui.utils.label
-import org.churchpresenter.media.viewmodel.LocalMediaViewModel
-import org.churchpresenter.media.MediaOutput
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.composables.bibleListCard
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.keyboardFocusRing
+import org.jetbrains.compose.resources.stringResource
+import java.io.File
 
 /** Upper bound of the loop-count field; 0 means repeat forever. */
 internal const val MEDIA_MAX_LOOP_COUNT = 99
@@ -168,7 +168,7 @@ fun MediaTab(
     val sourceTypeItems = remember(localFileLabel, networkUrlLabel) {
         listOf(
             SegmentedButtonItem(Constants.MEDIA_TYPE_LOCAL, localFileLabel),
-            SegmentedButtonItem(Constants.MEDIA_TYPE_URL, networkUrlLabel)
+            SegmentedButtonItem(Constants.MEDIA_TYPE_URL, networkUrlLabel),
         )
     }
     val state = remember { MediaTabState() }
@@ -233,7 +233,7 @@ fun MediaTab(
                 tab.shortcuts.handleGoLiveKey(keyEvent, rootFocused, canGoLive) {
                     presenterManager?.let { tab.goLive(viewModel, it) }
                 } || tab.handleKey(viewModel, keyEvent)
-            }
+            },
     ) {
         tab.MediaTopCard(viewModel)
         // Seek bar and preview share one card.
@@ -256,7 +256,7 @@ private fun MediaVlcUnavailable(modifier: Modifier, vlcArchMismatch: Boolean, vl
                     AppTheme.colors.error
                 } else {
                     AppTheme.colors.onSurface.copy(alpha = 0.4f)
-                }
+                },
             )
             Text(stringResource(Res.string.media_vlc_required), style = AppTheme.typography.title)
             Text(
@@ -266,7 +266,7 @@ private fun MediaVlcUnavailable(modifier: Modifier, vlcArchMismatch: Boolean, vl
                     else -> stringResource(Res.string.media_vlc_install)
                 },
                 style = AppTheme.typography.body,
-                color = AppTheme.colors.onSurfaceVariant
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
     }
@@ -281,7 +281,7 @@ private fun MediaTabScope.MediaPreviewCard(
     Column(
         modifier = modifier.fillMaxWidth()
             .padding(start = spacing04, end = spacing04, bottom = spacing04)
-            .bibleListCard()
+            .bibleListCard(),
     ) {
         // ── Seek bar ──────────────────────────────────────────────────
         if (viewModel.duration > 0) {
@@ -343,7 +343,7 @@ private fun MediaTabScope.MediaOutputPreview(
                 .aspectRatio(previewOutput.size.aspectRatio)
                 .background(AppTheme.colors.projector, AppTheme.shapes.control)
                 .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.control),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             when {
                 isPresenting -> Column(

@@ -52,7 +52,7 @@ fun Icon(
                 contentScale = ContentScale.Fit,
                 colorFilter = if (tint == Color.Unspecified) null else ColorFilter.tint(tint),
             )
-            .then(named)
+            .then(named),
     )
 }
 

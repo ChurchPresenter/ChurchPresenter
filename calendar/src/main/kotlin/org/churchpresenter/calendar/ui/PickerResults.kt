@@ -2,35 +2,26 @@ package org.churchpresenter.calendar.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.ui.input.key.type
-import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.Key
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import org.churchpresenter.calendar.generated.resources.calendar_preview_toggle
-import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.ExpandLess
-import org.churchpresenter.calendar.generated.resources.calendar_edit_song
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -41,52 +32,61 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.calendar.generated.resources.Res
-import org.churchpresenter.calendar.generated.resources.calendar_no_results
-import org.churchpresenter.calendar.generated.resources.calendar_duration_hint
 import org.churchpresenter.calendar.generated.resources.calendar_duration
-import org.churchpresenter.calendar.generated.resources.calendar_ministry_hint
-import org.churchpresenter.calendar.generated.resources.calendar_ministry_who
-import org.churchpresenter.calendar.generated.resources.calendar_ministry_what
-import org.churchpresenter.calendar.generated.resources.calendar_pick_ministry
-import org.churchpresenter.calendar.generated.resources.calendar_ministry_new
-import org.churchpresenter.calendar.generated.resources.calendar_ministry_empty_hint
-import org.churchpresenter.calendar.generated.resources.calendar_ministry_detail_hint
+import org.churchpresenter.calendar.generated.resources.calendar_duration_hint
+import org.churchpresenter.calendar.generated.resources.calendar_edit_song
 import org.churchpresenter.calendar.generated.resources.calendar_ministry_add
+import org.churchpresenter.calendar.generated.resources.calendar_ministry_detail_hint
+import org.churchpresenter.calendar.generated.resources.calendar_ministry_empty_hint
+import org.churchpresenter.calendar.generated.resources.calendar_ministry_hint
+import org.churchpresenter.calendar.generated.resources.calendar_ministry_new
+import org.churchpresenter.calendar.generated.resources.calendar_ministry_what
+import org.churchpresenter.calendar.generated.resources.calendar_ministry_who
+import org.churchpresenter.calendar.generated.resources.calendar_no_results
 import org.churchpresenter.calendar.generated.resources.calendar_pick_add_tip
 import org.churchpresenter.calendar.generated.resources.calendar_pick_empty_hint
+import org.churchpresenter.calendar.generated.resources.calendar_pick_ministry
 import org.churchpresenter.calendar.generated.resources.calendar_pick_reference
 import org.churchpresenter.calendar.generated.resources.calendar_presets_empty
 import org.churchpresenter.calendar.generated.resources.calendar_presets_empty_sub
+import org.churchpresenter.calendar.generated.resources.calendar_preview_toggle
 import org.churchpresenter.calendar.generated.resources.calendar_section_new
 import org.churchpresenter.calendar.generated.resources.calendar_songs_loading
 import org.churchpresenter.calendar.model.ItemPreset
 import org.churchpresenter.calendar.model.SectionStyle
+import org.churchpresenter.calendar.model.asRow
+import org.churchpresenter.calendar.model.parseDuration
 import org.churchpresenter.calendar.model.parseReference
 import org.churchpresenter.calendar.model.sectionItem
 import org.churchpresenter.calendar.model.toScheduleItem
-import org.churchpresenter.calendar.model.asRow
-import org.churchpresenter.calendar.model.parseDuration
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.core.models.songs.SongItem
-import org.jetbrains.compose.resources.stringResource
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.chip.Tag
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.list.ListRow
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_edit
-import org.jetbrains.compose.resources.painterResource
-import org.churchpresenter.hosanna.composables.chip.Tag
-import org.churchpresenter.hosanna.composables.list.ListRow
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing24
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 private val RESULT_ICON = 24.dp
 private const val DEFAULT_SECTION_COLOR = "#5B9DF5"
@@ -377,7 +377,9 @@ internal fun ResultRow(
                 )
             }
         },
-        actions = if (onEdit == null && onToggle == null) null else {
+        actions = if (onEdit == null && onToggle == null) {
+            null
+        } else {
             {
                 if (onEdit != null) {
                     Tooltip(stringResource(Res.string.calendar_edit_song)) {

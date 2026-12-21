@@ -12,9 +12,9 @@ import org.apache.poi.xslf.usermodel.XMLSlideShow
 import org.churchpresenter.presentationengine.fonts.SlideFontRegistry
 import org.churchpresenter.presentationengine.keynote.KeynoteSceneRasterizer
 import org.churchpresenter.presentationengine.keynote.KeynoteStaticSupport
-import org.churchpresenter.presentationengine.model.Fidelity
 import org.churchpresenter.presentationengine.model.Deck
 import org.churchpresenter.presentationengine.model.DeckSource
+import org.churchpresenter.presentationengine.model.Fidelity
 import org.churchpresenter.presentationengine.model.KeynoteStaticStrategy
 import org.churchpresenter.presentationengine.model.LayerSpec
 import org.churchpresenter.presentationengine.model.RasterLayer
@@ -177,7 +177,7 @@ class DeckRasterizer(
             ?: LayerSpec.StaticComposite(
                 id = "slide-$slideIndex",
                 zIndex = 0,
-                boundsPt = RectPt(0.0, 0.0, deck.slideWidthPt, deck.slideHeightPt)
+                boundsPt = RectPt(0.0, 0.0, deck.slideWidthPt, deck.slideHeightPt),
             )
         return listOf(RasterLayer(fallbackSpec, renderFinalFrame(slideIndex), 0, 0))
     }
@@ -312,7 +312,7 @@ class DeckRasterizer(
                     skippedShapes = skipped.map { it.item.javaClass.simpleName },
                     failureOrigin = failureOrigin(refusal),
                     recordLimit = recordLimit(refusal.message),
-                )
+                ),
             )
         }
         return image

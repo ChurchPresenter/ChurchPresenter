@@ -1,13 +1,5 @@
 package org.churchpresenter.lowerthird
 
-import org.churchpresenter.hosanna.composables.surface.AlertDialog
-import org.churchpresenter.hosanna.composables.progress.LinearProgress
-import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
-import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
-import org.churchpresenter.hosanna.composables.model.MenuEntry
-import org.churchpresenter.hosanna.composables.field.Dropdown
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.sharedui.composables.LabeledRadioButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -15,9 +7,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -25,35 +14,46 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.atem.AtemMediaSlot
+import org.churchpresenter.atem.formatAtemFps
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.LinearProgress
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.lowerthird.render.LottieRenderCache
+import org.churchpresenter.sharedui.composables.LabeledRadioButton
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.atem_loading_slots
-import org.churchpresenter.strings.generated.resources.atem_slot_empty
-import org.churchpresenter.strings.generated.resources.atem_slot_in_use
-import org.churchpresenter.strings.generated.resources.atem_slot_named
-import org.churchpresenter.strings.generated.resources.atem_slot_unnamed
-import org.churchpresenter.strings.generated.resources.atem_mode_clip
-import org.churchpresenter.strings.generated.resources.atem_mode_still
 import org.churchpresenter.strings.generated.resources.atem_aspect_mismatch
 import org.churchpresenter.strings.generated.resources.atem_clip_capacity_info
 import org.churchpresenter.strings.generated.resources.atem_clip_too_long
-import org.churchpresenter.strings.generated.resources.atem_upscale_notice
+import org.churchpresenter.strings.generated.resources.atem_loading_slots
+import org.churchpresenter.strings.generated.resources.atem_mode_clip
+import org.churchpresenter.strings.generated.resources.atem_mode_still
 import org.churchpresenter.strings.generated.resources.atem_preparing
 import org.churchpresenter.strings.generated.resources.atem_ready
 import org.churchpresenter.strings.generated.resources.atem_send_to_atem
 import org.churchpresenter.strings.generated.resources.atem_slot
+import org.churchpresenter.strings.generated.resources.atem_slot_empty
+import org.churchpresenter.strings.generated.resources.atem_slot_in_use
+import org.churchpresenter.strings.generated.resources.atem_slot_named
+import org.churchpresenter.strings.generated.resources.atem_slot_unnamed
 import org.churchpresenter.strings.generated.resources.atem_slots_error
 import org.churchpresenter.strings.generated.resources.atem_upload
 import org.churchpresenter.strings.generated.resources.atem_upload_error
 import org.churchpresenter.strings.generated.resources.atem_upload_mode
 import org.churchpresenter.strings.generated.resources.atem_uploading
-import org.churchpresenter.atem.AtemMediaSlot
+import org.churchpresenter.strings.generated.resources.atem_upscale_notice
 import org.churchpresenter.strings.generated.resources.cancel
-import org.churchpresenter.atem.formatAtemFps
-import org.churchpresenter.lowerthird.render.LottieRenderCache
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
+import org.jetbrains.compose.resources.stringResource
 
 /** The Send to ATEM dialog: mode, slot, clip capacity, and preparation and upload progress. */
 @Composable
@@ -70,7 +70,7 @@ internal fun LowerThirdTabScope.LowerThirdAtemDialog() {
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
                 // Mode selection
-                Text(stringResource(Res.string.atem_upload_mode), style = AppTheme.typography.captionStrong)
+                Text(stringResource(Res.string.atem_upload_mode), style = AppTheme.typography.captionSemiBold)
                 AtemUploadModeRow()
 
                 AtemFrameWarnings()
@@ -89,15 +89,17 @@ internal fun LowerThirdTabScope.LowerThirdAtemDialog() {
                                 add(
                                     stringResource(
                                         Res.string.atem_clip_capacity_info,
-                                        atemClipFramesNeeded, atemSlotCapacity, secs
-                                    )
+                                        atemClipFramesNeeded,
+                                        atemSlotCapacity,
+                                        secs,
+                                    ),
                                 )
                             }
                         }
                         Text(
                             "ATEM: ${parts.joinToString(", ")}",
                             style = AppTheme.typography.captionSmall,
-                            color = AppTheme.colors.onSurface.copy(alpha = 0.6f)
+                            color = AppTheme.colors.onSurface.copy(alpha = 0.6f),
                         )
                     }
                     if (atemClipTooLong) {
@@ -105,10 +107,13 @@ internal fun LowerThirdTabScope.LowerThirdAtemDialog() {
                         Text(
                             stringResource(
                                 Res.string.atem_clip_too_long,
-                                atemClipFramesNeeded, atemSlot + 1, atemSlotCapacity, maxSecs
+                                atemClipFramesNeeded,
+                                atemSlot + 1,
+                                atemSlotCapacity,
+                                maxSecs,
                             ),
                             style = AppTheme.typography.captionSmall,
-                            color = AppTheme.colors.error
+                            color = AppTheme.colors.error,
                         )
                     }
                 }
@@ -132,7 +137,7 @@ internal fun LowerThirdTabScope.LowerThirdAtemDialog() {
                 hierarchy = ButtonHierarchy.Tertiary,
                 enabled = !atemBusy,
             )
-        }
+        },
     )
 }
 
@@ -140,7 +145,7 @@ internal fun LowerThirdTabScope.LowerThirdAtemDialog() {
 private fun LowerThirdTabScope.AtemUploadModeRow() {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth(),
     ) {
         LabeledRadioButton(
             selected = !atemIsClip,
@@ -175,10 +180,11 @@ private fun LowerThirdTabScope.AtemFrameWarnings() {
             Text(
                 stringResource(
                     Res.string.atem_aspect_mismatch,
-                    "$cw×$ch", "${s.renderWidth}×${s.renderHeight}"
+                    "$cw×$ch",
+                    "${s.renderWidth}×${s.renderHeight}",
                 ),
                 style = AppTheme.typography.captionSmall,
-                color = AppTheme.colors.warning
+                color = AppTheme.colors.warning,
             )
         }
         val fitScale = minOf(s.renderWidth.toFloat() / cw, s.renderHeight.toFloat() / ch)
@@ -188,10 +194,10 @@ private fun LowerThirdTabScope.AtemFrameWarnings() {
                     Res.string.atem_upscale_notice,
                     "$cw×$ch",
                     String.format(java.util.Locale.US, "%.1f", fitScale),
-                    "${s.renderWidth}×${s.renderHeight}"
+                    "${s.renderWidth}×${s.renderHeight}",
                 ),
                 style = AppTheme.typography.captionSmall,
-                color = AppTheme.colors.warning
+                color = AppTheme.colors.warning,
             )
         }
     }
@@ -202,7 +208,7 @@ private fun LowerThirdTabScope.AtemFrameWarnings() {
 private fun LowerThirdTabScope.AtemSlotPicker() {
     // Slot — dropdown when slots are loaded, text field fallback
     Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
-        Text(stringResource(Res.string.atem_slot), style = AppTheme.typography.captionStrong)
+        Text(stringResource(Res.string.atem_slot), style = AppTheme.typography.captionSemiBold)
         when {
             atemSlotsLoading -> {
                 Row(
@@ -235,7 +241,7 @@ private fun LowerThirdTabScope.AtemSlotPicker() {
                     Text(
                         stringResource(Res.string.atem_slots_error, slotsErr),
                         style = AppTheme.typography.captionSmall,
-                        color = AppTheme.colors.error
+                        color = AppTheme.colors.error,
                     )
                 }
             }
@@ -260,7 +266,7 @@ private fun LowerThirdTabScope.AtemUploadProgress() {
             Text(
                 stringResource(Res.string.atem_ready),
                 style = AppTheme.typography.captionSmall,
-                color = AppTheme.colors.success
+                color = AppTheme.colors.success,
             )
         }
     }
@@ -269,7 +275,7 @@ private fun LowerThirdTabScope.AtemUploadProgress() {
         Text(
             stringResource(Res.string.atem_upload_error, e),
             style = AppTheme.typography.captionSmall,
-            color = AppTheme.colors.error
+            color = AppTheme.colors.error,
         )
     }
 }
@@ -280,9 +286,9 @@ private fun atemSlotLabel(index: Int, slots: List<AtemMediaSlot>): String {
     val display = index + 1
     val slot = slots.find { it.index == index }
     return when {
-        slot == null           -> stringResource(Res.string.atem_slot_unnamed, display)
+        slot == null -> stringResource(Res.string.atem_slot_unnamed, display)
         slot.name.isNotBlank() -> stringResource(Res.string.atem_slot_named, display, slot.name)
-        slot.isUsed            -> stringResource(Res.string.atem_slot_in_use, display)
-        else                   -> stringResource(Res.string.atem_slot_empty, display)
+        slot.isUsed -> stringResource(Res.string.atem_slot_in_use, display)
+        else -> stringResource(Res.string.atem_slot_empty, display)
     }
 }

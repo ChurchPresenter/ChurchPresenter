@@ -6,15 +6,15 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.core.models.songs.shownNumber
+import org.churchpresenter.settings.SongSettings
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.churchpresenter.sharedui.utils.VoiceColors
 import org.churchpresenter.sharedui.utils.VoicedRange
 import org.churchpresenter.sharedui.utils.voicedLine
-import org.churchpresenter.core.models.songs.LyricSection
-import org.churchpresenter.settings.SongSettings
-import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.songchords.SecondVoice
-import org.churchpresenter.core.models.songs.shownNumber
 
 /** The lyrics' lower-third typography as a band slot draws it. */
 internal fun SongSettings.lyricsSlotStyle(isKey: Boolean) = BandSlotStyle(
@@ -170,10 +170,14 @@ private fun bandLanguageTexts(
     fun titleOf(language: Int) = allTitles.getOrElse(language) { "" }.ifBlank { section.title }
     // The leading language's title carries the number: a plain one reads "25. Title", an alias as
     // written.
-    val leadingTitle = if (!showTitle) "" else listOfNotNull(
-        section.shownNumber()?.takeIf { showNumber }?.let { if (section.alias.isBlank()) "$it." else it },
-        titleOf(shown.first()).takeIf { it.isNotBlank() },
-    ).joinToString(" ")
+    val leadingTitle = if (!showTitle) {
+        ""
+    } else {
+        listOfNotNull(
+            section.shownNumber()?.takeIf { showNumber }?.let { if (section.alias.isBlank()) "$it." else it },
+            titleOf(shown.first()).takeIf { it.isNotBlank() },
+        ).joinToString(" ")
+    }
     val linesOf = { language: Int -> pick(allLines.getOrElse(language) { emptyList() }) }
     return when {
         // A language with nothing on this page shows the first language's words rather than none.

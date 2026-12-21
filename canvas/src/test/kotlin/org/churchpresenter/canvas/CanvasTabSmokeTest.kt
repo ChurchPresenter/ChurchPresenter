@@ -9,14 +9,13 @@ import androidx.compose.ui.test.v2.runComposeUiTest
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.ProjectionSettings
 import org.churchpresenter.settings.ScreenAssignment
-
+import org.churchpresenter.sharedui.testing.renderedText
+import org.churchpresenter.sharedui.testing.showsExactly
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.testing.renderedText
-import org.churchpresenter.sharedui.testing.showsExactly
 
 /**
  * That `CanvasTab` composes at all on a machine with no display.
@@ -83,9 +82,9 @@ class CanvasTabSmokeTest {
         val settings = AppSettings(
             projectionSettings = ProjectionSettings(
                 screenAssignments = listOf(
-                    ScreenAssignment(targetDisplay = 4, targetBoundsX = 3840, targetBoundsY = 0)
-                )
-            )
+                    ScreenAssignment(targetDisplay = 4, targetBoundsX = 3840, targetBoundsY = 0),
+                ),
+            ),
         )
         canvasTab(settings) { _ ->
             assertTrue(

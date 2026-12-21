@@ -2,25 +2,25 @@
 
 package org.churchpresenter.app.churchpresenter.screenshot
 
-import org.churchpresenter.app.churchpresenter.remote.drawingEventLabel
-import org.churchpresenter.core.models.songs.SongItem
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.server.RemoteEvent
-import org.churchpresenter.dialogs.RemoteEventDialogContent
-import org.churchpresenter.server.RemoteEventType
-import org.churchpresenter.dialogs.resolveRemoteEventPresentation
-import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.app.churchpresenter.remote.batchEventSummary
+import org.churchpresenter.app.churchpresenter.remote.drawingEventLabel
 import org.churchpresenter.app.churchpresenter.remote.remoteEventLabel
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.dialogs.RemoteEventDialogContent
+import org.churchpresenter.dialogs.resolveRemoteEventPresentation
+import org.churchpresenter.server.RemoteEvent
+import org.churchpresenter.server.RemoteEventType
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureTo
 import org.churchpresenter.theme.ChurchPresenterTheme
 import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.sharedui.screenshot.bothThemes
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
 
 /**
  * The remote-permission dialog — what an operator is asked when a phone tries to do something — in
@@ -259,22 +259,36 @@ class RemoteEventDialogScreenshotTest {
         const val QUESTION = "How do I join a small group?"
 
         val SONG = ScheduleItem.SongItem(
-            id = "s1", songNumber = 42, title = "Amazing Grace", songbook = "Hymnal",
+            id = "s1",
+            songNumber = 42,
+            title = "Amazing Grace",
+            songbook = "Hymnal",
         )
         val VERSE = ScheduleItem.BibleVerseItem(
-            id = "b1", bookName = "Psalms", chapter = 23, verseNumber = 1,
-            verseText = "The LORD is my shepherd; I shall not want.", verseRange = "1-3",
+            id = "b1",
+            bookName = "Psalms",
+            chapter = 23,
+            verseNumber = 1,
+            verseText = "The LORD is my shepherd; I shall not want.",
+            verseRange = "1-3",
         )
         val PRESENTATION = ScheduleItem.PresentationItem(
-            id = "p1", filePath = "/decks/Sermon.pptx", fileName = "Sermon.pptx",
-            slideCount = 6, fileType = "pptx",
+            id = "p1",
+            filePath = "/decks/Sermon.pptx",
+            fileName = "Sermon.pptx",
+            slideCount = 6,
+            fileType = "pptx",
         )
         val PICTURES = ScheduleItem.PictureItem(
-            id = "i1", folderPath = "/photos/Sunday Service", folderName = "Sunday Service",
+            id = "i1",
+            folderPath = "/photos/Sunday Service",
+            folderName = "Sunday Service",
             imageCount = 12,
         )
         val MEDIA = ScheduleItem.MediaItem(
-            id = "m1", mediaUrl = "/media/Welcome Loop.mp4", mediaTitle = "Welcome Loop",
+            id = "m1",
+            mediaUrl = "/media/Welcome Loop.mp4",
+            mediaTitle = "Welcome Loop",
             mediaType = "local",
         )
     }

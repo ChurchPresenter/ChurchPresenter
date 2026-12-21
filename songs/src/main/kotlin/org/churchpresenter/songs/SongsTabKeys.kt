@@ -56,8 +56,14 @@ private fun SongsTabController.handleSearchKey(keyEvent: KeyEvent, shortcuts: Sh
             if (goLiveSelected()) tabFocusRequester.requestFocus()
             true
         }
-        keyEvent.key == Key.DirectionUp -> { browseSongs(forward = false); true }
-        keyEvent.key == Key.DirectionDown -> { browseSongs(forward = true); true }
+        keyEvent.key == Key.DirectionUp -> {
+            browseSongs(forward = false)
+            true
+        }
+        keyEvent.key == Key.DirectionDown -> {
+            browseSongs(forward = true)
+            true
+        }
         else -> false
     }
 

@@ -2,12 +2,8 @@
 
 package org.churchpresenter.dialogs
 
-import org.churchpresenter.profiles.openColorField
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import org.churchpresenter.sharedui.composables.cpColorToHex
-import org.churchpresenter.theme.ChurchPresenterTheme
-import org.churchpresenter.theme.ThemeMode
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -16,18 +12,22 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runComposeUiTest
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import androidx.compose.ui.test.onNodeWithTag
+import org.churchpresenter.profiles.openColorField
 import org.churchpresenter.sharedui.composables.LABEL_PRESET_TAG
 import org.churchpresenter.sharedui.composables.LabelColors
 import org.churchpresenter.sharedui.composables.RecentLabelColors
+import org.churchpresenter.sharedui.composables.cpColorToHex
+import org.churchpresenter.theme.ChurchPresenterTheme
+import org.churchpresenter.theme.ThemeMode
 import java.nio.file.Files
+import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
 import kotlin.test.assertNull
 
@@ -103,8 +103,11 @@ class AddLabelContentTest {
                         isEdit = isEdit,
                     )
                 }
-                if (themeMode == null) MaterialTheme { body() }
-                else ChurchPresenterTheme(themeMode = themeMode) { body() }
+                if (themeMode == null) {
+                    MaterialTheme { body() }
+                } else {
+                    ChurchPresenterTheme(themeMode = themeMode) { body() }
+                }
             }
             block(result)
         }
@@ -149,7 +152,8 @@ class AddLabelContentTest {
         }
 
         assertNotEquals(
-            light.background, forest.background,
+            light.background,
+            forest.background,
             "a themed default that is the same in every theme is not themed",
         )
     }
@@ -266,7 +270,8 @@ class AddLabelContentTest {
 
             assertEquals("#123456", result.confirmed?.second)
             assertEquals(
-                defaults.background, result.confirmed?.third,
+                defaults.background,
+                result.confirmed?.third,
                 "the background colour must be untouched by editing the text colour",
             )
         }
@@ -283,7 +288,8 @@ class AddLabelContentTest {
             onNodeWithText("OK").performClick()
 
             assertEquals(
-                defaults.text, result.confirmed?.second,
+                defaults.text,
+                result.confirmed?.second,
                 "the text colour must be untouched by editing the background colour",
             )
             assertEquals("#654321", result.confirmed?.third)

@@ -152,7 +152,9 @@ class SourcePropertiesCameraTest {
         // The camera was configured on another machine; nothing here can enumerate it. The panel must
         // still be usable — the operator has to be able to rename and reposition the source.
         val missing = Fixture.camera().copy(
-            devicePath = "avfoundation://0", deviceName = "Studio Cam", videoFormat = "1920x1080@30",
+            devicePath = "avfoundation://0",
+            deviceName = "Studio Cam",
+            videoFormat = "1920x1080@30",
         )
         cameraPanel(missing) { _ ->
             onNodeWithText("No cameras found").assertExists()
@@ -180,7 +182,8 @@ class SourcePropertiesCameraTest {
 
         assertEquals("Balcony Cam", get().name, "the header stays usable with no device attached")
         assertEquals(
-            "", (get() as SceneSource.CameraSource).devicePath,
+            "",
+            (get() as SceneSource.CameraSource).devicePath,
             "and renaming must not invent a device path",
         )
     }
@@ -208,7 +211,9 @@ class SourcePropertiesCameraTest {
     @Test
     fun `choosing Auto clears a format the camera was pinned to`() {
         val pinned = Fixture.camera().copy(
-            devicePath = studio.path, deviceName = studio.name, videoFormat = "1920x1080@30",
+            devicePath = studio.path,
+            deviceName = studio.name,
+            videoFormat = "1920x1080@30",
         )
         cameraPanel(pinned, host = twoCameras) { get ->
             chooseFromDropdown("Auto (default)", "Auto (default)")
@@ -234,7 +239,10 @@ class SourcePropertiesCameraTest {
     @Test
     fun `a DeckLink source with no card index offers neither connectors nor formats`() {
         val unindexed = Fixture.camera().copy(
-            devicePath = "decklink://", deviceName = "Mini Recorder", isDeckLink = true, deckLinkIndex = -1,
+            devicePath = "decklink://",
+            deviceName = "Mini Recorder",
+            isDeckLink = true,
+            deckLinkIndex = -1,
         )
         cameraPanel(unindexed, host = twoCameras) { get ->
             assertEquals(0, countOf("Auto (default)"))

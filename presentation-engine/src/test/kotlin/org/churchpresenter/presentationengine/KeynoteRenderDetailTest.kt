@@ -5,7 +5,6 @@ import org.churchpresenter.presentationengine.keynote.KeynoteDeckParser
 import org.churchpresenter.presentationengine.keynote.KeynoteScene
 import org.churchpresenter.presentationengine.keynote.KeynoteSceneRasterizer
 import org.churchpresenter.presentationengine.keynote.KnDrawable
-import org.churchpresenter.presentationengine.keynote.KnFields as F
 import java.awt.Color
 import java.awt.image.BufferedImage
 import java.io.ByteArrayOutputStream
@@ -22,6 +21,7 @@ import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import org.churchpresenter.presentationengine.keynote.KnFields as F
 
 /**
  * Rendering detail: rotation, outlines and strokes, embedded image assets, and the **zipped**
@@ -55,11 +55,17 @@ class KeynoteRenderDetailTest {
     private fun geometry(x: Float, y: Float, w: Float, h: Float, angle: Float? = null) = ProtoWriter().apply {
         bytesField(
             F.GEOMETRY_POSITION,
-            ProtoWriter().apply { floatField(F.POINT_X, x); floatField(F.POINT_Y, y) }.toByteArray(),
+            ProtoWriter().apply {
+                floatField(F.POINT_X, x)
+                floatField(F.POINT_Y, y)
+            }.toByteArray(),
         )
         bytesField(
             F.GEOMETRY_SIZE,
-            ProtoWriter().apply { floatField(F.SIZE_WIDTH, w); floatField(F.SIZE_HEIGHT, h) }.toByteArray(),
+            ProtoWriter().apply {
+                floatField(F.SIZE_WIDTH, w)
+                floatField(F.SIZE_HEIGHT, h)
+            }.toByteArray(),
         )
         if (angle != null) floatField(F.GEOMETRY_ANGLE, angle)
     }.toByteArray()
@@ -188,7 +194,11 @@ class KeynoteRenderDetailTest {
 
     private fun png(color: Color, w: Int = 40, h: Int = 40): ByteArray {
         val image = BufferedImage(w, h, BufferedImage.TYPE_INT_RGB)
-        image.createGraphics().apply { paint = color; fillRect(0, 0, w, h); dispose() }
+        image.createGraphics().apply {
+            paint = color
+            fillRect(0, 0, w, h)
+            dispose()
+        }
         val out = ByteArrayOutputStream()
         ImageIO.write(image, "png", out)
         return out.toByteArray()
@@ -317,7 +327,7 @@ class KeynoteRenderDetailTest {
                     Triple(300L, F.TYPE_TSD_SHAPE, shape(400L, geometry(250f, 450f, 500f, 100f, angle))),
                 ),
                 extra = listOf(Triple(400L, F.TYPE_TSD_SHAPE_STYLE, style(fill = color(1f, 0f, 0f)))),
-            )
+            ),
         )
 
         val (flatW, flatH) = inkExtent(barFrame(null))

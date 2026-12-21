@@ -1,107 +1,107 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.theme.spacing04
-import org.churchpresenter.theme.spacing06
-import org.churchpresenter.theme.spacing08
-import org.churchpresenter.hosanna.composables.button.FlatIconButton
-import org.churchpresenter.hosanna.composables.model.IconTone
-import org.churchpresenter.hosanna.composables.field.Menu
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.sharedui.guide.guideTarget
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.getValue
-import org.churchpresenter.liveoutput.withPreviewMode
-import javax.swing.filechooser.FileNameExtensionFilter
-import org.churchpresenter.sharedui.filechooser.FileChooser
-import org.churchpresenter.dialogs.PropsDialog
-import org.churchpresenter.dialogs.ClearGroupsDialog
-import org.churchpresenter.dialogs.ClearLayersMenuItems
-import org.churchpresenter.liveoutput.clearGroup
-import org.churchpresenter.liveoutput.clearLayer
-import org.churchpresenter.liveoutput.clearableLayers
-import org.churchpresenter.liveoutput.clearTextOnly
-import org.churchpresenter.liveoutput.restoreText
-import org.churchpresenter.liveoutput.textCleared
-import org.churchpresenter.strings.generated.resources.tooltip_clear_layers
-import androidx.compose.material.icons.outlined.LayersClear
-import androidx.compose.material.icons.outlined.FormatClear
-import androidx.compose.material.icons.outlined.TextFields
-import org.churchpresenter.liveoutput.setPropOn
-import org.churchpresenter.liveoutput.propsOnAir
-import org.churchpresenter.strings.generated.resources.props_picture
-import org.churchpresenter.strings.generated.resources.tooltip_props
-import androidx.compose.material.icons.outlined.Layers
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Message
 import androidx.compose.material.icons.filled.Monitor
 import androidx.compose.material.icons.outlined.DisplaySettings
+import androidx.compose.material.icons.outlined.FormatClear
+import androidx.compose.material.icons.outlined.Layers
+import androidx.compose.material.icons.outlined.LayersClear
 import androidx.compose.material.icons.outlined.SwitchAccount
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import androidx.compose.material.icons.outlined.TextFields
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
-import org.churchpresenter.liveshow.Cue
-import org.churchpresenter.liveshow.Layer
-import org.churchpresenter.settings.ClearGroup
-import org.churchpresenter.settings.MessageTemplate
-import org.churchpresenter.settings.PropDefinition
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.icons.generated.resources.ic_close
-import org.churchpresenter.strings.generated.resources.preview_take
-import org.churchpresenter.strings.generated.resources.tooltip_clear_display
-import org.churchpresenter.strings.generated.resources.tooltip_message
-import org.churchpresenter.strings.generated.resources.tooltip_preview_settings
-import org.churchpresenter.strings.generated.resources.tooltip_clear_text
-import org.churchpresenter.strings.generated.resources.tooltip_restore_text
-import org.churchpresenter.strings.generated.resources.profile_sets
-import org.churchpresenter.strings.generated.resources.tooltip_toggle_displays
+import org.churchpresenter.app.churchpresenter.composables.QuickBackgroundTray
 import org.churchpresenter.companionsurface.CompanionConnectionChipRow
+import org.churchpresenter.core.models.companion.CompanionSurfacePlacement
+import org.churchpresenter.dialogs.ClearGroupsDialog
+import org.churchpresenter.dialogs.ClearLayersMenuItems
+import org.churchpresenter.dialogs.LiveActionButton
+import org.churchpresenter.dialogs.LiveTool
+import org.churchpresenter.dialogs.MessageDialog
+import org.churchpresenter.dialogs.PropsDialog
+import org.churchpresenter.hosanna.composables.button.FlatIconButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.field.Menu
+import org.churchpresenter.hosanna.composables.model.IconTone
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.icons.generated.resources.ic_close
+import org.churchpresenter.liveoutput.PresenterManager
+import org.churchpresenter.liveoutput.clearGroup
+import org.churchpresenter.liveoutput.clearLayer
+import org.churchpresenter.liveoutput.clearMessage
+import org.churchpresenter.liveoutput.clearTextOnly
+import org.churchpresenter.liveoutput.clearableLayers
+import org.churchpresenter.liveoutput.messageOnAir
 import org.churchpresenter.liveoutput.preview.LivePreviewPanel
 import org.churchpresenter.liveoutput.preview.PreviewGroupsPopover
 import org.churchpresenter.liveoutput.preview.ProfileSetsPopover
-import org.churchpresenter.app.churchpresenter.composables.QuickBackgroundTray
+import org.churchpresenter.liveoutput.propsOnAir
+import org.churchpresenter.liveoutput.restoreText
+import org.churchpresenter.liveoutput.setPropOn
+import org.churchpresenter.liveoutput.showMessage
+import org.churchpresenter.liveoutput.textCleared
+import org.churchpresenter.liveoutput.withPreviewMode
+import org.churchpresenter.liveshow.Cue
+import org.churchpresenter.liveshow.Layer
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.ClearGroup
+import org.churchpresenter.settings.CompanionSatelliteSettings
+import org.churchpresenter.settings.MessageTemplate
+import org.churchpresenter.settings.ProjectionSettings
+import org.churchpresenter.settings.PropDefinition
+import org.churchpresenter.settings.QuickBackground
+import org.churchpresenter.settings.activeLayout
+import org.churchpresenter.settings.showsProfileSetsButton
 import org.churchpresenter.sharedui.composables.ToolbarKey
 import org.churchpresenter.sharedui.composables.ToolbarKeyStyle
 import org.churchpresenter.sharedui.composables.TooltipIconButton
+import org.churchpresenter.sharedui.filechooser.FileChooser
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.sharedui.utils.previewOutputSize
-import org.churchpresenter.liveoutput.PresenterManager
-import org.churchpresenter.settings.CompanionSatelliteSettings
-import org.churchpresenter.liveoutput.clearMessage
-import org.churchpresenter.liveoutput.messageOnAir
-import org.churchpresenter.liveoutput.showMessage
-import org.churchpresenter.dialogs.MessageDialog
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.preview_take
+import org.churchpresenter.strings.generated.resources.profile_sets
+import org.churchpresenter.strings.generated.resources.props_picture
+import org.churchpresenter.strings.generated.resources.tooltip_clear_display
+import org.churchpresenter.strings.generated.resources.tooltip_clear_layers
+import org.churchpresenter.strings.generated.resources.tooltip_clear_text
+import org.churchpresenter.strings.generated.resources.tooltip_message
+import org.churchpresenter.strings.generated.resources.tooltip_preview_settings
+import org.churchpresenter.strings.generated.resources.tooltip_props
+import org.churchpresenter.strings.generated.resources.tooltip_restore_text
+import org.churchpresenter.strings.generated.resources.tooltip_toggle_displays
 import org.churchpresenter.stt.STTManager
-import org.churchpresenter.core.models.companion.CompanionSurfacePlacement
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.ProjectionSettings
-import org.churchpresenter.settings.showsProfileSetsButton
-import org.churchpresenter.settings.QuickBackground
-import org.churchpresenter.settings.activeLayout
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import androidx.compose.foundation.layout.size
-import org.churchpresenter.dialogs.LiveActionButton
-import org.churchpresenter.dialogs.LiveTool
+import javax.swing.filechooser.FileNameExtensionFilter
+import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
 
 /**
  * A Companion surface drawn in one of the main screen's sidebars: the connection it shows and where.
@@ -157,7 +157,7 @@ internal fun PreviewSidebar(
             modifier = Modifier
                 .sidePanelWidth { panelRenderWidthPx(previewPanelPx, maxPreviewPx, visibleFraction) }
                 .fillMaxHeight()
-                .padding(spacing08)
+                .padding(spacing08),
         ) {
             SidebarButtons(
                 presenterManager = presenterManager,
@@ -238,7 +238,7 @@ private fun ColumnScope.RightSidebarCompanion(
                     CompanionConnectionChipRow(
                         connections = rightSidebarConnections,
                         selectedId = selectedRightSidebarId,
-                        onSelect = { selectedRightSidebarId = it }
+                        onSelect = { selectedRightSidebarId = it },
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                 }
@@ -339,49 +339,49 @@ internal fun SidebarButtons(
 ) {
     // Wraps rather than clips: the panel is resizable.
     Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
-    FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(spacing04),
-        verticalArrangement = Arrangement.spacedBy(spacing04),
-    ) {
-        TooltipIconButton(
-            painter = rememberVectorPainter(Icons.Default.Monitor),
-            text = stringResource(Res.string.tooltip_toggle_displays),
-            onClick = { presenterManager.togglePresenterWindow() },
-            modifier = Modifier.guideTarget(GuideTargets.TOGGLE_OUTPUTS),
-            tone = if (presenterManager.showPresenterWindow.value) IconTone.Accent else IconTone.Dimmed,
-        )
-        TooltipIconButton(
-            painter = painterResource(IconRes.drawable.ic_close),
-            text = stringResource(Res.string.tooltip_clear_display),
-            onClick = onClearDisplay,
-            modifier = Modifier.guideTarget(GuideTargets.CLEAR_OUTPUT),
-            tone = IconTone.Critical,
-        )
-        PreviewSettingsButton(appSettings.projectionSettings, onEditPreviewLayout) { updated ->
-            onSettingsChange { s -> s.copy(projectionSettings = updated) }
-        }
-        ClearTextButton(presenterManager)
-        ClearLayersButton(presenterManager, appSettings, showControl.devMode, onSettingsChange)
-        MacrosButton(showControl)
-        if (appSettings.projectionSettings.showsProfileSetsButton()) {
-            ProfileSetsButton(appSettings.projectionSettings) { updated ->
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(spacing04),
+            verticalArrangement = Arrangement.spacedBy(spacing04),
+        ) {
+            TooltipIconButton(
+                painter = rememberVectorPainter(Icons.Default.Monitor),
+                text = stringResource(Res.string.tooltip_toggle_displays),
+                onClick = { presenterManager.togglePresenterWindow() },
+                modifier = Modifier.guideTarget(GuideTargets.TOGGLE_OUTPUTS),
+                tone = if (presenterManager.showPresenterWindow.value) IconTone.Accent else IconTone.Dimmed,
+            )
+            TooltipIconButton(
+                painter = painterResource(IconRes.drawable.ic_close),
+                text = stringResource(Res.string.tooltip_clear_display),
+                onClick = onClearDisplay,
+                modifier = Modifier.guideTarget(GuideTargets.CLEAR_OUTPUT),
+                tone = IconTone.Critical,
+            )
+            PreviewSettingsButton(appSettings.projectionSettings, onEditPreviewLayout) { updated ->
                 onSettingsChange { s -> s.copy(projectionSettings = updated) }
             }
-        }
-    }
-    if (showControl.devMode) {
-        DevModeBox {
-            LiveToolStrip {
-                MessageButton(presenterManager, appSettings, onSettingsChange)
-                PropsButton(presenterManager, appSettings, onSettingsChange)
-                LiveToolDivider()
-                PreviewModeToggle(appSettings.projectionSettings.previewModeEnabled) { on ->
-                    onSettingsChange { it.withPreviewMode(on) }
+            ClearTextButton(presenterManager)
+            ClearLayersButton(presenterManager, appSettings, showControl.devMode, onSettingsChange)
+            MacrosButton(showControl)
+            if (appSettings.projectionSettings.showsProfileSetsButton()) {
+                ProfileSetsButton(appSettings.projectionSettings) { updated ->
+                    onSettingsChange { s -> s.copy(projectionSettings = updated) }
                 }
             }
-            if (appSettings.projectionSettings.previewModeEnabled) PreviewTakeButton(presenterManager)
         }
-    }
+        if (showControl.devMode) {
+            DevModeBox {
+                LiveToolStrip {
+                    MessageButton(presenterManager, appSettings, onSettingsChange)
+                    PropsButton(presenterManager, appSettings, onSettingsChange)
+                    LiveToolDivider()
+                    PreviewModeToggle(appSettings.projectionSettings.previewModeEnabled) { on ->
+                        onSettingsChange { it.withPreviewMode(on) }
+                    }
+                }
+                if (appSettings.projectionSettings.previewModeEnabled) PreviewTakeButton(presenterManager)
+            }
+        }
     }
 }
 
@@ -489,9 +489,18 @@ private fun ClearLayersButton(
             ClearLayersMenuItems(
                 groups = appSettings.clearGroups,
                 onAir = presenterManager.program.value.keys,
-                onClearGroup = { menuOpen = false; presenterManager.clearGroup(it) },
-                onClearLayer = { menuOpen = false; presenterManager.clearLayer(it) },
-                onEdit = { menuOpen = false; editing = true },
+                onClearGroup = {
+                    menuOpen = false
+                    presenterManager.clearGroup(it)
+                },
+                onClearLayer = {
+                    menuOpen = false
+                    presenterManager.clearLayer(it)
+                },
+                onEdit = {
+                    menuOpen = false
+                    editing = true
+                },
                 layers = layers,
             )
         }

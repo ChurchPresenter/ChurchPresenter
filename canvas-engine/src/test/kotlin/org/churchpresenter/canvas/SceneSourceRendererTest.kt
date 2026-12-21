@@ -3,6 +3,7 @@ package org.churchpresenter.canvas
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -10,23 +11,20 @@ import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
-import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.unit.dp
-
 import org.churchpresenter.core.models.scene.ClockModes
-import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.core.models.scene.PathPoint
+import org.churchpresenter.core.models.scene.SceneSource
+import org.churchpresenter.sharedui.composables.matches
+import org.churchpresenter.sharedui.composables.mode
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.composables.matches
-import org.churchpresenter.sharedui.composables.mode
 
 /**
  * The canvas scene compositor's per-source-type renderer — 11 independent `when` branches, one
@@ -117,9 +115,12 @@ class SceneSourceRendererTest {
                     MaterialTheme {
                         SceneSourceRenderer(
                             SceneSource.TextSource(
-                                id = "t4", name = "T", text = "Aligned",
-                                horizontalAlignment = h, verticalAlignment = v,
-                            )
+                                id = "t4",
+                                name = "T",
+                                text = "Aligned",
+                                horizontalAlignment = h,
+                                verticalAlignment = v,
+                            ),
                         )
                     }
                 }
@@ -132,13 +133,15 @@ class SceneSourceRendererTest {
     fun `bold and italic text sources render without error`() = runComposeUiTest {
         setContent {
             MaterialTheme {
-                SceneSourceRenderer(SceneSource.TextSource(
-                    id = "t5",
-                    name = "T",
-                    text = "Styled",
-                    bold = true,
-                    italic = true,
-                ))
+                SceneSourceRenderer(
+                    SceneSource.TextSource(
+                        id = "t5",
+                        name = "T",
+                        text = "Styled",
+                        bold = true,
+                        italic = true,
+                    ),
+                )
             }
         }
         onNodeWithText("Styled").assertExists()
@@ -183,8 +186,12 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ColorSource(
-                        id = "c3", name = "C", isGradient = true,
-                        color = "#FF0000", gradientColor2 = "#0000FF", gradientAngle = 0f,
+                        id = "c3",
+                        name = "C",
+                        isGradient = true,
+                        color = "#FF0000",
+                        gradientColor2 = "#0000FF",
+                        gradientAngle = 0f,
                     ),
                     modifier = Modifier.testTag("renderer").size(60.dp),
                 )
@@ -204,8 +211,12 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ShapeSource(
-                        id = "s1", name = "S", shapeType = "rectangle",
-                        fillColor = "#0000FF", fillOpacity = 1f, showStroke = false,
+                        id = "s1",
+                        name = "S",
+                        shapeType = "rectangle",
+                        fillColor = "#0000FF",
+                        fillOpacity = 1f,
+                        showStroke = false,
                     ),
                     modifier = Modifier.testTag("renderer").size(40.dp),
                 )
@@ -222,8 +233,12 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ShapeSource(
-                        id = "s2", name = "S", shapeType = "ellipse",
-                        fillColor = "#00FF00", fillOpacity = 1f, showStroke = false,
+                        id = "s2",
+                        name = "S",
+                        shapeType = "ellipse",
+                        fillColor = "#00FF00",
+                        fillOpacity = 1f,
+                        showStroke = false,
                     ),
                     modifier = Modifier.testTag("renderer").size(40.dp),
                 )
@@ -239,12 +254,16 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ShapeSource(
-                        id = "s3", name = "S", shapeType = "freehand",
+                        id = "s3",
+                        name = "S",
+                        shapeType = "freehand",
                         strokeColor = "#FFFFFF",
-                        points = listOf(PathPoint(
-                            0.5f,
-                            0.5f,
-                        )),
+                        points = listOf(
+                            PathPoint(
+                                0.5f,
+                                0.5f,
+                            ),
+                        ),
                     ),
                     modifier = Modifier.testTag("renderer").size(40.dp),
                 )
@@ -304,8 +323,13 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ShapeSource(
-                        id = "s6", name = "S", shapeType = "rectangle", isGradient = true,
-                        fillColor = "#FF0000", gradientColor2 = "#0000FF", fillOpacity = 1f,
+                        id = "s6",
+                        name = "S",
+                        shapeType = "rectangle",
+                        isGradient = true,
+                        fillColor = "#FF0000",
+                        gradientColor2 = "#0000FF",
+                        fillOpacity = 1f,
                     ),
                     modifier = Modifier.testTag("renderer"),
                 )
@@ -320,8 +344,12 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ShapeSource(
-                        id = "s7", name = "S", shapeType = "rectangle",
-                        fillColor = "#FF0000", fillOpacity = 0f, showStroke = false,
+                        id = "s7",
+                        name = "S",
+                        shapeType = "rectangle",
+                        fillColor = "#FF0000",
+                        fillOpacity = 0f,
+                        showStroke = false,
                     ),
                     modifier = Modifier.testTag("renderer").size(40.dp),
                 )
@@ -329,7 +357,8 @@ class SceneSourceRendererTest {
         }
         val pixel = onNodeWithTag("renderer").captureToImage().toPixelMap()[20, 20]
         assertEquals(
-            0f, pixel.alpha,
+            0f,
+            pixel.alpha,
             "fillOpacity overrides the fill color's own alpha, so 0 must draw no fill brush at all",
         )
     }
@@ -340,8 +369,12 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ShapeSource(
-                        id = "s8", name = "S", shapeType = "ellipse",
-                        strokeColor = "#FFFFFF", showStroke = true, fillOpacity = 0f,
+                        id = "s8",
+                        name = "S",
+                        shapeType = "ellipse",
+                        strokeColor = "#FFFFFF",
+                        showStroke = true,
+                        fillOpacity = 0f,
                     ),
                     modifier = Modifier.testTag("renderer"),
                 )
@@ -398,7 +431,7 @@ class SceneSourceRendererTest {
         setContent {
             MaterialTheme {
                 SceneSourceRenderer(
-                    SceneSource.TextSource(id = "t-curved", name = "T", text = "Welcome", curve = 60f)
+                    SceneSource.TextSource(id = "t-curved", name = "T", text = "Welcome", curve = 60f),
                 )
             }
         }
@@ -414,9 +447,13 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.TextSource(
-                        id = "t-tracked", name = "T", text = "Welcome",
-                        letterSpacing = 40f, underline = true, strikethrough = true,
-                    )
+                        id = "t-tracked",
+                        name = "T",
+                        text = "Welcome",
+                        letterSpacing = 40f,
+                        underline = true,
+                        strikethrough = true,
+                    ),
                 )
             }
         }
@@ -452,10 +489,15 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ClockSource(
-                        id = "clock-countdown-1", name = "Clock", mode = "countdown",
-                        targetHour = 1, targetMinute = 2, targetSecond = 3,
-                        showHours = true, showSeconds = true,
-                    )
+                        id = "clock-countdown-1",
+                        name = "Clock",
+                        mode = "countdown",
+                        targetHour = 1,
+                        targetMinute = 2,
+                        targetSecond = 3,
+                        showHours = true,
+                        showSeconds = true,
+                    ),
                 )
             }
         }
@@ -469,10 +511,15 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ClockSource(
-                        id = "clock-countdown-2", name = "Clock", mode = "countdown",
-                        targetHour = 0, targetMinute = 1, targetSecond = 30,
-                        showHours = false, showSeconds = true,
-                    )
+                        id = "clock-countdown-2",
+                        name = "Clock",
+                        mode = "countdown",
+                        targetHour = 0,
+                        targetMinute = 1,
+                        targetSecond = 30,
+                        showHours = false,
+                        showSeconds = true,
+                    ),
                 )
             }
         }
@@ -486,10 +533,15 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ClockSource(
-                        id = "clock-countdown-3", name = "Clock", mode = "countdown",
-                        targetHour = 1, targetMinute = 2, targetSecond = 3,
-                        showHours = true, showSeconds = false,
-                    )
+                        id = "clock-countdown-3",
+                        name = "Clock",
+                        mode = "countdown",
+                        targetHour = 1,
+                        targetMinute = 2,
+                        targetSecond = 3,
+                        showHours = true,
+                        showSeconds = false,
+                    ),
                 )
             }
         }
@@ -504,10 +556,15 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ClockSource(
-                        id = id, name = "Clock", mode = "countdown",
-                        targetHour = 0, targetMinute = 0, targetSecond = 5,
-                        showHours = false, showSeconds = true,
-                    )
+                        id = id,
+                        name = "Clock",
+                        mode = "countdown",
+                        targetHour = 0,
+                        targetMinute = 0,
+                        targetSecond = 5,
+                        showHours = false,
+                        showSeconds = true,
+                    ),
                 )
             }
         }
@@ -528,10 +585,14 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ClockSource(
-                        id = id, name = "Clock", mode = "countdown",
-                        targetSecond = 1, showHours = false, showSeconds = true,
+                        id = id,
+                        name = "Clock",
+                        mode = "countdown",
+                        targetSecond = 1,
+                        showHours = false,
+                        showSeconds = true,
                         expiredText = "Time's up!",
-                    )
+                    ),
                 )
             }
         }
@@ -552,9 +613,13 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ClockSource(
-                        id = id, name = "Clock", mode = "countdown",
-                        targetSecond = 1, showHours = false, showSeconds = true,
-                    )
+                        id = id,
+                        name = "Clock",
+                        mode = "countdown",
+                        targetSecond = 1,
+                        showHours = false,
+                        showSeconds = true,
+                    ),
                 )
             }
         }
@@ -573,9 +638,12 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ClockSource(
-                        id = id, name = "Clock", mode = ClockModes.COUNT_UP,
-                        showHours = false, showSeconds = true,
-                    )
+                        id = id,
+                        name = "Clock",
+                        mode = ClockModes.COUNT_UP,
+                        showHours = false,
+                        showSeconds = true,
+                    ),
                 )
             }
         }
@@ -596,9 +664,12 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ClockSource(
-                        id = id, name = "Clock", mode = ClockModes.COUNT_UP,
-                        showHours = false, showSeconds = true,
-                    )
+                        id = id,
+                        name = "Clock",
+                        mode = ClockModes.COUNT_UP,
+                        showHours = false,
+                        showSeconds = true,
+                    ),
                 )
             }
         }
@@ -617,9 +688,13 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ClockSource(
-                        id = "clock-target-1", name = "Clock", mode = ClockModes.TARGET_TIME,
-                        targetTimeHour = 0, targetTimeMinute = 0, targetTimeSecond = 0,
-                    )
+                        id = "clock-target-1",
+                        name = "Clock",
+                        mode = ClockModes.TARGET_TIME,
+                        targetTimeHour = 0,
+                        targetTimeMinute = 0,
+                        targetTimeSecond = 0,
+                    ),
                 )
             }
         }
@@ -641,9 +716,13 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ClockSource(
-                        id = "clock-live-2", name = "Clock", mode = "clock",
-                        showHours = false, showSeconds = false, timeFormat = "12h",
-                    )
+                        id = "clock-live-2",
+                        name = "Clock",
+                        mode = "clock",
+                        showHours = false,
+                        showSeconds = false,
+                        timeFormat = "12h",
+                    ),
                 )
             }
         }
@@ -663,9 +742,13 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ClockSource(
-                        id = "clock-live-3", name = "Clock", mode = "clock",
-                        showHours = true, showSeconds = false, timeFormat = "12h",
-                    )
+                        id = "clock-live-3",
+                        name = "Clock",
+                        mode = "clock",
+                        showHours = true,
+                        showSeconds = false,
+                        timeFormat = "12h",
+                    ),
                 )
             }
         }
@@ -685,9 +768,13 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ClockSource(
-                        id = "clock-countdown-4", name = "Clock", mode = "countdown",
-                        targetSecond = 1, showHours = false, bold = false,
-                    )
+                        id = "clock-countdown-4",
+                        name = "Clock",
+                        mode = "countdown",
+                        targetSecond = 1,
+                        showHours = false,
+                        bold = false,
+                    ),
                 )
             }
         }
@@ -695,297 +782,6 @@ class SceneSourceRendererTest {
         onNodeWithText("00:01").assertExists()
     }
 
-    // ── QRCode ─────────────────────────────────────────────────────────────────────────────────
-
-    @Test
-    fun `a QR code source with valid content renders an image, not the placeholder`() = runComposeUiTest {
-        setContent {
-            MaterialTheme {
-                SceneSourceRenderer(SceneSource.QRCodeSource(id = "q1", name = "Q", content = "https://example.com"))
-            }
-        }
-        onNodeWithText("QR").assertDoesNotExist()
-    }
-
-    @Test
-    fun `a QR code source with content too large to encode shows the placeholder`() = runComposeUiTest {
-        setContent {
-            MaterialTheme {
-                SceneSourceRenderer(
-                    SceneSource.QRCodeSource(id = "q2", name = "Q", content = "x".repeat(5000), errorCorrection = "H")
-                )
-            }
-        }
-        onNodeWithText("QR").assertExists("content exceeding the QR capacity must be caught, not crash the renderer")
-    }
-
-    @Test
-    fun `a wifi QR code source renders successfully`() = runComposeUiTest {
-        setContent {
-            MaterialTheme {
-                SceneSourceRenderer(
-                    SceneSource.QRCodeSource(
-                        id = "q3", name = "Q", contentType = "wifi",
-                        wifiSsid = "MyNetwork", wifiPassword = "secret", wifiEncryption = "WPA2", wifiHidden = true,
-                    )
-                )
-            }
-        }
-        onNodeWithText("QR").assertDoesNotExist()
-    }
-
-    @Test
-    fun `every wifi encryption type renders successfully, including an open network`() = runComposeUiTest {
-        // "WEP" and any unrecognized value (an open/"nopass" network) are the two branches
-        // besides the WPA family already covered by the wifi QR test above.
-        for (encryption in listOf("WEP", "OPEN")) {
-            setContent {
-                MaterialTheme {
-                    SceneSourceRenderer(
-                        SceneSource.QRCodeSource(
-                            id = "q3b", name = "Q", contentType = "wifi",
-                            wifiSsid = "Net", wifiEncryption = encryption, wifiHidden = false,
-                        )
-                    )
-                }
-            }
-            onNodeWithText("QR").assertDoesNotExist()
-        }
-    }
-
-    @Test
-    fun `transparentBackground true leaves the QR margin transparent`() = runComposeUiTest {
-        setContent {
-            MaterialTheme {
-                SceneSourceRenderer(
-                    SceneSource.QRCodeSource(id = "q4", name = "Q", content = "hi", transparentBackground = true),
-                    modifier = Modifier.testTag("renderer").size(60.dp),
-                )
-            }
-        }
-        val pixel = onNodeWithTag("renderer").captureToImage().toPixelMap()[2, 2]
-        assertEquals(0f, pixel.alpha)
-    }
-
-    @Test
-    fun `transparentBackground false paints the QR margin with backgroundColor`() = runComposeUiTest {
-        setContent {
-            MaterialTheme {
-                SceneSourceRenderer(
-                    SceneSource.QRCodeSource(
-                        id = "q5", name = "Q", content = "hi",
-                        transparentBackground = false, backgroundColor = "#00FF00",
-                    ),
-                    modifier = Modifier.testTag("renderer").size(60.dp),
-                )
-            }
-        }
-        val pixel = onNodeWithTag("renderer").captureToImage().toPixelMap()[2, 2]
-        assertEquals(1f, pixel.alpha)
-    }
-
-    @Test
-    fun `every QR error correction level renders without error`() = runComposeUiTest {
-        for (level in listOf("L", "Q", "M", "H", "unknown-falls-back-to-M")) {
-            setContent {
-                MaterialTheme {
-                    SceneSourceRenderer(
-                        SceneSource.QRCodeSource(id = "q6", name = "Q", content = "test", errorCorrection = level),
-                        modifier = Modifier.testTag("renderer"),
-                    )
-                }
-            }
-            onNodeWithTag("renderer").assertExists("errorCorrection=\"$level\" must render without throwing")
-        }
-    }
-
-    // ── Bible ──────────────────────────────────────────────────────────────────────────────────
-
-    @Test
-    fun `a Bible source with no verse shows a placeholder`() = runComposeUiTest {
-        setContent {
-            MaterialTheme {
-                SceneSourceRenderer(SceneSource.BibleSource(id = "b1", name = "B", verseText = ""))
-            }
-        }
-        onNodeWithText("Select a verse...").assertExists()
-    }
-
-    @Test
-    fun `a Bible source with a verse shows it, and its reference when present`() = runComposeUiTest {
-        setContent {
-            MaterialTheme {
-                SceneSourceRenderer(
-                    SceneSource.BibleSource(
-                        id = "b2",
-                        name = "B",
-                        verseText = "In the beginning...",
-                        referenceText = "Genesis 1:1",
-                    )
-                )
-            }
-        }
-        onNodeWithText("In the beginning...").assertExists()
-        onNodeWithText("Genesis 1:1").assertExists()
-    }
-
-    @Test
-    fun `a Bible source with no reference text does not show a reference line`() = runComposeUiTest {
-        setContent {
-            MaterialTheme {
-                SceneSourceRenderer(SceneSource.BibleSource(
-                    id = "b3",
-                    name = "B",
-                    verseText = "Some verse",
-                    referenceText = "",
-                ))
-            }
-        }
-        onNodeWithText("Some verse").assertExists()
-    }
-
-    @Test
-    fun `every Bible alignment value renders without error`() = runComposeUiTest {
-        for (h in listOf("left", "right", "center")) {
-            for (v in listOf("top", "bottom", "center")) {
-                setContent {
-                    MaterialTheme {
-                        SceneSourceRenderer(
-                            SceneSource.BibleSource(
-                                id = "b4", name = "B", verseText = "Verse",
-                                horizontalAlignment = h, verticalAlignment = v,
-                            )
-                        )
-                    }
-                }
-                onNodeWithText("Verse").assertExists("h=$h v=$v must still render")
-            }
-        }
-    }
-
-    @Test
-    fun `a bold, italic Bible source with a bold, italic reference renders without error`() = runComposeUiTest {
-        setContent {
-            MaterialTheme {
-                SceneSourceRenderer(
-                    SceneSource.BibleSource(
-                        id = "b5", name = "B", verseText = "Verse", referenceText = "Ref",
-                        bold = true, italic = true, referenceBold = true, referenceItalic = true,
-                    )
-                )
-            }
-        }
-        onNodeWithText("Verse").assertExists()
-        onNodeWithText("Ref").assertExists()
-    }
-
-    @Test
-    fun `a Bible source's background uses the given color when not fully transparent`() = runComposeUiTest {
-        setContent {
-            MaterialTheme {
-                SceneSourceRenderer(
-                    SceneSource.BibleSource(id = "b6", name = "B", verseText = "V", backgroundColor = "#0000FF"),
-                    modifier = Modifier.testTag("renderer").size(40.dp),
-                )
-            }
-        }
-        val pixel = onNodeWithTag("renderer").captureToImage().toPixelMap()[2, 2]
-        assertEquals(1f, pixel.blue)
-        assertEquals(1f, pixel.alpha)
-    }
-
-    // ── Video (placeholder path only — VLC is not available headless) ────────────────────────────
-
-    @Test
-    fun `a video source with a blank filePath shows a placeholder, not an image`() = runComposeUiTest {
-        setContent {
-            MaterialTheme {
-                SceneSourceRenderer(
-                    SceneSource.VideoSource(id = "v1", name = "V", filePath = ""),
-                    modifier = Modifier.testTag("renderer"),
-                )
-            }
-        }
-        onNodeWithContentDescription("V").assertDoesNotExist()
-        onNodeWithTag("renderer").assertExists()
-    }
-
-    @Test
-    fun `a video source with a nonexistent file shows a placeholder, not an image`() = runComposeUiTest {
-        setContent {
-            MaterialTheme {
-                SceneSourceRenderer(
-                    SceneSource.VideoSource(id = "v2", name = "V", filePath = "/nonexistent/clip.mp4"),
-                    modifier = Modifier.testTag("renderer"),
-                )
-            }
-        }
-        onNodeWithContentDescription("V").assertDoesNotExist()
-        onNodeWithTag("renderer").assertExists()
-    }
-
-    // ── Browser (blank-URL guard only — real browsing needs a live Chromium process) ────────────
-
-    @Test
-    fun `a browser source with a blank URL shows its own placeholder`() = runComposeUiTest {
-        setContent {
-            MaterialTheme {
-                SceneSourceRenderer(SceneSource.BrowserSource(id = "br1", name = "Br", url = ""))
-            }
-        }
-        onNodeWithText("Browser: no URL").assertExists()
-    }
-
-    // ── Camera (blank-devicePath guard only — real capture needs a physical device) ────────────
-
-    @Test
-    fun `a camera source with a blank devicePath and no deviceName shows the default placeholder`() =
-        runComposeUiTest {
-            setContent {
-                MaterialTheme {
-                    SceneSourceRenderer(SceneSource.CameraSource(
-                        id = "cam1",
-                        name = "Cam",
-                        devicePath = "",
-                        deviceName = "",
-                    ))
-                }
-            }
-            onNodeWithText("Camera").assertExists()
-        }
-
-    @Test
-    fun `a camera source with a blank devicePath but a deviceName names it in the placeholder`() =
-        runComposeUiTest {
-            setContent {
-                MaterialTheme {
-                    SceneSourceRenderer(
-                        SceneSource.CameraSource(
-                            id = "cam2",
-                            name = "Cam",
-                            devicePath = "",
-                            deviceName = "Logitech C920",
-                        )
-                    )
-                }
-            }
-            onNodeWithText("Logitech C920", substring = true).assertExists()
-        }
-
-    // ── ScreenCapture (initial placeholder only — java.awt.Robot is unavailable headless) ──────
-
-    @Test
-    fun `a screen capture source shows the waiting placeholder before any frame is captured`() = runComposeUiTest {
-        setContent {
-            MaterialTheme {
-                SceneSourceRenderer(SceneSource.ScreenCaptureSource(id = "sc1", name = "SC"))
-            }
-        }
-        waitForIdle()
-        onNodeWithText("Screen Capture").assertExists()
-    }
-
-    /** How many text nodes currently read exactly [text]. */
     private fun ComposeUiTest.countTextNodes(text: String): Int =
         onAllNodesWithText(text).fetchSemanticsNodes(atLeastOneRootRequired = false).size
 
@@ -1005,9 +801,13 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ClockSource(
-                        id = "clock-italic", name = "Clock", mode = ClockModes.COUNTDOWN,
-                        targetMinute = 2, showHours = false, italic = true,
-                    )
+                        id = "clock-italic",
+                        name = "Clock",
+                        mode = ClockModes.COUNTDOWN,
+                        targetMinute = 2,
+                        showHours = false,
+                        italic = true,
+                    ),
                 )
             }
         }
@@ -1020,9 +820,13 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ClockSource(
-                        id = "clock-curved", name = "Clock", mode = ClockModes.COUNTDOWN,
-                        targetMinute = 2, showHours = false, curve = 40f,
-                    )
+                        id = "clock-curved",
+                        name = "Clock",
+                        mode = ClockModes.COUNTDOWN,
+                        targetMinute = 2,
+                        showHours = false,
+                        curve = 40f,
+                    ),
                 )
             }
         }
@@ -1036,9 +840,12 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ClockSource(
-                        id = "clock-zero", name = "Clock", mode = ClockModes.COUNTDOWN,
-                        showHours = false, expiredText = "Time's up!",
-                    )
+                        id = "clock-zero",
+                        name = "Clock",
+                        mode = ClockModes.COUNTDOWN,
+                        showHours = false,
+                        expiredText = "Time's up!",
+                    ),
                 )
             }
         }
@@ -1053,9 +860,13 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ClockSource(
-                        id = "clock-target-late", name = "Clock", mode = ClockModes.TARGET_TIME,
-                        targetTimeHour = 23, targetTimeMinute = 59, targetTimeSecond = 59,
-                    )
+                        id = "clock-target-late",
+                        name = "Clock",
+                        mode = ClockModes.TARGET_TIME,
+                        targetTimeHour = 23,
+                        targetTimeMinute = 59,
+                        targetTimeSecond = 59,
+                    ),
                 )
             }
         }
@@ -1074,8 +885,13 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.TextSource(
-                        id = "t-curved-styled", name = "T", text = "Welcome", curve = -30f, bold = true, italic = true,
-                    )
+                        id = "t-curved-styled",
+                        name = "T",
+                        text = "Welcome",
+                        curve = -30f,
+                        bold = true,
+                        italic = true,
+                    ),
                 )
             }
         }

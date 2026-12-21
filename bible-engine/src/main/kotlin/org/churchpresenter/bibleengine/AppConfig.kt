@@ -68,7 +68,7 @@ object AppConfig {
 
             # WebSocket output server port
             output.port=8765
-            """.trimIndent()
+            """.trimIndent(),
         )
         println("Created default config: ${file.absolutePath}")
         println("Edit it and restart to configure bible-engine.")

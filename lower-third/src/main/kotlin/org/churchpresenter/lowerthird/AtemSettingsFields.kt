@@ -1,9 +1,10 @@
 package org.churchpresenter.lowerthird
 
-import org.churchpresenter.atem.AtemState
-import org.churchpresenter.atem.formatAtemFps
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import org.churchpresenter.atem.AtemState
+import org.churchpresenter.atem.formatAtemFps
 import org.churchpresenter.hosanna.composables.field.NumberField
 import org.churchpresenter.hosanna.composables.model.NumberFieldActions
 import org.churchpresenter.hosanna.composables.model.NumberRange
@@ -12,7 +13,6 @@ import org.churchpresenter.strings.generated.resources.timer_step_decrease
 import org.churchpresenter.strings.generated.resources.timer_step_increase
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
-import androidx.compose.ui.Modifier
 
 /** The switcher's video mode and frame rate, and how much clip memory it holds, in one line. */
 internal fun describeAtemState(state: AtemState): String = buildString {

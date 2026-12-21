@@ -93,7 +93,7 @@ object BibleBookNames {
         Res.string.bible_book_55, Res.string.bible_book_56, Res.string.bible_book_57,
         Res.string.bible_book_58, Res.string.bible_book_59, Res.string.bible_book_60,
         Res.string.bible_book_61, Res.string.bible_book_62, Res.string.bible_book_63,
-        Res.string.bible_book_64, Res.string.bible_book_65, Res.string.bible_book_66
+        Res.string.bible_book_64, Res.string.bible_book_65, Res.string.bible_book_66,
     )
 
     // Cache results so we only pay the cost of 132 getString calls once per run

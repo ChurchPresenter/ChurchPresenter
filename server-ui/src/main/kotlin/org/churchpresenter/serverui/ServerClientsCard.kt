@@ -1,8 +1,5 @@
 package org.churchpresenter.serverui
 
-import org.churchpresenter.hosanna.composables.model.IconTone
-import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
-import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -23,9 +20,6 @@ import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.PhoneIphone
 import androidx.compose.material.icons.outlined.Tune
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -39,16 +33,23 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.sharedui.utils.OwnedDialogWindow
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
+import org.churchpresenter.hosanna.composables.model.IconTone
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.server.CompanionServer
 import org.churchpresenter.server.DevicePermission
 import org.churchpresenter.server.DevicePermissions
 import org.churchpresenter.sharedui.composables.TooltipIconButton
 import org.churchpresenter.sharedui.utils.AppWindowRoot
 import org.churchpresenter.sharedui.utils.LocalMainWindowState
+import org.churchpresenter.sharedui.utils.OwnedDialogWindow
+import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.allowed_clients_description
 import org.churchpresenter.strings.generated.resources.blocked_clients_description
@@ -69,10 +70,6 @@ import org.churchpresenter.strings.generated.resources.remote_clients_title
 import org.churchpresenter.strings.generated.resources.remote_clients_unnamed
 import org.churchpresenter.strings.generated.resources.remove
 import org.churchpresenter.strings.generated.resources.save
-import org.churchpresenter.theme.ThemeMode
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
-import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
@@ -80,6 +77,8 @@ import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.ThemeMode
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun RemoteClientsCard(companionServer: CompanionServer, remoteClientManager: RemoteClientManager) {
@@ -96,8 +95,7 @@ internal fun RemoteClientsCard(companionServer: CompanionServer, remoteClientMan
         if (followers.isNotEmpty()) {
             Text(
                 text = stringResource(Res.string.instance_link_followers_connected_count, followers.size),
-                style = AppTheme.typography.caption,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.primary,
                 modifier = Modifier.padding(start = spacing16, end = spacing16, top = spacing10),
             )
@@ -312,7 +310,7 @@ internal fun ConnectionQrDialog(serverUrl: String, apiKey: String?, onDismiss: (
         onCloseRequest = onDismiss,
         state = rememberCenteredDialogState(mainWindowState, 400.dp, 500.dp),
         title = stringResource(Res.string.connection_qr_title),
-        resizable = false
+        resizable = false,
     ) {
         AppWindowRoot(theme = if (isDark) ThemeMode.DARK else ThemeMode.LIGHT) {
             ConnectionQrDialogContent(serverUrl = serverUrl, apiKey = apiKey, onDismiss = onDismiss)
@@ -338,19 +336,19 @@ fun ConnectionQrDialogContent(serverUrl: String, apiKey: String?, onDismiss: () 
 
     Panel(
         modifier = Modifier.fillMaxSize(),
-        color = AppTheme.colors.background
+        color = AppTheme.colors.background,
     ) {
         Column(
             modifier = Modifier.fillMaxSize().padding(spacing16),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(spacing10)
+            verticalArrangement = Arrangement.spacedBy(spacing10),
         ) {
             if (qrBitmap != null) {
                 Image(
                     bitmap = qrBitmap,
                     contentDescription = null,
                     modifier = Modifier.size(300.dp),
-                    contentScale = ContentScale.Fit
+                    contentScale = ContentScale.Fit,
                 )
             }
             Column(
@@ -358,13 +356,13 @@ fun ConnectionQrDialogContent(serverUrl: String, apiKey: String?, onDismiss: () 
                     .fillMaxWidth()
                     .background(AppTheme.colors.surfaceVariant, AppTheme.shapes.tag)
                     .padding(horizontal = spacing10, vertical = spacing06),
-                verticalArrangement = Arrangement.spacedBy(spacing04)
+                verticalArrangement = Arrangement.spacedBy(spacing04),
             ) {
                 SelectionContainer {
                     Text(
                         text = qrContent,
                         style = AppTheme.typography.caption.copy(fontFamily = AppTheme.typography.code.fontFamily),
-                        color = AppTheme.colors.onSurface
+                        color = AppTheme.colors.onSurface,
                     )
                 }
             }
@@ -385,8 +383,7 @@ private fun ClientIdentity(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             Text(
                 text = label.ifBlank { stringResource(Res.string.remote_clients_unnamed) },
-                style = AppTheme.typography.body,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.bodySemiBold,
                 color = if (label.isBlank()) {
                     AppTheme.colors.onSurfaceVariant
                 } else {

@@ -15,19 +15,19 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.em
-import org.churchpresenter.sharedui.utils.Utils.parseHexColor
-import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
-import org.churchpresenter.sharedui.utils.combinedTextDecoration
-import org.churchpresenter.sharedui.utils.spacingEm
 import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.core.models.songs.SectionTranslation
 import org.churchpresenter.core.models.text.TextOutline
 import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.settings.languageDisplayOrder
 import org.churchpresenter.settings.songLanguagePicks
 import org.churchpresenter.settings.titleSlideHidesBackground
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.settings.SongSettings
+import org.churchpresenter.sharedui.utils.Utils.parseHexColor
+import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
+import org.churchpresenter.sharedui.utils.combinedTextDecoration
+import org.churchpresenter.sharedui.utils.spacingEm
 
 /**
  * How a song is drawn on one output, before any sizes are known: which languages, and the fonts,
@@ -69,7 +69,9 @@ internal class SongLook(
     /** The title slide, on an output whose profile draws it over no background (#1016). */
     val titleSlideBare: Boolean =
         lyricSection.type == Constants.SECTION_TYPE_TITLE_SLIDE && ss.titleSlideHidesBackground(isLowerThird)
-    val effectiveLangDisplay = if (languageOverride.isNotBlank()) languageOverride else {
+    val effectiveLangDisplay = if (languageOverride.isNotBlank()) {
+        languageOverride
+    } else {
         if (lookAheadEnabled) {
             if (isLowerThird) ss.lowerThirdLookAheadLanguageDisplay else ss.lookAheadLanguageDisplay
         } else {
@@ -143,18 +145,18 @@ internal class SongLook(
         return Shadow(
             color = base.copy(alpha = alpha * alphaScale),
             offset = Offset(2f * mul, 2f * mul),
-            blurRadius = 4f * mul
+            blurRadius = 4f * mul,
         )
     }
     val titleBaseShadow = makeSongShadow(
         if (isLowerThird) ss.titleLowerThirdShadowColor else ss.titleShadowColor,
         if (isLowerThird) ss.titleLowerThirdShadowSize else ss.titleShadowSize,
-        if (isLowerThird) ss.titleLowerThirdShadowOpacity else ss.titleShadowOpacity
+        if (isLowerThird) ss.titleLowerThirdShadowOpacity else ss.titleShadowOpacity,
     )
     val lyricsBaseShadow = makeSongShadow(
         if (isLowerThird) ss.lyricsLowerThirdShadowColor else ss.lyricsShadowColor,
         if (isLowerThird) ss.lyricsLowerThirdShadowSize else ss.lyricsShadowSize,
-        if (isLowerThird) ss.lyricsLowerThirdShadowOpacity else ss.lyricsShadowOpacity
+        if (isLowerThird) ss.lyricsLowerThirdShadowOpacity else ss.lyricsShadowOpacity,
     )
 
     val songTarget = if (isLowerThird) SongStyleTarget.LOWER_THIRD else SongStyleTarget.FULL_SCREEN
@@ -170,7 +172,7 @@ internal class SongLook(
         fontStyle = if (effectiveTitleItalic) FontStyle.Italic else FontStyle.Normal,
         textDecoration = combinedTextDecoration(effectiveTitleUnderline, titleStyleProfile.strikethrough),
         letterSpacing = spacingEm(titleStyleProfile.letterSpacing, titleStyleProfile.fontSize).em,
-        shadow = if (effectiveTitleShadow) titleBaseShadow else null
+        shadow = if (effectiveTitleShadow) titleBaseShadow else null,
     )
 
     // The song number is drawn from its own profile now. It used to borrow the title's font, colour
@@ -205,7 +207,7 @@ internal class SongLook(
         fontStyle = if (effectiveLyricsItalic) FontStyle.Italic else FontStyle.Normal,
         textDecoration = combinedTextDecoration(effectiveLyricsUnderline, lyricsStyleProfile.strikethrough),
         letterSpacing = spacingEm(lyricsStyleProfile.letterSpacing, lyricsStyleProfile.fontSize).em,
-        shadow = if (effectiveLyricsShadow) lyricsBaseShadow else null
+        shadow = if (effectiveLyricsShadow) lyricsBaseShadow else null,
     )
     val chartHorizontalAlignment = when (
         if (isLowerThird) ss.lyricsLowerThirdHorizontalAlignment else ss.lyricsHorizontalAlignment
@@ -220,16 +222,19 @@ internal class SongLook(
         else -> Alignment.Center
     }
     val lyricsHorizontalAlignment = getTextAlign(
-        if (isLowerThird) ss.lyricsLowerThirdHorizontalAlignment else ss.lyricsHorizontalAlignment
+        if (isLowerThird) ss.lyricsLowerThirdHorizontalAlignment else ss.lyricsHorizontalAlignment,
     )
     val titleHorizontalAlignment = getTextAlign(
-        if (isLowerThird) ss.titleLowerThirdHorizontalAlignment else ss.titleHorizontalAlignment
+        if (isLowerThird) ss.titleLowerThirdHorizontalAlignment else ss.titleHorizontalAlignment,
     )
     val songNumberHorizontalAlignment = getTextAlign(
-        if (isLowerThird) ss.songNumberLowerThirdHorizontalAlignment else ss.songNumberHorizontalAlignment
+        if (isLowerThird) ss.songNumberLowerThirdHorizontalAlignment else ss.songNumberHorizontalAlignment,
     )
-    val bgConfig = if (isLowerThird) appSettings.backgroundSettings.songLowerThirdBackground
-    else appSettings.backgroundSettings.songBackground
+    val bgConfig = if (isLowerThird) {
+        appSettings.backgroundSettings.songLowerThirdBackground
+    } else {
+        appSettings.backgroundSettings.songBackground
+    }
 }
 
 /** The fonts and colours a song resolves, remembered so a font is not looked up again on every frame. */
@@ -261,26 +266,44 @@ internal fun rememberSongLookResources(
 
     // Resolve colors — key mode forces white for a proper key signal
     val titleColor = remember(ss.titleColor, ss.titleLowerThirdColor, isLowerThird, isKey) {
-        if (isKey) Color.White
-        else parseHexColor(if (isLowerThird) ss.titleLowerThirdColor else ss.titleColor)
+        if (isKey) {
+            Color.White
+        } else {
+            parseHexColor(if (isLowerThird) ss.titleLowerThirdColor else ss.titleColor)
+        }
     }
     val lyricsColor = remember(ss.lyricsColor, ss.lyricsLowerThirdColor, isLowerThird, isKey) {
-        if (isKey) Color.White
-        else parseHexColor(if (isLowerThird) ss.lyricsLowerThirdColor else ss.lyricsColor)
+        if (isKey) {
+            Color.White
+        } else {
+            parseHexColor(if (isLowerThird) ss.lyricsLowerThirdColor else ss.lyricsColor)
+        }
     }
     val chordColor = remember(ss.lyricsChordColor, ss.lyricsLowerThirdChordColor, isLowerThird, isKey) {
-        if (isKey) Color.White
-        else parseHexColor(if (isLowerThird) ss.lyricsLowerThirdChordColor else ss.lyricsChordColor)
+        if (isKey) {
+            Color.White
+        } else {
+            parseHexColor(if (isLowerThird) ss.lyricsLowerThirdChordColor else ss.lyricsChordColor)
+        }
     }
     // Look-ahead next section preview font settings (resolved per fullscreen / lower third)
     val laColor = remember(ss.lookAheadNextColor, ss.lowerThirdLookAheadNextColor, isLowerThird, isKey) {
-        if (isKey) Color.White
-        else parseHexColor(if (isLowerThird) ss.lowerThirdLookAheadNextColor else ss.lookAheadNextColor)
+        if (isKey) {
+            Color.White
+        } else {
+            parseHexColor(if (isLowerThird) ss.lowerThirdLookAheadNextColor else ss.lookAheadNextColor)
+        }
     }
     val laFontFamily = remember(ss.lookAheadNextFontType, ss.lowerThirdLookAheadNextFontType, isLowerThird) {
         systemFontFamilyOrDefault(if (isLowerThird) ss.lowerThirdLookAheadNextFontType else ss.lookAheadNextFontType)
     }
     return SongLookResources(
-        titleFontFamily, lyricsFontFamily, titleColor, lyricsColor, chordColor, laColor, laFontFamily,
+        titleFontFamily,
+        lyricsFontFamily,
+        titleColor,
+        lyricsColor,
+        chordColor,
+        laColor,
+        laFontFamily,
     )
 }

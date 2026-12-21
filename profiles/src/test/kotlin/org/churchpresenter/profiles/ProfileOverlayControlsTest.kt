@@ -8,11 +8,11 @@ import org.churchpresenter.settings.STTSettings
 import org.churchpresenter.settings.StageMonitorSettings
 import org.churchpresenter.settings.StageMonitorZoneStyle
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.testing.retypeNumberField
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.testing.retypeNumberField
 
 @OptIn(ExperimentalTestApi::class)
 class ProfileOverlayControlsTest {

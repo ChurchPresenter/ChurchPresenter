@@ -1,67 +1,66 @@
 package org.churchpresenter.announcements
 
-import org.churchpresenter.hosanna.composables.model.SegmentedButtonSize
-import org.churchpresenter.hosanna.composables.model.SegmentedOption
-import org.churchpresenter.hosanna.composables.button.SegmentedButton
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing04
-import org.churchpresenter.theme.spacing08
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.foundation.ExperimentalFoundationApi
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.sharedui.guide.guideTarget
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.window.WindowPlacement
-import org.churchpresenter.sharedui.utils.LocalMainWindowState
-import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Remove
 import androidx.compose.runtime.Composable
-import org.churchpresenter.sharedui.utils.PreviewOutput
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import org.churchpresenter.settings.utils.isSystemUsing24HourFormat
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.timer_step_decrease
-import org.churchpresenter.strings.generated.resources.timer_step_increase
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Remove
-import org.churchpresenter.strings.generated.resources.timer_am
-import org.churchpresenter.strings.generated.resources.timer_pm
+import androidx.compose.ui.window.WindowPlacement
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.SegmentedButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.model.SegmentedButtonSize
+import org.churchpresenter.hosanna.composables.model.SegmentedOption
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.settings.AnnouncementsSettings
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.sharedui.utils.rememberSystemFonts
-import org.churchpresenter.sharedui.utils.Utils
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.settings.utils.isSystemUsing24HourFormat
 import org.churchpresenter.sharedui.composables.DragHandle
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
+import org.churchpresenter.sharedui.utils.LocalMainWindowState
+import org.churchpresenter.sharedui.utils.PreviewOutput
+import org.churchpresenter.sharedui.utils.Utils
+import org.churchpresenter.sharedui.utils.rememberSystemFonts
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.timer_am
+import org.churchpresenter.strings.generated.resources.timer_pm
+import org.churchpresenter.strings.generated.resources.timer_step_decrease
+import org.churchpresenter.strings.generated.resources.timer_step_increase
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.jetbrains.compose.resources.stringResource
 
 internal val ANNOUNCEMENT_STEP_KEY_HEIGHT = 20.dp
 
@@ -172,10 +171,12 @@ fun AnnouncementsTab(
     with(scope) {
         Column(modifier = modifier.fillMaxSize()) {
             // ── Resizable split panel ─────────────────────────────────────
-            Box(modifier = Modifier.weight(1f).fillMaxWidth().onSizeChanged {
-                twoColHeightPx = it.height
-                twoColWidthPx = it.width
-            }) {
+            Box(
+                modifier = Modifier.weight(1f).fillMaxWidth().onSizeChanged {
+                    twoColHeightPx = it.height
+                    twoColWidthPx = it.width
+                },
+            ) {
                 Row(modifier = Modifier.fillMaxSize().padding(start = spacing04, end = spacing04, bottom = spacing04)) {
                     // ── LEFT: text + timer ──────────────
                     AnnouncementsLeftColumn(viewModel)
@@ -189,7 +190,7 @@ fun AnnouncementsTab(
                             with(density) { 150.dp.toPx() },
                             (twoColWidthPx - with(density) { ANNOUNCEMENT_RIGHT_COLUMN_MIN.toPx() }).coerceAtLeast(
                                 with(density) { 150.dp.toPx() },
-                            )
+                            ),
                         )
                     }
 
@@ -206,8 +207,8 @@ internal fun SectionLabel(text: String) {
     if (text.isNotEmpty()) {
         Text(
             text = text,
-            style = AppTheme.typography.captionStrong,
-            color = AppTheme.colors.onSurfaceVariant
+            style = AppTheme.typography.captionSemiBold,
+            color = AppTheme.colors.onSurfaceVariant,
         )
     }
 }
@@ -243,11 +244,11 @@ internal fun TimerColumn(
     label: String,
     onIncrement: () -> Unit,
     onDecrement: () -> Unit,
-    onValueChange: (String) -> Unit
+    onValueChange: (String) -> Unit,
 ) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(ANNOUNCEMENT_STEP_GAP)
+        verticalArrangement = Arrangement.spacedBy(ANNOUNCEMENT_STEP_GAP),
     ) {
         IconButton(
             icon = Icons.Default.Add,
@@ -274,9 +275,8 @@ internal fun TimerColumn(
         )
         Text(
             label.uppercase(),
-            style = AppTheme.typography.captionSmall,
-            fontWeight = FontWeight.Bold,
-            color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f)
+            style = AppTheme.typography.captionSmallBold,
+            color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
         )
     }
 }
@@ -285,7 +285,7 @@ internal fun TimerColumn(
 internal fun AmPmToggle(isPm: Boolean, onToggle: () -> Unit) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(ANNOUNCEMENT_STEP_GAP)
+        verticalArrangement = Arrangement.spacedBy(ANNOUNCEMENT_STEP_GAP),
     ) {
         Spacer(Modifier.height(ANNOUNCEMENT_STEP_KEY_HEIGHT))
         StandardButton(

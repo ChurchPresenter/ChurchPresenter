@@ -1,6 +1,5 @@
 package org.churchpresenter.stt.presenter
 
-import org.churchpresenter.settings.CaptionReading
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -11,23 +10,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
-import androidx.compose.runtime.withFrameMillis
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import org.churchpresenter.sharedui.presenter.ReferenceScaledBox
-import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.unit.em
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.collectLatest
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -35,24 +30,29 @@ import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
-import org.churchpresenter.sharedui.utils.spacingEm
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
+import org.churchpresenter.core.models.stt.HighlightedWord
+import org.churchpresenter.core.models.stt.STTSegment
 import org.churchpresenter.settings.CAPTION_STYLE_RSVP
 import org.churchpresenter.settings.CAPTION_STYLE_TICKER
 import org.churchpresenter.settings.CAPTION_TRANSCRIPT_BOX
 import org.churchpresenter.settings.CAPTION_TRANSLATION_BOX
+import org.churchpresenter.settings.CaptionReading
 import org.churchpresenter.settings.STTSettings
 import org.churchpresenter.settings.TextBox
 import org.churchpresenter.settings.boxAt
 import org.churchpresenter.settings.textBoxKey
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.sharedui.utils.Utils.parseHexColor
-import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
-import org.churchpresenter.core.models.stt.HighlightedWord
-import org.churchpresenter.core.models.stt.STTSegment
 import org.churchpresenter.sharedui.presenter.BoxedItem
+import org.churchpresenter.sharedui.presenter.ReferenceScaledBox
 import org.churchpresenter.sharedui.presenter.rectIn
 import org.churchpresenter.sharedui.presenter.sttPositionToAlignment
+import org.churchpresenter.sharedui.utils.Utils.parseHexColor
+import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
+import org.churchpresenter.sharedui.utils.spacingEm
 
 @Composable
 fun STTPresenter(
@@ -121,15 +121,13 @@ private fun STTPresenterContent(
     val translationShownPace = translationPace.takeIf { rsvp || !sttSettings.showTranslationInProgress }
     val transcript = rememberRevealed(segments, transcriptEpoch, transcriptShownPace)
     val translation = rememberRevealed(translationSegments, translationEpoch, translationShownPace)
-    val dripTranscription = transcript.drip
-    val dripTranslation = translation.drip
 
     // Only the newest [STTSettings.maxSegments] of them (0 keeps every one): how much of the
     // running transcript this output keeps is set per profile. A ticker, an RSVP flash and the
     // interleaved languages take them cut down so; a paragraph keeps them by where they start
     // instead (see paragraphCaption), so cutting the oldest out never re-wraps the lines after it.
-    val keptTranscription = keepNewest(dripTranscription.segments, sttSettings.maxSegments)
-    val keptTranslation = keepNewest(dripTranslation.segments, sttSettings.maxSegments)
+    val keptTranscription = keepNewest(transcript.drip.segments, sttSettings.maxSegments)
+    val keptTranslation = keepNewest(translation.drip.segments, sttSettings.maxSegments)
     val wordEm = spacingEm(sttSettings.wordSpacing, sttSettings.fontSize)
     val spaceTrackingEm = (spacingEm(sttSettings.letterSpacing, sttSettings.fontSize) + wordEm).takeIf { wordEm != 0f }
     // A ticker only ever adds words, so it never shows the ones still being rewritten; nor does RSVP,
@@ -139,19 +137,21 @@ private fun STTPresenterContent(
     val transcriptInk = CaptionInk(textColor, highlights, spaceTrackingEm)
     val translationInk = CaptionInk(translationColor, highlights, spaceTrackingEm)
     val transcriptSide = CaptionSide(
-        keptTranscription, inProgressText.takeIf { sttSettings.showInProgress && !ticker }, transcriptInk,
+        keptTranscription,
+        inProgressText.takeIf { sttSettings.showInProgress && !ticker },
+        transcriptInk,
         sttSettings.transcriptAllCaps,
     )
     val translationSide = CaptionSide(
-        keptTranslation, inProgressTranslation.takeIf { sttSettings.showTranslationInProgress && !ticker },
-        translationInk, sttSettings.translationAllCaps,
+        keptTranslation,
+        inProgressTranslation.takeIf { sttSettings.showTranslationInProgress && !ticker },
+        translationInk,
+        sttSettings.translationAllCaps,
     )
     val transcriptionText = shownCaption(transcript, transcriptSide, reading, sttSettings.maxSegments, ticker)
     val translationText = shownCaption(translation, translationSide, reading, sttSettings.maxSegments, ticker)
     val silenceFade = rememberSilenceFade(transcriptionText.text.text + "\u0000" + translationText.text.text, reading)
-    val faded = modifier.graphicsLayer {
-        alpha = silenceFade.value
-    }
+    val faded = modifier.graphicsLayer { alpha = silenceFade.value }
 
     val isBothMode = showTranscription && showTranslation
     // A ticker is one line, so two of them always stack
@@ -187,7 +187,7 @@ private fun STTPresenterContent(
 
     BoxWithConstraints(
         modifier = faded.fillMaxSize().captionMargins(sttSettings),
-        contentAlignment = boxAlignment
+        contentAlignment = boxAlignment,
     ) {
         when {
             interleavedText != null -> CaptionCard(sttSettings, cardBg) {
@@ -396,10 +396,19 @@ private fun captionLook(s: STTSettings, outputRole: String): CaptionColors {
     val textColor = if (isKey) Color.White else parseHexColor(s.textColor)
     val translationColor = if (isKey) Color.White else parseHexColor(s.translationTextColor)
     val bgOpacity = (s.backgroundOpacity / 100f).coerceIn(0f, 1f)
-    val cardBg = if (isKey) Color.White
-                 else parseHexColor(if (
-                     s.backgroundColor == Constants.COLOR_VALUE_TRANSPARENT
-                 ) "#1E1E2E" else s.backgroundColor).copy(alpha = bgOpacity)
+    val cardBg = if (isKey) {
+        Color.White
+    } else {
+        parseHexColor(
+            if (
+                s.backgroundColor == Constants.COLOR_VALUE_TRANSPARENT
+            ) {
+                "#1E1E2E"
+            } else {
+                s.backgroundColor
+            },
+        ).copy(alpha = bgOpacity)
+    }
     val fontFamily = systemFontFamilyOrDefault(s.fontType)
 
     val shadowColorBase = parseHexColor(s.shadowColor)
@@ -408,7 +417,7 @@ private fun captionLook(s: STTSettings, outputRole: String): CaptionColors {
     val sttShadow = Shadow(
         color = shadowColorBase.copy(alpha = shadowAlpha),
         offset = Offset(4f * shadowSizeMul, 4f * shadowSizeMul),
-        blurRadius = 8f * shadowSizeMul
+        blurRadius = 8f * shadowSizeMul,
     )
 
     val lineHeightSp = (s.fontSize * s.lineSpacing / 100f).sp
@@ -441,7 +450,10 @@ internal fun captionText(side: CaptionSide, flashWords: Int, reading: CaptionRea
     withReadingAids(
         buildDisplayText(
             captionBody(side.segments, side.inProgress, reading, side.allCaps),
-            side.segments.isNotEmpty(), reading, side.ink,
+            side.segments.isNotEmpty(),
+            reading,
+            side.ink,
         ),
-        flashWords, reading,
+        flashWords,
+        reading,
     )

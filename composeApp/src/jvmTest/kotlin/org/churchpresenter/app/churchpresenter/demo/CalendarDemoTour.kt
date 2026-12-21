@@ -10,53 +10,53 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
-import androidx.compose.ui.test.onLast
-import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.click
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import kotlinx.serialization.json.Json
 import org.churchpresenter.app.churchpresenter.TestSingletons
+import org.churchpresenter.app.churchpresenter.screenshot.LIBRARY
+import org.churchpresenter.appsettings.SystemSettingsTab
 import org.churchpresenter.calendar.CalendarCloudSync
 import org.churchpresenter.calendar.CalendarHost
 import org.churchpresenter.calendar.PresetStore
 import org.churchpresenter.calendar.model.CalendarDocument
-import org.churchpresenter.calendar.sync.PairedDevice
 import org.churchpresenter.calendar.model.ItemPreset
 import org.churchpresenter.calendar.model.PlannedService
 import org.churchpresenter.calendar.model.PresetDocument
 import org.churchpresenter.calendar.model.ServiceKind
 import org.churchpresenter.calendar.model.UpcomingLoad
+import org.churchpresenter.calendar.sync.PairedDevice
+import org.churchpresenter.calendar.sync.SyncOutcome
 import org.churchpresenter.calendar.ui.CalendarApp
 import org.churchpresenter.core.models.schedule.RowEnd
 import org.churchpresenter.core.models.schedule.RowTiming
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.dialogs.SavePresetDialogContent
 import org.churchpresenter.server.CalendarEnrollment
 import org.churchpresenter.server.CalendarJoin
-import org.churchpresenter.calendar.sync.SyncOutcome
 import org.churchpresenter.server.CalendarSyncService
 import org.churchpresenter.server.CalendarSyncStatus
-import org.churchpresenter.settings.CalendarSyncSettings
 import org.churchpresenter.server.CompanionServer
-import org.churchpresenter.appsettings.SystemSettingsTab
-import org.churchpresenter.dialogs.SavePresetDialogContent
 import org.churchpresenter.serverui.AddComputerContent
 import org.churchpresenter.serverui.CalendarEnrollQrContent
 import org.churchpresenter.serverui.RemoteClientManager
 import org.churchpresenter.serverui.ServerSettingsTab
+import org.churchpresenter.settings.CalendarSyncSettings
 import java.io.File
+import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
-import java.time.Instant
 import java.time.LocalTime
 import kotlin.math.abs
 import kotlin.test.Test
-import org.churchpresenter.app.churchpresenter.screenshot.LIBRARY
 
 /** The Calendar Manager: planning ahead, a pre-service loop that runs itself, loading, printing, phones. */
 class CalendarDemoTour {
@@ -69,7 +69,10 @@ class CalendarDemoTour {
     fun calendar() {
         TestSingletons.latchToTestHome()
         // Beside the rest of the demo library, so the System page shows a shared path, not a home folder.
-        val folder = File(LIBRARY, "Calendar").apply { deleteRecursively(); mkdirs() }
+        val folder = File(LIBRARY, "Calendar").apply {
+            deleteRecursively()
+            mkdirs()
+        }
         seed(folder)
         val sync = CalendarSyncService(
             folder,
@@ -359,10 +362,14 @@ class CalendarDemoTour {
         }
     }
 
-    private fun DemoTour.tabsTop(): Float = if (!inPicker) Float.NEGATIVE_INFINITY else runCatching {
-        val title = hasText("Add song, verse or section")
-        ui.onAllNodes(title).fetchSemanticsNodes().minOf { it.boundsInWindow.bottom }
-    }.getOrElse { Float.NEGATIVE_INFINITY }
+    private fun DemoTour.tabsTop(): Float = if (!inPicker) {
+        Float.NEGATIVE_INFINITY
+    } else {
+        runCatching {
+            val title = hasText("Add song, verse or section")
+            ui.onAllNodes(title).fetchSemanticsNodes().minOf { it.boundsInWindow.bottom }
+        }.getOrElse { Float.NEGATIVE_INFINITY }
+    }
 
     private fun DemoTour.sheetClick(m: SemanticsMatcher) {
         // A pointer press, not a semantics click: the picker's tabs answer only to the pointer.
@@ -482,9 +489,13 @@ class CalendarDemoTour {
         File(folder, "calendar.json").writeText(
             Json { encodeDefaults = true }.encodeToString(CalendarDocument.serializer(), month()),
         )
-        PresetStore(folder).save(PresetDocument(presets = listOf(ANNOUNCEMENTS, COUNTDOWN, WELCOME).map {
-            ItemPreset(id = "preset-${it.id}", name = it.displayText, item = it)
-        }))
+        PresetStore(folder).save(
+            PresetDocument(
+                presets = listOf(ANNOUNCEMENTS, COUNTDOWN, WELCOME).map {
+                    ItemPreset(id = "preset-${it.id}", name = it.displayText, item = it)
+                },
+            ),
+        )
     }
 }
 
@@ -531,7 +542,11 @@ private fun label(id: String, text: String, color: String) =
     ScheduleItem.LabelItem(id = id, text = text, textColor = "#FFFFFF", backgroundColor = color)
 
 private fun song(number: Int, title: String) = ScheduleItem.SongItem(
-    id = "song-$number", songNumber = number, title = title, songbook = "Hymnal", songId = "Hymnal::$number",
+    id = "song-$number",
+    songNumber = number,
+    title = title,
+    songbook = "Hymnal",
+    songId = "Hymnal::$number",
 )
 
 /** This morning's service, with the pre-service loop the tour explains, and a month around it. */
@@ -574,8 +589,13 @@ private fun month(): CalendarDocument {
         startTime = "10:00",
         items = rows,
         plannedSeconds = mapOf(
-            "countdown" to 300, "song-12" to 300, "song-320" to 270, "reading" to 120, "sermon" to 1800,
-            "violin" to 240, "song-455" to 300,
+            "countdown" to 300,
+            "song-12" to 300,
+            "song-320" to 270,
+            "reading" to 120,
+            "sermon" to 1800,
+            "violin" to 240,
+            "song-455" to 300,
         ),
         timing = mapOf(
             "announcements" to RowTiming(startAt = "09:30", repeats = 0),
@@ -585,8 +605,11 @@ private fun month(): CalendarDocument {
         ),
     )
     fun sundayOn(day: Int) = PlannedService(
-        id = "sunday-$day", date = TODAY.withDayOfMonth(day).toString(), name = "Sunday Morning",
-        startTime = "10:00", items = listOf(label("w$day", "Worship", "#5B9DF5"), song(12, "Amazing Grace")),
+        id = "sunday-$day",
+        date = TODAY.withDayOfMonth(day).toString(),
+        name = "Sunday Morning",
+        startTime = "10:00",
+        items = listOf(label("w$day", "Worship", "#5B9DF5"), song(12, "Amazing Grace")),
     )
     return CalendarDocument(
         services = listOf(
@@ -595,12 +618,18 @@ private fun month(): CalendarDocument {
             sundayOn(15),
             sundayOn(22),
             PlannedService(
-                id = "prayer", date = TODAY.withDayOfMonth(4).toString(), name = "Midweek Prayer",
-                startTime = "19:00", kind = ServiceKind.MIDWEEK.id,
+                id = "prayer",
+                date = TODAY.withDayOfMonth(4).toString(),
+                name = "Midweek Prayer",
+                startTime = "19:00",
+                kind = ServiceKind.MIDWEEK.id,
             ),
             PlannedService(
-                id = "thanksgiving", date = TODAY.withDayOfMonth(26).toString(), name = "Thanksgiving Service",
-                startTime = "18:30", kind = ServiceKind.SPECIAL.id,
+                id = "thanksgiving",
+                date = TODAY.withDayOfMonth(26).toString(),
+                name = "Thanksgiving Service",
+                startTime = "18:30",
+                kind = ServiceKind.SPECIAL.id,
             ),
         ),
     )

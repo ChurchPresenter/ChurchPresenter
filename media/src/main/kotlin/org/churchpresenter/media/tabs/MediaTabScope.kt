@@ -1,32 +1,32 @@
 package org.churchpresenter.media.tabs
 
-import org.churchpresenter.settings.BackgroundContent
-import org.churchpresenter.sharedui.composables.BackgroundTarget
-import java.io.File
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.type
-import org.churchpresenter.strings.generated.resources.pause
-import org.churchpresenter.sharedui.composables.SegmentedButtonItem
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.media.utils.followerMediaUrl
-import org.churchpresenter.sharedui.models.ShortcutAction
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.media.MediaOutput
-import androidx.compose.runtime.Stable
 import kotlinx.coroutines.CoroutineScope
-import org.churchpresenter.sharedui.utils.ShortcutMap
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.media.MediaOutput
+import org.churchpresenter.media.utils.followerMediaUrl
 import org.churchpresenter.media.viewmodel.MediaViewModel
-import androidx.compose.ui.input.key.KeyEvent
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.BackgroundContent
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.BackgroundTarget
+import org.churchpresenter.sharedui.composables.SegmentedButtonItem
 import org.churchpresenter.sharedui.filechooser.FileChooser
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.models.ShortcutAction
+import org.churchpresenter.sharedui.utils.ShortcutMap
+import org.churchpresenter.strings.generated.resources.pause
+import java.io.File
 
 /** Which kind of source the tab is choosing, and the address typed for a network one. */
 @Stable
@@ -67,7 +67,9 @@ internal class MediaTabScope(
                 // is paused before the display clears — the root handler pauses via a
                 // nullable ViewModel reference that this tab already holds directly.
                 shortcuts.matches(ShortcutAction.CLEAR_OUTPUT, keyEvent) && presenterManager != null -> {
-                    viewModel.pause(); presenterManager.requestClearDisplay(); true
+                    viewModel.pause()
+                    presenterManager.requestClearDisplay()
+                    true
                 }
                 viewModel.isLoaded && shortcuts.matches(ShortcutAction.MEDIA_PLAY_PAUSE, keyEvent) -> {
                     viewModel.togglePlayPause()
@@ -79,7 +81,9 @@ internal class MediaTabScope(
                 }
                 else -> false
             }
-        } else false
+        } else {
+            false
+        }
     }
 }
 
@@ -103,7 +107,10 @@ internal fun MediaTabScope.MediaTabEffects(
             val wasLive = presenterManager?.isLive(Presenting.MEDIA) == true
             if (wasLive) presenterManager.requestClearDisplay()
             when (it.mediaType) {
-                Constants.MEDIA_TYPE_URL -> { selectedSourceType = Constants.MEDIA_TYPE_URL; urlInput = it.mediaUrl }
+                Constants.MEDIA_TYPE_URL -> {
+                    selectedSourceType = Constants.MEDIA_TYPE_URL
+                    urlInput = it.mediaUrl
+                }
                 else -> selectedSourceType = Constants.MEDIA_TYPE_LOCAL
             }
             // Local file when it resolves here, the primary's stream when it doesn't — see
@@ -111,13 +118,13 @@ internal fun MediaTabScope.MediaTabEffects(
             val effectiveUrl = followerMediaUrl(
                 mediaType = it.mediaType,
                 localUrl = it.mediaUrl,
-                remoteStreamUrl = instanceLinkMediaStreamUrl?.invoke(it.id)
+                remoteStreamUrl = instanceLinkMediaStreamUrl?.invoke(it.id),
             )
             viewModel.loadMediaFromSchedule(
                 url = effectiveUrl,
                 title = it.mediaTitle,
                 type = it.mediaType,
-                subtitleUrl = it.subtitleUrl
+                subtitleUrl = it.subtitleUrl,
             )
             // The other half of the blanking above: the new file is loaded, so show it.
             if (wasLive) presenterManager.setPresentingMode(Presenting.MEDIA)

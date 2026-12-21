@@ -43,15 +43,15 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
-import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.defaults.NavigationDefaults
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.foundation.TabColors
 import org.churchpresenter.hosanna.composables.foundation.buttonState
+import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
 import org.churchpresenter.hosanna.composables.foundation.tabColors
 import org.churchpresenter.hosanna.composables.model.NavigationTab
 import org.churchpresenter.hosanna.composables.model.TabStyle
-import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
+import org.churchpresenter.theme.AppTheme
 
 @Composable
 internal fun TabItem(
@@ -123,7 +123,9 @@ private fun TabBody(
                     if (iconOnly) {
                         tab.badge?.let {
                             TabBadge(
-                                it, colors, NavigationDefaults.SmallBadge,
+                                it,
+                                colors,
+                                NavigationDefaults.SmallBadge,
                                 Modifier.align(Alignment.TopEnd).offset(
                                     x = NavigationDefaults.SmallBadge / 2,
                                     y = -NavigationDefaults.SmallBadge / 2,
@@ -134,7 +136,7 @@ private fun TabBody(
                 }
             }
             if (!iconOnly) {
-                BasicText(tab.label, style = AppTheme.typography.bodyStrong.copy(color = colors.content))
+                BasicText(tab.label, style = AppTheme.typography.bodySemiBold.copy(color = colors.content))
                 tab.badge?.let { TabBadge(it, colors, NavigationDefaults.Badge) }
             }
         }
@@ -167,7 +169,7 @@ private fun TabBadge(text: String, colors: TabColors, height: Dp, modifier: Modi
             .padding(horizontal = NavigationDefaults.BadgePadding),
         contentAlignment = Alignment.Center,
     ) {
-        BasicText(text, style = AppTheme.typography.captionStrong.copy(color = colors.onBadge))
+        BasicText(text, style = AppTheme.typography.captionSemiBold.copy(color = colors.onBadge))
     }
 }
 

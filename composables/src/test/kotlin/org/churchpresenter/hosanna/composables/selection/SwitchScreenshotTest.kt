@@ -26,20 +26,28 @@ class SwitchScreenshotTest {
             Switch(false, {}, "Off", interactionSource = remember { frozenSource(state) }, enabled = enabled)
             Switch(true, {}, "On", interactionSource = remember { frozenSource(state) }, enabled = enabled)
             Switch(
-                true, {}, "On with check",
+                true,
+                {},
+                "On with check",
                 interactionSource = remember { frozenSource(state) },
-                showCheck = true, enabled = enabled,
+                showCheck = true,
+                enabled = enabled,
             )
             Switch(
-                true, {}, "Quick upload",
+                true,
+                {},
+                "Quick upload",
                 interactionSource = remember { frozenSource(state) },
                 description = "Send each slide to the ATEM as it goes live",
                 enabled = enabled,
             )
             Switch(
-                false, {}, "Loop",
+                false,
+                {},
+                "Loop",
                 interactionSource = remember { frozenSource(state) },
-                compact = true, enabled = enabled,
+                compact = true,
+                enabled = enabled,
             )
         }
     }
@@ -73,8 +81,12 @@ class SwitchScreenshotTest {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Switch(true, {}, "Chords", layout = SwitchLayout.Inline)
             Switch(
-                true, {}, "Companion server", Modifier.width(360.dp),
-                description = "Lets Stream Deck control the app", layout = SwitchLayout.Row,
+                true,
+                {},
+                "Companion server",
+                Modifier.width(360.dp),
+                description = "Lets Stream Deck control the app",
+                layout = SwitchLayout.Row,
             )
             Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
                 Switch(true, {}, "Loop", compact = true)

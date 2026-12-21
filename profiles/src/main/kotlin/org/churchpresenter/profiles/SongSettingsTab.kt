@@ -1,7 +1,20 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.model.MenuEntry
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.presenter.SongStyleElement
 import org.churchpresenter.presenter.SongStyleTarget
 import org.churchpresenter.presenter.chunkFor
@@ -20,59 +33,46 @@ import org.churchpresenter.presenter.withNumberOffset
 import org.churchpresenter.presenter.withShow
 import org.churchpresenter.presenter.withShownOnTitleSlide
 import org.churchpresenter.presenter.withTitleSlideOffset
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.text.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.unit.dp
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.bottom
-import org.churchpresenter.strings.generated.resources.number_before_title
-import org.churchpresenter.strings.generated.resources.show_title
-import org.churchpresenter.strings.generated.resources.show_number
-import org.churchpresenter.strings.generated.resources.every_page
-import org.churchpresenter.strings.generated.resources.first_page
-import org.churchpresenter.strings.generated.resources.none
-import org.churchpresenter.strings.generated.resources.show_song_number_before_title
-import org.churchpresenter.strings.generated.resources.song_chunk
-import org.churchpresenter.strings.generated.resources.song_chunk_line
-import org.churchpresenter.strings.generated.resources.song_chunk_verse
-import org.churchpresenter.strings.generated.resources.song_show_on_title_slide
-import org.churchpresenter.strings.generated.resources.song_language_scope
-import org.churchpresenter.strings.generated.resources.song_number_corner
-import org.churchpresenter.strings.generated.resources.song_number_offset_needs_corner
-import org.churchpresenter.strings.generated.resources.song_number_offset_x
-import org.churchpresenter.strings.generated.resources.song_number_offset_y
-import org.churchpresenter.sharedui.composables.LabeledCheckbox
-import org.churchpresenter.sharedui.composables.LabeledControl
-import org.churchpresenter.sharedui.utils.rememberSystemFonts
-import org.churchpresenter.sharedui.composables.NumberSettingsTextField
-import org.churchpresenter.sharedui.composables.FontSettingsDropdown
-import org.churchpresenter.strings.generated.resources.song_title_credits_size
-import org.churchpresenter.strings.generated.resources.song_title_credits_font
-import org.churchpresenter.strings.generated.resources.song_title_credits
-import org.churchpresenter.strings.generated.resources.composer
-import org.churchpresenter.strings.generated.resources.author
-import org.churchpresenter.sharedui.composables.SegmentedButton
-import org.churchpresenter.sharedui.composables.SegmentedButtonItem
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.SongNumberOffset
 import org.churchpresenter.settings.SongTitleCredits
 import org.churchpresenter.settings.SongTitleSlideNumber
 import org.churchpresenter.settings.utils.Constants
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.sharedui.composables.FontSettingsDropdown
+import org.churchpresenter.sharedui.composables.LabeledCheckbox
+import org.churchpresenter.sharedui.composables.LabeledControl
+import org.churchpresenter.sharedui.composables.NumberSettingsTextField
+import org.churchpresenter.sharedui.composables.SegmentedButton
+import org.churchpresenter.sharedui.composables.SegmentedButtonItem
+import org.churchpresenter.sharedui.utils.rememberSystemFonts
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.author
+import org.churchpresenter.strings.generated.resources.bottom
+import org.churchpresenter.strings.generated.resources.composer
+import org.churchpresenter.strings.generated.resources.every_page
+import org.churchpresenter.strings.generated.resources.first_page
+import org.churchpresenter.strings.generated.resources.none
+import org.churchpresenter.strings.generated.resources.number_before_title
+import org.churchpresenter.strings.generated.resources.show_number
+import org.churchpresenter.strings.generated.resources.show_song_number_before_title
+import org.churchpresenter.strings.generated.resources.show_title
+import org.churchpresenter.strings.generated.resources.song_chunk
+import org.churchpresenter.strings.generated.resources.song_chunk_line
+import org.churchpresenter.strings.generated.resources.song_chunk_verse
+import org.churchpresenter.strings.generated.resources.song_language_scope
+import org.churchpresenter.strings.generated.resources.song_number_corner
+import org.churchpresenter.strings.generated.resources.song_number_offset_needs_corner
+import org.churchpresenter.strings.generated.resources.song_number_offset_x
+import org.churchpresenter.strings.generated.resources.song_number_offset_y
+import org.churchpresenter.strings.generated.resources.song_show_on_title_slide
+import org.churchpresenter.strings.generated.resources.song_title_credits
+import org.churchpresenter.strings.generated.resources.song_title_credits_font
+import org.churchpresenter.strings.generated.resources.song_title_credits_size
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing16
+import org.jetbrains.compose.resources.stringResource
 
 private val SCOPE_BUTTON_WIDTH = 82.dp
 
@@ -135,19 +135,19 @@ internal fun SongElementOptions(
         horizontalArrangement = Arrangement.spacedBy(spacing10),
     ) {
         LabeledControl(stringResource(Res.string.song_chunk)) {
-        SegmentedButton(
-            items = listOf(
-                SegmentedButtonItem(Constants.SONG_DISPLAY_MODE_VERSE, stringResource(Res.string.song_chunk_verse)),
-                SegmentedButtonItem(Constants.SONG_DISPLAY_MODE_LINE, stringResource(Res.string.song_chunk_line)),
-            ),
-            selectedValue = song.chunkFor(element, target),
-            onValueChange = { mode ->
-                onSettingsChange { s -> s.copy(songSettings = s.songSettings.withChunk(element, target, mode)) }
-            },
-            buttonWidth = SCOPE_BUTTON_WIDTH,
-            buttonHeight = 30.dp,
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-        )
+            SegmentedButton(
+                items = listOf(
+                    SegmentedButtonItem(Constants.SONG_DISPLAY_MODE_VERSE, stringResource(Res.string.song_chunk_verse)),
+                    SegmentedButtonItem(Constants.SONG_DISPLAY_MODE_LINE, stringResource(Res.string.song_chunk_line)),
+                ),
+                selectedValue = song.chunkFor(element, target),
+                onValueChange = { mode ->
+                    onSettingsChange { s -> s.copy(songSettings = s.songSettings.withChunk(element, target, mode)) }
+                },
+                buttonWidth = SCOPE_BUTTON_WIDTH,
+                buttonHeight = 30.dp,
+                fontSize = AppTheme.typography.captionSmall.fontSize,
+            )
         }
         LabeledControl(stringResource(Res.string.song_language_scope)) {
             SongLanguageScopeButtons(settings, onSettingsChange, target, outputMode, onOutputModeChange)
@@ -171,45 +171,45 @@ private fun SongTitleSlideOptions(
     onOutputModeChange: ((String) -> Unit)? = null,
 ) {
     val song = settings.songSettings
-        FlowRow(
-            modifier = Modifier.fillMaxWidth().padding(bottom = spacing04),
-            itemVerticalAlignment = Alignment.CenterVertically,
-            verticalArrangement = Arrangement.spacedBy(spacing04),
-            horizontalArrangement = Arrangement.spacedBy(spacing16),
-        ) {
+    FlowRow(
+        modifier = Modifier.fillMaxWidth().padding(bottom = spacing04),
+        itemVerticalAlignment = Alignment.CenterVertically,
+        verticalArrangement = Arrangement.spacedBy(spacing04),
+        horizontalArrangement = Arrangement.spacedBy(spacing16),
+    ) {
+        LabeledCheckbox(
+            checked = song.shownOnTitleSlide(element) == true,
+            onCheckedChange = { on ->
+                onSettingsChange { s -> s.copy(songSettings = s.songSettings.withShownOnTitleSlide(element, on)) }
+            },
+            label = stringResource(Res.string.song_show_on_title_slide),
+            modifier = Modifier.testTag("song_show_on_title_slide"),
+        )
+        // The number only: on the title's row ahead of it, or on a row of its own above.
+        if (element == SongStyleElement.TITLE_SLIDE_NUMBER) {
+            val cornered = song.layoutExtras.titleSlideNumber.cornerFor(target.isLowerThird) != Constants.NONE
             LabeledCheckbox(
-                checked = song.shownOnTitleSlide(element) == true,
+                checked = song.titleSlideNumberBeforeTitle,
                 onCheckedChange = { on ->
-                    onSettingsChange { s -> s.copy(songSettings = s.songSettings.withShownOnTitleSlide(element, on)) }
+                    onSettingsChange { s ->
+                        s.copy(songSettings = s.songSettings.copy(titleSlideNumberBeforeTitle = on))
+                    }
                 },
-                label = stringResource(Res.string.song_show_on_title_slide),
-                modifier = Modifier.testTag("song_show_on_title_slide"),
+                // Nothing to lead when the number is not in the flow at all.
+                enabled = song.titleSlideShowSongNumber && !cornered,
+                label = stringResource(Res.string.show_song_number_before_title),
+                modifier = Modifier.testTag("song_titleSlideNumberBeforeTitle"),
             )
-            // The number only: on the title's row ahead of it, or on a row of its own above.
-            if (element == SongStyleElement.TITLE_SLIDE_NUMBER) {
-                val cornered = song.layoutExtras.titleSlideNumber.cornerFor(target.isLowerThird) != Constants.NONE
-                LabeledCheckbox(
-                    checked = song.titleSlideNumberBeforeTitle,
-                    onCheckedChange = { on ->
-                        onSettingsChange { s ->
-                            s.copy(songSettings = s.songSettings.copy(titleSlideNumberBeforeTitle = on))
-                        }
-                    },
-                    // Nothing to lead when the number is not in the flow at all.
-                    enabled = song.titleSlideShowSongNumber && !cornered,
-                    label = stringResource(Res.string.show_song_number_before_title),
-                    modifier = Modifier.testTag("song_titleSlideNumberBeforeTitle"),
-                )
-            }
-            // The title only: the output's language, the same setting the lyric slides read,
-            // decides which of the song's titles the slide opens with -- both, or one of them.
-            // Nothing else on the slide has a translation.
-            if (element == SongStyleElement.TITLE) {
-                LabeledControl(stringResource(Res.string.song_language_scope)) {
-                    SongLanguageScopeButtons(settings, onSettingsChange, target, outputMode, onOutputModeChange)
-                }
+        }
+        // The title only: the output's language, the same setting the lyric slides read,
+        // decides which of the song's titles the slide opens with -- both, or one of them.
+        // Nothing else on the slide has a translation.
+        if (element == SongStyleElement.TITLE) {
+            LabeledControl(stringResource(Res.string.song_language_scope)) {
+                SongLanguageScopeButtons(settings, onSettingsChange, target, outputMode, onOutputModeChange)
             }
         }
+    }
     // Where the title slide's number goes, which is the whole point of separating it from the lyric
     // slides' one: the same corner-and-nudge pair those have, over this slide's own fields.
     if (element == SongStyleElement.TITLE_SLIDE_NUMBER) {
@@ -324,23 +324,23 @@ private fun SongAppearanceRow(
                 if (element == SongStyleElement.NUMBER) Res.string.show_number else Res.string.show_title,
             ),
         ) {
-        SegmentedButton(
-            items = listOf(
-                SegmentedButtonItem(Constants.NONE, stringResource(Res.string.none)),
-                SegmentedButtonItem(Constants.FIRST_PAGE, stringResource(Res.string.first_page)),
-                SegmentedButtonItem(Constants.EVERY_PAGE, stringResource(Res.string.every_page)),
-            ),
-            selectedValue = show,
-            onValueChange = { value ->
-                onSettingsChange { s ->
-                    s.copy(songSettings = s.songSettings.withShow(element, target, value))
-                }
-            },
-            buttonWidth = SCOPE_BUTTON_WIDTH,
-            buttonHeight = 30.dp,
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-            modifier = Modifier.testTag("song_show_${element.name.lowercase()}"),
-        )
+            SegmentedButton(
+                items = listOf(
+                    SegmentedButtonItem(Constants.NONE, stringResource(Res.string.none)),
+                    SegmentedButtonItem(Constants.FIRST_PAGE, stringResource(Res.string.first_page)),
+                    SegmentedButtonItem(Constants.EVERY_PAGE, stringResource(Res.string.every_page)),
+                ),
+                selectedValue = show,
+                onValueChange = { value ->
+                    onSettingsChange { s ->
+                        s.copy(songSettings = s.songSettings.withShow(element, target, value))
+                    }
+                },
+                buttonWidth = SCOPE_BUTTON_WIDTH,
+                buttonHeight = 30.dp,
+                fontSize = AppTheme.typography.captionSmall.fontSize,
+                modifier = Modifier.testTag("song_show_${element.name.lowercase()}"),
+            )
         }
         // The number only. A corner takes it out of the row it shares with the title, so there is
         // no such choice to offer for the title itself.
@@ -473,7 +473,8 @@ private fun SongNumberOffsetControls(
                     onSettingsChange { s ->
                         s.copy(
                             songSettings = s.songSettings.withNumberOffset(
-                                target.isLowerThird, offset.copy(xPercent = value),
+                                target.isLowerThird,
+                                offset.copy(xPercent = value),
                             ),
                         )
                     }
@@ -490,7 +491,8 @@ private fun SongNumberOffsetControls(
                     onSettingsChange { s ->
                         s.copy(
                             songSettings = s.songSettings.withNumberOffset(
-                                target.isLowerThird, offset.copy(yPercent = value),
+                                target.isLowerThird,
+                                offset.copy(yPercent = value),
                             ),
                         )
                     }

@@ -1,10 +1,10 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.settings.AnnouncementsSettings
-import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.core.models.text.TextBackdrop
 import org.churchpresenter.core.models.text.TextOutline
+import org.churchpresenter.settings.AnnouncementsSettings
+import org.churchpresenter.settings.AppSettings
 import kotlin.reflect.full.memberProperties
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -97,14 +97,16 @@ class MainDesktopAnnouncementSettingsTest {
         )
 
         val after = withAnnouncementFrom(
-            AppSettings(announcementsSettings = stale), item,
+            AppSettings(announcementsSettings = stale),
+            item,
         ).announcementsSettings
 
         val survived = AnnouncementsSettings::class.memberProperties
             .filter { it.get(after) == it.get(stale) }
             .map { it.name }
         assertEquals(
-            emptyList(), survived,
+            emptyList(),
+            survived,
             "these settings were not taken from the scheduled announcement: $survived",
         )
     }

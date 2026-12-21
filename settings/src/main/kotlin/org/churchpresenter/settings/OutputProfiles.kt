@@ -60,8 +60,11 @@ fun ProjectionSettings.renameOutputProfile(id: String, name: String): Projection
 fun ProjectionSettings.deleteOutputProfile(id: String): ProjectionSettings =
     // A master with profiles still following it is refused too: they would be left pointing at
     // nothing. They are unlinked or deleted first.
-    if (outputProfileUsageCount(id) > 0 || linkedTo(id).isNotEmpty()) this
-    else copy(outputProfiles = outputProfiles.filterNot { it.id == id })
+    if (outputProfileUsageCount(id) > 0 || linkedTo(id).isNotEmpty()) {
+        this
+    } else {
+        copy(outputProfiles = outputProfiles.filterNot { it.id == id })
+    }
 
 /** A copy of the profile at [id] under [newName] and a fresh id, or `this` unchanged if [id] names none. */
 fun ProjectionSettings.duplicateOutputProfile(id: String, newName: String): ProjectionSettings {

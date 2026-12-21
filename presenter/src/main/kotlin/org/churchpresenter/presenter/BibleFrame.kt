@@ -1,48 +1,48 @@
 package org.churchpresenter.presenter
 
-import org.churchpresenter.core.models.bible.TextSpan
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.blur
-import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.BibleTranslationSettings
-import org.churchpresenter.core.models.bible.SelectedVerse
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.sharedui.utils.Utils.parseHexColor
-import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.ui.text.TextMeasurer
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import org.churchpresenter.core.models.bible.SelectedVerse
+import org.churchpresenter.core.models.bible.TextSpan
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.BibleTranslationSettings
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.presenter.BoxMargins
 import org.churchpresenter.sharedui.presenter.presenterScale
 import org.churchpresenter.sharedui.presenter.textBoxArea
+import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 
 /**
  * The verses on one output once its size is known: the scale, the scaled styles and sizes, and the
@@ -119,33 +119,53 @@ internal class BibleFrame(
         return Shadow(
             color = base.copy(alpha = alpha),
             offset = Offset(BIBLE_SHADOW_OFFSET_PX * scaleFactor * mul, BIBLE_SHADOW_OFFSET_PX * scaleFactor * mul),
-            blurRadius = 12f * scaleFactor * mul
+            blurRadius = 12f * scaleFactor * mul,
         )
     }
-    val primaryBibleTextStyleScaled = if (pShadow)
-        primaryBibleTextStyle.copy(shadow = scaleElementShadow(
-            if (isLowerThird) t0.lowerThirdTextShadowColor else t0.textShadowColor,
-            if (isLowerThird) t0.lowerThirdTextShadowSize else t0.textShadowSize,
-            if (isLowerThird) t0.lowerThirdTextShadowOpacity else t0.textShadowOpacity
-        )) else primaryBibleTextStyle
-    val primaryReferenceTextStyleScaled = if (prShadow)
-        primaryReferenceTextStyle.copy(shadow = scaleElementShadow(
-            if (isLowerThird) t0.lowerThirdReferenceShadowColor else t0.referenceShadowColor,
-            if (isLowerThird) t0.lowerThirdReferenceShadowSize else t0.referenceShadowSize,
-            if (isLowerThird) t0.lowerThirdReferenceShadowOpacity else t0.referenceShadowOpacity
-        )) else primaryReferenceTextStyle
-    val secondaryBibleTextStyleScaled = if (sShadow)
-        secondaryBibleTextStyle.copy(shadow = scaleElementShadow(
-            if (isLowerThird) t1.lowerThirdTextShadowColor else t1.textShadowColor,
-            if (isLowerThird) t1.lowerThirdTextShadowSize else t1.textShadowSize,
-            if (isLowerThird) t1.lowerThirdTextShadowOpacity else t1.textShadowOpacity
-        )) else secondaryBibleTextStyle
-    val secondaryReferenceTextStyleScaled = if (srShadow)
-        secondaryReferenceTextStyle.copy(shadow = scaleElementShadow(
-            if (isLowerThird) t1.lowerThirdReferenceShadowColor else t1.referenceShadowColor,
-            if (isLowerThird) t1.lowerThirdReferenceShadowSize else t1.referenceShadowSize,
-            if (isLowerThird) t1.lowerThirdReferenceShadowOpacity else t1.referenceShadowOpacity
-        )) else secondaryReferenceTextStyle
+    val primaryBibleTextStyleScaled = if (pShadow) {
+        primaryBibleTextStyle.copy(
+            shadow = scaleElementShadow(
+                if (isLowerThird) t0.lowerThirdTextShadowColor else t0.textShadowColor,
+                if (isLowerThird) t0.lowerThirdTextShadowSize else t0.textShadowSize,
+                if (isLowerThird) t0.lowerThirdTextShadowOpacity else t0.textShadowOpacity,
+            ),
+        )
+    } else {
+        primaryBibleTextStyle
+    }
+    val primaryReferenceTextStyleScaled = if (prShadow) {
+        primaryReferenceTextStyle.copy(
+            shadow = scaleElementShadow(
+                if (isLowerThird) t0.lowerThirdReferenceShadowColor else t0.referenceShadowColor,
+                if (isLowerThird) t0.lowerThirdReferenceShadowSize else t0.referenceShadowSize,
+                if (isLowerThird) t0.lowerThirdReferenceShadowOpacity else t0.referenceShadowOpacity,
+            ),
+        )
+    } else {
+        primaryReferenceTextStyle
+    }
+    val secondaryBibleTextStyleScaled = if (sShadow) {
+        secondaryBibleTextStyle.copy(
+            shadow = scaleElementShadow(
+                if (isLowerThird) t1.lowerThirdTextShadowColor else t1.textShadowColor,
+                if (isLowerThird) t1.lowerThirdTextShadowSize else t1.textShadowSize,
+                if (isLowerThird) t1.lowerThirdTextShadowOpacity else t1.textShadowOpacity,
+            ),
+        )
+    } else {
+        secondaryBibleTextStyle
+    }
+    val secondaryReferenceTextStyleScaled = if (srShadow) {
+        secondaryReferenceTextStyle.copy(
+            shadow = scaleElementShadow(
+                if (isLowerThird) t1.lowerThirdReferenceShadowColor else t1.referenceShadowColor,
+                if (isLowerThird) t1.lowerThirdReferenceShadowSize else t1.referenceShadowSize,
+                if (isLowerThird) t1.lowerThirdReferenceShadowOpacity else t1.referenceShadowOpacity,
+            ),
+        )
+    } else {
+        secondaryReferenceTextStyle
+    }
 
     val effectivePrimaryBibleSize =
         if (isLowerThird) t0.lowerThirdTextFontSize else t0.textFontSize
@@ -235,8 +255,8 @@ private fun BoxScope.BibleLowerThirdBand(frame: BibleFrame) {
                             Modifier
                         } else {
                             bgModifier
-                        }
-                    )
+                        },
+                    ),
             ) {
                 if (resolvedBg.type == Constants.BACKGROUND_IMAGE && backgroundImageBitmap != null) {
                     Image(
@@ -250,7 +270,7 @@ private fun BoxScope.BibleLowerThirdBand(frame: BibleFrame) {
                         // The Background tab's preview crops from the center; this is what
                         // makes the two agree.
                         alignment = Alignment.Center,
-                        modifier = Modifier.fillMaxSize().alpha(effectiveOpacity)
+                        modifier = Modifier.fillMaxSize().alpha(effectiveOpacity),
                     )
                 }
                 BandMediaLayers(resolvedBg)
@@ -262,7 +282,7 @@ private fun BoxScope.BibleLowerThirdBand(frame: BibleFrame) {
                     .fillMaxWidth()
                     .fillMaxHeight(lowerThirdFraction)
                     .align(Alignment.BottomCenter)
-                    .background(Color.Black.copy(alpha = resolvedBg.dimPercent / PERCENT))
+                    .background(Color.Black.copy(alpha = resolvedBg.dimPercent / PERCENT)),
             )
         }
         // Gradient overlay
@@ -280,10 +300,10 @@ private fun BoxScope.BibleLowerThirdBand(frame: BibleFrame) {
                             colorStops = arrayOf(
                                 0.0f to gradientTop,
                                 bgConfig.gradientPosition to gradientBottom,
-                                1.0f to gradientBottom
-                            )
-                        )
-                    )
+                                1.0f to gradientBottom,
+                            ),
+                        ),
+                    ),
             )
         }
     }
@@ -299,10 +319,13 @@ private fun BibleFrame.BibleTextArea() {
             // For a lower third, the padding moves inside the band's own box below instead of
             // applying here -- see the comment there for why (SongPresenter carries the same fix).
             .then(
-                if (isLowerThird) Modifier
-                else Modifier.padding(start = leftOffSet, end = rightOffSet, top = topOffSet, bottom = bottomOffSet)
+                if (isLowerThird) {
+                    Modifier
+                } else {
+                    Modifier.padding(start = leftOffSet, end = rightOffSet, top = topOffSet, bottom = bottomOffSet)
+                },
             ),
-        contentAlignment = if (isLowerThird) Alignment.BottomCenter else contentAlignment
+        contentAlignment = if (isLowerThird) Alignment.BottomCenter else contentAlignment,
     ) {
         val innerModifier = if (isLowerThird) {
             // Capped at a quarter of the band's own height/width each -- see SongPresenter's identical

@@ -3,8 +3,8 @@
 package org.churchpresenter.sharedui.utils
 
 import androidx.compose.material3.Text
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
 import org.churchpresenter.theme.ThemeMode
 import kotlin.test.Test

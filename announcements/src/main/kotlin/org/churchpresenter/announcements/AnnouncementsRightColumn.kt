@@ -1,18 +1,5 @@
 package org.churchpresenter.announcements
 
-import org.churchpresenter.sharedui.composables.HexColorField
-
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.model.MenuEntry
-import org.churchpresenter.hosanna.composables.field.Dropdown
-import org.churchpresenter.hosanna.composables.selection.Slider
-import org.churchpresenter.hosanna.composables.model.NumberRange
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -21,14 +8,15 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -36,12 +24,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.wrapContentWidth
-import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -51,10 +37,40 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.TopStart
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.field.PositionPicker
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.model.NumberRange
+import org.churchpresenter.hosanna.composables.model.ScreenPosition
+import org.churchpresenter.hosanna.composables.selection.Slider
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.HexColorField
+import org.churchpresenter.sharedui.composables.NumberSettingsTextField
+import org.churchpresenter.sharedui.composables.OutlinedText
+import org.churchpresenter.sharedui.composables.SlideAcross
+import org.churchpresenter.sharedui.composables.bibleListCard
+import org.churchpresenter.sharedui.composables.rememberTextBackdropPainter
+import org.churchpresenter.sharedui.utils.ANNOUNCEMENT_FADE_MS
+import org.churchpresenter.sharedui.utils.PreviewOutput
+import org.churchpresenter.sharedui.utils.Utils
+import org.churchpresenter.sharedui.utils.announcementSecondsAt
+import org.churchpresenter.sharedui.utils.announcementSecondsMs
+import org.churchpresenter.sharedui.utils.announcementSliderPosition
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.announcement_animation
 import org.churchpresenter.strings.generated.resources.announcement_animation_speed
@@ -62,33 +78,16 @@ import org.churchpresenter.strings.generated.resources.announcement_loop_count
 import org.churchpresenter.strings.generated.resources.announcement_loop_tooltip
 import org.churchpresenter.strings.generated.resources.announcement_show_for
 import org.churchpresenter.strings.generated.resources.announcement_show_for_tooltip
-import org.churchpresenter.strings.generated.resources.preview
 import org.churchpresenter.strings.generated.resources.canvas_text_bg_color
 import org.churchpresenter.strings.generated.resources.position_on_screen
-import org.churchpresenter.sharedui.composables.NumberSettingsTextField
-import org.churchpresenter.sharedui.composables.SlideAcross
-import org.churchpresenter.sharedui.composables.OutlinedText
-import androidx.compose.ui.text.AnnotatedString
-import org.churchpresenter.sharedui.utils.ANNOUNCEMENT_FADE_MS
-import org.churchpresenter.sharedui.utils.announcementSecondsAt
-import org.churchpresenter.sharedui.utils.announcementSecondsMs
-import org.churchpresenter.sharedui.utils.announcementSliderPosition
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.sharedui.composables.rememberTextBackdropPainter
-import org.churchpresenter.sharedui.utils.Utils
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.hosanna.composables.field.PositionPicker
-import org.churchpresenter.hosanna.composables.model.ScreenPosition
-import androidx.compose.ui.unit.DpSize
-import androidx.compose.ui.unit.TextUnit
-import org.churchpresenter.sharedui.utils.PreviewOutput
-import org.churchpresenter.sharedui.composables.bibleListCard
+import org.churchpresenter.strings.generated.resources.preview
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
+import org.jetbrains.compose.resources.stringResource
 
 /*
  * The Announcements tab's right column: the preview of what goes on screen, and where it sits,
@@ -105,7 +104,7 @@ internal fun AnnouncementsTabScope.AnnouncementsRightColumn(viewModel: Announcem
         Column(
             modifier = Modifier.weight(1f).fillMaxWidth().bibleListCard().padding(spacing16),
             verticalArrangement = Arrangement.spacedBy(spacing08),
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             // Announcements can be routed to several differently-shaped outputs at once, so the
             // operator says which; the picker draws nothing until there is more than one.
@@ -116,7 +115,7 @@ internal fun AnnouncementsTabScope.AnnouncementsRightColumn(viewModel: Announcem
         // Shared by the text and the timer, so it lives here rather than in either of theirs.
         Column(
             modifier = Modifier.fillMaxWidth().bibleListCard().padding(spacing16),
-            verticalArrangement = Arrangement.spacedBy(spacing12)
+            verticalArrangement = Arrangement.spacedBy(spacing12),
         ) {
             AnnouncementsPositionCard(viewModel)
             AnnouncementsBackgroundCard(viewModel)
@@ -137,9 +136,11 @@ private fun AnnouncementsTabScope.AnnouncementsPreview(
     // They used to read two different things -- the box took the first non-primary
     // monitor's ratio while the scale divided by that monitor's width -- so on any
     // rig where announcements go somewhere else the preview was wrong twice over.
-    val scaleFactor = if (previewWidthPx > 0)
+    val scaleFactor = if (previewWidthPx > 0) {
         (previewWidthPx / density.density) / previewOutput.size.width.toFloat()
-    else 0.1f
+    } else {
+        0.1f
+    }
     val scaledFontSize = (viewModel.fontSize * scaleFactor).coerceAtLeast(4f).sp
     val scaledPadH = (32 * scaleFactor).coerceAtLeast(1f).dp
     val scaledPadV = (16 * scaleFactor).coerceAtLeast(1f).dp
@@ -156,7 +157,7 @@ private fun AnnouncementsTabScope.AnnouncementsPreview(
     // portrait output fills the height instead of running off the bottom.
     Box(
         modifier = modifier,
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Box(
             modifier = Modifier
@@ -166,12 +167,12 @@ private fun AnnouncementsTabScope.AnnouncementsPreview(
                 .background(AppTheme.colors.projector)
                 .border(
                     BorderStroke(1.dp, AppTheme.colors.outline.copy(alpha = 0.5f)),
-                    AppTheme.shapes.tag
+                    AppTheme.shapes.tag,
                 )
                 .onSizeChanged { size ->
                     previewWidthPx = size.width
                     previewHeightPx = size.height
-                }
+                },
         ) {
             run {
                 val look = AnnouncementPreviewLook(
@@ -224,10 +225,10 @@ private fun AnnouncementsTabScope.DirectionalPreview(
                 .wrapContentHeight()
                 .background(
                     previewTextBackground(viewModel.backgroundColor),
-                    AppTheme.shapes.mark
+                    AppTheme.shapes.mark,
                 )
                 .padding(horizontal = scaledPadH, vertical = scaledPadV),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             // The preview draws the presenter's text at `scaleFactor` of
             // its output size, so the backdrop is drawn at that factor
@@ -275,44 +276,45 @@ private fun AnnouncementsTabScope.StaticPreview(
     val scaleFactor = look.scaleFactor
     val previewTextAlign = look.textAlign
     val previewAlignment = when (viewModel.position) {
-        Constants.TOP_LEFT      -> Alignment.TopStart
-        Constants.TOP_CENTER    -> Alignment.TopCenter
-        Constants.TOP_RIGHT     -> Alignment.TopEnd
-        Constants.CENTER_LEFT   -> Alignment.CenterStart
-        Constants.CENTER        -> Alignment.Center
-        Constants.CENTER_RIGHT  -> Alignment.CenterEnd
-        Constants.BOTTOM_LEFT   -> Alignment.BottomStart
+        Constants.TOP_LEFT -> Alignment.TopStart
+        Constants.TOP_CENTER -> Alignment.TopCenter
+        Constants.TOP_RIGHT -> Alignment.TopEnd
+        Constants.CENTER_LEFT -> Alignment.CenterStart
+        Constants.CENTER -> Alignment.Center
+        Constants.CENTER_RIGHT -> Alignment.CenterEnd
+        Constants.BOTTOM_LEFT -> Alignment.BottomStart
         Constants.BOTTOM_CENTER -> Alignment.BottomCenter
-        Constants.BOTTOM_RIGHT  -> Alignment.BottomEnd
-        else                    -> Alignment.Center
+        Constants.BOTTOM_RIGHT -> Alignment.BottomEnd
+        else -> Alignment.Center
     }
     val previewDuration = ANNOUNCEMENT_FADE_MS
     val previewKey = Triple(previewText, viewModel.animationType, viewModel.position)
     AnimatedContent(
         targetState = previewKey,
         transitionSpec = {
-            if (!isShowingLiveTimerValue && viewModel.animationType == Constants.ANIMATION_FADE)
+            if (!isShowingLiveTimerValue && viewModel.animationType == Constants.ANIMATION_FADE) {
                 fadeIn(tween(previewDuration)) togetherWith
                     fadeOut(tween(previewDuration))
-            else
+            } else {
                 EnterTransition.None togetherWith ExitTransition.None
+            }
         },
         modifier = Modifier.fillMaxSize(),
-        label = "AnnouncementPreview"
+        label = "AnnouncementPreview",
     ) { (text, _, _) ->
         Box(
             modifier = Modifier.fillMaxSize(),
-            contentAlignment = previewAlignment
+            contentAlignment = previewAlignment,
         ) {
             Box(
                 modifier = Modifier
                     .wrapContentHeight()
                     .background(
                         previewTextBackground(viewModel.backgroundColor),
-                        AppTheme.shapes.mark
+                        AppTheme.shapes.mark,
                     )
                     .padding(horizontal = scaledPadH, vertical = scaledPadV),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 val previewBackdrop =
                     rememberTextBackdropPainter(viewModel.backdrop, scaleFactor)
@@ -337,7 +339,7 @@ private fun AnnouncementsTabScope.StaticPreview(
 private fun AnnouncementsTabScope.AnnouncementsPositionCard(viewModel: AnnouncementsViewModel) {
     Column(
         modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(spacing06)
+        verticalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         // Position on screen; the kit's nine spots are in the same order as [positions].
         val index = positions.indexOfFirst { it.first == viewModel.position }.coerceAtLeast(0)
@@ -357,7 +359,7 @@ private fun AnnouncementsTabScope.AnnouncementsPositionCard(viewModel: Announcem
 private fun AnnouncementsTabScope.AnnouncementsBackgroundCard(viewModel: AnnouncementsViewModel) {
     Column(
         modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(spacing08)
+        verticalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         // Background color; at no opacity the text sits on nothing.
         HexColorField(
@@ -378,12 +380,12 @@ private fun AnnouncementsTabScope.AnnouncementsBackgroundCard(viewModel: Announc
 private fun AnnouncementsTabScope.AnnouncementsAnimationCard(viewModel: AnnouncementsViewModel) {
     Column(
         modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(spacing08)
+        verticalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         // Animation and loop count, with the speed slider under them
         Column(
             modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(spacing08)
+            verticalArrangement = Arrangement.spacedBy(spacing08),
         ) {
             // Wraps the loop count under the animation when the card is too narrow
             // for both, rather than squeezing it until its label is cut off.
@@ -391,46 +393,46 @@ private fun AnnouncementsTabScope.AnnouncementsAnimationCard(viewModel: Announce
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(spacing04),
                 verticalArrangement = Arrangement.spacedBy(spacing08),
-                itemVerticalAlignment = Alignment.CenterVertically
+                itemVerticalAlignment = Alignment.CenterVertically,
             ) {
-            Dropdown(
-                entries = animItems.map { MenuEntry.Item(key = it, label = it) },
-                selectedKey = viewModel.selectedAnim,
-                onSelect = { sel ->
-                    val key = when (sel) {
-                        slideFromLeftText       -> Constants.ANIMATION_SLIDE_FROM_LEFT
-                        slideFromRightText      -> Constants.ANIMATION_SLIDE_FROM_RIGHT
-                        slideFromTopText        -> Constants.ANIMATION_SLIDE_FROM_TOP
-                        slideFromBottomText     -> Constants.ANIMATION_SLIDE_FROM_BOTTOM
-                        fadeText                -> Constants.ANIMATION_FADE
-                        else                    -> Constants.ANIMATION_NONE
-                    }
-                    viewModel.animationType = key
+                Dropdown(
+                    entries = animItems.map { MenuEntry.Item(key = it, label = it) },
+                    selectedKey = viewModel.selectedAnim,
+                    onSelect = { sel ->
+                        val key = when (sel) {
+                            slideFromLeftText -> Constants.ANIMATION_SLIDE_FROM_LEFT
+                            slideFromRightText -> Constants.ANIMATION_SLIDE_FROM_RIGHT
+                            slideFromTopText -> Constants.ANIMATION_SLIDE_FROM_TOP
+                            slideFromBottomText -> Constants.ANIMATION_SLIDE_FROM_BOTTOM
+                            fadeText -> Constants.ANIMATION_FADE
+                            else -> Constants.ANIMATION_NONE
+                        }
+                        viewModel.animationType = key
+                        viewModel.saveToSettings(onSettingsChange)
+                    },
+                    modifier = Modifier.width(150.dp),
+                    label = stringResource(Res.string.announcement_animation),
+                )
+                HintedNumberField(
+                    label = stringResource(Res.string.announcement_loop_count),
+                    hint = stringResource(Res.string.announcement_loop_tooltip),
+                    value = viewModel.loopCount,
+                    range = 0..99,
+                    tag = ANNOUNCEMENT_LOOP_COUNT_TAG,
+                ) { v ->
+                    viewModel.loopCount = v
                     viewModel.saveToSettings(onSettingsChange)
-                },
-                modifier = Modifier.width(150.dp),
-                label = stringResource(Res.string.announcement_animation),
-            )
-            HintedNumberField(
-                label = stringResource(Res.string.announcement_loop_count),
-                hint = stringResource(Res.string.announcement_loop_tooltip),
-                value = viewModel.loopCount,
-                range = 0..99,
-                tag = ANNOUNCEMENT_LOOP_COUNT_TAG,
-            ) { v ->
-                viewModel.loopCount = v
-                viewModel.saveToSettings(onSettingsChange)
-            }
-            HintedNumberField(
-                label = stringResource(Res.string.announcement_show_for),
-                hint = stringResource(Res.string.announcement_show_for_tooltip),
-                value = viewModel.showForSeconds,
-                range = 0..ANNOUNCEMENT_MAX_SHOW_FOR_SECONDS,
-                tag = ANNOUNCEMENT_SHOW_FOR_TAG,
-            ) { v ->
-                viewModel.showForSeconds = v
-                viewModel.saveToSettings(onSettingsChange)
-            }
+                }
+                HintedNumberField(
+                    label = stringResource(Res.string.announcement_show_for),
+                    hint = stringResource(Res.string.announcement_show_for_tooltip),
+                    value = viewModel.showForSeconds,
+                    range = 0..ANNOUNCEMENT_MAX_SHOW_FOR_SECONDS,
+                    tag = ANNOUNCEMENT_SHOW_FOR_TAG,
+                ) { v ->
+                    viewModel.showForSeconds = v
+                    viewModel.saveToSettings(onSettingsChange)
+                }
             } // end inner Row (animation, loop count, show for)
             val speedLabel = stringResource(Res.string.announcement_animation_speed)
             SectionLabel(speedLabel)
@@ -449,7 +451,7 @@ private fun AnnouncementsTabScope.AnnouncementsAnimationCard(viewModel: Announce
                 contentDescription = speedLabel,
                 range = ANNOUNCEMENT_SPEED_RANGE,
                 valueText = "${"%.1f".format(seconds / ANNOUNCEMENT_MILLIS_PER_SECOND_F)}s",
-                modifier = Modifier.fillMaxWidth().testTag(ANNOUNCEMENT_SPEED_TAG)
+                modifier = Modifier.fillMaxWidth().testTag(ANNOUNCEMENT_SPEED_TAG),
             )
         }
     }

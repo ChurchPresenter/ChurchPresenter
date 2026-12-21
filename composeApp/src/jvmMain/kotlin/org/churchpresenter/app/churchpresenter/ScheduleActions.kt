@@ -1,12 +1,12 @@
 package org.churchpresenter.app.churchpresenter
 
 import org.churchpresenter.core.models.schedule.PictureSoundtrack
-import java.nio.file.Path
-import java.io.File
-import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.core.models.schedule.RowTiming
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.schedule.ScheduleTabActions
+import org.churchpresenter.showcontrol.Action
+import java.io.File
+import java.nio.file.Path
 
 // A suspend lambda is a new object each time it is written, so the defaults are shared: two
 // instances built alike must stay equal.
@@ -30,7 +30,12 @@ data class ScheduleActions(
     // Remote-API add helpers (populated from ScheduleTabActions)
     val addSong: (songNumber: Int, title: String, songbook: String, songId: String) -> Unit = { _, _, _, _ -> },
     val addBibleVerse: (
-        bookName: String, chapter: Int, verseNumber: Int, verseText: String, verseRange: String, bookId: Int,
+        bookName: String,
+        chapter: Int,
+        verseNumber: Int,
+        verseText: String,
+        verseRange: String,
+        bookId: Int,
     ) -> Unit = { _, _, _, _, _, _ -> },
     val addPicture: (folderPath: String, folderName: String, imageCount: Int, soundtrack: PictureSoundtrack?) -> Unit =
         { _, _, _, _ -> },

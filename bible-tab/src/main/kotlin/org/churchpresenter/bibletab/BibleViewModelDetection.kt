@@ -1,9 +1,9 @@
 package org.churchpresenter.bibletab
 
-import org.churchpresenter.sharedui.utils.UsageEvent
 import kotlinx.coroutines.flow.first
 import org.churchpresenter.bible.Bible
 import org.churchpresenter.sharedui.utils.TrainingDataLogger
+import org.churchpresenter.sharedui.utils.UsageEvent
 
 /**
  * Speech-driven detection: engine events in, detected references out, and the training-log
@@ -46,7 +46,7 @@ fun BibleViewModel.onEngineScripture(scripture: EngineScripture) {
             tracks = trackSet,
             verseText = placed.verseText ?: verseText.ifBlank { null },
             detectedVersion = detectedVersion,
-        )
+        ),
     )
     if (added) usage.record(UsageEvent.BIBLE_REFERENCE_DETECTED)
     if (added && _autoFollowEnabled.value) {

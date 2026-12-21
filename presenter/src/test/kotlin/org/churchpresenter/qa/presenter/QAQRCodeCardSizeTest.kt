@@ -3,8 +3,8 @@ package org.churchpresenter.qa.presenter
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -58,8 +58,14 @@ class QAQRCodeCardSizeTest {
     fun `the card scales with the output, keeping its proportions`() {
         var small = DpRect(0.dp, 0.dp, 0.dp, 0.dp)
         var large = small
-        runComposeUiTest { card(480.dp, 270.dp); small = code() }
-        runComposeUiTest { card(960.dp, 540.dp); large = code() }
+        runComposeUiTest {
+            card(480.dp, 270.dp)
+            small = code()
+        }
+        runComposeUiTest {
+            card(960.dp, 540.dp)
+            large = code()
+        }
 
         assertTrue(
             abs(large.width.value - 2 * small.width.value) <= 2f,

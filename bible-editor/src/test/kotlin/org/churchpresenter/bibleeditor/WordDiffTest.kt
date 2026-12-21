@@ -16,8 +16,15 @@ class WordDiffTest {
 
     @Test
     fun `a changed word is shown struck out and replaced`() {
-        assertEquals("his face did [-shnie][+shine] as the sun", render(wordDiff("his face did shnie as the sun",
-            "his face did shine as the sun")))
+        assertEquals(
+            "his face did [-shnie][+shine] as the sun",
+            render(
+                wordDiff(
+                    "his face did shnie as the sun",
+                    "his face did shine as the sun",
+                ),
+            ),
+        )
     }
 
     @Test

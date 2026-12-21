@@ -1,15 +1,14 @@
 package org.churchpresenter.sharedui.utils
 
-import org.churchpresenter.songchords.ChordTransposer
-
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.songchords.ChordTransposer
 
 /**
  * The floor the two searches in this file settle on, in settings units at the 1920×1080 reference
@@ -57,7 +56,7 @@ fun calculateAutoFitFontSize(
                 text = line,
                 style = style,
                 constraints = widthConstraints,
-                density = referenceDensity
+                density = referenceDensity,
             ).size.height
         }
         if (totalHeight <= availableHeight) low = mid else high = mid

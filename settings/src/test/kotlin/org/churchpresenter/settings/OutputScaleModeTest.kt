@@ -23,7 +23,7 @@ class OutputScaleModeTest {
     fun `each mode survives a round-trip for pictures and for media, under its own name`() {
         for (mode in OutputScaleMode.entries) {
             val encoded = json.encodeToString(
-                AppSettings(pictureSettings = PictureSettings(scaleMode = mode), mediaScaleMode = mode)
+                AppSettings(pictureSettings = PictureSettings(scaleMode = mode), mediaScaleMode = mode),
             )
             val decoded = json.decodeFromString<AppSettings>(encoded)
 

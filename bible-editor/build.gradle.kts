@@ -8,15 +8,15 @@ plugins {
 
 dependencies {
     // The loaded translation the editor reads, and the .spb format it never rewrites.
-    implementation(projects.bible)
+    implementation(project(":bible"))
     // The change model and the history file, shared with the Bible tab that applies them.
-    implementation(projects.bibleEdits)
-    implementation(projects.theme)
-    implementation(projects.strings)
-    implementation(projects.icons)
-    implementation(projects.composables)
-    implementation(projects.sharedUi)
-    implementation(projects.diagnostics)
+    implementation(project(":bible-edits"))
+    implementation(project(":theme"))
+    implementation(project(":strings"))
+    implementation(project(":icons"))
+    implementation(project(":composables"))
+    implementation(project(":shared-ui"))
+    implementation(project(":diagnostics"))
 
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.serialization.json)
@@ -27,8 +27,8 @@ dependencies {
     implementation(libs.compose.material.icons.extended)
 
     testImplementation(kotlin("test"))
-    testImplementation(testFixtures(projects.bible))
-    testImplementation(testFixtures(projects.sharedUi))
+    testImplementation(testFixtures(project(":bible")))
+    testImplementation(testFixtures(project(":shared-ui")))
     testImplementation(libs.compose.uiTestJunit4)
     testImplementation(libs.compose.uiTest)
     testImplementation(libs.kotlinx.coroutines.test)

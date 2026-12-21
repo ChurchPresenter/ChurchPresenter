@@ -2,7 +2,6 @@ package org.churchpresenter.liveoutput
 
 import androidx.compose.runtime.mutableStateOf
 import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.settings.MergeTile
 import org.churchpresenter.settings.OutputMerge
 import org.churchpresenter.settings.OutputProfile
@@ -10,6 +9,7 @@ import org.churchpresenter.settings.ProjectionSettings
 import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.TileCorrection
 import org.churchpresenter.settings.WallFeature
+import org.churchpresenter.sharedui.models.Presenting
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -58,7 +58,10 @@ class WallFrameDelayTest {
     @Test
     fun `the delay is read again only every so often`() {
         var asks = 0
-        val d = line { asks++; 0 }
+        val d = line {
+            asks++
+            0
+        }
         repeat(5) { d.push(it) }
         assertEquals(1, asks)
         clock = WallFrameDelay.ASK_EVERY_MS

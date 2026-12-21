@@ -1,12 +1,5 @@
 package org.churchpresenter.web.tabs
 
-import org.churchpresenter.strings.generated.resources.remove
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.sharedui.guide.guideTarget
-import org.churchpresenter.sharedui.guide.GuideTargets
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -20,7 +13,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Tv
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -32,49 +26,55 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.IconToggleButton
+import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.hosanna.composables.chip.InputChip
+import org.churchpresenter.hosanna.composables.chip.Tag
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ChipColor
+import org.churchpresenter.hosanna.composables.model.ChipSize
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_cast
 import org.churchpresenter.icons.generated.resources.ic_close
+import org.churchpresenter.icons.generated.resources.ic_playlist_add
+import org.churchpresenter.icons.generated.resources.ic_star
+import org.churchpresenter.icons.generated.resources.ic_star_filled
 import org.churchpresenter.icons.generated.resources.ic_web
+import org.churchpresenter.settings.ProjectionSettings
+import org.churchpresenter.settings.profileFor
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.searchBarCard
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
+import org.churchpresenter.sharedui.models.ShortcutAction
+import org.churchpresenter.sharedui.utils.LocalShortcuts
+import org.churchpresenter.sharedui.utils.label
+import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.interactive_mode
 import org.churchpresenter.strings.generated.resources.mirror_mode
+import org.churchpresenter.strings.generated.resources.remove
+import org.churchpresenter.strings.generated.resources.tooltip_add_to_schedule
 import org.churchpresenter.strings.generated.resources.web_bookmark_add
 import org.churchpresenter.strings.generated.resources.web_bookmark_remove
-import org.churchpresenter.strings.generated.resources.tooltip_add_to_schedule
 import org.churchpresenter.strings.generated.resources.web_clear_typed_text
 import org.churchpresenter.strings.generated.resources.web_clear_url
-import androidx.compose.material.icons.Icons
-import org.churchpresenter.icons.generated.resources.ic_cast
-import org.churchpresenter.strings.generated.resources.web_go_live
 import org.churchpresenter.strings.generated.resources.web_focus_first_input
+import org.churchpresenter.strings.generated.resources.web_go_live
 import org.churchpresenter.strings.generated.resources.web_live_badge
 import org.churchpresenter.strings.generated.resources.web_type_to_page_placeholder
 import org.churchpresenter.strings.generated.resources.web_url_hint
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.settings.profileFor
-import org.churchpresenter.settings.ProjectionSettings
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.composables.searchBarCard
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
-import org.churchpresenter.hosanna.composables.chip.FilterChip
-import org.churchpresenter.hosanna.composables.chip.InputChip
-import org.churchpresenter.hosanna.composables.chip.Tag
-import org.churchpresenter.hosanna.composables.model.ChipColor
-import org.churchpresenter.hosanna.composables.model.ChipSize
-import androidx.compose.material.icons.filled.Tv
-import org.churchpresenter.hosanna.composables.button.IconToggleButton
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.icons.generated.resources.ic_playlist_add
-import org.churchpresenter.icons.generated.resources.ic_star
-import org.churchpresenter.icons.generated.resources.ic_star_filled
-import org.churchpresenter.sharedui.models.ShortcutAction
-import org.churchpresenter.sharedui.utils.LocalShortcuts
-import org.churchpresenter.sharedui.utils.label
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /** The top card: the toolbar, the bookmarks, and while live, the live bar and typing to the page. */
 @Composable
@@ -94,9 +94,9 @@ internal fun WebTabScope.WebToolbarCard() {
         if (isLive) {
             WebLiveBadgeRow()
 
-                // ── "Type to page" input for the live mirror ──
-                // Only useful in mirror mode — interactive mode already accepts native typing.
-                if (!useInteractivePreview) {
+            // ── "Type to page" input for the live mirror ──
+            // Only useful in mirror mode — interactive mode already accepts native typing.
+            if (!useInteractivePreview) {
                 WebTypeToPage()
             }
         }
@@ -108,7 +108,7 @@ internal fun WebTabScope.WebToolbarCard() {
 private fun WebTabScope.WebToolbar() {
     // ── Toolbar: nav + URL + actions (1 or 2 rows based on width) ──
     // Approximate width consumed by nav buttons + zoom + desktop toggle + action buttons
-    val navButtonsWidth = 440.dp   // 4 icon buttons + zoom controls + desktop toggle
+    val navButtonsWidth = 440.dp // 4 icon buttons + zoom controls + desktop toggle
     val actionButtonsWidth = 320.dp // bookmark + Add to Schedule + Go Live
     val minUrlWidth = 200.dp
 
@@ -126,7 +126,7 @@ private fun WebTabScope.WebToolbar() {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(spacing06),
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 NavButtons()
                 urlBar()
@@ -138,7 +138,7 @@ private fun WebTabScope.WebToolbar() {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(spacing06),
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     NavButtons()
                     Spacer(Modifier.weight(1f))
@@ -147,7 +147,7 @@ private fun WebTabScope.WebToolbar() {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(spacing04),
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     urlBar()
                 }
@@ -238,7 +238,7 @@ private fun WebTabScope.WebBookmarksBar() {
             )
             .padding(horizontal = spacing04, vertical = spacing02),
         horizontalArrangement = Arrangement.spacedBy(spacing04),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         bookmarks.forEach { bookmark ->
             InputChip(
@@ -272,7 +272,7 @@ private fun WebTabScope.WebLiveBadgeRow() {
             style = AppTheme.typography.captionSmall,
             color = AppTheme.colors.onSurfaceVariant,
             maxLines = 1,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         )
         // Toggle between screenshot mirror and interactive preview
         FilterChip(
@@ -290,7 +290,7 @@ private fun WebTabScope.WebLiveBadgeRow() {
 private fun WebTabScope.WebTypeToPage() {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing06)
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         TextField(
             value = typeBuffer,

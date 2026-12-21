@@ -67,7 +67,7 @@ object PlanningCenterClient {
     data class TokenSet(
         val accessToken: String,
         val refreshToken: String,
-        val expiresAtEpochMs: Long
+        val expiresAtEpochMs: Long,
     )
 
     data class ConnectedPerson(val displayName: String)
@@ -123,7 +123,7 @@ object PlanningCenterClient {
     internal data class TokenResponse(
         @SerialName("access_token") val accessToken: String = "",
         @SerialName("refresh_token") val refreshToken: String = "",
-        @SerialName("expires_in") val expiresIn: Long = 0L
+        @SerialName("expires_in") val expiresIn: Long = 0L,
     )
 
     suspend fun exchangeCodeForToken(
@@ -156,7 +156,7 @@ object PlanningCenterClient {
             clientSecret = clientSecret,
             formParams = mapOf(
                 "grant_type" to "refresh_token",
-                "refresh_token" to refreshToken
+                "refresh_token" to refreshToken,
             ),
             http = http,
         )
@@ -188,7 +188,7 @@ object PlanningCenterClient {
             if (response.status.value !in 200..299) {
                 CrashReporter.reportWarning(
                     "Planning Center token request returned HTTP ${response.status.value}",
-                    tags = mapOf("subsystem" to "planning_center")
+                    tags = mapOf("subsystem" to "planning_center"),
                 )
                 return@withContext TokenOutcome.Failure
             }
@@ -198,8 +198,8 @@ object PlanningCenterClient {
                 TokenSet(
                     accessToken = parsed.accessToken,
                     refreshToken = parsed.refreshToken,
-                    expiresAtEpochMs = System.currentTimeMillis() + parsed.expiresIn * 1000
-                )
+                    expiresAtEpochMs = System.currentTimeMillis() + parsed.expiresIn * 1000,
+                ),
             )
         } catch (e: IOException) {
             reported("Planning Center token request failed", e, TokenOutcome.NetworkError)
@@ -216,7 +216,7 @@ object PlanningCenterClient {
     internal data class PersonAttributes(
         val name: String? = null,
         @SerialName("first_name") val firstName: String? = null,
-        @SerialName("last_name") val lastName: String? = null
+        @SerialName("last_name") val lastName: String? = null,
     )
 
     @Serializable
@@ -239,7 +239,7 @@ object PlanningCenterClient {
             if (response.status.value !in 200..299) {
                 CrashReporter.reportWarning(
                     "Planning Center /people/v2/me returned HTTP ${response.status.value}",
-                    tags = mapOf("subsystem" to "planning_center")
+                    tags = mapOf("subsystem" to "planning_center"),
                 )
                 return@withContext PersonOutcome.Failure
             }
@@ -283,7 +283,7 @@ object PlanningCenterClient {
         val arrangementId: String? = null,
         val songTitle: String? = null,
         val songAuthor: String? = null,
-        val songCcliNumber: String? = null
+        val songCcliNumber: String? = null,
     )
 
     data class ArrangementDetail(val chordChart: String, val lyrics: String)
@@ -331,7 +331,7 @@ object PlanningCenterClient {
             if (response.status.value !in 200..299) {
                 CrashReporter.reportWarning(
                     "Planning Center service_types returned HTTP ${response.status.value}",
-                    tags = mapOf("subsystem" to "planning_center")
+                    tags = mapOf("subsystem" to "planning_center"),
                 )
                 return@withContext ServiceTypesOutcome.Failure
             }
@@ -340,7 +340,7 @@ object PlanningCenterClient {
                 val obj = el.jsonObject
                 ServiceType(
                     id = obj["id"]?.jsonPrimitive?.contentOrNull ?: "",
-                    name = obj["attributes"]?.jsonObject?.get("name")?.jsonPrimitive?.contentOrNull ?: ""
+                    name = obj["attributes"]?.jsonObject?.get("name")?.jsonPrimitive?.contentOrNull ?: "",
                 )
             }
             ServiceTypesOutcome.Success(serviceTypes)
@@ -373,7 +373,7 @@ object PlanningCenterClient {
             if (response.status.value !in 200..299) {
                 CrashReporter.reportWarning(
                     "Planning Center plans returned HTTP ${response.status.value}",
-                    tags = mapOf("subsystem" to "planning_center")
+                    tags = mapOf("subsystem" to "planning_center"),
                 )
                 return@withContext PlansOutcome.Failure
             }
@@ -387,7 +387,7 @@ object PlanningCenterClient {
                 Plan(
                     id = obj["id"]?.jsonPrimitive?.contentOrNull ?: "",
                     title = title,
-                    dates = attrs?.get("dates")?.jsonPrimitive?.contentOrNull ?: ""
+                    dates = attrs?.get("dates")?.jsonPrimitive?.contentOrNull ?: "",
                 )
             }
             PlansOutcome.Success(plans)
@@ -421,7 +421,7 @@ object PlanningCenterClient {
                 if (response.status.value !in 200..299) {
                     CrashReporter.reportWarning(
                         "Planning Center plan items returned HTTP ${response.status.value}",
-                        tags = mapOf("subsystem" to "planning_center")
+                        tags = mapOf("subsystem" to "planning_center"),
                     )
                     return@withContext PlanItemsOutcome.Failure
                 }
@@ -457,7 +457,7 @@ object PlanningCenterClient {
                         arrangementId = arrangementRef?.get("id")?.jsonPrimitive?.contentOrNull,
                         songTitle = songAttrs?.get("title")?.jsonPrimitive?.contentOrNull,
                         songAuthor = songAttrs?.get("author")?.jsonPrimitive?.contentOrNull,
-                        songCcliNumber = songAttrs?.get("ccli_number")?.jsonPrimitive?.contentOrNull
+                        songCcliNumber = songAttrs?.get("ccli_number")?.jsonPrimitive?.contentOrNull,
                     )
                 }.sortedBy { it.sequence }
 
@@ -490,7 +490,7 @@ object PlanningCenterClient {
                 if (response.status.value !in 200..299) {
                     CrashReporter.reportWarning(
                         "Planning Center arrangement returned HTTP ${response.status.value}",
-                        tags = mapOf("subsystem" to "planning_center")
+                        tags = mapOf("subsystem" to "planning_center"),
                     )
                     return@withContext ArrangementOutcome.Failure
                 }
@@ -504,8 +504,8 @@ object PlanningCenterClient {
                     ArrangementDetail(
                         chordChart = chordChart,
                         lyrics = pcoLyrics?.takeIf { it.isNotBlank() }
-                            ?: PlanningCenterLyricsFormatter.stripChords(chordChart)
-                    )
+                            ?: PlanningCenterLyricsFormatter.stripChords(chordChart),
+                    ),
                 )
             } catch (e: IOException) {
                 reported("Planning Center arrangement request failed", e, ArrangementOutcome.NetworkError)
@@ -559,7 +559,7 @@ object PlanningCenterClient {
     ): AttachmentsOutcome = withContext(Dispatchers.IO) {
         try {
             val response = http.get(
-                "$SERVICES_BASE_URL/service_types/$serviceTypeId/plans/$planId/items/$itemId/attachments"
+                "$SERVICES_BASE_URL/service_types/$serviceTypeId/plans/$planId/items/$itemId/attachments",
             ) {
                 header("Authorization", "Bearer $accessToken")
                 parameter("per_page", 50)
@@ -570,7 +570,7 @@ object PlanningCenterClient {
             if (response.status.value !in 200..299) {
                 CrashReporter.reportWarning(
                     "Planning Center item attachments returned HTTP ${response.status.value}",
-                    tags = mapOf("subsystem" to "planning_center")
+                    tags = mapOf("subsystem" to "planning_center"),
                 )
                 return@withContext AttachmentsOutcome.Failure
             }
@@ -619,7 +619,7 @@ object PlanningCenterClient {
                 if (response.status.value !in 200..299) {
                     CrashReporter.reportWarning(
                         "Planning Center attachment open returned HTTP ${response.status.value}",
-                        tags = mapOf("subsystem" to "planning_center")
+                        tags = mapOf("subsystem" to "planning_center"),
                     )
                     return@withContext AttachmentUrlOutcome.Failure
                 }
@@ -653,7 +653,7 @@ object PlanningCenterClient {
      */
     private fun downloadFailed(url: String, e: Throwable): FileDownloadOutcome {
         System.err.println(
-            "planning-center: download of $url failed — ${e.javaClass.simpleName}: ${e.message}"
+            "planning-center: download of $url failed — ${e.javaClass.simpleName}: ${e.message}",
         )
         return reported("Planning Center attachment download failed", e, FileDownloadOutcome.NetworkError)
     }
@@ -672,7 +672,7 @@ object PlanningCenterClient {
             if (response.status.value !in 200..299) {
                 CrashReporter.reportWarning(
                     "Planning Center attachment download returned HTTP ${response.status.value}",
-                    tags = mapOf("subsystem" to "planning_center")
+                    tags = mapOf("subsystem" to "planning_center"),
                 )
                 return@withContext FileDownloadOutcome.Failure
             }

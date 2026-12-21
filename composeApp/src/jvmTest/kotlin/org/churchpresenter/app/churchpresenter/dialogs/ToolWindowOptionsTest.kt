@@ -16,7 +16,6 @@ import org.churchpresenter.app.churchpresenter.TestSingletons
 import org.churchpresenter.converter.ui.ConverterTab
 import org.churchpresenter.converter.ui.SongSources
 import org.churchpresenter.dialogs.ToolWindowFrame
-import org.churchpresenter.lottiegen.ui.Strings as LottieStrings
 import org.churchpresenter.sharedui.utils.UsageEvent
 import org.churchpresenter.sharedui.utils.UsageEvents
 import org.churchpresenter.theme.ThemeMode
@@ -27,6 +26,7 @@ import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
+import org.churchpresenter.lottiegen.ui.Strings as LottieStrings
 
 class ToolWindowOptionsTest {
 

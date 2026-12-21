@@ -1,16 +1,19 @@
 package org.churchpresenter.signage.tab
 
-import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
-import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.signage.core.Features
 import org.churchpresenter.signage.core.PlayerMessage
 import org.churchpresenter.signage.core.UpdateState
@@ -26,12 +29,9 @@ import org.churchpresenter.strings.generated.resources.signage_update_system_cou
 import org.churchpresenter.strings.generated.resources.signage_update_to
 import org.churchpresenter.strings.generated.resources.signage_updating
 import org.churchpresenter.strings.generated.resources.signage_updating_system
+import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.theme.AppTheme
 
 /**
  * How an update of this screen is going, or why the last one failed or was rolled back; nothing when

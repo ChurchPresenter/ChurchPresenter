@@ -1,7 +1,5 @@
 package org.churchpresenter.sharedui.composables
 
-import org.churchpresenter.hosanna.composables.interaction.menuItemClick
-import org.churchpresenter.hosanna.composables.field.Menu
 import androidx.compose.foundation.background
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -16,9 +14,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
@@ -33,16 +28,21 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.field.Menu
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.menuItemClick
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.sharedui.utils.LocalShortcuts
 import org.churchpresenter.sharedui.utils.label
-import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.DefaultAppShapes
 
 private val ContextMenuWidth = 264.dp
 private val ContextMenuMaxHeight = 640.dp
@@ -72,13 +72,15 @@ fun ContextMenu(
     offset: DpOffset = DpOffset.Zero,
     header: (@Composable () -> Unit)? = null,
     width: Dp = ContextMenuWidth,
+    /** Where the menu starts to scroll; the window still bounds it where that is shorter. */
+    maxHeight: Dp = ContextMenuMaxHeight,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Menu(
         expanded = expanded,
         onDismiss = onDismissRequest,
         width = width,
-        maxHeight = ContextMenuMaxHeight,
+        maxHeight = maxHeight,
         offset = offset,
     ) {
         if (header != null) {
@@ -121,8 +123,7 @@ fun ContextMenuHeader(badge: String, title: String, subtitle: String, accent: Co
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 title,
-                style = AppTheme.typography.body,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.bodyBold,
                 color = AppTheme.colors.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -154,8 +155,11 @@ fun ContextMenuItem(
     val hovered by interaction.collectIsHoveredAsState()
     val scheme = AppTheme.colors
     val iconColor = if (danger) scheme.error else accent
-    val hoverColor = if (danger) scheme.error.copy(alpha = DANGER_HOVER_ALPHA)
-    else scheme.onSurface.copy(alpha = ITEM_HOVER_ALPHA)
+    val hoverColor = if (danger) {
+        scheme.error.copy(alpha = DANGER_HOVER_ALPHA)
+    } else {
+        scheme.onSurface.copy(alpha = ITEM_HOVER_ALPHA)
+    }
     Row(
         modifier = Modifier
             .fillMaxWidth()

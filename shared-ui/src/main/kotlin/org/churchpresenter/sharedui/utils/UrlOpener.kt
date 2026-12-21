@@ -75,7 +75,10 @@ object UrlOpener {
         },
         browse: (URI) -> Unit = { Desktop.getDesktop().browse(it) },
         exec: (List<String>) -> Boolean = { command ->
-            runCatching { ProcessBuilder(command).start(); true }.getOrDefault(false)
+            runCatching {
+                ProcessBuilder(command).start()
+                true
+            }.getOrDefault(false)
         },
     ): Boolean {
         if (url.isBlank()) return false

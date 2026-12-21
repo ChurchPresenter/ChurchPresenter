@@ -165,11 +165,19 @@ class WickPackTest {
     @Test
     fun `a step can ring any control the app tags, and nothing else`() {
         val known = listOf(
-            "tab.SONGS", "settings.PROJECTION", "settingsRow.preview_mode", "shortcuts.TAKE",
-            "songEditor.ccli", "announcements.goLive",
+            "tab.SONGS",
+            "settings.PROJECTION",
+            "settingsRow.preview_mode",
+            "shortcuts.TAKE",
+            "songEditor.ccli",
+            "announcements.goLive",
         )
         val unknown = listOf(
-            "tab.GONE", "settings.GONE", "settingsRow.not_a_string_key", "shortcuts.GONE", "option.a.b",
+            "tab.GONE",
+            "settings.GONE",
+            "settingsRow.not_a_string_key",
+            "shortcuts.GONE",
+            "option.a.b",
         )
         val loaded = load(pack(tours = (known + unknown).mapIndexed { i, id -> tour("t$i", step(id)) }))
         assertEquals(known.indices.map { "t$it" }.toSet(), loaded.tours.keys)

@@ -6,11 +6,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -21,24 +16,29 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.sharedui.utils.OwnedDialogWindow
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.calendar_enroll_qr_body
-import org.churchpresenter.strings.generated.resources.calendar_enroll_invite_failed
-import org.churchpresenter.strings.generated.resources.calendar_enroll_qr_title
-import org.churchpresenter.strings.generated.resources.close
 import kotlinx.coroutines.delay
-import org.churchpresenter.sharedui.utils.LocalMainWindowState
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.server.CalendarEnrollment
 import org.churchpresenter.server.CalendarInvite
 import org.churchpresenter.server.CalendarSyncStatus
 import org.churchpresenter.sharedui.utils.AppWindowRoot
-import org.churchpresenter.theme.ThemeMode
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.sharedui.utils.LocalMainWindowState
+import org.churchpresenter.sharedui.utils.OwnedDialogWindow
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.calendar_enroll_invite_failed
+import org.churchpresenter.strings.generated.resources.calendar_enroll_qr_body
+import org.churchpresenter.strings.generated.resources.calendar_enroll_qr_title
+import org.churchpresenter.strings.generated.resources.close
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.ThemeMode
+import org.jetbrains.compose.resources.stringResource
 
 /** The QR a phone scans to enroll -- or, when the relay could not be asked, what went wrong. */
 @Composable

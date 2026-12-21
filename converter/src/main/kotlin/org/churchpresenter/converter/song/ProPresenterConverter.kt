@@ -152,7 +152,7 @@ object ProPresenterConverter {
 
         val ccli = document.message(PRESENTATION_CCLI)
         val title = ccli?.string(CCLI_SONG_TITLE)?.trim().orElse(
-            document.string(PRESENTATION_NAME)?.trim().orElse(file.nameWithoutExtension)
+            document.string(PRESENTATION_NAME)?.trim().orElse(file.nameWithoutExtension),
         )
         val author = listOfNotNull(ccli?.string(CCLI_AUTHOR), ccli?.string(CCLI_ARTIST_CREDITS))
             .map { it.trim() }.firstOrNull { it.isNotEmpty() } ?: ""

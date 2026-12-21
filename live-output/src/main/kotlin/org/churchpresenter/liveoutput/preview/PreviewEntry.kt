@@ -1,31 +1,31 @@
 package org.churchpresenter.liveoutput.preview
 
-import androidx.compose.runtime.getValue
-import org.churchpresenter.canvas.liveMerges
-import org.churchpresenter.presenter.sizedAs
-import org.churchpresenter.strings.generated.resources.preview_merged_label
-import org.churchpresenter.strings.generated.resources.preview_bus_label
 import androidx.compose.foundation.layout.aspectRatio
-import org.churchpresenter.settings.drivesNothing
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import org.churchpresenter.canvas.liveMerges
+import org.churchpresenter.liveoutput.PresenterManager
+import org.churchpresenter.presenter.sizedAs
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.ProjectionSettings
+import org.churchpresenter.settings.ScreenAssignment
+import org.churchpresenter.settings.drivesNothing
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.mode
+import org.churchpresenter.sharedui.utils.OutputKind
+import org.churchpresenter.sharedui.utils.outputSizeOf
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.browser_source_output_label
 import org.churchpresenter.strings.generated.resources.ndi_output_numbered
 import org.churchpresenter.strings.generated.resources.omt_output_numbered
+import org.churchpresenter.strings.generated.resources.preview_bus_label
+import org.churchpresenter.strings.generated.resources.preview_merged_label
 import org.churchpresenter.strings.generated.resources.screen_number
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.ScreenAssignment
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.sharedui.utils.OutputKind
-import org.churchpresenter.settings.ProjectionSettings
-import org.churchpresenter.sharedui.utils.outputSizeOf
-import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.stt.STTManager
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.composables.mode
 
 // Which previews the panel draws, one per output, and what each is drawn with.
 
@@ -67,7 +67,7 @@ internal fun previewEntries(
 
             // Skip displays the user set to "None" — but never skip dev-fallback slots (i >=
             // realWindowCount): those are auto-resolved to None only because no hardware exists,
-            // yet main.kt still opens a window for them, so they must appear in the preview too.
+            // yet Main.kt still opens a window for them, so they must appear in the preview too.
             val isDevFallbackSlot = devWindowedFallback && i >= realWindowCount
             // A row on a monitor marked "Don't use" opens no window either, so it is skipped the same way.
             if (!isDevFallbackSlot && proj.drivesNothing(screenAssignment)) continue
@@ -92,7 +92,7 @@ internal fun previewEntries(
 
         // NDI outputs — virtual in exactly the same way as the Browser Source ones above, so they
         // get their own loop over ProjectionSettings.ndiOutputs and their own lock index space.
-        // A disabled output is skipped: main.kt renders nothing for it, so a preview would show a
+        // A disabled output is skipped: Main.kt renders nothing for it, so a preview would show a
         // picture the network is not actually receiving.
         proj.ndiOutputs.forEachIndexed { i, output ->
             if (!output.ndiEnabled) return@forEachIndexed

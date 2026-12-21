@@ -2,7 +2,6 @@
 
 package org.churchpresenter.profiles
 
-import org.churchpresenter.settings.withLook
 import androidx.compose.ui.test.SkikoComposeUiTest
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasTextExactly
@@ -11,6 +10,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.settings.withLook
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

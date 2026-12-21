@@ -1,15 +1,15 @@
 package org.churchpresenter.liveoutput
 
-import org.churchpresenter.presenter.LocalBandOutgoing
-import org.churchpresenter.presenter.LocalBandSongLineIndex
-import org.churchpresenter.presenter.LocalLottieBandClock
-import org.churchpresenter.presenter.LocalTitleSlideClock
-import org.churchpresenter.presenter.LowerThirdLayout
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import io.github.alexzhirkevich.compottie.LottieComposition
 import org.churchpresenter.media.viewmodel.MediaViewModel
+import org.churchpresenter.presenter.LocalBandOutgoing
+import org.churchpresenter.presenter.LocalBandSongLineIndex
+import org.churchpresenter.presenter.LocalLottieBandClock
+import org.churchpresenter.presenter.LocalTitleSlideClock
+import org.churchpresenter.presenter.LowerThirdLayout
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.sharedui.models.Presenting
@@ -58,24 +58,24 @@ fun PresenterModeContent(
         LocalBandSongLineIndex provides bandSongLineIndex,
         LocalBandOutgoing provides bandOutgoing,
     ) {
-    LowerThirdLayout(mode, profile, appSettings, showBackgroundOverride ?: showBg) {
-        OutputLayers(
-            mode = mode,
-            surface = OutputSurface(
-                kind = OutputSurfaceKind.WINDOW,
-                profile = profile,
-                appSettings = appSettings,
-                presenterManager = presenterManager,
-                outputRole = outputRole,
-                showBg = showBg,
-                mediaViewModel = mediaViewModel,
-                sttManager = sttManager,
-                qrCodeUrl = qaQrCodeUrl(qaDisplayUrl, serverUrl),
-                showBackgroundOverride = showBackgroundOverride,
-                lottieComposition = lottieComposition,
-                onAnnouncementFinished = clearAnnouncementOnFinish,
-            ),
-        )
-    }
+        LowerThirdLayout(mode, profile, appSettings, showBackgroundOverride ?: showBg) {
+            OutputLayers(
+                mode = mode,
+                surface = OutputSurface(
+                    kind = OutputSurfaceKind.WINDOW,
+                    profile = profile,
+                    appSettings = appSettings,
+                    presenterManager = presenterManager,
+                    outputRole = outputRole,
+                    showBg = showBg,
+                    mediaViewModel = mediaViewModel,
+                    sttManager = sttManager,
+                    qrCodeUrl = qaQrCodeUrl(qaDisplayUrl, serverUrl),
+                    showBackgroundOverride = showBackgroundOverride,
+                    lottieComposition = lottieComposition,
+                    onAnnouncementFinished = clearAnnouncementOnFinish,
+                ),
+            )
+        }
     }
 }

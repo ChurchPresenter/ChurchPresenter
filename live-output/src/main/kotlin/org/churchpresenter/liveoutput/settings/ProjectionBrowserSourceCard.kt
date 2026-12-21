@@ -1,15 +1,5 @@
 package org.churchpresenter.liveoutput.settings
 
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.hosanna.composables.selection.CheckboxControl
-import org.churchpresenter.hosanna.composables.field.MenuItem
-import org.churchpresenter.hosanna.composables.field.Menu
-import org.churchpresenter.sharedui.guide.guideTarget
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.settings.ProjectionSettings
-import org.churchpresenter.settings.ScreenAssignment
-import org.churchpresenter.settings.mergingProfileOf
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -20,8 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.surface.AlertDialog
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -33,6 +21,29 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.field.Menu
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.selection.CheckboxControl
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.ProjectionSettings
+import org.churchpresenter.settings.ScreenAssignment
+import org.churchpresenter.settings.addBrowserSourceOutput
+import org.churchpresenter.settings.mergingProfileOf
+import org.churchpresenter.settings.removeBrowserSourceOutput
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.settings.withBrowserSourceOutput
+import org.churchpresenter.sharedui.composables.LabeledSwitch
+import org.churchpresenter.sharedui.composables.SettingsSection
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
+import org.churchpresenter.sharedui.utils.SystemClipboard
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.add_browser_source_output
 import org.churchpresenter.strings.generated.resources.browser_source_confirm_remove_message
@@ -52,23 +63,11 @@ import org.churchpresenter.strings.generated.resources.copy_url_transparent
 import org.churchpresenter.strings.generated.resources.identify_screen
 import org.churchpresenter.strings.generated.resources.output_profile_picker_tooltip
 import org.churchpresenter.strings.generated.resources.remove
-import org.churchpresenter.sharedui.composables.LabeledSwitch
-import org.churchpresenter.sharedui.composables.SettingsSection
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.addBrowserSourceOutput
-import org.churchpresenter.settings.removeBrowserSourceOutput
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.settings.withBrowserSourceOutput
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.utils.SystemClipboard
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
-import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
+import org.jetbrains.compose.resources.stringResource
 
 private const val DISABLED_ALPHA = 0.5f
 private val NAME_FIELD_WIDTH = 150.dp
@@ -91,80 +90,86 @@ internal fun BrowserSourceOutputsCard(
 ) {
     val proj = settings.projectionSettings
 
-SettingsSection(title = stringResource(Res.string.browser_source_outputs)) {
-    Text(
-        text = stringResource(Res.string.browser_source_outputs_help),
-        style = AppTheme.typography.caption,
-        color = AppTheme.colors.onSurfaceVariant
-    )
-    Spacer(modifier = Modifier.height(8.dp))
+    SettingsSection(title = stringResource(Res.string.browser_source_outputs)) {
+        Text(
+            text = stringResource(Res.string.browser_source_outputs_help),
+            style = AppTheme.typography.caption,
+            color = AppTheme.colors.onSurfaceVariant,
+        )
+        Spacer(modifier = Modifier.height(8.dp))
 
-    proj.browserSourceOutputs.forEachIndexed { i, output ->
-        val update: (ScreenAssignment) -> Unit = { updated ->
-            onSettingsChange { s ->
-                s.copy(projectionSettings = s.projectionSettings.withBrowserSourceOutput(i, updated))
+        proj.browserSourceOutputs.forEachIndexed { i, output ->
+            val update: (ScreenAssignment) -> Unit = { updated ->
+                onSettingsChange { s ->
+                    s.copy(projectionSettings = s.projectionSettings.withBrowserSourceOutput(i, updated))
+                }
             }
-        }
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(AppTheme.colors.surfaceVariant.copy(alpha = 0.5f), AppTheme.shapes.tag)
-                .padding(spacing10),
-            verticalArrangement = Arrangement.spacedBy(spacing06)
-        ) {
-            var showRemoveConfirm by remember { mutableStateOf(false) }
-            val defaultLabel = stringResource(Res.string.browser_source_output_label, i + 1)
-            val overlayUrl = if (serverUrl.isNotBlank()) {
-                "$serverUrl${Constants.ENDPOINT_BROWSER_SOURCE}/${i + 1}"
-            } else {
-                null
-            }
-            val apiKeyParam = if (output.browserSourceApiKeyRequired && settings.serverSettings.apiKey.isNotBlank())
-                "apiKey=${settings.serverSettings.apiKey}" else null
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(AppTheme.colors.surfaceVariant.copy(alpha = 0.5f), AppTheme.shapes.tag)
+                    .padding(10.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                var showRemoveConfirm by remember { mutableStateOf(false) }
+                val defaultLabel = stringResource(Res.string.browser_source_output_label, i + 1)
+                val overlayUrl = if (serverUrl.isNotBlank()) {
+                    "$serverUrl${Constants.ENDPOINT_BROWSER_SOURCE}/${i + 1}"
+                } else {
+                    null
+                }
+                val needsKey = output.browserSourceApiKeyRequired && settings.serverSettings.apiKey.isNotBlank()
+                val apiKeyParam = if (needsKey) {
+                    "apiKey=${settings.serverSettings.apiKey}"
+                } else {
+                    null
+                }
 
-            BrowserSourceHeaderRow(
-                index = i,
-                output = output,
-                defaultLabel = defaultLabel,
-                overlayUrl = overlayUrl,
-                urlWithBg = { bg -> (overlayUrl ?: "") + "?" + listOfNotNull(apiKeyParam, "bg=$bg").joinToString("&") },
-                update = update,
-                onIdentify = { onIdentifyBrowserSource(i) },
-                onRemove = { showRemoveConfirm = true },
-            )
-
-            if (showRemoveConfirm) {
-                RemoveBrowserSourceDialog(
-                    outputLabel = output.browserSourceLabelOr(defaultLabel),
-                    onRemove = {
-                        showRemoveConfirm = false
-                        onSettingsChange { s ->
-                            s.copy(projectionSettings = s.projectionSettings.removeBrowserSourceOutput(i))
-                        }
+                BrowserSourceHeaderRow(
+                    index = i,
+                    output = output,
+                    defaultLabel = defaultLabel,
+                    overlayUrl = overlayUrl,
+                    urlWithBg = { bg ->
+                        (overlayUrl ?: "") + "?" + listOfNotNull(apiKeyParam, "bg=$bg").joinToString("&")
                     },
-                    onDismiss = { showRemoveConfirm = false },
+                    update = update,
+                    onIdentify = { onIdentifyBrowserSource(i) },
+                    onRemove = { showRemoveConfirm = true },
                 )
-            }
 
-            // Dim (not disable) the rest of this card's controls when the output is off, so
-            // it's obvious at a glance which outputs are inactive — the controls underneath
-            // still work normally if the output is re-enabled.
-            Column(modifier = Modifier.alpha(if (output.browserSourceEnabled) 1f else DISABLED_ALPHA)) {
-                BrowserSourceOptions(proj, i, output, update)
+                if (showRemoveConfirm) {
+                    RemoveBrowserSourceDialog(
+                        outputLabel = output.browserSourceLabelOr(defaultLabel),
+                        onRemove = {
+                            showRemoveConfirm = false
+                            onSettingsChange { s ->
+                                s.copy(projectionSettings = s.projectionSettings.removeBrowserSourceOutput(i))
+                            }
+                        },
+                        onDismiss = { showRemoveConfirm = false },
+                    )
+                }
+
+                // Dim (not disable) the rest of this card's controls when the output is off, so
+                // it's obvious at a glance which outputs are inactive — the controls underneath
+                // still work normally if the output is re-enabled.
+                Column(modifier = Modifier.alpha(if (output.browserSourceEnabled) 1f else DISABLED_ALPHA)) {
+                    BrowserSourceOptions(proj, i, output, update)
+                }
             }
         }
-    }
 
-    StandardButton(
-        text = stringResource(Res.string.add_browser_source_output),
-        onClick = {
-            onSettingsChange { s ->
-                s.copy(projectionSettings = s.projectionSettings.addBrowserSourceOutput())
-            }
-        },
-        modifier = Modifier.guideTarget(GuideTargets.BROWSER_SOURCE_ADD),
-    )
-}
+        StandardButton(
+            text = stringResource(Res.string.add_browser_source_output),
+            onClick = {
+                onSettingsChange { s ->
+                    s.copy(projectionSettings = s.projectionSettings.addBrowserSourceOutput())
+                }
+            },
+            modifier = Modifier.guideTarget(GuideTargets.BROWSER_SOURCE_ADD),
+        )
+    }
 }
 
 /** The column width of the profile and API-key cells, and the height of every cell's label. */
@@ -188,29 +193,31 @@ private fun BrowserSourceHeaderRow(
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing12)
+        horizontalArrangement = Arrangement.spacedBy(spacing12),
     ) {
         Row(
             modifier = Modifier.weight(1f),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(spacing12)
+            horizontalArrangement = Arrangement.spacedBy(spacing12),
         ) {
             LabeledSwitch(
                 checked = output.browserSourceEnabled,
                 onCheckedChange = { checked -> update(output.copy(browserSourceEnabled = checked)) },
                 label = stringResource(Res.string.browser_source_enabled),
             )
-        Tooltip(text = stringResource(Res.string.browser_source_name_tooltip)) {
-            TextField(
-                value = output.browserSourceName,
-                onValueChange = { name ->
-                    update(output.copy(browserSourceName = name))
-                },
-                placeholder = defaultLabel,
-                modifier = Modifier.width(NAME_FIELD_WIDTH)
-                    .then(if (index == 0) Modifier.guideTarget(GuideTargets.BROWSER_SOURCE_FIRST_NAME) else Modifier),
-            )
-        }
+            Tooltip(text = stringResource(Res.string.browser_source_name_tooltip)) {
+                TextField(
+                    value = output.browserSourceName,
+                    onValueChange = { name ->
+                        update(output.copy(browserSourceName = name))
+                    },
+                    placeholder = defaultLabel,
+                    modifier = Modifier.width(NAME_FIELD_WIDTH)
+                        .then(
+                            if (index == 0) Modifier.guideTarget(GuideTargets.BROWSER_SOURCE_FIRST_NAME) else Modifier,
+                        ),
+                )
+            }
             if (overlayUrl != null) {
                 Text(
                     text = overlayUrl,
@@ -218,7 +225,7 @@ private fun BrowserSourceHeaderRow(
                     fontFamily = AppTheme.typography.code.fontFamily,
                     color = AppTheme.colors.onSurfaceVariant,
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }
@@ -279,7 +286,7 @@ private fun RemoveBrowserSourceDialog(outputLabel: String, onRemove: () -> Unit,
                 onClick = onDismiss,
                 hierarchy = ButtonHierarchy.Tertiary,
             )
-        }
+        },
     )
 }
 
@@ -297,18 +304,18 @@ private fun BrowserSourceOptions(
         Row(modifier = Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(spacing06)) {
             Column(
                 modifier = Modifier.width(OUTPUT_PROFILE_PICKER_WIDTH),
-                horizontalAlignment = Alignment.CenterHorizontally
+                horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Box(
                     modifier = Modifier.fillMaxWidth().height(contentLabelHeight),
-                    contentAlignment = Alignment.BottomCenter
+                    contentAlignment = Alignment.BottomCenter,
                 ) {
                     Text(
                         text = stringResource(Res.string.output_profile_picker_tooltip),
                         style = AppTheme.typography.caption,
                         color = AppTheme.colors.primary,
                         textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth(),
                     )
                 }
                 OutputProfilePicker(
@@ -346,14 +353,14 @@ private fun FpsCell(output: ScreenAssignment, update: (ScreenAssignment) -> Unit
     Column(modifier = Modifier.width(cellWidth), horizontalAlignment = Alignment.CenterHorizontally) {
         Box(
             modifier = Modifier.fillMaxWidth().height(contentLabelHeight),
-            contentAlignment = Alignment.BottomCenter
+            contentAlignment = Alignment.BottomCenter,
         ) {
             Text(
                 text = stringResource(Res.string.browser_source_fps),
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.primary,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             )
         }
         var fpsExpanded by remember { mutableStateOf(false) }
@@ -388,11 +395,11 @@ private fun ApiKeyRequiredCell(output: ScreenAssignment, update: (ScreenAssignme
     val contentLabelHeight = OPTION_LABEL_HEIGHT
     Column(
         modifier = Modifier.width(langDropdownWidth),
-        horizontalAlignment = Alignment.CenterHorizontally
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(
             modifier = Modifier.fillMaxWidth().height(contentLabelHeight),
-            contentAlignment = Alignment.BottomCenter
+            contentAlignment = Alignment.BottomCenter,
         ) {
             Text(
                 text = stringResource(Res.string.browser_source_require_api_key),
@@ -400,20 +407,20 @@ private fun ApiKeyRequiredCell(output: ScreenAssignment, update: (ScreenAssignme
                 color = AppTheme.colors.primary,
                 textAlign = TextAlign.Center,
                 maxLines = 2,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             )
         }
         // As tall as the buttons beside it, so the checkbox sits on their center line.
         Box(
             modifier = Modifier.fillMaxWidth().height(OPTION_CONTROL_HEIGHT),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             Tooltip(text = stringResource(Res.string.browser_source_uses_server_api_key)) {
                 CheckboxControl(
                     checked = output.browserSourceApiKeyRequired,
                     onCheckedChange = { checked ->
                         update(output.copy(browserSourceApiKeyRequired = checked))
-                    }
+                    },
                 )
             }
         }

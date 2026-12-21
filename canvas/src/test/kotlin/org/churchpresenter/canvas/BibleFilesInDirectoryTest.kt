@@ -23,7 +23,10 @@ class BibleFilesInDirectoryTest {
         dir.deleteRecursively()
     }
 
-    private fun file(path: String) = File(dir, path).apply { parentFile.mkdirs(); writeText("x") }
+    private fun file(path: String) = File(dir, path).apply {
+        parentFile.mkdirs()
+        writeText("x")
+    }
 
     @Test
     fun `every module in the folder and its subfolders is listed, sorted, with forward slashes`() {

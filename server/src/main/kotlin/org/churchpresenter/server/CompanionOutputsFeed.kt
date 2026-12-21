@@ -1,10 +1,10 @@
 package org.churchpresenter.server
 
 import kotlinx.coroutines.flow.SharedFlow
+import org.churchpresenter.core.models.output.BrowserSourceFrame
 import org.churchpresenter.settings.AtemSettings
 import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.core.models.output.BrowserSourceFrame
 
 /*
  * What the outputs and the media player tell the server: media state, the ATEM's settings, the
@@ -19,13 +19,15 @@ import org.churchpresenter.core.models.output.BrowserSourceFrame
  * Position ticks continuously, so callers poll this on a fixed cadence.
  */
 fun CompanionServer.broadcastMediaState(state: MediaPlaybackState) = with(state) {
-    broadcast(WebSocketMessage(
-        type = Constants.WS_EVENT_MEDIA_STATE_CHANGED,
-        payload = """{"isLive":$isLive,"isLoaded":$isLoaded,"isPlaying":$isPlaying,""" +
-            """"title":"${jsonEscape(title)}","positionMs":$positionMs,"durationMs":$durationMs,""" +
-            """"volume":$volume,"muted":$muted,"mediaType":"${jsonEscape(mediaType)}",""" +
-            """"source":"${jsonEscape(source)}"}"""
-    ))
+    broadcast(
+        WebSocketMessage(
+            type = Constants.WS_EVENT_MEDIA_STATE_CHANGED,
+            payload = """{"isLive":$isLive,"isLoaded":$isLoaded,"isPlaying":$isPlaying,""" +
+                """"title":"${jsonEscape(title)}","positionMs":$positionMs,"durationMs":$durationMs,""" +
+                """"volume":$volume,"muted":$muted,"mediaType":"${jsonEscape(mediaType)}",""" +
+                """"source":"${jsonEscape(source)}"}""",
+        ),
+    )
 }
 
 fun CompanionServer.updateAtemConfig(atem: AtemSettings, lowerThirdFolder: String) {
@@ -34,7 +36,7 @@ fun CompanionServer.updateAtemConfig(atem: AtemSettings, lowerThirdFolder: Strin
 }
 
 // ── Browser Source outputs (OBS/vMix overlay) ─────────────────────────────
-// Content is rendered off-screen in main.kt (BrowserSourceVideoRenderer, the same
+// Content is rendered off-screen in Main.kt (BrowserSourceVideoRenderer, the same
 // BiblePresenter/SongPresenter/etc composables used everywhere else) and streamed here over
 // a WebSocket as binary-framed PNG deltas — this class only owns serving, never
 // PresenterManager/content state. (Previously HTTP multipart/x-mixed-replace; switched to
@@ -44,28 +46,29 @@ fun CompanionServer.updateAtemConfig(atem: AtemSettings, lowerThirdFolder: Strin
 // even on localhost. WebSocket is what the rest of this server already uses for real-time
 // push, and has none of that legacy baggage.)
 
-/** Publishes the configured Browser Source outputs. Called from main.kt. */
+/** Publishes the configured Browser Source outputs. Called from Main.kt. */
 fun CompanionServer.updateBrowserSourceOutputs(outputs: List<ScreenAssignment>) {
     browserSource.updateBrowserSourceOutputs(outputs)
     InstanceLinkLogger.log(
-        InstanceLinkLogSide.PRIMARY, "state_updated",
-        mapOf("type" to "browser_source_outputs", "count" to outputs.size)
+        InstanceLinkLogSide.PRIMARY,
+        "state_updated",
+        mapOf("type" to "browser_source_outputs", "count" to outputs.size),
     )
 }
 
 /** The output configured at [index], or null. */
 fun CompanionServer.browserSourceOutput(index: Int): ScreenAssignment? = browserSource.browserSourceOutput(index)
 
-/** Registers the frame flow an output's renderer produces. Called from main.kt. */
+/** Registers the frame flow an output's renderer produces. Called from Main.kt. */
 fun CompanionServer.registerBrowserSourceFrames(index: Int, frames: SharedFlow<BrowserSourceFrame>) =
     browserSource.registerBrowserSourceFrames(index, frames)
 
-/** Publishes each output's current transpose to the pages that show it. Called from main.kt. */
+/** Publishes each output's current transpose to the pages that show it. Called from Main.kt. */
 fun CompanionServer.updateBrowserSourceTranspose(transposes: Map<Int, Int>) {
     browserSource.transposes.value = transposes
 }
 
-/** Publishes which outputs' pages offer the transpose buttons at all. Called from main.kt. */
+/** Publishes which outputs' pages offer the transpose buttons at all. Called from Main.kt. */
 fun CompanionServer.updateTransposeControls(indices: Set<Int>) {
     browserSource.transposeControls.value = indices
 }

@@ -120,11 +120,14 @@ internal class CefEngine(
         runCatching {
             setTag("jcef.path_ascii", installDir.path.all { it.code < ASCII_MAX }.toString())
             setTag("jcef.install_root", outcome.root.name)
-            CrashReporter.setContext("jcef", mapOf(
-                "installDir" to installDir.path,
-                "os" to (System.getProperty("os.name") ?: ""),
-                "arch" to (System.getProperty("os.arch") ?: "")
-            ))
+            CrashReporter.setContext(
+                "jcef",
+                mapOf(
+                    "installDir" to installDir.path,
+                    "os" to (System.getProperty("os.name") ?: ""),
+                    "arch" to (System.getProperty("os.arch") ?: ""),
+                ),
+            )
         }
         // A policy block is the machine, not a defect, and it recurs on every launch of every
         // affected install — so it is tagged and told to the operator rather than reported,

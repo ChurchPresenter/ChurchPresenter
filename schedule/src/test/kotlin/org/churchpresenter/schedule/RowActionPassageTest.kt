@@ -40,8 +40,12 @@ class RowActionPassageTest {
             MaterialTheme {
                 Box(Modifier.size(900.dp, 1400.dp)) {
                     RowActionsDialogContent(
-                        song, listOf(action), listOf(song), ActionChoices(passageBooks = books),
-                        { seen.saved = it }, {},
+                        song,
+                        listOf(action),
+                        listOf(song),
+                        ActionChoices(passageBooks = books),
+                        { seen.saved = it },
+                        {},
                     )
                 }
             }

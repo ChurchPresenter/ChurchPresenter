@@ -2,12 +2,12 @@
 
 package org.churchpresenter.calendar.ui
 
-import org.churchpresenter.calendar.model.AUTO_LOAD_LEAD_MAX
-import org.churchpresenter.calendar.model.AUTO_LOAD_LEAD_MIN
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import org.churchpresenter.calendar.CalendarStore
 import org.churchpresenter.calendar.PresetStore
+import org.churchpresenter.calendar.model.AUTO_LOAD_LEAD_MAX
+import org.churchpresenter.calendar.model.AUTO_LOAD_LEAD_MIN
 import org.churchpresenter.calendar.model.CalendarPreferences
 import org.churchpresenter.calendar.model.ItemPreset
 import org.churchpresenter.calendar.model.SavedTemplate
@@ -160,7 +160,7 @@ class SettingsDeepTest {
 
     @Test
     fun `the lead is typed in minutes`() = withCalendar(
-        documentWith(service()).copy(preferences = CalendarPreferences(autoLoadService = true))
+        documentWith(service()).copy(preferences = CalendarPreferences(autoLoadService = true)),
     ) { folder ->
         openSettings(tab = "Defaults")
         awaitText("How far ahead")
@@ -175,7 +175,7 @@ class SettingsDeepTest {
     @Test
     fun `a lead is never saved outside what the window offers`() = withCalendar(
         documentWith(service())
-            .copy(preferences = CalendarPreferences(autoLoadService = true, autoLoadLeadMinutes = 10))
+            .copy(preferences = CalendarPreferences(autoLoadService = true, autoLoadLeadMinutes = 10)),
     ) { folder ->
         openSettings(tab = "Defaults")
         awaitText("How far ahead")
@@ -193,7 +193,10 @@ class SettingsDeepTest {
     @Test
     fun `a saved template is listed with what it holds, and can be deleted`() {
         val template = SavedTemplate(
-            id = "t1", name = "Sunday Morning", startTime = "10:00", kind = ServiceKind.SUNDAY.id,
+            id = "t1",
+            name = "Sunday Morning",
+            startTime = "10:00",
+            kind = ServiceKind.SUNDAY.id,
             items = listOf(song("a", "Amazing Grace"), heading("h", "Worship")),
         )
         withCalendar(documentWith(service()).copy(templates = listOf(template))) { folder ->

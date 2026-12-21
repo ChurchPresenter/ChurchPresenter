@@ -4,13 +4,13 @@ package org.churchpresenter.schedule
 
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import org.churchpresenter.sharedui.testing.renderedText
+import org.churchpresenter.sharedui.testing.showsContainingText
+import org.churchpresenter.sharedui.testing.showsExactly
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.testing.renderedText
-import org.churchpresenter.sharedui.testing.showsContainingText
-import org.churchpresenter.sharedui.testing.showsExactly
 
 /**
  * What `ScheduleTab` draws for a service order, and what selecting a row does.
@@ -100,7 +100,7 @@ class ScheduleTabListTest {
                     animationType = "none", animationDuration = 0,
                     isTimer = true, timerHours = 0, timerMinutes = 5, timerSeconds = 30,
                 )
-            }
+            },
         ) { vm, _ ->
             // An announcement with no text would otherwise render as a blank row.
             assertEquals("Timer 05:30", vm.scheduleItems.single().displayText)

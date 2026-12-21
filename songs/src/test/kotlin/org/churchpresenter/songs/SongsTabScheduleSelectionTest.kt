@@ -2,17 +2,17 @@
 
 package org.churchpresenter.songs
 
-import org.churchpresenter.core.models.songs.SongItem
 import androidx.compose.runtime.mutableStateOf
-import org.churchpresenter.core.models.schedule.ScheduleItem
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.sharedui.models.Presenting
-import kotlin.test.assertTrue
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 /**
  * Clicking a song in the schedule, and what the Songs tab does about it.
@@ -124,8 +124,12 @@ class SongsTabScheduleSelectionTest {
         val selection = mutableStateOf<ScheduleItem.SongItem?>(null)
         val version = mutableStateOf(0)
         val action = mutableStateOf(ScheduleSongAction.OPEN)
-        songsTab(isPresenting = true, scheduleSelection = selection, scheduleSelectionVersion = version,
-            scheduleAction = action) { vm, reports ->
+        songsTab(
+            isPresenting = true,
+            scheduleSelection = selection,
+            scheduleSelectionVersion = version,
+            scheduleAction = action,
+        ) { vm, reports ->
             waitForIdle()
             putLive(vm, "Amazing Grace")
             reports.presenting.clear()
@@ -147,8 +151,12 @@ class SongsTabScheduleSelectionTest {
         val selection = mutableStateOf<ScheduleItem.SongItem?>(null)
         val version = mutableStateOf(0)
         val action = mutableStateOf(ScheduleSongAction.OPEN)
-        songsTab(isPresenting = true, scheduleSelection = selection, scheduleSelectionVersion = version,
-            scheduleAction = action) { vm, reports ->
+        songsTab(
+            isPresenting = true,
+            scheduleSelection = selection,
+            scheduleSelectionVersion = version,
+            scheduleAction = action,
+        ) { vm, reports ->
             waitForIdle()
             putLive(vm, "Amazing Grace")
             val pushes = reports.allSections.size
@@ -184,8 +192,12 @@ class SongsTabScheduleSelectionTest {
         val selection = mutableStateOf<ScheduleItem.SongItem?>(null)
         val version = mutableStateOf(0)
         val action = mutableStateOf(ScheduleSongAction.GO_LIVE)
-        songsTab(isPresenting = true, scheduleSelection = selection, scheduleSelectionVersion = version,
-            scheduleAction = action) { vm, reports ->
+        songsTab(
+            isPresenting = true,
+            scheduleSelection = selection,
+            scheduleSelectionVersion = version,
+            scheduleAction = action,
+        ) { vm, reports ->
             waitForIdle()
             putLive(vm, "Amazing Grace")
             val pushes = reports.allSections.size

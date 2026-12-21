@@ -43,21 +43,21 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Constraints
-import org.churchpresenter.theme.ThemeColors
-import org.churchpresenter.theme.ElevationLevel
-import org.churchpresenter.theme.StateAlpha
-import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.defaults.ButtonFoundationDefaults
 import org.churchpresenter.hosanna.composables.defaults.SegmentedButtonDefaults
 import org.churchpresenter.hosanna.composables.foundation.ButtonColors
 import org.churchpresenter.hosanna.composables.foundation.ButtonIcon
 import org.churchpresenter.hosanna.composables.foundation.ButtonState
 import org.churchpresenter.hosanna.composables.foundation.buttonState
+import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
 import org.churchpresenter.hosanna.composables.foundation.focusRing
 import org.churchpresenter.hosanna.composables.model.SegmentedButtonSize
 import org.churchpresenter.hosanna.composables.model.SegmentedOption
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.ElevationLevel
+import org.churchpresenter.theme.StateAlpha
+import org.churchpresenter.theme.ThemeColors
 import org.churchpresenter.theme.elevationShadow
-import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
 
 private val EaseOut = CubicBezierEasing(0f, 0f, 0.58f, 1f)
 
@@ -235,7 +235,7 @@ private fun Segment(
             ) {
                 option.icon?.let { ButtonIcon(it, colors.content, metrics.icon) }
                 val style = if (size == SegmentedButtonSize.Small) {
-                    AppTheme.typography.captionStrong
+                    AppTheme.typography.captionSemiBold
                 } else {
                     AppTheme.typography.label
                 }

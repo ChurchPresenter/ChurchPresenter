@@ -48,18 +48,28 @@ class SourcePropertiesLayoutsTest {
             MaterialTheme {
                 SourcePropertiesPanel(
                     source = source,
-                    layouts = if (!withLayouts) null else SourceLayouts(
-                        mainIsLandscape = true,
-                        editingAlternate = edits.editingAlternate,
-                        alternateTransform = edits.alternate,
-                        movedInAlternate = edits.moved,
-                        actions = LayoutActions(
-                            onEditLayout = { edits.editingAlternate = it },
-                            onAlternateTransform = { edits.alternate = it; edits.moved = true },
-                            onResetAlternate = { edits.resets++ },
-                        ),
-                    ),
-                    onSourceUpdate = { source = it; edits.source = it },
+                    layouts = if (!withLayouts) {
+                        null
+                    } else {
+                        SourceLayouts(
+                            mainIsLandscape = true,
+                            editingAlternate = edits.editingAlternate,
+                            alternateTransform = edits.alternate,
+                            movedInAlternate = edits.moved,
+                            actions = LayoutActions(
+                                onEditLayout = { edits.editingAlternate = it },
+                                onAlternateTransform = {
+                                    edits.alternate = it
+                                    edits.moved = true
+                                },
+                                onResetAlternate = { edits.resets++ },
+                            ),
+                        )
+                    },
+                    onSourceUpdate = {
+                        source = it
+                        edits.source = it
+                    },
                 )
             }
         }

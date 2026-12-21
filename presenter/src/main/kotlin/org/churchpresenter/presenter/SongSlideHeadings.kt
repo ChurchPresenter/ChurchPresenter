@@ -11,21 +11,21 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.sharedui.composables.TextBackdropPainter
 import androidx.compose.ui.unit.sp
-import androidx.compose.runtime.remember
+import org.churchpresenter.core.models.songs.shownNumber
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.composables.OutlinedText
+import org.churchpresenter.sharedui.composables.TextBackdropPainter
 import org.churchpresenter.sharedui.composables.rememberTextBackdropPainter
 import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
 import org.churchpresenter.sharedui.utils.spacingEm
 import org.churchpresenter.sharedui.utils.styledDisplayText
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.core.models.songs.shownNumber
 
 /* A song slide's title, number and section label, and the lyrics with what is held on them. */
 
@@ -56,7 +56,7 @@ internal fun SongSlide.NumberPart(
             spacingEm(numberStyleProfile.wordSpacing, numberStyleProfile.fontSize),
         ),
         color = songNumberColor,
-        style = songNumberTextStyleScaled
+        style = songNumberTextStyleScaled,
     )
 }
 
@@ -109,7 +109,10 @@ internal fun SongSlide.TitlePart(
             .alpha(visibilityAlpha),
     ) {
         TitleText(
-            Modifier.then(if (fillWidth) Modifier.fillMaxWidth() else Modifier), 1f, fillWidth, titlePainter,
+            Modifier.then(if (fillWidth) Modifier.fillMaxWidth() else Modifier),
+            1f,
+            fillWidth,
+            titlePainter,
             moved = false,
         )
         TitleCreditsText(credits, fillWidth)
@@ -150,7 +153,7 @@ private fun SongSlide.TitleText(
             spacingEm(titleProfileHere.wordSpacing, titleProfileHere.fontSize),
         ),
         color = titleColorHere,
-        style = titleTextStyleHere
+        style = titleTextStyleHere,
     )
 }
 
@@ -186,7 +189,7 @@ internal fun SongSlide.TitleAndNumberRow(position: String, invisible: Boolean = 
     // "configured" = setting is not None (could appear on some slides)
     val hasTitleHere = titleConfigured && effectiveTitlePosition == position
     val hasNumberHere = numberConfigured && !numberInCorner &&
-            effectiveSongNumberPosition == position
+        effectiveSongNumberPosition == position
     if (!hasTitleHere && !hasNumberHere) return
 
     // Alpha: fully invisible when used as a balancing spacer,

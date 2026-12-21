@@ -124,8 +124,11 @@ object TrainingDataLogger {
             val line = buildString {
                 append("{\"type\":\"session\"")
                 append(",\"ts_ms\":").append(at)
-                if (session != null) append(",\"sessionId\":\"").append(esc(session)).append("\"")
-                else append(",\"sessionId\":null")
+                if (session != null) {
+                    append(",\"sessionId\":\"").append(esc(session)).append("\"")
+                } else {
+                    append(",\"sessionId\":null")
+                }
                 append("}")
             }
             synchronized(lock) { file.appendText(line + "\n", Charsets.UTF_8) }
@@ -154,7 +157,7 @@ object TrainingDataLogger {
                                     n.startsWith(FLAG_PREFIX) || n.startsWith(LiveHistoryLogger.PREFIX)
                                 )
                         ) || n == ENGINE_ERRORS_FILE || n.endsWith(".db") || n.endsWith(".db.tmp")
-                )
+                    )
                 if (dated && file.lastModified() < cutoff) file.delete()
             }
         }
@@ -197,26 +200,50 @@ object TrainingDataLogger {
                 append("{\"ts_ms\":").append(at)
                 append(",\"book\":").append(book)
                 append(",\"chapter\":").append(chapter)
-                if (verseStart != null) append(",\"verseStart\":").append(verseStart)
-                else append(",\"verseStart\":null")
-                if (verseEnd != null) append(",\"verseEnd\":").append(verseEnd)
-                else append(",\"verseEnd\":null")
+                if (verseStart != null) {
+                    append(",\"verseStart\":").append(verseStart)
+                } else {
+                    append(",\"verseStart\":null")
+                }
+                if (verseEnd != null) {
+                    append(",\"verseEnd\":").append(verseEnd)
+                } else {
+                    append(",\"verseEnd\":null")
+                }
                 // What was on screen, in the primary Bible's own numbering (null when unmapped).
-                if (displayChapter != null) append(",\"displayChapter\":").append(displayChapter)
-                else append(",\"displayChapter\":null")
-                if (displayVerseStart != null) append(",\"displayVerseStart\":").append(displayVerseStart)
-                else append(",\"displayVerseStart\":null")
-                if (displayVerseEnd != null) append(",\"displayVerseEnd\":").append(displayVerseEnd)
-                else append(",\"displayVerseEnd\":null")
+                if (displayChapter != null) {
+                    append(",\"displayChapter\":").append(displayChapter)
+                } else {
+                    append(",\"displayChapter\":null")
+                }
+                if (displayVerseStart != null) {
+                    append(",\"displayVerseStart\":").append(displayVerseStart)
+                } else {
+                    append(",\"displayVerseStart\":null")
+                }
+                if (displayVerseEnd != null) {
+                    append(",\"displayVerseEnd\":").append(displayVerseEnd)
+                } else {
+                    append(",\"displayVerseEnd\":null")
+                }
                 // Stable per-service session id — exact join key to the STT db + engine detection-log.
-                if (session != null) append(",\"sessionId\":\"").append(esc(session)).append("\"")
-                else append(",\"sessionId\":null")
+                if (session != null) {
+                    append(",\"sessionId\":\"").append(esc(session)).append("\"")
+                } else {
+                    append(",\"sessionId\":null")
+                }
                 // Clock-free correlation key back to the STT transcript + engine detection (no NTP).
-                if (segmentId != null) append(",\"segmentId\":\"").append(esc(segmentId)).append("\"")
-                else append(",\"segmentId\":null")
+                if (segmentId != null) {
+                    append(",\"segmentId\":\"").append(esc(segmentId)).append("\"")
+                } else {
+                    append(",\"segmentId\":null")
+                }
                 append(",\"autoFollow\":").append(autoFollow)
-                if (matchType != null) append(",\"matchType\":\"").append(esc(matchType)).append("\"")
-                else append(",\"matchType\":null")
+                if (matchType != null) {
+                    append(",\"matchType\":\"").append(esc(matchType)).append("\"")
+                } else {
+                    append(",\"matchType\":null")
+                }
                 append(",\"source\":\"").append(source).append("\"}")
             }
         }
@@ -251,20 +278,35 @@ object TrainingDataLogger {
         writeLine(OUTCOME_PREFIX) { at, session ->
             buildString {
                 append("{\"ts_ms\":").append(at)
-                if (session != null) append(",\"sessionId\":\"").append(esc(session)).append("\"")
-                else append(",\"sessionId\":null")
+                if (session != null) {
+                    append(",\"sessionId\":\"").append(esc(session)).append("\"")
+                } else {
+                    append(",\"sessionId\":null")
+                }
                 append(",\"suggestedBook\":").append(suggestedBook)
                 append(",\"suggestedChapter\":").append(suggestedChapter)
-                if (suggestedVerse != null) append(",\"suggestedVerse\":").append(suggestedVerse)
-                else append(",\"suggestedVerse\":null")
-                if (displayChapter != null) append(",\"displayChapter\":").append(displayChapter)
-                else append(",\"displayChapter\":null")
-                if (displayVerse != null) append(",\"displayVerse\":").append(displayVerse)
-                else append(",\"displayVerse\":null")
+                if (suggestedVerse != null) {
+                    append(",\"suggestedVerse\":").append(suggestedVerse)
+                } else {
+                    append(",\"suggestedVerse\":null")
+                }
+                if (displayChapter != null) {
+                    append(",\"displayChapter\":").append(displayChapter)
+                } else {
+                    append(",\"displayChapter\":null")
+                }
+                if (displayVerse != null) {
+                    append(",\"displayVerse\":").append(displayVerse)
+                } else {
+                    append(",\"displayVerse\":null")
+                }
                 append(",\"action\":\"").append(action).append("\"")
                 if (correctedRef != null) append(",\"correctedRef\":\"").append(correctedRef).append("\"")
-                if (matchType != null) append(",\"matchType\":\"").append(esc(matchType)).append("\"")
-                else append(",\"matchType\":null")
+                if (matchType != null) {
+                    append(",\"matchType\":\"").append(esc(matchType)).append("\"")
+                } else {
+                    append(",\"matchType\":null")
+                }
                 append("}")
             }
         }
@@ -299,8 +341,11 @@ object TrainingDataLogger {
         writeLine(FLAG_PREFIX) { at, session ->
             buildString {
                 append("{\"ts_ms\":").append(at)
-                if (session != null) append(",\"sessionId\":\"").append(esc(session)).append("\"")
-                else append(",\"sessionId\":null")
+                if (session != null) {
+                    append(",\"sessionId\":\"").append(esc(session)).append("\"")
+                } else {
+                    append(",\"sessionId\":null")
+                }
                 append(",\"kind\":\"").append(esc(kind)).append("\"")
                 if (book != null) append(",\"book\":").append(book) else append(",\"book\":null")
                 if (chapter != null) append(",\"chapter\":").append(chapter) else append(",\"chapter\":null")
@@ -310,16 +355,31 @@ object TrainingDataLogger {
                     append(",\"verseStart\":null")
                 }
                 if (verseEnd != null) append(",\"verseEnd\":").append(verseEnd) else append(",\"verseEnd\":null")
-                if (displayChapter != null) append(",\"displayChapter\":").append(displayChapter)
-                else append(",\"displayChapter\":null")
-                if (displayVerseStart != null) append(",\"displayVerseStart\":").append(displayVerseStart)
-                else append(",\"displayVerseStart\":null")
-                if (displayVerseEnd != null) append(",\"displayVerseEnd\":").append(displayVerseEnd)
-                else append(",\"displayVerseEnd\":null")
-                if (segmentId != null) append(",\"segmentId\":\"").append(esc(segmentId)).append("\"")
-                else append(",\"segmentId\":null")
-                if (matchType != null) append(",\"matchType\":\"").append(esc(matchType)).append("\"")
-                else append(",\"matchType\":null")
+                if (displayChapter != null) {
+                    append(",\"displayChapter\":").append(displayChapter)
+                } else {
+                    append(",\"displayChapter\":null")
+                }
+                if (displayVerseStart != null) {
+                    append(",\"displayVerseStart\":").append(displayVerseStart)
+                } else {
+                    append(",\"displayVerseStart\":null")
+                }
+                if (displayVerseEnd != null) {
+                    append(",\"displayVerseEnd\":").append(displayVerseEnd)
+                } else {
+                    append(",\"displayVerseEnd\":null")
+                }
+                if (segmentId != null) {
+                    append(",\"segmentId\":\"").append(esc(segmentId)).append("\"")
+                } else {
+                    append(",\"segmentId\":null")
+                }
+                if (matchType != null) {
+                    append(",\"matchType\":\"").append(esc(matchType)).append("\"")
+                } else {
+                    append(",\"matchType\":null")
+                }
                 append("}")
             }
         }

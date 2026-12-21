@@ -1,9 +1,5 @@
 package org.churchpresenter.sharedui.composables
 
-import org.churchpresenter.hosanna.composables.interaction.rowClick
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.TooltipPlacement
@@ -26,22 +22,26 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.core.models.text.TextBackdrop
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.interaction.rowClick
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_close
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.backdrop_border_color
 import org.churchpresenter.strings.generated.resources.backdrop_border_padding
@@ -50,7 +50,6 @@ import org.churchpresenter.strings.generated.resources.backdrop_border_width
 import org.churchpresenter.strings.generated.resources.backdrop_fill_color
 import org.churchpresenter.strings.generated.resources.backdrop_fill_uniform_width
 import org.churchpresenter.strings.generated.resources.backdrop_height_offset
-import org.churchpresenter.strings.generated.resources.backdrop_width_offset
 import org.churchpresenter.strings.generated.resources.backdrop_mode_hint
 import org.churchpresenter.strings.generated.resources.backdrop_opacity
 import org.churchpresenter.strings.generated.resources.backdrop_preset_saved_already
@@ -59,20 +58,20 @@ import org.churchpresenter.strings.generated.resources.backdrop_save_preset
 import org.churchpresenter.strings.generated.resources.backdrop_saved_look
 import org.churchpresenter.strings.generated.resources.backdrop_style
 import org.churchpresenter.strings.generated.resources.backdrop_vertical_offset
+import org.churchpresenter.strings.generated.resources.backdrop_width_offset
 import org.churchpresenter.strings.generated.resources.close
-import org.churchpresenter.icons.generated.resources.ic_close
-import org.churchpresenter.core.models.text.TextBackdrop
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.raised
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.raisedHover
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.theme.raised
+import org.churchpresenter.theme.raisedHover
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 private val DIALOG_WIDTH = 320.dp
 private val OPACITY_FIELD_WIDTH = 104.dp
@@ -309,8 +308,8 @@ private fun BackdropPresetRow(current: TextBackdrop, onPick: (TextBackdrop) -> U
         Spacer(Modifier.height(2.dp))
         StandardButton(
             text = stringResource(
-                    if (alreadySaved) Res.string.backdrop_preset_saved_already else Res.string.backdrop_save_preset,
-                ),
+                if (alreadySaved) Res.string.backdrop_preset_saved_already else Res.string.backdrop_save_preset,
+            ),
             onClick = { SavedTextBackdrops.add(current) },
             modifier = Modifier.height(28.dp),
             hierarchy = ButtonHierarchy.Tertiary,
@@ -439,7 +438,7 @@ private fun FieldGroup(title: String, fields: @Composable () -> Unit) {
                 modifier = Modifier
                     .width(4.dp)
                     .height(11.dp)
-                    .background(AppTheme.colors.primary, AppTheme.shapes.mark)
+                    .background(AppTheme.colors.primary, AppTheme.shapes.mark),
             )
             SectionLabel(title)
         }
@@ -453,7 +452,6 @@ private fun SectionLabel(text: String, modifier: Modifier = Modifier) {
         text = text.uppercase(),
         fontSize = AppTheme.typography.overline.fontSize,
         fontWeight = FontWeight.ExtraBold,
-        letterSpacing = 0.8.sp,
         color = AppTheme.colors.onSurfaceVariant,
         modifier = modifier,
     )

@@ -29,7 +29,10 @@ class BibleNameOverrideTest {
     }
 
     private fun module(name: String, content: String): File =
-        File(dir, name).apply { parentFile.mkdirs(); writeText(content) }
+        File(dir, name).apply {
+            parentFile.mkdirs()
+            writeText(content)
+        }
 
     private fun loaded(title: String = "King James Version", fileName: String = "kjv.spb"): Bible {
         val file = module(fileName, SpbFixture.sampleContent(title))

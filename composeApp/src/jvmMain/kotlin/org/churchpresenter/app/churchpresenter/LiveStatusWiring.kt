@@ -1,17 +1,17 @@
 package org.churchpresenter.app.churchpresenter
 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import org.churchpresenter.server.CompanionServer
 import org.churchpresenter.server.updateBackgroundSettings
 import org.churchpresenter.server.updateBrowserSourceOutputs
 import org.churchpresenter.server.updatePresentationLiveStatus
 import org.churchpresenter.server.updateTransposeControls
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.offersTranspose
 import org.churchpresenter.settings.ProjectionSettings
+import org.churchpresenter.settings.offersTranspose
 import org.churchpresenter.settings.profileFor
 import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.server.CompanionServer
 
 /** The Browser Source outputs whose profile [offersTranspose]. */
 internal fun transposeControlOutputs(projection: ProjectionSettings): Set<Int> =
@@ -23,7 +23,7 @@ internal fun transposeControlOutputs(projection: ProjectionSettings): Set<Int> =
  * Tells connected companions what is live and keeps the Browser Source outputs and background
  * settings in step with the app's own.
  *
- * Lifted out of `main()`: ordinary effects with no window attached, so unlike the rest of main.kt
+ * Lifted out of `main()`: ordinary effects with no window attached, so unlike the rest of Main.kt
  * they can be composed — and tested — on their own.
  */
 @Composable

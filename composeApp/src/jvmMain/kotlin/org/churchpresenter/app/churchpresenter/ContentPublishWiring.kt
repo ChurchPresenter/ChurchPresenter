@@ -1,12 +1,12 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.songs.selectSection
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
 import org.churchpresenter.sharedui.composables.FontPreviewText
+import org.churchpresenter.songs.selectSection
 import java.io.File
 
 /**
@@ -36,13 +36,15 @@ internal fun MainDesktopScope.ContentPublishWiring() {
                 f != null,
                 presentationViewModel.slideFiles.size,
             ) || f == null
-        ) return@LaunchedEffect
+        ) {
+            return@LaunchedEffect
+        }
         val id = stableFileId(f)
         publish.onSlideChanged?.invoke(
             id,
             presentationViewModel.selectedSlideIndex,
             presentationViewModel.slideFiles.size,
-            presentationViewModel.isPlaying
+            presentationViewModel.isPlaying,
         )
         publish.onPresentationSlidesLoaded?.invoke(
             id,
@@ -50,7 +52,7 @@ internal fun MainDesktopScope.ContentPublishWiring() {
             f.nameWithoutExtension,
             f.extension.lowercase(),
             presentationViewModel.slideFiles.toList(),
-            presentationViewModel.slideNotes.toList()
+            presentationViewModel.slideNotes.toList(),
         )
     }
 
@@ -111,7 +113,10 @@ private fun MainDesktopScope.PictureWiring() {
         // Through the ViewModel's own lock: walking the state list directly races the download
         // coroutine and the folder watcher, and the CME lands on the event thread.
         currentOnPicturesLoaded?.invoke(
-            folderId, folder.name, folder.absolutePath, picturesViewModel.imagesSnapshot(),
+            folderId,
+            folder.name,
+            folder.absolutePath,
+            picturesViewModel.imagesSnapshot(),
         )
     }
 

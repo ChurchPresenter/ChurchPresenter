@@ -11,16 +11,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import org.churchpresenter.hosanna.composables.field.ColorField
 import org.churchpresenter.hosanna.composables.field.NumberField
-import org.churchpresenter.hosanna.composables.model.ColorFieldLabels
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.sharedui.composables.cpTryParseHex
 import org.churchpresenter.hosanna.composables.field.UnitField
+import org.churchpresenter.hosanna.composables.model.ColorFieldLabels
 import org.churchpresenter.hosanna.composables.model.NumberFieldActions
 import org.churchpresenter.hosanna.composables.model.NumberRange
 import org.churchpresenter.hosanna.composables.selection.Slider
 import org.churchpresenter.hosanna.composables.text.Text
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing08
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.cpTryParseHex
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.canvas_opacity
 import org.churchpresenter.strings.generated.resources.color_field_invalid
@@ -30,6 +28,8 @@ import org.churchpresenter.strings.generated.resources.none
 import org.churchpresenter.strings.generated.resources.theme
 import org.churchpresenter.strings.generated.resources.timer_step_decrease
 import org.churchpresenter.strings.generated.resources.timer_step_increase
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
@@ -99,7 +99,8 @@ internal fun PropertyIntField(
 
 /**
  * A fraction of the canvas shown in whole pixels of a side [pixels] long; a typed or stepped value goes
- * back as a fraction. A box may sit or reach as far as ten canvases off either edge.
+ * back as a fraction. A box may sit or reach as far as ten canvases off either edge, and no higher
+ * than [maxPixels] when one is given.
  */
 @Composable
 internal fun PropertyPixelField(
@@ -107,6 +108,7 @@ internal fun PropertyPixelField(
     fraction: Float,
     pixels: Int,
     modifier: Modifier = Modifier,
+    maxPixels: Int? = null,
     onValueChange: (Float) -> Unit,
 ) {
     val limit = (pixels * OFF_CANVAS_LIMIT).toDouble()
@@ -114,7 +116,7 @@ internal fun PropertyPixelField(
         value = (fraction * pixels).roundToInt().toDouble(),
         onValueChange = { onValueChange((it / pixels).toFloat()) },
         label = label,
-        range = NumberRange(-limit, limit),
+        range = NumberRange(-limit, maxPixels?.toDouble() ?: limit),
         actions = stepActions(label),
         modifier = modifier,
     )

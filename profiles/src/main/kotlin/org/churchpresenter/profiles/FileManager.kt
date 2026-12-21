@@ -1,11 +1,13 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.settings.BibleSettings
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.filechooser.FileChooser
 import org.churchpresenter.sharedui.utils.bibleFilesIn
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.settings.BibleSettings
 import java.io.File
 import java.io.IOException
+import java.io.UncheckedIOException
+import java.nio.file.DirectoryIteratorException
 import java.nio.file.Path
 import javax.swing.filechooser.FileNameExtensionFilter
 import kotlin.io.path.Path
@@ -47,9 +49,9 @@ class FileManager {
         val results = mutableListOf<Pair<String, Int>>()
 
         // Count .song files in the root directory itself
-        val rootSongCount = rootDir.listFiles { file ->
+        val rootSongCount = listOrEmpty(rootDir) { file ->
             file.extension.lowercase() == Constants.EXTENSION_SONG
-        }?.size ?: 0
+        }.size
         if (rootSongCount > 0) {
             results.add(Pair("/", rootSongCount))
         }
@@ -59,17 +61,29 @@ class FileManager {
     }
 
     private fun collectSongFolders(currentDir: File, rootDir: File, results: MutableList<Pair<String, Int>>) {
-        val subdirs = currentDir.listFiles { file -> file.isDirectory } ?: emptyArray()
+        val subdirs = listOrEmpty(currentDir) { file -> file.isDirectory }
         for (subdir in subdirs) {
-            val songCount = subdir.listFiles { file ->
+            val songCount = listOrEmpty(subdir) { file ->
                 file.extension.lowercase() == Constants.EXTENSION_SONG
-            }?.size ?: 0
+            }.size
             if (songCount > 0) {
                 val relativePath = subdir.toRelativeString(rootDir).replace('\\', '/')
                 results.add(Pair(relativePath, songCount))
             }
             collectSongFolders(subdir, rootDir, results)
         }
+    }
+
+    /**
+     * [dir]'s entries that pass [filter], or none when the folder cannot be read. A cloud folder
+     * (OneDrive, iCloud) whose provider times out throws from the listing instead of returning null.
+     */
+    private fun listOrEmpty(dir: File, filter: (File) -> Boolean): List<File> = try {
+        dir.listFiles(filter)?.toList().orEmpty()
+    } catch (_: DirectoryIteratorException) {
+        emptyList()
+    } catch (_: UncheckedIOException) {
+        emptyList()
     }
 
     /**
@@ -87,7 +101,7 @@ class FileManager {
             path = Path(currentDirectory),
             filters = emptyList(),
             title = "",
-            selectDirectory = true
+            selectDirectory = true,
         )?.absolutePathString()
     }
 
@@ -99,11 +113,12 @@ class FileManager {
             path = null,
             filters = listOf(
                 FileNameExtensionFilter(
-                    "Song Files (*.${Constants.EXTENSION_SPS})", Constants.EXTENSION_SPS
-                )
+                    "Song Files (*.${Constants.EXTENSION_SPS})",
+                    Constants.EXTENSION_SPS,
+                ),
             ),
             title = "",
-            selectDirectory = false
+            selectDirectory = false,
         )
     }
 
@@ -115,11 +130,12 @@ class FileManager {
             path = null,
             filters = listOf(
                 FileNameExtensionFilter(
-                    "Bible Files (*.${Constants.EXTENSION_SPB})", Constants.EXTENSION_SPB
-                )
+                    "Bible Files (*.${Constants.EXTENSION_SPB})",
+                    Constants.EXTENSION_SPB,
+                ),
             ),
             title = "",
-            selectDirectory = false
+            selectDirectory = false,
         )
     }
 

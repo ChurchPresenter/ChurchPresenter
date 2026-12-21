@@ -1,6 +1,5 @@
 package org.churchpresenter.presentationengine.keynote
 
-import org.churchpresenter.presentationengine.keynote.KnFields as F
 import org.churchpresenter.presentationengine.model.Direction
 import org.churchpresenter.presentationengine.model.EffectInterval
 import org.churchpresenter.presentationengine.model.EffectSpec
@@ -8,6 +7,7 @@ import org.churchpresenter.presentationengine.model.SlideTransitionSpec
 import org.churchpresenter.presentationengine.model.Step
 import org.churchpresenter.presentationengine.model.Timeline
 import org.churchpresenter.presentationengine.model.TransitionType
+import org.churchpresenter.presentationengine.keynote.KnFields as F
 
 /**
  * Maps Keynote builds and transitions onto the engine's shared effect model.
@@ -33,7 +33,7 @@ internal object KeynoteBuildMapper {
     class Result(
         val timeline: Timeline?,
         val builtDrawableIds: Set<Long>,
-        val paragraphBuiltDrawableIds: Set<Long> = emptySet()
+        val paragraphBuiltDrawableIds: Set<Long> = emptySet(),
     )
 
     private class Build(
@@ -42,7 +42,7 @@ internal object KeynoteBuildMapper {
         val effect: String,
         val durationMs: Long,
         val direction: Long?,
-        val delivery: String?
+        val delivery: String?,
     )
 
     fun map(index: ObjectIndex, slide: IwaMessage, drawables: List<KnPlacedDrawable>): Result? {
@@ -71,7 +71,7 @@ internal object KeynoteBuildMapper {
                     layerId = layerIdFor(build.drawableId),
                     effect = mapEffect(build),
                     beginMs = 0,
-                    durMs = build.durationMs
+                    durMs = build.durationMs,
                 )
                 if (automatic && steps.isNotEmpty()) {
                     appendToCurrentStep(steps, interval, delayMs)
@@ -84,7 +84,7 @@ internal object KeynoteBuildMapper {
         return Result(
             timeline = Timeline(steps.map { Step(it.toList()) }),
             builtDrawableIds = orderedBuilds.map { it.first.drawableId }.toSet(),
-            paragraphBuiltDrawableIds = paragraphBuiltDrawableIds
+            paragraphBuiltDrawableIds = paragraphBuiltDrawableIds,
         )
     }
 
@@ -101,7 +101,7 @@ internal object KeynoteBuildMapper {
             effect = effect,
             durationMs = durationMs,
             direction = anim?.varint(F.ANIM_ATTRS_DIRECTION),
-            delivery = build.string(F.BUILD_DELIVERY)
+            delivery = build.string(F.BUILD_DELIVERY),
         )
     }
 
@@ -165,7 +165,7 @@ internal object KeynoteBuildMapper {
                 layerId = paragraphLayerIdFor(build.drawableId, paragraphIndex),
                 effect = mapEffect(build),
                 beginMs = 0,
-                durMs = build.durationMs
+                durMs = build.durationMs,
             )
             if (paragraphIndex == 0 && automatic && steps.isNotEmpty()) {
                 appendToCurrentStep(steps, interval, delayMs)

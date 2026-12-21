@@ -1,78 +1,74 @@
 package org.churchpresenter.bibletab
 
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.contentDescription
-import org.churchpresenter.hosanna.composables.model.ChipColor
-import org.churchpresenter.hosanna.composables.model.ChipSize
-import org.churchpresenter.hosanna.composables.chip.FilterChip
-import androidx.compose.foundation.layout.Box
-import org.churchpresenter.sharedui.guide.guideTarget
-import org.churchpresenter.sharedui.guide.GuideTargets
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Mic
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.material.icons.filled.Tv
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.churchpresenter.bible.bibleDisplayNames
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.IconToggleButton
+import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ChipColor
+import org.churchpresenter.hosanna.composables.model.ChipSize
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_link
+import org.churchpresenter.icons.generated.resources.ic_pause
+import org.churchpresenter.icons.generated.resources.ic_playlist_add
+import org.churchpresenter.icons.generated.resources.ic_swap
 import org.churchpresenter.settings.BibleTranslationSettings
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.sharedui.composables.ConditionalTooltipArea
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
+import org.churchpresenter.sharedui.models.ShortcutAction
+import org.churchpresenter.sharedui.utils.LocalShortcuts
+import org.churchpresenter.sharedui.utils.label
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.add_to_schedule
+import org.churchpresenter.strings.generated.resources.bible_cross_references
+import org.churchpresenter.strings.generated.resources.bible_cross_references_title
 import org.churchpresenter.strings.generated.resources.bible_translation_order
 import org.churchpresenter.strings.generated.resources.bible_verse_selection_hint
 import org.churchpresenter.strings.generated.resources.go_live
 import org.churchpresenter.strings.generated.resources.hold_live
-import org.churchpresenter.strings.generated.resources.swap_bibles
-import org.churchpresenter.strings.generated.resources.bible_cross_references
-import org.churchpresenter.strings.generated.resources.bible_cross_references_title
 import org.churchpresenter.strings.generated.resources.hold_live_modifier_hint
-import org.churchpresenter.icons.generated.resources.ic_link
-import org.churchpresenter.icons.generated.resources.ic_pause
-import org.churchpresenter.icons.generated.resources.ic_swap
 import org.churchpresenter.strings.generated.resources.stt_connect
 import org.churchpresenter.strings.generated.resources.stt_disconnect
+import org.churchpresenter.strings.generated.resources.swap_bibles
 import org.churchpresenter.strings.generated.resources.swap_bibles_hint
 import org.churchpresenter.strings.generated.resources.verse
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
-import androidx.compose.material.icons.filled.Tv
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.hosanna.composables.button.IconToggleButton
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.icons.generated.resources.ic_playlist_add
-import org.churchpresenter.sharedui.composables.ConditionalTooltipArea
-import org.churchpresenter.sharedui.models.ShortcutAction
-import org.churchpresenter.sharedui.utils.LocalShortcuts
-import org.churchpresenter.sharedui.utils.label
-import org.churchpresenter.bible.bibleDisplayNames
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
@@ -80,6 +76,9 @@ import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing16
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /** The narrowest the "Left off" note gets before the buttons wrap below it. */
 private val LEFT_OFF_MIN_WIDTH = 220.dp
@@ -138,7 +137,9 @@ internal fun BibleVerseHeader(
             }
         } else if (showLabel) {
             BibleListHeaderLabel(verseLabel, Modifier.weight(1f).padding(vertical = spacing06))
-        } else Spacer(Modifier.weight(1f))
+        } else {
+            Spacer(Modifier.weight(1f))
+        }
 
         if (crossRefsVisible) {
             Box(Modifier.guideTarget(GuideTargets.BIBLE_CROSS_REFS)) {
@@ -149,7 +150,11 @@ internal fun BibleVerseHeader(
         HoldLivePill(holdAvailable, holdLive, holdLiveStr, verseSelectionHint, onHoldLiveToggle)
 
         TranslationControls(
-            translations, storageDirectory, translationSelectionKey, onSwapTranslations, onMoveTranslation,
+            translations,
+            storageDirectory,
+            translationSelectionKey,
+            onSwapTranslations,
+            onMoveTranslation,
         )
 
         // Beside Add to Schedule rather than out among the translation controls: this is
@@ -197,8 +202,7 @@ internal fun BibleVerseHeader(
 internal fun BibleListHeaderLabel(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text.uppercase(),
-        style = AppTheme.typography.captionSmall,
-        fontWeight = FontWeight.Bold,
+        style = AppTheme.typography.captionSmallBold,
         color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
@@ -215,7 +219,7 @@ private fun CrossRefsPill(crossRefsDocked: Boolean, onCrossReferencesToggle: () 
         tooltip = { HeaderTooltip(stringResource(Res.string.bible_cross_references)) },
         tooltipPlacement = TooltipPlacement.ComponentRect(
             anchor = Alignment.BottomCenter,
-            offset = DpOffset(0.dp, 4.dp)
+            offset = DpOffset(0.dp, 4.dp),
         ),
     ) {
         FilterChip(
@@ -242,7 +246,7 @@ private fun HoldLivePill(
         tooltip = { HeaderTooltip(if (holdAvailable) holdLiveStr else verseSelectionHint) },
         tooltipPlacement = TooltipPlacement.ComponentRect(
             anchor = Alignment.BottomCenter,
-            offset = DpOffset(0.dp, 4.dp)
+            offset = DpOffset(0.dp, 4.dp),
         ),
     ) {
         // Red while the hold is live. Where it cannot apply it is shown but not pressable -- its
@@ -344,8 +348,7 @@ private fun SwapBiblesTooltip(translations: List<BibleTranslationSettings>) {
         Text(
             stringResource(Res.string.swap_bibles_hint),
             color = AppTheme.colors.inverseOnSurface,
-            style = AppTheme.typography.caption,
-            fontWeight = FontWeight.Bold
+            style = AppTheme.typography.captionBold,
         )
         translations.forEachIndexed { position, item ->
             Text(

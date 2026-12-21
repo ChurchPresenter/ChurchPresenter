@@ -30,8 +30,12 @@ class TabVisibilityButtonScreenshotTest {
 
     private val section = "navigation/tabVisibilityButton"
     private val labels = TabMenuLabels(
-        "Tab visibility", TabStyleLabels("Tab style", "Icon + text", "Text", "Icon"),
-        "Show tabs", "Reset to default", "At least one tab has to stay visible", MoveLabels("Move up", "Move down"),
+        "Tab visibility",
+        TabStyleLabels("Tab style", "Icon + text", "Text", "Icon"),
+        "Show tabs",
+        "Reset to default",
+        "At least one tab has to stay visible",
+        MoveLabels("Move up", "Move down"),
     )
     private val names = listOf("Bible", "Songs", "Pictures", "Presentation", "Media")
 
@@ -39,8 +43,14 @@ class TabVisibilityButtonScreenshotTest {
     private fun Menu(hidden: Set<String>, style: TabStyle = TabStyle.IconAndText) {
         Box(Modifier.padding(start = 220.dp)) {
             TabVisibilityButton(
-                names.map { NavigationTab(it, it, testIcon()) }, hidden,
-                { _, _ -> }, {}, {}, style, {}, labels,
+                names.map { NavigationTab(it, it, testIcon()) },
+                hidden,
+                { _, _ -> },
+                {},
+                {},
+                style,
+                {},
+                labels,
             )
         }
     }
@@ -58,7 +68,9 @@ class TabVisibilityButtonScreenshotTest {
 
     @Test
     fun hoveredRow() = hosannaPopup(
-        section, "hoveredRow", keepHover = true,
+        section,
+        "hoveredRow",
+        keepHover = true,
         drive = {
             open()
             row("Songs").performMouseInput { moveTo(Offset(right - 40f, centerY)) }
@@ -72,7 +84,9 @@ class TabVisibilityButtonScreenshotTest {
 
     @Test
     fun dragging() = hosannaPopup(
-        section, "dragging", keepHover = true,
+        section,
+        "dragging",
+        keepHover = true,
         drive = {
             open()
             row("Songs").performMouseInput {

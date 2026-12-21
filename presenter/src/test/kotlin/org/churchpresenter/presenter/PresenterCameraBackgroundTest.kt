@@ -27,10 +27,15 @@ import kotlin.test.assertTrue
 class PresenterCameraBackgroundTest {
 
     private val webcam = CameraDeviceRef(
-        devicePath = "avfoundation://1", deviceName = "Logitech BRIO", videoFormat = "1920x1080@30",
+        devicePath = "avfoundation://1",
+        deviceName = "Logitech BRIO",
+        videoFormat = "1920x1080@30",
     )
     private val card = CameraDeviceRef(
-        devicePath = "decklink://1", deviceName = "Mini Recorder", isDeckLink = true, deckLinkIndex = 1,
+        devicePath = "decklink://1",
+        deviceName = "Mini Recorder",
+        isDeckLink = true,
+        deckLinkIndex = 1,
     )
 
     private fun cameraConfig(camera: CameraDeviceRef = webcam) =
@@ -166,7 +171,7 @@ class PresenterCameraBackgroundTest {
             config = BackgroundConfig(),
             ownBackground = cameraSong(),
             knownCameras = listOf(
-                CameraDevice(name = "Logitech BRIO", path = "avfoundation://1", displayName = "Logitech BRIO")
+                CameraDevice(name = "Logitech BRIO", path = "avfoundation://1", displayName = "Logitech BRIO"),
             ),
         )
 

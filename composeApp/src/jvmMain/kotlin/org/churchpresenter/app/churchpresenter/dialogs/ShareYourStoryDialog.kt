@@ -1,10 +1,5 @@
 package org.churchpresenter.app.churchpresenter.dialogs
 
-import org.churchpresenter.dialogs.DialogFrame
-import org.churchpresenter.dialogs.DialogFrameSpec
-import org.churchpresenter.dialogs.SHARE_STORY_DIALOG_HEIGHT
-import org.churchpresenter.dialogs.SHARE_STORY_DIALOG_WIDTH
-import org.churchpresenter.dialogs.appDialogFrame
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
@@ -24,10 +19,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Alignment
@@ -42,15 +33,26 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import churchpresenter.composeapp.generated.resources.Res as AppRes
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
 import churchpresenter.composeapp.generated.resources.cormorant_garamond_italic
+import org.churchpresenter.dialogs.DialogFrame
+import org.churchpresenter.dialogs.DialogFrameSpec
+import org.churchpresenter.dialogs.SHARE_STORY_DIALOG_HEIGHT
+import org.churchpresenter.dialogs.SHARE_STORY_DIALOG_WIDTH
+import org.churchpresenter.dialogs.appDialogFrame
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_check
 import org.churchpresenter.icons.generated.resources.ic_mail
 import org.churchpresenter.icons.generated.resources.share_story_screenshot_dark
 import org.churchpresenter.icons.generated.resources.share_story_screenshot_light
+import org.churchpresenter.sharedui.utils.LocalMainWindowState
+import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
+import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.story_prompt_badge
 import org.churchpresenter.strings.generated.resources.story_prompt_body_1
 import org.churchpresenter.strings.generated.resources.story_prompt_body_2
@@ -66,15 +68,6 @@ import org.churchpresenter.strings.generated.resources.story_prompt_reassurance
 import org.churchpresenter.strings.generated.resources.story_prompt_screenshot
 import org.churchpresenter.strings.generated.resources.story_prompt_share
 import org.churchpresenter.strings.generated.resources.story_prompt_window_title
-import org.churchpresenter.sharedui.utils.LocalMainWindowState
-import org.churchpresenter.theme.ProvideUiScale
-import org.jetbrains.compose.resources.Font
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
@@ -86,6 +79,12 @@ import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.spacing20
 import org.churchpresenter.theme.spacing24
 import org.churchpresenter.theme.spacing28
+import org.churchpresenter.theme.ProvideUiScale
+import org.jetbrains.compose.resources.Font
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import churchpresenter.composeapp.generated.resources.Res as AppRes
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 private val STORY_IMAGE_COLUMN_WIDTH = 250.dp
 private const val STORY_MONITOR_NECK_FRACTION = 0.14f
@@ -187,13 +186,13 @@ private fun StoryIllustrationColumn() {
         modifier = Modifier
             .width(STORY_IMAGE_COLUMN_WIDTH)
             .fillMaxHeight()
-            .background(Brush.verticalGradient(listOf(palette.top, palette.bottom)))
+            .background(Brush.verticalGradient(listOf(palette.top, palette.bottom))),
     ) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .fillMaxHeight(STORY_GLOW_HEIGHT_FRACTION)
-                .background(Brush.radialGradient(listOf(palette.glow, Color.Transparent)))
+                .background(Brush.radialGradient(listOf(palette.glow, Color.Transparent))),
         )
         Column(
             modifier = Modifier.fillMaxSize().padding(horizontal = spacing16, vertical = spacing20),
@@ -207,7 +206,7 @@ private fun StoryIllustrationColumn() {
                 modifier = Modifier
                     .width(30.dp)
                     .height(2.dp)
-                    .background(palette.accent, AppTheme.shapes.mark)
+                    .background(palette.accent, AppTheme.shapes.mark),
             )
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -218,7 +217,6 @@ private fun StoryIllustrationColumn() {
                 fontFamily = quoteFont,
                 fontStyle = FontStyle.Italic,
                 fontSize = AppTheme.typography.headline.fontSize,
-                lineHeight = 25.sp,
                 color = palette.quote,
             )
         }
@@ -237,7 +235,7 @@ private fun StoryMonitor(palette: StoryPanelPalette) {
                 .shadow(18.dp, AppTheme.shapes.card)
                 .background(palette.bezel, AppTheme.shapes.card)
                 .border(1.dp, palette.bezelBorder, AppTheme.shapes.card)
-                .padding(spacing04)
+                .padding(spacing04),
         ) {
             val screenshot = if (AppTheme.colors.isDark) {
                 IconRes.drawable.share_story_screenshot_dark
@@ -255,13 +253,13 @@ private fun StoryMonitor(palette: StoryPanelPalette) {
             modifier = Modifier
                 .fillMaxWidth(STORY_MONITOR_NECK_FRACTION)
                 .height(11.dp)
-                .background(Brush.verticalGradient(listOf(palette.standTop, palette.standBottom)))
+                .background(Brush.verticalGradient(listOf(palette.standTop, palette.standBottom))),
         )
         Box(
             modifier = Modifier
                 .fillMaxWidth(STORY_MONITOR_BASE_FRACTION)
                 .height(5.dp)
-                .background(palette.standTop, AppTheme.shapes.badge)
+                .background(palette.standTop, AppTheme.shapes.badge),
         )
     }
 }
@@ -282,8 +280,7 @@ private fun StoryProseColumn(modifier: Modifier = Modifier) {
 
             Text(
                 text = stringResource(Res.string.story_prompt_heading),
-                style = AppTheme.typography.headline,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.headlineBold,
                 color = AppTheme.colors.onSurface,
             )
 
@@ -329,14 +326,12 @@ private fun StoryBadge() {
         Box(
             modifier = Modifier
                 .size(6.dp)
-                .background(AppTheme.colors.success, AppTheme.shapes.full)
+                .background(AppTheme.colors.success, AppTheme.shapes.full),
         )
         Spacer(modifier = Modifier.width(8.dp))
         Text(
             text = stringResource(Res.string.story_prompt_badge).uppercase(),
-            style = AppTheme.typography.captionSmall,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 0.9.sp,
+            style = AppTheme.typography.captionSmallBold,
             color = AppTheme.colors.onSuccessContainer,
         )
     }

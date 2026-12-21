@@ -6,7 +6,7 @@ Rules, structure and commands for this module only. The repo-wide rules are in t
 ## What it is
 
 The **shared data models** — the types the app, its server and its tests all pass around. A real
-Gradle module of this build: `include(":core-models")`, `implementation(projects.coreModels)`.
+Gradle module of this build: `include(":core-models")`, `implementation(project(":core-models"))`.
 
 **The package is `org.churchpresenter.core.models`**, and this module is the exception to the
 "keeps the package it always had" line every other module's notes carry. It held
@@ -97,7 +97,7 @@ helpers that used to share its file stayed behind in `:composeApp`.
 
 The module applies `java-test-fixtures` and publishes
 `testFixtures/kotlin/…/utils/KeyEventFixture.kt` — the way to build a Compose `KeyEvent` in a test
-without a window. Consume it as `testImplementation(testFixtures(projects.coreModels))`; put a new
+without a window. Consume it as `testImplementation(testFixtures(project(":core-models")))`; put a new
 shared fixture here rather than copying one into a second suite.
 
 ## Commands

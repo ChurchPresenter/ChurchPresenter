@@ -1,20 +1,20 @@
 package org.churchpresenter.media.viewmodel
 
-import org.jetbrains.skia.Image as SkiaImage
-import kotlinx.coroutines.withContext
-import androidx.compose.ui.graphics.toComposeImageBitmap
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.toComposeImageBitmap
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.churchpresenter.media.data.StockMediaClient
+import org.jetbrains.skia.Image as SkiaImage
 
 enum class StockSearchError { INVALID_KEY, RATE_LIMITED, NETWORK_ERROR, FAILURE }
 enum class StockDownloadError { NETWORK_ERROR, FAILURE }
@@ -27,7 +27,7 @@ enum class StockDownloadError { NETWORK_ERROR, FAILURE }
  */
 class StockMediaViewModel(
     private val mediaType: StockMediaClient.StockMediaType,
-    private val source: StockMediaClient.StockSource
+    private val source: StockMediaClient.StockSource,
 ) {
     private val viewModelScope = CoroutineScope(Dispatchers.Main + SupervisorJob())
 

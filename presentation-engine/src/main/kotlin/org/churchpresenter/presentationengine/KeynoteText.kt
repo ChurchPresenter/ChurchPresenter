@@ -99,7 +99,7 @@ object KeynoteText {
                     textBoxes(
                         drawable.children.map { it.drawable },
                         offsetX + geometry.x,
-                        offsetY + geometry.y
+                        offsetY + geometry.y,
                     )
                 else -> emptyList()
             }

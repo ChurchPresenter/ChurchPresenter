@@ -1,13 +1,13 @@
 package org.churchpresenter.planningcenter.ui
 
 import io.mockk.coEvery
-import io.mockk.slot
 import io.mockk.mockkObject
+import io.mockk.slot
 import io.mockk.unmockkObject
 import kotlinx.coroutines.runBlocking
-import org.churchpresenter.planningcenter.PlanningCenterClient
 import org.churchpresenter.planningcenter.OAuthAttempt
 import org.churchpresenter.planningcenter.PlanningCenterAuthServer
+import org.churchpresenter.planningcenter.PlanningCenterClient
 import java.net.URI
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
@@ -44,7 +44,7 @@ class PlanningCenterConnectFlowTest {
                 onConnected = { accessToken, refreshToken, expiresAtEpochMs, personName ->
                     recorder.connected = listOf(accessToken, refreshToken, expiresAtEpochMs, personName)
                 },
-                onError = { recorder.error = it }
+                onError = { recorder.error = it },
             )
         }
         return recorder
@@ -60,7 +60,7 @@ class PlanningCenterConnectFlowTest {
             PlanningCenterClient.exchangeCodeForToken(CLIENT_ID, CLIENT_SECRET, "auth-code", capture(verifier), any())
         } returns
             PlanningCenterClient.TokenOutcome.Success(
-                PlanningCenterClient.TokenSet("access-1", "refresh-1", 123456789L)
+                PlanningCenterClient.TokenSet("access-1", "refresh-1", 123456789L),
             )
         coEvery { PlanningCenterClient.getCurrentPerson(any(), any()) } returns
             PlanningCenterClient.PersonOutcome.Success(PlanningCenterClient.ConnectedPerson("Jane Doe"))
@@ -84,7 +84,7 @@ class PlanningCenterConnectFlowTest {
             PlanningCenterAuthServer.CallbackResult.Success("auth-code")
         coEvery { PlanningCenterClient.exchangeCodeForToken(any(), any(), any(), any(), any()) } returns
             PlanningCenterClient.TokenOutcome.Success(
-                PlanningCenterClient.TokenSet("access-1", "refresh-1", 123456789L)
+                PlanningCenterClient.TokenSet("access-1", "refresh-1", 123456789L),
             )
         coEvery { PlanningCenterClient.getCurrentPerson(any(), any()) } returns
             PlanningCenterClient.PersonOutcome.NetworkError

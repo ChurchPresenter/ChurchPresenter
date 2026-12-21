@@ -2,14 +2,14 @@ package org.churchpresenter.bibletab
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import org.churchpresenter.settings.BibleTranslationSettings
+import org.churchpresenter.sharedui.composables.OrderEntry
+import org.churchpresenter.sharedui.composables.OrderSelector
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_translation_order_panel_subtitle
 import org.churchpresenter.strings.generated.resources.move_translation_down
 import org.churchpresenter.strings.generated.resources.move_translation_up
-import org.churchpresenter.settings.BibleTranslationSettings
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.composables.OrderEntry
-import org.churchpresenter.sharedui.composables.OrderSelector
 
 private fun translationTitle(displayNames: Map<String, String>, translation: BibleTranslationSettings): String =
     (displayNames[translation.fileName] ?: translation.fileName.substringBeforeLast('.'))

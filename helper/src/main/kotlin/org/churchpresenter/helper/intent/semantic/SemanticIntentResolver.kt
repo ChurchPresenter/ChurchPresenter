@@ -7,30 +7,30 @@ import org.churchpresenter.helper.action.HelperAction
 import org.churchpresenter.helper.helperText
 import org.churchpresenter.helper.intent.IntentResolver
 import org.churchpresenter.helper.intent.KnownProfile
+import org.churchpresenter.helper.intent.Resolution
+import org.churchpresenter.helper.intent.ResolveContext
+import org.churchpresenter.helper.intent.RuleIntentResolver
 import org.churchpresenter.helper.intent.audienceProfile
+import org.churchpresenter.helper.intent.glossary.Glossaries
 import org.churchpresenter.helper.intent.helperTabName
+import org.churchpresenter.helper.intent.normalize
 import org.churchpresenter.helper.intent.profileNamedIn
 import org.churchpresenter.helper.intent.withoutName
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.sharedui.guide.ProfileFocus
-import org.churchpresenter.sharedui.guide.SettingsPage
-import org.churchpresenter.strings.generated.resources.helper_hint_profile_row
-import org.churchpresenter.strings.generated.resources.helper_hint_tab
-import org.churchpresenter.strings.generated.resources.helper_row_on_page
-import org.churchpresenter.strings.generated.resources.helper_settings_named
-import org.churchpresenter.helper.intent.ResolveContext
-import org.churchpresenter.helper.intent.Resolution
-import org.churchpresenter.helper.intent.RuleIntentResolver
-import org.churchpresenter.helper.intent.glossary.Glossaries
-import org.churchpresenter.helper.intent.normalize
 import org.churchpresenter.helper.pack.WickPack
 import org.churchpresenter.helper.pack.WickPacks
 import org.churchpresenter.helper.suggest.SuggestedRequest
 import org.churchpresenter.helper.suggest.keywordScores
 import org.churchpresenter.sharedui.guide.GuideTarget
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.ProfileFocus
+import org.churchpresenter.sharedui.guide.SettingsPage
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.allStringResources
 import org.churchpresenter.strings.generated.resources.helper_hint_control
+import org.churchpresenter.strings.generated.resources.helper_hint_profile_row
+import org.churchpresenter.strings.generated.resources.helper_hint_tab
+import org.churchpresenter.strings.generated.resources.helper_row_on_page
+import org.churchpresenter.strings.generated.resources.helper_settings_named
 
 /**
  * Wick's reader: the rules first, then — only for what they do not understand — a small sentence model

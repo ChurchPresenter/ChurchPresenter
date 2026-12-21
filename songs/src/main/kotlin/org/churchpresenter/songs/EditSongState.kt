@@ -10,13 +10,13 @@ import org.churchpresenter.core.models.songs.SONG_BACKGROUND_PREFIX
 import org.churchpresenter.core.models.songs.SONG_LOWER_THIRD_BACKGROUND_PREFIX
 import org.churchpresenter.core.models.songs.SongBackground
 import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.core.models.songs.SongTextOverrides
 import org.churchpresenter.core.models.songs.SongTranslation
 import org.churchpresenter.core.models.songs.SongTuning
 import org.churchpresenter.sharedui.utils.UsageEvent
 import org.churchpresenter.sharedui.utils.UsageEvents
 import org.churchpresenter.songchords.ChordTransposer
 import org.churchpresenter.songchords.SecondVoice
-import org.churchpresenter.core.models.songs.SongTextOverrides
 
 private const val BPM_MAX_DIGITS = 3
 private const val CAPO_MAX_DIGITS = 2
@@ -100,7 +100,7 @@ internal class EditSongState(private val song: SongItem) {
                 title = translation?.title.orEmpty(),
                 lyrics = TextFieldValue(translation?.lyrics?.joinToString("\n").orEmpty()),
             )
-        }
+        },
     )
         private set
 

@@ -6,7 +6,7 @@ Rules, structure and commands for this module only. The repo-wide rules are in t
 
 **Getting a Bible module onto disk**: the catalogues the app browses, the downloads behind them, and
 the converters that turn what arrives into the `.spb` format the app reads. A real Gradle module of
-this build: `include(":bible-formats")`, `implementation(projects.bibleFormats)`.
+this build: `include(":bible-formats")`, `implementation(project(":bible-formats"))`.
 
 Two halves that were always one job, split across a module boundary until now:
 

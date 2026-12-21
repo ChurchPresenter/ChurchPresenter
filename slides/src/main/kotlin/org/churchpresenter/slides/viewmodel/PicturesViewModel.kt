@@ -17,8 +17,8 @@ import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.sharedui.filechooser.FileChooser
 import org.churchpresenter.slides.SlidesOutput
 import org.churchpresenter.slides.SoundtrackOutput
-import org.churchpresenter.slides.data.SoundtrackStore
 import org.churchpresenter.slides.data.HiddenItemsStore
+import org.churchpresenter.slides.data.SoundtrackStore
 import org.churchpresenter.slides.data.firstVisibleIndex
 import java.io.File
 import java.io.IOException
@@ -221,7 +221,7 @@ class PicturesViewModel private constructor(
         folderPath: String,
         imageCount: Int,
         presenterManager: SlidesOutput? = null,
-        fetchBytes: suspend (index: Int) -> ByteArray?
+        fetchBytes: suspend (index: Int) -> ByteArray?,
     ) {
         clearImages()
         val displayFolder = File(folderPath)
@@ -232,7 +232,7 @@ class PicturesViewModel private constructor(
         parts.audio.clear()
         val cacheDir = File(
             System.getProperty("user.home"),
-            ".churchpresenter/instance-link/cache/picture-folders/$folderId"
+            ".churchpresenter/instance-link/cache/picture-folders/$folderId",
         )
         cacheDir.mkdirs()
         remoteLoadJob = scope.launch {
@@ -269,7 +269,7 @@ class PicturesViewModel private constructor(
                     val added = isActive && synchronized(state.imagesLock) { state.addUniqueLocked(cacheFile) }
                     if (added) {
                         parts.thumbnails.reportThumbnailFailures(
-                            listOfNotNull(parts.thumbnails.decodeThumbnail(cacheFile))
+                            listOfNotNull(parts.thumbnails.decodeThumbnail(cacheFile)),
                         )
                         presenterManager?.let { syncWithPresenter(it) }
                     }
@@ -300,7 +300,7 @@ class PicturesViewModel private constructor(
                 path = Path(defaultDirectory),
                 title = dialogTitle,
                 selectDirectory = true,
-                filters = emptyList()
+                filters = emptyList(),
             )
             if (dir != null) {
                 openFolder(dir.toFile())

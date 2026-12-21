@@ -1,12 +1,6 @@
 package org.churchpresenter.profiles
 
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.VerticalScrollbar
-import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
-import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -14,13 +8,16 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -28,11 +25,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.key
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_undo
 import org.churchpresenter.sharedui.composables.TooltipIconButton
 import org.churchpresenter.strings.generated.resources.Res
@@ -43,9 +40,6 @@ import org.churchpresenter.strings.generated.resources.book_names_old_testament
 import org.churchpresenter.strings.generated.resources.book_names_show_as
 import org.churchpresenter.strings.generated.resources.book_names_use_default
 import org.churchpresenter.strings.generated.resources.book_names_use_file_name
-import org.churchpresenter.theme.DefaultAppShapes
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
@@ -54,6 +48,10 @@ import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.spacing24
+import org.churchpresenter.theme.DefaultAppShapes
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 private val BUTTON_SHAPE = DefaultAppShapes.chip
 private val NUMBER_WIDTH = 34.dp
@@ -102,9 +100,7 @@ internal fun ColumnCaption(text: String, modifier: Modifier = Modifier) {
     Text(
         text.uppercase(),
         modifier = modifier,
-        fontSize = AppTheme.typography.overline.fontSize,
-        fontWeight = FontWeight.SemiBold,
-        letterSpacing = 0.6.sp,
+        style = AppTheme.typography.overlineSemiBold,
         color = AppTheme.colors.onSurfaceVariant,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
@@ -214,7 +210,6 @@ private fun BookTitle(localizedName: String, englishName: String, modifier: Modi
         Text(
             localizedName,
             fontSize = AppTheme.typography.label.fontSize,
-            lineHeight = 16.sp,
             color = AppTheme.colors.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -223,7 +218,6 @@ private fun BookTitle(localizedName: String, englishName: String, modifier: Modi
             Text(
                 englishName,
                 fontSize = AppTheme.typography.captionSmall.fontSize,
-                lineHeight = 13.sp,
                 color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

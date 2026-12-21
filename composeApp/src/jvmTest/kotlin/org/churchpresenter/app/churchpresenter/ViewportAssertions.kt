@@ -11,10 +11,10 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
-import org.churchpresenter.profiles.SETTINGS_PREVIEW_SCALED_TAG
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.unit.Dp
+import org.churchpresenter.profiles.SETTINGS_PREVIEW_SCALED_TAG
 
 /**
  * Measures what a fixed-size surface draws against the edges it is given, for the settings tabs'

@@ -1,10 +1,5 @@
 package org.churchpresenter.sharedui.composables
 
-import org.churchpresenter.hosanna.composables.field.DropdownTrigger
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.field.Menu
-import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -18,54 +13,58 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Info
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.foundation.text.KeyboardActions
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import kotlinx.coroutines.flow.first
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.DropdownTrigger
+import org.churchpresenter.hosanna.composables.field.Menu
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_add
+import org.churchpresenter.icons.generated.resources.ic_arrow_down
+import org.churchpresenter.icons.generated.resources.ic_arrow_up
+import org.churchpresenter.icons.generated.resources.ic_drag_dots
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_translation_order_hint
 import org.churchpresenter.strings.generated.resources.bible_translation_order_more
 import org.churchpresenter.strings.generated.resources.bible_translation_order_panel_title
 import org.churchpresenter.strings.generated.resources.drag_to_reorder_translation
-import org.churchpresenter.icons.generated.resources.ic_add
-import org.churchpresenter.icons.generated.resources.ic_arrow_down
-import org.churchpresenter.icons.generated.resources.ic_arrow_up
-import org.churchpresenter.icons.generated.resources.ic_drag_dots
-import kotlin.math.roundToInt
-import kotlinx.coroutines.flow.first
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import kotlin.math.roundToInt
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 private val ORDER_MENU_MAX_HEIGHT = 560.dp
 
@@ -145,11 +144,7 @@ fun OrderSelector(
             ) {
                 Text(
                     text = primaryName,
-                    style = AppTheme.typography.caption.copy(
-                        fontSize = AppTheme.typography.caption.fontSize,
-                        lineHeight = 13.sp,
-                        fontWeight = FontWeight.SemiBold
-                    ),
+                    style = AppTheme.typography.captionSemiBold,
                     color = AppTheme.colors.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -354,7 +349,7 @@ private fun OrderRow(
         Column(modifier = Modifier.weight(1f)) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(spacing06)
+                horizontalArrangement = Arrangement.spacedBy(spacing06),
             ) {
                 val nameStyle = AppTheme.typography.body.copy(
                     fontSize = AppTheme.typography.label.fontSize,
@@ -419,8 +414,7 @@ private fun OrderIndexBadge(index: Int, isPrimary: Boolean) {
     ) {
         Text(
             text = "${index + 1}",
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.captionSmallBold,
             color = if (isPrimary) {
                 AppTheme.colors.onPrimary
             } else {

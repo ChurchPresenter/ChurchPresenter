@@ -1,13 +1,5 @@
 package org.churchpresenter.liveoutput.settings
 
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.hosanna.composables.field.MenuItem
-import org.churchpresenter.hosanna.composables.field.Menu
-import org.churchpresenter.sharedui.guide.guideTarget
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.settings.mergingProfileOf
-import org.churchpresenter.settings.utils.Constants
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,8 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.surface.AlertDialog
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -32,22 +22,45 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.field.Menu
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.liveoutput.NdiManager
 import org.churchpresenter.liveoutput.NdiVideoRenderer
 import org.churchpresenter.ndi.NdiOutputMode
 import org.churchpresenter.ndi.NdiRuntimeStatus
 import org.churchpresenter.ndi.NdiSender
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.ScreenAssignment
+import org.churchpresenter.settings.addNdiOutput
+import org.churchpresenter.settings.mergingProfileOf
+import org.churchpresenter.settings.removeNdiOutput
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.settings.withNdiOutput
+import org.churchpresenter.sharedui.composables.CopyLinkIconButton
+import org.churchpresenter.sharedui.composables.LabeledSwitch
+import org.churchpresenter.sharedui.composables.SettingsSection
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
+import org.churchpresenter.sharedui.utils.SystemClipboard
+import org.churchpresenter.sharedui.utils.UrlOpener
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.add_ndi_output
 import org.churchpresenter.strings.generated.resources.apply
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.confirm_delete
-import org.churchpresenter.strings.generated.resources.output_profile_picker_tooltip
 import org.churchpresenter.strings.generated.resources.identify_screen
 import org.churchpresenter.strings.generated.resources.ndi_confirm_remove_message
 import org.churchpresenter.strings.generated.resources.ndi_enabled
@@ -77,29 +90,16 @@ import org.churchpresenter.strings.generated.resources.ndi_runtime_path_help
 import org.churchpresenter.strings.generated.resources.ndi_runtime_ready
 import org.churchpresenter.strings.generated.resources.ndi_runtime_unsupported_cpu
 import org.churchpresenter.strings.generated.resources.ndi_trademark
+import org.churchpresenter.strings.generated.resources.output_profile_picker_tooltip
 import org.churchpresenter.strings.generated.resources.remove
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.settings.ScreenAssignment
-import org.churchpresenter.settings.addNdiOutput
-import org.churchpresenter.settings.removeNdiOutput
-import org.churchpresenter.settings.withNdiOutput
-import org.churchpresenter.sharedui.composables.LabeledSwitch
-import org.churchpresenter.sharedui.composables.SettingsSection
-import org.jetbrains.compose.resources.stringResource
-import kotlin.io.path.Path
-import kotlin.io.path.absolutePathString
-import org.churchpresenter.sharedui.composables.CopyLinkIconButton
-import org.churchpresenter.sharedui.utils.SystemClipboard
-import org.churchpresenter.sharedui.utils.UrlOpener
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
+import org.jetbrains.compose.resources.stringResource
+import kotlin.io.path.Path
+import kotlin.io.path.absolutePathString
 
 private const val DISABLED_ALPHA = 0.5f
 private val NAME_FIELD_WIDTH = 150.dp
@@ -262,7 +262,7 @@ private fun NdiRuntimeRow(
             )
             StandardButton(
                 text = stringResource(Res.string.ndi_runtime_check_again),
-                // Off the UI thread for the same reason main.kt's first start is: this is a
+                // Off the UI thread for the same reason Main.kt's first start is: this is a
                 // `Native.load`, and on the click handler it would freeze the dialog while it ran.
                 onClick = { scope.launch(Dispatchers.IO) { NdiManager.ensureStarted(path) } },
                 hierarchy = ButtonHierarchy.Secondary,
@@ -318,7 +318,7 @@ private fun NdiRuntimeMessage(status: NdiRuntimeStatus) {
 
 /** One configured NDI output: its name, mode, size, rate and per-content-type toggles. */
 @Composable
-@Suppress("LongMethod")  // One card row, in the shape the sibling Browser Source card established.
+@Suppress("LongMethod") // One card row, in the shape the sibling Browser Source card established.
 private fun NdiOutputRow(
     index: Int,
     output: ScreenAssignment,

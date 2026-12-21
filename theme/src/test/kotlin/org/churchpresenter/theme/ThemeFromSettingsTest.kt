@@ -6,7 +6,7 @@ import kotlin.test.assertEquals
 /**
  * Turning the saved theme string back into a [ThemeMode] at startup.
  *
- * This replaced a hand-written `when` in `main.kt` that listed **nine of the ten** modes. The one it
+ * This replaced a hand-written `when` in `Main.kt` that listed **nine of the ten** modes. The one it
  * omitted was [ThemeMode.STUDIO] — which is offered in the top bar, the theme switcher *and* the
  * setup wizard, and has its own colour scheme — so picking Studio and restarting silently dropped the
  * user back on System. Nothing threw and nothing was logged; the theme just quietly reverted.
@@ -51,7 +51,8 @@ class ThemeFromSettingsTest {
     @Test
     fun `system itself round-trips rather than only being the fallback`() {
         assertEquals(
-            ThemeMode.SYSTEM, themeFromSettings("SYSTEM"),
+            ThemeMode.SYSTEM,
+            themeFromSettings("SYSTEM"),
             "SYSTEM must be reachable by name, not only by failing to match",
         )
     }

@@ -1,7 +1,5 @@
 package org.churchpresenter.songs
 
-import org.churchpresenter.hosanna.composables.interaction.chipClick
-import org.churchpresenter.sharedui.composables.ZoneLabel
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -15,39 +13,40 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.chipClick
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_arrow_down
+import org.churchpresenter.icons.generated.resources.ic_arrow_up
+import org.churchpresenter.sharedui.composables.ZoneLabel
 import org.churchpresenter.songchords.ChordTransposer
-import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.compose.resources.painterResource
-import org.churchpresenter.strings.generated.resources.song_insert_named_chord
-import org.churchpresenter.strings.generated.resources.song_chord_type
-import org.churchpresenter.strings.generated.resources.song_chord_root
+import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.song_chord_build
 import org.churchpresenter.strings.generated.resources.song_chord_major
 import org.churchpresenter.strings.generated.resources.song_chord_prefer_flats
 import org.churchpresenter.strings.generated.resources.song_chord_prefer_sharps
-import org.churchpresenter.icons.generated.resources.ic_arrow_up
-import org.churchpresenter.icons.generated.resources.ic_arrow_down
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.getValue
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.strings.generated.resources.song_chord_root
+import org.churchpresenter.strings.generated.resources.song_chord_type
+import org.churchpresenter.strings.generated.resources.song_insert_named_chord
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /**
  * Any chord at all, built from a root and a type — for the chords a key's seven do not cover.
@@ -143,8 +142,7 @@ internal fun ChordChip(text: String, highlighted: Boolean, onClick: () -> Unit) 
     Text(
         text = text,
         fontFamily = AppTheme.typography.code.fontFamily,
-        fontSize = AppTheme.typography.caption.fontSize,
-        fontWeight = FontWeight.Bold,
+        style = AppTheme.typography.captionBold,
         color = if (highlighted) primary else AppTheme.colors.onSurfaceVariant,
         textAlign = TextAlign.Center,
         modifier = Modifier

@@ -6,33 +6,23 @@
 
 package org.churchpresenter.songs
 
-import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
-import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.IconButton
-import androidx.compose.foundation.draganddrop.dragAndDropSource
-import org.churchpresenter.sharedui.utils.drawDragOutline
-import org.churchpresenter.sharedui.utils.scheduleItemDragData
-import org.churchpresenter.core.models.songs.sectionOrderAbbreviation
-import org.churchpresenter.sharedui.composables.SectionOrderTokens
-import org.churchpresenter.strings.generated.resources.song_order_as_written
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.HorizontalScrollbar
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.TooltipPlacement
-import androidx.compose.foundation.HorizontalScrollbar
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
-import org.churchpresenter.settings.SongColumnId
+import androidx.compose.foundation.draganddrop.dragAndDropSource
 import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -41,19 +31,17 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.rememberScrollbarAdapter
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import kotlinx.coroutines.flow.first
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
@@ -64,123 +52,134 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.isSecondary
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
-import org.churchpresenter.strings.generated.resources.songs_indexing
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.add_to_favorites
-import org.churchpresenter.strings.generated.resources.add_to_schedule
-import org.churchpresenter.strings.generated.resources.edit_song
-import org.churchpresenter.strings.generated.resources.go_live
+import kotlinx.coroutines.flow.first
+import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.core.models.songs.sectionOrderAbbreviation
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_delete
+import org.churchpresenter.icons.generated.resources.ic_edit
 import org.churchpresenter.icons.generated.resources.ic_go_live
+import org.churchpresenter.icons.generated.resources.ic_playlist_add
+import org.churchpresenter.icons.generated.resources.ic_star
+import org.churchpresenter.icons.generated.resources.ic_star_filled
+import org.churchpresenter.settings.SongColumnId
+import org.churchpresenter.sharedui.composables.BibleListRowShape
 import org.churchpresenter.sharedui.composables.ContextMenu
 import org.churchpresenter.sharedui.composables.ContextMenuDivider
 import org.churchpresenter.sharedui.composables.ContextMenuHeader
 import org.churchpresenter.sharedui.composables.ContextMenuItem
-import org.churchpresenter.sharedui.composables.contextMenuShortcut
-import org.churchpresenter.sharedui.models.ShortcutAction
-import org.churchpresenter.strings.generated.resources.delete_saved_string
-import org.churchpresenter.icons.generated.resources.ic_star
-import org.churchpresenter.icons.generated.resources.ic_star_filled
-import org.churchpresenter.icons.generated.resources.ic_edit
-import org.churchpresenter.icons.generated.resources.ic_playlist_add
-import org.churchpresenter.strings.generated.resources.remove_from_favorites
-import org.churchpresenter.strings.generated.resources.title
-import org.churchpresenter.strings.generated.resources.tune
-import org.churchpresenter.strings.generated.resources.author
-import org.churchpresenter.strings.generated.resources.composer
-import org.churchpresenter.sharedui.composables.initialPassCombinedClickable
-import org.churchpresenter.sharedui.composables.finalPassCombinedClickable
-import org.churchpresenter.core.models.songs.SongItem
-import org.churchpresenter.sharedui.models.Presenting
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.unit.Dp
-import org.churchpresenter.strings.generated.resources.song_search_match_lyrics
-import org.churchpresenter.strings.generated.resources.song_search_match_translation
-import org.churchpresenter.sharedui.utils.highlightedText
-import androidx.compose.foundation.ScrollState
-import androidx.compose.runtime.MutableState
-import org.churchpresenter.sharedui.composables.BibleListRowShape
+import org.churchpresenter.sharedui.composables.SectionOrderTokens
 import org.churchpresenter.sharedui.composables.bibleRowColors
+import org.churchpresenter.sharedui.composables.contextMenuShortcut
+import org.churchpresenter.sharedui.composables.finalPassCombinedClickable
+import org.churchpresenter.sharedui.composables.initialPassCombinedClickable
 import org.churchpresenter.sharedui.composables.rememberRowHover
 import org.churchpresenter.sharedui.composables.rowPad
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.models.ShortcutAction
+import org.churchpresenter.sharedui.utils.drawDragOutline
+import org.churchpresenter.sharedui.utils.highlightedText
+import org.churchpresenter.sharedui.utils.scheduleItemDragData
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.add_to_favorites
+import org.churchpresenter.strings.generated.resources.add_to_schedule
+import org.churchpresenter.strings.generated.resources.author
+import org.churchpresenter.strings.generated.resources.composer
+import org.churchpresenter.strings.generated.resources.delete_saved_string
+import org.churchpresenter.strings.generated.resources.edit_song
+import org.churchpresenter.strings.generated.resources.go_live
+import org.churchpresenter.strings.generated.resources.remove_from_favorites
+import org.churchpresenter.strings.generated.resources.song_order_as_written
+import org.churchpresenter.strings.generated.resources.song_search_match_lyrics
+import org.churchpresenter.strings.generated.resources.song_search_match_translation
+import org.churchpresenter.strings.generated.resources.songs_indexing
+import org.churchpresenter.strings.generated.resources.title
+import org.churchpresenter.strings.generated.resources.tune
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /** The song rows, their scroll-to-selection, and both scrollbars. */
 @Composable
 internal fun SongListScope.SongListBody(hScrollState: ScrollState, contentMinWidthDp: Dp, modifier: Modifier) {
     Column(modifier = modifier.fillMaxWidth()) {
-    Box(modifier = Modifier.weight(1f)) {
-        if (isLoading && filteredSongs.isEmpty()) {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    ProgressSpinner(size = ProgressSpinnerSize.Regular)
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        stringResource(Res.string.songs_indexing),
-                        style = AppTheme.typography.caption,
-                        color = AppTheme.colors.onSurfaceVariant
-                    )
+        Box(modifier = Modifier.weight(1f)) {
+            if (isLoading && filteredSongs.isEmpty()) {
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        ProgressSpinner(size = ProgressSpinnerSize.Regular)
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(
+                            stringResource(Res.string.songs_indexing),
+                            style = AppTheme.typography.caption,
+                            color = AppTheme.colors.onSurfaceVariant,
+                        )
+                    }
                 }
-            }
-        } else if (filteredSongs.isEmpty() && searchQuery.isNotBlank()) {
-            NoSongsMatch()
-        } else {
-            val lazyListState = rememberLazyListState()
+            } else if (filteredSongs.isEmpty() && searchQuery.isNotBlank()) {
+                NoSongsMatch()
+            } else {
+                val lazyListState = rememberLazyListState()
 
-        LaunchedEffect(selectedSongIndex, filteredSongs.size) {
-            if (selectedSongIndex >= 0 && selectedSongIndex < filteredSongs.size) {
-                delay(SONG_LIST_SCROLL_SETTLE_MS)
-                lazyListState.animateScrollToItem(selectedSongIndex)
-            }
-        }
+                LaunchedEffect(selectedSongIndex, filteredSongs.size) {
+                    if (selectedSongIndex >= 0 && selectedSongIndex < filteredSongs.size) {
+                        delay(SONG_LIST_SCROLL_SETTLE_MS)
+                        lazyListState.animateScrollToItem(selectedSongIndex)
+                    }
+                }
 
-        Row(modifier = Modifier.fillMaxSize()) {
-        Box(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxHeight()
-                .horizontalScroll(hScrollState)
-        ) {
-        LazyColumn(
-            state = lazyListState,
-            modifier = Modifier
-                .width(contentMinWidthDp)
-                .fillMaxHeight()
-                .padding(start = spacing06, end = spacing08),
-            contentPadding = PaddingValues(bottom = spacing08),
-            verticalArrangement = Arrangement.spacedBy(rowPad(spacing01)),
-        ) {
-            itemsIndexed(filteredSongs) { index, song ->
-                    SongRow(index, song)
+                Row(modifier = Modifier.fillMaxSize()) {
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                            .horizontalScroll(hScrollState),
+                    ) {
+                        LazyColumn(
+                            state = lazyListState,
+                            modifier = Modifier
+                                .width(contentMinWidthDp)
+                                .fillMaxHeight()
+                                .padding(start = 6.dp, end = 8.dp),
+                            contentPadding = PaddingValues(bottom = 8.dp),
+                            verticalArrangement = Arrangement.spacedBy(rowPad(1.dp)),
+                        ) {
+                            itemsIndexed(filteredSongs) { index, song ->
+                                SongRow(index, song)
+                            }
+                        }
+                    } // end horizontalScroll Box
+                } // end song list Row (spacer + scroll box)
+                VerticalScrollbar(
+                    modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
+                    adapter = rememberScrollbarAdapter(scrollState = lazyListState),
+                )
             }
         }
-        } // end horizontalScroll Box
-        } // end song list Row (spacer + scroll box)
-        VerticalScrollbar(
-            modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-            adapter = rememberScrollbarAdapter(scrollState = lazyListState)
-        )
+        Row(modifier = Modifier.fillMaxWidth()) {
+            HorizontalScrollbar(
+                modifier = Modifier.weight(1f).padding(end = spacing08),
+                adapter = rememberScrollbarAdapter(hScrollState),
+            )
         }
-    }
-    Row(modifier = Modifier.fillMaxWidth()) {
-        HorizontalScrollbar(
-            modifier = Modifier.weight(1f).padding(end = spacing08),
-            adapter = rememberScrollbarAdapter(hScrollState)
-        )
-    }
     } // end Column (song list + horizontal scrollbar)
 }
 
@@ -196,82 +195,82 @@ private fun SongListScope.SongRow(index: Int, song: SongItem) {
     val match = searchMatchFor(song)
     val dragColor = AppTheme.colors.primary
     Box {
-    // The row and the search-match line under it are one target: selected, clicked,
-    // double-clicked and right-clicked together.
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(BibleListRowShape)
-            .background(rowColors.background)
-            .hoverable(rowHover)
-            // Dragged onto the schedule, the song lands where it is let go. Only when the tab can
-            // add to the schedule at all.
-            .then(
-                if (onAddToSchedule != null) {
-                    Modifier.dragAndDropSource(drawDragDecoration = { drawDragOutline(dragColor) }) { _ ->
-                        scheduleItemDragData(song.toScheduleItem())
-                    }
-                } else {
-                    Modifier
-                }
-            )
-            .finalPassCombinedClickable(
-                onClick = {
-                    onSelectSong(index)
-                    if (isPresenting && live.songId != null) {
-                        onSelectSection(-1)
-                    }
-                    tabFocusRequester.requestFocus()
-                },
-                // Double-click sends it, the same four steps the context menu's
-                // Go Live runs -- and the same convention the schedule rows and the
-                // Bible panels already use.
-                onDoubleClick = {
-                    onSelectSong(index)
-                    sendToPresenter(true)
-                    onPresenting(Presenting.LYRICS)
-                    tabFocusRequester.requestFocus()
-                },
-            )
-            .padding(vertical = rowPad(spacing08))
-            .pointerInput(Unit) {
-                awaitPointerEventScope {
-                    while (true) {
-                        val event = awaitPointerEvent(PointerEventPass.Main)
-                        if (event.type == PointerEventType.Press &&
-                            event.button?.isSecondary == true
-                        ) {
-                            val pos = event.changes.first().position
-                            contextMenuOffset = with(density) {
-                                DpOffset(pos.x.toDp(), pos.y.toDp())
+        // The row and the search-match line under it are one target: selected, clicked,
+        // double-clicked and right-clicked together.
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(BibleListRowShape)
+                .background(rowColors.background)
+                .hoverable(rowHover)
+                // Dragged onto the schedule, the song lands where it is let go. Only when the tab can
+                // add to the schedule at all.
+                .then(
+                    if (onAddToSchedule != null) {
+                        Modifier.dragAndDropSource(drawDragDecoration = { drawDragOutline(dragColor) }) { _ ->
+                            scheduleItemDragData(song.toScheduleItem())
+                        }
+                    } else {
+                        Modifier
+                    },
+                )
+                .finalPassCombinedClickable(
+                    onClick = {
+                        onSelectSong(index)
+                        if (isPresenting && live.songId != null) {
+                            onSelectSection(-1)
+                        }
+                        tabFocusRequester.requestFocus()
+                    },
+                    // Double-click sends it, the same four steps the context menu's
+                    // Go Live runs -- and the same convention the schedule rows and the
+                    // Bible panels already use.
+                    onDoubleClick = {
+                        onSelectSong(index)
+                        sendToPresenter(true)
+                        onPresenting(Presenting.LYRICS)
+                        tabFocusRequester.requestFocus()
+                    },
+                )
+                .padding(vertical = rowPad(spacing08))
+                .pointerInput(Unit) {
+                    awaitPointerEventScope {
+                        while (true) {
+                            val event = awaitPointerEvent(PointerEventPass.Main)
+                            if (event.type == PointerEventType.Press &&
+                                event.button?.isSecondary == true
+                            ) {
+                                val pos = event.changes.first().position
+                                contextMenuOffset = with(density) {
+                                    DpOffset(pos.x.toDp(), pos.y.toDp())
+                                }
+                                showContextMenu = true
                             }
-                            showContextMenu = true
                         }
                     }
+                },
+        ) {
+            val textColor = if (isRowSelected) rowColors.ink else AppTheme.colors.onSurface
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                // All columns in visibleCols order — data cols use per-cell initialPassClickable,
+                // action cols are inline so reordering them is reflected in both header and rows
+                visibleCols.forEach { colId ->
+                    if (colId !in actionCols) {
+                        SongDataCell(colId, index, song, match, textColor)
+                    } else {
+                        SongActionCell(colId, song)
+                    }
                 }
-            },
-    ) {
-    val textColor = if (isRowSelected) rowColors.ink else AppTheme.colors.onSurface
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        // All columns in visibleCols order — data cols use per-cell initialPassClickable,
-        // action cols are inline so reordering them is reflected in both header and rows
-        visibleCols.forEach { colId ->
-            if (colId !in actionCols) {
-                SongDataCell(colId, index, song, match, textColor)
-            } else {
-                SongActionCell(colId, song)
+            }
+            if (match != null) {
+                SongMatchLine(
+                    match = match,
+                    query = searchQuery,
+                    indent = titleOffset(visibleCols, actionCols) { with(density) { colWidth(it).toDp() } },
+                )
             }
         }
-    }
-    if (match != null) {
-        SongMatchLine(
-            match = match,
-            query = searchQuery,
-            indent = titleOffset(visibleCols, actionCols) { with(density) { colWidth(it).toDp() } },
-        )
-    }
-    }
-    SongRowContextMenu(index, song, showContextMenuState, contextMenuOffset)
+        SongRowContextMenu(index, song, showContextMenuState, contextMenuOffset)
     } // Box
 }
 
@@ -298,18 +297,18 @@ private fun SongListScope.SongDataCell(
         return
     }
     val cellText = when (colId) {
-        SongColumnId.NUMBER     -> song.number
-        SongColumnId.ALIAS      -> song.alias
-        SongColumnId.TITLE      -> song.title
-        SongColumnId.SONGBOOK   -> song.songbook
-        SongColumnId.TUNE       -> song.tune
+        SongColumnId.NUMBER -> song.number
+        SongColumnId.ALIAS -> song.alias
+        SongColumnId.TITLE -> song.title
+        SongColumnId.SONGBOOK -> song.songbook
+        SongColumnId.TUNE -> song.tune
         SongColumnId.PLAY_COUNT -> {
             val count = playCountFor(song.songId) ?: 0
             if (count > 0) count.toString() else ""
         }
-        SongColumnId.AUTHOR     -> song.author
-        SongColumnId.COMPOSER   -> song.composer
-        else         -> ""
+        SongColumnId.AUTHOR -> song.author
+        SongColumnId.COMPOSER -> song.composer
+        else -> ""
     }
     SongCellTooltip(cellText) {
         Text(
@@ -319,16 +318,19 @@ private fun SongListScope.SongDataCell(
                 AnnotatedString(cellText)
             },
             // The title is what an operator scans for: bold and a size up from the other columns.
-            style = if (colId == SongColumnId.TITLE) AppTheme.typography.bodyStrong else AppTheme.typography.caption,
-            textAlign = if (colId == SongColumnId.PLAY_COUNT) TextAlign.End
-                        else TextAlign.Start,
+            style = if (colId == SongColumnId.TITLE) AppTheme.typography.bodySemiBold else AppTheme.typography.caption,
+            textAlign = if (colId == SongColumnId.PLAY_COUNT) {
+                TextAlign.End
+            } else {
+                TextAlign.Start
+            },
             modifier = Modifier
                 .width(with(density) { colWidth(colId).toDp() })
                 .songCellClicks(this, index)
                 .padding(horizontal = spacing08),
             maxLines = if (colId == SongColumnId.NUMBER) Int.MAX_VALUE else 1,
             overflow = TextOverflow.Ellipsis,
-            color = textColor
+            color = textColor,
         )
     }
     Box(modifier = Modifier.width(6.dp))
@@ -343,20 +345,20 @@ private fun SongCellTooltip(text: String, content: @Composable () -> Unit) {
                 Panel(
                     color = AppTheme.colors.inverseSurface,
                     shape = AppTheme.shapes.xs,
-                    tonalElevation = 4.dp
+                    tonalElevation = 4.dp,
                 ) {
                     Text(
                         text,
                         color = AppTheme.colors.inverseOnSurface,
                         modifier = Modifier.padding(horizontal = spacing08, vertical = spacing04),
-                        style = AppTheme.typography.caption
+                        style = AppTheme.typography.caption,
                     )
                 }
             }
         },
         tooltipPlacement = TooltipPlacement.ComponentRect(
             anchor = Alignment.BottomStart,
-            offset = DpOffset(0.dp, 4.dp)
+            offset = DpOffset(0.dp, 4.dp),
         ),
         content = content,
     )
@@ -393,12 +395,14 @@ private fun SongListScope.SongActionCell(colId: String, song: SongItem) {
         SongColumnId.ADD_TO_SCHEDULE -> IconButton(
             icon = painterResource(IconRes.drawable.ic_playlist_add),
             contentDescription = stringResource(Res.string.add_to_schedule),
-            onClick = { onAddToSchedule?.invoke(
-                song.number.toIntOrNull() ?: 0,
-                song.title,
-                song.songbook,
-                song.songId,
-            ) },
+            onClick = {
+                onAddToSchedule?.invoke(
+                    song.number.toIntOrNull() ?: 0,
+                    song.title,
+                    song.songbook,
+                    song.songId,
+                )
+            },
             size = IconButtonSize.Compact,
             hierarchy = ButtonHierarchy.Tertiary,
         )
@@ -406,12 +410,13 @@ private fun SongListScope.SongActionCell(colId: String, song: SongItem) {
             val isFav = song.songId in favorites
             IconButton(
                 icon = painterResource(
-                        if (isFav) IconRes.drawable.ic_star_filled else IconRes.drawable.ic_star
-                    ),
-                contentDescription = if (isFav)
-                        stringResource(Res.string.remove_from_favorites)
-                    else
-                        stringResource(Res.string.add_to_favorites),
+                    if (isFav) IconRes.drawable.ic_star_filled else IconRes.drawable.ic_star,
+                ),
+                contentDescription = if (isFav) {
+                    stringResource(Res.string.remove_from_favorites)
+                } else {
+                    stringResource(Res.string.add_to_favorites)
+                },
                 onClick = {
                     onToggleFavorite(song.songId)
                 },
@@ -535,14 +540,18 @@ private fun titleOffset(visibleCols: List<String>, actionCols: Set<String>, widt
 @Composable
 private fun SongMatchLine(match: SongSearchMatch, query: String, indent: Dp) {
     val (container, onContainer) = when (match.kind) {
-        SongMatchKind.TITLE -> AppTheme.colors.secondaryContainer to
-            AppTheme.colors.onSecondaryContainer
-        SongMatchKind.VERSE -> AppTheme.colors.tertiaryContainer to
-            AppTheme.colors.onTertiaryContainer
-        SongMatchKind.CHORUS -> AppTheme.colors.primaryContainer to
-            AppTheme.colors.onPrimaryContainer
-        SongMatchKind.OTHER_SECTION, SongMatchKind.LYRICS -> AppTheme.colors.surfaceVariant to
-            AppTheme.colors.onSurfaceVariant
+        SongMatchKind.TITLE ->
+            AppTheme.colors.secondaryContainer to
+                AppTheme.colors.onSecondaryContainer
+        SongMatchKind.VERSE ->
+            AppTheme.colors.tertiaryContainer to
+                AppTheme.colors.onTertiaryContainer
+        SongMatchKind.CHORUS ->
+            AppTheme.colors.primaryContainer to
+                AppTheme.colors.onPrimaryContainer
+        SongMatchKind.OTHER_SECTION, SongMatchKind.LYRICS ->
+            AppTheme.colors.surfaceVariant to
+                AppTheme.colors.onSurfaceVariant
     }
     val name = when (match.kind) {
         SongMatchKind.TITLE -> stringResource(Res.string.title)

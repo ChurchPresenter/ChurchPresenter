@@ -40,7 +40,10 @@ class BackgroundSettingsTabRecompositionTest {
                 BackgroundSettingsTab(settings = state, onSettingsChange = { state = it(state) })
             }
         }
-        block { next -> state = next; waitForIdle() }
+        block { next ->
+            state = next
+            waitForIdle()
+        }
     }
 
     private val imageSettings = AppSettings(

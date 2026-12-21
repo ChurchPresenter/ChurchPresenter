@@ -3,11 +3,11 @@ package org.churchpresenter.liveoutput.settings
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import org.churchpresenter.canvas.DeckLinkManager
-import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.core.models.scene.Scene
-import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.settings.ProjectionSettings
+import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.screenKey
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.settings.withScreenUsed
 
 /** The option [assignment]'s picture goes to: DeckLink by index, a screen by bounds. */
@@ -15,9 +15,13 @@ internal fun currentPrimaryOption(options: List<DisplayOption>, assignment: Scre
     matchOption(
         options,
         DisplayOption(
-            label = "", targetDisplay = assignment.targetDisplay, targetType = assignment.targetType,
-            boundsX = assignment.targetBoundsX, boundsY = assignment.targetBoundsY,
-            boundsW = assignment.targetBoundsW, boundsH = assignment.targetBoundsH,
+            label = "",
+            targetDisplay = assignment.targetDisplay,
+            targetType = assignment.targetType,
+            boundsX = assignment.targetBoundsX,
+            boundsY = assignment.targetBoundsY,
+            boundsW = assignment.targetBoundsW,
+            boundsH = assignment.targetBoundsH,
         ),
     )
 
@@ -26,9 +30,13 @@ internal fun currentKeyOption(options: List<DisplayOption>, assignment: ScreenAs
     matchOption(
         options,
         DisplayOption(
-            label = "", targetDisplay = assignment.keyTargetDisplay, targetType = assignment.keyTargetType,
-            boundsX = assignment.keyTargetBoundsX, boundsY = assignment.keyTargetBoundsY,
-            boundsW = assignment.keyTargetBoundsW, boundsH = assignment.keyTargetBoundsH,
+            label = "",
+            targetDisplay = assignment.keyTargetDisplay,
+            targetType = assignment.keyTargetType,
+            boundsX = assignment.keyTargetBoundsX,
+            boundsY = assignment.keyTargetBoundsY,
+            boundsW = assignment.keyTargetBoundsW,
+            boundsH = assignment.keyTargetBoundsH,
         ),
     )
 
@@ -48,8 +56,10 @@ private fun matchOption(options: List<DisplayOption>, wanted: DisplayOption): Di
 /** Whether [option] is a DeckLink port already used, or configured, as an input. */
 internal fun hasDeckLinkInputConflict(option: DisplayOption, scenes: List<Scene>): Boolean =
     option.targetType == Constants.TARGET_TYPE_DECKLINK && option.targetDisplay >= 0 &&
-        (DeckLinkManager.isInputActive(option.targetDisplay) ||
-            DeckLinkManager.isInputConfigured(option.targetDisplay, scenes))
+        (
+            DeckLinkManager.isInputActive(option.targetDisplay) ||
+                DeckLinkManager.isInputConfigured(option.targetDisplay, scenes)
+            )
 
 /**
  * Points slot [i]'s picture at [option], taking it off any other slot's picture, and off any key
@@ -78,7 +88,7 @@ fun withPrimaryTarget(
             targetBoundsX = option.boundsX,
             targetBoundsY = option.boundsY,
             targetBoundsW = option.boundsW,
-            targetBoundsH = option.boundsH
+            targetBoundsH = option.boundsH,
         ),
     )
     if (option.targetDisplay < 0) return newProj
@@ -112,7 +122,7 @@ internal fun withKeyTarget(
             keyTargetBoundsX = option.boundsX,
             keyTargetBoundsY = option.boundsY,
             keyTargetBoundsW = option.boundsW,
-            keyTargetBoundsH = option.boundsH
+            keyTargetBoundsH = option.boundsH,
         ),
     )
     if (option.targetDisplay < 0) return newProj
@@ -156,7 +166,7 @@ private fun ScreenAssignment.withoutPrimary(): ScreenAssignment = copy(
     targetBoundsX = Int.MIN_VALUE,
     targetBoundsY = Int.MIN_VALUE,
     targetBoundsW = 0,
-    targetBoundsH = 0
+    targetBoundsH = 0,
 )
 
 private fun ScreenAssignment.withoutKey(): ScreenAssignment = copy(
@@ -165,5 +175,5 @@ private fun ScreenAssignment.withoutKey(): ScreenAssignment = copy(
     keyTargetBoundsX = Int.MIN_VALUE,
     keyTargetBoundsY = Int.MIN_VALUE,
     keyTargetBoundsW = 0,
-    keyTargetBoundsH = 0
+    keyTargetBoundsH = 0,
 )

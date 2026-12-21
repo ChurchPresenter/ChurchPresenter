@@ -10,7 +10,7 @@ fun main() = application {
     Window(
         onCloseRequest = ::exitApplication,
         title = "ChurchPresenter Cross Editor",
-        state = rememberWindowState(width = 1100.dp, height = 700.dp)
+        state = rememberWindowState(width = 1100.dp, height = 700.dp),
     ) {
         AdminApp()
     }

@@ -1,13 +1,12 @@
 package org.churchpresenter.telemetry
 
-import org.churchpresenter.songchords.ChordTransposer
-
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.settings.bibleTranslationPositions
 import org.churchpresenter.settings.ScreenAssignment
+import org.churchpresenter.settings.bibleTranslationPositions
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.utils.UsageEvent
+import org.churchpresenter.songchords.ChordTransposer
 
 /**
  * Whether what is going live right now is genuinely a *multi-language* presentation.
@@ -126,7 +125,11 @@ fun hasAudienceOutput(
     deckLinkDeviceCount: Int,
     unusedScreens: Collection<String> = emptyList(),
 ): Boolean = outputs.any {
-    if (!it.isLiveOutput(unusedScreens)) false
-    else if (it.targetType == Constants.TARGET_TYPE_DECKLINK) deckLinkDeviceCount > 0
-    else screenCount >= 2
+    if (!it.isLiveOutput(unusedScreens)) {
+        false
+    } else if (it.targetType == Constants.TARGET_TYPE_DECKLINK) {
+        deckLinkDeviceCount > 0
+    } else {
+        screenCount >= 2
+    }
 }

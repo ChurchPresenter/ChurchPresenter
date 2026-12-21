@@ -2,12 +2,12 @@
 
 package org.churchpresenter.app.churchpresenter.dialogs
 
-import androidx.compose.ui.test.hasClickAction
-import androidx.compose.ui.test.hasTextExactly
-import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.SkikoComposeUiTest
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.hasTextExactly
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -16,9 +16,9 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.v2.runSkikoComposeUiTest
 import androidx.compose.ui.unit.Density
 import org.churchpresenter.app.churchpresenter.TestSingletons
-import org.churchpresenter.serverui.RemoteClientManager
 import org.churchpresenter.profiles.railTag
 import org.churchpresenter.server.CompanionServer
+import org.churchpresenter.serverui.RemoteClientManager
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.ProjectionSettings
@@ -132,10 +132,10 @@ class ProfileEditorWriteBackTest {
      */
     private fun SkikoComposeUiTest.alignVerseBlockTop() =
         run {
-        onNodeWithTag(railTag("BIBLE")).performClick()
-        waitForIdle()
-        segment("Top").performScrollTo().performClick()
-    }
+            onNodeWithTag(railTag("BIBLE")).performClick()
+            waitForIdle()
+            segment("Top").performScrollTo().performClick()
+        }
 
     @Test
     fun `an edit in the profile pane reaches the profile`() = profilesTab(twoProfiles()) { saved ->

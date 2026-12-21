@@ -1,7 +1,5 @@
 package org.churchpresenter.songs
 
-import org.churchpresenter.sharedui.guide.guideTarget
-import org.churchpresenter.sharedui.guide.GuideTargets
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -13,10 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
-import org.churchpresenter.hosanna.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -28,9 +22,22 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.calendar.model.formatDuration
+import org.churchpresenter.core.models.songs.MAX_SONG_TRANSLATIONS
 import org.churchpresenter.core.models.songs.SongBackground
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.core.models.songs.SongTuning
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.surface.VerticalDivider
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.operatorSongSettings
+import org.churchpresenter.sharedui.composables.PaneTab
+import org.churchpresenter.sharedui.composables.PaneTabRow
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.sharedui.utils.AppWindowRoot
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.cancel
@@ -38,25 +45,18 @@ import org.churchpresenter.strings.generated.resources.edit_song
 import org.churchpresenter.strings.generated.resources.new_song
 import org.churchpresenter.strings.generated.resources.save
 import org.churchpresenter.strings.generated.resources.simple_editor_open
-import org.churchpresenter.strings.generated.resources.song_stats
-import org.churchpresenter.strings.generated.resources.song_typical_live
-import org.churchpresenter.theme.ThemeMode
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.sharedui.composables.PaneTab
-import org.churchpresenter.sharedui.composables.PaneTabRow
-import org.churchpresenter.strings.generated.resources.song_pane_output
 import org.churchpresenter.strings.generated.resources.song_chords
 import org.churchpresenter.strings.generated.resources.song_pane_in_order
-import org.churchpresenter.settings.operatorSongSettings
-import org.churchpresenter.core.models.songs.MAX_SONG_TRANSLATIONS
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.strings.generated.resources.song_pane_output
+import org.churchpresenter.strings.generated.resources.song_stats
+import org.churchpresenter.strings.generated.resources.song_typical_live
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.ThemeMode
+import org.jetbrains.compose.resources.stringResource
 
 /** The Background button's slot: the app draws `:profiles`' `SongBackgroundButton` in it. */
 typealias SongBackgroundButtonSlot = @Composable (SongBackgroundButtonState) -> Unit
@@ -81,8 +81,13 @@ fun EditSongDialog(
      */
     typicalSeconds: Int? = null,
     onChordsVisibleChange: (Boolean) -> Unit = {},
-    onApplyBackgroundToSongbook: ((songbook: String, background: SongBackground,
-                                  lowerThirdBackground: SongBackground) -> Unit)? = null,
+    onApplyBackgroundToSongbook: (
+        (
+            songbook: String,
+            background: SongBackground,
+            lowerThirdBackground: SongBackground,
+        ) -> Unit
+    )? = null,
     /**
      * What the operator calls each of the song's languages, `0` being the primary -- blank where
      * unnamed. Install-wide rather than this song's: it is the name the profiles' song languages
@@ -182,8 +187,13 @@ fun EditSongContent(
     typicalSeconds: Int? = null,
     onChordsVisibleChange: (Boolean) -> Unit = {},
     isVisible: Boolean = true,
-    onApplyBackgroundToSongbook: ((songbook: String, background: SongBackground,
-                                  lowerThirdBackground: SongBackground) -> Unit)? = null,
+    onApplyBackgroundToSongbook: (
+        (
+            songbook: String,
+            background: SongBackground,
+            lowerThirdBackground: SongBackground,
+        ) -> Unit
+    )? = null,
     /** What each language is called install-wide -- see [EditSongDialog]. */
     languageNames: List<String> = emptyList(),
     /** What the outputs draw by -- see [EditSongDialog]. */
@@ -215,7 +225,7 @@ fun EditSongContent(
     AppWindowRoot(theme = theme) {
         Panel(
             modifier = Modifier.fillMaxSize(),
-            color = AppTheme.colors.background
+            color = AppTheme.colors.background,
         ) {
             Column(modifier = Modifier.fillMaxSize()) {
                 EditSongMetadata(

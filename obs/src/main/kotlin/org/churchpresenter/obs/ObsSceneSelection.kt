@@ -1,7 +1,7 @@
 package org.churchpresenter.obs
 
-import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.settings.OBSSettings
+import org.churchpresenter.sharedui.models.Presenting
 
 /**
  * The OBS scene to switch to when the live content type becomes [mode], or **null** to leave OBS

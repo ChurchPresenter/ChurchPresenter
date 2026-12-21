@@ -11,16 +11,16 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
-import org.churchpresenter.sharedui.composables.SearchFieldFocus
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.input.pointer.pointerInput
-import java.awt.Cursor
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.sharedui.composables.SearchFieldFocus
 import org.churchpresenter.sharedui.models.Presenting
-import androidx.compose.ui.unit.Density
 import org.churchpresenter.theme.AppTheme
+import java.awt.Cursor
 
 /**
  * Everything the song list's pieces read, for one composition: the pane's parameters and the column
@@ -90,7 +90,9 @@ internal class SongListScope(
     // NOTE: operates on visibleCols (set after state vars), returns index within visibleCols
     fun computeNewIdx(draggedId: String, accumX: Float, visibleCols: List<String>): Int =
         draggedColumnIndex(
-            draggedId, accumX, visibleCols,
+            draggedId,
+            accumX,
+            visibleCols,
             columnWidthPx = ::colWidth,
             handleWidthPx = with(density) { 6.dp.toPx() },
         )
@@ -109,7 +111,7 @@ internal class SongListScope(
                     detectHorizontalDragGestures(onDragEnd = { currentOnDragEnd() }) { _, amount ->
                         currentOnDrag(amount)
                     }
-                }
+                },
         )
     }
 }

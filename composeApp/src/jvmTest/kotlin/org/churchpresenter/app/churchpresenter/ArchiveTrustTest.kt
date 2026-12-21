@@ -1,5 +1,6 @@
 package org.churchpresenter.app.churchpresenter
 
+import org.junit.Assume.assumeTrue
 import java.io.File
 import java.util.concurrent.TimeUnit
 import kotlin.io.path.createTempDirectory
@@ -10,7 +11,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.junit.Assume.assumeTrue
 
 /**
  * Who the startup archive's folder may be trusted to. The rule itself ([accessProblem]) runs anywhere; the
@@ -104,7 +104,8 @@ class ArchiveTrustTest {
         assertNull(subject.problem(folder))
         // Users may read and run what is in it, and may not add, delete or re-own anything.
         val rules = ProcessBuilder(
-            File(System.getenv("SystemRoot"), "System32/icacls.exe").path, folder.path,
+            File(System.getenv("SystemRoot"), "System32/icacls.exe").path,
+            folder.path,
         ).redirectErrorStream(true).start().inputStream.bufferedReader().readText()
         assertTrue(rules.contains("(OI)(CI)(RX)"), rules)
         assertTrue(rules.lines().none { it.contains("BUILTIN\\Users") && it.contains("(M)") }, rules)
@@ -178,7 +179,10 @@ class ArchiveTrustTest {
         val real = File(root, "real").apply { mkdirs() }
         val link = File(root, "link")
         val made = ProcessBuilder("cmd.exe", "/d", "/c", "mklink", "/J", link.path, real.path)
-            .redirectErrorStream(true).start().apply { outputStream.close(); inputStream.readBytes() }.waitFor()
+            .redirectErrorStream(true).start().apply {
+                outputStream.close()
+                inputStream.readBytes()
+            }.waitFor()
         assumeTrue(made == 0)
 
         assertEquals("not a plain folder (link or junction)", subject.problem(link))

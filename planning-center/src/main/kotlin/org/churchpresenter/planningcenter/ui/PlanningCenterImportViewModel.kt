@@ -4,26 +4,26 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.churchpresenter.core.models.songs.SongFileName
+import org.churchpresenter.core.models.songs.SongFileParser
+import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.planningcenter.PcoItemType
+import org.churchpresenter.planningcenter.PlanningCenterClient
+import org.churchpresenter.planningcenter.PlanningCenterLyricsFormatter
+import org.churchpresenter.settings.SettingsManager
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.planning_center_error_not_connected
 import org.churchpresenter.strings.generated.resources.planning_center_error_plan_items
 import org.churchpresenter.strings.generated.resources.planning_center_error_plans
 import org.churchpresenter.strings.generated.resources.planning_center_error_service_types
 import org.churchpresenter.strings.generated.resources.planning_center_error_session_expired
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import org.churchpresenter.planningcenter.PcoItemType
-import org.churchpresenter.planningcenter.PlanningCenterClient
-import org.churchpresenter.planningcenter.PlanningCenterLyricsFormatter
-import org.churchpresenter.settings.SettingsManager
-import org.churchpresenter.core.models.songs.SongFileName
-import org.churchpresenter.core.models.songs.SongFileParser
-import org.churchpresenter.core.models.songs.SongItem
-import java.io.File
 import org.jetbrains.compose.resources.StringResource
+import java.io.File
 
 private const val TOKEN_REFRESH_MARGIN_MS = 60_000
 
@@ -55,7 +55,7 @@ class PlanningCenterImportViewModel(
     data class ImportPlanItem(
         val pco: PlanningCenterClient.PlanItem,
         val matchedSongId: String? = null,
-        val selected: Boolean = true
+        val selected: Boolean = true,
     )
 
     var serviceTypes by mutableStateOf<List<PlanningCenterClient.ServiceType>>(emptyList())
@@ -107,7 +107,7 @@ class PlanningCenterImportViewModel(
             val outcome = PlanningCenterClient.refreshAccessToken(
                 services.clientId,
                 services.clientSecret,
-                refreshToken
+                refreshToken,
             )
         ) {
             is PlanningCenterClient.TokenOutcome.Success -> {
@@ -237,7 +237,7 @@ class PlanningCenterImportViewModel(
      * "Details" box), so both need checking. Null only when none of the three has anything usable.
      */
     suspend fun fetchArrangementForAddSong(
-        pco: PlanningCenterClient.PlanItem
+        pco: PlanningCenterClient.PlanItem,
     ): PlanningCenterClient.ArrangementDetail? {
         val songId = pco.songId
         val arrangementId = pco.arrangementId
@@ -254,7 +254,7 @@ class PlanningCenterImportViewModel(
             ?.let {
                 PlanningCenterClient.ArrangementDetail(
                     chordChart = "",
-                    lyrics = PlanningCenterLyricsFormatter.htmlDetailsToPlainText(it)
+                    lyrics = PlanningCenterLyricsFormatter.htmlDetailsToPlainText(it),
                 )
             }
             ?.takeIf { it.lyrics.isNotBlank() }
@@ -289,7 +289,7 @@ class PlanningCenterImportViewModel(
             val filePath: String,
             val fileName: String,
             val slideCount: Int,
-            val fileType: String
+            val fileType: String,
         ) : ImportedMedia
         data class Picture(val folderPath: String, val folderName: String, val imageCount: Int) : ImportedMedia
         data class Media(val mediaUrl: String, val mediaTitle: String) : ImportedMedia
@@ -304,7 +304,7 @@ class PlanningCenterImportViewModel(
     suspend fun importAttachment(
         planId: String,
         itemId: String,
-        attachment: PlanningCenterClient.PlanAttachment
+        attachment: PlanningCenterClient.PlanAttachment,
     ): ImportedMedia? = withContext(Dispatchers.IO) {
         if (!ensureValidToken()) return@withContext null
         val urlOutcome = PlanningCenterClient.resolveAttachmentDownloadUrl(accessToken, attachment.id)
@@ -313,7 +313,7 @@ class PlanningCenterImportViewModel(
 
         val cacheDir = File(
             System.getProperty("user.home"),
-            ".churchpresenter/planning_center_cache/$planId/$itemId"
+            ".churchpresenter/planning_center_cache/$planId/$itemId",
         )
         val destination = File(cacheDir, attachment.filename)
         val outcome = PlanningCenterClient.downloadFile(resolvedUrl, destination)
@@ -327,7 +327,7 @@ class PlanningCenterImportViewModel(
                     filePath = file.absolutePath,
                     fileName = file.nameWithoutExtension,
                     slideCount = slideCount,
-                    fileType = ext
+                    fileType = ext,
                 )
             }
             "jpg", "jpeg", "png", "gif", "bmp", "webp" ->
@@ -373,56 +373,58 @@ class PlanSelection : PlanSelectionState {
     override var selectedAttachmentIds by mutableStateOf<Map<String, Set<String>>>(emptyMap())
         internal set
 
-        override fun toggleScriptureSelected(itemId: String, index: Int) {
-            val current = selectedScriptureIndices[itemId] ?: emptySet()
-            val updated = if (index in current) current - index else current + index
-            selectedScriptureIndices = selectedScriptureIndices + (itemId to updated)
-        }
+    override fun toggleScriptureSelected(itemId: String, index: Int) {
+        val current = selectedScriptureIndices[itemId] ?: emptySet()
+        val updated = if (index in current) current - index else current + index
+        selectedScriptureIndices = selectedScriptureIndices + (itemId to updated)
+    }
 
-        override fun toggleItemSelected(pcoItemId: String) {
-            var newSelected = false
-            planItems = planItems.map {
-                if (it.pco.id == pcoItemId) {
-                    newSelected = !it.selected
-                    it.copy(selected = newSelected)
-                } else it
-            }
-            // The row's own checkbox is the master for its attached files too — checking/unchecking
-            // it should select/deselect all of them, not leave their checkboxes independently stale.
-            attachmentsByItemId[pcoItemId]?.let { files ->
-                selectedAttachmentIds = selectedAttachmentIds +
-                    (pcoItemId to if (newSelected) files.map { file -> file.id }.toSet() else emptySet())
+    override fun toggleItemSelected(pcoItemId: String) {
+        var newSelected = false
+        planItems = planItems.map {
+            if (it.pco.id == pcoItemId) {
+                newSelected = !it.selected
+                it.copy(selected = newSelected)
+            } else {
+                it
             }
         }
-
-        /** True only when every row, detected scripture and attachment checkbox is currently checked. */
-        override val allSelected: Boolean
-            get() = planItems.isNotEmpty() &&
-                planItems.all { it.selected } &&
-                detectedScripturesByItemId.all { (id, verses) -> selectedScriptureIndices[id]?.size == verses.size } &&
-                attachmentsByItemId.all { (id, files) -> selectedAttachmentIds[id]?.size == files.size }
-
-        /** Master checkbox handler — selects or clears every row/scripture/attachment checkbox at once. */
-        override fun setAllSelected(selectAll: Boolean) {
-            planItems = planItems.map { it.copy(selected = selectAll) }
-            selectedScriptureIndices = detectedScripturesByItemId.mapValues { (_, verses) ->
-                if (selectAll) verses.indices.toSet() else emptySet()
-            }
-            selectedAttachmentIds = attachmentsByItemId.mapValues { (_, files) ->
-                if (selectAll) files.map { it.id }.toSet() else emptySet()
-            }
+        // The row's own checkbox is the master for its attached files too — checking/unchecking
+        // it should select/deselect all of them, not leave their checkboxes independently stale.
+        attachmentsByItemId[pcoItemId]?.let { files ->
+            selectedAttachmentIds = selectedAttachmentIds +
+                (pcoItemId to if (newSelected) files.map { file -> file.id }.toSet() else emptySet())
         }
+    }
 
-        /** Marks an item as resolved to a just-created (or matched) local song, for the dialog's list state. */
-        override fun markItemResolved(pcoItemId: String, songId: String) {
-            planItems = planItems.map { if (it.pco.id == pcoItemId) it.copy(matchedSongId = songId) else it }
-        }
+    /** True only when every row, detected scripture and attachment checkbox is currently checked. */
+    override val allSelected: Boolean
+        get() = planItems.isNotEmpty() &&
+            planItems.all { it.selected } &&
+            detectedScripturesByItemId.all { (id, verses) -> selectedScriptureIndices[id]?.size == verses.size } &&
+            attachmentsByItemId.all { (id, files) -> selectedAttachmentIds[id]?.size == files.size }
 
-        override fun toggleAttachmentSelected(itemId: String, attachmentId: String) {
-            val current = selectedAttachmentIds[itemId] ?: emptySet()
-            val updated = if (attachmentId in current) current - attachmentId else current + attachmentId
-            selectedAttachmentIds = selectedAttachmentIds + (itemId to updated)
+    /** Master checkbox handler — selects or clears every row/scripture/attachment checkbox at once. */
+    override fun setAllSelected(selectAll: Boolean) {
+        planItems = planItems.map { it.copy(selected = selectAll) }
+        selectedScriptureIndices = detectedScripturesByItemId.mapValues { (_, verses) ->
+            if (selectAll) verses.indices.toSet() else emptySet()
         }
+        selectedAttachmentIds = attachmentsByItemId.mapValues { (_, files) ->
+            if (selectAll) files.map { it.id }.toSet() else emptySet()
+        }
+    }
+
+    /** Marks an item as resolved to a just-created (or matched) local song, for the dialog's list state. */
+    override fun markItemResolved(pcoItemId: String, songId: String) {
+        planItems = planItems.map { if (it.pco.id == pcoItemId) it.copy(matchedSongId = songId) else it }
+    }
+
+    override fun toggleAttachmentSelected(itemId: String, attachmentId: String) {
+        val current = selectedAttachmentIds[itemId] ?: emptySet()
+        val updated = if (attachmentId in current) current - attachmentId else current + attachmentId
+        selectedAttachmentIds = selectedAttachmentIds + (itemId to updated)
+    }
 }
 
 private fun loadSongCatalog(): List<SongItem> {

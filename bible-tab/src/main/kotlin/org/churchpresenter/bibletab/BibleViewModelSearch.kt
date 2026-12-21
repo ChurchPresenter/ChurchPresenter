@@ -1,6 +1,5 @@
 package org.churchpresenter.bibletab
 
-import org.churchpresenter.settings.BracketMarkupFeature
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
@@ -8,6 +7,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.churchpresenter.bibletab.BibleViewModel.Companion.LIVE_SEARCH_DEBOUNCE_MS
+import org.churchpresenter.settings.BracketMarkupFeature
 
 fun BibleViewModel.updateSearchQuery(query: String) {
     _searchQuery.value = query

@@ -1,15 +1,15 @@
 package org.churchpresenter.sharedui.composables
 
+import org.churchpresenter.core.models.text.TextBackdrop
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.backdrop_mode_both
 import org.churchpresenter.strings.generated.resources.backdrop_mode_border
+import org.churchpresenter.strings.generated.resources.backdrop_mode_both
 import org.churchpresenter.strings.generated.resources.backdrop_mode_fill
 import org.churchpresenter.strings.generated.resources.backdrop_mode_off
 import org.churchpresenter.strings.generated.resources.backdrop_preset_black_bar
 import org.churchpresenter.strings.generated.resources.backdrop_preset_rounded_plate
 import org.churchpresenter.strings.generated.resources.backdrop_preset_soft_shade
 import org.churchpresenter.strings.generated.resources.backdrop_preset_thin_outline
-import org.churchpresenter.core.models.text.TextBackdrop
 import org.jetbrains.compose.resources.StringResource
 
 /**
@@ -25,7 +25,8 @@ enum class TextBackdropMode(val label: StringResource) {
     OFF(Res.string.backdrop_mode_off),
     FILL(Res.string.backdrop_mode_fill),
     BORDER(Res.string.backdrop_mode_border),
-    BOTH(Res.string.backdrop_mode_both);
+    BOTH(Res.string.backdrop_mode_both),
+    ;
 
     val drawsFill: Boolean get() = this == FILL || this == BOTH
     val drawsBorder: Boolean get() = this == BORDER || this == BOTH

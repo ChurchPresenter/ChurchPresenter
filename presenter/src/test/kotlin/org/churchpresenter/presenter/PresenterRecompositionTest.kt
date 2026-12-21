@@ -26,14 +26,22 @@ import kotlin.test.assertTrue
 class PresenterRecompositionTest {
 
     private val section = LyricSection(
-        header = "[Verse 1]", title = "Amazing Grace", songNumber = 42, type = Constants.SECTION_TYPE_VERSE,
+        header = "[Verse 1]",
+        title = "Amazing Grace",
+        songNumber = 42,
+        type = Constants.SECTION_TYPE_VERSE,
         lines = listOf("Amazing grace how sweet the sound"),
         translations = listOf(SectionTranslation(title = "Sublime Gracia", lines = listOf("Sublime gracia"))),
     )
 
     private fun verse(text: String, abbreviation: String) = SelectedVerse(
-        translationFileName = "${abbreviation.lowercase()}.spb", bibleAbbreviation = abbreviation,
-        bibleName = abbreviation, bookName = "John", chapter = 3, verseNumber = 16, verseText = text,
+        translationFileName = "${abbreviation.lowercase()}.spb",
+        bibleAbbreviation = abbreviation,
+        bibleName = abbreviation,
+        bookName = "John",
+        chapter = 3,
+        verseNumber = 16,
+        verseText = text,
     )
 
     private val verses = listOf(verse("For God so loved the world", "KJV"), verse("Ибо так возлюбил", "RST"))
@@ -57,7 +65,9 @@ class PresenterRecompositionTest {
     fun `a song fading keeps its full-screen slide`() = runComposeUiTest {
         fadesAndKeeps("Amazing grace") { alpha ->
             SongPresenter(
-                lyricSection = section, appSettings = AppSettings(), transitionAlpha = alpha,
+                lyricSection = section,
+                appSettings = AppSettings(),
+                transitionAlpha = alpha,
                 languageOverride = Constants.SONG_LANG_BOTH,
             )
         }
@@ -67,9 +77,14 @@ class PresenterRecompositionTest {
     fun `a song fading on a key output keeps its lower third`() = runComposeUiTest {
         fadesAndKeeps("Amazing grace") { alpha ->
             SongPresenter(
-                lyricSection = section, appSettings = AppSettings(), isLowerThird = true,
-                outputRole = Constants.OUTPUT_ROLE_KEY, transitionAlpha = alpha, lookAheadEnabled = true,
-                allLyricSections = listOf(section, section.copy(header = "[Verse 2]")), displaySectionIndex = 0,
+                lyricSection = section,
+                appSettings = AppSettings(),
+                isLowerThird = true,
+                outputRole = Constants.OUTPUT_ROLE_KEY,
+                transitionAlpha = alpha,
+                lookAheadEnabled = true,
+                allLyricSections = listOf(section, section.copy(header = "[Verse 2]")),
+                displaySectionIndex = 0,
             )
         }
     }
@@ -85,8 +100,11 @@ class PresenterRecompositionTest {
     fun `a Bible lower third fading on a key output keeps its verse`() = runComposeUiTest {
         fadesAndKeeps("For God so loved") { alpha ->
             BiblePresenter(
-                selectedVerses = verses, appSettings = bible, isLowerThird = true,
-                outputRole = Constants.OUTPUT_ROLE_KEY, transitionAlpha = alpha,
+                selectedVerses = verses,
+                appSettings = bible,
+                isLowerThird = true,
+                outputRole = Constants.OUTPUT_ROLE_KEY,
+                transitionAlpha = alpha,
             )
         }
     }

@@ -1,9 +1,6 @@
 package org.churchpresenter.theme.components
 
 import androidx.compose.foundation.VerticalScrollbar
-import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing04
-import org.churchpresenter.theme.spacing10
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -20,7 +17,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -35,16 +31,20 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.dropdownField
 import org.churchpresenter.theme.keyboardFocusRing
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing10
 
 @Composable
 fun DropdownSelector(
@@ -99,7 +99,7 @@ fun DropdownSelector(
                         letterSpacing = 0.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
                     )
                     Spacer(Modifier.height(1.dp))
                 }
@@ -108,11 +108,11 @@ fun DropdownSelector(
                     style = MaterialTheme.typography.bodySmall.copy(
                         fontSize = if (compact) 11.sp else 13.sp,
                         lineHeight = if (compact) 12.sp else 14.sp,
-                        fontWeight = FontWeight.Medium
+                        fontWeight = FontWeight.Medium,
                     ),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
             Spacer(Modifier.width(4.dp))
@@ -120,13 +120,13 @@ fun DropdownSelector(
                 imageVector = DropdownArrow,
                 contentDescription = null,
                 modifier = Modifier.size(14.dp),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         AppDropdownMenu(
             containerColor = MaterialTheme.colorScheme.surface,
             expanded = expanded,
-            onDismissRequest = { expanded = false }
+            onDismissRequest = { expanded = false },
         ) {
             val items: @Composable () -> Unit = {
                 options.forEachIndexed { index, (key, display) ->
@@ -137,7 +137,9 @@ fun DropdownSelector(
                             expanded = false
                         },
                         trailingIcon = itemTrailingContent?.let { content ->
-                            { Row { content(key, index) } }
+                            {
+                                Row { content(key, index) }
+                            }
                         },
                     )
                 }
@@ -175,7 +177,7 @@ fun DropdownSelector(
     items: List<String>,
     selected: String,
     onSelectedChange: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val expanded = rememberSaveable { mutableStateOf(false) }
 
@@ -189,7 +191,7 @@ fun DropdownSelector(
                     expanded.value = true
                 }
                 .padding(start = spacing10, end = spacing10, top = spacing04, bottom = spacing04),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(verticalArrangement = Arrangement.Center) {
                 if (label.isNotEmpty()) {
@@ -201,7 +203,7 @@ fun DropdownSelector(
                         letterSpacing = 0.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
                     )
                     Spacer(Modifier.height(1.dp))
                 }
@@ -210,7 +212,7 @@ fun DropdownSelector(
                     style = MaterialTheme.typography.bodySmall.copy(
                         fontSize = 13.sp,
                         lineHeight = 14.sp,
-                        fontWeight = FontWeight.Medium
+                        fontWeight = FontWeight.Medium,
                     ),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -221,13 +223,13 @@ fun DropdownSelector(
                 imageVector = DropdownArrow,
                 contentDescription = null,
                 modifier = Modifier.size(14.dp),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         AppDropdownMenu(
             containerColor = MaterialTheme.colorScheme.surface,
             expanded = expanded.value,
-            onDismissRequest = { expanded.value = false }
+            onDismissRequest = { expanded.value = false },
         ) {
             items.forEach { item ->
                 DropdownMenuItem(
@@ -235,7 +237,7 @@ fun DropdownSelector(
                     onClick = {
                         onSelectedChange(item)
                         expanded.value = false
-                    }
+                    },
                 )
             }
         }

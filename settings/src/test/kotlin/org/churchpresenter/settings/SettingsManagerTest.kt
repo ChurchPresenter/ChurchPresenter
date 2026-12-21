@@ -334,8 +334,8 @@ class SettingsManagerTest {
         assertEquals(
             original,
             backup.readText(),
-                "the oldest snapshot for a version is the one taken before any lossy rewrite, so it is the one " +
-                    "worth keeping",
+            "the oldest snapshot for a version is the one taken before any lossy rewrite, so it is the one " +
+                "worth keeping",
         )
     }
 
@@ -381,7 +381,8 @@ class SettingsManagerTest {
                 {"targetDisplay":0,"bibleMode":"primary"},
                 {"targetDisplay":1,"bibleMode":"secondary"},
                 {"targetDisplay":2,"bibleMode":"both"},
-                {"targetDisplay":3,"bibleMode":"off"}]}}""".trimIndent().replace("\n", ""),
+                {"targetDisplay":3,"bibleMode":"off"}]}}
+            """.trimIndent().replace("\n", ""),
         )
         val outputs = migrated.projectionSettings.screenAssignments.map { migrated.profileOf(it) }
 
@@ -526,11 +527,13 @@ class SettingsManagerTest {
         assertEquals("both", screenProfile.bibleMode)
         assertEquals(listOf(0), screenProfile.bibleTranslations)
         assertEquals(
-            "both", browserProfile.bibleMode,
+            "both",
+            browserProfile.bibleMode,
             "a browser source must not keep a mode the new code no longer understands",
         )
         assertEquals(
-            listOf(1), browserProfile.bibleTranslations,
+            listOf(1),
+            browserProfile.bibleTranslations,
             "\"secondary\" names position 1, on a browser source exactly as on a screen",
         )
     }
@@ -609,7 +612,8 @@ class SettingsManagerTest {
         assertEquals(StageMonitorZone.C, sm.zoneFor(StageMonitorContentType.ANNOUNCEMENT_TEXT))
         assertEquals(StageMonitorZone.D, sm.zoneFor(StageMonitorContentType.CLOCK))
         assertEquals(
-            StageMonitorZone.FULL_SCREEN, sm.zoneFor(StageMonitorContentType.MEDIA),
+            StageMonitorZone.FULL_SCREEN,
+            sm.zoneFor(StageMonitorContentType.MEDIA),
             "the two zones that were never positions keep their names",
         )
         assertEquals(StageMonitorZone.NONE, sm.zoneFor(StageMonitorContentType.WEB))

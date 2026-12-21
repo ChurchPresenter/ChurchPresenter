@@ -10,10 +10,10 @@ import org.churchpresenter.calendar.generated.resources.calendar_cue_action_scen
 import org.churchpresenter.calendar.generated.resources.calendar_cue_badge_go_live
 import org.churchpresenter.calendar.generated.resources.calendar_cue_badge_timer
 import org.churchpresenter.calendar.generated.resources.calendar_cue_item_missing
-import org.churchpresenter.core.models.schedule.CueAction
-import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.calendar.model.clockText
 import org.churchpresenter.calendar.model.cueFireTime
+import org.churchpresenter.core.models.schedule.CueAction
+import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.jetbrains.compose.resources.stringResource
 
 /** The words for a cue, shared by the pane, the settings tab and the sheet so they cannot drift. */
@@ -26,7 +26,7 @@ fun cueActionLabel(action: String): String = stringResource(
         CueAction.SCENE -> Res.string.calendar_cue_action_scene
         CueAction.BLANK -> Res.string.calendar_cue_action_blank
         else -> Res.string.calendar_cue_action_project
-    }
+    },
 )
 
 /** The small badge a cue row carries, or null for the actions that have none. */

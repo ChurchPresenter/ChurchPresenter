@@ -33,7 +33,10 @@ class SoftwareVideoPlayerTest {
         var opened = 0
         val open: () -> SoftwareVlc? = {
             opened++
-            SoftwareVlc(mp, { f, r -> format = f; render = r }, { released++ })
+            SoftwareVlc(mp, { f, r ->
+                format = f
+                render = r
+            }, { released++ })
         }
     }
 

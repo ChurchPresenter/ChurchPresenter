@@ -1,17 +1,9 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.app.churchpresenter.remote.shouldUseRemoteContent
-import androidx.compose.runtime.collectAsState
-import org.churchpresenter.bibletab.standardEnglishBookName
-import org.churchpresenter.sharedui.guide.WickPlace
-import org.churchpresenter.bible.Bible
-import androidx.compose.runtime.Composable
-import java.awt.GraphicsDevice
-import androidx.compose.runtime.LaunchedEffect
-import org.churchpresenter.helper.pack.WickPacks
-import org.churchpresenter.converter.ui.ConverterTab
-import org.churchpresenter.helper.action.describe
 import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -20,13 +12,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.sharedui.guide.LocalGuideTargetRegistry
 import org.churchpresenter.app.churchpresenter.dialogs.optionsTabIndexOf
-import org.churchpresenter.liveoutput.settings.DisplayOption
-import org.churchpresenter.liveoutput.settings.detectScreensFromAwt
-import org.churchpresenter.liveoutput.settings.withPrimaryTarget
-import org.churchpresenter.telemetry.hasAudienceOutput
+import org.churchpresenter.app.churchpresenter.remote.shouldUseRemoteContent
+import org.churchpresenter.bible.Bible
+import org.churchpresenter.bibletab.standardEnglishBookName
+import org.churchpresenter.canvas.DeckLinkManager
+import org.churchpresenter.converter.ui.ConverterTab
 import org.churchpresenter.core.models.songs.SongBackground
 import org.churchpresenter.core.models.songs.SongBackgroundType
 import org.churchpresenter.helper.HelperActionExecutor
@@ -37,6 +28,7 @@ import org.churchpresenter.helper.action.HelperAction
 import org.churchpresenter.helper.action.Persistence
 import org.churchpresenter.helper.action.UndoEntry
 import org.churchpresenter.helper.action.changedSections
+import org.churchpresenter.helper.action.describe
 import org.churchpresenter.helper.action.revertSections
 import org.churchpresenter.helper.action.scopeName
 import org.churchpresenter.helper.action.withBackgroundColor
@@ -44,33 +36,35 @@ import org.churchpresenter.helper.action.withFontStep
 import org.churchpresenter.helper.display.HelperScreen
 import org.churchpresenter.helper.display.screenLabel
 import org.churchpresenter.helper.helperText
-import org.churchpresenter.helper.intent.ResolveContext
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.strings.generated.resources.screen_number
-import org.churchpresenter.strings.generated.resources.omt_output_numbered
-import org.churchpresenter.strings.generated.resources.ndi_output_numbered
-import org.churchpresenter.strings.generated.resources.browser_source_output_label
-import org.churchpresenter.settings.ProjectionSettings
-import org.churchpresenter.helper.intent.KnownProfile
 import org.churchpresenter.helper.intent.KnownOutput
-import org.churchpresenter.helper.intent.semantic.SemanticIntentResolver
+import org.churchpresenter.helper.intent.KnownProfile
+import org.churchpresenter.helper.intent.ResolveContext
 import org.churchpresenter.helper.intent.helperTabName
+import org.churchpresenter.helper.intent.semantic.SemanticIntentResolver
+import org.churchpresenter.helper.pack.WickPacks
 import org.churchpresenter.helper.suggest.HelperSignals
 import org.churchpresenter.helper.suggest.suggestionsFor
 import org.churchpresenter.helper.ui.HelperInputs
 import org.churchpresenter.helper.ui.HelperOverlay
 import org.churchpresenter.helper.ui.WickIntro
-import org.churchpresenter.canvas.DeckLinkManager
+import org.churchpresenter.liveoutput.settings.DisplayOption
+import org.churchpresenter.liveoutput.settings.detectScreensFromAwt
+import org.churchpresenter.liveoutput.settings.withPrimaryTarget
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.HelperSettings
+import org.churchpresenter.settings.ProjectionSettings
 import org.churchpresenter.settings.QuickBackground
 import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.screenKey
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.LocalGuideTargetRegistry
+import org.churchpresenter.sharedui.guide.WickPlace
 import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.models.Tabs
 import org.churchpresenter.sharedui.utils.rememberScreenDevices
 import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.browser_source_output_label
 import org.churchpresenter.strings.generated.resources.helper_done_assign
 import org.churchpresenter.strings.generated.resources.helper_done_bg
 import org.churchpresenter.strings.generated.resources.helper_done_bg_service
@@ -84,6 +78,12 @@ import org.churchpresenter.strings.generated.resources.helper_undo_label_bg
 import org.churchpresenter.strings.generated.resources.helper_undo_label_font
 import org.churchpresenter.strings.generated.resources.helper_undo_label_screen
 import org.churchpresenter.strings.generated.resources.helper_undo_label_tab
+import org.churchpresenter.strings.generated.resources.ndi_output_numbered
+import org.churchpresenter.strings.generated.resources.omt_output_numbered
+import org.churchpresenter.strings.generated.resources.screen_number
+import org.churchpresenter.telemetry.hasAudienceOutput
+import org.jetbrains.compose.resources.stringResource
+import java.awt.GraphicsDevice
 
 /**
  * The helper lamp in the main window's corner, fed from the app's own state. [refreshPack] fetches Wick's
@@ -104,12 +104,14 @@ internal fun AppRootState.HelperHost(
     val lift = with(LocalDensity.current) { liftPx.toDp() }
     // Measured inside the lift, so adding the lift back gives where the corner itself is. While Settings
     // or another window carries the lamp, it is that window's: this one could not be typed into.
-    if (helperState.session.otherLamps == 0) WickLamp(
-        modifier.padding(bottom = lift).onGloballyPositioned {
-            cornerBottom = it.boundsInRoot().bottom + liftPx
-        },
-        WickPlace.Main(helperCurrentTab),
-    )
+    if (helperState.session.otherLamps == 0) {
+        WickLamp(
+            modifier.padding(bottom = lift).onGloballyPositioned {
+                cornerBottom = it.boundsInRoot().bottom + liftPx
+            },
+            WickPlace.Main(helperCurrentTab),
+        )
+    }
     if (wickIntroShowing) {
         WickIntro(
             onDone = {
@@ -342,7 +344,8 @@ internal class AppHelperExecutor(private val root: AppRootState) : HelperActionE
         is HelperAction.ShowTab -> showTab(action.tab)
         // Handled by the helper itself; never sent here.
         is HelperAction.Highlight, is HelperAction.ShowShortcut, HelperAction.UndoLast,
-        HelperAction.Greet, HelperAction.Thanks, HelperAction.ShowCommands -> ActionOutcome.Done()
+        HelperAction.Greet, HelperAction.Thanks, HelperAction.ShowCommands,
+        -> ActionOutcome.Done()
         is HelperAction.Say -> ActionOutcome.Done(message = action.text)
         is HelperAction.OpenShortcutRow -> {
             root.helperState.session.shortcutFocus = action.action.name

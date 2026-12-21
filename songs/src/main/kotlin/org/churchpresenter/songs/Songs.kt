@@ -1,8 +1,8 @@
 package org.churchpresenter.songs
 
+import androidx.compose.runtime.mutableStateListOf
 import org.churchpresenter.core.models.songs.SongFileParser
 import org.churchpresenter.core.models.songs.SongItem
-import androidx.compose.runtime.mutableStateListOf
 import org.churchpresenter.settings.utils.Constants
 import java.nio.charset.StandardCharsets
 import java.nio.file.Files
@@ -98,8 +98,8 @@ class Songs {
                             tune = key,
                             author = author,
                             composer = composer,
-                            lyrics = lyrics
-                        )
+                            lyrics = lyrics,
+                        ),
                     )
                 }
             }
@@ -124,11 +124,11 @@ class Songs {
         return items.filter { song ->
             when (filterType) {
                 Constants.CONTAINS -> song.title.contains(query, ignoreCase = true) ||
-                            song.number.contains(query, ignoreCase = true)
+                    song.number.contains(query, ignoreCase = true)
                 Constants.STARTS_WITH -> song.title.startsWith(query, ignoreCase = true) ||
-                               song.number.startsWith(query, ignoreCase = true)
+                    song.number.startsWith(query, ignoreCase = true)
                 Constants.EXACT_MATCH -> song.title.equals(query, ignoreCase = true) ||
-                               song.number.equals(query, ignoreCase = true)
+                    song.number.equals(query, ignoreCase = true)
                 else -> song.title.contains(query, ignoreCase = true)
             }
         }

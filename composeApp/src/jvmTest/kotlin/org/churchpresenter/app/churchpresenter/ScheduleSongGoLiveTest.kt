@@ -2,32 +2,32 @@
 
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import kotlinx.coroutines.flow.MutableSharedFlow
-import org.churchpresenter.app.churchpresenter.remote.RemoteSongSelection
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
-import org.churchpresenter.statistics.StatisticsManager
+import org.churchpresenter.app.churchpresenter.remote.RemoteSongSelection
+import org.churchpresenter.companionsurface.CompanionSatelliteViewModel
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.core.models.songs.SongFileParser
+import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.schedule.SCHEDULE_ROW_CARD_TAG
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.SongSettings
+import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.models.Tabs
 import org.churchpresenter.sharedui.utils.LiveHistoryLogger
 import org.churchpresenter.sharedui.utils.TrainingDataLogger
-import org.churchpresenter.companionsurface.CompanionSatelliteViewModel
-import org.churchpresenter.liveoutput.PresenterManager
-import org.churchpresenter.core.models.songs.SongFileParser
-import org.churchpresenter.core.models.songs.SongItem
-import org.churchpresenter.core.models.songs.LyricSection
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.SongSettings
+import org.churchpresenter.statistics.StatisticsManager
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
@@ -107,7 +107,10 @@ class ScheduleSongGoLiveTest {
                     live = LiveOutputCallbacks(
                         presenting = { presenter.setPresentingMode(it) },
                         onVerseSelected = { presenter.setSelectedVerses(it) },
-                        onSongItemSelected = { pushed += it; presenter.setLyricSection(it) },
+                        onSongItemSelected = {
+                            pushed += it
+                            presenter.setLyricSection(it)
+                        },
                         onSectionIndexChanged = { presenter.setSongDisplaySectionIndex(it) },
                         onLineIndexChanged = { presenter.setSongDisplayLineIndex(it) },
                     ),
@@ -155,7 +158,10 @@ class ScheduleSongGoLiveTest {
                     live = LiveOutputCallbacks(
                         presenting = { presenter.setPresentingMode(it) },
                         onVerseSelected = { presenter.setSelectedVerses(it) },
-                        onSongItemSelected = { pushed += it; presenter.setLyricSection(it) },
+                        onSongItemSelected = {
+                            pushed += it
+                            presenter.setLyricSection(it)
+                        },
                     ),
                     flows = RemoteControlFlows(remoteSelectSongFlow = remoteSongs),
                 )
@@ -163,7 +169,11 @@ class ScheduleSongGoLiveTest {
         }
         waitForIdle()
         val row = ScheduleItem.SongItem(
-            id = "r", songNumber = 1, title = "A Test Song", songbook = "Hymnal", songId = "Hymnal::1",
+            id = "r",
+            songNumber = 1,
+            title = "A Test Song",
+            songbook = "Hymnal",
+            songId = "Hymnal::1",
         )
         remoteSongs.tryEmit(RemoteSongSelection(row, goLive = true, source = "remote"))
         waitUntil(timeoutMillis = 5_000) { presenter.slideContent.value == Presenting.LYRICS }

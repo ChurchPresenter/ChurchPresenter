@@ -1,6 +1,5 @@
 package org.churchpresenter.signage.tab
 
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,13 +8,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Campaign
 import androidx.compose.material.icons.filled.CloudOff
-import org.churchpresenter.hosanna.composables.surface.LocalContentColor
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -26,26 +24,23 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.layout.widthIn
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import org.churchpresenter.strings.generated.resources.signage_no_screens
-import org.churchpresenter.strings.generated.resources.signage_server_off_title
-import org.churchpresenter.strings.generated.resources.signage_summary
-import org.churchpresenter.strings.generated.resources.tab_signage
-import java.io.IOException
-import java.nio.file.Path
-import java.time.Clock
+import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.LocalContentColor
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.sharedui.filechooser.FileChooser
 import org.churchpresenter.sharedui.utils.UrlOpener
 import org.churchpresenter.signage.core.Features
@@ -59,14 +54,14 @@ import org.churchpresenter.signage.smugmug.SmugMugSite
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.signage_default_name
 import org.churchpresenter.strings.generated.resources.signage_message_button
+import org.churchpresenter.strings.generated.resources.signage_no_screens
 import org.churchpresenter.strings.generated.resources.signage_no_screens_hint
 import org.churchpresenter.strings.generated.resources.signage_screens
 import org.churchpresenter.strings.generated.resources.signage_server_off
+import org.churchpresenter.strings.generated.resources.signage_server_off_title
+import org.churchpresenter.strings.generated.resources.signage_summary
 import org.churchpresenter.strings.generated.resources.signage_turn_on_server
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.strings.generated.resources.tab_signage
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
@@ -75,6 +70,10 @@ import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.spacing28
 import org.churchpresenter.theme.spacing36
+import org.jetbrains.compose.resources.stringResource
+import java.io.IOException
+import java.nio.file.Path
+import java.time.Clock
 
 /**
  * The Signage tab: the lobby screens this ChurchPresenter owns, the ones asking to
@@ -212,8 +211,7 @@ private fun SignageHeader(
         Column(Modifier.weight(1f)) {
             Text(
                 stringResource(Res.string.tab_signage),
-                style = AppTheme.typography.title,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.titleBold,
             )
             Text(
                 summary,
@@ -238,21 +236,21 @@ private fun SignageHeader(
 
 /** What a screen card's controls do, through [controller]; [onPreviewOpen] says which picture is open big. */
 private fun screenActions(controller: SignageController, onPreviewOpen: (String?) -> Unit) = ScreenActions(
-        onPlay = controller::play,
-        onIdentify = { controller.controls.identify(it) },
-        onRename = controller.controls::rename,
-        onRemove = controller::remove,
-        onWipe = controller::wipe,
-        onUpdate = controller.controls::update,
-        onPreviewOpen = onPreviewOpen,
-        onTestWebPages = { controller.controls.testWebPages(it) },
-        onSchedule = controller.plans::setSchedule,
-        onOrientation = controller.plans::setOrientation,
-        onKioskPin = controller.plans::setKioskPin,
-        onGesture = controller.plans::setGesture,
-        onPower = { id, action -> controller.power.run(id, action) },
-        onTv = { id, on -> controller.power.tv(id, on) },
-    )
+    onPlay = controller::play,
+    onIdentify = { controller.controls.identify(it) },
+    onRename = controller.controls::rename,
+    onRemove = controller::remove,
+    onWipe = controller::wipe,
+    onUpdate = controller.controls::update,
+    onPreviewOpen = onPreviewOpen,
+    onTestWebPages = { controller.controls.testWebPages(it) },
+    onSchedule = controller.plans::setSchedule,
+    onOrientation = controller.plans::setOrientation,
+    onKioskPin = controller.plans::setKioskPin,
+    onGesture = controller.plans::setGesture,
+    onPower = { id, action -> controller.power.run(id, action) },
+    onTv = { id, on -> controller.power.tv(id, on) },
+)
 
 /** What the playlist panel and the Add menu do, through [controller]. */
 private fun folderActions(
@@ -406,8 +404,7 @@ private fun NoScreens() {
         KindTile(TileKind.SCREEN, size = 56.dp)
         Text(
             stringResource(Res.string.signage_no_screens),
-            style = AppTheme.typography.title,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.titleBold,
             modifier = Modifier.padding(top = spacing06),
         )
         Text(
@@ -438,8 +435,7 @@ private fun ServerOffBanner(onTurnOnServer: () -> Unit) {
         title = {
             Text(
                 stringResource(Res.string.signage_server_off_title),
-                style = AppTheme.typography.body,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.bodyBold,
             )
         },
         hint = stringResource(Res.string.signage_server_off),

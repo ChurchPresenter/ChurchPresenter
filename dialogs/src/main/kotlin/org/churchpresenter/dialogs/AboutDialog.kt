@@ -12,66 +12,65 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.lerp
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_app_icon
+import org.churchpresenter.icons.generated.resources.ic_copy
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.sharedui.filechooser.FileChooser
+import org.churchpresenter.sharedui.utils.AppWindowRoot
 import org.churchpresenter.sharedui.utils.LocalMainWindowState
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.sharedui.utils.SystemClipboard
+import org.churchpresenter.sharedui.utils.UrlOpener
+import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.about_copyright
-import org.churchpresenter.strings.generated.resources.ndi_trademark
 import org.churchpresenter.strings.generated.resources.about_title
-import org.churchpresenter.strings.generated.resources.app_name
 import org.churchpresenter.strings.generated.resources.action_ok
+import org.churchpresenter.strings.generated.resources.app_name
 import org.churchpresenter.strings.generated.resources.diagnostic_info_save_failed
 import org.churchpresenter.strings.generated.resources.diagnostic_info_saved
+import org.churchpresenter.strings.generated.resources.ndi_trademark
 import org.churchpresenter.strings.generated.resources.open_crash_logs
 import org.churchpresenter.strings.generated.resources.report_bug
 import org.churchpresenter.strings.generated.resources.save_diagnostic_info
 import org.churchpresenter.strings.generated.resources.submit_feature_request
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.sharedui.filechooser.FileChooser
-import org.churchpresenter.sharedui.utils.AppWindowRoot
-import org.churchpresenter.theme.ThemeMode
+import org.churchpresenter.strings.generated.resources.tooltip_copy_link
 import org.churchpresenter.telemetry.DeviceInfoReport
 import org.churchpresenter.telemetry.TelemetryIdentity
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing24
+import org.churchpresenter.theme.ThemeMode
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.icons.generated.resources.ic_app_icon
 import java.awt.Desktop
-import java.awt.Window as AwtWindow
 import java.io.File
 import javax.swing.JOptionPane
 import javax.swing.filechooser.FileNameExtensionFilter
 import kotlin.io.path.extension
 import kotlin.io.path.nameWithoutExtension
 import kotlin.io.path.writeText
-import org.churchpresenter.sharedui.utils.SystemClipboard
-import org.churchpresenter.sharedui.utils.UrlOpener
-import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.icons.generated.resources.ic_copy
-import org.churchpresenter.strings.generated.resources.tooltip_copy_link
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing08
-import org.churchpresenter.theme.spacing24
+import java.awt.Window as AwtWindow
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 private const val GRADIENT_DARKEN = 0.45f
 
@@ -119,7 +118,7 @@ private fun IssueLinkRow(
 ) {
     Row(
         horizontalArrangement = Arrangement.spacedBy(spacing08),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         StandardButton(
             text = label,
@@ -163,32 +162,31 @@ fun AboutDialogContent(
     AppWindowRoot(theme = theme) {
         Panel(
             modifier = Modifier.fillMaxSize(),
-            color = AppTheme.colors.background
+            color = AppTheme.colors.background,
         ) {
             Column(
                 modifier = Modifier.fillMaxSize().padding(spacing24),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
+                verticalArrangement = Arrangement.Center,
             ) {
                 // App icon on a gradient tile
                 AppIconTile()
                 Spacer(modifier = Modifier.height(16.dp))
                 Text(
                     text = stringResource(Res.string.app_name),
-                    style = AppTheme.typography.display,
-                    fontWeight = FontWeight.Bold
+                    style = AppTheme.typography.displayBold,
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
                     text = versionDisplay,
                     style = AppTheme.typography.body,
-                    color = AppTheme.colors.onSurfaceVariant
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = stringResource(Res.string.about_copyright, "2026"),
                     style = AppTheme.typography.caption,
-                    color = AppTheme.colors.onSurfaceVariant
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 // Required by NDI's licence terms wherever the app offers NDI, alongside the same
@@ -197,7 +195,7 @@ fun AboutDialogContent(
                 Text(
                     text = stringResource(Res.string.ndi_trademark),
                     style = AppTheme.typography.caption,
-                    color = AppTheme.colors.onSurfaceVariant
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 // One link per row rather than two side by side. Side by side, the copy buttons
@@ -256,16 +254,16 @@ private fun AppIconTile() {
                 Brush.linearGradient(
                     listOf(
                         lerp(AppTheme.colors.primary, AppTheme.colors.projector, GRADIENT_DARKEN),
-                        AppTheme.colors.primary
-                    )
-                )
+                        AppTheme.colors.primary,
+                    ),
+                ),
             ),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Image(
             painter = painterResource(IconRes.drawable.ic_app_icon),
             contentDescription = null,
-            modifier = Modifier.size(44.dp)
+            modifier = Modifier.size(44.dp),
         )
     }
 }
@@ -285,7 +283,7 @@ private fun SaveDiagnosticInfoButton(appSettings: AppSettings, identity: Telemet
                     location = null,
                     suggestedName = "churchpresenter-diagnostic-info.txt",
                     filters = listOf(FileNameExtensionFilter("Text (*.txt)", "txt")),
-                    title = saveTitle
+                    title = saveTitle,
                 )
                 if (path != null) {
                     try {
@@ -300,14 +298,14 @@ private fun SaveDiagnosticInfoButton(appSettings: AppSettings, identity: Telemet
                             AwtWindow.getWindows().firstOrNull { it.isActive },
                             savedMsg,
                             saveTitle,
-                            JOptionPane.INFORMATION_MESSAGE
+                            JOptionPane.INFORMATION_MESSAGE,
                         )
                     } catch (_: Exception) {
                         JOptionPane.showMessageDialog(
                             AwtWindow.getWindows().firstOrNull { it.isActive },
                             saveFailedMsg,
                             saveTitle,
-                            JOptionPane.ERROR_MESSAGE
+                            JOptionPane.ERROR_MESSAGE,
                         )
                     }
                 }

@@ -1,6 +1,5 @@
 package org.churchpresenter.macros
 
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.hoverable
@@ -13,8 +12,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -26,15 +23,17 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.raised
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.theme.raised
 
 /**
  * One macro as a 48dp square key on the Macros strip: its color as a light, its icon (or its
@@ -117,8 +116,7 @@ private fun StripKeyFace(
         } else {
             Text(
                 initials(name),
-                fontSize = AppTheme.typography.subtitle.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.subtitleBold,
                 color = if (running) AppTheme.colors.shine else color,
                 modifier = Modifier.padding(bottom = spacing02),
             )

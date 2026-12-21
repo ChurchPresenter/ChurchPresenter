@@ -2,14 +2,14 @@
 
 package org.churchpresenter.media.tabs
 
+import org.churchpresenter.sharedui.testing.renderedText
+import org.churchpresenter.sharedui.testing.showsExactly
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.testing.renderedText
-import org.churchpresenter.sharedui.testing.showsExactly
 
 /**
  * The recent-files bar in the Media tab: which files it offers and in what order.
@@ -66,7 +66,7 @@ class MediaTabRecentFilesTest {
             waitForIdle()
             assertFalse(
                 showsExactly(BAR_LABEL),
-                "an empty bar would take a strip of height from the player for nothing"
+                "an empty bar would take a strip of height from the player for nothing",
             )
         }
     }
@@ -117,8 +117,9 @@ class MediaTabRecentFilesTest {
         mediaTab { _, _ ->
             waitForIdle()
             assertEquals(
-                1, renderedText().count { it == "every-week.mp4" },
-                "the same file twice in the bar is two chips that do the same thing"
+                1,
+                renderedText().count { it == "every-week.mp4" },
+                "the same file twice in the bar is two chips that do the same thing",
             )
         }
     }

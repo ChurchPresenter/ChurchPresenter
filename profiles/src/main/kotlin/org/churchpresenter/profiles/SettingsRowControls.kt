@@ -1,9 +1,5 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.hosanna.composables.selection.SwitchControl
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -14,7 +10,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Remove
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -22,24 +17,29 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.decrement
-import org.churchpresenter.strings.generated.resources.increment
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.selection.SwitchControl
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.sharedui.composables.ColorPickerField
 import org.churchpresenter.sharedui.composables.FontSettingsDropdown
 import org.churchpresenter.sharedui.composables.SegmentedButton
 import org.churchpresenter.sharedui.composables.SegmentedButtonItem
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.decrement
+import org.churchpresenter.strings.generated.resources.increment
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing12
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * The controls a [SettingsRow] carries, each sized for a 46dp row: the app's own segmented control,
@@ -74,7 +74,7 @@ internal fun <T> RowSegmented(
     if (options.isEmpty()) return
     val allowance = if (compact) COMPACT_TRACK_ALLOWANCE else SEGMENT_TRACK_ALLOWANCE
     val type = AppTheme.typography
-    val fontSize = if (compact) type.captionSmall.fontSize else type.captionStrong.fontSize
+    val fontSize = if (compact) type.captionSmall.fontSize else type.captionSemiBold.fontSize
     // The compact row measures its labels rather than estimating them from a letter count, since
     // it is sized to fit and a wide word ("Number") would otherwise be cut short. Measured in the
     // style the segment draws them in -- labelLarge, bold -- so a label is never narrower here than

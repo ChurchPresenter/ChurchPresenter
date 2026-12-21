@@ -1,11 +1,11 @@
 package org.churchpresenter.media.composables
 
+import org.churchpresenter.sharedui.utils.CommandRunner
+import org.churchpresenter.sharedui.utils.readCommandOutput
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.Paths
-import org.churchpresenter.sharedui.utils.CommandRunner
-import org.churchpresenter.sharedui.utils.readCommandOutput
 
 /** If a custom VLC path is set and valid, adds it to jna.library.path so VLCJ/JNA can find native libs. */
 internal fun applyCustomVlcPath() {
@@ -26,7 +26,7 @@ internal fun dirContainsVlcLib(dir: Path): Boolean {
             stream.anyMatch { path ->
                 val name = path.fileName.toString()
                 name == "libvlc.dll" || name == "libvlc.dylib" ||
-                        name == "libvlc.so" || (name.startsWith("libvlc.so.") && !name.startsWith("libvlccore"))
+                    name == "libvlc.so" || (name.startsWith("libvlc.so.") && !name.startsWith("libvlccore"))
             }
         }
     } catch (_: Exception) { false }
@@ -63,15 +63,19 @@ internal fun detectVlcInstallPathFor(
             val paths = listOfNotNull(
                 System.getenv("VLC_PLUGIN_PATH")?.let { Paths.get(it).parent },
                 Paths.get(System.getenv("ProgramFiles") ?: "C:\\Program Files", "VideoLAN", "VLC"),
-                Paths.get(System.getenv("ProgramFiles(x86)") ?: "C:\\Program Files (x86)", "VideoLAN", "VLC")
+                Paths.get(System.getenv("ProgramFiles(x86)") ?: "C:\\Program Files (x86)", "VideoLAN", "VLC"),
             )
             paths.firstOrNull { hasVlcLib(it) }?.toString() ?: ""
         }
         "mac" in osName || "darwin" in osName -> {
             val libPath = Paths.get("/Applications/VLC.app/Contents/MacOS/lib")
-            if (hasVlcLib(libPath)) libPath.toString()
-            else if (pathExists(Paths.get("/Applications/VLC.app"))) "/Applications/VLC.app"
-            else ""
+            if (hasVlcLib(libPath)) {
+                libPath.toString()
+            } else if (pathExists(Paths.get("/Applications/VLC.app"))) {
+                "/Applications/VLC.app"
+            } else {
+                ""
+            }
         }
         else -> {
             val libDirs = listOf(
@@ -79,7 +83,7 @@ internal fun detectVlcInstallPathFor(
                 Paths.get("/usr/lib64"),
                 Paths.get("/usr/lib/x86_64-linux-gnu"),
                 Paths.get("/usr/lib/aarch64-linux-gnu"),
-                Paths.get("/snap/vlc/current/usr/lib")
+                Paths.get("/snap/vlc/current/usr/lib"),
             )
             libDirs.firstOrNull { hasVlcLib(it) }?.toString() ?: ""
         }

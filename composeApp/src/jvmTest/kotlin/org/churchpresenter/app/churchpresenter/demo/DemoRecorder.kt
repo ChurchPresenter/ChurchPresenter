@@ -10,9 +10,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.runtime.State
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -48,9 +48,9 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performMouseInput
-import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pressKey
@@ -58,47 +58,47 @@ import androidx.compose.ui.test.rightClick
 import androidx.compose.ui.test.v2.runSkikoComposeUiTest
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.runBlocking
 import org.churchpresenter.app.churchpresenter.LiveOutputCallbacks
 import org.churchpresenter.app.churchpresenter.MainDesktop
 import org.churchpresenter.app.churchpresenter.MainDesktopPublishers
 import org.churchpresenter.app.churchpresenter.RemoteControlFlows
 import org.churchpresenter.app.churchpresenter.ScheduleActions
+import org.churchpresenter.app.churchpresenter.ServicePlanLink
 import org.churchpresenter.app.churchpresenter.TestSingletons
 import org.churchpresenter.app.churchpresenter.WebAccessState
-import org.churchpresenter.app.churchpresenter.ui.theme.themeCustomizationFrom
+import org.churchpresenter.app.churchpresenter.screenshot.LIBRARY
+import org.churchpresenter.app.churchpresenter.screenshot.library
+import org.churchpresenter.app.churchpresenter.screenshot.previewQAManager
+import org.churchpresenter.app.churchpresenter.screenshot.settleLive
 import org.churchpresenter.app.churchpresenter.tabs.LocalWebEngineAvailable
+import org.churchpresenter.app.churchpresenter.ui.theme.themeCustomizationFrom
+import org.churchpresenter.calendar.model.UpcomingLoad
 import org.churchpresenter.companionsurface.CompanionSatelliteViewModel
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.liveoutput.PresenterManager
-import org.churchpresenter.liveoutput.PresenterTransitionEffects
 import org.churchpresenter.liveoutput.PresenterOutputContent
-import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.liveoutput.PresenterTransitionEffects
+import org.churchpresenter.lowerthird.render.LowerThirdOffscreenRenderer
 import org.churchpresenter.media.viewmodel.LocalMediaViewModel
 import org.churchpresenter.media.viewmodel.MediaViewModel
-import org.churchpresenter.app.churchpresenter.screenshot.previewQAManager
 import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.statistics.StatisticsManager
+import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.statistics.StatisticsManager
 import org.churchpresenter.stt.STTManager
 import org.churchpresenter.theme.ChurchPresenterTheme
 import org.churchpresenter.theme.LocalThemeCustomization
 import org.churchpresenter.theme.ThemeMode
 import org.junit.Assume.assumeTrue
 import java.awt.image.BufferedImage
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.runBlocking
-import org.churchpresenter.lowerthird.render.LowerThirdOffscreenRenderer
 import java.io.File
 import javax.imageio.ImageIO
 import kotlin.math.abs
-import org.churchpresenter.app.churchpresenter.ServicePlanLink
-import org.churchpresenter.calendar.model.UpcomingLoad
 import kotlin.math.hypot
-import kotlin.math.min
 import kotlin.math.max
-import org.churchpresenter.app.churchpresenter.screenshot.LIBRARY
-import org.churchpresenter.app.churchpresenter.screenshot.library
-import org.churchpresenter.app.churchpresenter.screenshot.settleLive
+import kotlin.math.min
 
 // The main window and, beside it off camera, the projector it drives — in dp.
 private const val APP_W = 1600f
@@ -225,30 +225,32 @@ internal fun recordTour(
                         Row(Modifier.fillMaxSize().background(Color.Black)) {
                             Box(Modifier.size(APP_W.dp, APP_H.dp)) {
                                 val desktop = @Composable {
-                                MainDesktop(
-                                    appSettings = current,
-                                    onSettingsChange = changeSettings,
-                                    presenterManager = presenter,
-                                    companionSatelliteViewModel = companion
-                                        ?: remember { CompanionSatelliteViewModel() },
-                                    qaManager = previewQAManager(),
-                                    sttManager = demoStt,
-                                    theme = windowTheme,
-                                    statisticsManager = statistics,
-                                    live = liveCallbacks(presenter),
-                                    publish = publish(MainDesktopPublishers(onScheduleActionsReady = { actions = it })),
-                                    flows = flows,
-                                    service = ServicePlanLink(upcomingServiceLoad = demoUpcomingLoad.value),
-                                    web = WebAccessState(
-                                        serverUrl = "http://192.168.1.42:8080",
-                                        // What AppWiring does: Blank Output freezes the slide output.
-                                        presentationFrozen = frozen,
-                                        onFreezeToggle = {
-                                            frozen = !frozen
-                                            presenter.setSlideFrozen(frozen)
-                                        },
-                                    ),
-                                )
+                                    MainDesktop(
+                                        appSettings = current,
+                                        onSettingsChange = changeSettings,
+                                        presenterManager = presenter,
+                                        companionSatelliteViewModel = companion
+                                            ?: remember { CompanionSatelliteViewModel() },
+                                        qaManager = previewQAManager(),
+                                        sttManager = demoStt,
+                                        theme = windowTheme,
+                                        statisticsManager = statistics,
+                                        live = liveCallbacks(presenter),
+                                        publish = publish(
+                                            MainDesktopPublishers(onScheduleActionsReady = { actions = it }),
+                                        ),
+                                        flows = flows,
+                                        service = ServicePlanLink(upcomingServiceLoad = demoUpcomingLoad.value),
+                                        web = WebAccessState(
+                                            serverUrl = "http://192.168.1.42:8080",
+                                            // What AppWiring does: Blank Output freezes the slide output.
+                                            presentationFrozen = frozen,
+                                            onFreezeToggle = {
+                                                frozen = !frozen
+                                                presenter.setSlideFrozen(frozen)
+                                            },
+                                        ),
+                                    )
                                 }
                                 if (appHost != null) appHost(current, changeSettings, desktop) else desktop()
                             }
@@ -291,11 +293,7 @@ internal fun recordTour(
                 ?: File(System.getenv("HOME"), "Downloads/ChurchPresenter Videos"),
             if (heading.second == " Tab") tab else heading.first + tab + heading.second,
         )
-        val suffix = when {
-            failure != null -> "-failed"
-            MAX_FRAMES == null -> ""
-            else -> "-preview"
-        }
+        val suffix = videoSuffix(failure)
         narrator.encodeSegments(out, FPS, File(videos, "churchpresenter-$name-tab$suffix.mp4"), tour.recorded)
         failure?.let { throw it }
     }
@@ -1395,12 +1393,21 @@ internal class DemoTour(
         g.dispose()
         val app = img.getSubimage(0, 0, appW.toInt(), appH.toInt())
         val projector = img.getSubimage(
-            ((APP_W + GAP) * d).toInt(), ((APP_H - PROJ_H) / 2 * d).toInt(), (PROJ_W * d).toInt(), (PROJ_H * d).toInt(),
+            ((APP_W + GAP) * d).toInt(),
+            ((APP_H - PROJ_H) / 2 * d).toInt(),
+            (PROJ_W * d).toInt(),
+            (PROJ_H * d).toInt(),
         )
-        val panel = if (!hasPanel) null else img.getSubimage(
-            (CANVAS_W * d).toInt(), ((APP_H - PANEL_H) / 2 * d).toInt(), (panelSize.width * d).toInt(),
-            (panelSize.height * d).toInt(),
-        )
+        val panel = if (!hasPanel) {
+            null
+        } else {
+            img.getSubimage(
+                (CANVAS_W * d).toInt(),
+                ((APP_H - PANEL_H) / 2 * d).toInt(),
+                (panelSize.width * d).toInt(),
+                (panelSize.height * d).toInt(),
+            )
+        }
         if (presenter.slideContent.value != Presenting.LOWER_THIRD) projectorStill = null
         return Triple(app, projectorStill ?: projector, panel)
     }
@@ -1470,3 +1477,10 @@ private const val HOVER_FADE_MS = 400L
 
 /** The calendar's next automatic load, as a tour wants the Schedule tab to announce it; none by default. */
 internal val demoUpcomingLoad = androidx.compose.runtime.mutableStateOf<UpcomingLoad?>(null)
+
+/** What a video's name ends in: a tour that failed, or one cut short as a preview. */
+private fun videoSuffix(failure: Throwable?): String = when {
+    failure != null -> "-failed"
+    MAX_FRAMES == null -> ""
+    else -> "-preview"
+}

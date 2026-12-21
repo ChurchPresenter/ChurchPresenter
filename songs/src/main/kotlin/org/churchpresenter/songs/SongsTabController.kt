@@ -1,25 +1,25 @@
 package org.churchpresenter.songs
 
-import org.churchpresenter.settings.SongColumnId
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.core.models.songs.SongItem
-import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.core.models.songs.SongTuning
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.sharedui.utils.LiveHistoryLogger
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.SongColumnId
 import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.settings.operatorSongSettings
-import androidx.compose.runtime.Stable
-import androidx.compose.ui.unit.Density
 import org.churchpresenter.sharedui.composables.FocusLostRescueState
 import org.churchpresenter.sharedui.composables.SearchFieldFocus
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.utils.LiveHistoryLogger
 
 /**
  * The Songs tab's state and behaviour between compositions: what is live, which dialog is open,
@@ -123,7 +123,11 @@ internal class SongsTabController(
         // Before the push, so the section's history line already carries the row it came from.
         if ((goLive || isPresenting) && song != null) {
             LiveHistoryLogger.noteLiveSong(
-                song.songId, song.songbook, song.number.toIntOrNull() ?: 0, song.title, source,
+                song.songId,
+                song.songbook,
+                song.number.toIntOrNull() ?: 0,
+                song.title,
+                source,
             )
         }
         pushSections(titleSlide, tuning)
@@ -182,14 +186,14 @@ internal class SongsTabController(
                     songNumber = song.number.toIntOrNull() ?: 0,
                     title = song.title,
                     songbook = song.songbook,
-                    songId = song.songId
-                )
+                    songId = song.songId,
+                ),
             )
         } else {
             onInstanceLinkSendSongSection?.invoke(
                 song.number,
                 viewModel.selectedSectionIndex.value,
-                viewModel.selectedLineIndex.value
+                viewModel.selectedLineIndex.value,
             )
         }
     }
@@ -237,13 +241,13 @@ internal class SongsTabController(
         onSettingsChange { s ->
             s.copy(
                 songSettings = s.songSettings.copy(
-                    colWidthNumber      = dp[SongColumnId.NUMBER] ?: s.songSettings.colWidthNumber,
-                    colWidthTitle       = dp[SongColumnId.TITLE] ?: s.songSettings.colWidthTitle,
-                    colWidthSongbook    = dp[SongColumnId.SONGBOOK] ?: s.songSettings.colWidthSongbook,
-                    colWidthTune        = dp[SongColumnId.TUNE] ?: s.songSettings.colWidthTune,
-                    colWidthPlayCount   = dp[SongColumnId.PLAY_COUNT] ?: s.songSettings.colWidthPlayCount,
-                    colWidthAuthor      = dp[SongColumnId.AUTHOR] ?: s.songSettings.colWidthAuthor,
-                    colWidthComposer    = dp[SongColumnId.COMPOSER] ?: s.songSettings.colWidthComposer,
+                    colWidthNumber = dp[SongColumnId.NUMBER] ?: s.songSettings.colWidthNumber,
+                    colWidthTitle = dp[SongColumnId.TITLE] ?: s.songSettings.colWidthTitle,
+                    colWidthSongbook = dp[SongColumnId.SONGBOOK] ?: s.songSettings.colWidthSongbook,
+                    colWidthTune = dp[SongColumnId.TUNE] ?: s.songSettings.colWidthTune,
+                    colWidthPlayCount = dp[SongColumnId.PLAY_COUNT] ?: s.songSettings.colWidthPlayCount,
+                    colWidthAuthor = dp[SongColumnId.AUTHOR] ?: s.songSettings.colWidthAuthor,
+                    colWidthComposer = dp[SongColumnId.COMPOSER] ?: s.songSettings.colWidthComposer,
                 ),
                 songColOrder = columns.order,
                 songColWidthOrder = dp[SongColumnId.ORDER] ?: s.songColWidthOrder,
@@ -256,8 +260,11 @@ internal class SongsTabController(
     fun saveLyricsPanelWidth() {
         val widthDp = with(density) { lyricsPanelPx.toDp().value.toInt() }
         onSettingsChange { s ->
-            if (isMaximized) s.copy(maximizedLayout = s.maximizedLayout.copy(lyricsPanelWidthDp = widthDp))
-            else s.copy(windowedLayout = s.windowedLayout.copy(lyricsPanelWidthDp = widthDp))
+            if (isMaximized) {
+                s.copy(maximizedLayout = s.maximizedLayout.copy(lyricsPanelWidthDp = widthDp))
+            } else {
+                s.copy(windowedLayout = s.windowedLayout.copy(lyricsPanelWidthDp = widthDp))
+            }
         }
     }
 

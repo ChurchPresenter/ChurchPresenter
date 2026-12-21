@@ -27,7 +27,10 @@ class BibleFilesTest {
         root.deleteRecursively()
     }
 
-    private fun write(path: String) = File(root, path).apply { parentFile.mkdirs(); writeText("x") }
+    private fun write(path: String) = File(root, path).apply {
+        parentFile.mkdirs()
+        writeText("x")
+    }
 
     @Test
     fun `modules in subfolders are listed by their path from the folder, sorted`() {

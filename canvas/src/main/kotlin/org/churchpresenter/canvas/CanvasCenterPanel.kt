@@ -1,36 +1,12 @@
 package org.churchpresenter.canvas
 
-import org.jetbrains.compose.resources.painterResource
-import org.churchpresenter.sharedui.utils.label
-import org.churchpresenter.sharedui.utils.LocalShortcuts
-import org.churchpresenter.sharedui.models.ShortcutAction
-import org.churchpresenter.icons.generated.resources.ic_playlist_add
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import androidx.compose.material.icons.filled.Tv
-import androidx.compose.material.icons.filled.BookmarkAdd
-import androidx.compose.material.icons.Icons
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.IconButton
-import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.material.icons.automirrored.filled.ArrowRightAlt
-import androidx.compose.material.icons.filled.CropSquare
-import androidx.compose.material.icons.filled.Gesture
-import androidx.compose.material.icons.filled.HighlightAlt
-import androidx.compose.material.icons.filled.HorizontalRule
-import androidx.compose.material.icons.filled.PanoramaFishEye
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.sharedui.guide.guideTarget
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -39,51 +15,69 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowRightAlt
+import androidx.compose.material.icons.filled.BookmarkAdd
+import androidx.compose.material.icons.filled.CropSquare
+import androidx.compose.material.icons.filled.Gesture
+import androidx.compose.material.icons.filled.HighlightAlt
+import androidx.compose.material.icons.filled.HorizontalRule
+import androidx.compose.material.icons.filled.PanoramaFishEye
+import androidx.compose.material.icons.filled.Tv
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.canvas_shape_fill_color
-import org.churchpresenter.strings.generated.resources.canvas_shape_stroke_color
-import org.churchpresenter.strings.generated.resources.add_to_schedule
-import org.churchpresenter.strings.generated.resources.save_preset
-import org.churchpresenter.strings.generated.resources.canvas_create_scene
-import org.churchpresenter.strings.generated.resources.canvas_no_scene_selected
-import org.churchpresenter.strings.generated.resources.canvas_select_source
-import org.churchpresenter.strings.generated.resources.go_live
-
-import org.churchpresenter.sharedui.utils.assignedDisplayBounds
-import org.churchpresenter.sharedui.utils.formatAspectRatio
-import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.scene.Scene
 import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.core.models.scene.forArea
 import org.churchpresenter.core.models.scene.isLandscape
-import org.jetbrains.compose.resources.stringResource
-import java.util.UUID
-import org.churchpresenter.strings.generated.resources.canvas_tool_select
-import org.churchpresenter.strings.generated.resources.canvas_tool_rectangle
-import org.churchpresenter.strings.generated.resources.canvas_tool_ellipse
-import org.churchpresenter.strings.generated.resources.canvas_tool_line
-import org.churchpresenter.strings.generated.resources.canvas_tool_arrow
-import org.churchpresenter.strings.generated.resources.canvas_tool_freehand
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_playlist_add
+import org.churchpresenter.sharedui.composables.bibleListCard
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
+import org.churchpresenter.sharedui.models.ShortcutAction
+import org.churchpresenter.sharedui.utils.LocalShortcuts
+import org.churchpresenter.sharedui.utils.assignedDisplayBounds
+import org.churchpresenter.sharedui.utils.formatAspectRatio
+import org.churchpresenter.sharedui.utils.label
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.add_to_schedule
+import org.churchpresenter.strings.generated.resources.canvas_aspect_ratio_warning
 import org.churchpresenter.strings.generated.resources.canvas_bring_into_view
-import org.churchpresenter.strings.generated.resources.canvas_layout_landscape
-import org.churchpresenter.strings.generated.resources.canvas_layout_portrait
+import org.churchpresenter.strings.generated.resources.canvas_create_scene
+import org.churchpresenter.strings.generated.resources.canvas_fix_aspect_ratio
 import org.churchpresenter.strings.generated.resources.canvas_layers_outside
 import org.churchpresenter.strings.generated.resources.canvas_layers_outside_one
-import org.churchpresenter.strings.generated.resources.canvas_aspect_ratio_warning
-import org.churchpresenter.strings.generated.resources.canvas_fix_aspect_ratio
-import org.churchpresenter.core.models.scene.Scene
-import org.churchpresenter.sharedui.composables.bibleListCard
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.strings.generated.resources.canvas_layout_landscape
+import org.churchpresenter.strings.generated.resources.canvas_layout_portrait
+import org.churchpresenter.strings.generated.resources.canvas_no_scene_selected
+import org.churchpresenter.strings.generated.resources.canvas_select_source
+import org.churchpresenter.strings.generated.resources.canvas_shape_fill_color
+import org.churchpresenter.strings.generated.resources.canvas_shape_stroke_color
+import org.churchpresenter.strings.generated.resources.canvas_tool_arrow
+import org.churchpresenter.strings.generated.resources.canvas_tool_ellipse
+import org.churchpresenter.strings.generated.resources.canvas_tool_freehand
+import org.churchpresenter.strings.generated.resources.canvas_tool_line
+import org.churchpresenter.strings.generated.resources.canvas_tool_rectangle
+import org.churchpresenter.strings.generated.resources.canvas_tool_select
+import org.churchpresenter.strings.generated.resources.go_live
+import org.churchpresenter.strings.generated.resources.save_preset
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
@@ -91,6 +85,10 @@ import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import java.util.UUID
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /* The Canvas tab's centre: the toolbar, the warnings, and the scene's canvas (or both layouts). */
 
@@ -102,7 +100,7 @@ internal fun CanvasTabScope.CanvasCenterPanel(sceneViewModel: SceneViewModel, mo
             .padding(vertical = spacing04)
             .bibleListCard()
             .padding(spacing08),
-        horizontalAlignment = Alignment.CenterHorizontally
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         val currentScene = sceneViewModel.currentScene
         if (currentScene != null) {
@@ -116,13 +114,13 @@ internal fun CanvasTabScope.CanvasCenterPanel(sceneViewModel: SceneViewModel, mo
         } else {
             Box(
                 modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
                         stringResource(Res.string.canvas_no_scene_selected),
                         style = AppTheme.typography.reading,
-                        color = AppTheme.colors.onSurfaceVariant
+                        color = AppTheme.colors.onSurfaceVariant,
                     )
                     Spacer(Modifier.height(8.dp))
                     StandardButton(
@@ -161,7 +159,7 @@ private fun CanvasTabScope.CanvasDrawingTools() {
     // Drawing tools (left)
     Row(
         horizontalArrangement = Arrangement.spacedBy(spacing02),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         data class ToolDef(val id: String, val label: String, val icon: ImageVector)
         val tools = listOf(
@@ -194,7 +192,7 @@ private fun CanvasTabScope.CanvasDrawingTools() {
 private fun CanvasTabScope.CanvasDrawingColors() {
     Row(
         horizontalArrangement = Arrangement.spacedBy(spacing08),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         CanvasColorField(
             color = drawingStrokeColor,
@@ -219,7 +217,7 @@ private fun CanvasTabScope.CanvasSceneActions(currentScene: Scene) {
     // Action buttons (right)
     Row(
         horizontalArrangement = Arrangement.spacedBy(spacing06),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         if (onSavePreset != null) {
             val saveName = stringResource(Res.string.save_preset)
@@ -286,16 +284,16 @@ private fun CanvasTabScope.CanvasAspectWarning(sceneViewModel: SceneViewModel, c
                 .background(AppTheme.colors.errorContainer, AppTheme.shapes.tag)
                 .padding(horizontal = spacing08, vertical = spacing04),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Text(
                 stringResource(
                     Res.string.canvas_aspect_ratio_warning,
                     formatAspectRatio(usedLayout.canvasWidth, usedLayout.canvasHeight),
-                    formatAspectRatio(displayW, displayH)
+                    formatAspectRatio(displayW, displayH),
                 ),
                 style = AppTheme.typography.captionSmall,
-                color = AppTheme.colors.onErrorContainer
+                color = AppTheme.colors.onErrorContainer,
             )
             StandardButton(
                 text = stringResource(Res.string.canvas_fix_aspect_ratio),
@@ -329,7 +327,7 @@ private fun CanvasTabScope.CanvasOutsideLayers(
                 .background(AppTheme.colors.errorContainer, AppTheme.shapes.tag)
                 .padding(horizontal = spacing08, vertical = spacing04),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Text(
                 if (outsideLayers.size == 1) {
@@ -338,7 +336,7 @@ private fun CanvasTabScope.CanvasOutsideLayers(
                     stringResource(Res.string.canvas_layers_outside, outsideLayers.size)
                 },
                 style = AppTheme.typography.captionSmall,
-                color = AppTheme.colors.onErrorContainer
+                color = AppTheme.colors.onErrorContainer,
             )
             StandardButton(
                 text = stringResource(Res.string.canvas_bring_into_view),
@@ -372,7 +370,7 @@ private fun CanvasTabScope.CanvasEditorArea(
     // the width (ultra-wide) does not run into the edges of the area it sits in.
     Box(
         modifier = modifier,
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         if (canvasLayouts.size == 1) {
             EditorCanvas(
@@ -401,8 +399,11 @@ private fun CanvasTabScope.CanvasEditorArea(
                         val size = "${layout.scene.canvasWidth}×${layout.scene.canvasHeight}"
                         Text(
                             stringResource(
-                                if (layout.scene.isLandscape) Res.string.canvas_layout_landscape
-                                else Res.string.canvas_layout_portrait,
+                                if (layout.scene.isLandscape) {
+                                    Res.string.canvas_layout_landscape
+                                } else {
+                                    Res.string.canvas_layout_portrait
+                                },
                                 size,
                             ),
                             style = AppTheme.typography.captionSmall,
@@ -435,7 +436,7 @@ internal fun CanvasTabScope.CanvasPropertiesPanel(sceneViewModel: SceneViewModel
             .width(with(density) { rightPanelPx.toDp() })
             .fillMaxHeight()
             .padding(end = spacing04, top = spacing04, bottom = spacing04)
-            .bibleListCard()
+            .bibleListCard(),
     ) {
         val selectedSource = sceneViewModel.selectedSource
         if (selectedSource != null) {
@@ -450,17 +451,17 @@ internal fun CanvasTabScope.CanvasPropertiesPanel(sceneViewModel: SceneViewModel
                     ?: IntSize(DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT),
                 onSourceUpdate = { updatedSource ->
                     sceneViewModel.updateSource(updatedSource.id) { updatedSource }
-                }
+                },
             )
         } else {
             Box(
                 modifier = Modifier.fillMaxSize().padding(spacing16),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Text(
                     stringResource(Res.string.canvas_select_source),
                     style = AppTheme.typography.caption,
-                    color = AppTheme.colors.onSurfaceVariant
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
             }
         }

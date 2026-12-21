@@ -123,7 +123,9 @@ class SongsViewModelEdgeCasesTest {
         )
         try {
             val song = SongItem(
-                number = "1", title = "A", lyrics = listOf("[Verse 1]", "one"),
+                number = "1",
+                title = "A",
+                lyrics = listOf("[Verse 1]", "one"),
                 translations = listOf(SongTranslation(title = "B", lyrics = emptyList())),
             )
             assertEquals(1, vm.getLyricSections(song).size)

@@ -63,9 +63,18 @@ internal fun unescapeNotes(value: String): String = buildString {
         val c = value[i]
         val next = value.getOrNull(i + 1)
         when {
-            c == '\\' && next == 'n' -> { append('\n'); i += 2 }
-            c == '\\' && next == '\\' -> { append('\\'); i += 2 }
-            else -> { append(c); i++ }
+            c == '\\' && next == 'n' -> {
+                append('\n')
+                i += 2
+            }
+            c == '\\' && next == '\\' -> {
+                append('\\')
+                i += 2
+            }
+            else -> {
+                append(c)
+                i++
+            }
         }
     }
 }

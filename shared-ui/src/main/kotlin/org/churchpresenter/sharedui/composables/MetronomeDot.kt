@@ -5,11 +5,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -46,7 +46,7 @@ fun MetronomeDot(
     active: Boolean,
     modifier: Modifier = Modifier,
     size: Dp = 18.dp,
-    color: Color = AppTheme.colors.shine
+    color: Color = AppTheme.colors.shine,
 ) {
     var flashOn by remember { mutableStateOf(false) }
     LaunchedEffect(bpm, active) {
@@ -67,6 +67,6 @@ fun MetronomeDot(
         modifier = modifier
             .size(size)
             .graphicsLayer(alpha = if (flashOn) 1f else 0f)
-            .background(color, CircleShape)
+            .background(color, CircleShape),
     )
 }

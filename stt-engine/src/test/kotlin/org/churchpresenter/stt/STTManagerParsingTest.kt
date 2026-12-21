@@ -1,12 +1,12 @@
 package org.churchpresenter.stt
 
-import kotlin.test.assertNull
 import org.churchpresenter.sharedui.utils.SttClock
 import org.churchpresenter.sharedui.utils.TrainingDataLogger
 import org.json.JSONObject
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /**
@@ -337,8 +337,10 @@ class STTManagerParsingTest {
     @Test
     fun `setLive reflects whether STT is being projected`() {
         val stt = manager()
-        stt.setLive(true); assertTrue(stt.isLive.value)
-        stt.setLive(false); assertTrue(!stt.isLive.value)
+        stt.setLive(true)
+        assertTrue(stt.isLive.value)
+        stt.setLive(false)
+        assertTrue(!stt.isLive.value)
     }
 
     @Test

@@ -1,6 +1,5 @@
 package org.churchpresenter.server
 
-import org.churchpresenter.lowerthird.render.LottieRenderCache
 import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.ApplicationCall
@@ -18,6 +17,7 @@ import org.churchpresenter.atem.AtemKey
 import org.churchpresenter.atem.AtemUploadStatus
 import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.diagnostics.Log
+import org.churchpresenter.lowerthird.render.LottieRenderCache
 import org.churchpresenter.settings.AtemSettings
 import java.io.IOException
 
@@ -29,31 +29,33 @@ internal suspend fun handleAtemStillUpload(
     server: CompanionServer,
     scope: CoroutineScope,
 ) {
-                if (!call.allowedTo(server, DevicePermission.CONTROL_OUTPUT)) return
-                val name = call.parameters["name"].orEmpty()
-                val file = namedLowerThirdOrRespond(call, server, name) ?: return
-                val atem = configuredAtemOrRespond(call, server) ?: return
-                val slotParam = call.request.queryParameters["slot"]?.toIntOrNull()
-                val slot = if (slotParam != null) slotParam - 1 else atem.defaultStillSlot
-                // Optional key-on after upload: present key>0 ⇒ key it; absent/0 ⇒ upload only
-                val key = atemKeyTarget(call, server, atem)
-                if (key.on) server.atem.validateKeyTarget(atem, key.useDsk, key.mixEffect, key.keyer)?.let {
-                    call.respond(HttpStatusCode.BadRequest, """{"error":${server.atem.jsonStr(it)}}""")
-                    return
-                }
-                // Tracked, not dropped: the transfer outlives this response, so something has to
-                // be able to stop it -- see AtemBridge.cancelUpload.
-                server.atem.trackUpload(scope.launch { uploadStillFrame(file, atem, slot, key, name) })
-                val keyInfo = when {
-                    !key.on -> ""
-                    key.useDsk -> ""","dsk":${key.keyer + 1}"""
-                    else -> ""","me":${key.mixEffect + 1},"key":${key.keyer + 1}"""
-                }
-                call.respondText(
-                    """{"status":"uploading","type":"still","name":${server.atem.jsonStr(name)},"slot":${slot + 1}""" +
-                        """$keyInfo}""",
-                    ContentType.Application.Json
-                )
+    if (!call.allowedTo(server, DevicePermission.CONTROL_OUTPUT)) return
+    val name = call.parameters["name"].orEmpty()
+    val file = namedLowerThirdOrRespond(call, server, name) ?: return
+    val atem = configuredAtemOrRespond(call, server) ?: return
+    val slotParam = call.request.queryParameters["slot"]?.toIntOrNull()
+    val slot = if (slotParam != null) slotParam - 1 else atem.defaultStillSlot
+    // Optional key-on after upload: present key>0 ⇒ key it; absent/0 ⇒ upload only
+    val key = atemKeyTarget(call, server, atem)
+    if (key.on) {
+        server.atem.validateKeyTarget(atem, key.useDsk, key.mixEffect, key.keyer)?.let {
+            call.respond(HttpStatusCode.BadRequest, """{"error":${server.atem.jsonStr(it)}}""")
+            return
+        }
+    }
+    // Tracked, not dropped: the transfer outlives this response, so something has to
+    // be able to stop it -- see AtemBridge.cancelUpload.
+    server.atem.trackUpload(scope.launch { uploadStillFrame(file, atem, slot, key, name) })
+    val keyInfo = when {
+        !key.on -> ""
+        key.useDsk -> ""","dsk":${key.keyer + 1}"""
+        else -> ""","me":${key.mixEffect + 1},"key":${key.keyer + 1}"""
+    }
+    call.respondText(
+        """{"status":"uploading","type":"still","name":${server.atem.jsonStr(name)},"slot":${slot + 1}""" +
+            """$keyInfo}""",
+        ContentType.Application.Json,
+    )
 }
 
 /** Renders the named lower third to a single ATEM still and uploads it into [slot]. */
@@ -72,8 +74,9 @@ private suspend fun uploadStillFrame(
         AtemConnectionManager.use(atem.host, atem.port, needsState = true) { client ->
             LottieRenderCache.Reader(cached).use { reader ->
                 client.uploadStillEncoded(
-                    slot, reader.nextAtemFrame(atem.renderWidth, atem.renderHeight),
-                    file.nameWithoutExtension
+                    slot,
+                    reader.nextAtemFrame(atem.renderWidth, atem.renderHeight),
+                    file.nameWithoutExtension,
                 ) { p ->
                     AtemUploadStatus.progress(uploadId, p)
                 }
@@ -111,8 +114,9 @@ internal fun atemKeyTarget(call: ApplicationCall, server: CompanionServer, atem:
         on = keyParam != null && keyParam > 0,
         useDsk = useDsk,
         mixEffect = if (useDsk) 0 else (if (meParam != null) meParam - 1 else atem.keyMixEffect),
-        keyer = if (keyParam != null && keyParam > 0) keyParam - 1
-            else if (useDsk) atem.dskIndex else atem.keyIndex,
+        keyer = if (keyParam != null && keyParam > 0) {
+            keyParam - 1
+        } else if (useDsk) atem.dskIndex else atem.keyIndex,
     )
 }
 
@@ -133,8 +137,11 @@ internal suspend fun uploadClipFrames(clip: AtemClip, atem: AtemSettings, slot: 
         val cached = LottieRenderCache.prepare(clip.lottieJson, variant).await()
         AtemConnectionManager.use(atem.host, atem.port, needsState = true) { client ->
             LottieRenderCache.Reader(cached).use { reader ->
-                client.uploadClipEncoded(slot, reader.frameCount, clip.file.nameWithoutExtension,
-                    nextFrame = { reader.nextAtemFrame(atem.renderWidth, atem.renderHeight) }
+                client.uploadClipEncoded(
+                    slot,
+                    reader.frameCount,
+                    clip.file.nameWithoutExtension,
+                    nextFrame = { reader.nextAtemFrame(atem.renderWidth, atem.renderHeight) },
                 ) { p -> AtemUploadStatus.progress(uploadId, p) }
             }
             // Wait for the ATEM to finish ingesting the clip before keying, so the key never fires
@@ -206,7 +213,7 @@ private fun atemUploadFailed(kind: String, name: String, uploadId: Long, e: Exce
     CrashReporter.reportWarning(
         "ATEM $kind upload failed: $name",
         throwable = e,
-        tags = mapOf("subsystem" to "atem")
+        tags = mapOf("subsystem" to "atem"),
     )
     AtemUploadStatus.fail(uploadId, e.message)
 }

@@ -12,7 +12,12 @@ import kotlinx.coroutines.awaitCancellation
  */
 fun holdLiveBrowserSource(sourceId: String, currentUrl: String): () -> Unit {
     val page = SharedBrowserFrameCache.BrowserPage(
-        url = currentUrl, renderWidth = 640, renderHeight = 360, customCss = "", fps = 1, forceTransparent = false,
+        url = currentUrl,
+        renderWidth = 640,
+        renderHeight = 360,
+        customCss = "",
+        fps = 1,
+        forceTransparent = false,
     )
     SharedBrowserFrameCache.acquireWith(sourceId, page) { entry, _ ->
         entry.currentUrl.value = currentUrl

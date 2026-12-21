@@ -2,25 +2,26 @@
 
 package org.churchpresenter.slides.tabs
 
-import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onRoot
-import androidx.compose.ui.test.performKeyInput
-import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.waitUntilAtLeastOneExists
 import org.apache.pdfbox.pdmodel.PDDocument
 import org.apache.pdfbox.pdmodel.PDPage
 import org.apache.pdfbox.pdmodel.PDPageContentStream
 import org.apache.pdfbox.pdmodel.font.PDType1Font
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.slides.viewmodel.PresentationViewModel
+import org.churchpresenter.sharedui.testing.showsContainingText
 import org.churchpresenter.slides.FakeSlidesOutput
 import org.churchpresenter.slides.SlidesOutput
-import androidx.compose.ui.test.hasContentDescription
-import androidx.compose.ui.test.onNodeWithContentDescription
-import androidx.compose.ui.test.performTouchInput
-import androidx.compose.ui.test.waitUntilAtLeastOneExists
+import org.churchpresenter.slides.viewmodel.PresentationViewModel
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
@@ -28,7 +29,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.testing.showsContainingText
 
 class PresentationTabRealDeckTest {
 
@@ -99,14 +99,14 @@ class PresentationTabRealDeckTest {
     @Test
     fun `adding a loaded deck to the schedule reports its real file details`() =
         withRealDeck(pages = 4) { vm, reports, file ->
-        presentationButton(PresentationLabel.ADD_TO_SCHEDULE).performClick()
-        waitForIdle()
+            presentationButton(PresentationLabel.ADD_TO_SCHEDULE).performClick()
+            waitForIdle()
 
-        assertEquals(
-            listOf("${file.absolutePath}:${file.nameWithoutExtension}:4:pdf"),
-            reports.scheduled,
-        )
-    }
+            assertEquals(
+                listOf("${file.absolutePath}:${file.nameWithoutExtension}:4:pdf"),
+                reports.scheduled,
+            )
+        }
 
     @Test
     fun `clear removes the loaded deck and reports to the host`() = withRealDeck(pages = 2) { vm, reports, _ ->

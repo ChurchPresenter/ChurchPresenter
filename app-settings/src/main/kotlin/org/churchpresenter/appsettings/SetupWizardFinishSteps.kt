@@ -7,26 +7,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import org.churchpresenter.icons.generated.resources.ic_info
-import org.churchpresenter.strings.generated.resources.setup_ready_add
-import org.churchpresenter.strings.generated.resources.setup_ready_find_again
-import org.churchpresenter.strings.generated.resources.setup_ready_guide
-import org.churchpresenter.strings.generated.resources.setup_ready_guide_where
-import org.churchpresenter.strings.generated.resources.setup_ready_settings
-import org.churchpresenter.strings.generated.resources.setup_ready_settings_where
-import org.churchpresenter.strings.generated.resources.setup_ready_subtitle
-import org.churchpresenter.strings.generated.resources.setup_ready_title
-import org.jetbrains.compose.resources.DrawableResource
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Language
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -36,30 +24,37 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_info
+import org.churchpresenter.icons.generated.resources.ic_settings
+import org.churchpresenter.sharedui.language.Language
+import org.churchpresenter.sharedui.utils.themeDisplayName
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.appearance
 import org.churchpresenter.strings.generated.resources.background
 import org.churchpresenter.strings.generated.resources.bible
-import org.churchpresenter.icons.generated.resources.ic_settings
 import org.churchpresenter.strings.generated.resources.loading
 import org.churchpresenter.strings.generated.resources.menu_language
 import org.churchpresenter.strings.generated.resources.projection
 import org.churchpresenter.strings.generated.resources.setup_rail_appearance
 import org.churchpresenter.strings.generated.resources.setup_rail_songs
+import org.churchpresenter.strings.generated.resources.setup_ready_add
+import org.churchpresenter.strings.generated.resources.setup_ready_find_again
+import org.churchpresenter.strings.generated.resources.setup_ready_guide
+import org.churchpresenter.strings.generated.resources.setup_ready_guide_where
+import org.churchpresenter.strings.generated.resources.setup_ready_settings
+import org.churchpresenter.strings.generated.resources.setup_ready_settings_where
+import org.churchpresenter.strings.generated.resources.setup_ready_subtitle
+import org.churchpresenter.strings.generated.resources.setup_ready_title
 import org.churchpresenter.strings.generated.resources.setup_summary_bible
 import org.churchpresenter.strings.generated.resources.setup_summary_bible_value
 import org.churchpresenter.strings.generated.resources.setup_summary_songs_value
 import org.churchpresenter.strings.generated.resources.shortcut_description_settings
 import org.churchpresenter.strings.generated.resources.song
-import org.churchpresenter.sharedui.language.Language
-import org.churchpresenter.sharedui.utils.themeDisplayName
-import org.churchpresenter.theme.ThemeMode
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
@@ -67,6 +62,11 @@ import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.ThemeMode
+import org.jetbrains.compose.resources.DrawableResource
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 @Composable
 internal fun InfoCard(title: String, body: String) {
@@ -82,8 +82,7 @@ internal fun InfoCard(title: String, body: String) {
     ) {
         Text(
             text = title,
-            style = AppTheme.typography.reading,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.readingBold,
             color = AppTheme.colors.onSurface,
         )
         Text(
@@ -124,8 +123,7 @@ internal fun ReadyStep(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = stringResource(Res.string.setup_ready_title),
-                style = AppTheme.typography.headline,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.headlineBold,
                 color = AppTheme.colors.onSurface,
             )
             Text(
@@ -166,8 +164,7 @@ internal fun ReadyStep(
     }
     Text(
         text = stringResource(Res.string.setup_ready_find_again),
-        style = AppTheme.typography.caption,
-        fontWeight = FontWeight.SemiBold,
+        style = AppTheme.typography.captionSemiBold,
         color = AppTheme.colors.onSurfaceVariant,
     )
     Row(horizontalArrangement = Arrangement.spacedBy(spacing10)) {
@@ -213,8 +210,11 @@ private fun SummaryRow(label: String, value: String, satisfied: Boolean = true, 
                 .size(22.dp)
                 .clip(CircleShape)
                 .then(
-                    if (satisfied) Modifier.background(AppTheme.colors.success)
-                    else Modifier.border(1.5.dp, AppTheme.colors.outlineVariant, CircleShape)
+                    if (satisfied) {
+                        Modifier.background(AppTheme.colors.success)
+                    } else {
+                        Modifier.border(1.5.dp, AppTheme.colors.outlineVariant, CircleShape)
+                    },
                 ),
             contentAlignment = Alignment.Center,
         ) {
@@ -235,8 +235,7 @@ private fun SummaryRow(label: String, value: String, satisfied: Boolean = true, 
         )
         Text(
             text = value,
-            style = AppTheme.typography.body,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.bodySemiBold,
             color = AppTheme.colors.onSurface,
         )
         if (onAdd != null) {
@@ -271,8 +270,7 @@ private fun FindAgainCard(icon: DrawableResource, title: String, where: String, 
         Column {
             Text(
                 text = title,
-                style = AppTheme.typography.body,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.bodySemiBold,
                 color = AppTheme.colors.onSurface,
             )
             Text(
@@ -307,8 +305,7 @@ internal fun InstructionStep(number: Int, text: String, content: (@Composable ()
         ) {
             Text(
                 text = "$number",
-                fontSize = AppTheme.typography.overline.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.overlineBold,
                 color = AppTheme.colors.primary,
             )
         }
@@ -353,7 +350,7 @@ internal fun SettingsTabHint(highlightedTab: String) {
             .background(AppTheme.colors.surfaceContainer)
             .padding(horizontal = spacing08, vertical = spacing06),
         horizontalArrangement = Arrangement.spacedBy(spacing04),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         tabs.forEach { tab ->
             val active = tab == highlightedTab
@@ -361,7 +358,7 @@ internal fun SettingsTabHint(highlightedTab: String) {
                 modifier = Modifier
                     .clip(AppTheme.shapes.chip)
                     .background(if (active) AppTheme.colors.primary else Color.Transparent)
-                    .padding(horizontal = spacing10, vertical = spacing04)
+                    .padding(horizontal = spacing10, vertical = spacing04),
             ) {
                 Text(
                     text = tab,
@@ -371,15 +368,18 @@ internal fun SettingsTabHint(highlightedTab: String) {
                     // the strip read as two tabs.
                     maxLines = 1,
                     softWrap = false,
-                    color = if (active) AppTheme.colors.onPrimary
-                            else AppTheme.colors.onSurfaceVariant.copy(alpha = 0.6f)
+                    color = if (active) {
+                        AppTheme.colors.onPrimary
+                    } else {
+                        AppTheme.colors.onSurfaceVariant.copy(alpha = 0.6f)
+                    },
                 )
             }
         }
         Text(
             text = "…",
             style = AppTheme.typography.captionSmall,
-            color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.4f)
+            color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.4f),
         )
     }
 }
@@ -391,12 +391,12 @@ internal fun TipBox(text: String) {
             .fillMaxWidth()
             .clip(AppTheme.shapes.control)
             .background(AppTheme.colors.secondaryContainer)
-            .padding(horizontal = spacing12, vertical = spacing10)
+            .padding(horizontal = spacing12, vertical = spacing10),
     ) {
         Text(
             text = text,
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.onSecondaryContainer
+            color = AppTheme.colors.onSecondaryContainer,
         )
     }
 }

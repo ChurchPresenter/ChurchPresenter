@@ -12,7 +12,7 @@ class SongDuplicateIndexTest {
         listOf(
             SongItem(number = "12", title = "Amazing Grace", songbook = "Hymns", sourceFile = "hymns/12.song"),
             SongItem(number = "3", title = "Ιησούς", songbook = "", sourceFile = "3.song"),
-        )
+        ),
     )
 
     @Test

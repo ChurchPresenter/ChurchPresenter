@@ -31,17 +31,17 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import org.churchpresenter.theme.ElevationLevel
-import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.chip.Tag
 import org.churchpresenter.hosanna.composables.defaults.ListDefaults
 import org.churchpresenter.hosanna.composables.foundation.ButtonState
 import org.churchpresenter.hosanna.composables.foundation.ListRowColors
 import org.churchpresenter.hosanna.composables.foundation.buttonState
+import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
 import org.churchpresenter.hosanna.composables.foundation.listRowColors
 import org.churchpresenter.hosanna.composables.model.ChipColor
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.ElevationLevel
 import org.churchpresenter.theme.elevationShadow
-import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
 
 /**
  * A list row with one to three lines, optional leading and trailing parts, and actions that show on hover.
@@ -88,8 +88,10 @@ fun ListRow(
         threeLine -> ListDefaults.ThreeLine
         else -> ListDefaults.TwoLine
     }
-    val showActions = actions != null && (keepActions || selected || state == ButtonState.Hovered ||
-        state == ButtonState.Pressed || state == ButtonState.Focused)
+    val showActions = actions != null && (
+        keepActions || selected || state == ButtonState.Hovered ||
+            state == ButtonState.Pressed || state == ButtonState.Focused
+        )
     RowFrame(colors, height, dragging, modifier) {
         Row(
             modifier = Modifier
@@ -165,7 +167,7 @@ private fun RowText(
             headline,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            style = (if (strong) typography.bodyStrong else typography.body).copy(color = colors.content),
+            style = (if (strong) typography.bodySemiBold else typography.body).copy(color = colors.content),
         )
         supporting?.let {
             BasicText(

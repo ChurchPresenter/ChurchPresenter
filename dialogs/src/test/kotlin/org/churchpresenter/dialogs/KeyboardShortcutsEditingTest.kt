@@ -16,9 +16,9 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.test.withKeyDown
+import org.churchpresenter.core.models.shortcuts.KeyChord
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.KeyboardShortcutSettings
-import org.churchpresenter.core.models.shortcuts.KeyChord
 import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.sharedui.models.ShortcutScope
 import org.churchpresenter.sharedui.utils.ShortcutMap
@@ -54,7 +54,7 @@ class KeyboardShortcutsEditingTest {
     }
 
     private fun withOverride(action: ShortcutAction, chords: List<KeyChord>) = AppSettings(
-        keyboardShortcutSettings = KeyboardShortcutSettings(overrides = mapOf(action.name to chords))
+        keyboardShortcutSettings = KeyboardShortcutSettings(overrides = mapOf(action.name to chords)),
     )
 
     private fun ComposeUiTest.show(action: ShortcutAction) {
@@ -195,8 +195,8 @@ class KeyboardShortcutsEditingTest {
                 overrides = mapOf(
                     ShortcutAction.MEDIA_MUTE.name to listOf(KeyChord.of(Key.J)),
                     ShortcutAction.UNDO.name to emptyList(),
-                )
-            )
+                ),
+            ),
         )
         dialog(settings) { result ->
             show(ShortcutAction.MEDIA_MUTE)
@@ -312,7 +312,7 @@ class KeyboardShortcutsEditingTest {
     @Test
     fun `a chord assigned to another action is seen as taken`() {
         val pending = ShortcutMap.from(
-            KeyboardShortcutSettings(overrides = mapOf(ShortcutAction.UNDO.name to listOf(KeyChord.of(Key.J))))
+            KeyboardShortcutSettings(overrides = mapOf(ShortcutAction.UNDO.name to listOf(KeyChord.of(Key.J)))),
         )
 
         assertEquals(

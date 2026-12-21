@@ -1,11 +1,11 @@
 package org.churchpresenter.bibleengine.socket
 
-import org.churchpresenter.bibleengine.Config
-import org.churchpresenter.bibleengine.engine.DetectionEngine
 import io.socket.client.IO
 import io.socket.client.Socket
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import org.churchpresenter.bibleengine.Config
+import org.churchpresenter.bibleengine.engine.DetectionEngine
 import org.json.JSONObject
 
 class SttSocketClient(
@@ -53,7 +53,12 @@ class SttSocketClient(
             transcriptionUpdate(payload)?.let { u ->
                 detectionScope.launch {
                     detectionEngine.processTranscription(
-                        "live", u.text, u.speechType, u.segmentId, u.startTime, u.sessionId
+                        "live",
+                        u.text,
+                        u.speechType,
+                        u.segmentId,
+                        u.startTime,
+                        u.sessionId,
                     ).forEach { broadcaster.broadcast(it) }
                 }
             }
@@ -64,7 +69,12 @@ class SttSocketClient(
             translationUpdate(payload)?.let { u ->
                 detectionScope.launch {
                     detectionEngine.processTranslation(
-                        "live", u.text, u.speechType, u.segmentId, u.startTime, u.sessionId
+                        "live",
+                        u.text,
+                        u.speechType,
+                        u.segmentId,
+                        u.startTime,
+                        u.sessionId,
                     ).forEach { broadcaster.broadcast(it) }
                 }
             }

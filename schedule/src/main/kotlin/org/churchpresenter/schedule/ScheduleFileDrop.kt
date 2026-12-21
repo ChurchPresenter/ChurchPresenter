@@ -15,11 +15,11 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.churchpresenter.sharedui.utils.carriesScheduleItem
 import org.churchpresenter.sharedui.utils.scheduleItemOrNull
-import java.awt.dnd.DropTargetDragEvent
-import java.awt.dnd.DropTargetDropEvent
 import java.awt.Component
 import java.awt.Point
 import java.awt.datatransfer.Transferable
+import java.awt.dnd.DropTargetDragEvent
+import java.awt.dnd.DropTargetDropEvent
 
 /**
  * Compose's own drop target, attached to the panel's node so it cannot aim at the wrong window.

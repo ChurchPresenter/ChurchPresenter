@@ -1,11 +1,11 @@
 package org.churchpresenter.diagnostics
 
-import io.sentry.SentryLevel
-import java.io.File
-import java.nio.file.Files
 import io.sentry.Breadcrumb
 import io.sentry.SentryEvent
+import io.sentry.SentryLevel
 import io.sentry.protocol.Message
+import java.io.File
+import java.nio.file.Files
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -122,7 +122,10 @@ class CrashReporterTest {
     @Test
     fun `trace runs the block and returns its value when Sentry is disabled`() {
         var ran = false
-        val result = CrashReporter.trace("op", "name") { ran = true; 42 }
+        val result = CrashReporter.trace("op", "name") {
+            ran = true
+            42
+        }
         assertTrue(ran, "the block must always run, instrumented or not")
         assertEquals(42, result)
     }
@@ -324,7 +327,10 @@ class CrashReporterTest {
     }
 
     private fun crashFile(name: String, ageMs: Long): File =
-        File(crashDir, name).apply { writeText("x"); setLastModified(System.currentTimeMillis() - ageMs) }
+        File(crashDir, name).apply {
+            writeText("x")
+            setLastModified(System.currentTimeMillis() - ageMs)
+        }
 
     @Test
     fun `latestCrashFile returns the most recently modified crash file`() {

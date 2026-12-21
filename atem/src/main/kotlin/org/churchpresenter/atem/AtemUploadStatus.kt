@@ -20,13 +20,13 @@ object AtemUploadStatus {
 
     /** Live status of the current upload, or null when idle. */
     data class Status(
-        val id: Long,             // identifies the owning upload
+        val id: Long, // identifies the owning upload
         val name: String,
         val clip: Boolean,
-        val slot: Int,            // 1-based, for display
-        val progress: Float,      // 0f..1f
-        val processing: Boolean = false,  // true = ATEM ingesting the clip (post-upload), not transferring
-        val error: String? = null
+        val slot: Int, // 1-based, for display
+        val progress: Float, // 0f..1f
+        val processing: Boolean = false, // true = ATEM ingesting the clip (post-upload), not transferring
+        val error: String? = null,
     )
 
     private val _state = MutableStateFlow<Status?>(null)

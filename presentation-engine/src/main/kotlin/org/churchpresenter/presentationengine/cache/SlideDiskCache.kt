@@ -32,7 +32,7 @@ class SlideCacheSupersededException(dir: File) :
  * Schema v1 entries (bare `mtime.txt`, no manifest) are treated as invalid and re-rendered once.
  */
 class SlideDiskCache(
-    private val baseDir: File = File(System.getProperty("user.home"), ".churchpresenter/slides")
+    private val baseDir: File = File(System.getProperty("user.home"), ".churchpresenter/slides"),
 ) {
 
     companion object {
@@ -118,7 +118,7 @@ class SlideDiskCache(
         val format: DeckFormat,
         val slideCount: Int,
         val renderWidthPx: Int,
-        val slides: List<SlideEntry>
+        val slides: List<SlideEntry>,
     ) {
         /**
          * Whether this entry was written by this cache and renderer for [file] as it is now, at
@@ -137,10 +137,13 @@ class SlideDiskCache(
     data class CachedSlides(
         val manifest: Manifest,
         val slideFiles: List<File>,
-        val notes: List<String>
+        val notes: List<String>,
     )
 
-    private val json = Json { ignoreUnknownKeys = true; prettyPrint = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+        prettyPrint = true
+    }
 
     fun dirFor(file: File): File = File(baseDir, idFor(file.absolutePath))
 
@@ -225,7 +228,7 @@ class SlideDiskCache(
         val dir: File,
         private val sourceFile: File,
         private val format: DeckFormat,
-        private val renderWidthPx: Int
+        private val renderWidthPx: Int,
     ) {
         private val entries = mutableListOf<SlideEntry>()
         private val key = dir.absolutePath
@@ -258,7 +261,7 @@ class SlideDiskCache(
             image: BufferedImage,
             note: String,
             fidelity: Fidelity,
-            hasTimeline: Boolean
+            hasTimeline: Boolean,
         ): File {
             if (!isCurrent()) throw SlideCacheSupersededException(dir)
             ensureDir()
@@ -291,7 +294,7 @@ class SlideDiskCache(
                 format = format,
                 slideCount = entries.size,
                 renderWidthPx = renderWidthPx,
-                slides = entries.toList()
+                slides = entries.toList(),
             )
             File(dir, "manifest.json").writeText(json.encodeToString(Manifest.serializer(), manifest))
         }

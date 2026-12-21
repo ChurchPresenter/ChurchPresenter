@@ -1,14 +1,13 @@
 package org.churchpresenter.converter.song
 
 import org.churchpresenter.converter.library.TextUtils
-
 import org.w3c.dom.Element
 import org.w3c.dom.Node
+import org.xml.sax.InputSource
 import java.io.File
 import java.io.StringReader
 import java.nio.charset.Charset
 import javax.xml.parsers.DocumentBuilderFactory
-import org.xml.sax.InputSource
 
 data class FreeWorshipSection(val label: String, val text: String)
 
@@ -17,7 +16,7 @@ data class FreeWorshipSong(
     val author: String,
     val copyright: String,
     val verseOrder: List<String>,
-    val sections: List<FreeWorshipSection>
+    val sections: List<FreeWorshipSection>,
 )
 
 /**
@@ -73,7 +72,9 @@ object FreeWorshipConverter {
             grouped.getOrPut(base) { mutableListOf() }.addAll(cleaned)
         }
 
-        val ordered = if (verseOrder.isEmpty()) grouped.keys.toList() else {
+        val ordered = if (verseOrder.isEmpty()) {
+            grouped.keys.toList()
+        } else {
             val seen = LinkedHashSet<String>()
             verseOrder.forEach { name -> if (grouped.containsKey(name)) seen.add(name) }
             seen.addAll(grouped.keys)

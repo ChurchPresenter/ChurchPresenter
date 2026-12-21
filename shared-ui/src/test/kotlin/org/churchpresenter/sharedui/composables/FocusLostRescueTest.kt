@@ -98,13 +98,19 @@ class FocusLostRescueTest {
     fun `findAwtCanvas finds a Canvas nested inside child containers`() {
         val canvas = Canvas()
         val inner = Panel().apply { add(canvas) }
-        val outer = Panel().apply { add(Panel()); add(inner) }
+        val outer = Panel().apply {
+            add(Panel())
+            add(inner)
+        }
         assertSame(canvas, findAwtCanvas(outer))
     }
 
     @Test
     fun `findAwtCanvas returns null when no Canvas exists anywhere in the tree`() {
-        val outer: Container = Panel().apply { add(Panel()); add(Panel()) }
+        val outer: Container = Panel().apply {
+            add(Panel())
+            add(Panel())
+        }
         assertNull(findAwtCanvas(outer))
     }
 

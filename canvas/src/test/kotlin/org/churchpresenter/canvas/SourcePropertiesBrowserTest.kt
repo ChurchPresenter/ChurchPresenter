@@ -60,7 +60,10 @@ class SourcePropertiesBrowserTest {
     @Test
     fun `every stored value is shown in its own field`() {
         val configured = Fixture.browser().copy(
-            renderWidth = 1280, renderHeight = 720, fps = 24, customCss = "body { margin: 0 }"
+            renderWidth = 1280,
+            renderHeight = 720,
+            fps = 24,
+            customCss = "body { margin: 0 }",
         )
         sourcePanel(configured) { _ ->
             assertFieldShows("https://example.org", "the URL field")
@@ -120,7 +123,8 @@ class SourcePropertiesBrowserTest {
         typeField(Field.URL, "https://church.example/live")
 
         assertEquals(
-            Fixture.browser().copy(url = "https://church.example/live"), get(),
+            Fixture.browser().copy(url = "https://church.example/live"),
+            get(),
             "the URL field may write only the URL",
         )
         assertFieldShows("https://church.example/live", "the URL field after typing")
@@ -239,7 +243,8 @@ class SourcePropertiesBrowserTest {
             toggleCheckbox(0)
 
             assertEquals(
-                Fixture.browser().copy(forceTransparent = true), get(),
+                Fixture.browser().copy(forceTransparent = true),
+                get(),
                 "ticking the box may change only that flag",
             )
             checkboxes()[0].assertIsOn()
@@ -263,7 +268,8 @@ class SourcePropertiesBrowserTest {
         typeField(Field.CUSTOM_CSS, ".ticker { display: none }")
 
         assertEquals(
-            Fixture.browser().copy(customCss = ".ticker { display: none }"), get(),
+            Fixture.browser().copy(customCss = ".ticker { display: none }"),
+            get(),
             "the CSS box may write only the CSS",
         )
         assertFieldShows(".ticker { display: none }", "the custom CSS field after typing")

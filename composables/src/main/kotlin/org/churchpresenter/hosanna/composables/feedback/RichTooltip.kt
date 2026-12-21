@@ -32,14 +32,14 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.window.Popup
 import kotlinx.coroutines.delay
-import org.churchpresenter.theme.ElevationLevel
-import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.defaults.RichTooltipDefaults
 import org.churchpresenter.hosanna.composables.defaults.StandardButtonDefaults
 import org.churchpresenter.hosanna.composables.defaults.TooltipDefaults
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.TooltipPositionProvider
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.ElevationLevel
 import org.churchpresenter.theme.elevationShadow
 
 /**
@@ -113,7 +113,11 @@ fun RichTooltip(
         if (shown.currentState || shown.targetState) {
             RichTooltipPopup(shown) {
                 RichTooltipCard(
-                    title, body, actionText, onAction, actionInteractionSource,
+                    title,
+                    body,
+                    actionText,
+                    onAction,
+                    actionInteractionSource,
                     Modifier.pointerInput(Unit) {
                         awaitPointerEventScope {
                             while (true) {
@@ -166,7 +170,7 @@ internal fun RichTooltipCard(
             .padding(horizontal = RichTooltipDefaults.PaddingX, vertical = RichTooltipDefaults.PaddingY),
         verticalArrangement = Arrangement.spacedBy(RichTooltipDefaults.TitleGap),
     ) {
-        BasicText(title, style = AppTheme.typography.bodyStrong.copy(color = colors.onSurface))
+        BasicText(title, style = AppTheme.typography.bodySemiBold.copy(color = colors.onSurface))
         BasicText(body, style = AppTheme.typography.caption.copy(color = colors.onSurfaceVariant))
         actionText?.let {
             StandardButton(

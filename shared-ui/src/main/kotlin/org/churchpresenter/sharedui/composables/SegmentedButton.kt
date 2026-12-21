@@ -1,51 +1,51 @@
 package org.churchpresenter.sharedui.composables
 
-import org.churchpresenter.hosanna.composables.interaction.tabSelect
-import androidx.compose.runtime.CompositionLocalProvider
-import org.churchpresenter.hosanna.composables.text.LocalTextStyle
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import androidx.compose.foundation.ExperimentalFoundationApi
-import org.churchpresenter.sharedui.guide.guideTarget
 import androidx.compose.foundation.background
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.theme.keyboardFocusRing
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.theme.ElevationPalette
-import org.churchpresenter.theme.RaisedFill
-import org.churchpresenter.theme.drawShiftedY
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.raised
-import org.churchpresenter.theme.sunken
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.tabSelect
+import org.churchpresenter.hosanna.composables.text.LocalTextStyle
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing00
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.ElevationPalette
+import org.churchpresenter.theme.RaisedFill
 import org.churchpresenter.theme.TypeSizes
+import org.churchpresenter.theme.drawShiftedY
+import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.theme.keyboardFocusRing
+import org.churchpresenter.theme.raised
+import org.churchpresenter.theme.sunken
 
 /** Tight enough that a two-line label still fits a segment sized for one and a bit. */
 private const val LINE_HEIGHT_RATIO = 1.15f
@@ -86,7 +86,7 @@ fun <T> SegmentedButton(
             fontSize = fontSize,
             contentPadding = contentPadding,
             maxLines = maxLines,
-            modifier = modifier
+            modifier = modifier,
         )
     } else {
         BoxWithConstraints(modifier = modifier) {
@@ -101,7 +101,7 @@ fun <T> SegmentedButton(
                 buttonHeight = buttonHeight,
                 fontSize = fontSize,
                 contentPadding = contentPadding,
-                maxLines = maxLines
+                maxLines = maxLines,
             )
         }
     }
@@ -119,7 +119,7 @@ private fun <T> SegmentedButtonGrid(
     fontSize: TextUnit,
     contentPadding: PaddingValues,
     maxLines: Int = 1,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val palette = elevationPalette()
     val accent = LocalSegmentedButtonTone.current == SegmentedButtonTone.ACCENT
@@ -132,7 +132,7 @@ private fun <T> SegmentedButtonGrid(
     val style = SegmentStyle(fontSize, contentPadding, maxLines)
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(spacing04)
+        verticalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         items.chunked(columns).forEach { rowItems ->
             Row(
@@ -193,13 +193,17 @@ private fun <T> Segment(
             .then(
                 when {
                     isSelected -> Modifier.raised(
-                        segmentShape, selectedFill, palette, hovered = hovered, lift = 2.dp,
+                        segmentShape,
+                        selectedFill,
+                        palette,
+                        hovered = hovered,
+                        lift = 2.dp,
                     )
                     // A faint wash under the pointer, so an unchosen option shows it can be picked.
                     hovered -> Modifier.drawShiftedY(-SEGMENT_HOVER_SHIFT)
                         .clip(segmentShape).background(ink.copy(alpha = SEGMENT_HOVER_ALPHA))
                     else -> Modifier.clip(segmentShape)
-                }
+                },
             )
             .hoverable(interaction)
             .tabSelect(
@@ -207,12 +211,12 @@ private fun <T> Segment(
                 interactionSource = interaction,
                 wash = false,
                 role = Role.RadioButton,
-                onClick = onClick
+                onClick = onClick,
             )
             .then(item.testTag?.let { Modifier.testTag(it) } ?: Modifier)
             .then(item.guideTarget?.let { Modifier.guideTarget(it) } ?: Modifier)
             .padding(style.contentPadding),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         CompositionLocalProvider(
             LocalTextStyle provides LocalTextStyle.current.merge(AppTheme.typography.label),
@@ -222,7 +226,7 @@ private fun <T> Segment(
                     imageVector = item.icon,
                     contentDescription = item.label,
                     tint = ink,
-                    modifier = Modifier.size(style.fontSize.value.dp * ICON_SCALE)
+                    modifier = Modifier.size(style.fontSize.value.dp * ICON_SCALE),
                 )
             } else {
                 Text(
@@ -245,7 +249,7 @@ private fun <T> Segment(
                     // its label used to cut it mid-glyph, which reads as a
                     // rendering fault rather than as a label that does not fit.
                     overflow = TextOverflow.Ellipsis,
-                    maxLines = style.maxLines
+                    maxLines = style.maxLines,
                 )
             }
         }
@@ -260,7 +264,7 @@ private fun SegmentDivider(visible: Boolean, height: Dp) {
             Box(
                 Modifier
                     .size(DIVIDER_WIDTH, height * DIVIDER_HEIGHT_FRACTION)
-                    .background(elevationPalette().wellBorder)
+                    .background(elevationPalette().wellBorder),
             )
         }
     }

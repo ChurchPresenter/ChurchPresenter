@@ -5,10 +5,10 @@ package org.churchpresenter.slides.tabs
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.performTouchInput
@@ -86,7 +86,11 @@ class PresentationTabDefaultsTest {
             MaterialTheme { SlideThumbnail(slide = null, slideNumber = 1, isSelected = false, onClick = { clicks++ }) }
         }
         onNodeWithText("Slide 1").performTouchInput {
-            down(center); up(); advanceEventTime(50); down(center); up()
+            down(center)
+            up()
+            advanceEventTime(50)
+            down(center)
+            up()
         }
         waitForIdle()
         onNodeWithTag(SLIDESHOW_HIDE_TOGGLE_TAG + 0).performClick()

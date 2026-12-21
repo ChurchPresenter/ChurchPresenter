@@ -10,7 +10,9 @@ import org.churchpresenter.settings.showBibleTranslationAt
 internal fun BibleTabScope.bibleListColumn(
     viewModel: BibleViewModel,
     show: Boolean,
-): (@Composable () -> Unit)? = if (!show) null else {
+): (@Composable () -> Unit)? = if (!show) {
+    null
+} else {
     {
         BibleVersionsColumn(
             storageDirectory = appSettings.bibleSettings.storageDirectory,

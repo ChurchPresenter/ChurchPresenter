@@ -53,7 +53,10 @@ fun FlatIconButton(
             .keyboardFocusRing(AppTheme.shapes.control)
             .semantics { this.contentDescription = contentDescription },
         look = ButtonLook(
-            ButtonHierarchy.Tertiary, ButtonIntent.Default, metrics.side, metrics.cornerRadius,
+            ButtonHierarchy.Tertiary,
+            ButtonIntent.Default,
+            metrics.side,
+            metrics.cornerRadius,
             ink = AppTheme.colors.ink(tone),
         ),
         enabled = enabled,

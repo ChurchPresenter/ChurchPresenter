@@ -35,7 +35,7 @@ object StockMediaClient {
         val source: StockSource,
         val isVideo: Boolean,
         val thumbnailUrl: String,
-        val downloadUrl: String
+        val downloadUrl: String,
     )
 
     sealed interface SearchOutcome {
@@ -76,7 +76,7 @@ object StockMediaClient {
     @Serializable
     internal data class PexelsPhotoResponse(
         val photos: List<PexelsPhoto> = emptyList(),
-        @SerialName("next_page") val nextPage: String? = null
+        @SerialName("next_page") val nextPage: String? = null,
     )
 
     @Serializable
@@ -97,7 +97,7 @@ object StockMediaClient {
     @Serializable
     internal data class PexelsVideoResponse(
         val videos: List<PexelsVideo> = emptyList(),
-        @SerialName("next_page") val nextPage: String? = null
+        @SerialName("next_page") val nextPage: String? = null,
     )
 
     // --- Pixabay DTOs ---
@@ -108,7 +108,7 @@ object StockMediaClient {
     @Serializable
     internal data class PixabayPhotoResponse(
         val hits: List<PixabayPhoto> = emptyList(),
-        val totalHits: Int = 0
+        val totalHits: Int = 0,
     )
 
     @Serializable
@@ -119,7 +119,7 @@ object StockMediaClient {
         val large: PixabayVideoFile? = null,
         val medium: PixabayVideoFile? = null,
         val small: PixabayVideoFile? = null,
-        val tiny: PixabayVideoFile? = null
+        val tiny: PixabayVideoFile? = null,
     )
 
     @Serializable
@@ -132,7 +132,7 @@ object StockMediaClient {
     @Serializable
     internal data class PixabayVideoResponse(
         val hits: List<PixabayVideo> = emptyList(),
-        val totalHits: Int = 0
+        val totalHits: Int = 0,
     )
 
     suspend fun search(
@@ -193,8 +193,8 @@ object StockMediaClient {
                     tags = mapOf(
                         "subsystem" to "stock_media",
                         "source" to source.name.lowercase(),
-                        "media_type" to mediaType.name.lowercase()
-                    )
+                        "media_type" to mediaType.name.lowercase(),
+                    ),
                 )
                 return@withContext SearchOutcome.Failure
             }
@@ -216,7 +216,7 @@ object StockMediaClient {
     private suspend fun parseSearchResponse(
         source: StockSource,
         mediaType: StockMediaType,
-        response: HttpResponse
+        response: HttpResponse,
     ): SearchOutcome {
         val body: String = response.body()
         return when (source) {
@@ -230,10 +230,10 @@ object StockMediaClient {
                                 source = source,
                                 isVideo = false,
                                 thumbnailUrl = it.src.large2x,
-                                downloadUrl = it.src.original
+                                downloadUrl = it.src.original,
                             )
                         },
-                        hasMore = parsed.nextPage != null
+                        hasMore = parsed.nextPage != null,
                     )
                 }
                 StockMediaType.VIDEO -> {
@@ -249,11 +249,11 @@ object StockMediaClient {
                                     source = source,
                                     isVideo = true,
                                     thumbnailUrl = video.image,
-                                    downloadUrl = it.link
+                                    downloadUrl = it.link,
                                 )
                             }
                         },
-                        hasMore = parsed.nextPage != null
+                        hasMore = parsed.nextPage != null,
                     )
                 }
             }
@@ -267,10 +267,10 @@ object StockMediaClient {
                                 source = source,
                                 isVideo = false,
                                 thumbnailUrl = it.previewURL,
-                                downloadUrl = it.largeImageURL
+                                downloadUrl = it.largeImageURL,
                             )
                         },
-                        hasMore = parsed.hits.size >= PER_PAGE
+                        hasMore = parsed.hits.size >= PER_PAGE,
                     )
                 }
                 StockMediaType.VIDEO -> {
@@ -285,11 +285,11 @@ object StockMediaClient {
                                     source = source,
                                     isVideo = true,
                                     thumbnailUrl = it.thumbnail ?: it.url,
-                                    downloadUrl = it.url
+                                    downloadUrl = it.url,
                                 )
                             }
                         },
-                        hasMore = parsed.hits.size >= PER_PAGE
+                        hasMore = parsed.hits.size >= PER_PAGE,
                     )
                 }
             }
@@ -299,7 +299,7 @@ object StockMediaClient {
     /** Fetches raw bytes for a thumbnail preview; returns null on any failure. */
     suspend fun fetchThumbnailBytes(
         url: String,
-        http: HttpClient = defaultHttp
+        http: HttpClient = defaultHttp,
     ): ByteArray? = withContext(Dispatchers.IO) {
         try {
             val response = http.get(url)
@@ -327,7 +327,7 @@ object StockMediaClient {
             if (response.status.value !in 200..299) {
                 CrashReporter.reportWarning(
                     "Stock media download returned HTTP ${response.status.value} (${item.source.name.lowercase()})",
-                    tags = mapOf("subsystem" to "stock_media", "source" to item.source.name.lowercase())
+                    tags = mapOf("subsystem" to "stock_media", "source" to item.source.name.lowercase()),
                 )
                 return@withContext DownloadOutcome.Failure
             }
@@ -349,7 +349,7 @@ object StockMediaClient {
         CrashReporter.reportWarning(
             "Stock media download failed (${item.source.name.lowercase()})",
             throwable = e,
-            tags = mapOf("subsystem" to "stock_media", "source" to item.source.name.lowercase())
+            tags = mapOf("subsystem" to "stock_media", "source" to item.source.name.lowercase()),
         )
         return DownloadOutcome.NetworkError
     }
@@ -361,8 +361,8 @@ object StockMediaClient {
             tags = mapOf(
                 "subsystem" to "stock_media",
                 "source" to source.name.lowercase(),
-                "media_type" to mediaType.name.lowercase()
-            )
+                "media_type" to mediaType.name.lowercase(),
+            ),
         )
         return SearchOutcome.NetworkError
     }

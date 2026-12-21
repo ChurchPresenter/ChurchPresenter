@@ -3,12 +3,12 @@ package org.churchpresenter.app.churchpresenter.tabs
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import org.churchpresenter.announcements.AnnouncementsTab
+import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.profiles.PreviewOutputPicker
 import org.churchpresenter.profiles.rememberPreviewOutput
-import org.churchpresenter.settings.stageMonitorScreenIndices
-import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.settings.AnnouncementsSettings
 import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.stageMonitorScreenIndices
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.models.Presenting
 
@@ -34,7 +34,9 @@ fun AppAnnouncementsTab(
         onAddToSchedule = onAddToSchedule,
         onSavePreset = onSavePreset,
         previewOutput = rememberPreviewOutput(
-            appSettings, Constants.PREVIEW_TAB_ANNOUNCEMENTS, Presenting.ANNOUNCEMENTS
+            appSettings,
+            Constants.PREVIEW_TAB_ANNOUNCEMENTS,
+            Presenting.ANNOUNCEMENTS,
         ),
         stageMonitorScreens = stageMonitorScreenIndices(appSettings.projectionSettings),
         outputPicker = {

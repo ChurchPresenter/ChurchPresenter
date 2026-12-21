@@ -107,7 +107,12 @@ class SignageMediaTest {
     fun aCopyGoesToTheTrashOrIsDeletedWhereThereIsNone() {
         SignageMedia.copyFolder(file("Easter/a.jpg").parent, signage)
         val trashed = mutableListOf<File>()
-        assertTrue(SignageMedia.discard(signage, "Folders/Easter") { trashed += it; true })
+        assertTrue(
+            SignageMedia.discard(signage, "Folders/Easter") {
+                trashed += it
+                true
+            },
+        )
         assertEquals(listOf(signage.resolve("Folders/Easter").toFile()), trashed)
         assertTrue(SignageMedia.discard(signage, "Folders/Easter", trash = null))
         assertFalse(signage.resolve("Folders/Easter").exists())
@@ -121,7 +126,10 @@ class SignageMediaTest {
     fun onlyACopyInsideTheSignageFolderIsEverRemoved() {
         val original = file("Easter/a.jpg")
         var asked = false
-        val trash: (File) -> Boolean = { asked = true; true }
+        val trash: (File) -> Boolean = {
+            asked = true
+            true
+        }
         assertFalse(SignageMedia.discard(signage, original.parent.toString(), trash))
         assertFalse(SignageMedia.discard(signage, "../pictures/Easter", trash))
         assertFalse(SignageMedia.discard(signage, "Folders/../../pictures", trash))

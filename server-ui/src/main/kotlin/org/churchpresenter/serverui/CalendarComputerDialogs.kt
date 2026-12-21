@@ -1,12 +1,5 @@
 package org.churchpresenter.serverui
 
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing06
-import org.churchpresenter.theme.spacing08
-import org.churchpresenter.theme.spacing10
-import org.churchpresenter.theme.spacing12
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.hosanna.composables.selection.RadioControl
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -25,23 +18,28 @@ import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material.icons.outlined.MailOutline
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.WarningAmber
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.selection.RadioControl
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.server.CalendarJoin
 import org.churchpresenter.server.JoinParse
 import org.churchpresenter.settings.CalendarSyncSettings
@@ -85,6 +83,11 @@ import org.churchpresenter.strings.generated.resources.calendar_join_replaces_ti
 import org.churchpresenter.strings.generated.resources.calendar_join_title
 import org.churchpresenter.strings.generated.resources.calendar_join_valid
 import org.churchpresenter.strings.generated.resources.cancel
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -92,10 +95,6 @@ import java.io.File
 import java.net.URLEncoder
 import java.time.Instant
 import javax.swing.filechooser.FileNameExtensionFilter
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 
 /**
  * Adding a computer, in two steps: its name and what it may do, then the join code to hand over --
@@ -237,7 +236,7 @@ private fun RoleCard(
     ) {
         IconChip(icon, tint, size = 32.dp)
         Column(modifier = Modifier.weight(1f)) {
-            Text(stringResource(label), style = AppTheme.typography.body, fontWeight = FontWeight.Bold)
+            Text(stringResource(label), style = AppTheme.typography.bodyBold)
             DimText(stringResource(hint))
         }
         RadioControl(selected = on, onClick = null)
@@ -359,8 +358,18 @@ internal fun JoinCalendarContent(
             CodeField(
                 text = text,
                 parsed = parsed,
-                onTextChange = { text = it; file = null; failed = false },
-                onPaste = { io.paste()?.let { text = it.trim(); file = null; failed = false } },
+                onTextChange = {
+                    text = it
+                    file = null
+                    failed = false
+                },
+                onPaste = {
+                    io.paste()?.let {
+                        text = it.trim()
+                        file = null
+                        failed = false
+                    }
+                },
                 onOpenFile = {
                     scope.launch {
                         io.open(openTitle, filter)?.let { (read, opened) ->

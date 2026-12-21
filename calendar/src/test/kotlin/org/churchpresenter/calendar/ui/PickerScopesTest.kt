@@ -186,35 +186,43 @@ class PickerScopesTest {
          */
         val EVERY_KIND_OF_PRESET = arrayOf(
             ItemPreset(
-                id = "p1", name = "Slideshow preset",
+                id = "p1",
+                name = "Slideshow preset",
                 item = ScheduleItem.PictureItem("i1", "/pics", "Welcome", 12),
             ),
             ItemPreset(
-                id = "p2", name = "Deck preset",
+                id = "p2",
+                name = "Deck preset",
                 item = ScheduleItem.PresentationItem("i2", "/deck.pptx", "Sermon", 8, "pptx"),
             ),
             ItemPreset(
-                id = "p3", name = "Clip preset",
+                id = "p3",
+                name = "Clip preset",
                 item = ScheduleItem.MediaItem("i3", "/clip.mp4", "Testimony", "local"),
             ),
             ItemPreset(
-                id = "p4", name = "Timer preset",
+                id = "p4",
+                name = "Timer preset",
                 item = ScheduleItem.AnnouncementItem("i4", "", isTimer = true, timerMinutes = 5),
             ),
             ItemPreset(
-                id = "p5", name = "Announcement preset",
+                id = "p5",
+                name = "Announcement preset",
                 item = ScheduleItem.AnnouncementItem("i5", "Fellowship lunch"),
             ),
             ItemPreset(
-                id = "p6", name = "Scene preset",
+                id = "p6",
+                name = "Scene preset",
                 item = ScheduleItem.SceneItem("i6", "scene-1", "Bible with Background"),
             ),
             ItemPreset(
-                id = "p7", name = "Lower third preset",
+                id = "p7",
+                name = "Lower third preset",
                 item = ScheduleItem.LowerThirdItem("i7", "preset-1", "Pastor Ruth", false, 0),
             ),
             ItemPreset(
-                id = "p8", name = "Website preset",
+                id = "p8",
+                name = "Website preset",
                 item = ScheduleItem.WebsiteItem("i8", "https://example.org"),
             ),
         )

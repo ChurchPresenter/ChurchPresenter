@@ -7,13 +7,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.dp
-import kotlin.test.Test
 import org.churchpresenter.hosanna.composables.foundation.ButtonState
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.testing.frozenSource
 import org.churchpresenter.hosanna.composables.testing.hosannaComponent
 import org.churchpresenter.hosanna.composables.testing.testIcon
+import kotlin.test.Test
 
 class StandardButtonScreenshotTest {
 
@@ -40,17 +40,33 @@ class StandardButtonScreenshotTest {
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         StandardButton(
-                            label(intent), {}, interactionSource = remember { frozenSource(state) },
-                            hierarchy = hierarchy, intent = intent, enabled = enabled, loading = loading,
+                            label(intent),
+                            {},
+                            interactionSource = remember { frozenSource(state) },
+                            hierarchy = hierarchy,
+                            intent = intent,
+                            enabled = enabled,
+                            loading = loading,
                         )
                         StandardButton(
-                            label(intent), {}, interactionSource = remember { frozenSource(state) },
-                            hierarchy = hierarchy, intent = intent, icon = testIcon(),
-                            enabled = enabled, loading = loading,
+                            label(intent),
+                            {},
+                            interactionSource = remember { frozenSource(state) },
+                            hierarchy = hierarchy,
+                            intent = intent,
+                            icon = testIcon(),
+                            enabled = enabled,
+                            loading = loading,
                         )
                         StandardButton(
-                            testIcon(), label(intent), {}, interactionSource = remember { frozenSource(state) },
-                            hierarchy = hierarchy, intent = intent, enabled = enabled, loading = loading,
+                            testIcon(),
+                            label(intent),
+                            {},
+                            interactionSource = remember { frozenSource(state) },
+                            hierarchy = hierarchy,
+                            intent = intent,
+                            enabled = enabled,
+                            loading = loading,
                         )
                     }
                 }

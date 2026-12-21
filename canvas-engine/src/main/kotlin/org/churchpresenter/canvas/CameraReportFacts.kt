@@ -80,8 +80,11 @@ internal fun cameraEnumerationExtra(
     nowMs: Long = System.currentTimeMillis(),
 ): String {
     val enumerator = facts?.enumerator ?: CameraEnumerator.NOT_RUN
-    val ageSeconds = if (facts == null || facts.enumeratedAtMs <= 0L) "never"
-    else ((nowMs - facts.enumeratedAtMs) / MILLIS_PER_SECOND).toString()
+    val ageSeconds = if (facts == null || facts.enumeratedAtMs <= 0L) {
+        "never"
+    } else {
+        ((nowMs - facts.enumeratedAtMs) / MILLIS_PER_SECOND).toString()
+    }
     return listOf(
         "enumerator=${enumerator.name.lowercase()}",
         "ffmpeg=${if (ffmpegAvailable) "present" else "absent"}",
@@ -177,8 +180,8 @@ internal fun reportCameraFfmpegMissing(
             "failure_cause" to CameraFailure.FFMPEG_MISSING.name.lowercase(),
         ) + cameraEnumerationTags(facts, source.deviceName, ffmpegAvailable),
         extras = mapOf(
-            "camera_enumeration" to cameraEnumerationExtra(facts, source.deviceName, ffmpegAvailable)
-        )
+            "camera_enumeration" to cameraEnumerationExtra(facts, source.deviceName, ffmpegAvailable),
+        ),
     )
 }
 
@@ -215,7 +218,7 @@ internal fun reportAvfIndexDrift(
             },
         ) + cameraEnumerationTags(facts, source.deviceName, ffmpegAvailable = true),
         extras = mapOf(
-            "camera_enumeration" to cameraEnumerationExtra(facts, source.deviceName, ffmpegAvailable = true)
-        )
+            "camera_enumeration" to cameraEnumerationExtra(facts, source.deviceName, ffmpegAvailable = true),
+        ),
     )
 }

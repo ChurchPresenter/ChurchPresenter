@@ -8,7 +8,6 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
-import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -16,8 +15,9 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.theme.keyboardFocusRing
+import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.keyboardFocusRing
 
 /** One row's eye: what it toggles, and whether this row may be hidden (not the last one shown). */
 internal class OrderRowEye(val shown: OrderShown, val canHide: Boolean)
@@ -36,8 +36,11 @@ internal fun OrderShownToggle(entry: OrderEntry, eye: OrderRowEye) {
             .keyboardFocusRing(shape)
             .size(26.dp)
             .background(
-                if (entry.shown) AppTheme.colors.primaryContainer.copy(alpha = 0.45f)
-                else AppTheme.colors.surfaceVariant,
+                if (entry.shown) {
+                    AppTheme.colors.primaryContainer.copy(alpha = 0.45f)
+                } else {
+                    AppTheme.colors.surfaceVariant
+                },
                 shape,
             )
             .border(1.dp, AppTheme.colors.outlineVariant.copy(alpha = if (enabled) 1f else 0.5f), shape)

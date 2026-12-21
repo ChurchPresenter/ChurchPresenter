@@ -58,7 +58,13 @@ private fun typedAnnouncement(r: Request): String? {
 }
 
 private val CHILDREN_ROOMS = listOf(
-    "nursery", "kids room", "baby room", "babies room", "children's room", "childcare", "child care",
+    "nursery",
+    "kids room",
+    "baby room",
+    "babies room",
+    "children's room",
+    "childcare",
+    "child care",
 )
 
 /**
@@ -72,7 +78,11 @@ private fun pagedParent(r: Request): String? {
 }
 
 private val TO_SCHEDULE = listOf(
-    "to the schedule", "to schedule", "into the schedule", "on the schedule", "in the schedule",
+    "to the schedule",
+    "to schedule",
+    "into the schedule",
+    "on the schedule",
+    "in the schedule",
 )
 private val ADD_VERBS = setOf("add", "put", "insert", "queue", "include", "append")
 private val SONG_PREFIX = Regex("""^(?:the\s+|a\s+)?(?:song|hymn)\s+(?:number\s+|called\s+|named\s+)?""")
@@ -85,7 +95,11 @@ internal fun addToScheduleRule(r: Request): Resolution? {
         val book = ref.bookName.split(' ').joinToString(" ") { w -> w.replaceFirstChar { it.uppercase() } }
         val first = maxOf(1, ref.firstVerse)
         HelperAction.AddVerseToSchedule(
-            book, ref.chapter, first, maxOf(first, ref.lastVerse), ref.copy(bookName = book).display,
+            book,
+            ref.chapter,
+            first,
+            maxOf(first, ref.lastVerse),
+            ref.copy(bookName = book).display,
         )
     } else {
         HelperAction.AddSongToSchedule(what.replace(SONG_PREFIX, "").trim())
@@ -107,7 +121,11 @@ private fun scheduledText(r: Request): String? {
 }
 
 private val SCHEDULE_WORDS = listOf(
-    "in the schedule", "from the schedule", "on the schedule", "to the schedule", "schedule item",
+    "in the schedule",
+    "from the schedule",
+    "on the schedule",
+    "to the schedule",
+    "schedule item",
 )
 private const val GO_VERB = "(?:go to|jump to|skip to|move to|show|open)"
 private const val IN_SCHEDULE = "(?:in|from|on|to) the schedule"

@@ -1,11 +1,5 @@
 package org.churchpresenter.lottiegen.band.ui
 
-import kotlin.math.roundToInt
-import org.churchpresenter.lottiegen.ui.components.colorHex
-import org.churchpresenter.lottiegen.ui.components.hexColor
-import org.churchpresenter.lottiegen.ui.components.colorFieldLabels
-import org.churchpresenter.hosanna.composables.field.ColorField
-import org.churchpresenter.hosanna.composables.selection.Checkbox
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,8 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.DefaultAppShapes
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -30,12 +22,20 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.churchpresenter.hosanna.composables.field.ColorField
+import org.churchpresenter.hosanna.composables.selection.Checkbox
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.lottiegen.ui.Tokens
 import org.churchpresenter.lottiegen.ui.components.LottieSlider
+import org.churchpresenter.lottiegen.ui.components.colorFieldLabels
+import org.churchpresenter.lottiegen.ui.components.colorHex
+import org.churchpresenter.lottiegen.ui.components.hexColor
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.DefaultAppShapes
+import kotlin.math.roundToInt
 
 /*
  * The band generator's own chrome: the small pieces every section is built from, drawn to the
@@ -83,16 +83,27 @@ internal fun ThinSlider(
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(spacing02)) {
         Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(spacing06)) {
             Text(
-                label, fontSize = AppTheme.typography.captionSmall.fontSize, color = Tokens.LabelText, maxLines = 1,
-                overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
+                label,
+                fontSize = AppTheme.typography.captionSmall.fontSize,
+                color = Tokens.LabelText,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
             )
             Text(
-                format(value), fontSize = AppTheme.typography.captionSmall.fontSize, fontWeight = FontWeight.Bold,
-                    color = Tokens.PrimaryText,
+                format(value),
+                style = AppTheme.typography.captionSmallBold,
+                color = Tokens.PrimaryText,
                 maxLines = 1,
             )
-            if (unit.isNotEmpty()) Text(unit, fontSize = AppTheme.typography.micro.fontSize, color = Tokens.HintText,
-                maxLines = 1)
+            if (unit.isNotEmpty()) {
+                Text(
+                    unit,
+                    fontSize = AppTheme.typography.micro.fontSize,
+                    color = Tokens.HintText,
+                    maxLines = 1,
+                )
+            }
         }
         LottieSlider(
             value = value,
@@ -123,8 +134,12 @@ internal fun InlineSlider(
     ) {
         if (swatch != null) Box(Modifier.size(13.dp).clip(AppTheme.shapes.tag).background(swatch))
         Text(
-            label, fontSize = AppTheme.typography.captionSmall.fontSize, color = Tokens.LabelText, maxLines = 1,
-            overflow = TextOverflow.Ellipsis, modifier = Modifier.width(labelWidth),
+            label,
+            fontSize = AppTheme.typography.captionSmall.fontSize,
+            color = Tokens.LabelText,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.width(labelWidth),
         )
         LottieSlider(
             value = value,
@@ -134,12 +149,21 @@ internal fun InlineSlider(
             modifier = Modifier.weight(1f),
         )
         Text(
-            format(value), fontSize = AppTheme.typography.captionSmall.fontSize, fontWeight = FontWeight.Bold,
-                color = Tokens.PrimaryText,
-            textAlign = TextAlign.End, maxLines = 1, modifier = Modifier.width(28.dp),
+            format(value),
+            style = AppTheme.typography.captionSmallBold,
+            color = Tokens.PrimaryText,
+            textAlign = TextAlign.End,
+            maxLines = 1,
+            modifier = Modifier.width(28.dp),
         )
-        if (unit.isNotEmpty()) Text(unit, fontSize = AppTheme.typography.micro.fontSize, color = Tokens.HintText,
-            maxLines = 1)
+        if (unit.isNotEmpty()) {
+            Text(
+                unit,
+                fontSize = AppTheme.typography.micro.fontSize,
+                color = Tokens.HintText,
+                maxLines = 1,
+            )
+        }
     }
 }
 

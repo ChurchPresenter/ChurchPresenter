@@ -1,9 +1,7 @@
 package org.churchpresenter.app.churchpresenter
 
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.window.WindowPosition
-import org.churchpresenter.sharedui.utils.LocalSimulateMissingOutputs
 import androidx.compose.foundation.layout.Box
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
@@ -14,20 +12,22 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithTag
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.settings.OutputMerge
-import org.churchpresenter.settings.MergeTile
-import org.churchpresenter.settings.BibleSettings
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.WindowPosition
 import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.media.viewmodel.MediaViewModel
 import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.BibleSettings
+import org.churchpresenter.settings.MergeTile
+import org.churchpresenter.settings.OutputMerge
+import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.ProjectionSettings
 import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.utils.LocalSimulateMissingOutputs
 import org.churchpresenter.stt.STTManager
 import java.awt.GraphicsConfiguration
 import java.awt.GraphicsDevice
@@ -102,19 +102,19 @@ class PresenterWindowsLayoutTest {
         }
         setContent {
             CompositionLocalProvider(LocalSimulateMissingOutputs provides simulateMissing) {
-            PresenterWindows(
-                screens = screens,
-                presenterManager = manager,
-                mediaViewModel = media,
-                appSettings = settings,
-                identifyingScreen = identifying,
-                serverUrl = "http://127.0.0.1:1",
-                qaDisplayUrl = "http://127.0.0.1:1/qa",
-                sttManager = STTManager(),
-                defaultScreenDevice = { operator },
-                window = host,
-                onSimulatedWindowMoved = { index, frame -> moves += index to frame },
-            )
+                PresenterWindows(
+                    screens = screens,
+                    presenterManager = manager,
+                    mediaViewModel = media,
+                    appSettings = settings,
+                    identifyingScreen = identifying,
+                    serverUrl = "http://127.0.0.1:1",
+                    qaDisplayUrl = "http://127.0.0.1:1/qa",
+                    sttManager = STTManager(),
+                    defaultScreenDevice = { operator },
+                    window = host,
+                    onSimulatedWindowMoved = { index, frame -> moves += index to frame },
+                )
             }
         }
         waitForIdle()
@@ -182,7 +182,10 @@ class PresenterWindowsLayoutTest {
                 hideCursorOnOutputs = false,
                 screenAssignments = listOf(
                     ScreenAssignment(
-                        targetBoundsX = 3360, targetBoundsY = 0, targetBoundsW = 1280, targetBoundsH = 720,
+                        targetBoundsX = 3360,
+                        targetBoundsY = 0,
+                        targetBoundsW = 1280,
+                        targetBoundsH = 720,
                     ),
                 ),
             ),

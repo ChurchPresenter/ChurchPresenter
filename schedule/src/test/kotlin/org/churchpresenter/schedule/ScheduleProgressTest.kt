@@ -9,11 +9,11 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasTestTag
-import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performMouseInput
 import org.churchpresenter.core.models.schedule.RowTiming
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import kotlin.test.Test
@@ -145,7 +145,9 @@ class ScheduleProgressTest {
 
     @Test
     fun `a done row's buttons under the title put it back`() =
-        scheduleTab(legacyRowActions = true, seed = { seedService() }) { vm, _ -> markNotDoneFromTheRow(vm) }
+        scheduleTab(rowButtons = ScheduleRowButtons.UNDER_TITLE, seed = { seedService() }) { vm, _ ->
+            markNotDoneFromTheRow(vm)
+        }
 
     @Test
     fun `the toolbar's Reset progress waits for a done row, then forgets them all`() =

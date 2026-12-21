@@ -3,7 +3,6 @@ package org.churchpresenter.presentationengine
 import org.churchpresenter.presentationengine.Fixtures.ProtoWriter
 import org.churchpresenter.presentationengine.keynote.KeynoteDrawableParser
 import org.churchpresenter.presentationengine.keynote.KnDrawable
-import org.churchpresenter.presentationengine.keynote.KnFields as F
 import org.churchpresenter.presentationengine.keynote.KnGate
 import org.churchpresenter.presentationengine.keynote.ObjectIndex
 import java.awt.geom.Path2D
@@ -16,6 +15,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
+import org.churchpresenter.presentationengine.keynote.KnFields as F
 
 class KeynoteDrawableEdgeTest {
 
@@ -71,7 +71,10 @@ class KeynoteDrawableEdgeTest {
 
     @Test
     fun `a path with points missing coordinates or segments missing points keeps what it can`() {
-        val size = proto { floatField(F.SIZE_WIDTH, 0f); floatField(F.SIZE_HEIGHT, -1f) }
+        val size = proto {
+            floatField(F.SIZE_WIDTH, 0f)
+            floatField(F.SIZE_HEIGHT, -1f)
+        }
         val path = assertNotNull(
             shapePath(
                 element(1, point(null, null)),
@@ -81,7 +84,7 @@ class KeynoteDrawableEdgeTest {
                 element(2, point(1f, null)),
                 element(5),
                 naturalSize = size,
-            )
+            ),
         )
         assertEquals(
             listOf(PathIterator.SEG_MOVETO, PathIterator.SEG_LINETO, PathIterator.SEG_CLOSE),

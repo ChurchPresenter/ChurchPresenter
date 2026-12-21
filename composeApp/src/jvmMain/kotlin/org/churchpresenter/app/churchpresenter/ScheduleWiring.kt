@@ -9,9 +9,10 @@ import androidx.compose.runtime.rememberUpdatedState
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
-import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.app.churchpresenter.utils.ScheduleRowThumbnails
+import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.schedule.LocalScheduleThumbnails
+import org.churchpresenter.schedule.ScheduleRowButtons
 import org.churchpresenter.schedule.ScheduleTab
 import org.churchpresenter.schedule.ScheduleToolbarIconSize
 import org.churchpresenter.sharedui.models.Presenting
@@ -84,7 +85,11 @@ internal fun MainDesktopScope.ScheduleTabPane() {
             onActionsReady = { actions ->
                 state.scheduleActions = actions
                 currentOnScheduleActionsReady(
-                    scheduleActionsFrom(actions, presentScene = this::presentScene, playSlideshow = this::playSlideshow)
+                    scheduleActionsFrom(
+                        actions,
+                        presentScene = this::presentScene,
+                        playSlideshow = this::playSlideshow,
+                    ),
                 )
             },
             onSelectedItemChanged = { id ->
@@ -95,9 +100,17 @@ internal fun MainDesktopScope.ScheduleTabPane() {
             onItemZoomChange = { percent ->
                 onSettingsChange { settings -> settings.copy(scheduleItemZoomPercent = percent) }
             },
-            legacyRowActions = appSettings.scheduleLegacyRowActions,
-            onLegacyRowActionsChange = { legacy ->
-                onSettingsChange { settings -> settings.copy(scheduleLegacyRowActions = legacy) }
+            rowButtons = ScheduleRowButtons.fromSettings(
+                appSettings.scheduleRowButtons,
+                underTitle = appSettings.scheduleLegacyRowActions,
+            ),
+            onRowButtonsChange = { choice ->
+                onSettingsChange { settings ->
+                    settings.copy(
+                        scheduleRowButtons = choice.name,
+                        scheduleLegacyRowActions = choice == ScheduleRowButtons.UNDER_TITLE,
+                    )
+                }
             },
             showThumbnails = appSettings.scheduleThumbnails,
             onShowThumbnailsChange = { shown ->
@@ -117,13 +130,13 @@ internal fun MainDesktopScope.ScheduleTabPane() {
                 onSettingsChange { settings ->
                     settings.copy(
                         hiddenScheduleButtons =
-                            toggleHiddenScheduleButton(settings.hiddenScheduleButtons, button)
+                        toggleHiddenScheduleButton(settings.hiddenScheduleButtons, button),
                     )
                 }
             },
             planningCenterImport = { isVisible, onDismiss ->
                 PlanningCenterImport(isVisible = isVisible, onDismiss = onDismiss)
-            }
+            },
         )
     }
 }

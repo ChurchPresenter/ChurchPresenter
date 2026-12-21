@@ -7,31 +7,38 @@ package org.churchpresenter.profiles
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Movie
-import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.unit.dp
-import org.churchpresenter.presenter.backgroundBlurRadius
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.blur
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.churchpresenter.core.models.songs.SONG_BACKGROUND_FULL_OPACITY
+import org.churchpresenter.core.models.songs.SongBackground
+import org.churchpresenter.core.models.songs.SongBackgroundType
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.presenter.backgroundBlurRadius
+import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.song_background_camera_live
 import org.churchpresenter.strings.generated.resources.song_background_category_cameras
@@ -44,18 +51,11 @@ import org.churchpresenter.strings.generated.resources.song_background_inherited
 import org.churchpresenter.strings.generated.resources.song_background_meta
 import org.churchpresenter.strings.generated.resources.song_background_video_loop
 import org.churchpresenter.strings.generated.resources.unit_px
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
-import org.churchpresenter.sharedui.utils.Utils.parseHexColor
-import androidx.compose.ui.draw.alpha
-import org.churchpresenter.core.models.songs.SONG_BACKGROUND_FULL_OPACITY
-import org.churchpresenter.core.models.songs.SongBackground
-import org.churchpresenter.core.models.songs.SongBackgroundType
-import org.jetbrains.compose.resources.stringResource
-import java.io.File
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
+import org.jetbrains.compose.resources.stringResource
+import java.io.File
 
 /** The name over the preview: the file, the swatch, or the fact that nothing is overridden. */
 @Composable
@@ -65,10 +65,11 @@ internal fun songBackgroundName(background: SongBackground): String = when {
     background.type == SongBackgroundType.CAMERA ->
         background.camera.deviceName.ifBlank { background.camera.devicePath }
     background.mediaPath.isNotBlank() -> File(background.mediaPath).name
-    else -> SONG_BACKGROUND_COLORS
-        .firstOrNull { !it.own && it.selects(background, SONG_BACKGROUND_NAMED_COLORS) }
-        ?.let { stringResource(it.label) }
-        ?: stringResource(Res.string.song_background_custom_color)
+    else ->
+        SONG_BACKGROUND_COLORS
+            .firstOrNull { !it.own && it.selects(background, SONG_BACKGROUND_NAMED_COLORS) }
+            ?.let { stringResource(it.label) }
+            ?: stringResource(Res.string.song_background_custom_color)
 }
 
 /** The line under it: which category, and what dim and blur are set to. */
@@ -113,7 +114,10 @@ fun SongBackgroundFill(background: SongBackground, modifier: Modifier, stills: B
     BoxWithConstraints(modifier) {
         val fill = Modifier.fillMaxSize()
         val blurred = if (background.blur > 0) {
-            fill.graphicsLayer { scaleX = BLUR_OVERSCAN; scaleY = BLUR_OVERSCAN }
+            fill.graphicsLayer {
+                scaleX = BLUR_OVERSCAN
+                scaleY = BLUR_OVERSCAN
+            }
                 .blur(backgroundBlurRadius(background.blur, maxWidth))
         } else {
             fill
@@ -121,16 +125,19 @@ fun SongBackgroundFill(background: SongBackground, modifier: Modifier, stills: B
         // The presenter fades the background itself and then washes black over it; a preview that
         // skipped either would show a look the screen never produces.
         val shaped =
-            if (background.opacity < SONG_BACKGROUND_FULL_OPACITY) blurred.alpha(background.opacity / PERCENT)
-            else blurred
+            if (background.opacity < SONG_BACKGROUND_FULL_OPACITY) {
+                blurred.alpha(background.opacity / PERCENT)
+            } else {
+                blurred
+            }
         when {
             !background.isCustom -> Box(shaped.background(AppTheme.colors.projector))
             background.type == SongBackgroundType.GRADIENT -> Box(
                 shaped.background(
                     Brush.verticalGradient(
-                        listOf(parseHexColor(background.color), parseHexColor(background.colorEnd))
-                    )
-                )
+                        listOf(parseHexColor(background.color), parseHexColor(background.colorEnd)),
+                    ),
+                ),
             )
             background.type == SongBackgroundType.IMAGE -> ImageFill(background.image, shaped)
             background.type == SongBackgroundType.VIDEO && stills -> {

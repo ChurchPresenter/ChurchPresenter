@@ -68,8 +68,8 @@ class UsfxToSpbConverterTest {
         val bible = parse(
             usfx(
                 """<book id="GEN"><c id="1"/><v id="1"/>In the beginning<ve/>
-                   <v id="2"/>And the earth was without form<ve/></book>"""
-            )
+                   <v id="2"/>And the earth was without form<ve/></book>""",
+            ),
         )
         val chapter = bible.books.single().chapters.single()
         assertEquals(1, bible.books.single().number)
@@ -82,8 +82,8 @@ class UsfxToSpbConverterTest {
         val bible = parse(
             usfx(
                 """<book id="GEN"><c id="1"/><v id="1"/>In the beginning""" +
-                    """<f caller="+">A note</f> God created<ve/></book>"""
-            )
+                    """<f caller="+">A note</f> God created<ve/></book>""",
+            ),
         )
         val text = verseText(bible)!!
         assertTrue(!text.contains("A note"), "the note is gone: '$text'")
@@ -93,7 +93,7 @@ class UsfxToSpbConverterTest {
     @Test
     fun `a cross reference inside a verse is dropped too`() {
         val bible = parse(
-            usfx("""<book id="GEN"><c id="1"/><v id="1"/>Text before<x>See John 1:1</x> text after<ve/></book>""")
+            usfx("""<book id="GEN"><c id="1"/><v id="1"/>Text before<x>See John 1:1</x> text after<ve/></book>"""),
         )
         val text = verseText(bible)!!
         assertTrue(!text.contains("See John"), "'$text'")
@@ -104,8 +104,8 @@ class UsfxToSpbConverterTest {
         val bible = parse(
             usfx(
                 """<book id="GEN"><c id="1"/><v id="1"/>First verse<ve/>
-                   <s>The Creation</s><v id="2"/>Second verse<ve/></book>"""
-            )
+                   <s>The Creation</s><v id="2"/>Second verse<ve/></book>""",
+            ),
         )
         assertTrue(bible.books.single().chapters.single().verses.none { it.text.contains("The Creation") })
     }
@@ -117,13 +117,13 @@ class UsfxToSpbConverterTest {
         val bible = parse(
             usfx(
                 """<book id="PSA"><c id="3"/><d>A Psalm of David</d>""" +
-                    """<v id="1"/>Lord, how many are my foes<ve/></book>"""
-            )
+                    """<v id="1"/>Lord, how many are my foes<ve/></book>""",
+            ),
         )
         val texts = bible.books.single().chapters.single().verses.map { it.text }
         assertTrue(
             texts.any { it.contains("A Psalm of David") } || texts.any { it.contains("Lord, how many") },
-            "the superscription is not silently discarded: $texts"
+            "the superscription is not silently discarded: $texts",
         )
     }
 
@@ -132,8 +132,8 @@ class UsfxToSpbConverterTest {
         val bible = parse(
             usfx(
                 """<book id="TOB"><c id="1"/><v id="1"/>Apocryphal text<ve/></book>
-                   <book id="GEN"><c id="1"/><v id="1"/>In the beginning<ve/></book>"""
-            )
+                   <book id="GEN"><c id="1"/><v id="1"/>In the beginning<ve/></book>""",
+            ),
         )
         assertEquals(listOf(1), bible.books.map { it.number }, "only the canonical book is kept")
     }
@@ -141,7 +141,7 @@ class UsfxToSpbConverterTest {
     @Test
     fun `whitespace inside a verse is normalised to single spaces`() {
         val bible = parse(
-            usfx("<book id=\"GEN\"><c id=\"1\"/><v id=\"1\"/>In   the\n  beginning<ve/></book>")
+            usfx("<book id=\"GEN\"><c id=\"1\"/><v id=\"1\"/>In   the\n  beginning<ve/></book>"),
         )
         assertEquals("In the beginning", verseText(bible))
     }
@@ -150,8 +150,11 @@ class UsfxToSpbConverterTest {
     fun `metadata passed in is carried onto the parsed bible`() {
         val bible = UsfxToSpbConverter.parse(
             usfx("""<book id="GEN"><c id="1"/><v id="1"/>Text<ve/></book>"""),
-            null, name = "World English Bible", language = "ENG",
-            rights = "Public Domain", source = "ebible.org",
+            null,
+            name = "World English Bible",
+            language = "ENG",
+            rights = "Public Domain",
+            source = "ebible.org",
         )
         assertEquals("World English Bible", bible.name)
         assertEquals("ENG", bible.language)
@@ -167,7 +170,8 @@ class UsfxToSpbConverterTest {
         names.writeText(
             """<?xml version="1.0" encoding="UTF-8"?><bookNames>
                <book code="GEN" abbr="Gn" short="Genesis" long="The First Book of Moses"/>
-               </bookNames>""".trimIndent(),
+               </bookNames>
+            """.trimIndent(),
             Charsets.UTF_8,
         )
         assertEquals(mapOf("GEN" to "Genesis"), UsfxToSpbConverter.parseBookNames(names))
@@ -180,7 +184,8 @@ class UsfxToSpbConverterTest {
             """<?xml version="1.0" encoding="UTF-8"?><bookNames>
                <book code="EXO" abbr="Ex" long="The Second Book of Moses"/>
                <book code="LEV" long="The Third Book of Moses"/>
-               </bookNames>""".trimIndent(),
+               </bookNames>
+            """.trimIndent(),
             Charsets.UTF_8,
         )
         val parsed = UsfxToSpbConverter.parseBookNames(names)
@@ -196,7 +201,8 @@ class UsfxToSpbConverterTest {
                <book abbr="Orphan"/>
                <book code="NUM"/>
                <book code="DEU" short="Deuteronomy"/>
-               </bookNames>""".trimIndent(),
+               </bookNames>
+            """.trimIndent(),
             Charsets.UTF_8,
         )
         assertEquals(mapOf("DEU" to "Deuteronomy"), UsfxToSpbConverter.parseBookNames(names))
@@ -207,7 +213,8 @@ class UsfxToSpbConverterTest {
         val names = File(temp, "names.xml")
         names.writeText(
             """<?xml version="1.0" encoding="UTF-8"?><bookNames>
-               <book code="GEN" short="Beresheet"/></bookNames>""".trimIndent(),
+               <book code="GEN" short="Beresheet"/></bookNames>
+            """.trimIndent(),
             Charsets.UTF_8,
         )
         val bible = parse(usfx("""<book id="GEN"><c id="1"/><v id="1"/>Text<ve/></book>"""), names)
@@ -218,7 +225,9 @@ class UsfxToSpbConverterTest {
     fun `a missing book names file is not an error`() {
         val bible = UsfxToSpbConverter.parse(
             usfx("""<book id="GEN"><c id="1"/><v id="1"/>Text<ve/></book>"""),
-            File(temp, "does-not-exist.xml"), name = "T", language = "ENG",
+            File(temp, "does-not-exist.xml"),
+            name = "T",
+            language = "ENG",
         )
         assertEquals(1, bible.books.size, "it falls back to the built-in names")
         assertTrue(bible.books.single().name.isNotBlank())

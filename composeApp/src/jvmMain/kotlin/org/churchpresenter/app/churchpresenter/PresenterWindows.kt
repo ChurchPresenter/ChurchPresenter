@@ -1,27 +1,5 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.diagnostics.UiActivity
-import org.churchpresenter.liveoutput.IdentifyScreenOverlay
-import org.churchpresenter.liveoutput.PresenterModeContent
-import org.churchpresenter.liveoutput.PresenterOutputContent
-import org.churchpresenter.liveoutput.PresenterScreen
-import org.churchpresenter.liveoutput.PresenterTransitionEffects
-import org.churchpresenter.liveoutput.effectiveOutputMode
-import org.churchpresenter.liveoutput.hasDeckLinkKeyOutput
-import org.churchpresenter.liveoutput.hasScreenKeyOutput
-import org.churchpresenter.liveoutput.isDeckLinkKeyOutput
-import org.churchpresenter.liveoutput.isDeckLinkPrimaryOutput
-import org.churchpresenter.liveoutput.isScreenCrossfadeActive
-import org.churchpresenter.liveoutput.isScreenIndexValid
-import org.churchpresenter.liveoutput.keyOutputScreenIndex
-import org.churchpresenter.liveoutput.modeCrossfadeDuration
-import org.churchpresenter.liveoutput.showsOutputBackground
-import org.churchpresenter.settings.ResolvedMerge
-import io.github.alexzhirkevich.compottie.LottieComposition
-import org.churchpresenter.presenter.MergedTile
-import org.churchpresenter.presenter.MergedWindow
-import org.churchpresenter.canvas.liveMerges
-import org.churchpresenter.presenter.mergeHostIndex
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
@@ -29,15 +7,17 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.Key
@@ -51,52 +31,72 @@ import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.WindowPlacement
 import androidx.compose.ui.window.WindowPosition
 import androidx.compose.ui.window.WindowState
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.icons.generated.resources.ic_app_icon
-import org.churchpresenter.strings.generated.resources.key_output_title
-import org.churchpresenter.strings.generated.resources.presenter_view_title
+import io.github.alexzhirkevich.compottie.LottieComposition
 import io.github.alexzhirkevich.compottie.LottieCompositionSpec
 import io.github.alexzhirkevich.compottie.rememberLottieComposition
-import java.awt.GraphicsDevice
-import java.awt.GraphicsEnvironment
 import kotlinx.coroutines.CancellationException
-import org.churchpresenter.canvas.DeckLinkManager
-import org.churchpresenter.sharedui.composables.HideOutputWindowCursor
-import org.churchpresenter.sharedui.composables.LocalOutputCursorHidden
-import org.churchpresenter.sharedui.composables.hiddenOutputCursor
-import org.churchpresenter.liveoutput.DeckLinkComposeOutput
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.sharedui.utils.OutputKind
-import org.churchpresenter.sharedui.utils.outputSizeOf
-import org.churchpresenter.sharedui.utils.DevFlags
-import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.snapshotFlow
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.drop
-import org.churchpresenter.settings.DisplayRect
-import org.churchpresenter.sharedui.utils.LocalSimulateMissingOutputs
-import org.churchpresenter.sharedui.utils.simulatedOutputCount
-import org.churchpresenter.sharedui.utils.findScreenIndexByBounds
+import org.churchpresenter.canvas.DeckLinkManager
+import org.churchpresenter.canvas.liveMerges
+import org.churchpresenter.diagnostics.CrashReporter
+import org.churchpresenter.diagnostics.UiActivity
+import org.churchpresenter.icons.generated.resources.ic_app_icon
+import org.churchpresenter.liveoutput.AnnouncementExpiry
+import org.churchpresenter.liveoutput.DeckLinkComposeOutput
+import org.churchpresenter.liveoutput.HeldOutputFrame
+import org.churchpresenter.liveoutput.IdentifyScreenOverlay
+import org.churchpresenter.liveoutput.MessageExpiry
+import org.churchpresenter.liveoutput.OverlayModes
+import org.churchpresenter.liveoutput.PresenterManager
+import org.churchpresenter.liveoutput.PresenterModeContent
+import org.churchpresenter.liveoutput.PresenterOutputContent
+import org.churchpresenter.liveoutput.PresenterScreen
+import org.churchpresenter.liveoutput.PresenterTransitionEffects
+import org.churchpresenter.liveoutput.effectiveOutputMode
+import org.churchpresenter.liveoutput.hasDeckLinkKeyOutput
+import org.churchpresenter.liveoutput.hasScreenKeyOutput
+import org.churchpresenter.liveoutput.isDeckLinkKeyOutput
+import org.churchpresenter.liveoutput.isDeckLinkPrimaryOutput
+import org.churchpresenter.liveoutput.isScreenCrossfadeActive
+import org.churchpresenter.liveoutput.isScreenIndexValid
+import org.churchpresenter.liveoutput.keyOutputScreenIndex
+import org.churchpresenter.liveoutput.modeCrossfadeDuration
+import org.churchpresenter.liveoutput.shownModeFor
+import org.churchpresenter.liveoutput.showsOutputBackground
 import org.churchpresenter.media.viewmodel.LocalMediaViewModel
 import org.churchpresenter.media.viewmodel.MediaViewModel
-import org.churchpresenter.liveoutput.OverlayModes
-import org.churchpresenter.liveoutput.AnnouncementExpiry
-import org.churchpresenter.liveoutput.MessageExpiry
-import org.churchpresenter.liveoutput.PresenterManager
-import org.churchpresenter.liveoutput.HeldOutputFrame
-import org.churchpresenter.liveoutput.shownModeFor
-import org.churchpresenter.stt.STTManager
-import org.churchpresenter.diagnostics.CrashReporter
+import org.churchpresenter.presenter.MergedTile
+import org.churchpresenter.presenter.MergedWindow
+import org.churchpresenter.presenter.mergeHostIndex
 import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.ScreenAssignment
+import org.churchpresenter.settings.DisplayRect
 import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.ResolvedMerge
+import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.profileFor
 import org.churchpresenter.settings.resolvedFor
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.HideOutputWindowCursor
+import org.churchpresenter.sharedui.composables.LocalOutputCursorHidden
+import org.churchpresenter.sharedui.composables.hiddenOutputCursor
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.utils.DevFlags
+import org.churchpresenter.sharedui.utils.LocalSimulateMissingOutputs
+import org.churchpresenter.sharedui.utils.OutputKind
+import org.churchpresenter.sharedui.utils.findScreenIndexByBounds
+import org.churchpresenter.sharedui.utils.outputSizeOf
+import org.churchpresenter.sharedui.utils.simulatedOutputCount
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.key_output_title
+import org.churchpresenter.strings.generated.resources.presenter_view_title
+import org.churchpresenter.stt.STTManager
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import java.awt.GraphicsDevice
+import java.awt.GraphicsEnvironment
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 private const val NANOS_PER_MILLI = 1_000_000
 
@@ -134,14 +134,7 @@ internal fun PresenterWindows(
     val animationType by presenterManager.animationType
     val transitionDuration by presenterManager.transitionDuration
     val announcementText by presenterManager.announcementText
-    val clearAnnouncementOnFinish = {
-        presenterManager.setAnnouncementText("")
-        presenterManager.setDisplayedAnnouncementText("")
-        presenterManager.overlayFinished(
-            Presenting.ANNOUNCEMENTS,
-            appSettings.projectionSettings.overlayEndClearsDisplay,
-        )
-    }
+    val clearAnnouncementOnFinish = { finishAnnouncement(presenterManager, appSettings) }
 
     val proj = appSettings.projectionSettings
 
@@ -157,14 +150,19 @@ internal fun PresenterWindows(
     if (previewBus.enabled.value) rememberPresenterDrivers(previewBus.manager, appSettings)
 
     val env = OutputEnvironment(
-        presenterManager, mediaViewModel, sttManager, serverUrl, qaDisplayUrl, lottieComposition,
+        presenterManager,
+        mediaViewModel,
+        sttManager,
+        serverUrl,
+        qaDisplayUrl,
+        lottieComposition,
         clearAnnouncementOnFinish,
     )
 
     val presenterOutputContent: @Composable (
         screenAssignment: ScreenAssignment,
         effectiveMode: Presenting,
-        screenNumber: Int?
+        screenNumber: Int?,
     ) -> Unit = { screenAssignment, effectiveMode, screenNumber ->
         HeldOutputFrame(hold = screenNumber?.let { screenHolds[it - 1] }) {
             PresenterOutputContent(
@@ -188,7 +186,8 @@ internal fun PresenterWindows(
     // Outputs with nothing real behind them, opened as windows -- see simulatedOutputCount. Each
     // keeps its own slot number, so it is the same output with or without its monitor.
     val devFallbackCount = simulatedOutputCount(
-        windowCount, proj.devWindowCount,
+        windowCount,
+        proj.devWindowCount,
         developmentFallback = !BuildConfig.IS_RELEASE || DevFlags.forceDevWindow,
         simulateMissing = LocalSimulateMissingOutputs.current,
     )
@@ -229,8 +228,14 @@ internal fun PresenterWindows(
             isDeckLinkPrimaryOutput(screenAssignment) ->
                 DeckLinkOutputs(slot, screens, showPresenterWindow, hideCursor, env, window)
             else -> ScreenOutputs(
-                slot, screens, positionalScreens.getOrNull(i), showPresenterWindow, hideCursor, env,
-                presenterOutputContent, window,
+                slot,
+                screens,
+                positionalScreens.getOrNull(i),
+                showPresenterWindow,
+                hideCursor,
+                env,
+                presenterOutputContent,
+                window,
             )
         }
     }
@@ -355,12 +360,15 @@ private fun CrossfadedOutput(
 ) {
     var prevEffectiveMode by remember { mutableStateOf(effectiveMode) }
     val screenCrossfadeActive = isScreenCrossfadeActive(
-        outputSettings.bibleSettings, outputSettings.songSettings, effectiveMode, prevEffectiveMode,
+        outputSettings.bibleSettings,
+        outputSettings.songSettings,
+        effectiveMode,
+        prevEffectiveMode,
     )
     if (effectiveMode != prevEffectiveMode) prevEffectiveMode = effectiveMode
     Crossfade(
         targetState = effectiveMode,
-        animationSpec = if (screenCrossfadeActive) tween(crossfadeMs) else snap()
+        animationSpec = if (screenCrossfadeActive) tween(crossfadeMs) else snap(),
     ) { mode -> content(mode) }
     OverlayModes(presenterManager, profile, effectiveMode, content)
 }
@@ -402,7 +410,9 @@ private fun PresenterManager.screenSlotMode(
 ): Presenting = shownModeFor(
     profile,
     effectiveOutputMode(
-        screenLocks, mergeHostIndex(merges, Constants.PREVIEW_OUTPUT_SCREEN, slotIndex), slideContent,
+        screenLocks,
+        mergeHostIndex(merges, Constants.PREVIEW_OUTPUT_SCREEN, slotIndex),
+        slideContent,
     ),
 )
 
@@ -496,11 +506,19 @@ private fun DeckLinkOutputs(
             mergeOutput = slot.outputKey,
         ) {
             CrossfadedOutput(
-                env.presenterManager, slot.profile, slot.effectiveMode, slot.crossfadeMs, slot.outputSettings,
+                env.presenterManager,
+                slot.profile,
+                slot.effectiveMode,
+                slot.crossfadeMs,
+                slot.outputSettings,
             ) { mode ->
                 OutputModeContent(
-                    mode, slot.profile, slot.outputSettings, deckLinkRole,
-                    showsOutputBackground(slot.profile), env,
+                    mode,
+                    slot.profile,
+                    slot.outputSettings,
+                    deckLinkRole,
+                    showsOutputBackground(slot.profile),
+                    env,
                 )
             }
         }
@@ -515,11 +533,19 @@ private fun DeckLinkOutputs(
             isLowerThird = slot.profile.isLowerThird,
         ) {
             CrossfadedOutput(
-                env.presenterManager, slot.profile, slot.effectiveMode, slot.crossfadeMs, slot.outputSettings,
+                env.presenterManager,
+                slot.profile,
+                slot.effectiveMode,
+                slot.crossfadeMs,
+                slot.outputSettings,
             ) { mode ->
                 OutputModeContent(
-                    mode, slot.profile, slot.outputSettings, Constants.OUTPUT_ROLE_KEY,
-                    showsOutputBackground(slot.profile), env,
+                    mode,
+                    slot.profile,
+                    slot.outputSettings,
+                    Constants.OUTPUT_ROLE_KEY,
+                    showsOutputBackground(slot.profile),
+                    env,
                 )
             }
         }
@@ -546,19 +572,22 @@ private fun ScreenOutputs(
     presenterOutputContent: @Composable (ScreenAssignment, Presenting, Int?) -> Unit,
     window: OutputWindowHost,
 ) {
-    val targetScreenIndex = if (hasNoPrimaryTarget(slot.assignment)) null
-        else primaryOutputScreenIndex(
-        matchedByBounds = findScreenIndexByBounds(
-            screens,
-            slot.assignment.targetBoundsX,
-            slot.assignment.targetBoundsY,
-            slot.assignment.targetBoundsW,
-            slot.assignment.targetBoundsH
-        ),
-        savedDisplay = slot.assignment.targetDisplay,
-        screenCount = screens.size,
-        positionalFallback = positionalFallback,
+    val targetScreenIndex = if (hasNoPrimaryTarget(slot.assignment)) {
+        null
+    } else {
+        primaryOutputScreenIndex(
+            matchedByBounds = findScreenIndexByBounds(
+                screens,
+                slot.assignment.targetBoundsX,
+                slot.assignment.targetBoundsY,
+                slot.assignment.targetBoundsW,
+                slot.assignment.targetBoundsH,
+            ),
+            savedDisplay = slot.assignment.targetDisplay,
+            screenCount = screens.size,
+            positionalFallback = positionalFallback,
         )
+    }
 
     // A merge of real displays opens one window, on its first display, across them all.
     val attached = screens.map { it.defaultConfiguration.bounds.asDisplayRect() }
@@ -580,7 +609,7 @@ private fun ScreenOutputs(
             placement = WindowPlacement.Floating,
             position = WindowPosition(b.x.dp, b.y.dp),
             width = b.width.dp,
-            height = b.height.dp
+            height = b.height.dp,
         )
     }
 
@@ -624,7 +653,11 @@ private fun ScreenOutputs(
                 isLowerThird = slot.profile.isLowerThird,
             ) {
                 CrossfadedOutput(
-                    env.presenterManager, slot.profile, slot.effectiveMode, slot.crossfadeMs, slot.outputSettings,
+                    env.presenterManager,
+                    slot.profile,
+                    slot.effectiveMode,
+                    slot.crossfadeMs,
+                    slot.outputSettings,
                 ) { mode ->
                     OutputModeContent(mode, slot.profile, slot.outputSettings, primaryRole, showBg, env)
                 }
@@ -653,7 +686,7 @@ private fun KeyOutputWindow(
             slot.assignment.keyTargetBoundsX,
             slot.assignment.keyTargetBoundsY,
             slot.assignment.keyTargetBoundsW,
-            slot.assignment.keyTargetBoundsH
+            slot.assignment.keyTargetBoundsH,
         ),
         slot.assignment.keyTargetDisplay,
     )
@@ -666,7 +699,7 @@ private fun KeyOutputWindow(
             placement = WindowPlacement.Floating,
             position = WindowPosition(b.x.dp, b.y.dp),
             width = b.width.dp,
-            height = b.height.dp
+            height = b.height.dp,
         )
     }
     val spec = OutputWindowSpec(
@@ -684,7 +717,7 @@ private fun KeyOutputWindow(
             PresenterScreen(
                 modifier = Modifier.fillMaxSize().hiddenOutputCursor(hideCursor),
                 appSettings = slot.outputSettings,
-                outputRole = Constants.OUTPUT_ROLE_KEY
+                outputRole = Constants.OUTPUT_ROLE_KEY,
             ) {
                 Box(
                     modifier = Modifier
@@ -694,15 +727,25 @@ private fun KeyOutputWindow(
                                 env.mediaViewModel.pause()
                                 env.presenterManager.requestClearDisplay()
                                 true
-                            } else false
-                        }
+                            } else {
+                                false
+                            }
+                        },
                 ) {
                     CrossfadedOutput(
-                    env.presenterManager, slot.profile, slot.effectiveMode, slot.crossfadeMs, slot.outputSettings,
-                ) { mode ->
+                        env.presenterManager,
+                        slot.profile,
+                        slot.effectiveMode,
+                        slot.crossfadeMs,
+                        slot.outputSettings,
+                    ) { mode ->
                         OutputModeContent(
-                            mode, slot.profile, slot.outputSettings, Constants.OUTPUT_ROLE_KEY,
-                            showsOutputBackground(slot.profile), env,
+                            mode,
+                            slot.profile,
+                            slot.outputSettings,
+                            Constants.OUTPUT_ROLE_KEY,
+                            showsOutputBackground(slot.profile),
+                            env,
                         )
                     }
                 }

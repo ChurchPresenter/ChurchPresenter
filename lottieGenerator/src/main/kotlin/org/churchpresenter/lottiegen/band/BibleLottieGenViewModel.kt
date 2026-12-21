@@ -3,6 +3,8 @@ package org.churchpresenter.lottiegen.band
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import io.github.alexzhirkevich.compottie.LottieComposition
+import io.github.alexzhirkevich.compottie.LottieCompositionSpec
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -11,8 +13,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
-import io.github.alexzhirkevich.compottie.LottieComposition
-import io.github.alexzhirkevich.compottie.LottieCompositionSpec
 import kotlinx.serialization.json.JsonObject
 import org.churchpresenter.lottiegen.ui.PreviewGuide
 import org.churchpresenter.lottiegen.ui.Strings
@@ -222,6 +222,9 @@ class BibleLottieGenViewModel(
 
 /** The design without its words and pictures: what a thumbnail is made from, and what it is keyed on. */
 private fun thumbnailConfig(cfg: BibleLottieGenConfig): BibleLottieGenConfig = cfg.copy(
-    previewText1 = "", previewReference1 = "", previewText2 = "", previewReference2 = "",
+    previewText1 = "",
+    previewReference1 = "",
+    previewText2 = "",
+    previewReference2 = "",
     images = emptyMap(),
 )

@@ -1,11 +1,11 @@
 package org.churchpresenter.sharedui.utils
 
 import androidx.compose.ui.input.key.Key
-import org.churchpresenter.settings.KeyboardShortcutSettings
+import org.churchpresenter.app.churchpresenter.utils.keyDown
 import org.churchpresenter.core.models.shortcuts.KeyChord
+import org.churchpresenter.settings.KeyboardShortcutSettings
 import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.sharedui.models.ShortcutScope
-import org.churchpresenter.app.churchpresenter.utils.keyDown
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -43,7 +43,7 @@ class ShortcutMapTest {
     @Test
     fun `an override naming an action this build does not have is ignored`() {
         val map = ShortcutMap.from(
-            KeyboardShortcutSettings(overrides = mapOf("AN_ACTION_FROM_A_LATER_RELEASE" to listOf(KeyChord.of(Key.J))))
+            KeyboardShortcutSettings(overrides = mapOf("AN_ACTION_FROM_A_LATER_RELEASE" to listOf(KeyChord.of(Key.J)))),
         )
 
         assertEquals(ShortcutAction.UNDO.defaults, map.chordsFor(ShortcutAction.UNDO))
@@ -71,14 +71,14 @@ class ShortcutMapTest {
     @Test
     fun `the same key in two different tab scopes is not a conflict`() {
         assertNull(
-            ShortcutMap.DEFAULT.conflictFor(KeyChord.of(Key.Spacebar), ShortcutAction.MEDIA_PLAY_PAUSE)
+            ShortcutMap.DEFAULT.conflictFor(KeyChord.of(Key.Spacebar), ShortcutAction.MEDIA_PLAY_PAUSE),
         )
     }
 
     @Test
     fun `Delete across the menu and the Canvas tab is not a conflict`() {
         assertNull(
-            ShortcutMap.DEFAULT.conflictFor(KeyChord.of(Key.Delete), ShortcutAction.CANVAS_DELETE_SOURCE)
+            ShortcutMap.DEFAULT.conflictFor(KeyChord.of(Key.Delete), ShortcutAction.CANVAS_DELETE_SOURCE),
         )
     }
 
@@ -99,7 +99,7 @@ class ShortcutMapTest {
     @Test
     fun `an action never conflicts with itself`() {
         assertNull(
-            ShortcutMap.DEFAULT.conflictFor(KeyChord.of(Key.Z, ctrl = true), ShortcutAction.UNDO)
+            ShortcutMap.DEFAULT.conflictFor(KeyChord.of(Key.Z, ctrl = true), ShortcutAction.UNDO),
         )
     }
 

@@ -12,25 +12,25 @@ import androidx.compose.runtime.NonRestartableComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.window.WindowPlacement
-import androidx.compose.ui.window.WindowState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
+import androidx.compose.ui.window.WindowPlacement
+import androidx.compose.ui.window.WindowState
 import kotlinx.coroutines.Dispatchers
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.core.models.songs.SongFileParser
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.core.models.songs.SongTuning
-import org.churchpresenter.settings.WindowLayoutSettings
-import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.SongSettings
+import org.churchpresenter.settings.WindowLayoutSettings
 import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.Test
@@ -234,8 +234,11 @@ class SongsTabParametersTest {
             MaterialTheme {
                 Column {
                     LyricLines(
-                        listOf("one", "two"), Color.Black, activeLineIndex = 1,
-                        onLineClick = { clicks += it }, onLineDoubleClick = { doubles += it },
+                        listOf("one", "two"),
+                        Color.Black,
+                        activeLineIndex = 1,
+                        onLineClick = { clicks += it },
+                        onLineDoubleClick = { doubles += it },
                     )
                 }
             }

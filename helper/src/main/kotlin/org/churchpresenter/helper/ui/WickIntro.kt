@@ -31,9 +31,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Circle
 import androidx.compose.material.icons.filled.NightsStay
 import androidx.compose.material.icons.filled.VisibilityOff
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
@@ -55,10 +52,16 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.helper_intro_ask_clear
 import org.churchpresenter.strings.generated.resources.helper_intro_ask_countdown
@@ -84,13 +87,6 @@ import org.churchpresenter.strings.generated.resources.helper_intro_skip
 import org.churchpresenter.strings.generated.resources.helper_intro_title_1
 import org.churchpresenter.strings.generated.resources.helper_intro_title_2
 import org.churchpresenter.strings.generated.resources.helper_intro_title_3
-import org.churchpresenter.theme.elevationPalette
-import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.chip.FilterChip
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
@@ -103,6 +99,9 @@ import org.churchpresenter.theme.spacing20
 import org.churchpresenter.theme.spacing24
 import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.SpeechFromStartShape
+import org.churchpresenter.theme.elevationPalette
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
 
 private const val STEPS = 3
 private val CardShape = DefaultAppShapes.xl
@@ -196,7 +195,9 @@ private fun IntroHero(onSkip: () -> Unit, animate: Boolean) {
             .drawBehind {
                 drawRect(
                     Brush.radialGradient(
-                        0f to HeroTop, HERO_MID_STOP to HeroMid, 1f to HeroEdge,
+                        0f to HeroTop,
+                        HERO_MID_STOP to HeroMid,
+                        1f to HeroEdge,
                         center = Offset(size.width / 2f, size.height * HERO_LIGHT_FROM_TOP),
                         radius = size.width * HERO_REACH,
                     ),
@@ -230,8 +231,7 @@ private fun IntroHero(onSkip: () -> Unit, animate: Boolean) {
         }
         Text(
             stringResource(Res.string.helper_intro_skip),
-            fontSize = AppTheme.typography.caption.fontSize,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.captionSemiBold,
             color = Color.White.copy(alpha = SKIP_INK),
             modifier = Modifier
                 .align(Alignment.TopEnd)
@@ -260,7 +260,8 @@ private fun heroMotion(): HeroMotion {
     val easeInOut = CubicBezierEasing(0.42f, 0f, 0.58f, 1f)
     val ringA = transition.animateFloat(0f, 1f, infiniteRepeatable(tween(RING_MS, easing = easeOut)), label = "a")
     val ringB = transition.animateFloat(
-        0f, 1f,
+        0f,
+        1f,
         infiniteRepeatable(tween(RING_MS, easing = easeOut), initialStartOffset = StartOffset(RING_MS / 2)),
         label = "b",
     )
@@ -284,7 +285,6 @@ private fun IntroText(title: StringResource, body: StringResource) {
     Text(
         withBold(stringResource(body)),
         fontSize = AppTheme.typography.subtitle.fontSize,
-        lineHeight = 21.sp,
         color = AppTheme.colors.onSurfaceVariant,
         modifier = Modifier.padding(top = spacing08),
     )
@@ -301,8 +301,7 @@ internal fun withBold(text: String): AnnotatedString = buildAnnotatedString {
 private fun IntroTitle(title: StringResource) {
     Text(
         stringResource(title),
-        fontSize = AppTheme.typography.headline.fontSize,
-        fontWeight = FontWeight.Bold,
+        style = AppTheme.typography.headlineBold,
         color = AppTheme.colors.onSurface,
     )
 }
@@ -338,7 +337,6 @@ private fun IntroAsk(animate: Boolean) {
             Text(
                 stringResource(question.reply),
                 fontSize = AppTheme.typography.label.fontSize,
-                lineHeight = 19.sp,
                 color = colors.onSurface,
                 modifier = Modifier
                     .background(
@@ -375,7 +373,6 @@ private fun IntroPoint(icon: ImageVector, text: StringResource) {
         Text(
             stringResource(text),
             fontSize = AppTheme.typography.body.fontSize,
-            lineHeight = 19.sp,
             color = colors.onSurface,
             modifier = Modifier.padding(top = spacing02),
         )

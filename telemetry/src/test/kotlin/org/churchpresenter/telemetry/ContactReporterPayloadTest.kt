@@ -28,7 +28,10 @@ import kotlin.test.assertTrue
 class ContactReporterPayloadTest {
 
     /** Configured as ContactReporter configures its own encoder. */
-    private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+        encodeDefaults = true
+    }
 
     private fun encode(request: ContactReporter.ContactRequest) =
         json.encodeToString(ContactReporter.ContactRequest.serializer(), request)
@@ -41,7 +44,12 @@ class ContactReporterPayloadTest {
         context: String = "",
         company: String = "",
     ) = ContactReporter.ContactRequest(
-        type = type, name = name, message = message, email = email, context = context, company = company,
+        type = type,
+        name = name,
+        message = message,
+        email = email,
+        context = context,
+        company = company,
     )
 
     // ── What gets posted ────────────────────────────────────────────────────────

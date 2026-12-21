@@ -30,7 +30,10 @@ class SystemSettingsHoverTest {
         setContent { MaterialTheme { SystemSettingsTab(settings = AppSettings()) } }
         waitForIdle()
         val button = onNode(hasText("Text only") and hasClickAction()).performScrollTo()
-        button.performMouseInput { enter(center); moveTo(center) }
+        button.performMouseInput {
+            enter(center)
+            moveTo(center)
+        }
         mainClock.advanceTimeBy(TOOLTIP_DELAY_MS)
         waitForIdle()
         onNodeWithText("Tab labels: text, icons, or both. Click to change.").assertExists()
@@ -94,7 +97,10 @@ class SystemSettingsHoverTest {
                     onAllNodesWithTag(STORAGE_STATUS_DOT_TAG).fetchSemanticsNodes().isNotEmpty()
                 }
                 val dot = onAllNodesWithTag(STORAGE_STATUS_DOT_TAG)[0].performScrollTo()
-                dot.performMouseInput { enter(center); moveTo(center) }
+                dot.performMouseInput {
+                    enter(center)
+                    moveTo(center)
+                }
                 mainClock.advanceTimeBy(TOOLTIP_DELAY_MS)
                 waitForIdle()
                 waitUntil(timeoutMillis = 5_000) {

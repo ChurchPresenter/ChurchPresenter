@@ -1,7 +1,5 @@
 package org.churchpresenter.liveoutput
 
-import org.churchpresenter.presenter.BibleBandPhase
-import org.churchpresenter.presenter.LottieBandTestSupport
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.withFrameNanos
@@ -9,6 +7,8 @@ import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.lottiegen.band.BibleLottieGenConfig
+import org.churchpresenter.presenter.BibleBandPhase
+import org.churchpresenter.presenter.LottieBandTestSupport
 import org.churchpresenter.settings.BackgroundConfig
 import org.churchpresenter.settings.utils.Constants
 import java.io.File
@@ -269,9 +269,13 @@ internal fun TransitionTimeline.assertOutgoingOnlyWhileSwapping() {
 internal fun quickBandTemplate(dir: File): File = LottieBandTestSupport.writeTemplate(
     dir,
     cfg = BibleLottieGenConfig(
-        canvasW = 960, canvasH = 180,
-        bgInSeconds = 0.1f, textInSeconds = 0.1f, holdSeconds = 0.2f,
-        textOutSeconds = 0.1f, bgOutSeconds = 0.1f,
+        canvasW = 960,
+        canvasH = 180,
+        bgInSeconds = 0.1f,
+        textInSeconds = 0.1f,
+        holdSeconds = 0.2f,
+        textOutSeconds = 0.1f,
+        bgOutSeconds = 0.1f,
     ),
 )
 

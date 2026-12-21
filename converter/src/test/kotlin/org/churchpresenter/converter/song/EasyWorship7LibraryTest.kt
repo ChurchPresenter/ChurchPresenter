@@ -33,10 +33,15 @@ class EasyWorship7LibraryTest {
                         "reference_number TEXT, vendor_id INTEGER)",
                 )
             }
-            c.prepareStatement("INSERT INTO song (rowid, title, author, copyright, reference_number, vendor_id) " +
-                "VALUES (?, ?, 'Author', 'Public Domain', ?, ?)").use { st ->
+            c.prepareStatement(
+                "INSERT INTO song (rowid, title, author, copyright, reference_number, vendor_id) " +
+                    "VALUES (?, ?, 'Author', 'Public Domain', ?, ?)",
+            ).use { st ->
                 songs.forEachIndexed { i, (title, vendor, reference) ->
-                    st.setInt(1, i + 1); st.setString(2, title); st.setString(3, reference); st.setInt(4, vendor)
+                    st.setInt(1, i + 1)
+                    st.setString(2, title)
+                    st.setString(3, reference)
+                    st.setInt(4, vendor)
                     st.executeUpdate()
                 }
             }

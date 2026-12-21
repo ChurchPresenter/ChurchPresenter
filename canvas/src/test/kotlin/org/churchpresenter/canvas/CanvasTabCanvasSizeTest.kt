@@ -6,6 +6,7 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
@@ -19,7 +20,6 @@ import org.churchpresenter.settings.utils.Constants
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import androidx.compose.ui.test.onNodeWithContentDescription
 
 /**
  * The scene row's canvas-size menu, and the off-canvas warning beside it (#608).
@@ -67,7 +67,10 @@ class CanvasTabCanvasSizeTest {
 
     @Test
     fun `a layer off the canvas is flagged on its row and in a banner`() {
-        canvasTab(seed = { addScene("Scene"); addSource(offCanvas) }) { _, _ ->
+        canvasTab(seed = {
+            addScene("Scene")
+            addSource(offCanvas)
+        }) { _, _ ->
             assertTrue(
                 onAllNodesWithContentDescription("Outside the canvas — not visible")
                     .fetchSemanticsNodes().isNotEmpty(),
@@ -82,7 +85,10 @@ class CanvasTabCanvasSizeTest {
 
     @Test
     fun `Bring into view puts the layer back inside and clears the banner`() {
-        canvasTab(seed = { addScene("Scene"); addSource(offCanvas) }) { vm, _ ->
+        canvasTab(seed = {
+            addScene("Scene")
+            addSource(offCanvas)
+        }) { vm, _ ->
             onNodeWithTag(CANVAS_BRING_INTO_VIEW_TAG).performClick()
             waitForIdle()
 
@@ -100,7 +106,11 @@ class CanvasTabCanvasSizeTest {
     @Test
     fun `two layers off the canvas are counted and both brought back`() {
         val alsoFar = offCanvas.copy(id = "src-far-2", name = "Also far")
-        canvasTab(seed = { addScene("Scene"); addSource(offCanvas); addSource(alsoFar) }) { vm, _ ->
+        canvasTab(seed = {
+            addScene("Scene")
+            addSource(offCanvas)
+            addSource(alsoFar)
+        }) { vm, _ ->
             assertTrue(onAllNodesWithText("2 layers are outside the canvas").fetchSemanticsNodes().isNotEmpty())
 
             onNodeWithTag(CANVAS_BRING_INTO_VIEW_TAG).performClick()
@@ -170,7 +180,10 @@ class CanvasTabCanvasSizeTest {
 
     @Test
     fun `hovering a flagged layer's warning spells out where it went`() {
-        canvasTab(seed = { addScene("Scene"); addSource(offCanvas) }) { _, _ ->
+        canvasTab(seed = {
+            addScene("Scene")
+            addSource(offCanvas)
+        }) { _, _ ->
             val warning = "Outside the canvas — not visible"
             assertTrue(onAllNodesWithText(warning).fetchSemanticsNodes().isEmpty(), "only the icon names it at rest")
 

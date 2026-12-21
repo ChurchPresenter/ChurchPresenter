@@ -15,15 +15,15 @@ import androidx.compose.ui.test.v2.runComposeUiTest
 import org.churchpresenter.media.data.StockMediaClient
 import org.churchpresenter.media.dialogs.StockMediaBrowserDialogContent
 import org.churchpresenter.media.viewmodel.StockMediaViewModel
-import org.churchpresenter.sharedui.screenshot.captureTo
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
 import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureTo
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.stock_photo_browse_photos_title
 import org.churchpresenter.strings.generated.resources.stock_photo_search_placeholder_photo
 import org.churchpresenter.theme.ChurchPresenterTheme
 import kotlin.test.AfterTest
 import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
 
 /**
  * The stock search the Background tab's image row opens, shot through its `…Content` composable.

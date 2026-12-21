@@ -9,12 +9,12 @@ import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.BibleTranslationSettings
 import org.churchpresenter.settings.MessageTemplate
 import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.OutputScaleMode
 import org.churchpresenter.settings.ProjectionSettings
+import org.churchpresenter.settings.PropDefinition
 import org.churchpresenter.settings.cycleBibleTranslations
 import org.churchpresenter.settings.orderBibleTranslations
 import org.churchpresenter.settings.swapBibleTranslations
-import org.churchpresenter.settings.OutputScaleMode
-import org.churchpresenter.settings.PropDefinition
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.models.Tabs
@@ -171,13 +171,21 @@ class AppShowHostStepsTest {
     @Test
     fun `song steps reach the Songs tab, and a song is found or refused`() {
         run(
-            Action.ShowSong("123"), Action.SearchSongs(" grace "), Action.SongSection(forward = false),
-            Action.SongTitle, Action.CycleSongLanguage(), Action.FilterSongbook("Hymns"),
+            Action.ShowSong("123"),
+            Action.SearchSongs(" grace "),
+            Action.SongSection(forward = false),
+            Action.SongTitle,
+            Action.CycleSongLanguage(),
+            Action.FilterSongbook("Hymns"),
         )
         assertEquals(
             listOf<Any>(
-                "song:123", SongCommand.Search("grace"), SongCommand.Section(false), SongCommand.TitleSlide,
-                SongCommand.CycleLanguage(true), SongCommand.Songbook("Hymns"),
+                "song:123",
+                SongCommand.Search("grace"),
+                SongCommand.Section(false),
+                SongCommand.TitleSlide,
+                SongCommand.CycleLanguage(true),
+                SongCommand.Songbook("Hymns"),
             ),
             done,
         )
@@ -199,8 +207,10 @@ class AppShowHostStepsTest {
         val folder = File(dir, "Welcome").path
         val deck = File(dir, "Sermon.pptx").path
         run(
-            Action.OpenPictures(folder), Action.ShowPictures(folder),
-            Action.OpenPresentation(deck), Action.ShowPresentation(deck),
+            Action.OpenPictures(folder),
+            Action.ShowPictures(folder),
+            Action.OpenPresentation(deck),
+            Action.ShowPresentation(deck),
         )
         assertEquals(folder, (done[0] as ScheduleItem.PictureItem).folderPath)
         assertEquals(SlideCommand.ShowFolder(folder), done[1])
@@ -245,14 +255,21 @@ class AppShowHostStepsTest {
     fun `media is opened, shown and changed, and a missing file is refused`() {
         val clip = File(dir, "Intro.mp4").path
         run(
-            Action.OpenMedia(clip), Action.ShowMedia(clip), Action.MediaVolume(140), Action.MediaMute(),
-            Action.MediaSubtitles(on = true), Action.MediaLoop(on = false), Action.MediaSeek(-10.0, relative = true),
+            Action.OpenMedia(clip),
+            Action.ShowMedia(clip),
+            Action.MediaVolume(140),
+            Action.MediaMute(),
+            Action.MediaSubtitles(on = true),
+            Action.MediaLoop(on = false),
+            Action.MediaSeek(-10.0, relative = true),
         )
         assertEquals("Intro", (done[0] as ScheduleItem.MediaItem).mediaTitle)
         assertEquals(Constants.MEDIA_TYPE_LOCAL, (done[1] as ScheduleItem.MediaItem).mediaType)
         assertEquals(
             listOf<Any>(
-                MediaChange.Volume(100), MediaChange.Mute(null), MediaChange.Subtitles(true),
+                MediaChange.Volume(100),
+                MediaChange.Mute(null),
+                MediaChange.Subtitles(true),
                 MediaChange.Loop(false),
                 MediaChange.Seek(-10.0, true),
             ),

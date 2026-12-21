@@ -1,12 +1,12 @@
 package org.churchpresenter.server
 
-import org.churchpresenter.core.models.songs.SongItem
 import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 import org.churchpresenter.calendar.sync.CatalogRecord
 import org.churchpresenter.core.models.dictionary.StrongsEntry
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.settings.utils.Constants
 
 // ── API DTOs ─────────────────────────────────────────────────────────────────
@@ -45,7 +45,7 @@ data class SongDto(
 data class SongbookEntry(
     @kotlinx.serialization.SerialName("book-name") val bookName: String,
     @kotlinx.serialization.SerialName("song-total") val songTotal: Int,
-    val songs: List<SongDto>
+    val songs: List<SongDto>,
 )
 
 /**
@@ -61,7 +61,7 @@ data class SongbookEntry(
 data class SongCatalogResponse(
     @kotlinx.serialization.SerialName("song-book") val songBook: List<SongbookEntry>,
     @kotlinx.serialization.SerialName("songBooks") val songBooks: Int,
-    val total: Int
+    val total: Int,
 )
 
 /**
@@ -74,7 +74,7 @@ data class SongCatalogRecordsResponse(val books: List<CatalogRecord>)
 
 @Serializable
 data class SongSectionDto(
-    val type: String,           // "verse", "chorus", "other"
+    val type: String, // "verse", "chorus", "other"
     val lines: List<String>,
     /**
      * The section's header as the song writes it, without its brackets -- `Chorus 1`, `Bridge`,
@@ -132,7 +132,7 @@ data class ScheduleSongDto(
     val id: String,
     val songNumber: Int,
     val title: String,
-    val songbook: String
+    val songbook: String,
 )
 
 @Serializable
@@ -192,13 +192,13 @@ data class ScheduleItemDto(
     val presetId: String? = null,
     val presetLabel: String? = null,
     // website
-    val url: String? = null
+    val url: String? = null,
 )
 
 @Serializable
 data class ScheduleResponse(
     val items: List<ScheduleItemDto>,
-    val total: Int
+    val total: Int,
 )
 
 /**
@@ -287,7 +287,7 @@ data class LiveStateDto(
 @Serializable
 data class BibleChapterDto(
     val chapter: Int,
-    @kotlinx.serialization.SerialName("verse-total") val verseTotal: Int
+    @kotlinx.serialization.SerialName("verse-total") val verseTotal: Int,
 )
 
 @Serializable
@@ -295,13 +295,13 @@ data class BibleBookDto(
     @kotlinx.serialization.SerialName("book-id") val bookId: Int,
     @kotlinx.serialization.SerialName("book-name") val bookName: String,
     @kotlinx.serialization.SerialName("chapter-total") val chapterTotal: Int,
-    val chapters: List<BibleChapterDto>
+    val chapters: List<BibleChapterDto>,
 )
 
 @Serializable
 data class BibleVerseDto(
     @kotlinx.serialization.SerialName("verse") val verse: Int,
-    @kotlinx.serialization.SerialName("text") val text: String
+    @kotlinx.serialization.SerialName("text") val text: String,
 )
 
 /**
@@ -323,7 +323,7 @@ data class BibleChapterResponse(
     @kotlinx.serialization.SerialName("book-name") val bookName: String,
     val chapter: Int,
     @kotlinx.serialization.SerialName("verse-total") val verseTotal: Int,
-    val verses: List<BibleVerseDto>
+    val verses: List<BibleVerseDto>,
 )
 
 /**
@@ -344,7 +344,7 @@ data class BibleCatalogResponse(
     val translation: String,
     val books: List<BibleBookDto>,
     @kotlinx.serialization.SerialName("book-total") val bookTotal: Int,
-    @kotlinx.serialization.SerialName("verse-total") val verseTotal: Int
+    @kotlinx.serialization.SerialName("verse-total") val verseTotal: Int,
 )
 
 // ── Presentation DTOs ─────────────────────────────────────────────────────────
@@ -358,7 +358,7 @@ data class BibleCatalogResponse(
 @Serializable
 data class SlideDto(
     @kotlinx.serialization.SerialName("slide-index") val slideIndex: Int,
-    @kotlinx.serialization.SerialName("thumbnail-url") val thumbnailUrl: String
+    @kotlinx.serialization.SerialName("thumbnail-url") val thumbnailUrl: String,
 )
 
 /**
@@ -378,7 +378,7 @@ data class PresentationDto(
     @kotlinx.serialization.SerialName("file-name") val fileName: String,
     @kotlinx.serialization.SerialName("file-type") val fileType: String,
     @kotlinx.serialization.SerialName("slide-total") val slideTotal: Int,
-    val slides: List<SlideDto>
+    val slides: List<SlideDto>,
 )
 
 /**
@@ -392,7 +392,7 @@ data class PresentationDto(
 @Serializable
 data class PresentationCatalogResponse(
     val presentations: List<PresentationDto>,
-    val total: Int
+    val total: Int,
 )
 
 // ── Picture DTOs ──────────────────────────────────────────────────────────────
@@ -401,7 +401,7 @@ data class PresentationCatalogResponse(
 data class PictureFileDto(
     @kotlinx.serialization.SerialName("index") val index: Int,
     @kotlinx.serialization.SerialName("file-name") val fileName: String,
-    @kotlinx.serialization.SerialName("thumbnail-url") val thumbnailUrl: String
+    @kotlinx.serialization.SerialName("thumbnail-url") val thumbnailUrl: String,
 )
 
 /**
@@ -420,7 +420,7 @@ data class PictureFolderResponse(
     @kotlinx.serialization.SerialName("folder-name") val folderName: String,
     @kotlinx.serialization.SerialName("folder-path") val folderPath: String,
     @kotlinx.serialization.SerialName("image-total") val imageTotal: Int,
-    val images: List<PictureFileDto>
+    val images: List<PictureFileDto>,
 )
 
 @Serializable
@@ -440,7 +440,7 @@ data class SelectPictureRequest(
 @Serializable
 data class SelectSlideRequest(
     val id: String = "",
-    val index: Int
+    val index: Int,
 )
 
 /**
@@ -482,7 +482,7 @@ data class SelectSongSectionRequest(
     /** 0-based index of the line within [section] for "one line at a time" display mode, or -1 when
      *  not applicable (section-level navigation only) — same sentinel PresenterManager.songDisplayLineIndex
      *  already uses. Defaults to -1 so older clients that omit this field still decode correctly. */
-    val lineIndex: Int = -1
+    val lineIndex: Int = -1,
 )
 
 // ── ServerInfoResponse / WebSocketMessage / etc. ──────────────────────────────
@@ -491,7 +491,7 @@ data class SelectSongSectionRequest(
 data class ServerInfoResponse(
     val name: String = Constants.SERVER_APP_NAME,
     val version: String = Constants.SERVER_VERSION,
-    val port: Int
+    val port: Int,
 )
 
 /** What the calling device may do, so a remote can hide what would be refused -- see [permits]. */
@@ -524,7 +524,7 @@ data class WebSocketMessage(
     // existing broadcast would grow a "commandId":null field and change the wire format for all
     // clients. Old servers ignore it (ignoreUnknownKeys); old clients never send it.
     @EncodeDefault(EncodeDefault.Mode.NEVER)
-    val commandId: String? = null
+    val commandId: String? = null,
 )
 
 /** Reply to a WS command that carried a commandId — see [Constants.WS_EVENT_COMMAND_ACK].
@@ -534,7 +534,7 @@ data class WebSocketMessage(
 data class CommandAckPayload(
     val commandId: String,
     val ok: Boolean,
-    val reason: String? = null
+    val reason: String? = null,
 )
 
 // ── Flat remote-item DTO (accepts the format mobile apps actually send) ───────
@@ -610,7 +610,7 @@ data class RemoteItemDto(
     val url: String? = null,
     val websiteTitle: String? = null,
     // display text (optional, ignored during parsing)
-    val displayText: String? = null
+    val displayText: String? = null,
 )
 
 @Serializable

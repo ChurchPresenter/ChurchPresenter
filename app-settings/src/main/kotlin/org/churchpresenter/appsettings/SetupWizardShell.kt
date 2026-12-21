@@ -1,6 +1,5 @@
 package org.churchpresenter.appsettings
 
-import org.churchpresenter.hosanna.composables.interaction.rowClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -16,33 +15,32 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.setup_wizard_next
-import org.churchpresenter.strings.generated.resources.setup_wizard_skip
-import org.churchpresenter.strings.generated.resources.setup_step_count
-import org.churchpresenter.strings.generated.resources.setup_wizard_back
-import org.churchpresenter.strings.generated.resources.setup_wizard_step
-import org.churchpresenter.strings.generated.resources.setup_wizard_title
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.rowClick
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.setup_step_count
+import org.churchpresenter.strings.generated.resources.setup_wizard_back
+import org.churchpresenter.strings.generated.resources.setup_wizard_next
+import org.churchpresenter.strings.generated.resources.setup_wizard_skip
+import org.churchpresenter.strings.generated.resources.setup_wizard_step
+import org.churchpresenter.strings.generated.resources.setup_wizard_title
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
@@ -52,6 +50,8 @@ import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.spacing20
 import org.churchpresenter.theme.spacing24
+import org.churchpresenter.theme.DefaultAppShapes
+import org.jetbrains.compose.resources.stringResource
 
 /*
  * The wizard's chrome: the left step rail and the right panel's header and footer.
@@ -105,8 +105,7 @@ internal fun WizardRail(
         Column(modifier = Modifier.fillMaxWidth().padding(start = spacing16, end = spacing16, top = spacing20)) {
             Text(
                 text = stringResource(Res.string.setup_wizard_title),
-                style = AppTheme.typography.title,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.titleBold,
                 color = AppTheme.colors.onSurface,
             )
             Text(
@@ -253,8 +252,7 @@ private fun WizardStepMarker(index: Int, selected: Boolean, complete: Boolean) {
         } else {
             Text(
                 text = "${index + 1}",
-                fontSize = AppTheme.typography.captionSmall.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.captionSmallBold,
                 color = if (filled) {
                     AppTheme.colors.onPrimary
                 } else {
@@ -301,8 +299,7 @@ internal fun WizardPanelHeader(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
-                style = AppTheme.typography.headline,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.headlineBold,
                 color = AppTheme.colors.onSurface,
             )
             Text(
@@ -320,8 +317,7 @@ internal fun WizardPanelHeader(
             ) {
                 Text(
                     text = stringResource(Res.string.setup_step_count, instructionCount),
-                    style = AppTheme.typography.captionSmall,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.captionSmallBold,
                     color = AppTheme.colors.primary,
                 )
             }
@@ -362,7 +358,7 @@ internal fun WizardPanelFooter(
         if (status.isNotEmpty()) {
             Text(
                 text = status,
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier.padding(end = spacing12),
             )
@@ -399,8 +395,7 @@ internal fun WizardMockPanel(
             Spacer(modifier = Modifier.width(8.dp))
             Text(
                 text = title,
-                style = AppTheme.typography.captionStrong,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.captionBold,
                 color = AppTheme.colors.onSurface,
             )
             if (trailing != null) {

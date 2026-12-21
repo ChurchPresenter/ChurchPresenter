@@ -2,15 +2,15 @@
 
 package org.churchpresenter.serverui
 
-import org.churchpresenter.profiles.NOT_LOTTIE_JSON
-import org.churchpresenter.profiles.lottieJson
-import org.churchpresenter.profiles.withLottieFolder
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
-import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.profiles.NOT_LOTTIE_JSON
+import org.churchpresenter.profiles.lottieJson
+import org.churchpresenter.profiles.withLottieFolder
 import org.churchpresenter.server.CompanionServer
+import org.churchpresenter.settings.AppSettings
 import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.BeforeAll
 import java.io.File

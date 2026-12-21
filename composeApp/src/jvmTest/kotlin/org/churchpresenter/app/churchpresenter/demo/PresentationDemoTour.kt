@@ -2,27 +2,29 @@
 
 package org.churchpresenter.app.churchpresenter.demo
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.doubleClick
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isToggleable
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.size
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import androidx.compose.runtime.mutableStateOf
-import org.churchpresenter.server.CompanionServer
-import org.churchpresenter.serverui.RemoteClientManager
-import org.churchpresenter.serverui.ServerSettingsTab
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.unit.dp
 import org.apache.poi.xslf.usermodel.XMLSlideShow
 import org.apache.poi.xslf.usermodel.XSLFSlide
 import org.apache.poi.xslf.usermodel.XSLFTextShape
 import org.apache.xmlbeans.XmlObject
+import org.churchpresenter.app.churchpresenter.screenshot.LIBRARY
+import org.churchpresenter.app.churchpresenter.screenshot.library
 import org.churchpresenter.dialogs.PresentationRemoteDialog
+import org.churchpresenter.server.CompanionServer
 import org.churchpresenter.server.TunnelStatus
+import org.churchpresenter.serverui.RemoteClientManager
+import org.churchpresenter.serverui.ServerSettingsTab
 import org.churchpresenter.slides.data.RecentPresentationFiles
 import org.openxmlformats.schemas.presentationml.x2006.main.STTransitionSideDirectionType
 import java.awt.Color
@@ -30,8 +32,6 @@ import java.awt.Dimension
 import java.awt.Rectangle
 import java.io.File
 import kotlin.test.Test
-import org.churchpresenter.app.churchpresenter.screenshot.LIBRARY
-import org.churchpresenter.app.churchpresenter.screenshot.library
 
 /** The Presentation tour: an animated deck opened from the recents, presented, blanked and run from a phone. */
 class PresentationDemoTour {
@@ -55,21 +55,23 @@ class PresentationDemoTour {
                     }
                     return@recordTour
                 }
-                Box(Modifier.size(400.dp, 720.dp)) { PresentationRemoteDialog(
-                    settings = settings,
-                    onSettingsChange = change,
-                    serverUrl = "http://192.168.1.42:8080",
-                    apiKeyEnabled = true,
-                    apiKey = "sunday-7f3a",
-                    tunnelStatus = TunnelStatus.Idle,
-                    tunnelUrl = "",
-                    presentationDisplayUrl = "",
-                    onPresentationDisplayUrlChanged = {},
-                    onStartTunnel = {},
-                    onStopTunnel = {},
-                    onDismiss = {},
-                    frame = { _, content -> content() },
-                ) }
+                Box(Modifier.size(400.dp, 720.dp)) {
+                    PresentationRemoteDialog(
+                        settings = settings,
+                        onSettingsChange = change,
+                        serverUrl = "http://192.168.1.42:8080",
+                        apiKeyEnabled = true,
+                        apiKey = "sunday-7f3a",
+                        tunnelStatus = TunnelStatus.Idle,
+                        tunnelUrl = "",
+                        presentationDisplayUrl = "",
+                        onPresentationDisplayUrlChanged = {},
+                        onStartTunnel = {},
+                        onStopTunnel = {},
+                        onDismiss = {},
+                        frame = { _, content -> content() },
+                    )
+                }
             },
         ) { presentationTour() }
         companion.stop()
@@ -122,7 +124,10 @@ class PresentationDemoTour {
             press(
                 if (i == 0) "Play the next animation" else "And the next",
                 "Each press of → plays one step",
-                area, Key.DirectionRight, "→", live = true,
+                area,
+                Key.DirectionRight,
+                "→",
+                live = true,
             ) { settle() }
             say("built-$which")
             showLive(

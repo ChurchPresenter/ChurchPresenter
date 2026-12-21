@@ -6,6 +6,7 @@ import org.churchpresenter.bibleengine.bible.EngineTranslation
 import org.churchpresenter.bibleengine.bible.EngineVerse
 import org.churchpresenter.bibleengine.bible.Script
 import org.churchpresenter.bibleengine.engine.DetectionEngine
+import org.churchpresenter.bibleengine.engine.ScriptureEvent
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -13,7 +14,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.churchpresenter.bibleengine.engine.ScriptureEvent
 
 /** End-to-end: version detection reaches an emitted [ScriptureEvent], or stays absent. */
 class DetectionEngineVersionTest {
@@ -36,7 +36,7 @@ class DetectionEngineVersionTest {
         mapOf(
             MATT_18_13 to listOf(candidate("KJV", KJV_MATT_18_13), candidate("NASB", NASB_MATT_18_13)),
             "B040C018V014" to listOf(candidate("KJV", KJV_MATT_18_14), candidate("NASB", NASB_MATT_18_14)),
-        )
+        ),
     )
 
     private var saved: Map<String, Any> = emptyMap()
@@ -59,12 +59,15 @@ class DetectionEngineVersionTest {
     // Score inline: version scoring is asynchronous in production, so asserting on it right after
     // feeding a transcript would otherwise race the scoring thread.
     private fun engine(withCorpus: Boolean) =
-        if (withCorpus) DetectionEngine(
-            listOf(detecting),
-            versionCorpus = { corpus },
-            versionScoringExecutor = { it.run() },
-        )
-        else DetectionEngine(listOf(detecting), versionScoringExecutor = { it.run() })
+        if (withCorpus) {
+            DetectionEngine(
+                listOf(detecting),
+                versionCorpus = { corpus },
+                versionScoringExecutor = { it.run() },
+            )
+        } else {
+            DetectionEngine(listOf(detecting), versionScoringExecutor = { it.run() })
+        }
 
     /** Announce the chapter, then read two verses in NASB wording — the chapter-scan path. */
     private fun readNasbPassage(e: DetectionEngine): List<ScriptureEvent> {

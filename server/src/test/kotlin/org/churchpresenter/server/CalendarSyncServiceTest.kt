@@ -1,8 +1,8 @@
 package org.churchpresenter.server
 
 import kotlinx.coroutines.cancelAndJoin
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -17,11 +17,11 @@ import org.churchpresenter.core.models.songs.SongFileParser
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.settings.CalendarSyncSettings
 import java.io.File
-import java.time.Instant
-import java.time.Duration
 import java.io.IOException
 import java.nio.file.Files
 import java.security.MessageDigest
+import java.time.Duration
+import java.time.Instant
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -82,7 +82,10 @@ class CalendarSyncServiceTest {
                     """{"rev":$rev,"records":[],"tombstones":[],"devices":$devicesJson,""" +
                         """"lastDesktopInstall":"$otherInstall"}""",
                 )
-                path == "state" -> { rev += 1; RelayReply(200, """{"rev":$rev}""") }
+                path == "state" -> {
+                    rev += 1
+                    RelayReply(200, """{"rev":$rev}""")
+                }
                 path.startsWith("devices/") && method == "PUT" -> {
                     enrolled[path.removePrefix("devices/")] = body.orEmpty()
                     RelayReply(200, "{}")
@@ -109,7 +112,10 @@ class CalendarSyncServiceTest {
         folder = folder,
         songFolder = songFolder,
         settings = { settings },
-        saveSettings = { settings = it; saved += it },
+        saveSettings = {
+            settings = it
+            saved += it
+        },
         transport = relay,
         typicalSeconds = { 270 },
         endpoints = RelayEndpoints("https://relay.example", CLIENT_KEY_URL),

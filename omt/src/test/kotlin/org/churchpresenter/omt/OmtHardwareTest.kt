@@ -81,8 +81,14 @@ class OmtHardwareTest {
         val path = libraryPathOrSkip() ?: return
         val lib = load(path)
         for (mode in OmtOutputMode.entries) {
-            val sender = OmtSender(lib, "ChurchPresenter Self Test ${mode.name}", mode, fps = 30,
-                product = "ChurchPresenter", version = "test")
+            val sender = OmtSender(
+                lib,
+                "ChurchPresenter Self Test ${mode.name}",
+                mode,
+                fps = 30,
+                product = "ChurchPresenter",
+                version = "test",
+            )
             assertTrue(sender.open(), "the library refused a sender in $mode")
             try {
                 val argb = IntArray(SIZE * SIZE) { HALF_RED }
@@ -164,7 +170,13 @@ class OmtHardwareTest {
         try {
             assertTrue(receiver.open())
             val red = IntArray(SIZE * SIZE) { HALF_RED }
-            assertNotNull(pollFor(FRAME_ATTEMPTS) { sender.send(red, SIZE, SIZE); receiver.receive() }, "no red frame")
+            assertNotNull(
+                pollFor(FRAME_ATTEMPTS) {
+                    sender.send(red, SIZE, SIZE)
+                    receiver.receive()
+                },
+                "no red frame",
+            )
 
             sender.sendBlank(SIZE, SIZE)
             sender.close()

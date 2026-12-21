@@ -1,6 +1,5 @@
 package org.churchpresenter.schedule
 
-import org.churchpresenter.core.models.songs.SongItem
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
@@ -8,12 +7,13 @@ import io.mockk.mockkObject
 import io.mockk.slot
 import io.mockk.unmockkObject
 import kotlinx.coroutines.runBlocking
-import org.churchpresenter.sharedui.filechooser.FileChooser
 import org.churchpresenter.core.models.schedule.PictureSoundtrack
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.sharedui.filechooser.FileChooser
 import java.io.File
-import java.nio.file.Path
 import java.nio.file.Files
+import java.nio.file.Path
 import java.time.LocalDate
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest

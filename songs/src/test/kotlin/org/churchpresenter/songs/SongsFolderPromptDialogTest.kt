@@ -3,6 +3,8 @@
 package org.churchpresenter.songs
 
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -13,8 +15,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 
 /** The warning the editor shows when Save finds no songs folder, and the helpers a Save leans on. */
 class SongsFolderPromptDialogTest {
@@ -146,8 +146,13 @@ class SongsFolderPromptDialogTest {
                     host = hostFor(opened),
                 )
                 EditSongDialog(
-                    isVisible = false, song = aSong, backgroundButton = testBackgroundButton,
-                    theme = ThemeMode.LIGHT, onDismiss = {}, onSave = { _, _ -> }, host = hostFor(opened),
+                    isVisible = false,
+                    song = aSong,
+                    backgroundButton = testBackgroundButton,
+                    theme = ThemeMode.LIGHT,
+                    onDismiss = {},
+                    onSave = { _, _ -> },
+                    host = hostFor(opened),
                 )
             }
         }

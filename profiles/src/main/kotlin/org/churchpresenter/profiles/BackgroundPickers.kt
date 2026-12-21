@@ -1,10 +1,5 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
-import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -19,8 +14,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CloudUpload
 import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.Search
-import org.churchpresenter.canvas.CenteredGlyphLine
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -33,24 +26,32 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.churchpresenter.atem.AtemClient
+import org.churchpresenter.atem.AtemFrameEncoder
+import org.churchpresenter.atem.AtemUploadStatus
+import org.churchpresenter.canvas.CenteredGlyphLine
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.media.composables.FileVideoPicker
+import org.churchpresenter.media.data.StockMediaClient
+import org.churchpresenter.media.dialogs.StockMediaBrowserDialog
+import org.churchpresenter.settings.AtemSettings
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.atem_upload_background_1_tooltip
 import org.churchpresenter.strings.generated.resources.atem_upload_background_2_tooltip
 import org.churchpresenter.strings.generated.resources.stock_library_tooltip
 import org.churchpresenter.strings.generated.resources.stock_photo_browse_tooltip
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import kotlinx.coroutines.CancellationException
-import org.churchpresenter.media.composables.FileVideoPicker
-import org.churchpresenter.media.data.StockMediaClient
-import org.churchpresenter.media.dialogs.StockMediaBrowserDialog
-import org.churchpresenter.atem.AtemClient
-import org.churchpresenter.atem.AtemFrameEncoder
-import org.churchpresenter.atem.AtemUploadStatus
-import org.churchpresenter.settings.AtemSettings
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
 import org.jetbrains.compose.resources.stringResource
 import java.awt.RenderingHints
 import java.awt.image.BufferedImage
@@ -58,8 +59,6 @@ import java.io.File
 import java.io.IOException
 import javax.imageio.ImageIO
 import kotlin.math.roundToInt
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
 
 // ── The quick tray's shelf ───────────────────────────────────────────────────────────────────
 
@@ -106,8 +105,11 @@ private suspend fun uploadBackgroundToAtem(atemSettings: AtemSettings, imagePath
         val h = atemSettings.renderHeight
         val src = IntArray(img.width * img.height)
         img.getRGB(0, 0, img.width, img.height, src, 0, img.width)
-        if (img.width == w && img.height == h) src
-        else coverCropArgb(src, img.width, img.height, w, h)
+        if (img.width == w && img.height == h) {
+            src
+        } else {
+            coverCropArgb(src, img.width, img.height, w, h)
+        }
     }
     val frame = withContext(Dispatchers.IO) {
         AtemFrameEncoder.encodeFrame(atemSettings.renderWidth, atemSettings.renderHeight, argb)
@@ -143,7 +145,7 @@ private fun failUpload(id: Long, e: Exception): Nothing {
 private fun TooltipIconButton(
     icon: ImageVector,
     tooltip: String,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
     Tooltip(text = tooltip) {
         IconButton(
@@ -166,7 +168,7 @@ private fun AtemUploadIconButton(
     tooltip: String,
     imagePath: String,
     atemSettings: AtemSettings,
-    slot: Int
+    slot: Int,
 ) {
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
@@ -210,7 +212,6 @@ private fun AtemUploadIconButton(
                     text = badge,
                     style = AppTheme.typography.captionSmall.copy(
                         fontSize = AppTheme.typography.micro.fontSize,
-                        lineHeight = 9.sp,
                         lineHeightStyle = CenteredGlyphLine,
                     ),
                     color = AppTheme.colors.onPrimary,
@@ -230,7 +231,7 @@ internal fun ImagePickerRow(
     pixabayApiKey: String,
     onPixabayApiKeyChange: (String) -> Unit,
     atemSettings: AtemSettings = AtemSettings(),
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     var showBrowser by remember { mutableStateOf(false) }
     var showLibrary by remember { mutableStateOf(false) }
@@ -241,12 +242,12 @@ internal fun ImagePickerRow(
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing04)
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         FileImagePicker(
             imagePath = imagePath,
             onImagePathChange = onImagePathChange,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         )
         TooltipIconButton(Icons.Default.PhotoLibrary, libraryTooltip) { showLibrary = true }
         TooltipIconButton(Icons.Default.Search, browseTooltip) { showBrowser = true }
@@ -256,14 +257,14 @@ internal fun ImagePickerRow(
                 tooltip = uploadTooltip1,
                 imagePath = imagePath,
                 atemSettings = atemSettings,
-                slot = atemSettings.backgroundSlot1
+                slot = atemSettings.backgroundSlot1,
             )
             AtemUploadIconButton(
                 badge = "2",
                 tooltip = uploadTooltip2,
                 imagePath = imagePath,
                 atemSettings = atemSettings,
-                slot = atemSettings.backgroundSlot2
+                slot = atemSettings.backgroundSlot2,
             )
         }
     }
@@ -275,14 +276,14 @@ internal fun ImagePickerRow(
             pixabayApiKey = pixabayApiKey,
             onPixabayApiKeyChange = onPixabayApiKeyChange,
             onDismiss = { showBrowser = false },
-            onMediaDownloaded = onImagePathChange
+            onMediaDownloaded = onImagePathChange,
         )
     }
     if (showLibrary) {
         LocalLibraryDialog(
             mediaType = StockMediaClient.StockMediaType.PHOTO,
             onDismiss = { showLibrary = false },
-            onMediaSelected = onImagePathChange
+            onMediaSelected = onImagePathChange,
         )
     }
 }
@@ -295,7 +296,7 @@ internal fun VideoPickerRow(
     onPexelsApiKeyChange: (String) -> Unit,
     pixabayApiKey: String,
     onPixabayApiKeyChange: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     var showBrowser by remember { mutableStateOf(false) }
     var showLibrary by remember { mutableStateOf(false) }
@@ -304,12 +305,12 @@ internal fun VideoPickerRow(
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing04)
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         FileVideoPicker(
             videoPath = videoPath,
             onVideoPathChange = onVideoPathChange,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         )
         TooltipIconButton(Icons.Default.PhotoLibrary, libraryTooltip) { showLibrary = true }
         TooltipIconButton(Icons.Default.Search, browseTooltip) { showBrowser = true }
@@ -322,14 +323,14 @@ internal fun VideoPickerRow(
             pixabayApiKey = pixabayApiKey,
             onPixabayApiKeyChange = onPixabayApiKeyChange,
             onDismiss = { showBrowser = false },
-            onMediaDownloaded = onVideoPathChange
+            onMediaDownloaded = onVideoPathChange,
         )
     }
     if (showLibrary) {
         LocalLibraryDialog(
             mediaType = StockMediaClient.StockMediaType.VIDEO,
             onDismiss = { showLibrary = false },
-            onMediaSelected = onVideoPathChange
+            onMediaSelected = onVideoPathChange,
         )
     }
 }

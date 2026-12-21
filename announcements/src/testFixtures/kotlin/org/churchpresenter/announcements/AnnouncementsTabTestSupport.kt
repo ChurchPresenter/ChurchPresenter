@@ -2,14 +2,11 @@
 
 package org.churchpresenter.announcements
 
-import org.churchpresenter.sharedui.utils.LocalMainWindowState
-import androidx.compose.ui.window.WindowState
-import androidx.compose.ui.window.WindowPlacement
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -17,19 +14,22 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.v2.runDesktopComposeUiTest
-import androidx.compose.ui.unit.Dp
-import org.churchpresenter.settings.AnnouncementsSettings
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.ProjectionSettings
-import org.churchpresenter.sharedui.utils.PreviewOutput
-import org.churchpresenter.theme.ChurchPresenterTheme
-import org.churchpresenter.theme.ThemeMode
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.window.WindowPlacement
+import androidx.compose.ui.window.WindowState
+import org.churchpresenter.settings.AnnouncementsSettings
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.ProjectionSettings
 import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.sharedui.utils.LocalMainWindowState
+import org.churchpresenter.sharedui.utils.PreviewOutput
+import org.churchpresenter.theme.ChurchPresenterTheme
+import org.churchpresenter.theme.ThemeMode
 
 /**
  * Harness and fixtures shared by the `AnnouncementsTab` test classes.
@@ -96,36 +96,40 @@ fun announcementsTab(
             PinnedFonts {
                 var appSettings by remember {
                     mutableStateOf(
-                        settings(AppSettings(announcementsSettings = initial, projectionSettings = projectionSettings))
+                        settings(AppSettings(announcementsSettings = initial, projectionSettings = projectionSettings)),
                     )
                 }
                 val windowState = if (floatingWindow) WindowState(placement = WindowPlacement.Floating) else null
                 CompositionLocalProvider(LocalMainWindowState provides windowState) {
-                ThemedForTest(themeMode) {
-                    Box(modifier = width?.let { Modifier.width(it) } ?: Modifier) {
-                        AnnouncementsTab(
-                            appSettings = appSettings,
-                            onSettingsChange = { transform ->
-                                appSettings = transform(appSettings)
-                                reports.settingsChanges++
-                                reports.settings = appSettings.announcementsSettings
-                                reports.appSettings = appSettings
-                            },
-                            output = presenter.takeIf { withPresenter },
-                            stageMonitorScreens = stageMonitorScreens,
-                            use24HourClock = use24HourClock,
-                            previewOutput = previewOutput ?: FallbackPreviewOutput,
-                            onAddToSchedule =
+                    ThemedForTest(themeMode) {
+                        Box(modifier = width?.let { Modifier.width(it) } ?: Modifier) {
+                            AnnouncementsTab(
+                                appSettings = appSettings,
+                                onSettingsChange = { transform ->
+                                    appSettings = transform(appSettings)
+                                    reports.settingsChanges++
+                                    reports.settings = appSettings.announcementsSettings
+                                    reports.appSettings = appSettings
+                                },
+                                output = presenter.takeIf { withPresenter },
+                                stageMonitorScreens = stageMonitorScreens,
+                                use24HourClock = use24HourClock,
+                                previewOutput = previewOutput ?: FallbackPreviewOutput,
+                                onAddToSchedule =
                                 if (withOnAddToSchedule) {
                                     { s: AnnouncementsSettings -> reports.scheduled += s }
-                                } else null,
-                            onSavePreset =
+                                } else {
+                                    null
+                                },
+                                onSavePreset =
                                 if (withOnSavePreset) {
                                     { s: AnnouncementsSettings -> reports.presets += s }
-                                } else null,
-                        )
+                                } else {
+                                    null
+                                },
+                            )
+                        }
                     }
-                }
                 }
             }
         }
@@ -138,8 +142,11 @@ private const val WINDOW_HEIGHT = 1200
 
 @Composable
 private fun ThemedForTest(themeMode: ThemeMode?, content: @Composable () -> Unit) {
-    if (themeMode == null) MaterialTheme(content = content)
-    else ChurchPresenterTheme(themeMode = themeMode, content = content)
+    if (themeMode == null) {
+        MaterialTheme(content = content)
+    } else {
+        ChurchPresenterTheme(themeMode = themeMode, content = content)
+    }
 }
 
 // ── Labels, as the tab renders them ─────────────────────────────────────────────────────────────

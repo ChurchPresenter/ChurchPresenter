@@ -1,7 +1,6 @@
 package org.churchpresenter.server
 
 import io.ktor.serialization.kotlinx.json.json
-import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.withLock
@@ -9,8 +8,9 @@ import org.churchpresenter.core.models.qa.toDto
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.settings.BackgroundSettings
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.sharedui.utils.sectionLabelOf
 import org.churchpresenter.sharedui.utils.plainLyricLine
+import org.churchpresenter.sharedui.utils.sectionLabelOf
+import java.io.File
 
 /*
  * The schedule, the pictures and backgrounds behind it, what is live, and the server's own access
@@ -39,13 +39,15 @@ fun CompanionServer.updatePictures(
     folderId: String,
     folderName: String,
     folderPath: String,
-    imageFiles: List<File>
+    imageFiles: List<File>,
 ) {
     val catalog = pictures.update(folderId, folderName, folderPath, imageFiles)
-    broadcast(WebSocketMessage(
-        type = Constants.WS_EVENT_PICTURES_UPDATED,
-        payload = json.encodeToString(PictureFolderResponse.serializer(), catalog)
-    ))
+    broadcast(
+        WebSocketMessage(
+            type = Constants.WS_EVENT_PICTURES_UPDATED,
+            payload = json.encodeToString(PictureFolderResponse.serializer(), catalog),
+        ),
+    )
 }
 
 /**
@@ -60,10 +62,12 @@ fun CompanionServer.updateSchedule(items: List<ScheduleItem>) {
     items.forEach(::registerScheduleItemResources)
     val dtos = items.map { it.toDto() }
     _schedule.value = dtos
-    broadcast(WebSocketMessage(
-        type = Constants.WS_EVENT_SCHEDULE_UPDATED,
-        payload = json.encodeToString(ScheduleResponse.serializer(), ScheduleResponse(dtos, dtos.size))
-    ))
+    broadcast(
+        WebSocketMessage(
+            type = Constants.WS_EVENT_SCHEDULE_UPDATED,
+            payload = json.encodeToString(ScheduleResponse.serializer(), ScheduleResponse(dtos, dtos.size)),
+        ),
+    )
 }
 
 /**
@@ -86,7 +90,8 @@ private fun CompanionServer.registerScheduleItemResources(item: ScheduleItem) {
             presentations._scheduleItemToPresentationId[item.id] = presentationId
             presentations._presentationFilePaths[presentationId] = item.filePath
             if (!presentations._slideBytes.containsKey(presentationId) &&
-                presentations._renderingPresentations.putIfAbsent(presentationId, Unit) == null) {
+                presentations._renderingPresentations.putIfAbsent(presentationId, Unit) == null
+            ) {
                 scope.launch(Dispatchers.IO) {
                     try {
                         // One render at a time — see presentations.presentationRenderMutex.
@@ -162,10 +167,12 @@ fun CompanionServer.updateLiveState(content: LiveContent) = with(content) {
     // the shared broadcast buffer from floods that could evict messages for slow clients.
     if (_liveState.value == dto) return@with
     _liveState.value = dto
-    broadcast(WebSocketMessage(
-        type = Constants.WS_EVENT_LIVE_STATE_CHANGED,
-        payload = json.encodeToString(LiveStateDto.serializer(), dto)
-    ))
+    broadcast(
+        WebSocketMessage(
+            type = Constants.WS_EVENT_LIVE_STATE_CHANGED,
+            payload = json.encodeToString(LiveStateDto.serializer(), dto),
+        ),
+    )
 }
 
 /** Update API key settings without restarting the server. */
@@ -180,7 +187,7 @@ fun CompanionServer.updateFileUploadEnabled(enabled: Boolean) {
     InstanceLinkLogger.log(
         InstanceLinkLogSide.PRIMARY,
         "state_updated",
-        mapOf("type" to "file_upload_enabled", "enabled" to enabled)
+        mapOf("type" to "file_upload_enabled", "enabled" to enabled),
     )
 }
 

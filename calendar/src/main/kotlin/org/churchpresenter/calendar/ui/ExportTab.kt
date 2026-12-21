@@ -10,8 +10,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Image
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -23,7 +21,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.calendar.generated.resources.Res
 import org.churchpresenter.calendar.generated.resources.calendar_export_church_address
 import org.churchpresenter.calendar.generated.resources.calendar_export_church_name
@@ -38,22 +35,24 @@ import org.churchpresenter.calendar.generated.resources.calendar_export_public_n
 import org.churchpresenter.calendar.generated.resources.calendar_export_sections_empty
 import org.churchpresenter.calendar.model.PdfExportSettings
 import org.churchpresenter.calendar.model.SectionStyle
-import org.jetbrains.compose.resources.stringResource
-import java.io.File
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.icons.generated.resources.ic_close
-import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.hosanna.composables.model.SwitchLayout
 import org.churchpresenter.hosanna.composables.selection.Switch
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_close
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import java.io.File
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 private val LOGO_PREVIEW = 44.dp
 private val TEXT_FIELD = 300.dp
@@ -67,8 +66,9 @@ internal fun ExportTab(
 ) {
     Text(
         text = stringResource(Res.string.calendar_export_note),
-        style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.captionSmall.fontSize,
-            lineHeight = 16.sp),
+        style = AppTheme.typography.caption.copy(
+            fontSize = AppTheme.typography.captionSmall.fontSize,
+        ),
         color = AppTheme.colors.onSurfaceVariant,
     )
     LogoRow(settings.logoPath, onChooseLogo, onRemove = { onChange(settings.copy(logoPath = "")) })
@@ -86,8 +86,9 @@ internal fun ExportTab(
     SheetOverline(stringResource(Res.string.calendar_export_public_heading), Modifier)
     Text(
         text = stringResource(Res.string.calendar_export_public_note),
-        style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.captionSmall.fontSize,
-            lineHeight = 16.sp),
+        style = AppTheme.typography.caption.copy(
+            fontSize = AppTheme.typography.captionSmall.fontSize,
+        ),
         color = AppTheme.colors.onSurfaceVariant,
     )
     if (sections.isEmpty()) {
@@ -101,7 +102,7 @@ internal fun ExportTab(
                     Modifier
                         .size(12.dp)
                         .clip(AppTheme.shapes.badge)
-                        .background(parseHex(section.colorHex))
+                        .background(parseHex(section.colorHex)),
                 )
                 Switch(
                     checked = settings.isStaffOnly(section.name),

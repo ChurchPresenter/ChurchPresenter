@@ -1,7 +1,7 @@
 """Tests for changed_tests.py: python3 -m unittest discover -s .github/ci"""
 import unittest
 
-from changed_tests import changed_paths, task_for, test_classes
+from changed_tests import CLASSES_PER_SHARD, MAX_SHARDS, changed_paths, shard_count, shard_groups, task_for, test_classes
 
 
 def reader(files):
@@ -82,3 +82,23 @@ class TestClassesTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ShardTest(unittest.TestCase):
+
+    def test_one_shard_per_forty_classes_between_one_and_the_cap(self):
+        self.assertEqual(1, shard_count(0))
+        self.assertEqual(1, shard_count(CLASSES_PER_SHARD))
+        self.assertEqual(2, shard_count(CLASSES_PER_SHARD + 1))
+        self.assertEqual(MAX_SHARDS, shard_count(10_000))
+
+    def test_the_shards_together_run_every_class_exactly_once_and_keep_modules_together(self):
+        groups = {":a:test": [f"a.A{i}" for i in range(5)], ":b:test": [f"b.B{i}" for i in range(4)]}
+        slices = [shard_groups(groups, 3, i) for i in (1, 2, 3)]
+        seen = [(task, name) for part in slices for task in part for name in part[task]]
+        self.assertEqual(sorted((t, n) for t in groups for n in groups[t]), sorted(seen))
+        self.assertEqual(len(seen), len(set(seen)))
+        self.assertEqual({":a:test": ["a.A0", "a.A1", "a.A2"]}, slices[0])
+
+    def test_an_empty_change_gives_every_shard_nothing(self):
+        self.assertEqual({}, shard_groups({}, 1, 1))

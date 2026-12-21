@@ -1,7 +1,5 @@
 package org.churchpresenter.songlibrary.ui
 
-import org.churchpresenter.hosanna.composables.field.TextField
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -21,7 +19,6 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
@@ -33,16 +30,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.churchpresenter.sharedui.utils.OwnedDialogWindow
 import androidx.compose.ui.window.rememberDialogState
 import kotlinx.coroutines.launch
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.core.models.songs.SongTranslation
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.sharedui.utils.OwnedDialogWindow
 import org.churchpresenter.songlibrary.RawSection
 import org.churchpresenter.songlibrary.SectionStatus
 import org.churchpresenter.songlibrary.TranslationComparison
@@ -59,7 +59,6 @@ import org.churchpresenter.songlibrary.generated.resources.compare_note_slides
 import org.churchpresenter.songlibrary.generated.resources.compare_placeholder
 import org.churchpresenter.songlibrary.generated.resources.compare_section_n
 import org.churchpresenter.songlibrary.generated.resources.compare_window_title
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
@@ -70,6 +69,7 @@ import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.spacing28
 import org.churchpresenter.theme.spacing40
+import org.jetbrains.compose.resources.stringResource
 
 /** One language as the comparison shows it: where it sits in the song, what it is called, its color. */
 internal data class CompareLanguage(val index: Int, val code: String, val name: String, val accent: Color)
@@ -320,8 +320,10 @@ private fun SectionCard(row: CompareRow, reference: CompareLanguage, onEdit: (la
                         )
                         SectionStatus.MISMATCH -> stringResource(Res.string.compare_legend_mismatch)
                     },
-                    style = LibraryType.small.copy(fontSize = AppTheme.typography.captionSmall.fontSize,
-                        fontWeight = FontWeight.Bold),
+                    style = LibraryType.small.copy(
+                        fontSize = AppTheme.typography.captionSmall.fontSize,
+                        fontWeight = FontWeight.Bold,
+                    ),
                     color = tint,
                     maxLines = 1,
                 )

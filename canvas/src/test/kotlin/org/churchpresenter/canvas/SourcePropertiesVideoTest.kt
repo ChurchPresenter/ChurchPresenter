@@ -10,8 +10,8 @@ import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import org.churchpresenter.sharedui.filechooser.FileChooser
 import org.churchpresenter.core.models.scene.SceneSource
+import org.churchpresenter.sharedui.filechooser.FileChooser
 import java.nio.file.Files
 import java.nio.file.Path
 import javax.swing.filechooser.FileNameExtensionFilter
@@ -168,7 +168,8 @@ class SourcePropertiesVideoTest {
         typeField(filePathField, "/media/clips/welcome.mov")
 
         assertEquals(
-            Fixture.video().copy(filePath = "/media/clips/welcome.mov"), get(),
+            Fixture.video().copy(filePath = "/media/clips/welcome.mov"),
+            get(),
             "the field writes only the source's path",
         )
         assertFieldShows("/media/clips/welcome.mov", "the file path field after typing")
@@ -179,7 +180,8 @@ class SourcePropertiesVideoTest {
         typeField(filePathField, "rtsp://10.0.0.9:554/stream")
 
         assertEquals(
-            "rtsp://10.0.0.9:554/stream", (get() as SceneSource.VideoSource).filePath,
+            "rtsp://10.0.0.9:554/stream",
+            (get() as SceneSource.VideoSource).filePath,
             "the field is not restricted to local files",
         )
     }
@@ -203,7 +205,8 @@ class SourcePropertiesVideoTest {
         toggleCheckbox(0)
 
         assertEquals(
-            Fixture.video().copy(loop = true), get(),
+            Fixture.video().copy(loop = true),
+            get(),
             "ticking Loop may change only that flag",
         )
         checkboxes()[0].assertIsOn()
@@ -248,7 +251,8 @@ class SourcePropertiesVideoTest {
         val volume = (get() as SceneSource.VideoSource).volume
         assertTrue(volume > 0f && volume < 1f, "a mid-track tap lands inside the range, was $volume")
         assertEquals(
-            1, countOf("${(volume * 100).toInt()}%"),
+            1,
+            countOf("${(volume * 100).toInt()}%"),
             "and the read-out shows exactly the value that was stored",
         )
     }

@@ -1,25 +1,25 @@
 package org.churchpresenter.canvas
 
-import org.churchpresenter.core.models.io.LatestWriteQueue
-import org.churchpresenter.core.models.scene.Scene
-import org.churchpresenter.core.models.scene.SceneSource
-import org.churchpresenter.sharedui.utils.addGuardedShutdownHook
-import org.churchpresenter.sharedui.utils.UsageEvent
-import org.churchpresenter.sharedui.utils.UsageEvents
-import org.churchpresenter.sharedui.composables.mode
-import org.churchpresenter.app.churchpresenter.composables.DeckLinkManager as DeckLinkJni
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import org.churchpresenter.canvas.DeckLinkManager.AudioFrame
 import org.churchpresenter.canvas.DeckLinkManager.DeckLinkDevice
 import org.churchpresenter.canvas.DeckLinkManager.DeviceStatus
 import org.churchpresenter.canvas.DeckLinkManager.InputMode
 import org.churchpresenter.canvas.DeckLinkManager.OutputInfo
 import org.churchpresenter.canvas.DeckLinkManager.VideoConnection
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import org.churchpresenter.core.models.io.LatestWriteQueue
+import org.churchpresenter.core.models.scene.Scene
+import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.diagnostics.Log
+import org.churchpresenter.sharedui.composables.mode
+import org.churchpresenter.sharedui.utils.UsageEvent
+import org.churchpresenter.sharedui.utils.UsageEvents
+import org.churchpresenter.sharedui.utils.addGuardedShutdownHook
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
+import org.churchpresenter.app.churchpresenter.composables.DeckLinkManager as DeckLinkJni
 
 /** How many black frames an output is sent before it closes, and how long the card is given to show them. */
 private const val BLACK_FRAMES = 3
@@ -54,13 +54,13 @@ object DeckLinkManager : DeckLinkBridge(DeckLinkJni, ::loadDeckLinkLibrary) {
     data class DeviceStatus(
         val signalLocked: Boolean,
         val busy: Int,
-        val detectedModeCode: Int
+        val detectedModeCode: Int,
     )
 
     data class AudioFrame(
         val sampleFrames: Int,
         val channels: Int,
-        val samples: ShortArray
+        val samples: ShortArray,
     )
 }
 
@@ -256,11 +256,14 @@ open class DeckLinkBridge internal constructor(
     fun isInputConfigured(deviceIndex: Int, scenes: List<Scene> = emptyList()): Boolean {
         // Check provided scenes list
         if (scenes.any { scene ->
-            scene.sources.any { source ->
-                source is SceneSource.CameraSource &&
-                    source.isDeckLink && source.deckLinkIndex == deviceIndex
+                scene.sources.any { source ->
+                    source is SceneSource.CameraSource &&
+                        source.isDeckLink && source.deckLinkIndex == deviceIndex
+                }
             }
-        }) return true
+        ) {
+            return true
+        }
 
         // Also check saved scenes file as fallback
         return try {
@@ -272,7 +275,9 @@ open class DeckLinkBridge internal constructor(
                 val json = scenesFile.readText()
                 // Simple check: look for deckLinkIndex matching in the JSON
                 json.contains("\"deckLinkIndex\":$deviceIndex") || json.contains("\"deckLinkIndex\": $deviceIndex")
-            } else false
+            } else {
+                false
+            }
         } catch (_: Exception) { false }
     }
 
@@ -425,7 +430,7 @@ open class DeckLinkBridge internal constructor(
             val parts = encoded.split("|", limit = 2)
             InputMode(
                 name = parts.getOrElse(0) { encoded },
-                encodedValue = parts.getOrElse(1) { "" }
+                encodedValue = parts.getOrElse(1) { "" },
             )
         }
 
@@ -434,23 +439,27 @@ open class DeckLinkBridge internal constructor(
             val parts = encoded.split("|", limit = 2)
             VideoConnection(
                 name = parts.getOrElse(0) { encoded },
-                value = parts.getOrElse(1) { "0" }.toIntOrNull() ?: 0
+                value = parts.getOrElse(1) { "0" }.toIntOrNull() ?: 0,
             )
         }
 
     internal fun parseOutputInfo(rawArray: IntArray): OutputInfo? =
         if (rawArray.size >= OUTPUT_INFO_FIELDS && rawArray[0] > 0 && rawArray[1] > 0) {
             OutputInfo(rawArray[0], rawArray[1], rawArray[OUTPUT_INFO_FPS_NUM], rawArray[OUTPUT_INFO_FPS_DEN])
-        } else null
+        } else {
+            null
+        }
 
     internal fun parseDeviceStatus(rawArray: IntArray): DeviceStatus? =
         if (rawArray.size >= DEVICE_STATUS_FIELDS) {
             DeviceStatus(
                 signalLocked = rawArray[0] != 0,
                 busy = rawArray[1],
-                detectedModeCode = rawArray[2]
+                detectedModeCode = rawArray[2],
             )
-        } else null
+        } else {
+            null
+        }
 
     internal fun parseInputAudio(data: ShortArray): AudioFrame? {
         if (data.size < 2) return null

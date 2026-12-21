@@ -51,7 +51,10 @@ class WindowEdgesTest {
         var asked: String? = null
         withCalendar(
             documentWith(service(items = listOf(pictures), planned = emptyMap())),
-            host = CalendarHost(locateFolder = { asked = it.path; null }),
+            host = CalendarHost(locateFolder = {
+                asked = it.path
+                null
+            }),
         ) { folder ->
             awaitText("1 row needs attention")
             onAllNodesWithContentDescription("Folder not found", substring = true).onFirst().performClick()
@@ -71,7 +74,13 @@ class WindowEdgesTest {
             val document = documentWith(service()).let {
                 it.copy(preferences = it.preferences.copy(pdfExport = PdfExportSettings(lastFolder = notAFolder.path)))
             }
-            withCalendar(document, host = CalendarHost(chooseExportFile = { _, folder -> offered = folder; null })) {
+            withCalendar(
+                document,
+                host = CalendarHost(chooseExportFile = { _, folder ->
+                    offered = folder
+                    null
+                }),
+            ) {
                 awaitText("Amazing Grace")
                 clickFirst("Export PDF")
                 waitUntil("the save dialog was asked") { offered != notAFolder }
@@ -87,7 +96,10 @@ class WindowEdgesTest {
         var asked = false
         withCalendar(
             documentWith(service(items = emptyList(), planned = emptyMap())),
-            host = CalendarHost(bibleBooks = { BIBLE_BOOKS }, resolveBookId = { asked = true; null }),
+            host = CalendarHost(bibleBooks = { BIBLE_BOOKS }, resolveBookId = {
+                asked = true
+                null
+            }),
         ) { folder ->
             awaitText("Sunday Morning")
             clickFirst("Add song, verse or section")

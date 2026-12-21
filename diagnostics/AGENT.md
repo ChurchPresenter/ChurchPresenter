@@ -5,7 +5,7 @@ Rules, structure and commands for this module only. The repo-wide rules are in t
 ## What it is
 
 **Crash reporting**: the crash log written to disk, and the Sentry forwarding behind it. A real
-Gradle module of this build: `include(":diagnostics")`, `implementation(projects.diagnostics)`.
+Gradle module of this build: `include(":diagnostics")`, `implementation(project(":diagnostics"))`.
 
 **The package is `org.churchpresenter.diagnostics`.** It held
 `org.churchpresenter.app.churchpresenter.utils` — the app's own utils package, shared with
@@ -40,7 +40,7 @@ settings module to do so.
 ## Rules
 
 - **`BuildConfig` is not available here.** It is generated into `:composeApp`. What the reporter
-  says this build is arrives as [BuildIdentity], passed to `initialize` from `main.kt`. Do not add
+  says this build is arrives as [BuildIdentity], passed to `initialize` from `Main.kt`. Do not add
   a dependency on `:composeApp` to get at it — that is the cycle this module exists to avoid.
 - **Nothing here may read a setting.** Whether analytics reporting is on is a `Boolean` parameter,
   read from `AppSettings` by the caller. This module must never depend on `:settings`.

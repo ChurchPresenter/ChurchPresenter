@@ -1,17 +1,12 @@
 package org.churchpresenter.app.churchpresenter.composables
 
-import org.churchpresenter.hosanna.composables.navigation.ScrollTab
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.surface.LocalContentColor
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -21,6 +16,11 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.navigation.ScrollTab
+import org.churchpresenter.hosanna.composables.surface.LocalContentColor
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.settings.TabLabelMargin
 import org.churchpresenter.settings.TabLabelStyle
 import org.churchpresenter.sharedui.composables.ConditionalTooltipArea
@@ -46,13 +46,16 @@ private val LABELED_TAB_MIN_WIDTH_LARGE = 128.dp
  * which is what pushed the last tabs of the strip behind the scroll arrow.
  */
 fun labeledTabMinWidth(style: TabLabelStyle, margin: TabLabelMargin = TabLabelMargin.NORMAL): Dp =
-    if (style != TabLabelStyle.ICONS) 0.dp
-    else when (margin) {
-        TabLabelMargin.SMALL -> LABELED_TAB_MIN_WIDTH_SMALL
-        TabLabelMargin.SMALL_NORMAL -> LABELED_TAB_MIN_WIDTH_SMALL_NORMAL
-        TabLabelMargin.NORMAL -> LABELED_TAB_MIN_WIDTH
-        TabLabelMargin.NORMAL_LARGE -> LABELED_TAB_MIN_WIDTH_NORMAL_LARGE
-        TabLabelMargin.LARGE -> LABELED_TAB_MIN_WIDTH_LARGE
+    if (style != TabLabelStyle.ICONS) {
+        0.dp
+    } else {
+        when (margin) {
+            TabLabelMargin.SMALL -> LABELED_TAB_MIN_WIDTH_SMALL
+            TabLabelMargin.SMALL_NORMAL -> LABELED_TAB_MIN_WIDTH_SMALL_NORMAL
+            TabLabelMargin.NORMAL -> LABELED_TAB_MIN_WIDTH
+            TabLabelMargin.NORMAL_LARGE -> LABELED_TAB_MIN_WIDTH_NORMAL_LARGE
+            TabLabelMargin.LARGE -> LABELED_TAB_MIN_WIDTH_LARGE
+        }
     }
 
 /** Space either side of a named tab's content: Material pads 16dp, too much for a strip of a dozen. */
@@ -154,13 +157,13 @@ private fun TabNameTooltip(name: String, content: @Composable () -> Unit) {
             Panel(
                 color = AppTheme.colors.inverseSurface,
                 shape = AppTheme.shapes.xs,
-                tonalElevation = 4.dp
+                tonalElevation = 4.dp,
             ) {
                 Text(
                     text = name,
                     color = AppTheme.colors.inverseOnSurface,
                     style = AppTheme.typography.caption,
-                    modifier = Modifier.padding(horizontal = spacing08, vertical = spacing04)
+                    modifier = Modifier.padding(horizontal = spacing08, vertical = spacing04),
                 )
             }
         },

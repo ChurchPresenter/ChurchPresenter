@@ -33,12 +33,16 @@ internal class SpecTracks(
 
     fun compileTrack(
         track: AnimTrack,
-        toValue: (List<Double>) -> JsonArray
+        toValue: (List<Double>) -> JsonArray,
     ): JsonArray {
         val keyframes = track.alignOverrides[cfg.align] ?: track.keyframes
         val inputs = keyframes.map { KeyframeInput(it.pct, toValue(it.values)) }
         return buildKeyframes(
-            inputs, builder.inFrames, builder.holdFrames, builder.outFrames, easingOf(track.easing)
+            inputs,
+            builder.inFrames,
+            builder.holdFrames,
+            builder.outFrames,
+            easingOf(track.easing),
         )
     }
 
@@ -46,7 +50,7 @@ internal class SpecTracks(
         element: ElementSpec,
         rest: SpecPoint,
         elementW: Double,
-        elementH: Double
+        elementH: Double,
     ): JsonObject {
         val track = trackFor(element, AnimProperty.POSITION_OFFSET)
             ?: return LottieBuilder.staticPropArray(rest.x, rest.y, 0.0)
@@ -63,7 +67,7 @@ internal class SpecTracks(
         value: Double,
         unit: OffsetUnit,
         elementW: Double,
-        elementH: Double
+        elementH: Double,
     ): Double = when (unit) {
         OffsetUnit.EM -> layout.em(value)
         OffsetUnit.ELEMENT_WIDTH -> value * elementW
@@ -78,7 +82,7 @@ internal class SpecTracks(
 
     fun opacityProp(
         element: ElementSpec,
-        restOpacity: Double
+        restOpacity: Double,
     ): JsonObject {
         val track = trackFor(element, AnimProperty.OPACITY)
             ?: return LottieBuilder.staticProp(restOpacity)
@@ -98,7 +102,7 @@ internal class SpecTracks(
 
     fun scaleProp(
         element: ElementSpec,
-        baseScale: Double
+        baseScale: Double,
     ): JsonObject = scalePropXY(element, baseScale, baseScale)
 
     /** Like [scaleProp] but with a per-axis base (image STRETCH sizing). */
@@ -106,7 +110,7 @@ internal class SpecTracks(
     fun scalePropXY(
         element: ElementSpec,
         baseScaleX: Double,
-        baseScaleY: Double
+        baseScaleY: Double,
     ): JsonObject {
         val track = trackFor(element, AnimProperty.SCALE)
             ?: return LottieBuilder.staticPropArray(baseScaleX, baseScaleY, 100.0)

@@ -1,6 +1,5 @@
 package org.churchpresenter.schedule
 
-import org.churchpresenter.core.models.songs.SongItem
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
@@ -9,11 +8,12 @@ import io.mockk.unmockkObject
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
-import org.churchpresenter.sharedui.filechooser.FileChooser
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.sharedui.filechooser.FileChooser
 import java.io.File
-import java.util.Calendar
 import java.nio.file.Files
+import java.util.Calendar
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -268,7 +268,7 @@ class ScheduleAutoSaveTest {
         // Older builds wrote an unencrypted bare JSON array with no notes map. Those files can still
         // be sitting on disk after an in-place upgrade, so both fallbacks have to hold.
         val legacy = listOf<ScheduleItem>(
-            ScheduleItem.SongItem(id = "legacy-1", songNumber = 1, title = "Old Format", songbook = "Hymnal")
+            ScheduleItem.SongItem(id = "legacy-1", songNumber = 1, title = "Old Format", songbook = "Hymnal"),
         )
         autoSaveFile.parentFile.mkdirs()
         autoSaveFile.writeText(Json.encodeToString(ListSerializer(ScheduleItem.serializer()), legacy))

@@ -11,7 +11,10 @@ import kotlin.test.assertTrue
 
 class KeyChordTest {
 
-    private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+        encodeDefaults = true
+    }
 
     @Test
     fun `round-trips through json`() {
@@ -82,7 +85,7 @@ class KeyChordTest {
         // KeyShortcut has no public getters, so compare against an independently built one.
         assertEquals(
             KeyShortcut(key = Key.N, ctrl = true, shift = true),
-            shortcut
+            shortcut,
         )
     }
 

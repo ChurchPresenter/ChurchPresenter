@@ -2,7 +2,6 @@ package org.churchpresenter.bibletab
 
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.cio.CIO
-import io.ktor.client.plugins.websocket.WebSockets as ClientWebSockets
 import io.ktor.client.plugins.websocket.webSocket
 import io.ktor.server.application.install
 import io.ktor.server.engine.embeddedServer
@@ -27,6 +26,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import io.ktor.client.plugins.websocket.WebSockets as ClientWebSockets
 
 /**
  * The link to the Bible Lookup Engine, driven against a REAL WebSocket server.
@@ -182,8 +182,14 @@ class BibleEngineClientLinkTest {
     private fun BibleEngineClient.connect(level: String = "balanced", speed: String = "balanced") {
         start(
             EngineStart(
-                sttUrl = "http://127.0.0.1:1", bibleRoot = "", bibleFiles = emptyList(),
-                runLocal = false, host = "127.0.0.1", port = engine.port, level = level, continuationSpeed = speed,
+                sttUrl = "http://127.0.0.1:1",
+                bibleRoot = "",
+                bibleFiles = emptyList(),
+                runLocal = false,
+                host = "127.0.0.1",
+                port = engine.port,
+                level = level,
+                continuationSpeed = speed,
             ),
         )
         awaitUntil("the engine link to come up") { connected.value && engine.sessions.isNotEmpty() }
@@ -228,7 +234,7 @@ class BibleEngineClientLinkTest {
         assertEquals(
             """{"type":"set_tuning","level":"aggressive","continuationSpeed":"fast"}""",
             nextFrame(),
-            "an engine that is never told the level would run at its own default"
+            "an engine that is never told the level would run at its own default",
         )
     }
 
@@ -250,10 +256,17 @@ class BibleEngineClientLinkTest {
         val beforeSessions = engine.sessions.toList()
         val beforeCount = engine.connectionCount.get()
 
-        c.start(EngineStart(
-            sttUrl = "http://127.0.0.1:1", bibleRoot = "", bibleFiles = emptyList(),
-            runLocal = false, host = "127.0.0.1", port = engine.port, level = "off"
-        ))
+        c.start(
+            EngineStart(
+                sttUrl = "http://127.0.0.1:1",
+                bibleRoot = "",
+                bibleFiles = emptyList(),
+                runLocal = false,
+                host = "127.0.0.1",
+                port = engine.port,
+                level = "off",
+            ),
+        )
         awaitUntil("the second link to come up") {
             engine.connectionCount.get() > beforeCount && c.connected.value
         }
@@ -285,14 +298,14 @@ class BibleEngineClientLinkTest {
         assertEquals(
             """{"type":"set_tuning","level":"aggressive","continuationSpeed":"fast"}""",
             nextFrame(),
-            "the two settings travel together; pushing one must not reset the other"
+            "the two settings travel together; pushing one must not reset the other",
         )
     }
 
     @Test
     fun `tuning changes made while disconnected are applied on the next connect`() {
         val c = client()
-        c.setLevel("aggressive")        // no session yet — must not throw
+        c.setLevel("aggressive") // no session yet — must not throw
         c.setContinuationSpeed("fast")
 
         c.connect(level = "cautious", speed = "slow")
@@ -300,7 +313,7 @@ class BibleEngineClientLinkTest {
         assertEquals(
             """{"type":"set_tuning","level":"cautious","continuationSpeed":"slow"}""",
             nextFrame(),
-            "start() carries the settings; a pre-connect push is dropped rather than replayed"
+            "start() carries the settings; a pre-connect push is dropped rather than replayed",
         )
     }
 
@@ -312,7 +325,7 @@ class BibleEngineClientLinkTest {
         c.connect()
         engine.push(
             """{"type":"scripture.detected","reference":{"bookId":43,"chapter":3,"verseStart":16},
-                "verseText":"For God so loved the world"}"""
+                "verseText":"For God so loved the world"}""",
         )
         val d = nextDetection()
         assertEquals(43, d.bookId)
@@ -385,7 +398,7 @@ class BibleEngineClientLinkTest {
         assertEquals(
             """{"type":"set_tuning","level":"balanced","continuationSpeed":"balanced"}""",
             nextFrame(),
-            "a reconnected client re-announces its tuning; an engine told nothing runs at its own default"
+            "a reconnected client re-announces its tuning; an engine told nothing runs at its own default",
         )
     }
 

@@ -165,8 +165,12 @@ class WickCoverageTest {
     @Test
     fun `actions the helper handles itself are just done`() {
         listOf(
-            HelperAction.UndoLast, HelperAction.Greet, HelperAction.Thanks, HelperAction.ShowCommands,
-            HelperAction.ShowShortcut(ShortcutAction.CLEAR_OUTPUT), HelperAction.Highlight(GuideTour(emptyList())),
+            HelperAction.UndoLast,
+            HelperAction.Greet,
+            HelperAction.Thanks,
+            HelperAction.ShowCommands,
+            HelperAction.ShowShortcut(ShortcutAction.CLEAR_OUTPUT),
+            HelperAction.Highlight(GuideTour(emptyList())),
         ).forEach {
             assertIs<ActionOutcome.Done>(executor.execute(it))
         }

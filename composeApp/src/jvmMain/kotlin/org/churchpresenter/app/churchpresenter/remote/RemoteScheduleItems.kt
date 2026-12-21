@@ -1,33 +1,36 @@
 package org.churchpresenter.app.churchpresenter.remote
 
-import java.io.File
-import org.churchpresenter.core.models.songs.SongItem
 import kotlinx.coroutines.flow.MutableSharedFlow
 import org.churchpresenter.app.churchpresenter.ScheduleActions
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.server.RemoteEventType
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.server.RemoteEventType
+import org.churchpresenter.settings.AppSettings
+import java.io.File
 
 private const val SUMMARY_PREVIEW_CHARS = 60
 
 internal fun qaActionType(action: String): RemoteEventType = when (action) {
-    "edit"    -> RemoteEventType.QA_EDIT
-    "delete"  -> RemoteEventType.QA_DELETE
+    "edit" -> RemoteEventType.QA_EDIT
+    "delete" -> RemoteEventType.QA_DELETE
     "approve" -> RemoteEventType.QA_APPROVE
-    "deny"    -> RemoteEventType.QA_DENY
-    "done"    -> RemoteEventType.QA_DONE
-    "display"       -> RemoteEventType.QA_DISPLAY
+    "deny" -> RemoteEventType.QA_DENY
+    "done" -> RemoteEventType.QA_DONE
+    "display" -> RemoteEventType.QA_DISPLAY
     "clear-display" -> RemoteEventType.QA_CLEAR_DISPLAY
-    "clear-all"     -> RemoteEventType.QA_CLEAR_ALL
-    else            -> RemoteEventType.QA_ADD
+    "clear-all" -> RemoteEventType.QA_CLEAR_ALL
+    else -> RemoteEventType.QA_ADD
 }
 
 /** Returns a (title, detail) pair describing a ScheduleItem for the remote event banner. */
 internal fun remoteEventLabel(item: ScheduleItem): Pair<String, String> = when (item) {
     is ScheduleItem.SongItem -> "${item.songNumber} - ${item.title}" to item.songbook
     is ScheduleItem.BibleVerseItem -> {
-        val ref = if (item.verseRange.isNotEmpty()) "${item.bookName} ${item.chapter}:${item.verseRange}"
-        else "${item.bookName} ${item.chapter}:${item.verseNumber}"
+        val ref = if (item.verseRange.isNotEmpty()) {
+            "${item.bookName} ${item.chapter}:${item.verseRange}"
+        } else {
+            "${item.bookName} ${item.chapter}:${item.verseNumber}"
+        }
         ref to item.verseText.take(SUMMARY_PREVIEW_CHARS)
     }
 
@@ -80,35 +83,35 @@ internal fun batchEventSummary(items: List<ScheduleItem>): Pair<String, String> 
 internal fun AppSettings.withAnnouncement(item: ScheduleItem.AnnouncementItem): AppSettings =
     copy(
         announcementsSettings = announcementsSettings.copy(
-            text                = item.text,
-            textColor           = item.textColor,
-            backgroundColor     = item.backgroundColor,
-            fontSize            = item.fontSize,
-            fontType            = item.fontType,
-            bold                = item.bold,
-            italic              = item.italic,
-            underline           = item.underline,
-            shadow              = item.shadow,
-            shadowColor         = item.shadowColor,
-            shadowSize          = item.shadowSize,
-            shadowOpacity       = item.shadowOpacity,
+            text = item.text,
+            textColor = item.textColor,
+            backgroundColor = item.backgroundColor,
+            fontSize = item.fontSize,
+            fontType = item.fontType,
+            bold = item.bold,
+            italic = item.italic,
+            underline = item.underline,
+            shadow = item.shadow,
+            shadowColor = item.shadowColor,
+            shadowSize = item.shadowSize,
+            shadowOpacity = item.shadowOpacity,
             horizontalAlignment = item.horizontalAlignment,
-            position            = item.position,
-            animationType       = item.animationType,
-            animationDuration   = item.animationDuration,
-            loopCount           = item.loopCount,
-            timerHours          = item.timerHours,
-            timerMinutes        = item.timerMinutes,
-            timerSeconds        = item.timerSeconds,
-            timerTextColor      = item.timerTextColor,
-            timerExpiredText    = item.timerExpiredText,
-            timerMode           = item.timerMode,
-            targetHour          = item.targetHour,
-            targetMinute        = item.targetMinute,
-            targetSecond        = item.targetSecond,
-            liveClockFormat     = item.liveClockFormat,
-            showForSeconds      = item.showForSeconds,
-        )
+            position = item.position,
+            animationType = item.animationType,
+            animationDuration = item.animationDuration,
+            loopCount = item.loopCount,
+            timerHours = item.timerHours,
+            timerMinutes = item.timerMinutes,
+            timerSeconds = item.timerSeconds,
+            timerTextColor = item.timerTextColor,
+            timerExpiredText = item.timerExpiredText,
+            timerMode = item.timerMode,
+            targetHour = item.targetHour,
+            targetMinute = item.targetMinute,
+            targetSecond = item.targetSecond,
+            liveClockFormat = item.liveClockFormat,
+            showForSeconds = item.showForSeconds,
+        ),
     )
 
 /**
@@ -144,19 +147,31 @@ internal suspend fun emitRemoteTabSelection(
     source: String = "remote",
 ): Boolean = when (item) {
     // The Songs tab goes live with the song itself: its first section, in one push.
-    is ScheduleItem.SongItem -> { songFlow.emit(RemoteSongSelection(item, goLive = true, source = source)); true }
-    is ScheduleItem.PictureItem -> { pictureFlow.emit(item); true }
-    is ScheduleItem.PresentationItem -> { presentationFlow.emit(item); true }
+    is ScheduleItem.SongItem -> {
+        songFlow.emit(RemoteSongSelection(item, goLive = true, source = source))
+        true
+    }
+    is ScheduleItem.PictureItem -> {
+        pictureFlow.emit(item)
+        true
+    }
+    is ScheduleItem.PresentationItem -> {
+        presentationFlow.emit(item)
+        true
+    }
     // Without this a projected video set the presenter to MEDIA mode and played nothing: the file
     // is loaded by the Media tab, which only learns of it by being handed the item.
-    is ScheduleItem.MediaItem -> { mediaFlow.emit(item); true }
+    is ScheduleItem.MediaItem -> {
+        mediaFlow.emit(item)
+        true
+    }
     else -> false
 }
 
 /**
  * Adds a remotely-requested [item] to the schedule, reporting whether anything was added.
  *
- * The same eight-way dispatch was written out four times in `main.kt` — twice for the single-add
+ * The same eight-way dispatch was written out four times in `Main.kt` — twice for the single-add
  * path and twice for the batch path — and the batch copies were missing the dictionary,
  * announcement and website branches. `RemoteItemDto.toScheduleItem` produces all three and
  * `POST /api/schedule/add-batch` answers `{"ok":true,"added":N}` counting every item it parsed, so
@@ -187,7 +202,7 @@ internal fun addScheduleItem(
      * trip back into it.
      */
     wholePlan: Boolean = false,
-    onSongAdded: (ScheduleItem.SongItem) -> Unit = {}
+    onSongAdded: (ScheduleItem.SongItem) -> Unit = {},
 ): Boolean {
     // One guard rather than three inside the branches below, which would put this function over
     // detekt's ReturnCount limit.
@@ -216,14 +231,14 @@ internal fun addScheduleItem(
             item.verseNumber,
             item.verseText,
             item.verseRange,
-            item.bookId
+            item.bookId,
         )
 
         is ScheduleItem.PresentationItem -> scheduleActions.addPresentation(
             item.filePath,
             item.fileName,
             item.slideCount,
-            item.fileType
+            item.fileType,
         )
 
         is ScheduleItem.PictureItem -> if (item.imagePath.isEmpty()) {
@@ -236,14 +251,14 @@ internal fun addScheduleItem(
             item.mediaUrl,
             item.mediaTitle,
             item.mediaType,
-            item.subtitleUrl
+            item.subtitleUrl,
         )
 
         is ScheduleItem.DictionaryItem -> scheduleActions.addDictionary(
             item.number,
             item.word,
             item.transliteration,
-            item.definition
+            item.definition,
         )
 
         is ScheduleItem.AnnouncementItem -> scheduleActions.addAnnouncement(item)

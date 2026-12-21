@@ -105,8 +105,8 @@ class MediaSettingsTabTest {
     fun `the sliders label the values they are showing`() = runComposeUiTest {
         showTab(
             AppSettings(
-                pictureSettings = PictureSettings(autoScrollInterval = 7f, transitionDuration = 650f)
-            )
+                pictureSettings = PictureSettings(autoScrollInterval = 7f, transitionDuration = 650f),
+            ),
         )
 
         onNodeWithText("7s").assertExists("the interval slider reads out whole seconds")
@@ -172,8 +172,8 @@ class MediaSettingsTabTest {
     fun `Animate Keynote can be turned back on`() = runComposeUiTest {
         val harness = showTab(
             AppSettings(
-                presentationSettings = AppSettings().presentationSettings.copy(animateKeynote = false)
-            )
+                presentationSettings = AppSettings().presentationSettings.copy(animateKeynote = false),
+            ),
         )
 
         onAllNodes(isToggleable())[1].assertIsOff().performClick()
@@ -189,7 +189,7 @@ class MediaSettingsTabTest {
             AppSettings(
                 pictureSettings = PictureSettings(isLooping = false),
                 presentationSettings = AppSettings().presentationSettings.copy(animateKeynote = true),
-            )
+            ),
         )
 
         onAllNodes(isToggleable()).assertCountEquals(2)
@@ -320,7 +320,7 @@ class MediaSettingsTabTest {
             Constants.ANIMATION_NONE to "None",
         ).forEach { (stored, shown) ->
             harness.current = harness.current.copy(
-                pictureSettings = harness.current.pictureSettings.copy(animationType = stored)
+                pictureSettings = harness.current.pictureSettings.copy(animationType = stored),
             )
             waitForIdle()
             onAllNodesWithText(shown).onFirst().assertExists("$stored must read as \"$shown\"")

@@ -3,13 +3,12 @@ package org.churchpresenter.canvas
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-
 import org.churchpresenter.core.models.scene.Scene
 
 @Composable
 fun ScenePresenter(
     modifier: Modifier = Modifier,
-    scene: Scene?
+    scene: Scene?,
 ) {
     if (scene == null) return
 
@@ -19,6 +18,6 @@ fun ScenePresenter(
         selectedSourceId = null,
         onSourceSelected = {},
         onTransformChanged = { _, _ -> },
-        isInteractive = false
+        isInteractive = false,
     )
 }

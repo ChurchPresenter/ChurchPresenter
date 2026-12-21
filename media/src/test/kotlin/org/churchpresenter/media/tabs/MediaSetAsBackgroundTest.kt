@@ -46,19 +46,19 @@ class MediaSetAsBackgroundTest {
     @Test
     fun `a clip on this computer is set where it is asked for`() =
         mediaTab(backgroundTargets = targets) { vm, reports ->
-        vm.loadMedia("/media/waves.mp4", Constants.MEDIA_TYPE_LOCAL)
-        waitForIdle()
-        onNodeWithTag(MEDIA_SET_AS_BACKGROUND_TAG).assertIsEnabled().performClick()
-        waitForIdle()
-        onNodeWithTag(setAsBackgroundTag("main", BackgroundContent.BIBLE)).performClick()
-        waitForIdle()
-        val (file, id, content) = reports.backgrounds.single()
-        assertEquals("waves.mp4", file.name)
-        assertEquals("main", id)
-        assertEquals(BackgroundContent.BIBLE, content)
-        val closed = onAllNodesWithTag(setAsBackgroundTag("main", BackgroundContent.BIBLE)).fetchSemanticsNodes()
-        assertEquals(0, closed.size, "the menu closes")
-    }
+            vm.loadMedia("/media/waves.mp4", Constants.MEDIA_TYPE_LOCAL)
+            waitForIdle()
+            onNodeWithTag(MEDIA_SET_AS_BACKGROUND_TAG).assertIsEnabled().performClick()
+            waitForIdle()
+            onNodeWithTag(setAsBackgroundTag("main", BackgroundContent.BIBLE)).performClick()
+            waitForIdle()
+            val (file, id, content) = reports.backgrounds.single()
+            assertEquals("waves.mp4", file.name)
+            assertEquals("main", id)
+            assertEquals(BackgroundContent.BIBLE, content)
+            val closed = onAllNodesWithTag(setAsBackgroundTag("main", BackgroundContent.BIBLE)).fetchSemanticsNodes()
+            assertEquals(0, closed.size, "the menu closes")
+        }
 
     @Test
     fun `the background the clip already is is marked`() = mediaTab(

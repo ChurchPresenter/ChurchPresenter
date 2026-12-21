@@ -1,8 +1,8 @@
 package org.churchpresenter.settings
 
-import org.churchpresenter.core.models.songs.MAX_SONG_TRANSLATIONS
 import kotlinx.serialization.Serializable
 import org.churchpresenter.core.models.songs.MAX_SONG_EXTRA_TRANSLATIONS
+import org.churchpresenter.core.models.songs.MAX_SONG_TRANSLATIONS
 import org.churchpresenter.core.models.text.TextBackdrop
 import org.churchpresenter.settings.utils.Constants
 
@@ -580,8 +580,11 @@ fun SongSettings.translationStyle(
 ): SongTextStyle {
     if (translation <= 0) return primaryStyle(element, lowerThird)
     val settings = translationSettings(translation - 1)
-    return if (settings.overrideStyle) settings.style(element, lowerThird)
-    else primaryStyle(element, lowerThird)
+    return if (settings.overrideStyle) {
+        settings.style(element, lowerThird)
+    } else {
+        primaryStyle(element, lowerThird)
+    }
 }
 
 /**

@@ -1,9 +1,5 @@
 package org.churchpresenter.companionsurface
 
-import org.churchpresenter.companionsatellite.CompanionButtonUpdate
-import org.churchpresenter.companionsatellite.CompanionConnectionStatus
-import org.churchpresenter.companionsatellite.CompanionSatelliteClient
-import org.churchpresenter.companionsatellite.SurfaceSpec
 import io.mockk.every
 import io.mockk.mockkConstructor
 import io.mockk.mockkObject
@@ -11,10 +7,14 @@ import io.mockk.unmockkConstructor
 import io.mockk.unmockkObject
 import io.mockk.verify
 import io.sentry.SentryLevel
-import org.churchpresenter.settings.CompanionSatelliteSettings
+import org.churchpresenter.companionsatellite.CompanionButtonUpdate
+import org.churchpresenter.companionsatellite.CompanionConnectionStatus
+import org.churchpresenter.companionsatellite.CompanionSatelliteClient
+import org.churchpresenter.companionsatellite.SurfaceSpec
 import org.churchpresenter.core.models.companion.CompanionSurfacePlacement
 import org.churchpresenter.core.models.companion.CompanionSurfaceSlot
 import org.churchpresenter.diagnostics.CrashReporter
+import org.churchpresenter.settings.CompanionSatelliteSettings
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -171,7 +171,7 @@ class CompanionSatelliteViewModelTest {
         assertEquals(
             "device-1-left_sidebar",
             vm.deviceIdFor(settings(leftId = "   "), CompanionSurfacePlacement.LEFT_SIDEBAR),
-            "an empty box in settings means 'derive it', not 'register with no id'"
+            "an empty box in settings means 'derive it', not 'register with no id'",
         )
     }
 
@@ -302,7 +302,7 @@ class CompanionSatelliteViewModelTest {
         verify(atLeast = 1) { anyConstructed<CompanionSatelliteClient>().dispose() }
         assertTrue(
             vm.buttonsFor(slot(CompanionSurfacePlacement.LEFT_SIDEBAR)).isEmpty(),
-            "a hidden placement must not keep a stale grid around"
+            "a hidden placement must not keep a stale grid around",
         )
     }
 
@@ -385,7 +385,8 @@ class CompanionSatelliteViewModelTest {
         resetButtons(vm, slot(CompanionSurfacePlacement.TAB), 4)
 
         updateButton(
-            vm, slot(CompanionSurfacePlacement.TAB),
+            vm,
+            slot(CompanionSurfacePlacement.TAB),
             CompanionButtonUpdate(
                 index = 2,
                 text = "Go Live",
@@ -412,7 +413,8 @@ class CompanionSatelliteViewModelTest {
         val size = 2
         val red = ByteArray(size * size * 3) { if (it % 3 == 0) 0xFF.toByte() else 0 }
         updateButton(
-            vm, slot(CompanionSurfacePlacement.TAB),
+            vm,
+            slot(CompanionSurfacePlacement.TAB),
             CompanionButtonUpdate(index = 0, bitmapRgb = red, bitmapSize = size),
         )
 
@@ -518,7 +520,7 @@ class CompanionSatelliteViewModelTest {
         assertEquals(
             "",
             vm.connectionStates.getValue(slot(CompanionSurfacePlacement.TAB)).errorMessage,
-            "a stale error beside a connected chip reads as still broken"
+            "a stale error beside a connected chip reads as still broken",
         )
     }
 
@@ -659,7 +661,7 @@ class CompanionSatelliteViewModelTest {
         assertEquals(
             CompanionConnectionStatus.CONNECTED,
             vm.connectionStates.getValue(slot(CompanionSurfacePlacement.TAB, "connection-2")).status,
-            "two Companion instances are configured independently"
+            "two Companion instances are configured independently",
         )
     }
 

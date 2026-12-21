@@ -75,7 +75,7 @@ internal class SpecShapes(
                 opacity = tracks.opacityProp(element, restOpacity = 100.0),
                 rotation = tracks.rotationProp(element),
                 position = LottieBuilder.animatedProp(posKFs),
-                scale = tracks.scaleProp(element, baseScale = 100.0)
+                scale = tracks.scaleProp(element, baseScale = 100.0),
             )
         } else {
             shapeTransform(element, rest, w, h)
@@ -85,7 +85,7 @@ internal class SpecShapes(
     }
 
     fun buildPolygon(
-        element: PolygonElement
+        element: PolygonElement,
     ) {
         val flow = layout.flowSign(element.placement)
         val naturalXs = element.verticesEm.map { layout.em(it.getOrElse(0) { 0.0 }) }
@@ -105,12 +105,12 @@ internal class SpecShapes(
         builder.addShapeLayer(
             element.name,
             buildJsonArray { add(makeGroup(items)) },
-            shapeTransform(element, rest, w, h)
+            shapeTransform(element, rest, w, h),
         )
     }
 
     fun buildPath(
-        element: PathElement
+        element: PathElement,
     ) {
         // The flow sign flips vertex AND tangent x-components, so a curve keeps its
         // handedness mirrored on right alignment; the fit factor stretches both so a
@@ -132,7 +132,7 @@ internal class SpecShapes(
         builder.addShapeLayer(
             element.name,
             buildJsonArray { add(makeGroup(items)) },
-            shapeTransform(element, rest, w, h)
+            shapeTransform(element, rest, w, h),
         )
     }
 
@@ -146,7 +146,7 @@ internal class SpecShapes(
         element: ElementSpec,
         rest: SpecPoint,
         w: Double,
-        h: Double
+        h: Double,
     ): JsonObject {
         val flow = layout.flowSign(element.placement)
         val pivotX = layout.em(element.placement.pivotXEm) * flow
@@ -158,7 +158,7 @@ internal class SpecShapes(
             rotation = tracks.rotationProp(element),
             position = tracks.positionProp(element, shiftedRest, w, h),
             anchor = if (hasPivot) LottieBuilder.staticPropArray(pivotX, pivotY, 0.0) else null,
-            scale = tracks.scaleProp(element, baseScale = 100.0)
+            scale = tracks.scaleProp(element, baseScale = 100.0),
         )
     }
 
@@ -189,7 +189,7 @@ internal class SpecShapes(
             offsetPx = listOf(offsetXPx * flow, layout.em(repeat.offsetYEm)),
             rotationDeg = repeat.rotationDeg,
             scalePct = repeat.scalePct,
-            endOpacity = if (repeat.fadeOut) 0.0 else 100.0
+            endOpacity = if (repeat.fadeOut) 0.0 else 100.0,
         )
     }
 
@@ -206,7 +206,8 @@ internal class SpecShapes(
         val gradient = fill.gradient ?: return makeFill(color, alpha)
         val flow = layout.flowSign(element.placement)
         return makeGradientFill(
-            color, alpha,
+            color,
+            alpha,
             listOf(layout.em(gradient.startXEm) * flow, layout.em(gradient.startYEm)),
             listOf(layout.em(gradient.endXEm) * flow, layout.em(gradient.endYEm)),
         )

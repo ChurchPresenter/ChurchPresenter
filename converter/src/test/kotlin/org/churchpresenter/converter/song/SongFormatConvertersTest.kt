@@ -49,7 +49,8 @@ class SongFormatConvertersTest {
     @Test
     fun `each delimited column lands in its own field`() {
         val file = spsFile(
-            "book", "Book",
+            "book",
+            "Book",
             "12#\$#Amazing Grace#\$#cat#\$#New Britain#\$#John Newton#\$#Traditional#\$#Amazing grace",
         )
         val song = SpsToSongConverter.parse(file).songs.single()
@@ -65,7 +66,8 @@ class SongFormatConvertersTest {
     @Test
     fun `a row with too few columns is skipped rather than aborting the import`() {
         val file = spsFile(
-            "book", "Book",
+            "book",
+            "Book",
             "1#\$#Good#\$#c#\$#t#\$#a#\$#comp#\$#Lyrics",
             "2#\$#Truncated",
             "3#\$#Also good#\$#c#\$#t#\$#a#\$#comp#\$#Lyrics",
@@ -93,7 +95,8 @@ class SongFormatConvertersTest {
     @Test
     fun `converting writes one numbered file per song into a songbook folder`() {
         val file = spsFile(
-            "book", "Hymns",
+            "book",
+            "Hymns",
             "7#\$#Seventh#\$#c#\$#t#\$#a#\$#m#\$#Lyric",
             "12#\$#Twelfth#\$#c#\$#t#\$#a#\$#m#\$#Lyric",
         )

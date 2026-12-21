@@ -9,10 +9,17 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.NumberField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.lottiegen.editor.EditorState
 import org.churchpresenter.lottiegen.spec.LayoutSpec
 import org.churchpresenter.lottiegen.spec.SlotKind
@@ -21,13 +28,6 @@ import org.churchpresenter.lottiegen.spec.VisibilityRule
 import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.components.CollapsibleSection
 import org.churchpresenter.lottiegen.ui.components.LottieTextField
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.field.NumberField
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing08
 
@@ -43,20 +43,21 @@ fun LayoutInspector(state: EditorState) {
     CollapsibleSection(Strings.editorSectionLayout, initiallyExpanded = true) {
         Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
             NumberField(
-                Strings.editorBlockHeight, layout.blockHeightEm,
+                Strings.editorBlockHeight,
+                layout.blockHeightEm,
                 onCommit = { new -> update { it.copy(blockHeightEm = new) } },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             )
             CheckboxRow(
                 label = Strings.editorCenterSingleLine,
                 checked = layout.centerSingleLine,
-                onCheckedChange = { new -> update { it.copy(centerSingleLine = new) } }
+                onCheckedChange = { new -> update { it.copy(centerSingleLine = new) } },
             )
 
             Text(
                 Strings.editorSlots,
-                style = AppTheme.typography.captionStrong,
-                color = AppTheme.colors.onSurfaceVariant
+                style = AppTheme.typography.captionSemiBold,
+                color = AppTheme.colors.onSurfaceVariant,
             )
             layout.slots.forEachIndexed { index, slot ->
                 SlotEditor(
@@ -65,8 +66,9 @@ fun LayoutInspector(state: EditorState) {
                     onMove = { delta ->
                         update {
                             val target = index + delta
-                            if (target < 0 || target >= it.slots.size) it
-                            else {
+                            if (target < 0 || target >= it.slots.size) {
+                                it
+                            } else {
                                 val slots = it.slots.toMutableList()
                                 val moved = slots.removeAt(index)
                                 slots.add(target, moved)
@@ -74,19 +76,19 @@ fun LayoutInspector(state: EditorState) {
                             }
                         }
                     },
-                    onRemove = { update { it.copy(slots = it.slots.filterIndexed { i, _ -> i != index }) } }
+                    onRemove = { update { it.copy(slots = it.slots.filterIndexed { i, _ -> i != index }) } },
                 )
             }
             StandardButton(
                 text = Strings.editorAddSlot,
                 onClick = {
-                update {
-                    val ids = it.slots.map { slot -> slot.id }.toSet()
-                    var i = 1
-                    while ("slot$i" in ids) i++
-                    it.copy(slots = it.slots + SlotSpec("slot$i", SlotKind.FIXED, widthEm = 1.0))
-                }
-            },
+                    update {
+                        val ids = it.slots.map { slot -> slot.id }.toSet()
+                        var i = 1
+                        while ("slot$i" in ids) i++
+                        it.copy(slots = it.slots + SlotSpec("slot$i", SlotKind.FIXED, widthEm = 1.0))
+                    }
+                },
                 hierarchy = ButtonHierarchy.Tertiary,
             )
         }
@@ -98,19 +100,19 @@ private fun SlotEditor(
     slot: SlotSpec,
     onChange: (SlotSpec) -> Unit,
     onMove: (Int) -> Unit,
-    onRemove: () -> Unit
+    onRemove: () -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(spacing08)
+            horizontalArrangement = Arrangement.spacedBy(spacing08),
         ) {
             LottieTextField(
                 value = slot.id,
                 onValueChange = { onChange(slot.copy(id = it)) },
                 label = Strings.editorSlotId,
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
             )
             IconButton(
                 icon = rememberVectorPainter(Icons.Default.KeyboardArrowUp),
@@ -142,25 +144,28 @@ private fun SlotEditor(
             options = SlotKind.entries,
             selected = slot.kind,
             display = { EditorLabels.slotKind(it) },
-            onSelect = { onChange(slot.copy(kind = it)) }
+            onSelect = { onChange(slot.copy(kind = it)) },
         )
         if (slot.kind == SlotKind.FIXED) {
             NumberField(
-                Strings.editorWidthEm, slot.widthEm,
+                Strings.editorWidthEm,
+                slot.widthEm,
                 onCommit = { onChange(slot.copy(widthEm = it)) },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             NumberField(
-                Strings.editorGapBefore, slot.gapBeforeEm,
+                Strings.editorGapBefore,
+                slot.gapBeforeEm,
                 onCommit = { onChange(slot.copy(gapBeforeEm = it)) },
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
             )
             NumberField(
-                Strings.editorGapAfter, slot.gapAfterEm,
+                Strings.editorGapAfter,
+                slot.gapAfterEm,
                 onCommit = { onChange(slot.copy(gapAfterEm = it)) },
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
             )
         }
         for (rule in VisibilityRule.entries.filter { it != VisibilityRule.ALWAYS }) {
@@ -170,10 +175,10 @@ private fun SlotEditor(
                 onCheckedChange = { checked ->
                     onChange(
                         slot.copy(
-                            visibleWhen = if (checked) slot.visibleWhen + rule else slot.visibleWhen - rule
-                        )
+                            visibleWhen = if (checked) slot.visibleWhen + rule else slot.visibleWhen - rule,
+                        ),
                     )
-                }
+                },
             )
         }
     }

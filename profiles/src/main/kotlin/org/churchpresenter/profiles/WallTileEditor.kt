@@ -38,11 +38,11 @@ import org.churchpresenter.strings.generated.resources.wall_overlap_sub
 import org.churchpresenter.strings.generated.resources.wall_overlap_x
 import org.churchpresenter.strings.generated.resources.wall_overlap_y
 import org.churchpresenter.strings.generated.resources.wall_percent
+import org.churchpresenter.strings.generated.resources.wall_px
 import org.churchpresenter.strings.generated.resources.wall_reset_tile
 import org.churchpresenter.strings.generated.resources.wall_rotation
 import org.churchpresenter.strings.generated.resources.wall_tile_caption
 import org.churchpresenter.strings.generated.resources.wall_tile_pick
-import org.churchpresenter.strings.generated.resources.wall_px
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
@@ -96,8 +96,11 @@ internal fun WallTileEditor(merge: OutputMerge, tiles: List<WallTileInfo>, onCha
         }
         SettingsRow(label = stringResource(Res.string.wall_delay), sub = stringResource(Res.string.wall_delay_sub)) {
             RowStepper(
-                c.delayMs, { v -> edit { it.copy(delayMs = v) } }, 0..DELAY_RANGE,
-                step = DELAY_STEP, unit = stringResource(Res.string.wall_ms),
+                c.delayMs,
+                { v -> edit { it.copy(delayMs = v) } },
+                0..DELAY_RANGE,
+                step = DELAY_STEP,
+                unit = stringResource(Res.string.wall_ms),
             )
         }
         SettingsSwitchRow(stringResource(Res.string.wall_blank), c.blank, { v -> edit { it.copy(blank = v) } })
@@ -140,14 +143,16 @@ private fun BlendShape(blend: EdgeBlend, onChange: ((EdgeBlend) -> EdgeBlend) ->
         RowStepper(
             (blend.gamma * PERCENT).roundToInt(),
             { v -> onChange { it.copy(gamma = v / PERCENT) } },
-            GAMMA_MIN..GAMMA_MAX, step = GAMMA_STEP,
+            GAMMA_MIN..GAMMA_MAX,
+            step = GAMMA_STEP,
         )
     }
     SettingsRow(label = stringResource(Res.string.wall_black_lift)) {
         RowStepper(
             (blend.blackLift * PERCENT).roundToInt(),
             { v -> onChange { it.copy(blackLift = v / PERCENT) } },
-            0..LIFT_MAX, unit = stringResource(Res.string.wall_percent),
+            0..LIFT_MAX,
+            unit = stringResource(Res.string.wall_percent),
         )
     }
 }

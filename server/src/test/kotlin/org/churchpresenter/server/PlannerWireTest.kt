@@ -27,8 +27,10 @@ class PlannerWireTest {
     @Test
     fun `every service edit reads back with its fields`() {
         val add = assertIs<PlannerEdit.AddService>(
-            edit("""{"type":"addService","date":"2026-10-04","name":"A","startTime":"10:00",
-                "kind":"special","from":"t"}"""),
+            edit(
+                """{"type":"addService","date":"2026-10-04","name":"A","startTime":"10:00",
+                "kind":"special","from":"t"}""",
+            ),
         )
         assertEquals(
             listOf("2026-10-04", "A", "10:00", "special", "t"),
@@ -42,8 +44,10 @@ class PlannerWireTest {
                 "kind":"sunday","wholeSeries":true,"expect":"e"}""",
             ),
         )
-        assertEquals(listOf("s", "2026-10-04", "B", "11:00", "sunday", "e"),
-            listOf(update.serviceId, update.date, update.name, update.startTime, update.kind, update.expect))
+        assertEquals(
+            listOf("s", "2026-10-04", "B", "11:00", "sunday", "e"),
+            listOf(update.serviceId, update.date, update.name, update.startTime, update.kind, update.expect),
+        )
         assertTrue(update.wholeSeries)
 
         val delete = assertIs<PlannerEdit.DeleteService>(
@@ -52,22 +56,33 @@ class PlannerWireTest {
         assertEquals(Triple("s", true, "e"), Triple(delete.serviceId, delete.wholeSeries, delete.expect))
 
         val copy = assertIs<PlannerEdit.CopyService>(
-            edit("""{"type":"copyService","serviceId":"s","dates":["2026-10-04"],
-                "includeRunOfShow":false,"includeCues":false,"repeat":"weekly"}"""),
+            edit(
+                """{"type":"copyService","serviceId":"s","dates":["2026-10-04"],
+                "includeRunOfShow":false,"includeCues":false,"repeat":"weekly"}""",
+            ),
         )
         assertEquals(listOf("2026-10-04"), copy.dates)
         assertEquals(listOf(false, false), listOf(copy.includeRunOfShow, copy.includeCues))
         assertEquals("weekly", copy.repeat)
 
         val template = assertIs<PlannerEdit.SaveTemplate>(
-            edit("""{"type":"saveTemplate","serviceId":"s","name":"T","includeSections":false,
-                "includeItems":false,"includeCues":false}"""),
+            edit(
+                """{"type":"saveTemplate","serviceId":"s","name":"T","includeSections":false,
+                "includeItems":false,"includeCues":false}""",
+            ),
         )
         val parts = listOf(template.includeSections, template.includeItems, template.includeCues)
         assertEquals(listOf(false, false, false), parts)
         assertEquals("T", template.name)
-        assertEquals("t", assertIs<PlannerEdit.DeleteTemplate>(edit("""{"type":"deleteTemplate",
-            "templateId":"t"}""")).templateId)
+        assertEquals(
+            "t",
+            assertIs<PlannerEdit.DeleteTemplate>(
+                edit(
+                    """{"type":"deleteTemplate",
+            "templateId":"t"}""",
+                ),
+            ).templateId,
+        )
     }
 
     @Test
@@ -110,8 +125,10 @@ class PlannerWireTest {
         val rename = assertIs<PlannerEdit.RenameSection>(edit("""{"type":"renameSection","from":"W","to":"X"}"""))
         val remove = assertIs<PlannerEdit.RemoveSection>(edit("""{"type":"removeSection","name":"X"}"""))
 
-        assertEquals(listOf("W", "#111111", "W", "#222222", "W", "X", "X"),
-            listOf(add.name, add.color, colour.name, colour.color, rename.from, rename.to, remove.name))
+        assertEquals(
+            listOf("W", "#111111", "W", "#222222", "W", "X", "X"),
+            listOf(add.name, add.color, colour.name, colour.color, rename.from, rename.to, remove.name),
+        )
     }
 
     @Test

@@ -63,7 +63,10 @@ class SongsViewModelRemoteFollowerTest {
         vm.setInstanceLinkSource(
             active = true,
             catalog = catalog(),
-            fetchLyrics = { n, s -> fetchCount.incrementAndGet(); detailFor(n, s) },
+            fetchLyrics = { n, s ->
+                fetchCount.incrementAndGet()
+                detailFor(n, s)
+            },
         )
         awaitUntil("the mirrored catalog") { vm.filteredSongItems.value.isNotEmpty() }
         return vm

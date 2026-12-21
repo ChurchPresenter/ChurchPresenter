@@ -1,18 +1,5 @@
 package org.churchpresenter.liveoutput.preview
 
-import org.churchpresenter.hosanna.composables.model.IconTone
-import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing00
-import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing04
-import org.churchpresenter.theme.spacing06
-import org.churchpresenter.theme.spacing08
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.field.Menu
-import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -21,8 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,31 +21,46 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.Menu
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
+import org.churchpresenter.hosanna.composables.model.IconTone
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_delete
 import org.churchpresenter.icons.generated.resources.ic_edit
+import org.churchpresenter.settings.ProjectionSettings
+import org.churchpresenter.settings.activeLayout
+import org.churchpresenter.settings.newPreviewLayout
+import org.churchpresenter.settings.offersProfileSets
+import org.churchpresenter.settings.updateLayout
+import org.churchpresenter.sharedui.composables.TooltipIconButton
+import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.preview_layout_default_name
+import org.churchpresenter.strings.generated.resources.preview_layout_delete
 import org.churchpresenter.strings.generated.resources.preview_layout_edit
 import org.churchpresenter.strings.generated.resources.preview_layout_fills_panel
 import org.churchpresenter.strings.generated.resources.preview_layout_list_unplaced
 import org.churchpresenter.strings.generated.resources.preview_layout_new
 import org.churchpresenter.strings.generated.resources.preview_layout_none
-import org.churchpresenter.strings.generated.resources.preview_layout_delete
 import org.churchpresenter.strings.generated.resources.preview_layout_rename
 import org.churchpresenter.strings.generated.resources.preview_section_display
 import org.churchpresenter.strings.generated.resources.preview_section_layout
 import org.churchpresenter.strings.generated.resources.preview_settings_show_labels
 import org.churchpresenter.strings.generated.resources.preview_settings_show_modes
 import org.churchpresenter.strings.generated.resources.profile_sets_show_button
-import org.churchpresenter.settings.ProjectionSettings
-import org.churchpresenter.settings.activeLayout
-import org.churchpresenter.settings.newPreviewLayout
-import org.churchpresenter.settings.offersProfileSets
-import org.churchpresenter.settings.updateLayout
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing00
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.composables.TooltipIconButton
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /** Test handles for the switches, which carry no text of their own. */
 internal const val TAG_SHOW_LABELS = "preview_show_labels"

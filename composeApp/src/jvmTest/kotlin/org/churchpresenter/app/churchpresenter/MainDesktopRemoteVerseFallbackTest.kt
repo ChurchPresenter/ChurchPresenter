@@ -48,7 +48,8 @@ class MainDesktopRemoteVerseFallbackTest {
         val verses = call(resolved(16, 17, 18))
 
         assertEquals(
-            listOf("16-18", "16-18", "16-18"), verses.map { it.verseRange },
+            listOf("16-18", "16-18", "16-18"),
+            verses.map { it.verseRange },
             "the range is what the reference line renders from, so every verse has to carry it",
         )
     }

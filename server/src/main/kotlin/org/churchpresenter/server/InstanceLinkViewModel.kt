@@ -2,8 +2,8 @@ package org.churchpresenter.server
 
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 
@@ -15,7 +15,7 @@ import kotlinx.coroutines.flow.asStateFlow
 data class InstanceLinkCommandFailure(
     val commandType: String,
     val reason: String?,
-    val soft: Boolean = false
+    val soft: Boolean = false,
 )
 
 /** Snapshot of the primary's `presentation_slide_changed` broadcast — see [InstanceLinkClient]. */
@@ -24,7 +24,7 @@ data class RemotePresentationSlide(
     val index: Int,
     val total: Int,
     val isPlaying: Boolean,
-    val isLive: Boolean
+    val isLive: Boolean,
 )
 
 /**
@@ -121,7 +121,7 @@ internal class InstanceLinkState {
     val backgroundsUpdatedSignal: StateFlow<Int> = _backgroundsUpdatedSignal.asStateFlow()
 
     // Controller-mode command failures (rejected, undeliverable, or never acked) — collected by
-    // main.kt and surfaced as a toast; what used to be a silent drop.
+    // Main.kt and surfaced as a toast; what used to be a silent drop.
     private val _commandFailures = MutableSharedFlow<InstanceLinkCommandFailure>(extraBufferCapacity = 8)
     val commandFailures: SharedFlow<InstanceLinkCommandFailure> = _commandFailures.asSharedFlow()
 
@@ -150,6 +150,6 @@ internal class InstanceLinkState {
         },
         onCommandNoAck = {
             _commandFailures.tryEmit(InstanceLinkCommandFailure(commandType = "", reason = null, soft = true))
-        }
+        },
     )
 }

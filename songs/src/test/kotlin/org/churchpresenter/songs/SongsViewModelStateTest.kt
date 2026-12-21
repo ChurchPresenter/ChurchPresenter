@@ -31,7 +31,9 @@ class SongsViewModelStateTest {
         write(
             dir,
             SongItem(
-                "3", "How Great Thou Art", "Chorus Book",
+                "3",
+                "How Great Thou Art",
+                "Chorus Book",
                 lyrics = listOf("[Verse 1]", "great line"),
                 secondaryTitle = "Wie gross bist du",
                 secondaryLyrics = listOf("[Verse 1]", "gross zeile"),

@@ -1,7 +1,6 @@
 package org.churchpresenter.calendar.ui
 
-import org.churchpresenter.hosanna.composables.model.NumberRange
-import org.churchpresenter.hosanna.composables.field.NumberField
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -11,6 +10,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.calendar.CalendarCloudSync
 import org.churchpresenter.calendar.generated.resources.Res
 import org.churchpresenter.calendar.generated.resources.calendar_auto_load
 import org.churchpresenter.calendar.generated.resources.calendar_auto_load_lead
@@ -28,7 +28,6 @@ import org.churchpresenter.calendar.generated.resources.calendar_time_12h
 import org.churchpresenter.calendar.generated.resources.calendar_time_24h
 import org.churchpresenter.calendar.generated.resources.calendar_time_format
 import org.churchpresenter.calendar.generated.resources.calendar_time_format_sub
-import org.churchpresenter.calendar.CalendarCloudSync
 import org.churchpresenter.calendar.model.AUTO_LOAD_LEAD_MAX
 import org.churchpresenter.calendar.model.AUTO_LOAD_LEAD_MIN
 import org.churchpresenter.calendar.model.CalendarPreferences
@@ -37,11 +36,12 @@ import org.churchpresenter.calendar.model.formatDuration
 import org.churchpresenter.calendar.model.parseClockText
 import org.churchpresenter.calendar.model.parseDuration
 import org.churchpresenter.calendar.model.storedTime
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.field.NumberField
 import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.NumberRange
 import org.churchpresenter.hosanna.composables.model.SwitchLayout
 import org.churchpresenter.hosanna.composables.selection.Switch
-import androidx.compose.foundation.layout.fillMaxWidth
+import org.jetbrains.compose.resources.stringResource
 
 private val PREF_FIELD = 88.dp
 
@@ -114,7 +114,9 @@ internal fun DefaultsTab(
             CardText(
                 title = stringResource(Res.string.calendar_auto_load_lead),
                 subtitle = stringResource(
-                    Res.string.calendar_auto_load_lead_sub, AUTO_LOAD_LEAD_MIN, AUTO_LOAD_LEAD_MAX,
+                    Res.string.calendar_auto_load_lead_sub,
+                    AUTO_LOAD_LEAD_MIN,
+                    AUTO_LOAD_LEAD_MAX,
                 ),
             )
             NumberField(

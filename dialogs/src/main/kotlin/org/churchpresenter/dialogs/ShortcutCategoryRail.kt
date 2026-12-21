@@ -14,15 +14,15 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.sharedui.models.ShortcutScope
 import org.churchpresenter.hosanna.composables.list.ListRow
-import androidx.compose.ui.draw.alpha
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.sharedui.models.ShortcutScope
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing08
@@ -67,7 +67,7 @@ internal fun ShortcutCategoryRail(
         modifier = Modifier
             .width(RAIL_WIDTH)
             .fillMaxHeight()
-            .background(colors.surfaceVariant.copy(alpha = 0.25f))
+            .background(colors.surfaceVariant.copy(alpha = 0.25f)),
     ) {
         Column(
             modifier = Modifier
@@ -115,7 +115,7 @@ private fun ShortcutCategoryItem(
                 Box(
                     modifier = Modifier
                         .size(6.dp)
-                        .background(colors.error, AppTheme.shapes.badge)
+                        .background(colors.error, AppTheme.shapes.badge),
                 )
             }
             Text(

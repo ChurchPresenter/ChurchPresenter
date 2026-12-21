@@ -18,7 +18,8 @@ enum class PreviewGroupShape(val columns: Int, val rows: Int) {
     THREE_BY_ONE(columns = 3, rows = 1),
     TWO_BY_TWO(columns = 2, rows = 2),
     ONE_BY_FOUR(columns = 1, rows = 4),
-    FOUR_BY_ONE(columns = 4, rows = 1);
+    FOUR_BY_ONE(columns = 4, rows = 1),
+    ;
 
     /** How many outputs the grid holds. */
     val capacity: Int get() = columns * rows
@@ -80,7 +81,7 @@ fun ProjectionSettings.addPreviewMember(id: String, key: String): ProjectionSett
                 group.id == id -> group.copy(members = group.members.filterNot { it == key } + key)
                 else -> group.copy(members = group.members.filterNot { it == key })
             }
-        }
+        },
     )
 
 /** [key] taken out of the group with [id]. */
@@ -117,9 +118,9 @@ fun ProjectionSettings.shiftPreviewMembers(kind: String, removedIndex: Int): Pro
                         parsed.second > removedIndex -> Constants.previewOutputKey(kind, parsed.second - 1)
                         else -> key
                     }
-                }
+                },
             )
-        }
+        },
     )
 
 /** The kind and index a key from `Constants.previewOutputKey` was built from, or null if it is not one. */

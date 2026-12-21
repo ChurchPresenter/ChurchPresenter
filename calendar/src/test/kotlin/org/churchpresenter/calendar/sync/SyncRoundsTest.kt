@@ -43,8 +43,13 @@ class SyncRoundsTest {
     )
 
     private fun remote(id: String, name: String, date: String = "2026-09-27") = RemoteService(
-        id = id, date = date, startTime = "10:00", name = name,
-        rows = listOf(RemoteRow.Ministry("m", "Welcome")), version = 2L, editedAt = "2026-09-20T09:00:00Z",
+        id = id,
+        date = date,
+        startTime = "10:00",
+        name = name,
+        rows = listOf(RemoteRow.Ministry("m", "Welcome")),
+        version = 2L,
+        editedAt = "2026-09-20T09:00:00Z",
     )
 
     @Test
@@ -76,8 +81,12 @@ class SyncRoundsTest {
             CalendarDocument(
                 services = listOf(
                     PlannedService(
-                        id = "s1", date = "2026-09-27", name = "Sunday", startTime = "10:00",
-                        updatedAt = "2026-09-19T00:00:00Z", version = 1L,
+                        id = "s1",
+                        date = "2026-09-27",
+                        name = "Sunday",
+                        startTime = "10:00",
+                        updatedAt = "2026-09-19T00:00:00Z",
+                        version = 1L,
                     ),
                 ),
             ),
@@ -85,8 +94,13 @@ class SyncRoundsTest {
         relay.phoneWrote(
             sealing.seal(
                 RemoteService(
-                    id = "s1", date = "2026-09-27", startTime = "", name = "",
-                    deleted = true, version = 2L, editedAt = "yesterday",
+                    id = "s1",
+                    date = "2026-09-27",
+                    startTime = "",
+                    name = "",
+                    deleted = true,
+                    version = 2L,
+                    editedAt = "yesterday",
                 ),
             ),
         )

@@ -32,7 +32,7 @@ class XmlToSpbConverterTest {
         source: String = "",
         description: String = "",
         books: List<BibleBook> = listOf(
-            BibleBook(1, "Genesis", listOf(BibleChapter(1, listOf(BibleVerse(1, "In the beginning")))))
+            BibleBook(1, "Genesis", listOf(BibleChapter(1, listOf(BibleVerse(1, "In the beginning"))))),
         ),
     ) = ParsedBible(name, description, language, books, rights = rights, source = source)
 
@@ -86,15 +86,16 @@ class XmlToSpbConverterTest {
             bible(
                 books = listOf(
                     BibleBook(
-                        1, "Genesis",
+                        1,
+                        "Genesis",
                         listOf(
                             BibleChapter(1, listOf(BibleVerse(1, "a"))),
                             BibleChapter(2, listOf(BibleVerse(1, "b"))),
                         ),
                     ),
                     BibleBook(40, "Matthew", listOf(BibleChapter(1, listOf(BibleVerse(1, "c"))))),
-                )
-            )
+                ),
+            ),
         )
         assertTrue(lines.contains("1\tGenesis\t2"))
         assertTrue(lines.contains("40\tMatthew\t1"))
@@ -118,8 +119,8 @@ class XmlToSpbConverterTest {
                 bible(
                     books = listOf(BibleBook(19, "Psalms", listOf(BibleChapter(119, listOf(BibleVerse(176, "x")))))),
                     language = "ENG",
-                )
-            )
+                ),
+            ),
         )
         assertTrue(rows.single().startsWith("B019C119V176"), "was ${rows.single()}")
     }
@@ -134,8 +135,8 @@ class XmlToSpbConverterTest {
                     books = listOf(
                         BibleBook(19, "Psalms", listOf(BibleChapter(chapter, listOf(BibleVerse(verse, text))))),
                     ),
-                )
-            )
+                ),
+            ),
         )
         return rows.single().substringBefore('\t')
     }
@@ -161,8 +162,8 @@ class XmlToSpbConverterTest {
                 bible(
                     language = "RUS",
                     books = listOf(BibleBook(19, "Psalms", listOf(BibleChapter(22, listOf(BibleVerse(1, "text")))))),
-                )
-            )
+                ),
+            ),
         )
         val columns = rows.single().split('\t')
         assertEquals("B019C023V001", columns[0], "the code is Hebrew-numbered for cross-referencing")
@@ -176,8 +177,8 @@ class XmlToSpbConverterTest {
                 bible(
                     language = "RUS",
                     books = listOf(BibleBook(1, "Бытие", listOf(BibleChapter(22, listOf(BibleVerse(1, "text")))))),
-                )
-            )
+                ),
+            ),
         )
         assertTrue(rows.single().startsWith("B001C022V001"), "Genesis 22 stays Genesis 22")
     }
@@ -216,7 +217,8 @@ class XmlToSpbConverterTest {
         xml.writeText(
             """<?xml version="1.0" encoding="UTF-8"?>
             <bible translation="Ukrainian Bible"><book number="1"><chapter number="1">
-            <verse number="1">text</verse></chapter></book></bible>""".trimIndent(),
+            <verse number="1">text</verse></chapter></book></bible>
+            """.trimIndent(),
             Charsets.UTF_8,
         )
         assertEquals(BookNames.UKRAINIAN[1], XmlToSpbConverter.parse(xml).books.single().name)
@@ -230,7 +232,8 @@ class XmlToSpbConverterTest {
             <bible translation="Russian Synodal">
             <book><chapter number="1"><verse number="1">orphan</verse></chapter></book>
             <book number="2"><chapter number="1"><verse number="1">kept</verse></chapter></book>
-            </bible>""".trimIndent(),
+            </bible>
+            """.trimIndent(),
             Charsets.UTF_8,
         )
         assertEquals(listOf(2), XmlToSpbConverter.parse(xml).books.map { it.number })
@@ -242,7 +245,8 @@ class XmlToSpbConverterTest {
         xml.writeText(
             """<?xml version="1.0" encoding="UTF-8"?>
             <bible translation="Russian Synodal"><book number="1"><chapter number="1">
-            <verse number="1">В начале</verse></chapter></book></bible>""".trimIndent(),
+            <verse number="1">В начале</verse></chapter></book></bible>
+            """.trimIndent(),
             Charsets.UTF_8,
         )
         val out = File(temp, "end2end.spb")
@@ -261,7 +265,7 @@ class XmlToSpbConverterTest {
                 books = listOf(
                     BibleBook(1, "Genesis", listOf(BibleChapter(1, listOf(BibleVerse(1, "a"))))),
                     BibleBook(2, "Exodus", listOf(BibleChapter(1, listOf(BibleVerse(1, "b"))))),
-                )
+                ),
             ),
             File(temp, "progress.spb"),
         ) { reported.add(it) }

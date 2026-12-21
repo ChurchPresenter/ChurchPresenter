@@ -7,57 +7,57 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.test.captureToImage
-import androidx.compose.ui.test.onRoot
-import androidx.compose.ui.graphics.toPixelMap
-import androidx.compose.ui.test.v2.runComposeUiTest
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Paint
-import androidx.compose.ui.graphics.Color as ComposeColor
+import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.v2.runComposeUiTest
+import androidx.compose.ui.unit.dp
+import org.churchpresenter.announcements.presenter.AnnouncementsPresenter
+import org.churchpresenter.canvas.ScenePresenter
+import org.churchpresenter.core.models.bible.SelectedVerse
 import org.churchpresenter.core.models.dictionary.StrongsEntry
-import org.churchpresenter.settings.AnnouncementsSettings
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.DictionarySettings
-import org.churchpresenter.settings.QASettings
-import org.churchpresenter.settings.BackgroundConfig
-import org.churchpresenter.settings.BackgroundSettings
-import org.churchpresenter.settings.BibleSettings
-import org.churchpresenter.core.models.text.TextBackdrop
-import org.churchpresenter.core.models.text.TextOutline
-import org.churchpresenter.settings.BibleTranslationSettings
-import org.churchpresenter.settings.SongCreditStyle
-import org.churchpresenter.settings.SongSectionLabel
-import org.churchpresenter.settings.SongSettings
-import org.churchpresenter.core.models.songs.LyricSection
-import org.churchpresenter.core.models.songs.SectionTranslation
 import org.churchpresenter.core.models.presentation.AnimationType
 import org.churchpresenter.core.models.qa.Question
 import org.churchpresenter.core.models.qa.QuestionStatus
 import org.churchpresenter.core.models.scene.Scene
 import org.churchpresenter.core.models.scene.SceneSource
-import org.churchpresenter.core.models.bible.SelectedVerse
 import org.churchpresenter.core.models.scene.SourceTransform
-import org.churchpresenter.announcements.presenter.AnnouncementsPresenter
+import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.core.models.songs.SectionTranslation
+import org.churchpresenter.core.models.text.TextBackdrop
+import org.churchpresenter.core.models.text.TextOutline
 import org.churchpresenter.dictionary.presenter.DictionaryPresenter
-import org.churchpresenter.slides.presenter.PicturePresenter
-import org.churchpresenter.slides.presenter.PresentationPresenter
-import org.churchpresenter.qa.presenter.QAPresenter
-import org.churchpresenter.canvas.ScenePresenter
 import org.churchpresenter.presenter.BiblePresenter
 import org.churchpresenter.presenter.SongPresenter
+import org.churchpresenter.qa.presenter.QAPresenter
+import org.churchpresenter.settings.AnnouncementsSettings
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.BackgroundConfig
+import org.churchpresenter.settings.BackgroundSettings
+import org.churchpresenter.settings.BibleSettings
+import org.churchpresenter.settings.BibleTranslationSettings
+import org.churchpresenter.settings.DictionarySettings
+import org.churchpresenter.settings.QASettings
+import org.churchpresenter.settings.SongCreditStyle
+import org.churchpresenter.settings.SongSectionLabel
+import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.sharedui.screenshot.SCREENSHOT_ROOT
+import org.churchpresenter.sharedui.screenshot.captureTo
+import org.churchpresenter.slides.presenter.PicturePresenter
+import org.churchpresenter.slides.presenter.PresentationPresenter
 import java.awt.Color
 import java.awt.GradientPaint
 import java.awt.image.BufferedImage
 import java.io.File
 import javax.imageio.ImageIO
 import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.SCREENSHOT_ROOT
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
-import org.churchpresenter.sharedui.screenshot.captureTo
+import androidx.compose.ui.graphics.Color as ComposeColor
 
 /**
  * What the congregation sees, full screen — every variation the two main surfaces have.
@@ -512,10 +512,12 @@ class PresenterFullScreenScreenshotTest {
 
     @Test
     fun `underlined lyrics`() =
-        shoot("song_underlined") { SongPresenter(
-            lyricSection = song(),
-            appSettings = songSettings(lyricsUnderline = true),
-        ) }
+        shoot("song_underlined") {
+            SongPresenter(
+                lyricSection = song(),
+                appSettings = songSettings(lyricsUnderline = true),
+            )
+        }
 
     @Test
     fun `aligned left`() = shoot("song_align_left") {
@@ -745,7 +747,7 @@ class PresenterFullScreenScreenshotTest {
                     gradientTopOpacity = 0.8f,
                     gradientBottomColor = "#000000",
                     gradientBottomOpacity = 0.9f,
-                )
+                ),
             ),
         )
     }
@@ -755,7 +757,7 @@ class PresenterFullScreenScreenshotTest {
         SongPresenter(
             lyricSection = song(),
             appSettings = songBackground(
-                BackgroundConfig(backgroundType = Constants.BACKGROUND_IMAGE, backgroundImage = photo().absolutePath)
+                BackgroundConfig(backgroundType = Constants.BACKGROUND_IMAGE, backgroundImage = photo().absolutePath),
             ),
         )
     }
@@ -882,10 +884,12 @@ class PresenterFullScreenScreenshotTest {
 
     @Test
     fun `a long passage`() =
-        shoot("bible_long") { BiblePresenter(
-            selectedVerses = listOf(verse(text = LONG_PASSAGE)),
-            appSettings = bibleSettings(),
-        ) }
+        shoot("bible_long") {
+            BiblePresenter(
+                selectedVerses = listOf(verse(text = LONG_PASSAGE)),
+                appSettings = bibleSettings(),
+            )
+        }
 
     @Test
     fun `two translations`() = shoot("bible_two_translations") {
@@ -1014,7 +1018,7 @@ class PresenterFullScreenScreenshotTest {
                     gradientTopOpacity = 0.9f,
                     gradientBottomColor = "#000000",
                     gradientBottomOpacity = 0.9f,
-                )
+                ),
             ),
         )
     }
@@ -1024,7 +1028,7 @@ class PresenterFullScreenScreenshotTest {
         BiblePresenter(
             selectedVerses = listOf(verse()),
             appSettings = bibleBackground(
-                BackgroundConfig(backgroundType = Constants.BACKGROUND_IMAGE, backgroundImage = photo().absolutePath)
+                BackgroundConfig(backgroundType = Constants.BACKGROUND_IMAGE, backgroundImage = photo().absolutePath),
             ),
         )
     }
@@ -1592,7 +1596,7 @@ class PresenterFullScreenScreenshotTest {
             "a wretch like me",
         )
 
-                val LINE_PLATE = TextBackdrop(
+        val LINE_PLATE = TextBackdrop(
             lineBackground = true,
             lineBackgroundColor = "#1B3A6B",
             lineBackgroundOpacity = 85,

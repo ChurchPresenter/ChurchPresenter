@@ -7,10 +7,10 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
-import org.churchpresenter.bibleedits.EditEntry
-import org.churchpresenter.bibleedits.VerseChange
 import org.churchpresenter.bibleeditor.EditorFixture
 import org.churchpresenter.bibleeditor.EditorFixture.Companion.MATTHEW
+import org.churchpresenter.bibleedits.EditEntry
+import org.churchpresenter.bibleedits.VerseChange
 import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
@@ -61,8 +61,19 @@ class EditorLoadingTest {
 
     @Test
     fun `a change to a Bible no longer on the shelf is listed by its file name`() =
-        withEditor(listOf(EditEntry(1, EditorFixture.NOW, "gone.spb", MATTHEW, 17, 2,
-            after = VerseChange(text = "x")))) { _, _ ->
+        withEditor(
+            listOf(
+                EditEntry(
+                    1,
+                    EditorFixture.NOW,
+                    "gone.spb",
+                    MATTHEW,
+                    17,
+                    2,
+                    after = VerseChange(text = "x"),
+                ),
+            ),
+        ) { _, _ ->
             click("All Bibles")
             assertTrue(isShowing("40 17:2 · gone.spb"))
         }

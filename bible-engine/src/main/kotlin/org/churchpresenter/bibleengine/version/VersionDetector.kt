@@ -229,7 +229,11 @@ class VersionDetector(
         const val CONFIDENCE_STEPS = 1000.0
 
         fun defaultExecutor(): Executor = ThreadPoolExecutor(
-            1, 1, 0L, TimeUnit.MILLISECONDS, ArrayBlockingQueue(QUEUE_CAPACITY),
+            1,
+            1,
+            0L,
+            TimeUnit.MILLISECONDS,
+            ArrayBlockingQueue(QUEUE_CAPACITY),
             { r -> Thread(r, "ble-version").apply { isDaemon = true } },
             ThreadPoolExecutor.AbortPolicy(),
         )

@@ -1,5 +1,9 @@
 package org.churchpresenter.settings
 
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.jsonObject
+import org.churchpresenter.settings.utils.Constants
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
@@ -9,10 +13,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertSame
 import kotlin.test.assertTrue
-import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.jsonObject
-import org.churchpresenter.settings.utils.Constants
 
 /**
  * Version 12: every output's own settings becoming a profile of its own.
@@ -292,7 +292,8 @@ class OutputProfileMigrationTest {
         val proj = decode(raw).projectionSettings
 
         assertEquals(
-            listOf("profile2", "profile1", "profile1"), proj.screenAssignments.map { it.activeProfileId },
+            listOf("profile2", "profile1", "profile1"),
+            proj.screenAssignments.map { it.activeProfileId },
             "a valid reference is left alone; a null one follows the first profile",
         )
         assertEquals(listOf("profile1"), proj.browserSourceOutputs.map { it.activeProfileId })

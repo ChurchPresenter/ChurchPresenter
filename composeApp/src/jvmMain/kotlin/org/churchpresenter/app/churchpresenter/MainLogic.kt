@@ -1,14 +1,14 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.sharedui.language.Language
 import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.diagnostics.Logger
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.sharedui.language.Language
 
 /**
- * The decisions `main.kt` makes at startup, held apart from the entry point that makes them.
+ * The decisions `Main.kt` makes at startup, held apart from the entry point that makes them.
  *
- * Everything here is pure: no windows, no sockets, no Compose. What is left in `main.kt` opens real
+ * Everything here is pure: no windows, no sockets, no Compose. What is left in `Main.kt` opens real
  * AWT windows and binds real ports, which a headless test cannot do — so the rules those paths obey
  * live here instead, where they can be stated and checked directly.
  *

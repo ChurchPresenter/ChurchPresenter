@@ -1,19 +1,27 @@
 package org.churchpresenter.signage.tab
 
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.strings.generated.resources.signage_tv_on
-import org.churchpresenter.strings.generated.resources.signage_tv_off
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.surface.AlertDialog
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowUpward
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -21,10 +29,22 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.signage.core.KioskPin
 import org.churchpresenter.signage.core.Orientation
 import org.churchpresenter.strings.generated.resources.Res
@@ -37,54 +57,33 @@ import org.churchpresenter.strings.generated.resources.signage_kiosk_pin_new
 import org.churchpresenter.strings.generated.resources.signage_kiosk_pin_none
 import org.churchpresenter.strings.generated.resources.signage_kiosk_pin_remove
 import org.churchpresenter.strings.generated.resources.signage_kiosk_pin_removing
+import org.churchpresenter.strings.generated.resources.signage_mounting
 import org.churchpresenter.strings.generated.resources.signage_orientation_hint
 import org.churchpresenter.strings.generated.resources.signage_orientation_landscape
 import org.churchpresenter.strings.generated.resources.signage_orientation_landscape_flipped
 import org.churchpresenter.strings.generated.resources.signage_orientation_portrait
 import org.churchpresenter.strings.generated.resources.signage_orientation_portrait_flipped
 import org.churchpresenter.strings.generated.resources.signage_power_hint
+import org.churchpresenter.strings.generated.resources.signage_power_title
 import org.churchpresenter.strings.generated.resources.signage_restart
 import org.churchpresenter.strings.generated.resources.signage_screen_name
 import org.churchpresenter.strings.generated.resources.signage_screen_settings
 import org.churchpresenter.strings.generated.resources.signage_shut_down
-import org.churchpresenter.strings.generated.resources.signage_touch_page
 import org.churchpresenter.strings.generated.resources.signage_touch_gesture
 import org.churchpresenter.strings.generated.resources.signage_touch_gesture_hint
 import org.churchpresenter.strings.generated.resources.signage_touch_none
+import org.churchpresenter.strings.generated.resources.signage_touch_page
 import org.churchpresenter.strings.generated.resources.signage_touch_target
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowUpward
-import androidx.compose.material.icons.filled.Settings
-import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import org.churchpresenter.strings.generated.resources.signage_mounting
-import org.churchpresenter.strings.generated.resources.signage_power_title
-import org.churchpresenter.theme.keyboardFocusRing
-import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.strings.generated.resources.signage_tv_off
+import org.churchpresenter.strings.generated.resources.signage_tv_on
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.keyboardFocusRing
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * A screen's own settings: its name and how it is mounted, which turns everything it shows. Under
@@ -165,7 +164,11 @@ internal fun ScreenSettingsDialog(
                 onClick = {
                     onSave(
                         ScreenSettingsEdit(
-                            newName.trim(), mounted, touch.pinChange, touch.gesture, touch.playlistId,
+                            newName.trim(),
+                            mounted,
+                            touch.pinChange,
+                            touch.gesture,
+                            touch.playlistId,
                         ),
                     )
                     onDismiss()
@@ -293,8 +296,7 @@ private fun MountTile(
         }
         Text(
             label,
-            style = AppTheme.typography.captionStrong,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.captionSemiBold,
             color = ink,
             textAlign = TextAlign.Center,
         )
@@ -367,8 +369,7 @@ private fun DeviceSection(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 stringResource(Res.string.signage_power_title),
-                style = AppTheme.typography.body,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.bodySemiBold,
             )
             Spacer(Modifier.width(6.dp))
             InfoHint(stringResource(Res.string.signage_power_hint))
@@ -402,7 +403,7 @@ private fun DeviceSection(
 
 @Composable
 private fun SectionTitle(text: String, modifier: Modifier = Modifier) {
-    Text(text, style = AppTheme.typography.reading, fontWeight = FontWeight.SemiBold, modifier = modifier)
+    Text(text, style = AppTheme.typography.readingSemiBold, modifier = modifier)
 }
 
 @Composable

@@ -1,51 +1,51 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.model.MenuEntry
-import org.churchpresenter.hosanna.composables.field.Dropdown
-import org.churchpresenter.canvas.DeckLinkManager
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.browser_source_output_label
+import org.churchpresenter.canvas.DeckLinkManager
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_warning
-import org.churchpresenter.strings.generated.resources.ndi_output_numbered
-import org.churchpresenter.strings.generated.resources.omt_output_numbered
-import org.churchpresenter.strings.generated.resources.preview_output
-import org.churchpresenter.strings.generated.resources.preview_output_mode_disabled_warning
-import org.churchpresenter.strings.generated.resources.screen_number
-import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.presenter.showsContentFor
-import org.churchpresenter.sharedui.utils.DevFlags
-import org.churchpresenter.sharedui.utils.LocalSimulateMissingOutputs
-import org.churchpresenter.sharedui.utils.simulatedOutputCount
-import org.churchpresenter.sharedui.utils.FallbackOutputSize
-import org.churchpresenter.sharedui.utils.OutputKind
-import org.churchpresenter.sharedui.utils.PreviewOutput
-import org.churchpresenter.sharedui.utils.outputSizeOf
-import org.churchpresenter.sharedui.utils.rememberScreenDevices
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.drivesNothing
 import org.churchpresenter.settings.profileFor
 import org.churchpresenter.settings.utils.Constants
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.mode
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.utils.DevFlags
+import org.churchpresenter.sharedui.utils.FallbackOutputSize
+import org.churchpresenter.sharedui.utils.LocalSimulateMissingOutputs
+import org.churchpresenter.sharedui.utils.OutputKind
+import org.churchpresenter.sharedui.utils.PreviewOutput
+import org.churchpresenter.sharedui.utils.outputSizeOf
+import org.churchpresenter.sharedui.utils.rememberScreenDevices
+import org.churchpresenter.sharedui.utils.simulatedOutputCount
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.browser_source_output_label
+import org.churchpresenter.strings.generated.resources.ndi_output_numbered
+import org.churchpresenter.strings.generated.resources.omt_output_numbered
+import org.churchpresenter.strings.generated.resources.preview_output
+import org.churchpresenter.strings.generated.resources.preview_output_mode_disabled_warning
+import org.churchpresenter.strings.generated.resources.screen_number
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /**
  * A development build: the app provides it from its `BuildConfig`, which this module cannot read.
@@ -79,7 +79,7 @@ internal fun rememberRealWindowCount(): Int {
  * operator may still want to preview or style that output's shape; [mode] of `null` means no single
  * content type applies (a Background "Default" surface, say), so nothing is ever marked off.
  *
- * Also includes any dev-fallback window(s): on a single-monitor dev machine, `main.kt` opens
+ * Also includes any dev-fallback window(s): on a single-monitor dev machine, `Main.kt` opens
  * `devWindowCount` extra windowed outputs whose assignment slots are auto-resolved to "None" only
  * because no hardware exists to assign them to -- `LivePreviewPanel` exempts those slots from the
  * "None" skip for the same reason, and this does the same, or they would be open at runtime but
@@ -100,9 +100,10 @@ fun outputsShowing(
     val outputs = mutableListOf<PreviewOutput>()
 
     // Mirrors LivePreviewPanel's own dev-fallback detection, so the picker lists exactly what
-    // main.kt actually opens on this machine, dev fallback windows included.
+    // Main.kt actually opens on this machine, dev fallback windows included.
     val simulatedCount = simulatedOutputCount(
-        realWindowCount, proj.devWindowCount,
+        realWindowCount,
+        proj.devWindowCount,
         developmentFallback = LocalDevelopmentBuild.current || DevFlags.forceDevWindow,
         simulateMissing = LocalSimulateMissingOutputs.current,
     )
@@ -112,7 +113,7 @@ fun outputsShowing(
     for (index in 0 until displayCount) {
         val assignment = proj.getAssignment(index)
         val isDevFallbackSlot = devWindowedFallback && index >= realWindowCount
-        // None, or a monitor marked "Don't use": either way main.kt opens no window for it.
+        // None, or a monitor marked "Don't use": either way Main.kt opens no window for it.
         if (!isDevFallbackSlot && proj.drivesNothing(assignment)) continue
         val profile = proj.profileFor(assignment) ?: OutputProfile()
         outputs += PreviewOutput(
@@ -128,7 +129,7 @@ fun outputsShowing(
         outputs += PreviewOutput(
             key = Constants.previewOutputKey(Constants.PREVIEW_OUTPUT_BROWSER_SOURCE, index),
             label = output.browserSourceLabelOr(
-                stringResource(Res.string.browser_source_output_label, index + 1)
+                stringResource(Res.string.browser_source_output_label, index + 1),
             ),
             size = outputSizeOf(output, OutputKind.BROWSER_SOURCE),
             showsMode = mode == null || showsContentFor(mode, profile),
@@ -219,8 +220,8 @@ fun PreviewOutputPicker(
                 onSettingsChange { s ->
                     s.copy(
                         projectionSettings = s.projectionSettings.copy(
-                            previewOutputSelections = s.projectionSettings.previewOutputSelections + (tabId to key)
-                        )
+                            previewOutputSelections = s.projectionSettings.previewOutputSelections + (tabId to key),
+                        ),
                     )
                 }
             },

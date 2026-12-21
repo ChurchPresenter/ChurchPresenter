@@ -9,5 +9,8 @@ package org.churchpresenter.sharedui.utils
  * `&&` to chain, `>&2` to write to stderr, `exit N` for an exit code.
  */
 internal fun shellCommand(script: String): List<String> =
-    if (System.getProperty("os.name").lowercase().contains("win")) listOf("cmd", "/c", script)
-    else listOf("sh", "-c", script)
+    if (System.getProperty("os.name").lowercase().contains("win")) {
+        listOf("cmd", "/c", script)
+    } else {
+        listOf("sh", "-c", script)
+    }

@@ -1,9 +1,10 @@
 package org.churchpresenter.presenter
 
-import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -26,16 +27,15 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.core.models.text.TextOutline
-import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.settings.SongSettings
-import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.foundation.layout.BoxWithConstraintsScope
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.presenter.presenterScale
+import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 
 /**
  * A song on one output once its size is known: the scale, the fitted lyric size and the scaled
@@ -121,15 +121,20 @@ internal class SongFrame(
         return Shadow(
             color = base.copy(alpha = alpha),
             offset = Offset(SONG_SHADOW_OFFSET_PX * scaleFactor * mul, SONG_SHADOW_OFFSET_PX * scaleFactor * mul),
-            blurRadius = 12f * scaleFactor * mul
+            blurRadius = 12f * scaleFactor * mul,
         )
     }
-    val titleTextStyleScaled = if (effectiveTitleShadow)
-        titleTextStyle.copy(shadow = scaleElementShadow(
-            if (isLowerThird) ss.titleLowerThirdShadowColor else ss.titleShadowColor,
-            if (isLowerThird) ss.titleLowerThirdShadowSize else ss.titleShadowSize,
-            if (isLowerThird) ss.titleLowerThirdShadowOpacity else ss.titleShadowOpacity
-        )) else titleTextStyle
+    val titleTextStyleScaled = if (effectiveTitleShadow) {
+        titleTextStyle.copy(
+            shadow = scaleElementShadow(
+                if (isLowerThird) ss.titleLowerThirdShadowColor else ss.titleShadowColor,
+                if (isLowerThird) ss.titleLowerThirdShadowSize else ss.titleShadowSize,
+                if (isLowerThird) ss.titleLowerThirdShadowOpacity else ss.titleShadowOpacity,
+            ),
+        )
+    } else {
+        titleTextStyle
+    }
     val songNumberTextStyleScaled = if (numberStyleProfile.shadow) {
         songNumberTextStyle.copy(
             shadow = scaleElementShadow(
@@ -141,12 +146,17 @@ internal class SongFrame(
     } else {
         songNumberTextStyle
     }
-    val lyricsTextStyleScaled = if (effectiveLyricsShadow)
-        lyricsTextStyle.copy(shadow = scaleElementShadow(
-            if (isLowerThird) ss.lyricsLowerThirdShadowColor else ss.lyricsShadowColor,
-            if (isLowerThird) ss.lyricsLowerThirdShadowSize else ss.lyricsShadowSize,
-            if (isLowerThird) ss.lyricsLowerThirdShadowOpacity else ss.lyricsShadowOpacity
-        )) else lyricsTextStyle
+    val lyricsTextStyleScaled = if (effectiveLyricsShadow) {
+        lyricsTextStyle.copy(
+            shadow = scaleElementShadow(
+                if (isLowerThird) ss.lyricsLowerThirdShadowColor else ss.lyricsShadowColor,
+                if (isLowerThird) ss.lyricsLowerThirdShadowSize else ss.lyricsShadowSize,
+                if (isLowerThird) ss.lyricsLowerThirdShadowOpacity else ss.lyricsShadowOpacity,
+            ),
+        )
+    } else {
+        lyricsTextStyle
+    }
     private val effectiveTitleFontSize = if (isLowerThird) ss.titleLowerThirdFontSize else ss.titleFontSize
     val scaledTitleFontSize = (effectiveTitleFontSize * scaleFactor).sp
     val settingsLyricsFontSize = if (isLowerThird) {
@@ -168,7 +178,9 @@ internal class SongFrame(
     val autoFitEnabled = if (isLowerThird) ss.lyricsLowerThirdFontSizeAutoFit else ss.lyricsFontSizeAutoFit
     val effectiveLyricsFontSize = if (autoFitEnabled) {
         (autoFitFontSize ?: settingsLyricsFontSize).coerceAtMost(settingsLyricsFontSize)
-    } else settingsLyricsFontSize
+    } else {
+        settingsLyricsFontSize
+    }
 
     val scaledLyricsFontSize = (effectiveLyricsFontSize * scaleFactor).sp
     val scaledSongNumberFontSize = (effectiveSongNumberFontSize * scaleFactor).sp
@@ -298,8 +310,8 @@ private fun BoxScope.SongLowerThirdBand(frame: SongFrame) {
                             Modifier
                         } else {
                             bgModifier
-                        }
-                    )
+                        },
+                    ),
             ) {
                 if (resolvedBg.type == Constants.BACKGROUND_IMAGE && backgroundImageBitmap != null) {
                     Image(
@@ -313,7 +325,7 @@ private fun BoxScope.SongLowerThirdBand(frame: SongFrame) {
                         // The Background tab's preview crops from the center; this is what
                         // makes the two agree.
                         alignment = Alignment.Center,
-                        modifier = Modifier.fillMaxSize().alpha(effectiveOpacity)
+                        modifier = Modifier.fillMaxSize().alpha(effectiveOpacity),
                     )
                 }
                 BandMediaLayers(resolvedBg)
@@ -325,7 +337,7 @@ private fun BoxScope.SongLowerThirdBand(frame: SongFrame) {
                     .fillMaxWidth()
                     .fillMaxHeight(lowerThirdFraction)
                     .align(Alignment.BottomCenter)
-                    .background(Color.Black.copy(alpha = bgDimPercent / 100f))
+                    .background(Color.Black.copy(alpha = bgDimPercent / 100f)),
             )
         }
         // Gradient overlay
@@ -343,10 +355,10 @@ private fun BoxScope.SongLowerThirdBand(frame: SongFrame) {
                             colorStops = arrayOf(
                                 0.0f to gradientTop,
                                 bgConfig.gradientPosition to gradientBottom,
-                                1.0f to gradientBottom
-                            )
-                        )
-                    )
+                                1.0f to gradientBottom,
+                            ),
+                        ),
+                    ),
             )
         }
     }
@@ -361,10 +373,13 @@ private fun SongFrame.SongTextArea() {
             // For a lower third, the padding moves inside the band's own box below instead of
             // applying here -- see the comment there for why.
             .then(
-                if (isLowerThird) Modifier
-                else Modifier.padding(start = leftOffSet, end = rightOffSet, top = topOffSet, bottom = bottomOffSet)
+                if (isLowerThird) {
+                    Modifier
+                } else {
+                    Modifier.padding(start = leftOffSet, end = rightOffSet, top = topOffSet, bottom = bottomOffSet)
+                },
             ),
-        contentAlignment = if (isLowerThird) Alignment.BottomCenter else contentAlignment
+        contentAlignment = if (isLowerThird) Alignment.BottomCenter else contentAlignment,
     ) {
         val innerModifier = if (isLowerThird) {
             // Capped at a quarter of the band's own height/width each, so top+bottom (or

@@ -1,12 +1,12 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.server.InstanceLinkCommandFailure
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.churchpresenter.app.churchpresenter.remote.instanceLinkPictureCacheDir
+import org.churchpresenter.server.InstanceLinkCommandFailure
 import org.churchpresenter.server.InstanceLinkLogSide
 import org.churchpresenter.server.InstanceLinkLogger
 import org.churchpresenter.server.InstanceLinkViewModel
@@ -16,7 +16,7 @@ import org.churchpresenter.server.InstanceLinkViewModel
  * other machine surfaces here instead of being lost.
  *
  * Lifted out of `main()`: an ordinary effect with no window attached, so unlike the rest of
- * main.kt it can be composed — and tested — on its own.
+ * Main.kt it can be composed — and tested — on its own.
  */
 @Composable
 internal fun InstanceLinkFailureWiring(
@@ -38,8 +38,9 @@ internal fun InstanceLinkFailureWiring(
                 instanceLinkPictureCacheDir.listFiles()?.forEach { it.delete() }
             }
             InstanceLinkLogger.log(
-                InstanceLinkLogSide.FOLLOWER, "cache_invalidated",
-                mapOf("kind" to "pictures", "trigger" to "pictures_updated")
+                InstanceLinkLogSide.FOLLOWER,
+                "cache_invalidated",
+                mapOf("kind" to "pictures", "trigger" to "pictures_updated"),
             )
         }
     }

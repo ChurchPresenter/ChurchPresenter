@@ -12,10 +12,10 @@ import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.boxAt
 import org.churchpresenter.settings.textBoxKey
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.testing.retypeNumberField
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.testing.retypeNumberField
 
 @OptIn(ExperimentalTestApi::class)
 class ProfileBoxAndTextRowsTest {

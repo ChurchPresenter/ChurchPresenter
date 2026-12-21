@@ -26,9 +26,6 @@ import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
-import org.churchpresenter.theme.StateAlpha
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.asOverline
 import org.churchpresenter.hosanna.composables.button.icon
 import org.churchpresenter.hosanna.composables.defaults.ChipDefaults
 import org.churchpresenter.hosanna.composables.foundation.ChipCircleButton
@@ -42,6 +39,9 @@ import org.churchpresenter.icons.generated.resources.Res
 import org.churchpresenter.icons.generated.resources.ic_check
 import org.churchpresenter.icons.generated.resources.ic_close
 import org.churchpresenter.icons.generated.resources.ic_drag_dots
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.StateAlpha
+import org.churchpresenter.theme.asOverline
 import org.jetbrains.compose.resources.painterResource
 
 internal fun chipPadding(size: ChipSize, leading: Boolean, end: Boolean = true): PaddingValues {

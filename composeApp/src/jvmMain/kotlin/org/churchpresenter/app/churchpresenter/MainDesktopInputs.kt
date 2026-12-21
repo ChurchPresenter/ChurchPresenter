@@ -1,38 +1,38 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.bibletab.BibleStep
-import org.churchpresenter.server.ScheduleViewEntry
-import org.churchpresenter.signage.tab.SignageController
-import org.churchpresenter.showcontrol.Action
-import org.churchpresenter.app.churchpresenter.remote.RemoteSongSelection
 import kotlinx.coroutines.flow.Flow
-import org.churchpresenter.sharedui.models.Tabs
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.server.InstanceLinkStatus
-import org.churchpresenter.server.ScheduleItemDto
-import org.churchpresenter.server.SelectBibleVerseRequest
-import org.churchpresenter.songs.SongCommand
+import org.churchpresenter.app.churchpresenter.remote.RemoteSongSelection
 import org.churchpresenter.app.churchpresenter.remote.SlideCommand
-import org.churchpresenter.server.SongCatalogResponse
-import org.churchpresenter.server.SongDetailDto
-import org.churchpresenter.server.TunnelStatus
 import org.churchpresenter.bible.Bible
+import org.churchpresenter.bibletab.BibleStep
 import org.churchpresenter.calendar.ScheduleServiceLink
 import org.churchpresenter.calendar.model.UpcomingLoad
+import org.churchpresenter.controlin.ControlHub
 import org.churchpresenter.core.models.bible.SelectedVerse
 import org.churchpresenter.core.models.scene.Scene
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.core.models.songs.SongItem
-import org.churchpresenter.controlin.ControlHub
+import org.churchpresenter.server.InstanceLinkStatus
+import org.churchpresenter.server.ScheduleItemDto
+import org.churchpresenter.server.ScheduleViewEntry
+import org.churchpresenter.server.SelectBibleVerseRequest
+import org.churchpresenter.server.SongCatalogResponse
+import org.churchpresenter.server.SongDetailDto
+import org.churchpresenter.server.TunnelStatus
 import org.churchpresenter.settings.BibleSyncMode
-import org.churchpresenter.settings.Macro
 import org.churchpresenter.settings.InstanceLinkRole
-import java.io.File
+import org.churchpresenter.settings.Macro
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.models.Tabs
+import org.churchpresenter.showcontrol.Action
+import org.churchpresenter.signage.tab.SignageController
 import org.churchpresenter.slides.PresentationSlidesLoaded
+import org.churchpresenter.songs.SongCommand
+import java.io.File
 
 /*
- * The inputs MainDesktop takes, grouped by concern. main.kt builds one of each per composition, so a
+ * The inputs MainDesktop takes, grouped by concern. Main.kt builds one of each per composition, so a
  * holder carries the same values and the same lambda instances a flat parameter list used to.
  */
 

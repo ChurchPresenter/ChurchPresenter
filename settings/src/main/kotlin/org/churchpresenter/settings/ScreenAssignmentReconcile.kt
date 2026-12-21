@@ -53,7 +53,7 @@ fun reconcileScreenAssignments(
                 targetBoundsW = display?.width ?: 0,
                 targetBoundsH = display?.height ?: 0,
                 activeProfileId = fallbackProfileId,
-            )
+            ),
         )
         changed = true
     }

@@ -2,34 +2,34 @@
 
 package org.churchpresenter.songs.screenshot
 
-import androidx.compose.ui.test.onNodeWithTag
-import org.churchpresenter.songs.SONG_NOTES_TAG
-import org.churchpresenter.songs.verseMode
-import org.churchpresenter.songs.defaultSongs
-import org.churchpresenter.songs.updateSelectedSongbook
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.rightClick
-import org.churchpresenter.settings.SongSettings
-import org.churchpresenter.songs.SongFixture
-import org.churchpresenter.songs.SongsViewModel
-import org.churchpresenter.songs.search
-import org.churchpresenter.songs.songsTab
-import org.churchpresenter.settings.utils.Constants
-import kotlin.test.Test
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.Modifier
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.Box
-import org.churchpresenter.songs.SongsLoaded
+import org.churchpresenter.settings.SongSettings
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.screenshot.bothThemes
 import org.churchpresenter.sharedui.screenshot.captureComponent
 import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.songs.SONG_NOTES_TAG
+import org.churchpresenter.songs.SongFixture
+import org.churchpresenter.songs.SongsLoaded
+import org.churchpresenter.songs.SongsViewModel
+import org.churchpresenter.songs.defaultSongs
+import org.churchpresenter.songs.search
+import org.churchpresenter.songs.songsTab
+import org.churchpresenter.songs.updateSelectedSongbook
+import org.churchpresenter.songs.verseMode
+import kotlin.test.Test
 
 class SongsTabScreenshotTest {
 
@@ -99,12 +99,23 @@ class SongsTabScreenshotTest {
             title = "Amazing Grace",
             author = "John Newton",
             lyrics = listOf(
-                "[Verse 1]", "Amazing grace how sweet the sound", "That saved a wretch like me",
-                "{Chorus}", "Praise the Lord, praise the Lord",
-                "[Verse 2]", "'Twas grace that taught my heart to fear", "And grace my fears relieved",
+                "[Verse 1]",
+                "Amazing grace how sweet the sound",
+                "That saved a wretch like me",
+                "{Chorus}",
+                "Praise the Lord, praise the Lord",
+                "[Verse 2]",
+                "'Twas grace that taught my heart to fear",
+                "And grace my fears relieved",
             ),
             sectionOrder = listOf(
-                "[Verse 1]", "{Chorus}", "[Verse 2]", "{Chorus}", "[Verse 1]", "{Chorus}", "{Chorus}",
+                "[Verse 1]",
+                "{Chorus}",
+                "[Verse 2]",
+                "{Chorus}",
+                "[Verse 1]",
+                "{Chorus}",
+                "{Chorus}",
             ),
             notes = "Capo 2 for the band. Piano intro, 4 bars. " +
                 "Last verse a cappella, then full band on the final line.",
@@ -383,6 +394,23 @@ class SongsTabScreenshotTest {
         ) { _, _ ->
             clickSong("Amazing Grace")
             onAllNodes(hasText("Languages", substring = true, ignoreCase = true))[0].performClick()
+            waitForIdle()
+            captureTo(file, rootIndex = 1)
+        }
+    }
+
+    /** A language just added from the Display order, waiting to be named. */
+    @Test
+    fun `adding a language from the display order`() = bothThemes(SECTION, "language_order_adding") { mode, file ->
+        songsTab(
+            songs = bilingual,
+            songSettings = SongSettings(languageNames = listOf("English", "Español")),
+            themeMode = mode,
+        ) { _, _ ->
+            clickSong("Amazing Grace")
+            onAllNodes(hasText("Languages", substring = true, ignoreCase = true))[0].performClick()
+            waitForIdle()
+            onNodeWithText("Add a language").performClick()
             waitForIdle()
             captureTo(file, rootIndex = 1)
         }

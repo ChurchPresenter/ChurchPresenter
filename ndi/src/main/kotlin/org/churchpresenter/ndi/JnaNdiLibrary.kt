@@ -42,7 +42,7 @@ private const val MAX_DISCOVERED_SOURCES = 1_024
  */
 // TooManyFunctions: these are the symbols `libndi` exports, and JNA binds one interface to one
 // library — splitting them by theme would not reduce the surface, only spread it over two names.
-@Suppress("FunctionNaming", "TooManyFunctions")  // C symbols' own names; renaming them unbinds them.
+@Suppress("FunctionNaming", "TooManyFunctions") // C symbols' own names; renaming them unbinds them.
 internal interface NdiLibC : Library {
     fun NDIlib_initialize(): Boolean
     fun NDIlib_destroy()
@@ -69,7 +69,7 @@ internal interface NdiLibC : Library {
 }
 
 /** `NDIlib_find_create_t`. Field order is the ABI and must not be reordered. */
-@Suppress("VariableNaming")  // Field names are matched to the C struct by JNA and are the ABI.
+@Suppress("VariableNaming") // Field names are matched to the C struct by JNA and are the ABI.
 @Structure.FieldOrder("show_local_sources", "p_groups", "p_extra_ips")
 internal open class NdiFindCreateStruct : Structure() {
     @JvmField var show_local_sources: Boolean = true
@@ -85,7 +85,7 @@ internal open class NdiFindCreateStruct : Structure() {
  * The second field is a union of `p_url_address` and `p_ip_address` in the SDK's header; both are a
  * `const char*` at the same offset, so one field reads either.
  */
-@Suppress("VariableNaming")  // Field names are matched to the C struct by JNA and are the ABI.
+@Suppress("VariableNaming") // Field names are matched to the C struct by JNA and are the ABI.
 @Structure.FieldOrder("p_ndi_name", "p_url_address")
 internal open class NdiSourceStruct : Structure {
     @JvmField var p_ndi_name: String? = null
@@ -101,9 +101,13 @@ internal open class NdiSourceStruct : Structure {
 }
 
 /** `NDIlib_recv_create_v3_t`. Field order is the ABI and must not be reordered. */
-@Suppress("VariableNaming")  // Field names are matched to the C struct by JNA and are the ABI.
+@Suppress("VariableNaming") // Field names are matched to the C struct by JNA and are the ABI.
 @Structure.FieldOrder(
-    "source_to_connect_to", "color_format", "bandwidth", "allow_video_fields", "p_ndi_recv_name",
+    "source_to_connect_to",
+    "color_format",
+    "bandwidth",
+    "allow_video_fields",
+    "p_ndi_recv_name",
 )
 internal open class NdiRecvCreateStruct : Structure() {
     /** By value, inline in this struct — not a pointer to one. JNA nests a Structure field so. */
@@ -121,7 +125,7 @@ internal open class NdiRecvCreateStruct : Structure() {
 }
 
 /** `NDIlib_send_create_t`. Field order is the ABI and must not be reordered. */
-@Suppress("VariableNaming")  // Field names are matched to the C struct by JNA and are the ABI.
+@Suppress("VariableNaming") // Field names are matched to the C struct by JNA and are the ABI.
 @Structure.FieldOrder("p_ndi_name", "p_groups", "clock_video", "clock_audio")
 internal open class NdiSendCreateStruct : Structure() {
     @JvmField var p_ndi_name: String? = null
@@ -136,7 +140,7 @@ internal open class NdiSendCreateStruct : Structure() {
 }
 
 /** `NDIlib_video_frame_v2_t`. Field order is the ABI and must not be reordered. */
-@Suppress("VariableNaming")  // Field names are matched to the C struct by JNA and are the ABI.
+@Suppress("VariableNaming") // Field names are matched to the C struct by JNA and are the ABI.
 @Structure.FieldOrder(
     "xres", "yres", "FourCC", "frame_rate_N", "frame_rate_D", "picture_aspect_ratio",
     "frame_format_type", "timecode", "p_data", "line_stride_in_bytes", "p_metadata", "timestamp",
@@ -387,7 +391,12 @@ class JnaNdiLibrary internal constructor(private val lib: NdiLibC) : NdiLibrary 
             }
         }
         return NdiVideoFrame(
-            target, native.xres, native.yres, format, native.frame_rate_N, native.frame_rate_D,
+            target,
+            native.xres,
+            native.yres,
+            format,
+            native.frame_rate_N,
+            native.frame_rate_D,
         )
     }
 

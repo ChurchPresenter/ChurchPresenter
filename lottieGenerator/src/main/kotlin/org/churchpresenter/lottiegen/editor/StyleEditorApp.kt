@@ -15,8 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -30,6 +28,9 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.lottiegen.editor.ui.EditorPreview
 import org.churchpresenter.lottiegen.editor.ui.EditorTooltip
 import org.churchpresenter.lottiegen.editor.ui.ElementInspector
@@ -39,15 +40,14 @@ import org.churchpresenter.lottiegen.editor.ui.TestConfigPanel
 import org.churchpresenter.lottiegen.editor.ui.TestMatrixView
 import org.churchpresenter.lottiegen.editor.ui.TimelinePanel
 import org.churchpresenter.lottiegen.ui.LottieGenTheme
-import org.churchpresenter.lottiegen.ui.Strings
-import java.awt.Cursor
-import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.lottiegen.ui.ProvideLottieGenPalette
+import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.paletteFrom
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
+import java.awt.Cursor
 
 /** How far the spec/timeline splitter may be dragged, in dp. */
 private const val MIN_LEFT_PANE_DP = 300f
@@ -96,7 +96,7 @@ private fun EditorContent(state: EditorState) {
                                 val deltaDp = with(density) { dragAmount.x.toDp().value }
                                 leftPaneWidth = (leftPaneWidth + deltaDp).coerceIn(MIN_LEFT_PANE_DP, MAX_LEFT_PANE_DP)
                             }
-                        }
+                        },
                 )
 
                 RightPane(state)
@@ -107,7 +107,7 @@ private fun EditorContent(state: EditorState) {
                     state.statusText,
                     style = AppTheme.typography.caption,
                     color = AppTheme.colors.error,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = spacing12, vertical = spacing04)
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = spacing12, vertical = spacing04),
                 )
             }
         }
@@ -119,11 +119,11 @@ private fun EditorToolbar(state: EditorState) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(horizontal = spacing12, vertical = spacing04),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
+        horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Text(
             text = state.projectName + if (state.dirty) " *" else "",
-            style = AppTheme.typography.title
+            style = AppTheme.typography.title,
         )
         ProjectToolbarActions(state)
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -153,7 +153,7 @@ private fun LeftPane(state: EditorState, widthDp: Float) {
             .width(widthDp.dp)
             .fillMaxHeight()
             .verticalScroll(rememberScrollState())
-            .padding(spacing12)
+            .padding(spacing12),
     ) {
         ElementListPanel(state)
         ElementInspector(state)
@@ -176,13 +176,13 @@ private fun RightPane(state: EditorState) {
                 seek = seek,
                 onPlayingChange = { isPlaying = it },
                 onSeekChange = { seek = it },
-                modifier = Modifier.weight(1f).fillMaxWidth()
+                modifier = Modifier.weight(1f).fillMaxWidth(),
             )
             TimelinePanel(
                 state = state,
                 seek = seek,
                 onSeekChange = { seek = it },
-                onPlayingChange = { isPlaying = it }
+                onPlayingChange = { isPlaying = it },
             )
         }
         Column(
@@ -190,7 +190,7 @@ private fun RightPane(state: EditorState) {
                 .fillMaxWidth()
                 .heightIn(max = 300.dp)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = spacing16)
+                .padding(horizontal = spacing16),
         ) {
             TestConfigPanel(state)
         }

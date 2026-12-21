@@ -8,7 +8,10 @@ import kotlin.test.assertTrue
 
 class SettingsAccessorRoundTripTest {
 
-    private val json = Json { encodeDefaults = true; ignoreUnknownKeys = true }
+    private val json = Json {
+        encodeDefaults = true
+        ignoreUnknownKeys = true
+    }
 
     private fun accessorsOf(value: Any): List<java.lang.reflect.Method> =
         value.javaClass.declaredMethods.filter {

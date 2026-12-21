@@ -1,6 +1,5 @@
 package org.churchpresenter.serverui
 
-import org.churchpresenter.theme.AppRadius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -14,8 +13,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,7 +26,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.theme.AppRadius
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
@@ -70,8 +69,12 @@ internal fun Pill(text: String, color: Color, dot: Boolean = false, round: Boole
         horizontalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         if (dot) Box(Modifier.size(7.dp).background(color, CircleShape))
-        Text(text, color = color, fontSize = AppTheme.typography.captionSmall.fontSize, fontWeight = FontWeight.Bold,
-            maxLines = 1)
+        Text(
+            text,
+            color = color,
+            style = AppTheme.typography.captionSmallBold,
+            maxLines = 1,
+        )
     }
 }
 
@@ -105,12 +108,11 @@ internal fun SubCardHeader(
             Row(
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08),
             ) {
-                Text(title, style = AppTheme.typography.subtitle, fontWeight = FontWeight.Bold)
+                Text(title, style = AppTheme.typography.subtitleBold)
                 if (count != null) {
                     Text(
                         count.toString(),
-                        style = AppTheme.typography.captionSmall,
-                        fontWeight = FontWeight.Bold,
+                        style = AppTheme.typography.captionSmallBold,
                         color = AppTheme.colors.onSurfaceVariant,
                     )
                 }
@@ -147,8 +149,7 @@ internal fun ListRow(
             ) {
                 Text(
                     title,
-                    style = AppTheme.typography.body,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.bodySemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false),
@@ -218,7 +219,7 @@ internal fun Banner(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing10)) {
             IconChip(icon, tint, size = 26.dp, iconSize = 15.dp)
             Column(modifier = Modifier.weight(1f)) {
-                Text(title, style = AppTheme.typography.body, fontWeight = FontWeight.Bold)
+                Text(title, style = AppTheme.typography.bodyBold)
                 body()
             }
             trailing()
@@ -234,7 +235,6 @@ internal fun FieldHeading(text: String, modifier: Modifier = Modifier) {
         text = text.uppercase(),
         fontSize = AppTheme.typography.captionSmall.fontSize,
         fontWeight = FontWeight.ExtraBold,
-        letterSpacing = 1.sp,
         color = AppTheme.colors.onSurfaceVariant,
         modifier = modifier,
     )

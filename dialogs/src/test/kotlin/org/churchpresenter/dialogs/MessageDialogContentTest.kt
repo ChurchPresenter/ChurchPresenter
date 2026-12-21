@@ -4,9 +4,13 @@ package org.churchpresenter.dialogs
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -21,10 +25,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import androidx.compose.ui.test.assertCountEquals
-import androidx.compose.ui.test.assertIsEnabled
-import androidx.compose.ui.test.assertIsNotEnabled
-import androidx.compose.ui.test.onAllNodesWithText
 
 /** The Message dialog: picking a saved message, filling its tokens, saving, and going live. */
 class MessageDialogContentTest {
@@ -74,12 +74,12 @@ class MessageDialogContentTest {
     @Test
     fun `a typed message goes live until cleared, and Go Live waits for text`() =
         dialog(templates = emptyList()) { seen ->
-        onNodeWithTag(MESSAGE_GO_LIVE_TAG).performClick()
-        assertNull(seen.live, "nothing to put up yet")
-        field(MESSAGE_TEXT_TAG).performTextInput("Car lights on")
-        onNodeWithTag(MESSAGE_GO_LIVE_TAG).performClick()
-        assertEquals(Cue.Message("Car lights on"), seen.live)
-    }
+            onNodeWithTag(MESSAGE_GO_LIVE_TAG).performClick()
+            assertNull(seen.live, "nothing to put up yet")
+            field(MESSAGE_TEXT_TAG).performTextInput("Car lights on")
+            onNodeWithTag(MESSAGE_GO_LIVE_TAG).performClick()
+            assertEquals(Cue.Message("Car lights on"), seen.live)
+        }
 
     @Test
     fun `saving adds a message, and saving a picked one updates it`() = dialog(templates = emptyList()) { seen ->

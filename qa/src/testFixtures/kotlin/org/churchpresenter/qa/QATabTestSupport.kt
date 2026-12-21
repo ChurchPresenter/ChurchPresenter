@@ -7,26 +7,26 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.performMouseInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.Dp
+import org.churchpresenter.core.models.qa.Question
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
 import org.churchpresenter.theme.ChurchPresenterTheme
 import org.churchpresenter.theme.ThemeMode
 import java.io.File
 import java.nio.file.Files
-import androidx.compose.runtime.mutableStateOf
-import org.churchpresenter.core.models.qa.Question
-import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.performMouseInput
-import androidx.compose.ui.test.performTextReplacement
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
 
 /**
  * Harness and fixtures shared by the `QATab` test classes.
@@ -114,21 +114,21 @@ fun qaTab(
                         // `colorScheme.background` (MainDesktop). Without this the capture is
                         // transparent everywhere the tab does not draw, which reads as a black page.
                         Surface(color = MaterialTheme.colorScheme.background) {
-                        Box(modifier = width?.let { Modifier.width(it) } ?: Modifier) {
-                        QATab(
-                            qaManager = qa,
-                            output = presenter,
-                            serverUrl = serverUrl,
-                            presenting = { reports.presenting += it },
-                            appSettings = current,
-                            onSettingsChange = { transform ->
-                                reports.settingsChanges++
-                                reports.settingsAfterChange = transform(current)
-                                if (applySettings) current = transform(current)
-                            },
-                            remoteDialog = remoteDialog,
-                        )
-                        }
+                            Box(modifier = width?.let { Modifier.width(it) } ?: Modifier) {
+                                QATab(
+                                    qaManager = qa,
+                                    output = presenter,
+                                    serverUrl = serverUrl,
+                                    presenting = { reports.presenting += it },
+                                    appSettings = current,
+                                    onSettingsChange = { transform ->
+                                        reports.settingsChanges++
+                                        reports.settingsAfterChange = transform(current)
+                                        if (applySettings) current = transform(current)
+                                    },
+                                    remoteDialog = remoteDialog,
+                                )
+                            }
                         }
                     }
                 }
@@ -143,8 +143,11 @@ fun qaTab(
 
 @Composable
 private fun ThemedForTest(themeMode: ThemeMode?, content: @Composable () -> Unit) {
-    if (themeMode == null) MaterialTheme(content = content)
-    else ChurchPresenterTheme(themeMode = themeMode, content = content)
+    if (themeMode == null) {
+        MaterialTheme(content = content)
+    } else {
+        ChurchPresenterTheme(themeMode = themeMode, content = content)
+    }
 }
 
 /** Opens a session and posts [texts] as a phone would, returning nothing — read them off the manager. */

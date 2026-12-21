@@ -1,5 +1,7 @@
 package org.churchpresenter.controlin
 
+import kotlinx.serialization.json.Json
+import org.churchpresenter.showcontrol.Action
 import java.net.DatagramPacket
 import java.net.DatagramSocket
 import java.net.InetAddress
@@ -8,8 +10,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import kotlinx.serialization.json.Json
-import org.churchpresenter.showcontrol.Action
 
 class ControlHubTest {
 
@@ -194,7 +194,8 @@ class ControlHubTest {
                     outputs = listOf(
                         ControlOutput("o1", OutputEvents.GO_LIVE, OutMessage(TriggerKinds.MIDI_NOTE, number = 36)),
                         ControlOutput(
-                            "o2", OutputEvents.CLEAR,
+                            "o2",
+                            OutputEvents.CLEAR,
                             OutMessage(TriggerKinds.OSC, address = "/cleared", argument = "2"),
                         ),
                     ),
@@ -217,7 +218,10 @@ class ControlHubTest {
 
     @Test
     fun `settings with a kind from a newer build load, and the trigger just never matches`() {
-        val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+        val json = Json {
+            ignoreUnknownKeys = true
+            encodeDefaults = true
+        }
         val text = """{"mappings":[{"id":"x","trigger":{"kind":"midiPitchBend","number":1,"futureField":true},""" +
             """"actions":[{"type":"clearAll"}]}],"outputs":[{"id":"o","on":"someday"}],"newThing":1}"""
 
@@ -238,7 +242,10 @@ class ControlSettingsTest {
 
     @Test
     fun `every field of a full settings round-trips through JSON`() {
-        val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+        val json = Json {
+            ignoreUnknownKeys = true
+            encodeDefaults = true
+        }
         val full = ControlSettings(
             midiInput = "Pad",
             midiOutput = "Desk",
@@ -247,7 +254,10 @@ class ControlSettingsTest {
             oscOutPort = 8000,
             mappings = listOf(
                 ControlMapping(
-                    "m1", "Walk in", Trigger(TriggerKinds.MIDI_CC, 3, 7, 64, "/a", "5"), listOf(Action.ClearAll),
+                    "m1",
+                    "Walk in",
+                    Trigger(TriggerKinds.MIDI_CC, 3, 7, 64, "/a", "5"),
+                    listOf(Action.ClearAll),
                 ),
             ),
             outputs = listOf(

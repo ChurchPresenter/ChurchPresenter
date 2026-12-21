@@ -47,7 +47,11 @@ class ScheduleAutomationActionsTest {
     fun `the file actions are the commands the tab was given`() {
         val calls = mutableListOf<String>()
         val actions = newViewModel().tabActions(
-            ScheduleFileCommands(open = { calls += "open" }, save = { calls += "save" }, saveAs = { calls += "saveAs" })
+            ScheduleFileCommands(
+                open = { calls += "open" },
+                save = { calls += "save" },
+                saveAs = { calls += "saveAs" },
+            ),
         )
         actions.openSchedule()
         actions.saveSchedule()

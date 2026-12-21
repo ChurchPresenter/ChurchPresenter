@@ -8,11 +8,11 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.sharedui.testing.renderedText
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.testing.renderedText
 
 /**
  * Turning schedule toolbar buttons off from the panel's options menu.

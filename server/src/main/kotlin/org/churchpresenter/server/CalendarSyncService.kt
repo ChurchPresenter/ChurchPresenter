@@ -15,25 +15,25 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import org.churchpresenter.calendar.CalendarFileWatcher
-import org.churchpresenter.calendar.sync.HttpRelayTransport
 import org.churchpresenter.calendar.sync.EnrollRequest
+import org.churchpresenter.calendar.sync.HttpRelayTransport
+import org.churchpresenter.calendar.sync.PairedDevice
 import org.churchpresenter.calendar.sync.RelayFailure
 import org.churchpresenter.calendar.sync.RelayTransport
 import org.churchpresenter.calendar.sync.RemoteRole
-import org.churchpresenter.calendar.sync.PairedDevice
 import org.churchpresenter.calendar.sync.SyncCoordinator
 import org.churchpresenter.calendar.sync.SyncOutcome
-import org.churchpresenter.sharedui.utils.UsageEvent
-import org.churchpresenter.sharedui.utils.UsageEventStore
-import org.churchpresenter.sharedui.utils.UsageEvents
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.settings.CalendarSyncSettings
+import org.churchpresenter.sharedui.utils.UsageEvent
+import org.churchpresenter.sharedui.utils.UsageEventStore
+import org.churchpresenter.sharedui.utils.UsageEvents
 import java.io.File
 import java.io.IOException
-import java.util.UUID
 import java.time.Instant
+import java.util.UUID
 import kotlin.coroutines.coroutineContext
 
 /** What a newly enrolled phone is handed, as the QR the desktop shows -- after an approval, or as an invite. */
@@ -115,7 +115,14 @@ class CalendarSyncService(
     private val lock = Mutex()
     private val relay =
         CalendarRelayAccess(
-            folder, songFolder, settings, saveSettings, transport, watcher::savedHere, typicalSeconds, endpoints,
+            folder,
+            songFolder,
+            settings,
+            saveSettings,
+            transport,
+            watcher::savedHere,
+            typicalSeconds,
+            endpoints,
         )
 
     /** The other computers on this calendar -- see [CalendarComputers]. */
@@ -266,7 +273,11 @@ class CalendarSyncService(
         if (current.nextRotationAt(at) != null) return false
         saveSettings(
             current.copy(
-                instanceId = "", desktopToken = "", instanceKey = "", cursor = 0L, lastSyncAt = "",
+                instanceId = "",
+                desktopToken = "",
+                instanceKey = "",
+                cursor = 0L,
+                lastSyncAt = "",
                 rotatedAt = at.toString(),
             ),
         )

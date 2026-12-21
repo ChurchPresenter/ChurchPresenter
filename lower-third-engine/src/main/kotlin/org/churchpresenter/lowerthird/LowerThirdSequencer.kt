@@ -1,7 +1,7 @@
 package org.churchpresenter.lowerthird
 
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
@@ -29,7 +29,7 @@ import java.io.IOException
  * The key cuts are invisible because the app's output is transparent at both
  * moments — the lottie's own animate-in/out is all the viewer sees.
  *
- * The actual go-live/clear happen in the UI layer: main.kt collects [onShow] and
+ * The actual go-live/clear happen in the UI layer: Main.kt collects [onShow] and
  * [onClear] next to the other CompanionServer remote-control flows. ATEM failures
  * never block the lower third itself — the sequence continues without the key.
  */
@@ -77,7 +77,7 @@ object LowerThirdSequencer {
         val pauseAtFrame: Boolean,
         val pauseFrame: Float,
         val pauseDurationMs: Long,
-        val name: String
+        val name: String,
     )
 
     val onShow = MutableSharedFlow<ShowRequest>(extraBufferCapacity = 4)
@@ -159,10 +159,13 @@ object LowerThirdSequencer {
                         pauseFrame = -1f,
                         pauseDurationMs = clip.pauseDurationMs,
                         name = name,
-                    )
+                    ),
                 )
-                if (autoEnd) delay(totalMs + atem.keyPostRollMs)
-                else delay(Long.MAX_VALUE)   // "show" mode: on air until stop()
+                if (autoEnd) {
+                    delay(totalMs + atem.keyPostRollMs)
+                } else {
+                    delay(Long.MAX_VALUE) // "show" mode: on air until stop()
+                }
             } finally {
                 // On natural completion only — when preempted or stopped, the new
                 // run / stop() already handled the DSK and display, and this job
@@ -188,7 +191,7 @@ object LowerThirdSequencer {
         CrashReporter.reportWarning(
             "LowerThirdSequencer: ATEM key on failed",
             throwable = e,
-            tags = mapOf("subsystem" to "atem")
+            tags = mapOf("subsystem" to "atem"),
         )
         activeHost = null
         activeMixEffect = -1
@@ -230,7 +233,7 @@ object LowerThirdSequencer {
             CrashReporter.reportWarning(
                 "LowerThirdSequencer: ATEM key off failed",
                 throwable = it,
-                tags = mapOf("subsystem" to "atem")
+                tags = mapOf("subsystem" to "atem"),
             )
         }
     }

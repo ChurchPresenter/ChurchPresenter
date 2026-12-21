@@ -4,10 +4,10 @@ package org.churchpresenter.serverui
 
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.hasClickAction
 import org.churchpresenter.server.CompanionServer
 import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.BeforeAll

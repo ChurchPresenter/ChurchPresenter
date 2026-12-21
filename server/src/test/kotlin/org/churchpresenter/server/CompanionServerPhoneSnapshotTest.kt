@@ -51,7 +51,9 @@ class CompanionServerPhoneSnapshotTest {
             server.updateSongs(
                 listOf(
                     SongItem(
-                        number = "42", title = "Amazing Grace", songbook = "Hymns",
+                        number = "42",
+                        title = "Amazing Grace",
+                        songbook = "Hymns",
                         lyrics = listOf("Amazing grace"),
                     ),
                 ),

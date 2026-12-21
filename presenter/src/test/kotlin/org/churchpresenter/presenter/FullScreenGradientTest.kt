@@ -3,10 +3,10 @@
 package org.churchpresenter.presenter
 
 import androidx.compose.ui.test.v2.runComposeUiTest
-import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.churchpresenter.settings.BackgroundConfig
 import org.churchpresenter.settings.BackgroundSettings
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull

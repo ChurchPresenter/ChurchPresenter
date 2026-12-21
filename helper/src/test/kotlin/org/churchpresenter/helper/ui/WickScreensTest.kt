@@ -45,7 +45,10 @@ class WickScreensTest {
     private val projector =
         HelperScreen(1, isPrimary = false, x = 1440, y = 0, width = 1920, height = 1080, isAudience = true)
     private val done = mutableListOf<HelperAction>()
-    private val executor = HelperActionExecutor { done += it; ActionOutcome.Done() }
+    private val executor = HelperActionExecutor {
+        done += it
+        ActionOutcome.Done()
+    }
 
     private fun ComposeUiTest.setup(state: HelperState, screens: List<HelperScreen>) {
         setContent {

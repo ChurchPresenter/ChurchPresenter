@@ -2,11 +2,11 @@ package org.churchpresenter.songs
 
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.songchords.ChordTransposer
 import org.churchpresenter.sharedui.utils.isHeaderLine
-import org.churchpresenter.sharedui.utils.isSlideBreak
 import org.churchpresenter.sharedui.utils.isLyricDirective
+import org.churchpresenter.sharedui.utils.isSlideBreak
 import org.churchpresenter.sharedui.utils.plainLyricLine
+import org.churchpresenter.songchords.ChordTransposer
 
 private val WHITESPACE_RUN = Regex("\\s+")
 
@@ -145,51 +145,63 @@ internal fun SongsViewModel.isNumberQuery(query: String): Boolean = query.isNotE
 
 /** [items] in the order [column] asks for; the sort itself, without the selection bookkeeping. */
 internal fun SongsViewModel.sortedBy(column: String, items: List<SongItem>): List<SongItem> = when (column) {
-    Constants.SORT_NUMBER -> if (sortAscendingState.value)
+    Constants.SORT_NUMBER -> if (sortAscendingState.value) {
         items.sortedBy { it.number.toIntOrNull() ?: Int.MAX_VALUE }
-    else
+    } else {
         items.sortedByDescending { it.number.toIntOrNull() ?: Int.MIN_VALUE }
+    }
     // Natural order, like the number: "Ch 9" before "Ch 10". Songs with no alias last either way.
     Constants.SORT_ALIAS -> items.sortedWith(
         compareBy<SongItem> { it.alias.isBlank() }.then(
-            if (sortAscendingState.value) aliasOrder else aliasOrder.reversed()
-        )
+            if (sortAscendingState.value) aliasOrder else aliasOrder.reversed(),
+        ),
     )
-    Constants.SORT_TITLE -> if (sortAscendingState.value)
+    Constants.SORT_TITLE -> if (sortAscendingState.value) {
         items.sortedBy { it.title.lowercase() }
-    else
+    } else {
         items.sortedByDescending { it.title.lowercase() }
-    Constants.SORT_SONGBOOK -> if (sortAscendingState.value)
+    }
+    Constants.SORT_SONGBOOK -> if (sortAscendingState.value) {
         items.sortedBy { it.songbook.lowercase() }
-    else
+    } else {
         items.sortedByDescending { it.songbook.lowercase() }
-    Constants.SORT_TUNE -> if (sortAscendingState.value)
+    }
+    Constants.SORT_TUNE -> if (sortAscendingState.value) {
         items.sortedBy { it.tune.lowercase() }
-    else
+    } else {
         items.sortedByDescending { it.tune.lowercase() }
+    }
     Constants.SORT_PLAY_COUNT -> {
         val sm = playCounts
         if (sm != null) {
             val counts = items.associate { it.songId to sm.getSongPlayCount(it.songId) }
-            if (sortAscendingState.value) items.sortedBy { counts[it.songId] ?: 0 }
-            else items.sortedByDescending { counts[it.songId] ?: 0 }
-        } else items
+            if (sortAscendingState.value) {
+                items.sortedBy { counts[it.songId] ?: 0 }
+            } else {
+                items.sortedByDescending { counts[it.songId] ?: 0 }
+            }
+        } else {
+            items
+        }
     }
     Constants.SORT_FAVORITES -> {
         val favIds = favoritesState.value
-        if (sortAscendingState.value)
+        if (sortAscendingState.value) {
             items.sortedBy { if (it.songId in favIds) 0 else 1 }
-        else
+        } else {
             items.sortedByDescending { if (it.songId in favIds) 0 else 1 }
+        }
     }
-    Constants.SORT_AUTHOR -> if (sortAscendingState.value)
+    Constants.SORT_AUTHOR -> if (sortAscendingState.value) {
         items.sortedBy { it.author.lowercase() }
-    else
+    } else {
         items.sortedByDescending { it.author.lowercase() }
-    Constants.SORT_COMPOSER -> if (sortAscendingState.value)
+    }
+    Constants.SORT_COMPOSER -> if (sortAscendingState.value) {
         items.sortedBy { it.composer.lowercase() }
-    else
+    } else {
         items.sortedByDescending { it.composer.lowercase() }
+    }
     else -> items
 }
 
@@ -216,5 +228,7 @@ fun SongsViewModel.updateSort(column: String) {
 fun SongsViewModel.getSortIndicator(column: String): String {
     return if (sortColumnState.value == column) {
         if (sortAscendingState.value) " ↑" else " ↓"
-    } else ""
+    } else {
+        ""
+    }
 }

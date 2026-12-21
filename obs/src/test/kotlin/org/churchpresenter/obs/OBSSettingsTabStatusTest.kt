@@ -49,7 +49,10 @@ class OBSSettingsTabStatusTest {
     @Test
     fun `a failed connection shows the reason beside Error`() {
         val manager = OBSWebSocketManager()
-        ScriptedObs { send(Frame.Text("""{"op":0}""")); incoming.receive() }.use { server ->
+        ScriptedObs {
+            send(Frame.Text("""{"op":0}"""))
+            incoming.receive()
+        }.use { server ->
             try {
                 obsTab(initial = obsEnabled(), manager = manager) { _, obs ->
                     obs.connect("127.0.0.1", server.port, "")

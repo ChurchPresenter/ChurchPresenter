@@ -3,9 +3,9 @@
 package org.churchpresenter.lottiegen.editor.ui
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -39,6 +39,8 @@ import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.choose
 import org.churchpresenter.lottiegen.ui.click
 import org.churchpresenter.lottiegen.ui.clickDescription
+import org.churchpresenter.lottiegen.ui.components.FakePickers
+import org.churchpresenter.lottiegen.ui.components.LocalLottieGenPickers
 import org.churchpresenter.lottiegen.ui.hasNode
 import org.churchpresenter.lottiegen.ui.node
 import org.churchpresenter.lottiegen.ui.pick
@@ -46,8 +48,6 @@ import org.churchpresenter.lottiegen.ui.showDark
 import org.churchpresenter.lottiegen.ui.tapBelow
 import org.churchpresenter.lottiegen.ui.type
 import org.churchpresenter.lottiegen.ui.typeLast
-import org.churchpresenter.lottiegen.ui.components.FakePickers
-import org.churchpresenter.lottiegen.ui.components.LocalLottieGenPickers
 import java.awt.image.BufferedImage
 import java.io.File
 import java.nio.file.Files
@@ -131,8 +131,12 @@ class EditorPanelsTest {
         val c = state.testConfig
         assertEquals(hexes, listOf(c.nameColor, c.infoColor, c.detailColor, c.accentColor, c.bgColor, c.borderColor))
         val alphas = listOf(
-            c.nameColorAlpha, c.infoColorAlpha, c.detailColorAlpha,
-            c.accentColorAlpha, c.bgColorAlpha, c.borderColorAlpha,
+            c.nameColorAlpha,
+            c.infoColorAlpha,
+            c.detailColorAlpha,
+            c.accentColorAlpha,
+            c.bgColorAlpha,
+            c.borderColorAlpha,
         )
         assertEquals(List(hexes.size) { 50 }, alphas)
     }
@@ -186,7 +190,12 @@ class EditorPanelsTest {
         showDark {
             Column {
                 EditorPreview(
-                    json, 16f / 9f, playing, seek, { playing = it }, { seek = it },
+                    json,
+                    16f / 9f,
+                    playing,
+                    seek,
+                    { playing = it },
+                    { seek = it },
                     Modifier.fillMaxWidth().height(500.dp),
                 )
             }
@@ -208,57 +217,57 @@ class EditorPanelsTest {
     @Test
     fun `the toolbar opens new, open, save as and export, and confirms discarding`() =
         runDesktopComposeUiTest(1400, 1200) {
-        val specs = File(temp, ".churchpresenter/churchpresenter-lottiegen/style-specs").apply { mkdirs() }
-        StyleSpecStorage.save(StyleSpec(id = "91", name = "Kept"), File(specs, "kept.json"))
-        StyleSpecStorage.save(StyleSpec(id = "92", name = "Gone"), File(specs, "gone.json"))
-        val state = FakeEditorState()
-        showDark { ProjectToolbarActions(state) }
+            val specs = File(temp, ".churchpresenter/churchpresenter-lottiegen/style-specs").apply { mkdirs() }
+            StyleSpecStorage.save(StyleSpec(id = "91", name = "Kept"), File(specs, "kept.json"))
+            StyleSpecStorage.save(StyleSpec(id = "92", name = "Gone"), File(specs, "gone.json"))
+            val state = FakeEditorState()
+            showDark { ProjectToolbarActions(state) }
 
-        click(Strings.editorNew)
-        click(Strings.editorNewBlank)
-        click(Strings.editorNew)
-        pick(Strings.byKey("editor_new_from_vine"))
-        assertEquals(listOf("new null", "new ${EditorViewModel_VINE}"), state.calls)
+            click(Strings.editorNew)
+            click(Strings.editorNewBlank)
+            click(Strings.editorNew)
+            pick(Strings.byKey("editor_new_from_vine"))
+            assertEquals(listOf("new null", "new ${EditorViewModel_VINE}"), state.calls)
 
-        state.dirty = true
-        waitForIdle()
-        click(Strings.editorNew)
-        assertTrue(hasNode(Strings.editorUnsavedTitle))
-        click(Strings.cancelBtn)
-        click(Strings.editorNew)
-        click(Strings.editorDiscard)
-        assertTrue(hasNode(Strings.editorNewTitle))
-        click(Strings.cancelBtn)
+            state.dirty = true
+            waitForIdle()
+            click(Strings.editorNew)
+            assertTrue(hasNode(Strings.editorUnsavedTitle))
+            click(Strings.cancelBtn)
+            click(Strings.editorNew)
+            click(Strings.editorDiscard)
+            assertTrue(hasNode(Strings.editorNewTitle))
+            click(Strings.cancelBtn)
 
-        click(Strings.editorOpen)
-        click(Strings.editorDiscard)
-        assertTrue(hasNode("kept") && hasNode("gone"))
-        clickDescription(Strings.editorDelete)
-        assertFalse(hasNode("gone"))
-        click("kept")
-        assertEquals("open kept.json", state.calls.last())
+            click(Strings.editorOpen)
+            click(Strings.editorDiscard)
+            assertTrue(hasNode("kept") && hasNode("gone"))
+            clickDescription(Strings.editorDelete)
+            assertFalse(hasNode("gone"))
+            click("kept")
+            assertEquals("open kept.json", state.calls.last())
 
-        click(Strings.editorSave)
-        assertTrue(hasNode(Strings.editorProjectName.uppercase()))
-        typeLast("Draft", "  ")
-        pick(Strings.editorSave)
-        assertEquals(listOf("save", "saveAs Untitled"), state.calls.takeLast(2))
-        click(Strings.editorSaveAs)
-        click(Strings.cancelBtn)
-    }
+            click(Strings.editorSave)
+            assertTrue(hasNode(Strings.editorProjectName.uppercase()))
+            typeLast("Draft", "  ")
+            pick(Strings.editorSave)
+            assertEquals(listOf("save", "saveAs Untitled"), state.calls.takeLast(2))
+            click(Strings.editorSaveAs)
+            click(Strings.cancelBtn)
+        }
 
     @Test
     fun `open says when there are no projects, and a saved project needs no name`() =
         runDesktopComposeUiTest(1400, 1200) {
-        val state = FakeEditorState(saveSucceeds = true)
-        showDark { ProjectToolbarActions(state) }
-        click(Strings.editorOpen)
-        assertTrue(hasNode(Strings.editorNoProjects))
-        click(Strings.cancelBtn)
-        click(Strings.editorSave)
-        assertEquals(listOf("save"), state.calls)
-        assertFalse(hasNode(Strings.editorProjectName.uppercase()))
-    }
+            val state = FakeEditorState(saveSucceeds = true)
+            showDark { ProjectToolbarActions(state) }
+            click(Strings.editorOpen)
+            assertTrue(hasNode(Strings.editorNoProjects))
+            click(Strings.cancelBtn)
+            click(Strings.editorSave)
+            assertEquals(listOf("save"), state.calls)
+            assertFalse(hasNode(Strings.editorProjectName.uppercase()))
+        }
 
     @Test
     fun `exporting to a chosen file reports what to commit, and a cancel stays in the dialog`() =

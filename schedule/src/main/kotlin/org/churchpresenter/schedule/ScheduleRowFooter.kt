@@ -1,52 +1,52 @@
 package org.churchpresenter.schedule
 
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.button.FlatIconButton
-import org.churchpresenter.hosanna.composables.model.IconTone
-import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
-import org.churchpresenter.hosanna.composables.field.TextField
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.getValue
-import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Bolt
-import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import androidx.compose.ui.text.style.TextOverflow
-import org.churchpresenter.showcontrol.Action
-import org.churchpresenter.strings.generated.resources.tooltip_row_actions
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.hosanna.composables.button.FlatIconButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
+import org.churchpresenter.hosanna.composables.model.IconTone
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_check
 import org.churchpresenter.icons.generated.resources.ic_close
 import org.churchpresenter.icons.generated.resources.ic_edit
-import org.churchpresenter.icons.generated.resources.ic_check
+import org.churchpresenter.sharedui.composables.tabMovesFocus
+import org.churchpresenter.showcontrol.Action
+import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.schedule_note_placeholder
 import org.churchpresenter.strings.generated.resources.tooltip_note
 import org.churchpresenter.strings.generated.resources.tooltip_note_clear
 import org.churchpresenter.strings.generated.resources.tooltip_note_done
-import org.churchpresenter.sharedui.composables.tabMovesFocus
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.strings.generated.resources.tooltip_row_actions
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing36
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /**
  * What sits under a row's title: the chip listing its cue actions, then its note -- closed as a
@@ -88,7 +88,7 @@ private fun ScheduleRowActionsChip(actions: List<Action>, rows: List<ScheduleIte
             .padding(start = spacing36, end = spacing08, bottom = spacing06)
             .background(AppTheme.colors.primaryContainer.copy(alpha = 0.35f), AppTheme.shapes.chip)
             .padding(start = spacing06, end = spacing02, top = spacing02, bottom = spacing02),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
             rememberVectorPainter(Icons.Outlined.Bolt),
@@ -102,12 +102,13 @@ private fun ScheduleRowActionsChip(actions: List<Action>, rows: List<ScheduleIte
             color = AppTheme.colors.onPrimaryContainer,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f).padding(start = spacing06)
+            modifier = Modifier.weight(1f).padding(start = spacing06),
         )
         ScheduleRowActionButton(
             painter = painterResource(IconRes.drawable.ic_edit),
             text = stringResource(Res.string.tooltip_row_actions),
-            onClick = onEdit,)
+            onClick = onEdit,
+        )
     }
 }
 
@@ -123,18 +124,19 @@ private fun ScheduleRowNoteChip(note: String, onEdit: () -> Unit) {
             .padding(start = spacing36, end = spacing08, bottom = spacing06)
             .background(AppTheme.colors.tertiaryContainer.copy(alpha = 0.35f), AppTheme.shapes.chip)
             .padding(start = spacing08, end = spacing02, top = spacing04, bottom = spacing04),
-        verticalAlignment = Alignment.Top
+        verticalAlignment = Alignment.Top,
     ) {
         Text(
             text = note,
             style = AppTheme.typography.caption,
             color = AppTheme.colors.onTertiaryContainer,
-            modifier = Modifier.weight(1f).padding(top = spacing02, bottom = spacing02)
+            modifier = Modifier.weight(1f).padding(top = spacing02, bottom = spacing02),
         )
         ScheduleRowActionButton(
             painter = painterResource(IconRes.drawable.ic_edit),
             text = stringResource(Res.string.tooltip_note),
-            onClick = onEdit,)
+            onClick = onEdit,
+        )
     }
 }
 
@@ -153,7 +155,7 @@ private fun ScheduleRowNoteEditor(
 ) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(start = spacing36, end = spacing08, bottom = spacing06),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         TextField(
             value = noteText,

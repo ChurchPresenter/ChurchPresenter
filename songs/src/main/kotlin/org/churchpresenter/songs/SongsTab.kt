@@ -1,39 +1,37 @@
 package org.churchpresenter.songs
 
-import androidx.compose.runtime.LaunchedEffect
-
-import kotlinx.coroutines.flow.Flow
-
-import androidx.compose.ui.window.WindowPlacement
-import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import org.churchpresenter.sharedui.composables.rememberFocusLostRescue
-import java.awt.Window as AwtWindow
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.sharedui.composables.initialPassCombinedClickable
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.core.models.songs.SongItem
-import org.churchpresenter.core.models.songs.LyricSection
+import androidx.compose.ui.window.WindowPlacement
+import kotlinx.coroutines.flow.Flow
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.core.models.songs.SongTuning
-import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.SongSettings
-import org.churchpresenter.songchords.SecondVoice
+import org.churchpresenter.sharedui.composables.initialPassCombinedClickable
+import org.churchpresenter.sharedui.composables.rememberFocusLostRescue
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import org.churchpresenter.sharedui.utils.VoiceColors
 import org.churchpresenter.sharedui.utils.voicedDisplayText
+import org.churchpresenter.songchords.SecondVoice
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
+import java.awt.Window as AwtWindow
 
 /** The toolbar button that adds the *selected* song, as opposed to any other "Add to Schedule". */
 internal const val SONGS_ADD_SELECTED_TAG = "songs_addSelectedToSchedule"
@@ -174,11 +172,15 @@ internal fun LyricLines(
             modifier = Modifier
                 .padding(vertical = spacing02)
                 .then(
-                    if (onLineClick != null) Modifier.initialPassCombinedClickable(
-                        onClick = { onLineClick(lineIndex) },
-                        onDoubleClick = { onLineDoubleClick?.invoke(lineIndex) }
-                    ) else Modifier
-                )
+                    if (onLineClick != null) {
+                        Modifier.initialPassCombinedClickable(
+                            onClick = { onLineClick(lineIndex) },
+                            onDoubleClick = { onLineDoubleClick?.invoke(lineIndex) },
+                        )
+                    } else {
+                        Modifier
+                    },
+                ),
         )
     }
 }

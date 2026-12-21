@@ -1,17 +1,17 @@
 package org.churchpresenter.planningcenter.ui
 
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.planning_center_error_session_expired
 import io.mockk.coEvery
 import io.mockk.mockkObject
 import io.mockk.unmockkObject
-import org.churchpresenter.planningcenter.PlanningCenterClient
+import kotlinx.coroutines.runBlocking
 import org.churchpresenter.core.models.songs.SongFileParser
 import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.planningcenter.PlanningCenterClient
 import org.churchpresenter.settings.SettingsManager
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.planning_center_error_session_expired
 import java.io.File
 import java.nio.file.Files
-import kotlinx.coroutines.runBlocking
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -73,8 +73,11 @@ class PlanningCenterImportViewModelTest {
     private fun writeSong(number: String, title: String, ccli: String) {
         SongFileParser().writeSongFile(
             SongItem(
-                number = number, title = title, songbook = "Hymnal",
-                ccliNumber = ccli, lyrics = listOf("[Verse 1]", "a line"),
+                number = number,
+                title = title,
+                songbook = "Hymnal",
+                ccliNumber = ccli,
+                lyrics = listOf("[Verse 1]", "a line"),
             ),
             File(File(songDir, "Hymnal"), "$number - $title.song").absolutePath,
         )
@@ -113,8 +116,13 @@ class PlanningCenterImportViewModelTest {
         description: String = "",
         sequence: Int = 0,
     ) = PlanningCenterClient.PlanItem(
-        id = id, title = title, description = description, itemType = itemType,
-        sequence = sequence, songTitle = songTitle, songCcliNumber = ccli,
+        id = id,
+        title = title,
+        description = description,
+        itemType = itemType,
+        sequence = sequence,
+        songTitle = songTitle,
+        songCcliNumber = ccli,
     )
 
     /** Stubs the plan-items call and loads them into [vm]. */
@@ -596,7 +604,10 @@ class PlanningCenterImportViewModelTest {
         coEvery { PlanningCenterClient.resolveAttachmentDownloadUrl(any(), any(), any()) } returns
             PlanningCenterClient.AttachmentUrlOutcome.Success("https://files.example/x")
         coEvery { PlanningCenterClient.downloadFile(any(), any(), any()) } answers {
-            val destination = secondArg<File>().apply { parentFile.mkdirs(); writeBytes(byteArrayOf(1)) }
+            val destination = secondArg<File>().apply {
+                parentFile.mkdirs()
+                writeBytes(byteArrayOf(1))
+            }
             PlanningCenterClient.FileDownloadOutcome.Success(destination)
         }
         vm.selectPlan("plan-1")

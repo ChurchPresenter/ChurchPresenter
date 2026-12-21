@@ -88,8 +88,8 @@ class SpecPort8Test {
                             logoW = if (logo) 120 else 0,
                             logoH = if (logo) 80 else 0,
                             bgEnabled = bg,
-                            borderThickness = 4f
-                        )
+                            borderThickness = 4f,
+                        ),
                     )
                 }
             }
@@ -113,8 +113,9 @@ class SpecPort8Test {
             val actualLayers = actual["layers"]!!.jsonArray.map { it.jsonObject }
 
             assertEquals(
-                expectedLayers.map { it.name() }, actualLayers.map { it.name() },
-                "layer names/order [$label]"
+                expectedLayers.map { it.name() },
+                actualLayers.map { it.name() },
+                "layer names/order [$label]",
             )
 
             // Hiding a line shrinks the compiled bar height, which shifts every layer's

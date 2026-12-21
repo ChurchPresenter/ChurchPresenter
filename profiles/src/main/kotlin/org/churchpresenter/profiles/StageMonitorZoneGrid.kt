@@ -2,84 +2,84 @@ package org.churchpresenter.profiles
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.draggable
+import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.rememberTextMeasurer
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.color
-import org.churchpresenter.sharedui.composables.NumberSettingsTextField
-import org.churchpresenter.settings.MetronomePosition
-import org.churchpresenter.settings.StageMonitorSettings
-import org.churchpresenter.settings.StageMonitorStyleZone
-import org.churchpresenter.settings.StageMonitorZone
-import org.churchpresenter.settings.toZone
-import org.churchpresenter.sharedui.utils.calculateAutoFitFontSize
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.settings.STAGE_ZONE_FULL_PERCENT
-import org.churchpresenter.strings.generated.resources.stage_monitor_zone_width
-import org.churchpresenter.strings.generated.resources.percent_suffix
-import kotlin.math.roundToInt
-import androidx.compose.foundation.layout.height
-import java.awt.Cursor
-import org.churchpresenter.settings.StageMonitorZoneSizes
-import org.churchpresenter.settings.StageMonitorLayout
-import org.churchpresenter.settings.STAGE_ZONE_MIN_WIDTH_PERCENT
-import org.churchpresenter.settings.STAGE_ZONE_MIN_HEIGHT_PERCENT
-import org.churchpresenter.strings.generated.resources.stage_monitor_zone_row_height
-import org.churchpresenter.strings.generated.resources.stage_monitor_size_selected
-import org.churchpresenter.strings.generated.resources.stage_monitor_size_even_row
-import org.churchpresenter.strings.generated.resources.stage_monitor_size_even_all
-import org.churchpresenter.strings.generated.resources.stage_monitor_size_even
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.input.pointer.PointerIcon
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.getValue
-import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.gestures.rememberDraggableState
-import androidx.compose.foundation.gestures.draggable
-import androidx.compose.foundation.gestures.Orientation
-import androidx.compose.foundation.clickable
+import androidx.compose.ui.input.pointer.pointerHoverIcon
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.foundation.layout.BoxScope
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.sunken
-import org.churchpresenter.sharedui.composables.TvScreenBox
-import org.churchpresenter.sharedui.composables.tvScreenBoxWidthFor
-import org.churchpresenter.sharedui.composables.MetronomeDot
-import org.churchpresenter.sharedui.composables.toAlignment
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.MetronomePosition
+import org.churchpresenter.settings.STAGE_ZONE_FULL_PERCENT
+import org.churchpresenter.settings.STAGE_ZONE_MIN_HEIGHT_PERCENT
+import org.churchpresenter.settings.STAGE_ZONE_MIN_WIDTH_PERCENT
+import org.churchpresenter.settings.StageMonitorLayout
+import org.churchpresenter.settings.StageMonitorSettings
+import org.churchpresenter.settings.StageMonitorStyleZone
+import org.churchpresenter.settings.StageMonitorZone
+import org.churchpresenter.settings.StageMonitorZoneSizes
+import org.churchpresenter.settings.toZone
+import org.churchpresenter.sharedui.composables.MetronomeDot
+import org.churchpresenter.sharedui.composables.NumberSettingsTextField
+import org.churchpresenter.sharedui.composables.TvScreenBox
+import org.churchpresenter.sharedui.composables.toAlignment
+import org.churchpresenter.sharedui.composables.tvScreenBoxWidthFor
+import org.churchpresenter.sharedui.utils.calculateAutoFitFontSize
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.color
+import org.churchpresenter.strings.generated.resources.percent_suffix
+import org.churchpresenter.strings.generated.resources.stage_monitor_size_even
+import org.churchpresenter.strings.generated.resources.stage_monitor_size_even_all
+import org.churchpresenter.strings.generated.resources.stage_monitor_size_even_row
+import org.churchpresenter.strings.generated.resources.stage_monitor_size_selected
+import org.churchpresenter.strings.generated.resources.stage_monitor_zone_row_height
+import org.churchpresenter.strings.generated.resources.stage_monitor_zone_width
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.theme.sunken
+import org.jetbrains.compose.resources.stringResource
+import java.awt.Cursor
+import kotlin.math.roundToInt
 
 /**
  * The stage monitor grid on the Screen Content card, and the controls that resize it.
@@ -153,7 +153,7 @@ internal fun ZoneGrid(
                                     "${sizes.rowHeights[rowIndex].roundToInt()}$percentSuffix",
                                 selected = cell.slot == selected,
                                 onClick = { onSelect(cell.slot) },
-                                modifier = Modifier.weight(width)
+                                modifier = Modifier.weight(width),
                             )
                         }
                     }
@@ -174,7 +174,7 @@ internal fun ZoneGrid(
                 bpm = 100,
                 active = true,
                 size = 24.dp,
-                modifier = Modifier.align(alignment).padding(spacing06)
+                modifier = Modifier.align(alignment).padding(spacing06),
             )
         }
     }
@@ -194,12 +194,12 @@ internal fun ZoneSizeControls(
     Row(
         modifier = Modifier.fillMaxWidth().padding(top = spacing08),
         horizontalArrangement = Arrangement.spacedBy(spacing08),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         SelectedZoneField(
             label = stringResource(Res.string.stage_monitor_size_selected),
             value = selectedLabel,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         )
         NumberSettingsTextField(
             modifier = Modifier.width(SIZE_FIELD_WIDTH.dp),
@@ -219,7 +219,7 @@ internal fun ZoneSizeControls(
     Row(
         modifier = Modifier.fillMaxWidth().padding(top = spacing04),
         horizontalArrangement = Arrangement.spacedBy(spacing08),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             text = stringResource(Res.string.stage_monitor_size_even),
@@ -269,11 +269,11 @@ private fun BoxScope.ZoneSizeDividers(
                 modifier = Modifier
                     .offset(
                         x = gridWidth * (cellRight / STAGE_ZONE_FULL_PERCENT) - SIZE_HANDLE_THICKNESS / 2,
-                        y = top + SIZE_HANDLE_INSET
+                        y = top + SIZE_HANDLE_INSET,
                     )
                     .size(SIZE_HANDLE_THICKNESS, (rowHeight - SIZE_HANDLE_INSET * 2).coerceAtLeast(0.dp))
                     // Nothing else identifies a divider: it draws no text and names no action.
-                    .testTag(zoneSizeDividerTag(cell.slot))
+                    .testTag(zoneSizeDividerTag(cell.slot)),
             )
         }
 
@@ -288,7 +288,7 @@ private fun BoxScope.ZoneSizeDividers(
                 modifier = Modifier
                     .offset(x = SIZE_HANDLE_INSET, y = top + rowHeight - SIZE_HANDLE_THICKNESS / 2)
                     .size((gridWidth - SIZE_HANDLE_INSET * 2).coerceAtLeast(0.dp), SIZE_HANDLE_THICKNESS)
-                    .testTag(zoneSizeDividerTag(layoutRow.cells.first().slot, horizontal = false))
+                    .testTag(zoneSizeDividerTag(layoutRow.cells.first().slot, horizontal = false)),
             )
         }
     }
@@ -329,7 +329,7 @@ private fun ResizeDivider(
     Box(
         modifier = modifier
             .pointerHoverIcon(
-                PointerIcon(Cursor(if (horizontal) Cursor.E_RESIZE_CURSOR else Cursor.N_RESIZE_CURSOR))
+                PointerIcon(Cursor(if (horizontal) Cursor.E_RESIZE_CURSOR else Cursor.N_RESIZE_CURSOR)),
             )
             .draggable(
                 orientation = orientation,
@@ -343,15 +343,15 @@ private fun ResizeDivider(
                     travel = 0f
                 },
             ),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Box(
             modifier = Modifier
                 .size(
                     width = if (horizontal) SIZE_GRIP_THICKNESS else SIZE_GRIP_LENGTH,
-                    height = if (horizontal) SIZE_GRIP_LENGTH else SIZE_GRIP_THICKNESS
+                    height = if (horizontal) SIZE_GRIP_LENGTH else SIZE_GRIP_THICKNESS,
                 )
-                .background(AppTheme.colors.shine.copy(alpha = SIZE_GRIP_ALPHA), AppTheme.shapes.mark)
+                .background(AppTheme.colors.shine.copy(alpha = SIZE_GRIP_ALPHA), AppTheme.shapes.mark),
         )
     }
 }
@@ -366,12 +366,11 @@ private fun SelectedZoneField(label: String, value: String, modifier: Modifier =
             // One item, caption and value together — the number fields beside it read that way too.
             .semantics(mergeDescendants = true) {}
             .padding(horizontal = spacing10),
-        verticalArrangement = Arrangement.Center
+        verticalArrangement = Arrangement.Center,
     ) {
         Text(
             text = label.uppercase(),
-            fontSize = AppTheme.typography.overline.fontSize,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.overlineSemiBold,
             color = AppTheme.colors.onSurfaceVariant.copy(alpha = FIELD_LABEL_ALPHA),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -417,20 +416,23 @@ private fun ZoneLabelCell(
             .fillMaxSize()
             .padding(spacing02)
             .background(
-                if (selected) accent.copy(alpha = SELECTED_ZONE_ALPHA)
-                else AppTheme.colors.shine.copy(alpha = ZONE_ALPHA),
-                shape
+                if (selected) {
+                    accent.copy(alpha = SELECTED_ZONE_ALPHA)
+                } else {
+                    AppTheme.colors.shine.copy(alpha = ZONE_ALPHA)
+                },
+                shape,
             )
             // Two pixels when selected: these cells sit on black whatever the theme, so a light
             // theme's primary is a dark blue there and the fill alone barely separates from grey.
             .border(
                 if (selected) 2.dp else 1.dp,
                 if (selected) accent else AppTheme.colors.shine.copy(alpha = ZONE_BORDER_ALPHA),
-                shape
+                shape,
             )
             .clickable(onClick = onClick)
             .padding(spacing04),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         val body = text.ifBlank { "\u2014" }
         BoxWithConstraints(contentAlignment = Alignment.Center) {
@@ -463,7 +465,7 @@ private fun ZoneLabelCell(
                     fontSize = fitted.sp,
                     lineHeight = (fitted * ZONE_LINE_HEIGHT).sp,
                     color = AppTheme.colors.shine.copy(alpha = if (text.isBlank()) ZONE_BORDER_ALPHA else 1f),
-                    textAlign = TextAlign.Center
+                    textAlign = TextAlign.Center,
                 )
                 Text(
                     text = size,

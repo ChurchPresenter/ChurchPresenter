@@ -1,8 +1,8 @@
 package org.churchpresenter.diagnostics
 
-import io.sentry.ITransaction
 import io.sentry.Attachment
 import io.sentry.Breadcrumb
+import io.sentry.ITransaction
 import io.sentry.Sentry
 import io.sentry.SentryEvent
 import io.sentry.SentryLevel
@@ -36,7 +36,7 @@ private const val MAX_LIVE_THREADS_CHARS = 2_000
 /**
  * Exit code for a fatal uncaught exception, once it has been logged and flushed to Sentry.
  *
- * Distinct from the clean-shutdown `0` (`main.kt`'s "already running" bail-out) so a supervisor or
+ * Distinct from the clean-shutdown `0` (`Main.kt`'s "already running" bail-out) so a supervisor or
  * a developer reading a terminal can tell "the app closed on purpose" from "the app died". `70` is
  * `EX_SOFTWARE` in the BSD sysexits convention — an internal software error, which is exactly what
  * an uncaught exception on any thread is by the time it reaches this handler.
@@ -74,7 +74,7 @@ private const val DISPLAYS_CONTEXT = "displays"
  * and whether it is a release.
  *
  * A parameter rather than a `BuildConfig` read because `BuildConfig` is generated into
- * `:composeApp` and does not exist here. `main.kt` passes the real values to [CrashReporter
+ * `:composeApp` and does not exist here. `Main.kt` passes the real values to [CrashReporter
  * .initialize]; the defaults are what an uninitialised reporter reports, which is what the
  * `try { BuildConfig… } catch { "unknown" }` around every former read already produced.
  */
@@ -293,7 +293,10 @@ object CrashReporter {
         if (disable) videoBackgroundsDisabled = true
 
         // Create lock file for this run
-        try { runningFile.parentFile?.mkdirs(); runningFile.createNewFile() } catch (_: Exception) {}
+        try {
+            runningFile.parentFile?.mkdirs()
+            runningFile.createNewFile()
+        } catch (_: Exception) {}
 
         // Delete lock file on clean exit
         addShutdownHook { try { runningFile.delete() } catch (_: Exception) {} }
@@ -396,7 +399,10 @@ object CrashReporter {
             cause?.let { put("exit.cause", it) }
         }
         reportWarning(
-            UncleanExit.TITLE, tags = tags, extras = summary, fingerprint = UncleanExit.fingerprint(kind, cause),
+            UncleanExit.TITLE,
+            tags = tags,
+            extras = summary,
+            fingerprint = UncleanExit.fingerprint(kind, cause),
         )
     }
 
@@ -590,11 +596,13 @@ object CrashReporter {
     fun breadcrumb(message: String, category: String = "app", level: SentryLevel = SentryLevel.INFO) {
         try {
             if (!Sentry.isEnabled()) return
-            Sentry.addBreadcrumb(Breadcrumb().apply {
-                this.message = message
-                this.category = category
-                this.level = level
-            })
+            Sentry.addBreadcrumb(
+                Breadcrumb().apply {
+                    this.message = message
+                    this.category = category
+                    this.level = level
+                },
+            )
         } catch (_: Exception) {}
     }
 
@@ -657,11 +665,13 @@ object CrashReporter {
                 message = Message().apply { message = "User feedback" }
             }
             val eventId = Sentry.captureEvent(event)
-            Sentry.feedback().capture(Feedback(comment).apply {
-                setAssociatedEventId(eventId)
-                if (name.isNotBlank()) this.name = name
-                if (email.isNotBlank()) contactEmail = email
-            })
+            Sentry.feedback().capture(
+                Feedback(comment).apply {
+                    setAssociatedEventId(eventId)
+                    if (name.isNotBlank()) this.name = name
+                    if (email.isNotBlank()) contactEmail = email
+                },
+            )
             Sentry.flush(FLUSH_TIMEOUT_MS)
         } catch (_: Exception) {}
     }
@@ -755,7 +765,7 @@ object CrashReporter {
     private fun initSentry() {
         try {
             val dsn = readDsn()
-            if (dsn.isBlank()) return   // no DSN → stay disabled, nothing sent
+            if (dsn.isBlank()) return // no DSN → stay disabled, nothing sent
             Sentry.init { options -> configureOptions(options, dsn) }
             staticTags().forEach { (key, value) -> setTag(key, value) }
         } catch (_: Exception) {

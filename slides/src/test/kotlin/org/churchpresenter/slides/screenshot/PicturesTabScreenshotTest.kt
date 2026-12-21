@@ -9,17 +9,20 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.sharedui.utils.withPictureScaleEverywhere
 import org.churchpresenter.settings.OutputScaleMode
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.screenshot.RENDER_TIMEOUT_MS
+import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureTo
+import org.churchpresenter.sharedui.utils.withPictureScaleEverywhere
+import org.churchpresenter.slides.FakeSlidesOutput
+import org.churchpresenter.slides.FakeSoundtrackOutput
 import org.churchpresenter.slides.tabs.PictureLabel
 import org.churchpresenter.slides.tabs.RecentPictureFolders
 import org.churchpresenter.slides.tabs.openAnimationDropdown
 import org.churchpresenter.slides.tabs.pictureButton
 import org.churchpresenter.slides.tabs.picturesTab
-import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.slides.viewmodel.PicturesViewModel
-import org.churchpresenter.slides.FakeSlidesOutput
-import org.churchpresenter.slides.FakeSoundtrackOutput
 import java.awt.Color
 import java.awt.GradientPaint
 import java.awt.image.BufferedImage
@@ -29,9 +32,6 @@ import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.screenshot.RENDER_TIMEOUT_MS
-import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.sharedui.screenshot.bothThemes
 
 class PicturesTabScreenshotTest {
 
@@ -109,7 +109,7 @@ class PicturesTabScreenshotTest {
         assertTrue(
             vm.thumbnailFailures.isEmpty(),
             "every fixture is a gradient this test just wrote, so none of them should fail to " +
-                "decode: ${vm.thumbnailFailures}"
+                "decode: ${vm.thumbnailFailures}",
         )
         waitForIdle()
     }
@@ -219,7 +219,7 @@ class PicturesTabScreenshotTest {
                     autoScrollInterval = 12f,
                     transitionDuration = 1200f,
                     animationType = Constants.ANIMATION_SLIDE_LEFT,
-                )
+                ),
             )
         },
     )

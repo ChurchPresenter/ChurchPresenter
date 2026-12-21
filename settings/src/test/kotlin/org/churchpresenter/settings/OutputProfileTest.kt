@@ -197,7 +197,10 @@ class OutputProfileTest {
 
     @Test
     fun `placements survive a save and a load`() {
-        val json = Json { encodeDefaults = true; ignoreUnknownKeys = true }
+        val json = Json {
+            encodeDefaults = true
+            ignoreUnknownKeys = true
+        }
         val profile = lowerThird.copy(
             lowerThirdPlacements = mapOf(
                 PlaceableContent.MEDIA to LowerThirdPlacement.IN_BAND,

@@ -1,8 +1,5 @@
 package org.churchpresenter.bibleeditor.ui
 
-import org.churchpresenter.hosanna.composables.interaction.tabSelect
-import org.churchpresenter.hosanna.composables.interaction.iconClick
-import org.churchpresenter.hosanna.composables.interaction.buttonClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -16,8 +13,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
@@ -36,14 +31,18 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import org.churchpresenter.theme.keyboardFocusRing
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.buttonClick
+import org.churchpresenter.hosanna.composables.interaction.iconClick
+import org.churchpresenter.hosanna.composables.interaction.tabSelect
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.TypeSizes
+import org.churchpresenter.theme.keyboardFocusRing
 
 /** The window's colors, every one a role of the app's theme. */
 @Immutable
@@ -144,7 +143,11 @@ internal fun EditorButton(
     ) {
         leading?.invoke(this)
         Text(
-            text, color = ink, fontSize = fontSize, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            text,
+            color = ink,
+            fontSize = fontSize,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
             fontWeight = if (tone == ButtonTone.PRIMARY) FontWeight.Bold else FontWeight.SemiBold,
         )
         trailing?.invoke(this)
@@ -176,15 +179,22 @@ internal fun EditorIconButton(
             .background(if (hovered) colors.hover else Color.Transparent)
             .hoverable(interaction, enabled)
             .iconClick(
-                enabled = enabled, role = Role.Button, interactionSource = interaction, wash = false,
+                enabled = enabled,
+                role = Role.Button,
+                interactionSource = interaction,
+                wash = false,
                 onClick = onClick,
             )
             .semantics { contentDescription = description },
         contentAlignment = Alignment.Center,
     ) {
         val ink = if (hovered) colors.ink else tint
-        Icon(painter, contentDescription = null, tint = if (enabled) ink else ink.copy(alpha = DISABLED_ALPHA),
-            modifier = Modifier.size(iconSize))
+        Icon(
+            painter,
+            contentDescription = null,
+            tint = if (enabled) ink else ink.copy(alpha = DISABLED_ALPHA),
+            modifier = Modifier.size(iconSize),
+        )
     }
 }
 
@@ -199,8 +209,12 @@ internal fun Pill(text: String, background: Color, ink: Color, modifier: Modifie
             .padding(horizontal = spacing06),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text.uppercase(), color = ink, fontSize = AppTheme.typography.overline.fontSize,
-            fontWeight = FontWeight.ExtraBold, letterSpacing = 0.7.sp)
+        Text(
+            text.uppercase(),
+            color = ink,
+            fontSize = AppTheme.typography.overline.fontSize,
+            fontWeight = FontWeight.ExtraBold,
+        )
     }
 }
 
@@ -235,8 +249,12 @@ internal fun SegmentTrack(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    label, fontSize = fontSize, fontWeight = FontWeight.SemiBold, maxLines = 1,
-                    color = if (on) colors.ink else colors.dim, overflow = TextOverflow.Ellipsis,
+                    label,
+                    fontSize = fontSize,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                    color = if (on) colors.ink else colors.dim,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }
@@ -245,11 +263,17 @@ internal fun SegmentTrack(
 
 /** The small all-caps heading above a group. */
 @Composable
-internal fun Caption(text: String, modifier: Modifier = Modifier,
-    fontSize: TextUnit = TypeSizes.overline) {
+internal fun Caption(
+    text: String,
+    modifier: Modifier = Modifier,
+    fontSize: TextUnit = TypeSizes.overline,
+) {
     Text(
-        text.uppercase(), modifier = modifier, color = editorColors().faint, fontSize = fontSize,
-        fontWeight = FontWeight.ExtraBold, letterSpacing = 1.2.sp,
+        text.uppercase(),
+        modifier = modifier,
+        color = editorColors().faint,
+        fontSize = fontSize,
+        fontWeight = FontWeight.ExtraBold,
     )
 }
 

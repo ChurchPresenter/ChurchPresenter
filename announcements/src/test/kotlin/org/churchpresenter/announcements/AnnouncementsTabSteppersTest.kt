@@ -2,11 +2,11 @@
 
 package org.churchpresenter.announcements
 
-import androidx.compose.ui.test.hasTestTag
-import androidx.compose.ui.test.hasAnyAncestor
-import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -80,7 +80,10 @@ class AnnouncementsTabSteppersTest {
     fun `the target keys step a specific time, carrying across the hour`() =
         announcementsTab(
             initial = AnnouncementsSettings(
-                timerMode = Constants.TIMER_MODE_CLOCK, targetHour = 9, targetMinute = 59, targetSecond = 55,
+                timerMode = Constants.TIMER_MODE_CLOCK,
+                targetHour = 9,
+                targetMinute = 59,
+                targetSecond = 55,
             ),
         ) { _, reports ->
             step(SEC, up = true)

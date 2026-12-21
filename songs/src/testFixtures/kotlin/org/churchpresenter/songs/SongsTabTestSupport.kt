@@ -2,16 +2,11 @@
 
 package org.churchpresenter.songs
 
-import kotlinx.coroutines.flow.Flow
-
-import androidx.compose.runtime.key
-import org.churchpresenter.settings.KeyboardShortcutSettings
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import org.churchpresenter.theme.ChurchPresenterTheme
-import org.churchpresenter.theme.ThemeMode
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -22,22 +17,26 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runComposeUiTest
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.core.models.songs.SongFileParser
 import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.core.models.songs.SongTuning
 import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.KeyboardShortcutSettings
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.ScreenAssignment
-import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.settings.SongSettings
-import org.churchpresenter.core.models.songs.LyricSection
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.core.models.songs.SongTuning
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
 import org.churchpresenter.sharedui.utils.LocalShortcuts
 import org.churchpresenter.sharedui.utils.ShortcutMap
+import org.churchpresenter.theme.ChurchPresenterTheme
+import org.churchpresenter.theme.ThemeMode
 import java.io.File
 import java.nio.file.Files
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
 
 /**
  * Harness and fixtures shared by the `SongsTab` test classes.
@@ -122,6 +121,30 @@ class TabReports {
      * intended settings rather than that a callback fired.
      */
     var settingsAfterChange: AppSettings? = null
+}
+
+/** Writes each fixture song into its songbook's folder under [dir]. */
+private fun writeSongs(dir: File, songs: List<SongFixture>) {
+    val parser = SongFileParser()
+    songs.forEach { s ->
+        val book = File(dir, s.songbook).apply { mkdirs() }
+        parser.writeSongFile(
+            SongItem(
+                number = s.number,
+                title = s.title,
+                songbook = s.songbook,
+                author = s.author,
+                lyrics = s.lyrics,
+                secondaryTitle = s.secondaryTitle,
+                secondaryLyrics = s.secondaryLyrics,
+                sectionOrder = s.sectionOrder,
+                notes = s.notes,
+                sectionNotes = s.sectionNotes,
+                alias = s.alias,
+            ),
+            File(book, "${s.number} - ${s.title}.song").absolutePath,
+        )
+    }
 }
 
 /**
@@ -213,26 +236,7 @@ fun songsTab(
 ) {
     val dir = Files.createTempDirectory("cp-songs-tab").toFile()
     try {
-        val parser = SongFileParser()
-        songs.forEach { s ->
-            val book = File(dir, s.songbook).apply { mkdirs() }
-            parser.writeSongFile(
-                SongItem(
-                    number = s.number,
-                    title = s.title,
-                    songbook = s.songbook,
-                    author = s.author,
-                    lyrics = s.lyrics,
-                    secondaryTitle = s.secondaryTitle,
-                    secondaryLyrics = s.secondaryLyrics,
-                    sectionOrder = s.sectionOrder,
-                    notes = s.notes,
-                    sectionNotes = s.sectionNotes,
-                    alias = s.alias,
-                ),
-                File(book, "${s.number} - ${s.title}.song").absolutePath,
-            )
-        }
+        writeSongs(dir, songs)
         val settings = AppSettings(
             keyboardShortcutSettings = KeyboardShortcutSettings(focusSearchOnTabOpen = focusSearchOnOpen),
         ).withSongsEverywhere(songSettings.copy(storageDirectory = dir.absolutePath))
@@ -241,15 +245,18 @@ fun songsTab(
             .let { if (songBpm != null) it.copy(songBpm = songBpm) else it }
             .copy(songPanelHiddenLanguages = panelHiddenLanguages)
             .let {
-                if (!stageMonitor) it
-                else it.copy(
-                    projectionSettings = it.projectionSettings.copy(
-                        outputProfiles = listOf(
-                            OutputProfile(id = "stage", displayMode = Constants.DISPLAY_MODE_STAGE_MONITOR),
+                if (!stageMonitor) {
+                    it
+                } else {
+                    it.copy(
+                        projectionSettings = it.projectionSettings.copy(
+                            outputProfiles = listOf(
+                                OutputProfile(id = "stage", displayMode = Constants.DISPLAY_MODE_STAGE_MONITOR),
+                            ),
+                            screenAssignments = listOf(ScreenAssignment(activeProfileId = "stage")),
                         ),
-                        screenAssignments = listOf(ScreenAssignment(activeProfileId = "stage")),
-                    ),
-                )
+                    )
+                }
             }
         val vm = SongsViewModel(
             settings,
@@ -263,40 +270,44 @@ fun songsTab(
             setContent {
                 PinnedFonts {
                     ThemedForTest(themeMode) {
-                      CompositionLocalProvider(LocalShortcuts provides shortcuts) {
-                       key(tabVisit.value) {
-                        SongsTab(
-                            viewModel = vm,
-                            appSettings = settingsOverride.value ?: settings,
-                            onOpenSettings = onOpenSettings,
-                            onSettingsChange = { transform ->
-                                reports.settingsChanges++
-                                reports.settingsAfterChange = transform(reports.settingsAfterChange ?: settings)
-                            },
-                            onAddToSchedule =
-                                if (withOnAddToSchedule) { { _, title, _, _ -> reports.scheduled += title } } else null,
-                            onSongItemSelected = { reports.selectedSection = it },
-                            onAllSectionsChanged = { reports.allSections += it },
-                            onSectionIndexChanged = { reports.sectionIndex = it },
-                            onLineIndexChanged = { reports.lineIndex = it },
-                            onPresenting = { reports.presenting += it },
-                            isPresenting = isPresenting,
-                            playCounts = playCounts,
-                            onSongWentLive = onSongWentLive,
-                            titleSlideFor = titleSlideFor,
-                            songEditor = songEditor,
-                            chooseSongsFolder = chooseSongsFolder,
-                            onInstanceLinkSendProject = onInstanceLinkSendProject,
-                            onInstanceLinkSendSongSection = onInstanceLinkSendSongSection,
-                            typicalSongSeconds = typicalSongSeconds,
-                            selectedSongItem = scheduleSelection.value,
-                            selectedSongItemVersion = scheduleSelectionVersion.value,
-                            selectedSongItemAction = scheduleAction.value,
-                            commands = commands,
-                            onAdvancePastEnd = onAdvancePastEnd,
-                        )
-                       }
-                      }
+                        CompositionLocalProvider(LocalShortcuts provides shortcuts) {
+                            key(tabVisit.value) {
+                                SongsTab(
+                                    viewModel = vm,
+                                    appSettings = settingsOverride.value ?: settings,
+                                    onOpenSettings = onOpenSettings,
+                                    onSettingsChange = { transform ->
+                                        reports.settingsChanges++
+                                        reports.settingsAfterChange = transform(reports.settingsAfterChange ?: settings)
+                                    },
+                                    onAddToSchedule =
+                                    if (withOnAddToSchedule) {
+                                        { _, title, _, _ -> reports.scheduled += title }
+                                    } else {
+                                        null
+                                    },
+                                    onSongItemSelected = { reports.selectedSection = it },
+                                    onAllSectionsChanged = { reports.allSections += it },
+                                    onSectionIndexChanged = { reports.sectionIndex = it },
+                                    onLineIndexChanged = { reports.lineIndex = it },
+                                    onPresenting = { reports.presenting += it },
+                                    isPresenting = isPresenting,
+                                    playCounts = playCounts,
+                                    onSongWentLive = onSongWentLive,
+                                    titleSlideFor = titleSlideFor,
+                                    songEditor = songEditor,
+                                    chooseSongsFolder = chooseSongsFolder,
+                                    onInstanceLinkSendProject = onInstanceLinkSendProject,
+                                    onInstanceLinkSendSongSection = onInstanceLinkSendSongSection,
+                                    typicalSongSeconds = typicalSongSeconds,
+                                    selectedSongItem = scheduleSelection.value,
+                                    selectedSongItemVersion = scheduleSelectionVersion.value,
+                                    selectedSongItemAction = scheduleAction.value,
+                                    commands = commands,
+                                    onAdvancePastEnd = onAdvancePastEnd,
+                                )
+                            }
+                        }
                     }
                 }
             }
@@ -376,6 +387,9 @@ fun ComposeUiTest.listedTitles(from: List<SongFixture> = defaultSongs): List<Str
 
 @Composable
 private fun ThemedForTest(themeMode: ThemeMode?, content: @Composable () -> Unit) {
-    if (themeMode == null) MaterialTheme(content = content)
-    else ChurchPresenterTheme(themeMode = themeMode, content = content)
+    if (themeMode == null) {
+        MaterialTheme(content = content)
+    } else {
+        ChurchPresenterTheme(themeMode = themeMode, content = content)
+    }
 }

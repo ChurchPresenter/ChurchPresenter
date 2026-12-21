@@ -14,7 +14,7 @@ data class InterlinearVerse(
     @SerialName("r") val ref: String,
     @SerialName("w") val words: List<InterlinearWord>,
 ) {
-    val bookId: Int      get() = ref.substring(0, 3).toIntOrNull() ?: 0
-    val chapter: Int     get() = ref.substring(3, 6).toIntOrNull() ?: 0
+    val bookId: Int get() = ref.substring(0, 3).toIntOrNull() ?: 0
+    val chapter: Int get() = ref.substring(3, 6).toIntOrNull() ?: 0
     val verseNumber: Int get() = ref.substring(6, 9).toIntOrNull() ?: 0
 }

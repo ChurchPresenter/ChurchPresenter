@@ -2,7 +2,6 @@
 
 package org.churchpresenter.presenter
 
-import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
@@ -12,6 +11,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.onNodeWithTag
@@ -121,7 +121,10 @@ class WallSurfaceTest {
                 },
             )
         }
-        val bad = File.createTempFile("wall", ".cube").apply { deleteOnExit(); writeText("nonsense") }
+        val bad = File.createTempFile("wall", ".cube").apply {
+            deleteOnExit()
+            writeText("nonsense")
+        }
         var path by androidx.compose.runtime.mutableStateOf(good.absolutePath)
         var lut: CubeLut? = null
         setContent { lut = rememberCubeLut(path) }

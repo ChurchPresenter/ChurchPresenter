@@ -1,16 +1,16 @@
 package org.churchpresenter.updater
 
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.contentOrNull
-import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -79,7 +79,7 @@ object UpdateChecker {
     @Volatile
     private var identity = UpdaterIdentity()
 
-    /** Tells the updater which build is running. `main.kt` calls it once, before any check. */
+    /** Tells the updater which build is running. `Main.kt` calls it once, before any check. */
     fun initialize(identity: UpdaterIdentity) {
         this.identity = identity
     }
@@ -108,9 +108,13 @@ object UpdateChecker {
         storeInstall: Boolean = StorePackage.isInstalled,
     ): UpdateCheckResult =
         // The Store updates its own installs; installing a release MSI over one would leave two copies.
-        if (storeInstall) UpdateCheckResult.UpToDate else withContext(Dispatchers.IO) {
-            val body = fetchReleasesFrom(apiUrl) ?: return@withContext UpdateCheckResult.UpToDate
-            selectUpdate(body, includePrereleases, identity.appVersion)
+        if (storeInstall) {
+            UpdateCheckResult.UpToDate
+        } else {
+            withContext(Dispatchers.IO) {
+                val body = fetchReleasesFrom(apiUrl) ?: return@withContext UpdateCheckResult.UpToDate
+                selectUpdate(body, includePrereleases, identity.appVersion)
+            }
         }
 
     internal fun fetchReleasesFrom(apiUrl: String): String? {

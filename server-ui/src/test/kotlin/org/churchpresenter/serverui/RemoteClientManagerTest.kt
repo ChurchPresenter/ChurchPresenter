@@ -307,7 +307,7 @@ class RemoteClientManagerTest {
     fun `a file from a newer build keeps the fields this one understands`() {
         clientsFile.parentFile.mkdirs()
         clientsFile.writeText(
-            """{"allowedClients":["phone-1"],"blockedClients":[],"clientLabels":{},"futureField":true}"""
+            """{"allowedClients":["phone-1"],"blockedClients":[],"clientLabels":{},"futureField":true}""",
         )
 
         assertTrue(RemoteClientManager().isAllowed("phone-1"), "an unknown field must not cost the whole list")

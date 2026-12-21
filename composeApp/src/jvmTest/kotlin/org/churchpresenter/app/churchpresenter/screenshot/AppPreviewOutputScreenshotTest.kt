@@ -2,15 +2,14 @@
 
 package org.churchpresenter.app.churchpresenter.screenshot
 
-import org.churchpresenter.profiles.lottieJson
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asComposeImageBitmap
 import androidx.compose.ui.graphics.toComposeImageBitmap
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.v2.runSkikoComposeUiTest
 import androidx.compose.ui.unit.Density
@@ -18,34 +17,35 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import org.apache.pdfbox.pdmodel.PDDocument
 import org.apache.pdfbox.rendering.PDFRenderer
-import org.churchpresenter.liveoutput.PresenterScreen
+import org.churchpresenter.announcements.presenter.AnnouncementsPresenter
 import org.churchpresenter.app.churchpresenter.TestSingletons
+import org.churchpresenter.canvas.ScenePresenter
+import org.churchpresenter.core.models.bible.SelectedVerse
 import org.churchpresenter.core.models.dictionary.StrongsEntry
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.core.models.qa.Question
 import org.churchpresenter.core.models.qa.QuestionStatus
-import org.churchpresenter.core.models.bible.SelectedVerse
-import org.churchpresenter.announcements.presenter.AnnouncementsPresenter
-import org.churchpresenter.presenter.BiblePresenter
+import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.dictionary.presenter.DictionaryPresenter
 import org.churchpresenter.liveoutput.LottieFrame
-import org.churchpresenter.lowerthird.render.LowerThirdOffscreenRenderer
+import org.churchpresenter.liveoutput.PresenterScreen
 import org.churchpresenter.lowerthird.presenter.LowerThirdPresenter
+import org.churchpresenter.lowerthird.render.LowerThirdOffscreenRenderer
+import org.churchpresenter.presenter.BiblePresenter
+import org.churchpresenter.presenter.SongPresenter
+import org.churchpresenter.profiles.lottieJson
+import org.churchpresenter.qa.presenter.QAPresenter
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.sharedui.screenshot.SCREENSHOT_ROOT
+import org.churchpresenter.sharedui.screenshot.captureTo
 import org.churchpresenter.slides.presenter.PicturePresenter
 import org.churchpresenter.slides.presenter.PresentationPresenter
-import org.churchpresenter.qa.presenter.QAPresenter
-import org.churchpresenter.canvas.ScenePresenter
-import org.churchpresenter.presenter.SongPresenter
-import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.skia.Bitmap
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.SCREENSHOT_ROOT
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
-import org.churchpresenter.sharedui.screenshot.captureTo
 
 class AppPreviewOutputScreenshotTest {
 
@@ -242,7 +242,7 @@ class AppPreviewOutputScreenshotTest {
                 pronunciation = "kheh'-sed",
                 definition = "kindness; by implication (towards God) piety; rarely (by opposition) reproof",
                 kjvUsage =
-                    "favour, good deed(-liness, -ness), kindly, (loving-) kindness, merciful (kindness), mercy, pity",
+                "favour, good deed(-liness, -ness), kindly, (loving-) kindness, merciful (kindness), mercy, pity",
             ),
             dictionarySettings = settings().dictionarySettings,
         )

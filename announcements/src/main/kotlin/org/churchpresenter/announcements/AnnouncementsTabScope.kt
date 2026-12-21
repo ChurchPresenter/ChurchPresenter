@@ -1,17 +1,27 @@
 package org.churchpresenter.announcements
 
-import org.churchpresenter.settings.ScreenAssignment
-import org.churchpresenter.sharedui.utils.FallbackOutputSize
-import org.churchpresenter.sharedui.utils.PreviewOutput
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.core.models.schedule.formatTimer
+import org.churchpresenter.settings.AnnouncementsSettings
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.ScreenAssignment
+import org.churchpresenter.settings.WindowLayoutSettings
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.utils.FallbackOutputSize
+import org.churchpresenter.sharedui.utils.PreviewOutput
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.anim_slide_from_bottom
 import org.churchpresenter.strings.generated.resources.anim_slide_from_left
@@ -26,26 +36,16 @@ import org.churchpresenter.strings.generated.resources.center
 import org.churchpresenter.strings.generated.resources.center_left
 import org.churchpresenter.strings.generated.resources.center_right
 import org.churchpresenter.strings.generated.resources.timer_expired
+import org.churchpresenter.strings.generated.resources.timer_hours
 import org.churchpresenter.strings.generated.resources.timer_minutes
 import org.churchpresenter.strings.generated.resources.timer_pause
 import org.churchpresenter.strings.generated.resources.timer_reset
-import org.churchpresenter.strings.generated.resources.timer_hours
 import org.churchpresenter.strings.generated.resources.timer_seconds
 import org.churchpresenter.strings.generated.resources.timer_start
 import org.churchpresenter.strings.generated.resources.top_center
 import org.churchpresenter.strings.generated.resources.top_left
 import org.churchpresenter.strings.generated.resources.top_right
-import org.churchpresenter.settings.AnnouncementsSettings
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.compose.resources.stringResource
-import androidx.compose.runtime.MutableState
-import androidx.compose.runtime.Stable
-import androidx.compose.runtime.State
-import androidx.compose.ui.unit.Density
-import org.churchpresenter.settings.WindowLayoutSettings
-import org.churchpresenter.core.models.schedule.formatTimer
 
 /**
  * Everything the Announcements tab's pieces read, for one composition: its parameters, its
@@ -225,8 +225,11 @@ internal class AnnouncementsTabScope(inputs: AnnouncementsTabInputs, environment
     fun saveLeftPanel() {
         val dp = with(density) { leftPanelPx.toDp().value.toInt() }
         onSettingsChangeState.value { s ->
-            if (isMaximized) s.copy(maximizedLayout = s.maximizedLayout.copy(announcementsLeftPanelWidthDp = dp))
-            else s.copy(windowedLayout = s.windowedLayout.copy(announcementsLeftPanelWidthDp = dp))
+            if (isMaximized) {
+                s.copy(maximizedLayout = s.maximizedLayout.copy(announcementsLeftPanelWidthDp = dp))
+            } else {
+                s.copy(windowedLayout = s.windowedLayout.copy(announcementsLeftPanelWidthDp = dp))
+            }
         }
     }
 
@@ -235,18 +238,21 @@ internal class AnnouncementsTabScope(inputs: AnnouncementsTabInputs, environment
     fun saveTextHeight() {
         val dp = with(density) { textHeightPx.toDp().value.toInt() }
         onSettingsChangeState.value { s ->
-            if (isMaximized) s.copy(maximizedLayout = s.maximizedLayout.copy(announcementsTextHeightDp = dp))
-            else s.copy(windowedLayout = s.windowedLayout.copy(announcementsTextHeightDp = dp))
+            if (isMaximized) {
+                s.copy(maximizedLayout = s.maximizedLayout.copy(announcementsTextHeightDp = dp))
+            } else {
+                s.copy(windowedLayout = s.windowedLayout.copy(announcementsTextHeightDp = dp))
+            }
         }
     }
 
     val AnnouncementsViewModel.selectedAnim get() = when (animationType) {
-        Constants.ANIMATION_SLIDE_FROM_LEFT        -> slideFromLeftText
-        Constants.ANIMATION_SLIDE_FROM_RIGHT       -> slideFromRightText
-        Constants.ANIMATION_SLIDE_FROM_TOP         -> slideFromTopText
-        Constants.ANIMATION_SLIDE_FROM_BOTTOM      -> slideFromBottomText
-        Constants.ANIMATION_FADE                   -> fadeText
-        else                                       -> noneText
+        Constants.ANIMATION_SLIDE_FROM_LEFT -> slideFromLeftText
+        Constants.ANIMATION_SLIDE_FROM_RIGHT -> slideFromRightText
+        Constants.ANIMATION_SLIDE_FROM_TOP -> slideFromTopText
+        Constants.ANIMATION_SLIDE_FROM_BOTTOM -> slideFromBottomText
+        Constants.ANIMATION_FADE -> fadeText
+        else -> noneText
     }
     val AnnouncementsViewModel.durationMs get() = animationDuration
 
@@ -284,23 +290,23 @@ internal class AnnouncementsTabScope(inputs: AnnouncementsTabInputs, environment
         Constants.ANIMATION_SLIDE_FROM_LEFT,
         Constants.ANIMATION_SLIDE_FROM_RIGHT,
         Constants.ANIMATION_SLIDE_FROM_TOP,
-        Constants.ANIMATION_SLIDE_FROM_BOTTOM
+        Constants.ANIMATION_SLIDE_FROM_BOTTOM,
     )
     val AnnouncementsViewModel.isHorizontal get() = animationType == Constants.ANIMATION_SLIDE_FROM_LEFT ||
-                       animationType == Constants.ANIMATION_SLIDE_FROM_RIGHT
+        animationType == Constants.ANIMATION_SLIDE_FROM_RIGHT
     val AnnouncementsViewModel.movesPositive get() = animationType == Constants.ANIMATION_SLIDE_FROM_LEFT ||
-                       animationType == Constants.ANIMATION_SLIDE_FROM_TOP
+        animationType == Constants.ANIMATION_SLIDE_FROM_TOP
     val AnnouncementsViewModel.slideAlignment: Alignment get() = if (isHorizontal) {
         when {
-            position.startsWith("Top")    -> Alignment.TopCenter
+            position.startsWith("Top") -> Alignment.TopCenter
             position.startsWith("Bottom") -> Alignment.BottomCenter
-            else                                    -> Alignment.Center
+            else -> Alignment.Center
         }
     } else {
         when {
-            position.endsWith("Left")  -> Alignment.CenterStart
+            position.endsWith("Left") -> Alignment.CenterStart
             position.endsWith("Right") -> Alignment.CenterEnd
-            else                                 -> Alignment.Center
+            else -> Alignment.Center
         }
     }
     val AnnouncementsViewModel.previewTextAlign get() = when (horizontalAlignment) {
@@ -333,37 +339,40 @@ internal class AnnouncementsLabels(
 @Composable
 internal fun rememberAnnouncementsLabels(): AnnouncementsLabels {
     val timerExpiredLabel = stringResource(Res.string.timer_expired)
-    val startLabel        = stringResource(Res.string.timer_start)
-    val pauseLabel        = stringResource(Res.string.timer_pause)
-    val resetLabel        = stringResource(Res.string.timer_reset)
-    val hrLabel           = stringResource(Res.string.timer_hours)
-    val minLabel          = stringResource(Res.string.timer_minutes)
-    val secLabel          = stringResource(Res.string.timer_seconds)
+    val startLabel = stringResource(Res.string.timer_start)
+    val pauseLabel = stringResource(Res.string.timer_pause)
+    val resetLabel = stringResource(Res.string.timer_reset)
+    val hrLabel = stringResource(Res.string.timer_hours)
+    val minLabel = stringResource(Res.string.timer_minutes)
+    val secLabel = stringResource(Res.string.timer_seconds)
     val positions = listOf(
-        Constants.TOP_LEFT      to stringResource(Res.string.top_left),
-        Constants.TOP_CENTER    to stringResource(Res.string.top_center),
-        Constants.TOP_RIGHT     to stringResource(Res.string.top_right),
-        Constants.CENTER_LEFT   to stringResource(Res.string.center_left),
-        Constants.CENTER        to stringResource(Res.string.center),
-        Constants.CENTER_RIGHT  to stringResource(Res.string.center_right),
-        Constants.BOTTOM_LEFT   to stringResource(Res.string.bottom_left),
+        Constants.TOP_LEFT to stringResource(Res.string.top_left),
+        Constants.TOP_CENTER to stringResource(Res.string.top_center),
+        Constants.TOP_RIGHT to stringResource(Res.string.top_right),
+        Constants.CENTER_LEFT to stringResource(Res.string.center_left),
+        Constants.CENTER to stringResource(Res.string.center),
+        Constants.CENTER_RIGHT to stringResource(Res.string.center_right),
+        Constants.BOTTOM_LEFT to stringResource(Res.string.bottom_left),
         Constants.BOTTOM_CENTER to stringResource(Res.string.bottom_center),
-        Constants.BOTTOM_RIGHT  to stringResource(Res.string.bottom_right)
+        Constants.BOTTOM_RIGHT to stringResource(Res.string.bottom_right),
     )
-    val slideFromLeftText       = stringResource(Res.string.anim_slide_from_left)
-    val slideFromRightText      = stringResource(Res.string.anim_slide_from_right)
-    val slideFromTopText        = stringResource(Res.string.anim_slide_from_top)
-    val slideFromBottomText     = stringResource(Res.string.anim_slide_from_bottom)
-    val fadeText                = stringResource(Res.string.animation_fade)
-    val noneText                = stringResource(Res.string.animation_none)
+    val slideFromLeftText = stringResource(Res.string.anim_slide_from_left)
+    val slideFromRightText = stringResource(Res.string.anim_slide_from_right)
+    val slideFromTopText = stringResource(Res.string.anim_slide_from_top)
+    val slideFromBottomText = stringResource(Res.string.anim_slide_from_bottom)
+    val fadeText = stringResource(Res.string.animation_fade)
+    val noneText = stringResource(Res.string.animation_none)
     val animItems = listOf(
-        slideFromBottomText, slideFromTopText,
-        slideFromLeftText, slideFromRightText,
-        fadeText, noneText
+        slideFromBottomText,
+        slideFromTopText,
+        slideFromLeftText,
+        slideFromRightText,
+        fadeText,
+        noneText,
     )
     return remember(
         timerExpiredLabel, startLabel, pauseLabel, resetLabel, hrLabel, minLabel, secLabel, slideFromLeftText,
-        slideFromRightText, slideFromTopText, slideFromBottomText, fadeText, noneText, positions, animItems
+        slideFromRightText, slideFromTopText, slideFromBottomText, fadeText, noneText, positions, animItems,
     ) {
         AnnouncementsLabels(
             timerExpiredLabel = timerExpiredLabel,

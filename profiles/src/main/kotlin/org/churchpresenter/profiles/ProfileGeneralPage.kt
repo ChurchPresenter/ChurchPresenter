@@ -1,8 +1,5 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.sharedui.guide.guideTarget
-import org.churchpresenter.sharedui.guide.GuideTargets
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ContentCopy
@@ -10,8 +7,18 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.settings.DISPLAY_MODE_PATH
+import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.output_profile_delete
 import org.churchpresenter.strings.generated.resources.output_profile_duplicate
@@ -19,19 +26,12 @@ import org.churchpresenter.strings.generated.resources.profile_actions
 import org.churchpresenter.strings.generated.resources.profile_delete_sub
 import org.churchpresenter.strings.generated.resources.profile_display_mode
 import org.churchpresenter.strings.generated.resources.profile_duplicate_sub
-import org.churchpresenter.strings.generated.resources.profile_nav_profile
 import org.churchpresenter.strings.generated.resources.profile_mode_full
 import org.churchpresenter.strings.generated.resources.profile_mode_lower_third
 import org.churchpresenter.strings.generated.resources.profile_mode_stage
 import org.churchpresenter.strings.generated.resources.profile_name
-import org.churchpresenter.settings.DISPLAY_MODE_PATH
-import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.strings.generated.resources.profile_nav_profile
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 
 /**
  * General: the profile's name and what kind of screen it is for, and what can be done to it.

@@ -2,8 +2,8 @@ package org.churchpresenter.server
 
 import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
-import io.ktor.server.application.ApplicationCall
 import io.ktor.serialization.kotlinx.json.json
+import io.ktor.server.application.ApplicationCall
 import io.ktor.server.request.receiveStream
 import io.ktor.server.request.receiveText
 import io.ktor.server.response.respond
@@ -12,9 +12,6 @@ import io.ktor.server.response.respondText
 import io.ktor.server.routing.Route
 import io.ktor.server.routing.get
 import io.ktor.server.routing.post
-import java.io.File
-import java.io.IOException
-import java.util.Base64
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -24,6 +21,9 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import org.churchpresenter.presentationengine.PresentationLoader
 import org.churchpresenter.settings.utils.Constants
+import java.io.File
+import java.io.IOException
+import java.util.Base64
 
 private const val MAX_UPLOAD_MB = 200
 private const val BYTES_PER_MB = 1024 * 1024
@@ -50,47 +50,47 @@ private fun Route.presentationCatalogRoutes(
     json: Json,
     scope: CoroutineScope,
 ) {
-                get(Constants.ENDPOINT_PRESENTATIONS) {
-                    if (!server.checkApiKey(call)) return@get
-                    call.respond(server.presentations._presentationCatalog.value)
-                }
+    get(Constants.ENDPOINT_PRESENTATIONS) {
+        if (!server.checkApiKey(call)) return@get
+        call.respond(server.presentations._presentationCatalog.value)
+    }
 
-                /**
-                 * GET /api/presentations/{id}
-                 * Returns metadata for a specific presentation by its ID.
-                 *
-                 * The {id} is either:
-                 *  - the schedule item UUID from GET /api/schedule (works for every presentation
-                 *    item as soon as the schedule is received — slides are rendered in the background), or
-                 *  - the presentation file hash returned by GET /api/presentations.
-                 *
-                 * Returns 404 while background rendering is still in progress — retry after a moment.
-                 */
-                get("${Constants.ENDPOINT_PRESENTATIONS}/{id}") {
-                    if (!server.checkApiKey(call)) return@get
-                    val id = call.parameters["id"] ?: run {
-                        call.respond(HttpStatusCode.BadRequest, "Missing id")
-                        return@get
-                    }
-                    val resolvedId = server.presentations._scheduleItemToPresentationId[id] ?: id
-                    val dto = server.presentations._presentationCatalogs[resolvedId]
-                    if (dto == null) {
-                        server.logRest(
-                            "/api/presentations/{id}",
-                            HttpStatusCode.NotFound.value,
-                            "not_found_or_not_yet_rendered"
-                        )
-                        call.respond(HttpStatusCode.NotFound, "Presentation not found or not yet rendered")
-                        return@get
-                    }
-                    server.logRest("/api/presentations/{id}", HttpStatusCode.OK.value)
-                    call.respond(dto)
-                }
+    /**
+     * GET /api/presentations/{id}
+     * Returns metadata for a specific presentation by its ID.
+     *
+     * The {id} is either:
+     *  - the schedule item UUID from GET /api/schedule (works for every presentation
+     *    item as soon as the schedule is received — slides are rendered in the background), or
+     *  - the presentation file hash returned by GET /api/presentations.
+     *
+     * Returns 404 while background rendering is still in progress — retry after a moment.
+     */
+    get("${Constants.ENDPOINT_PRESENTATIONS}/{id}") {
+        if (!server.checkApiKey(call)) return@get
+        val id = call.parameters["id"] ?: run {
+            call.respond(HttpStatusCode.BadRequest, "Missing id")
+            return@get
+        }
+        val resolvedId = server.presentations._scheduleItemToPresentationId[id] ?: id
+        val dto = server.presentations._presentationCatalogs[resolvedId]
+        if (dto == null) {
+            server.logRest(
+                "/api/presentations/{id}",
+                HttpStatusCode.NotFound.value,
+                "not_found_or_not_yet_rendered",
+            )
+            call.respond(HttpStatusCode.NotFound, "Presentation not found or not yet rendered")
+            return@get
+        }
+        server.logRest("/api/presentations/{id}", HttpStatusCode.OK.value)
+        call.respond(dto)
+    }
 
-                /**
-                 * GET /api/presentations/{id}/slides/{index}
-                 * Returns the slide at {index} as a JPEG image for the presentation with {id}.
-                 */
+    /**
+     * GET /api/presentations/{id}/slides/{index}
+     * Returns the slide at {index} as a JPEG image for the presentation with {id}.
+     */
     presentationSlideRoutes(server, json, scope)
 }
 
@@ -99,85 +99,91 @@ private fun Route.presentationSlideRoutes(
     json: Json,
     scope: CoroutineScope,
 ) {
-                get("${Constants.ENDPOINT_PRESENTATIONS}/{id}/slides/{index}") {
-                    if (!server.checkApiKey(call)) return@get
-                    val id    = call.parameters["id"]    ?: run {
-                        call.respond(HttpStatusCode.BadRequest, "Missing id"); return@get
-                    }
-                    val index = call.parameters["index"]?.toIntOrNull() ?: run {
-                        call.respond(HttpStatusCode.BadRequest, "Invalid index"); return@get
-                    }
-                    val resolvedId = server.presentations._scheduleItemToPresentationId[id] ?: id
-                    val slides = server.presentations._slideBytes[resolvedId]
-                    if (slides == null) {
-                        server.logRest(
-                            "/api/presentations/{id}/slides/{index}",
-                            HttpStatusCode.NotFound.value,
-                            "presentation_not_found"
-                        )
-                        call.respond(HttpStatusCode.NotFound, "Presentation not found")
-                        return@get
-                    }
-                    if (index < 0 || index >= slides.size) {
-                        server.logRest(
-                            "/api/presentations/{id}/slides/{index}",
-                            HttpStatusCode.NotFound.value,
-                            "slide_index_out_of_range"
-                        )
-                        call.respond(HttpStatusCode.NotFound, "Slide index out of range")
-                        return@get
-                    }
-                    server.logRest("/api/presentations/{id}/slides/{index}", HttpStatusCode.OK.value)
-                    call.respondBytes(slides[index], ContentType.Image.JPEG)
-                }
+    get("${Constants.ENDPOINT_PRESENTATIONS}/{id}/slides/{index}") {
+        if (!server.checkApiKey(call)) return@get
+        val id = call.parameters["id"] ?: run {
+            call.respond(HttpStatusCode.BadRequest, "Missing id")
+            return@get
+        }
+        val index = call.parameters["index"]?.toIntOrNull() ?: run {
+            call.respond(HttpStatusCode.BadRequest, "Invalid index")
+            return@get
+        }
+        val resolvedId = server.presentations._scheduleItemToPresentationId[id] ?: id
+        val slides = server.presentations._slideBytes[resolvedId]
+        if (slides == null) {
+            server.logRest(
+                "/api/presentations/{id}/slides/{index}",
+                HttpStatusCode.NotFound.value,
+                "presentation_not_found",
+            )
+            call.respond(HttpStatusCode.NotFound, "Presentation not found")
+            return@get
+        }
+        if (index < 0 || index >= slides.size) {
+            server.logRest(
+                "/api/presentations/{id}/slides/{index}",
+                HttpStatusCode.NotFound.value,
+                "slide_index_out_of_range",
+            )
+            call.respond(HttpStatusCode.NotFound, "Slide index out of range")
+            return@get
+        }
+        server.logRest("/api/presentations/{id}/slides/{index}", HttpStatusCode.OK.value)
+        call.respondBytes(slides[index], ContentType.Image.JPEG)
+    }
 
-                /**
-                 * POST /api/presentations/{id}/select
-                 * Body: { "index": 2 }
-                 *
-                 * Instantly navigates the live presentation to slide [index] (0-based).
-                 * No approval dialog — fires immediately like select_picture.
-                 * The {id} is the presentation file hash or schedule item UUID.
-                 * Response: {"ok":true}
-                 */
-                post("${Constants.ENDPOINT_PRESENTATIONS}/{id}/select") {
-                    if (!call.allowedTo(server, DevicePermission.CONTROL_OUTPUT)) return@post
-                    val id = call.parameters["id"] ?: run {
-                        call.respond(HttpStatusCode.BadRequest, """{"error":"missing id"}""")
-                        return@post
-                    }
-                    val index = call.request.queryParameters["index"]?.toIntOrNull()
-                        ?: runCatching {
-                            json.decodeFromString(SelectSlideRequest.serializer(), call.receiveText()).index
-                        }.getOrNull()
-                    if (index == null || index < 0) {
-                        call.respond(HttpStatusCode.BadRequest, """{"error":"missing or invalid index"}""")
-                        return@post
-                    }
-                    val clientId = call.request.headers[Constants.HEADER_DEVICE_ID] ?: ""
-                    scope.launch { server.onSelectSlide.emit(SelectSlideRequest(id = id, index = index)) }
-                    val presentations = server.presentations
-                    val presentationId = presentations._scheduleItemToPresentationId[id] ?: id
-                    val presentationName = presentations._presentationCatalogs[presentationId]?.fileName ?: id
-                    scope.launch { server.onInstantAction.emit(CompanionServer.RemoteInstantAction(
-                        actionType = "present",
-                        title = RemoteLabel.Text(presentationName),
-                        detail = RemoteLabel.Slide(index + 1),
-                        clientId = clientId
-                    )) }
-                    call.respondText("""{"ok":true}""", ContentType.Application.Json)
-                }
+    /**
+     * POST /api/presentations/{id}/select
+     * Body: { "index": 2 }
+     *
+     * Instantly navigates the live presentation to slide [index] (0-based).
+     * No approval dialog — fires immediately like select_picture.
+     * The {id} is the presentation file hash or schedule item UUID.
+     * Response: {"ok":true}
+     */
+    post("${Constants.ENDPOINT_PRESENTATIONS}/{id}/select") {
+        if (!call.allowedTo(server, DevicePermission.CONTROL_OUTPUT)) return@post
+        val id = call.parameters["id"] ?: run {
+            call.respond(HttpStatusCode.BadRequest, """{"error":"missing id"}""")
+            return@post
+        }
+        val index = call.request.queryParameters["index"]?.toIntOrNull()
+            ?: runCatching {
+                json.decodeFromString(SelectSlideRequest.serializer(), call.receiveText()).index
+            }.getOrNull()
+        if (index == null || index < 0) {
+            call.respond(HttpStatusCode.BadRequest, """{"error":"missing or invalid index"}""")
+            return@post
+        }
+        val clientId = call.request.headers[Constants.HEADER_DEVICE_ID] ?: ""
+        scope.launch { server.onSelectSlide.emit(SelectSlideRequest(id = id, index = index)) }
+        val presentations = server.presentations
+        val presentationId = presentations._scheduleItemToPresentationId[id] ?: id
+        val presentationName = presentations._presentationCatalogs[presentationId]?.fileName ?: id
+        scope.launch {
+            server.onInstantAction.emit(
+                CompanionServer.RemoteInstantAction(
+                    actionType = "present",
+                    title = RemoteLabel.Text(presentationName),
+                    detail = RemoteLabel.Slide(index + 1),
+                    clientId = clientId,
+                ),
+            )
+        }
+        call.respondText("""{"ok":true}""", ContentType.Application.Json)
+    }
 
-                /**
-                 * POST /api/presentations/upload
-                 * Body: { "name": "slides.pdf", "data": "data:application/pdf;base64,…" }
-                 *
-                 * Decodes the base64 data-URI, saves the file to
-                 * ~/.churchpresenter/device_presentations/, and emits [server.onPresentationUploaded]
-                 * so the desktop can load it into PresentationViewModel.
-                 *
-                 * Response: { "ok": true, "id": "<hex-hash>", "name": "<fileName>" }
-                 */
+    /**
+     * POST /api/presentations/upload
+     * Body: { "name": "slides.pdf", "data": "data:application/pdf;base64,…" }
+     *
+     * Decodes the base64 data-URI, saves the file to
+     * ~/.churchpresenter/device_presentations/, and emits [server.onPresentationUploaded]
+     * so the desktop can load it into PresentationViewModel.
+     *
+     * Response: { "ok": true, "id": "<hex-hash>", "name": "<fileName>" }
+     */
 }
 
 private fun Route.presentationUploadRoutes(
@@ -185,107 +191,117 @@ private fun Route.presentationUploadRoutes(
     json: Json,
     scope: CoroutineScope,
 ) {
-                post("${Constants.ENDPOINT_PRESENTATIONS}/upload") {
-                    if (!call.allowedTo(server, DevicePermission.UPLOAD_FILES)) return@post
-                    if (!server._fileUploadEnabled.value) {
-                        call.respond(HttpStatusCode.Forbidden, """{"error":"file upload is disabled"}""")
-                        return@post
-                    }
-                    storeUploadedPresentation(call, server, json, scope)
-                }
+    post("${Constants.ENDPOINT_PRESENTATIONS}/upload") {
+        if (!call.allowedTo(server, DevicePermission.UPLOAD_FILES)) return@post
+        if (!server._fileUploadEnabled.value) {
+            call.respond(HttpStatusCode.Forbidden, """{"error":"file upload is disabled"}""")
+            return@post
+        }
+        storeUploadedPresentation(call, server, json, scope)
+    }
 
-                /**
-                 * POST /api/media/upload?name=clip.mp4
-    mediaUploadRoutes(server, scope)
+    /**
+     * POST /api/media/upload?name=clip.mp4
+     mediaUploadRoutes(server, scope)
 }
 
 private fun Route.mediaUploadRoutes(
-    server: CompanionServer,
-    scope: CoroutineScope,
+     server: CompanionServer,
+     scope: CoroutineScope,
 ) {
-                 * Body: the raw file bytes (application/octet-stream), streamed straight to disk.
-                 *
-                 * Streaming (rather than a base64 JSON body) keeps memory flat on both ends so
-                 * large video files don't OOM the phone or the desktop. Saves to
-                 * ~/.churchpresenter/device_media/ and returns the absolute path so the companion
-                 * can Go Live / Add to Schedule a local MediaItem pointing at it.
-                 *
-                 * Response: { "ok": true, "path": "<abs path>", "name": "<title>", "mediaType": "local|audio" }
-                 */
-                post(Constants.ENDPOINT_MEDIA_UPLOAD) {
-                    if (!call.allowedTo(server, DevicePermission.UPLOAD_FILES)) return@post
-                    if (!server._fileUploadEnabled.value) {
-                        call.respond(HttpStatusCode.Forbidden, """{"error":"file upload is disabled"}""")
-                        return@post
-                    }
-                    try {
-                        val maxBytes = server._maxMediaUploadMb.value.toLong() * 1024 * 1024
-                        val contentLength = call.request.headers["Content-Length"]?.toLongOrNull() ?: 0L
-                        if (contentLength > maxBytes) {
-                            call.respond(
-                                HttpStatusCode.PayloadTooLarge,
-                                """{"error":"file too large (max ${server._maxMediaUploadMb.value} MB)"}"""
-                            )
-                            return@post
-                        }
-                        val rawName = call.request.queryParameters["name"]
-                        if (rawName.isNullOrBlank()) {
-                            call.respond(HttpStatusCode.BadRequest, """{"error":"name query parameter is required"}""")
-                            return@post
-                        }
-                        val safeName = File(rawName).name.ifBlank { "upload.mp4" }
-                        val ext = safeName.substringAfterLast('.', "").lowercase()
-                        // Accept exactly what the desktop media player (VLC) can play.
-                        if (ext !in Constants.VIDEO_EXTENSIONS && ext !in Constants.AUDIO_EXTENSIONS) {
-                            call.respond(
-                                HttpStatusCode.UnsupportedMediaType,
-                                """{"error":"unsupported file type: $ext"}"""
-                            )
-                            return@post
-                        }
-                        val uploadDir = File(
-                            System.getProperty("user.home"),
-                            ".churchpresenter/device_media"
-                        ).also { it.mkdirs() }
-                        val uniqueName = if (File(uploadDir, safeName).exists()) {
-                            val ts   = System.currentTimeMillis()
-                            val base = safeName.substringBeforeLast('.', safeName)
-                            "${base}_$ts.$ext"
-                        } else safeName
-                        val file = File(uploadDir, uniqueName)
-                        // Stream the request body to disk with a fixed buffer (constant memory).
-                        val written = withContext(Dispatchers.IO) {
-                            call.receiveStream().use { input ->
-                                file.outputStream().use { out -> input.copyTo(out, bufferSize = 1 shl 20) }
-                            }
-                        }
-                        val mediaType = if (
-                            ext in Constants.AUDIO_EXTENSIONS
-                        ) Constants.MEDIA_TYPE_AUDIO else Constants.MEDIA_TYPE_LOCAL
-                        val uploadClientId = call.request.headers[Constants.HEADER_DEVICE_ID] ?: ""
-                        scope.launch { server.onInstantAction.emit(CompanionServer.RemoteInstantAction(
-                            actionType = "upload",
-                            title = RemoteLabel.Text(file.name),
-                            detail = RemoteLabel.Size(written),
-                            clientId = uploadClientId
-                        )) }
-                        val escapedPath = file.absolutePath.replace("\\", "\\\\").replace("\"", "\\\"")
-                        call.respondText(
-                            """{"ok":true,"path":"$escapedPath","name":"""" +
-                                """${file.nameWithoutExtension.replace("\"", "\\\"")}","mediaType":"$mediaType"}""",
-                            ContentType.Application.Json
-                        )
-                    } catch (e: IOException) {
-                        // The client went away mid-upload, or the file could not be written.
-                        call.respondUploadFailed(e)
-                    } catch (e: IllegalArgumentException) {
-                        call.respondUploadFailed(e)
-                    }
+     * Body: the raw file bytes (application/octet-stream), streamed straight to disk.
+     *
+     * Streaming (rather than a base64 JSON body) keeps memory flat on both ends so
+     * large video files don't OOM the phone or the desktop. Saves to
+     * ~/.churchpresenter/device_media/ and returns the absolute path so the companion
+     * can Go Live / Add to Schedule a local MediaItem pointing at it.
+     *
+     * Response: { "ok": true, "path": "<abs path>", "name": "<title>", "mediaType": "local|audio" }
+     */
+    post(Constants.ENDPOINT_MEDIA_UPLOAD) {
+        if (!call.allowedTo(server, DevicePermission.UPLOAD_FILES)) return@post
+        if (!server._fileUploadEnabled.value) {
+            call.respond(HttpStatusCode.Forbidden, """{"error":"file upload is disabled"}""")
+            return@post
+        }
+        try {
+            val maxBytes = server._maxMediaUploadMb.value.toLong() * 1024 * 1024
+            val contentLength = call.request.headers["Content-Length"]?.toLongOrNull() ?: 0L
+            if (contentLength > maxBytes) {
+                call.respond(
+                    HttpStatusCode.PayloadTooLarge,
+                    """{"error":"file too large (max ${server._maxMediaUploadMb.value} MB)"}""",
+                )
+                return@post
+            }
+            val rawName = call.request.queryParameters["name"]
+            if (rawName.isNullOrBlank()) {
+                call.respond(HttpStatusCode.BadRequest, """{"error":"name query parameter is required"}""")
+                return@post
+            }
+            val safeName = File(rawName).name.ifBlank { "upload.mp4" }
+            val ext = safeName.substringAfterLast('.', "").lowercase()
+            // Accept exactly what the desktop media player (VLC) can play.
+            if (ext !in Constants.VIDEO_EXTENSIONS && ext !in Constants.AUDIO_EXTENSIONS) {
+                call.respond(
+                    HttpStatusCode.UnsupportedMediaType,
+                    """{"error":"unsupported file type: $ext"}""",
+                )
+                return@post
+            }
+            val uploadDir = File(
+                System.getProperty("user.home"),
+                ".churchpresenter/device_media",
+            ).also { it.mkdirs() }
+            val uniqueName = if (File(uploadDir, safeName).exists()) {
+                val ts = System.currentTimeMillis()
+                val base = safeName.substringBeforeLast('.', safeName)
+                "${base}_$ts.$ext"
+            } else {
+                safeName
+            }
+            val file = File(uploadDir, uniqueName)
+            // Stream the request body to disk with a fixed buffer (constant memory).
+            val written = withContext(Dispatchers.IO) {
+                call.receiveStream().use { input ->
+                    file.outputStream().use { out -> input.copyTo(out, bufferSize = 1 shl 20) }
                 }
+            }
+            val mediaType = if (
+                ext in Constants.AUDIO_EXTENSIONS
+            ) {
+                Constants.MEDIA_TYPE_AUDIO
+            } else {
+                Constants.MEDIA_TYPE_LOCAL
+            }
+            val uploadClientId = call.request.headers[Constants.HEADER_DEVICE_ID] ?: ""
+            scope.launch {
+                server.onInstantAction.emit(
+                    CompanionServer.RemoteInstantAction(
+                        actionType = "upload",
+                        title = RemoteLabel.Text(file.name),
+                        detail = RemoteLabel.Size(written),
+                        clientId = uploadClientId,
+                    ),
+                )
+            }
+            val escapedPath = file.absolutePath.replace("\\", "\\\\").replace("\"", "\\\"")
+            call.respondText(
+                """{"ok":true,"path":"$escapedPath","name":"""" +
+                    """${file.nameWithoutExtension.replace("\"", "\\\"")}","mediaType":"$mediaType"}""",
+                ContentType.Application.Json,
+            )
+        } catch (e: IOException) {
+            // The client went away mid-upload, or the file could not be written.
+            call.respondUploadFailed(e)
+        } catch (e: IllegalArgumentException) {
+            call.respondUploadFailed(e)
+        }
+    }
 
-                // ── Presentation remote control endpoints ─────────────────────
+    // ── Presentation remote control endpoints ─────────────────────
 
-                /** GET /presentation-remote — mobile remote control web page */
+    /** GET /presentation-remote — mobile remote control web page */
 }
 
 /** Writes an uploaded deck to disk, evicts the previous device upload, and answers the client. */
@@ -316,15 +332,19 @@ private suspend fun storeUploadedPresentation(
         server.presentations._lastDeviceUploadedPresentationId = id
         val uploadClientId = call.request.headers[Constants.HEADER_DEVICE_ID] ?: ""
         scope.launch { server.onPresentationUploaded.emit(file) }
-        scope.launch { server.onInstantAction.emit(CompanionServer.RemoteInstantAction(
-            actionType = "upload",
-            title = RemoteLabel.Text(file.name),
-            detail = RemoteLabel.Size(fileBytes.size.toLong()),
-            clientId = uploadClientId
-        )) }
+        scope.launch {
+            server.onInstantAction.emit(
+                CompanionServer.RemoteInstantAction(
+                    actionType = "upload",
+                    title = RemoteLabel.Text(file.name),
+                    detail = RemoteLabel.Size(fileBytes.size.toLong()),
+                    clientId = uploadClientId,
+                ),
+            )
+        }
         call.respondText(
             """{"ok":true,"id":"$id","name":"${file.nameWithoutExtension.replace("\"", "\\\"")}"}""",
-            ContentType.Application.Json
+            ContentType.Application.Json,
         )
     } catch (e: IOException) {
         call.respondUploadFailed(e)
@@ -337,7 +357,7 @@ private suspend fun storeUploadedPresentation(
 internal suspend fun ApplicationCall.respondUploadFailed(e: Exception) {
     respond(
         HttpStatusCode.InternalServerError,
-        """{"error":"upload failed: ${e.message?.replace("\"", "\\\"")}"}"""
+        """{"error":"upload failed: ${e.message?.replace("\"", "\\\"")}"}""",
     )
 }
 

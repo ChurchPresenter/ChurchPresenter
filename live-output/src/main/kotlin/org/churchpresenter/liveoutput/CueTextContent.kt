@@ -1,24 +1,24 @@
 package org.churchpresenter.liveoutput
 
-import org.churchpresenter.presenter.BiblePresenter
-import org.churchpresenter.presenter.SongPresenter
-import org.churchpresenter.presenter.textOnly
-import org.churchpresenter.presenter.BibleSlideBackground
-import org.churchpresenter.presenter.SongSlideBackground
-import org.churchpresenter.presenter.contentRegion
-import org.churchpresenter.presenter.wholeOutputRegion
-import org.churchpresenter.announcements.presenter.AnnouncementsPresenter
-import org.churchpresenter.qa.presenter.QAQRCodePresenter
-import org.churchpresenter.qa.presenter.QAPresenter
-import org.churchpresenter.stt.presenter.STTPresenter
-import org.churchpresenter.dictionary.presenter.DictionaryPresenter
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import org.churchpresenter.announcements.presenter.AnnouncementsPresenter
+import org.churchpresenter.dictionary.presenter.DictionaryPresenter
 import org.churchpresenter.liveshow.BackgroundSource
 import org.churchpresenter.liveshow.Cue
+import org.churchpresenter.presenter.BiblePresenter
+import org.churchpresenter.presenter.BibleSlideBackground
+import org.churchpresenter.presenter.SongPresenter
+import org.churchpresenter.presenter.SongSlideBackground
+import org.churchpresenter.presenter.contentRegion
+import org.churchpresenter.presenter.textOnly
+import org.churchpresenter.presenter.wholeOutputRegion
+import org.churchpresenter.qa.presenter.QAPresenter
+import org.churchpresenter.qa.presenter.QAQRCodePresenter
 import org.churchpresenter.settings.ContentRegion
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.stt.presenter.STTPresenter
 
 // What the text cues draw on one output -- see [CueContent]. Where the three kinds of output have
 // drawn a cue differently, the difference is written against [OutputSurfaceKind] here.

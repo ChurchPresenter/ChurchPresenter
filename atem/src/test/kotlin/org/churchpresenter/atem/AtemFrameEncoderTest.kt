@@ -3,8 +3,8 @@ package org.churchpresenter.atem
 import java.nio.ByteBuffer
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNotEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 
 /**
@@ -104,8 +104,12 @@ class AtemFrameEncoderTest {
     fun `output is never larger than the input`() {
         // The chunker sizes its send buffer on this guarantee; a growing compressor would overrun it.
         val mixed = ByteBuffer.allocate(6 * 8).apply {
-            putLong(0xAAL); putLong(0xAAL); putLong(0xAAL); putLong(0xAAL)  // a run
-            putLong(0xBBL); putLong(0xCCL)                                   // then two singletons
+            putLong(0xAAL)
+            putLong(0xAAL)
+            putLong(0xAAL)
+            putLong(0xAAL) // a run
+            putLong(0xBBL)
+            putLong(0xCCL) // then two singletons
         }.array()
         val out = AtemFrameEncoder.encodeRLE(mixed)
         assertTrue(out.size <= mixed.size, "RLE output must never exceed its input length")
@@ -130,7 +134,11 @@ class AtemFrameEncoderTest {
         // verbatim" path, not the header path. Below the threshold the output is the input.
         val a = 0x0101010101010101L
         val b = 0x0202020202020202L
-        val input = ByteBuffer.allocate(3 * 8).apply { putLong(a); putLong(a); putLong(b) }.array()
+        val input = ByteBuffer.allocate(3 * 8).apply {
+            putLong(a)
+            putLong(a)
+            putLong(b)
+        }.array()
         val out = AtemFrameEncoder.encodeRLE(input)
         assertTrue(out.contentEquals(input), "a run too short to compress must survive unchanged")
         assertNotEquals(AtemFrameEncoder.RLE_HEADER, out.longAt(0), "no header may be emitted for it")
@@ -144,9 +152,14 @@ class AtemFrameEncoderTest {
         val b = 0x0404040404040404L
         val c = 0x0505050505050505L
         val input = ByteBuffer.allocate(8 * 8).apply {
-            putLong(a); putLong(a)                                     // short run -> literals
-            putLong(b)                                                 // breaks it
-            putLong(c); putLong(c); putLong(c); putLong(c); putLong(c)  // long run -> header
+            putLong(a)
+            putLong(a) // short run -> literals
+            putLong(b) // breaks it
+            putLong(c)
+            putLong(c)
+            putLong(c)
+            putLong(c)
+            putLong(c) // long run -> header
         }.array()
         val out = AtemFrameEncoder.encodeRLE(input)
         assertEquals(a, out.longAt(0), "the short run is written out verbatim")
@@ -166,7 +179,12 @@ class AtemFrameEncoderTest {
         val y = 0x2222222222222222L
         val z = 0x3333333333333333L
         val buf = ByteBuffer.allocate(6 * 8).apply {
-            putLong(x); putLong(y); putLong(z); putLong(z); putLong(z); putLong(z)
+            putLong(x)
+            putLong(y)
+            putLong(z)
+            putLong(z)
+            putLong(z)
+            putLong(z)
         }.array()
 
         val out = AtemFrameEncoder.encodeRLE(buf)

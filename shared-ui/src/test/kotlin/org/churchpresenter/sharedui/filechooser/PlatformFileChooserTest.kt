@@ -212,7 +212,10 @@ class PlatformFileChooserTest {
         val frame = recordingFrame()
         var owner: JFrame? = null
 
-        showOwned(frame) { owner = it; JFileChooser.CANCEL_OPTION }
+        showOwned(frame) {
+            owner = it
+            JFileChooser.CANCEL_OPTION
+        }
 
         assertEquals(frame, owner, "an unowned dialog loses the app icon and the modality")
     }
@@ -722,7 +725,7 @@ class PlatformFileChooserTest {
             listOf(
                 FileNameExtensionFilter("PowerPoint", "pptx", "ppt"),
                 FileNameExtensionFilter("PDF", "pdf"),
-            )
+            ),
         )
 
         assertEquals(listOf("pptx", "ppt", "pdf"), extensions)
@@ -734,7 +737,7 @@ class PlatformFileChooserTest {
             listOf(
                 FileNameExtensionFilter("Presentations", "pptx", "pdf"),
                 FileNameExtensionFilter("Documents", "pdf", "docx"),
-            )
+            ),
         )
 
         assertEquals(listOf("pptx", "pdf", "docx"), extensions, "a repeated extension would be offered twice")
@@ -957,7 +960,7 @@ class PlatformFileChooserTest {
     @Test
     fun `a cancelled native picker reads as cancelled`() = runBlocking {
         assertNull(
-            FileKitFileChooser.openWith(dir.toPath(), emptyList(), false, false) { _, _, _ -> null }
+            FileKitFileChooser.openWith(dir.toPath(), emptyList(), false, false) { _, _, _ -> null },
         )
         assertNull(
             FileKitFileChooser.openWith(dir.toPath(), emptyList(), false, true) { _, _, _ -> emptyList() },
@@ -1119,7 +1122,10 @@ class PlatformFileChooserTest {
         val result = FileKitFileChooser.withNativeDialog(
             context = "test",
             attempt = { "native" },
-            fallback = { fellBack = true; "swing" },
+            fallback = {
+                fellBack = true
+                "swing"
+            },
         )
 
         assertEquals("native", result)
@@ -1134,7 +1140,10 @@ class PlatformFileChooserTest {
         val result = FileKitFileChooser.withNativeDialog(
             context = "test",
             attempt = { throw IllegalStateException("no native dialog library") },
-            fallback = { fellBack = true; "swing" },
+            fallback = {
+                fellBack = true
+                "swing"
+            },
         )
 
         assertEquals("swing", result, "the operator still gets a dialog, just the Swing one")
@@ -1149,7 +1158,10 @@ class PlatformFileChooserTest {
 
         val result = FileKitFileChooser.withNativeDialog(
             context = "test",
-            attempt = { attempted = true; "native" },
+            attempt = {
+                attempted = true
+                "native"
+            },
             fallback = { "swing" },
         )
 
@@ -1168,7 +1180,10 @@ class PlatformFileChooserTest {
                 FileKitFileChooser.withNativeDialog(
                     context = "test",
                     attempt = { throw CancellationException("operator dismissed the dialog") },
-                    fallback = { fellBack = true; "swing" },
+                    fallback = {
+                        fellBack = true
+                        "swing"
+                    },
                 )
             }
         }

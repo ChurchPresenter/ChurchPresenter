@@ -13,8 +13,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
-import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.core.models.camera.CameraDeviceRef
+import org.churchpresenter.diagnostics.CrashReporter
 
 /**
  * The cameras this machine last reported, refreshed off the composition thread.
@@ -80,8 +80,8 @@ object CameraDeviceCatalog {
                 cameraEnumerationTags(facts, deviceName = "", ffmpegAvailable = true),
             extras = mapOf(
                 "camera_enumeration" to
-                    cameraEnumerationExtra(facts, deviceName = "", ffmpegAvailable = true)
-            )
+                    cameraEnumerationExtra(facts, deviceName = "", ffmpegAvailable = true),
+            ),
         )
     }
 }

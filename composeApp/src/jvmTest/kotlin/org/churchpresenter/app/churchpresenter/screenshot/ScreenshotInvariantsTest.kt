@@ -1,11 +1,11 @@
 package org.churchpresenter.app.churchpresenter.screenshot
 
+import org.churchpresenter.sharedui.screenshot.SCREENSHOT_ROOT
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import kotlin.test.fail
-import org.churchpresenter.sharedui.screenshot.SCREENSHOT_ROOT
 
 /**
  * The two rules that decide whether a screenshot is compared in CI at all.
@@ -89,9 +89,10 @@ class ScreenshotInvariantsTest {
             if (declared.endsWith("ScreenshotTest")) null else "${file.name}: class $declared"
         }
         assertEquals(
-            emptyList(), offenders,
+            emptyList(),
+            offenders,
             "the record job runs --tests '*ScreenshotTest*'; a class outside that pattern is never " +
-                "rendered in CI and its images are never compared"
+                "rendered in CI and its images are never compared",
         )
     }
 
@@ -120,10 +121,11 @@ class ScreenshotInvariantsTest {
                 .map { (i, line) -> "${file.name}:${i + 1}: ${line.trim()}" }
         }
         assertEquals(
-            emptyList(), offenders,
+            emptyList(),
+            offenders,
             "images are matched between the two sides of the comparison by their path relative to " +
                 "SCREENSHOT_ROOT, so one written elsewhere is not reported as differing — it has no " +
-                "counterpart and silently stops being compared"
+                "counterpart and silently stops being compared",
         )
     }
 
@@ -155,9 +157,10 @@ class ScreenshotInvariantsTest {
                     .map { (i, line) -> "${file.name}:${i + 1}: ${line.trim()}" }
             }
         assertEquals(
-            emptyList(), offenders,
+            emptyList(),
+            offenders,
             "pin the date instead — pass a fixed value in, the way AppPreviewStatisticsScreenshotTest " +
-                "does with FIXED_TODAY, so the committed image does not go stale overnight"
+                "does with FIXED_TODAY, so the committed image does not go stale overnight",
         )
     }
 
@@ -174,9 +177,10 @@ class ScreenshotInvariantsTest {
                     .map { (i, line) -> "${file.name}:${i + 1}: ${line.trim()}" }
             }
         assertEquals(
-            emptyList(), offenders,
+            emptyList(),
+            offenders,
             "SCREENSHOT_ROOT is the single definition of that path; a second copy moves out of step " +
-                "with it without anything noticing"
+                "with it without anything noticing",
         )
     }
 
@@ -193,7 +197,7 @@ class ScreenshotInvariantsTest {
         assertTrue(
             !SCREENSHOT_ROOT.startsWith("build/") && !SCREENSHOT_ROOT.contains("/build/"),
             "screenshots must be committed so they can be reviewed and approved; a root under " +
-                "build/ is git-ignored and wiped by `clean`, was $SCREENSHOT_ROOT"
+                "build/ is git-ignored and wiped by `clean`, was $SCREENSHOT_ROOT",
         )
     }
 

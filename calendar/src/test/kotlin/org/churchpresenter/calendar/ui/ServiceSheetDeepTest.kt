@@ -132,10 +132,12 @@ class ServiceSheetDeepTest {
     @Test
     fun `a service in a series is edited for one occurrence or for all of them`() {
         val first = service(id = "a", name = "Sunday Morning").copy(
-            seriesId = "series-1", repeat = ServiceRepeat.WEEKLY.id,
+            seriesId = "series-1",
+            repeat = ServiceRepeat.WEEKLY.id,
         )
         val second = service(id = "b", name = "Sunday Morning", date = TODAY.plusDays(7)).copy(
-            seriesId = "series-1", repeat = ServiceRepeat.WEEKLY.id,
+            seriesId = "series-1",
+            repeat = ServiceRepeat.WEEKLY.id,
         )
 
         withCalendar(documentWith(first, second)) {

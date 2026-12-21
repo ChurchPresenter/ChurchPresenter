@@ -1,11 +1,11 @@
 package org.churchpresenter.bibletab
 
+import org.churchpresenter.bible.BibleSearch
 import org.churchpresenter.bible.SpbFixture
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleSettings
 import java.io.File
 import java.nio.file.Files
-import org.churchpresenter.bible.BibleSearch
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -179,7 +179,7 @@ class BibleViewModelNavigationTest {
         assertTrue(
             vm.addCanonicalRefToSchedule(43, 3, 16) { name, ch, num, text, range, id ->
                 added += "$name $ch:$num|$text|$range|$id"
-            }
+            },
         )
 
         assertEquals(listOf("John 3:16|John three verse 16 text about light and truth.||43"), added)

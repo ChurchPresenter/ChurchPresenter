@@ -104,7 +104,7 @@ class CompanionServerBroadcastStateTest {
 
     @Test
     fun `re-sending the same auto-scroll interval broadcasts nothing`() {
-        // main.kt drives this from a LaunchedEffect keyed on the setting, so the desktop can call it
+        // Main.kt drives this from a LaunchedEffect keyed on the setting, so the desktop can call it
         // with an unchanged value on any recomposition. Without the guard every connected phone
         // takes a frame it has no use for.
         server.updateAutoScrollInterval(9)

@@ -608,7 +608,11 @@
     <string name="schedule_density_normal">Normal</string>
     <string name="schedule_density_detailed">Detaljerad</string>
     <string name="tooltip_schedule_options">Programalternativ</string>
-    <string name="schedule_show_buttons_under_title">Visa knappar under titeln</string>
+    <string name="schedule_row_buttons">Radknappar</string>
+    <string name="schedule_row_buttons_over_title">Över titeln</string>
+    <string name="schedule_row_buttons_play_menu">Meny</string>
+    <string name="schedule_row_buttons_under_title">Under titeln</string>
+    <string name="schedule_row_more">Fler alternativ</string>
     <string name="schedule_option_item_count">Antal poster</string>
     <string name="schedule_option_zoom">Zoomkontroller</string>
     <string name="schedule_option_icon_size">Ikonstorlek i verktygsfältet</string>

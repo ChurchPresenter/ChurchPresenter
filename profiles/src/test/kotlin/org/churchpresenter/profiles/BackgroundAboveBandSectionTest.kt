@@ -2,17 +2,17 @@
 
 package org.churchpresenter.profiles
 
-import kotlin.math.roundToInt
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.BackgroundConfig
-import org.churchpresenter.settings.BackgroundSettings
-import kotlin.test.assertTrue
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.BackgroundConfig
+import org.churchpresenter.settings.BackgroundSettings
 import org.churchpresenter.settings.utils.Constants
+import kotlin.math.roundToInt
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 /**
  * The Above The Band section: which surfaces offer it, what it offers them, and what it writes.

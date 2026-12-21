@@ -1,6 +1,5 @@
 package org.churchpresenter.atem
 
-import org.churchpresenter.diagnostics.CrashReporter
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -12,6 +11,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import org.churchpresenter.diagnostics.CrashReporter
 import java.net.DatagramPacket
 import java.net.DatagramSocket
 import java.net.InetAddress
@@ -85,14 +85,14 @@ class AtemClient(
         private const val CONNECT_TIMEOUT_MS = 5000
         private const val CMD_TIMEOUT_MS = 8000
         private const val MAX_RECV_BUF = 65536
-        private const val MAX_TRANSFER_RETRIES = 40   // ATEM sends "retry" while busy, e.g. clearing the clip pool
+        private const val MAX_TRANSFER_RETRIES = 40 // ATEM sends "retry" while busy, e.g. clearing the clip pool
         private const val RETRY_BACKOFF_MS = 250L
         private const val MAX_IN_FLIGHT = 2048
-        private const val KEEPALIVE_INTERVAL_MS = 1500L   // drain+ack cadence; 3x margin under the 5s timeout
-        private const val DRAIN_SOTIMEOUT_MS = 30         // short read window when draining the queue
-        private const val TEMP_SESSION_ID = 0x53AB        // client's placeholder until the ATEM assigns the real one
-        private const val SESSION_WAIT_MS = 1500L         // how long to wait for the real session id post-handshake
-        private const val HELLO_RESEND_MS = 500           // resend an unanswered hello this often
+        private const val KEEPALIVE_INTERVAL_MS = 1500L // drain+ack cadence; 3x margin under the 5s timeout
+        private const val DRAIN_SOTIMEOUT_MS = 30 // short read window when draining the queue
+        private const val TEMP_SESSION_ID = 0x53AB // client's placeholder until the ATEM assigns the real one
+        private const val SESSION_WAIT_MS = 1500L // how long to wait for the real session id post-handshake
+        private const val HELLO_RESEND_MS = 500 // resend an unanswered hello this often
 
         private const val FLAGS_SHIFT = 3
         private const val PACKET_LEN_HIGH_MASK = 0x07
@@ -119,7 +119,7 @@ class AtemClient(
         /** Client hello packet, verbatim from sofie-atem-connection (COMMAND_CONNECT_HELLO). */
         private val CONNECT_HELLO = byteArrayOf(
             0x10, 0x14, 0x53, 0xAB.toByte(), 0x00, 0x00, 0x00, 0x00, 0x00, 0x3A, 0x00, 0x00,
-            0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+            0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
         )
 
         /** Commands worth buffering when received while waiting for something else. */
@@ -225,7 +225,7 @@ class AtemClient(
 
         var handshakeComplete = false
         try {
-            sessionId = TEMP_SESSION_ID   // temporary client session id, replaced by the ATEM's
+            sessionId = TEMP_SESSION_ID // temporary client session id, replaced by the ATEM's
             lastReceivedPacketId = 0
             nextSendPacketId = 1
             helloReceived = false
@@ -252,7 +252,7 @@ class AtemClient(
             // sends the REAL session id in the packets right after the handshake. We must
             // capture it before sending any command, or the ATEM ignores them (8s timeout).
             if (collectState) {
-                val stateMap = collectState(sock)   // 2s drain also captures the real session
+                val stateMap = collectState(sock) // 2s drain also captures the real session
                 lastKnownState = parseAtemState(stateMap)
             } else {
                 awaitRealSession(SESSION_WAIT_MS)
@@ -311,7 +311,7 @@ class AtemClient(
         try {
             val deadline = System.currentTimeMillis() + timeoutMs
             while (sessionId == TEMP_SESSION_ID && System.currentTimeMillis() < deadline) {
-                receiveAndProcess()   // null on a read-window timeout — keep trying until deadline
+                receiveAndProcess() // null on a read-window timeout — keep trying until deadline
             }
         } finally {
             runCatching { socket?.soTimeout = prev }
@@ -348,7 +348,7 @@ class AtemClient(
             sendCommandAndWait(
                 "CKOn",
                 byteArrayOf(mixEffect.toByte(), keyer.toByte(), if (onAir) 1 else 0, 0),
-                expectedResponse = null
+                expectedResponse = null,
             )
         }
     }
@@ -363,7 +363,7 @@ class AtemClient(
             sendCommandAndWait(
                 "CDsL",
                 byteArrayOf(keyer.toByte(), if (onAir) 1 else 0, 0, 0),
-                expectedResponse = null
+                expectedResponse = null,
             )
         }
     }
@@ -377,7 +377,7 @@ class AtemClient(
             sendCommandAndWait(
                 "MAct",
                 byteArrayOf((index shr BITS_PER_BYTE).toByte(), index.toByte(), MACRO_RUN, 0),
-                expectedResponse = null
+                expectedResponse = null,
             )
         }
     }
@@ -430,8 +430,11 @@ class AtemClient(
 
     /** Cut the key [target] names on or off air, downstream or upstream as it says. */
     suspend fun setKeyOnAir(target: AtemKey, onAir: Boolean) {
-        if (target.useDsk) setDownstreamKeyerOnAir(target.keyer, onAir)
-        else setUpstreamKeyerOnAir(target.mixEffect, target.keyer, onAir)
+        if (target.useDsk) {
+            setDownstreamKeyerOnAir(target.keyer, onAir)
+        } else {
+            setUpstreamKeyerOnAir(target.mixEffect, target.keyer, onAir)
+        }
     }
 
     /** Disconnect and release the socket and the keepalive loop. The client is not reused after this. */
@@ -471,7 +474,7 @@ class AtemClient(
         slot: Int,
         frame: EncodedFrame,
         name: String,
-        onProgress: (Float) -> Unit = {}
+        onProgress: (Float) -> Unit = {},
     ) = withContext(Dispatchers.IO) {
         require(frame.data.isNotEmpty()) { "Nothing to upload — frame rendering produced no pixels" }
         val knownStills = lastKnownState?.stillSlots
@@ -515,7 +518,7 @@ class AtemClient(
         frameCount: Int,
         name: String,
         nextFrame: suspend (Int) -> EncodedFrame,
-        onProgress: (Float) -> Unit = {}
+        onProgress: (Float) -> Unit = {},
     ) = withContext(Dispatchers.IO) {
         require(frameCount > 0) { "Nothing to upload — clip rendering produced no frames" }
         // Locking a nonexistent store is silently ignored by the ATEM (LKOB never comes),
@@ -527,7 +530,7 @@ class AtemClient(
                 "Clip slot ${slot + 1} does not exist on this ATEM (available: 1–${knownClips.maxOf { it.index } + 1})"
             }
         }
-        val storeId = slot + 1   // clip stores are 1-based; store 0 is the still pool
+        val storeId = slot + 1 // clip stores are 1-based; store 0 is the still pool
 
         opMutex.withLock {
             // Drop any buffered clip-store state from before this upload so a later readiness wait
@@ -537,14 +540,14 @@ class AtemClient(
                 "LOCK",
                 buildLockPayload(storeId, locked = true),
                 "LKOB",
-                timeout = commandTimeoutMs
+                timeout = commandTimeoutMs,
             )
             try {
                 // Clear the clip slot before uploading new frames
                 sendCommandAndWait(
                     "CMPC",
                     ByteArray(CMPC_PAYLOAD_SIZE).also { it[0] = slot.toByte() },
-                    expectedResponse = null
+                    expectedResponse = null,
                 )
 
                 for (frameIdx in 0 until frameCount) {
@@ -577,7 +580,7 @@ class AtemClient(
         slot: Int,
         expectedFrames: Int,
         timeoutMs: Long = 15_000,
-        onProgress: (Float) -> Unit = {}
+        onProgress: (Float) -> Unit = {},
     ): Boolean = withContext(Dispatchers.IO) {
         if (expectedFrames <= 0) return@withContext true
         opMutex.withLock {
@@ -587,7 +590,7 @@ class AtemClient(
                 val payload = try {
                     waitForAnyCommand(setOf("MPCS"), remaining).second
                 } catch (_: Exception) {
-                    return@withLock false   // no MPCS within the timeout
+                    return@withLock false // no MPCS within the timeout
                 }
                 if (payload.size >= MPCS_MIN_SIZE && (payload[0].toInt() and BYTE_MASK) == slot) {
                     val used = payload[1].toInt() == 1
@@ -613,7 +616,7 @@ class AtemClient(
         frameIndex: Int,
         frame: EncodedFrame,
         name: String?,
-        onProgress: (Float) -> Unit
+        onProgress: (Float) -> Unit,
     ) {
         val data = frame.data
         val dataBuf = java.nio.ByteBuffer.wrap(data)
@@ -629,8 +632,11 @@ class AtemClient(
         while (true) {
             val (cmd, payload) = waitForAnyCommand(setOf("FTCD", "FTDC", "FTDE"), commandTimeoutMs)
             // Ignore messages that belong to other transfers
-            val cmdTransferId = if (payload.size < 2) null
-                else ((payload[0].toInt() and 0xFF) shl 8) or (payload[1].toInt() and 0xFF)
+            val cmdTransferId = if (payload.size < 2) {
+                null
+            } else {
+                ((payload[0].toInt() and 0xFF) shl 8) or (payload[1].toInt() and 0xFF)
+            }
             if (cmdTransferId != transferId) continue
 
             when (cmd) {
@@ -679,8 +685,11 @@ class AtemClient(
      * ATEM grants chunkCount chunks of chunkSize bytes (rounded down to 8).
      */
     private fun sendGrantedChunks(payload: ByteArray, transfer: Transfer, alreadySent: Int): Int {
-        val chunkSize = if (payload.size < FTCD_MIN_SIZE) 0
-            else (u16(payload, OFFSET_FTCD_CHUNK_SIZE) / CHUNK_SIZE_ALIGNMENT) * CHUNK_SIZE_ALIGNMENT
+        val chunkSize = if (payload.size < FTCD_MIN_SIZE) {
+            0
+        } else {
+            (u16(payload, OFFSET_FTCD_CHUNK_SIZE) / CHUNK_SIZE_ALIGNMENT) * CHUNK_SIZE_ALIGNMENT
+        }
         val chunkCount = if (payload.size < FTCD_MIN_SIZE) 0 else u16(payload, OFFSET_FTCD_CHUNK_COUNT)
         val data = transfer.data
         var bytesSent = alreadySent
@@ -709,7 +718,7 @@ class AtemClient(
      */
     private fun sendRaw(bytes: ByteArray) {
         val sock = socket ?: error(
-            "ATEM connection to $host:$port is closed — connect() first (or the keepalive dropped it)"
+            "ATEM connection to $host:$port is closed — connect() first (or the keepalive dropped it)",
         )
         sock.send(DatagramPacket(bytes, bytes.size, address, port))
     }
@@ -750,7 +759,7 @@ class AtemClient(
         name: String,
         data: ByteArray,
         expectedResponse: String?,
-        timeout: Long = commandTimeoutMs
+        timeout: Long = commandTimeoutMs,
     ) {
         val pktId = sendCommand(name, data)
         if (expectedResponse == null) {
@@ -783,7 +792,7 @@ class AtemClient(
      */
     private fun receiveAndProcess(): List<Pair<String, ByteArray>>? {
         val pkt = receivePacket() ?: return null
-        lastReceivedAt = System.currentTimeMillis()   // liveness signal for the keepalive loop
+        lastReceivedAt = System.currentTimeMillis() // liveness signal for the keepalive loop
         if (pkt.size < HEADER_SIZE) return emptyList()
         val flags = (pkt[0].toInt() and BYTE_MASK) shr FLAGS_SHIFT
         // A second hello reply -- the switcher answering a resent hello after it had already
@@ -886,8 +895,9 @@ class AtemClient(
             val commands = receiveAndProcess() ?: break
             var result: Pair<String, ByteArray>? = null
             for (c in commands) {
-                if (result == null && c.first in names) result = c
-                else if (c.first in INTERESTING_COMMANDS) pendingCommands.add(c)
+                if (result == null && c.first in names) {
+                    result = c
+                } else if (c.first in INTERESTING_COMMANDS) pendingCommands.add(c)
             }
             if (result != null) return result
         }

@@ -7,9 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -17,10 +15,19 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.utils.UpdateCheckInterval
+import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import org.churchpresenter.sharedui.utils.OwnedDialogWindow
+import org.churchpresenter.sharedui.utils.SystemClipboard
+import org.churchpresenter.sharedui.utils.UrlOpener
+import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.update_dialog_check_interval
 import org.churchpresenter.strings.generated.resources.update_dialog_title
@@ -32,23 +39,15 @@ import org.churchpresenter.strings.generated.resources.update_interval_every_lau
 import org.churchpresenter.strings.generated.resources.update_interval_monthly
 import org.churchpresenter.strings.generated.resources.update_interval_never
 import org.churchpresenter.strings.generated.resources.update_interval_weekly
-import org.churchpresenter.sharedui.utils.LocalMainWindowState
-import org.churchpresenter.settings.utils.UpdateCheckInterval
-import org.churchpresenter.theme.ProvideUiScale
-import org.jetbrains.compose.resources.stringResource
-import java.io.File
-import java.io.OutputStream
-import java.io.InputStream
-import org.churchpresenter.sharedui.utils.SystemClipboard
-import org.churchpresenter.sharedui.utils.UrlOpener
-import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
-import org.churchpresenter.hosanna.composables.field.Dropdown
-import org.churchpresenter.hosanna.composables.model.MenuEntry
-import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing28
+import org.churchpresenter.theme.ProvideUiScale
+import org.jetbrains.compose.resources.stringResource
+import java.io.File
+import java.io.InputStream
+import java.io.OutputStream
 
 /**
  * The temp-file suffix for a downloaded installer, inferred from the release asset's URL so the
@@ -110,7 +109,7 @@ private fun updateIntervalLabel(interval: UpdateCheckInterval): String = when (i
 @Composable
 private fun UpdateIntervalDropdown(
     selected: UpdateCheckInterval,
-    onSelected: (UpdateCheckInterval) -> Unit
+    onSelected: (UpdateCheckInterval) -> Unit,
 ) {
     Dropdown(
         entries = UpdateCheckInterval.entries.map { MenuEntry.Item(it.name, updateIntervalLabel(it)) },
@@ -129,7 +128,7 @@ fun UpdateAvailableDialog(
     updateCheckInterval: UpdateCheckInterval,
     onUpdateCheckIntervalChange: (UpdateCheckInterval) -> Unit,
     onSkipVersion: (String) -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
 ) {
     if (result == null) return
 
@@ -143,9 +142,9 @@ fun UpdateAvailableDialog(
         onCloseRequest = onDismiss,
         state = rememberCenteredDialogState(mainWindowState, UPDATE_DIALOG_WIDTH, dialogHeight),
         title = stringResource(
-            if (hasUpdate) Res.string.update_dialog_title else Res.string.update_dialog_up_to_date_title
+            if (hasUpdate) Res.string.update_dialog_title else Res.string.update_dialog_up_to_date_title,
         ),
-        resizable = false
+        resizable = false,
     ) {
         ProvideUiScale {
             UpdateAvailableContent(
@@ -161,7 +160,7 @@ fun UpdateAvailableDialog(
                 onInstall = flow::install,
                 onSkipVersion = onSkipVersion,
                 onOpenReleasePage = { UrlOpener.launch(it) },
-                onDismiss = onDismiss
+                onDismiss = onDismiss,
             )
         }
     }
@@ -210,13 +209,13 @@ internal fun UpdateAvailableContent(
     onCancelDownload: () -> Unit = {},
     onSkipVersion: (String) -> Unit = {},
     /** How the release address is copied, for when the browser opens somewhere unhelpful. */
-    copyText: (String) -> Unit = { SystemClipboard.copy(it) }
+    copyText: (String) -> Unit = { SystemClipboard.copy(it) },
 ) {
     val updateInfo = (result as? UpdateCheckResult.Available)?.info
 
     Panel(
         modifier = Modifier.fillMaxSize(),
-        color = AppTheme.colors.surface
+        color = AppTheme.colors.surface,
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
             if (updateInfo != null) {
@@ -232,17 +231,16 @@ internal fun UpdateAvailableContent(
             if (isManualCheck) {
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(horizontal = spacing28, vertical = spacing06),
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
                         text = stringResource(Res.string.update_dialog_check_interval),
-                        style = AppTheme.typography.body,
-                        fontWeight = FontWeight.SemiBold,
-                        modifier = Modifier.weight(1f)
+                        style = AppTheme.typography.bodySemiBold,
+                        modifier = Modifier.weight(1f),
                     )
                     UpdateIntervalDropdown(
                         selected = updateCheckInterval,
-                        onSelected = onUpdateCheckIntervalChange
+                        onSelected = onUpdateCheckIntervalChange,
                     )
                 }
             }

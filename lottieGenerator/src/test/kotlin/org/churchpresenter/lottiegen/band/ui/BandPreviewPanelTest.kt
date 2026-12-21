@@ -10,9 +10,9 @@ import org.churchpresenter.lottiegen.band.BibleLottieGenViewModel
 import org.churchpresenter.lottiegen.ui.LottiePreviewProbe
 import java.io.File
 import java.nio.file.Files
+import kotlin.math.abs
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
-import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertTrue
 
@@ -57,9 +57,12 @@ class BandPreviewPanelTest {
     @Test
     fun `a Tamil sample is centred line by line on the band`() {
         val cfg = BibleLottieGenConfig(
-            bgColor = "#FF0000", bgAlpha = 100,
-            previewFontFamily = "Noto Sans Tamil", previewText1 = TAMIL_VERSE,
-            textAlign = BandTextAlign.CENTER, referenceAlign = BandTextAlign.CENTER,
+            bgColor = "#FF0000",
+            bgAlpha = 100,
+            previewFontFamily = "Noto Sans Tamil",
+            previewText1 = TAMIL_VERSE,
+            textAlign = BandTextAlign.CENTER,
+            referenceAlign = BandTextAlign.CENTER,
         )
         val vm = BibleLottieGenViewModel(scope, null, null, cfg)
         val deadline = System.currentTimeMillis() + 5_000

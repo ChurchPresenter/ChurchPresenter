@@ -33,7 +33,10 @@ class BulkRenameViewModelTest {
     @Test
     fun `changing an option builds nothing until a preview is showing`() = withTempDir("rename-options") { dir ->
         val built = mutableListOf<Triple<Boolean, Boolean, String>>()
-        val vm = model { _, strip, verse, case -> built += Triple(strip, verse, case); emptyList() }
+        val vm = model { _, strip, verse, case ->
+            built += Triple(strip, verse, case)
+            emptyList()
+        }
         vm.chooseFolder(dir)
 
         vm.setOptions(caseOption = "UPPERCASE")
@@ -51,7 +54,10 @@ class BulkRenameViewModelTest {
     @Test
     fun `going back leaves the preview, and later changes do not rebuild it`() = withTempDir("rename-back") { dir ->
         var builds = 0
-        val vm = model { _, _, _, _ -> builds++; emptyList() }
+        val vm = model { _, _, _, _ ->
+            builds++
+            emptyList()
+        }
         vm.chooseFolder(dir)
         vm.runPreview()
 

@@ -2,6 +2,8 @@ package org.churchpresenter.bibletab.catalog
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import org.churchpresenter.bibleformats.catalog.BibleSourceId
+import org.churchpresenter.bibleformats.catalog.InstallPhase
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_catalog_download_error_archive
 import org.churchpresenter.strings.generated.resources.bible_catalog_download_error_convert
@@ -13,6 +15,7 @@ import org.churchpresenter.strings.generated.resources.bible_catalog_download_er
 import org.churchpresenter.strings.generated.resources.bible_catalog_error_generic
 import org.churchpresenter.strings.generated.resources.bible_catalog_error_network
 import org.churchpresenter.strings.generated.resources.bible_catalog_error_rate_limited
+import org.churchpresenter.strings.generated.resources.bible_catalog_license_source_beblia
 import org.churchpresenter.strings.generated.resources.bible_catalog_license_source_ebible
 import org.churchpresenter.strings.generated.resources.bible_catalog_license_source_zefania
 import org.churchpresenter.strings.generated.resources.bible_catalog_no_directory
@@ -20,12 +23,9 @@ import org.churchpresenter.strings.generated.resources.bible_catalog_phase_conve
 import org.churchpresenter.strings.generated.resources.bible_catalog_phase_downloading
 import org.churchpresenter.strings.generated.resources.bible_catalog_phase_extracting
 import org.churchpresenter.strings.generated.resources.bible_catalog_phase_installing
+import org.churchpresenter.strings.generated.resources.bible_catalog_source_beblia
 import org.churchpresenter.strings.generated.resources.bible_catalog_source_ebible
 import org.churchpresenter.strings.generated.resources.bible_catalog_source_zefania
-import org.churchpresenter.strings.generated.resources.bible_catalog_license_source_beblia
-import org.churchpresenter.strings.generated.resources.bible_catalog_source_beblia
-import org.churchpresenter.bibleformats.catalog.BibleSourceId
-import org.churchpresenter.bibleformats.catalog.InstallPhase
 import org.jetbrains.compose.resources.StringResource
 
 internal fun phaseStringRes(phase: InstallPhase?): StringResource = when (phase) {

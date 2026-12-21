@@ -1,16 +1,5 @@
 package org.churchpresenter.crossword.ui
 
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing08
-import org.churchpresenter.theme.spacing10
-import org.churchpresenter.theme.spacing12
-import org.churchpresenter.theme.spacing16
-import org.churchpresenter.theme.spacing20
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
@@ -27,10 +16,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
-import org.churchpresenter.hosanna.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -43,13 +28,28 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
-import java.awt.FileDialog
-import java.awt.Frame
-import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.surface.VerticalDivider
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing20
+import java.awt.FileDialog
+import java.awt.Frame
+import java.io.File
 
 /** How long a status line stays on screen before it clears itself. */
 private const val STATUS_MESSAGE_MS = 3_000L
@@ -108,7 +108,7 @@ private fun LevelHeader(state: AdminState) {
     val index = state.levels.indexOf(state.currentLevel)
     Row(
         modifier = Modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing08),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Tip("Go to previous level") {
             IconButton(
@@ -121,10 +121,13 @@ private fun LevelHeader(state: AdminState) {
         }
 
         Text(
-            text = if (state.levels.isEmpty()) "No levels"
-            else "Level ${state.currentLevel}  (${index + 1} / ${state.levels.size})",
+            text = if (state.levels.isEmpty()) {
+                "No levels"
+            } else {
+                "Level ${state.currentLevel}  (${index + 1} / ${state.levels.size})"
+            },
             style = AppTheme.typography.title,
-            modifier = Modifier.padding(horizontal = spacing08)
+            modifier = Modifier.padding(horizontal = spacing08),
         )
 
         Tip("Go to next level") {
@@ -171,7 +174,7 @@ private fun UnexportedWarnings(state: AdminState) {
         Text(
             text = "⚠ Level ${templates.joinToString(", ")}: clues not yet entered",
             color = AppTheme.colors.tertiary,
-            style = AppTheme.typography.captionStrong
+            style = AppTheme.typography.captionSemiBold,
         )
     }
     if (unexported.isNotEmpty()) {
@@ -179,7 +182,7 @@ private fun UnexportedWarnings(state: AdminState) {
         Text(
             text = "⚠ Level ${unexported.joinToString(", ")} not exported",
             color = AppTheme.colors.error,
-            style = AppTheme.typography.captionStrong
+            style = AppTheme.typography.captionSemiBold,
         )
     }
 }
@@ -223,7 +226,7 @@ private fun BoxScope.ClueGutter(state: AdminState, editorStyle: TextStyle) {
                         text = if (placed) "●" else "⚠",
                         fontSize = AppTheme.typography.micro.fontSize,
                         color = if (placed) AppTheme.colors.success else AppTheme.colors.warning,
-                        modifier = Modifier.align(Alignment.Center)
+                        modifier = Modifier.align(Alignment.Center),
                     )
                 }
             }
@@ -236,19 +239,19 @@ private fun ActionBar(state: AdminState) {
     val scope = rememberCoroutineScope()
     Row(
         modifier = Modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing10),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Tip("Import a .txt plaintext puzzle file from disk into this level") {
             StandardButton(
                 text = Strings.importTxt,
                 onClick = {
-                openFileDialog("Load Plaintext", listOf("txt"))?.let { file ->
-                    scope.launch {
-                        state.edit(withContext(Dispatchers.IO) { file.readText(Charsets.UTF_8) })
-                        state.say("Imported ${file.name}")
+                    openFileDialog("Load Plaintext", listOf("txt"))?.let { file ->
+                        scope.launch {
+                            state.edit(withContext(Dispatchers.IO) { file.readText(Charsets.UTF_8) })
+                            state.say("Imported ${file.name}")
+                        }
                     }
-                }
-            },
+                },
                 hierarchy = ButtonHierarchy.Secondary,
             )
         }
@@ -278,7 +281,7 @@ private fun ActionBar(state: AdminState) {
         Tip(
             "Build the crossword grid and renumber clues in reading order " +
                 "(top→bottom, left→right). Also converts simplified formats to " +
-                "standard layout."
+                "standard layout.",
         ) {
             StandardButton(
                 text = Strings.fixReorder,
@@ -293,9 +296,9 @@ private fun ActionBar(state: AdminState) {
             StandardButton(
                 text = Strings.exportAll,
                 onClick = {
-                state.say(exportAllLevels())
-                state.refreshLevels()
-            },
+                    state.say(exportAllLevels())
+                    state.refreshLevels()
+                },
                 hierarchy = ButtonHierarchy.Secondary,
             )
         }
@@ -306,9 +309,9 @@ private fun ActionBar(state: AdminState) {
             StandardButton(
                 text = Strings.decodeAll,
                 onClick = {
-                state.say(decodeAllLevels())
-                state.refreshLevels()
-            },
+                    state.say(decodeAllLevels())
+                    state.refreshLevels()
+                },
                 hierarchy = ButtonHierarchy.Secondary,
             )
         }
@@ -318,9 +321,12 @@ private fun ActionBar(state: AdminState) {
         state.status?.let { message ->
             Text(
                 text = message,
-                color = if (state.statusIsError) AppTheme.colors.error
-                else AppTheme.colors.primary,
-                style = AppTheme.typography.caption
+                color = if (state.statusIsError) {
+                    AppTheme.colors.error
+                } else {
+                    AppTheme.colors.primary
+                },
+                style = AppTheme.typography.caption,
             )
         }
     }

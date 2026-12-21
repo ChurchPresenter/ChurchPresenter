@@ -9,7 +9,7 @@ data class StrongsEntry(
     val transliteration: String,
     val pronunciation: String,
     val definition: String,
-    val kjvUsage: String = ""
+    val kjvUsage: String = "",
 ) {
     val isHebrew: Boolean get() = number.startsWith("H")
     val isGreek: Boolean get() = number.startsWith("G")

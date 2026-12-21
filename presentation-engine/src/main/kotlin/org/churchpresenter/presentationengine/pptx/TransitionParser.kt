@@ -31,7 +31,7 @@ internal object TransitionParser {
         val p14DurMs: Long?,
         val childName: String?,
         val childDir: String?,
-        val childOrient: String?
+        val childOrient: String?,
     )
 
     fun parse(slide: XSLFSlide): SlideTransitionSpec? {

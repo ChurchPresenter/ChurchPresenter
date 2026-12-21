@@ -1,51 +1,55 @@
 package org.churchpresenter.schedule
 
-import org.churchpresenter.core.models.schedule.RowTiming
-import org.churchpresenter.calendar.model.RowClock
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.unit.Dp
-import org.churchpresenter.sharedui.composables.initialPassCombinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.icons.generated.resources.ic_drag_dots
+import org.churchpresenter.calendar.model.RowClock
+import org.churchpresenter.core.models.schedule.RowTiming
 import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.jetbrains.compose.resources.painterResource
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_drag_dots
+import org.churchpresenter.sharedui.composables.initialPassCombinedClickable
 import org.churchpresenter.sharedui.utils.Utils
-import androidx.compose.ui.graphics.lerp
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.RaisedFill
+import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.theme.raised
+import org.jetbrains.compose.resources.painterResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /** The grip a row is dragged by, and the chip naming what kind of row it is -- or its [thumbnail]. */
 @Composable
@@ -58,26 +62,27 @@ internal fun ScheduleRowDragHandle(
     /** Thumbnails are on: a chip takes a tile's width too, so every title starts at one x. */
     thumbnailSlot: Boolean,
 ) {
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(spacing04),
-            verticalAlignment = Alignment.CenterVertically,
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .pointerHoverIcon(PointerIcon.Hand)
+            .then(dragHandleModifier),
+    ) {
+        Icon(
+            painter = painterResource(IconRes.drawable.ic_drag_dots),
+            contentDescription = null,
+            tint = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.45f),
             modifier = Modifier
-                .pointerHoverIcon(PointerIcon.Hand)
-                .then(dragHandleModifier)
-        ) {
-            Icon(
-                painter = painterResource(IconRes.drawable.ic_drag_dots),
-                contentDescription = null,
-                tint = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.45f),
-                modifier = Modifier
-                    .width(4.dp)
-                    .height(16.dp)
-            )
-            if (!isSection) {
-                val (chipBg, chipFg) = scheduleChipColors(scheduleItemPaletteIndex(item))
-                if (thumbnail != null) {
-                    ScheduleRowThumbnail(item, thumbnail, density, chipBg, chipFg)
-                } else Box(
+                .width(4.dp)
+                .height(16.dp),
+        )
+        if (!isSection) {
+            val (chipBg, chipFg) = scheduleChipColors(scheduleItemPaletteIndex(item))
+            if (thumbnail != null) {
+                ScheduleRowThumbnail(item, thumbnail, density, chipBg, chipFg)
+            } else {
+                Box(
                     modifier = if (thumbnailSlot) Modifier.width(density.thumbnailWidth()) else Modifier,
                     contentAlignment = Alignment.Center,
                 ) {
@@ -86,18 +91,19 @@ internal fun ScheduleRowDragHandle(
                             .testTag(SCHEDULE_ROW_TYPE_CHIP_TAG)
                             .size(26.dp)
                             .background(chipBg, AppTheme.shapes.tile),
-                        contentAlignment = Alignment.Center
+                        contentAlignment = Alignment.Center,
                     ) {
                         Icon(
                             imageVector = scheduleItemIcon(item),
                             contentDescription = null,
                             tint = chipFg,
-                            modifier = Modifier.size(SCHEDULE_TYPE_ICON_SIZE)
+                            modifier = Modifier.size(SCHEDULE_TYPE_ICON_SIZE),
                         )
                     }
                 }
             }
         }
+    }
 }
 
 /** A row's thumbnail tile (#1050). */
@@ -135,13 +141,13 @@ private fun ScheduleRowThumbnail(
             .size(width, width / THUMBNAIL_ASPECT)
             .clip(AppTheme.shapes.swatch)
             .background(AppTheme.colors.projector)
-            .border(1.dp, AppTheme.colors.outlineVariant.copy(alpha = 0.6f), AppTheme.shapes.swatch)
+            .border(1.dp, AppTheme.colors.outlineVariant.copy(alpha = 0.6f), AppTheme.shapes.swatch),
     ) {
         Image(
             bitmap = thumbnail,
             contentDescription = null,
             contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier.fillMaxSize(),
         )
         Box(
             modifier = Modifier
@@ -149,13 +155,13 @@ private fun ScheduleRowThumbnail(
                 .padding(spacing02)
                 .size(THUMBNAIL_BADGE_SIZE)
                 .background(chipBg, AppTheme.shapes.tag),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             Icon(
                 imageVector = scheduleItemIcon(item),
                 contentDescription = null,
                 tint = chipFg,
-                modifier = Modifier.size(THUMBNAIL_BADGE_ICON_SIZE)
+                modifier = Modifier.size(THUMBNAIL_BADGE_ICON_SIZE),
             )
         }
     }
@@ -191,58 +197,58 @@ internal fun ScheduleRowTitle(
     onEditActions: () -> Unit = {},
     /** Set on a done row: the ↺ among the hover buttons that makes it not done. */
     onMarkNotDone: (() -> Unit)? = null,
+    moreButton: (@Composable () -> Unit)? = null,
 ) {
     val isSection = item is ScheduleItem.LabelItem
-        Box(modifier = modifier) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .initialPassCombinedClickable(
-                        onClick = { onSelect() },
-                        onDoubleClick = if (!isSection) { { onPresent() } } else null
-                    ),
+    Box(modifier = modifier) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .initialPassCombinedClickable(
+                    onClick = { onSelect() },
+                    onDoubleClick = if (!isSection) { { onPresent() } } else null,
+                ),
 
-                verticalArrangement = Arrangement.Center
-            ) {
-                if (isSection) {
-                    Text(
-                        text = item.displayText,
-                        style = AppTheme.typography.label,
-                        fontWeight = FontWeight.Bold,
-                        letterSpacing = 1.sp,
-                        color = look.sectionText,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                } else {
-                    ScheduleItemContent(
-                        item = item,
-                        density = look.density,
-                        isSelected = look.isSelected,
-                        timing = look.timing,
-                        clock = look.clock,
-                        isLive = look.isLive,
-                    )
-                }
-            }
-
-            if (!legacyRowActions) {
-                ScheduleRowHoverActions(
-                    isSection = isSection,
-                    alpha = actionsAlpha,
-                    cardBg = cardBg,
-                    onSelect = onSelect,
-                    onMoveUp = onMoveUp,
-                    onMoveDown = onMoveDown,
-                    onToggleNote = onToggleNote,
-                    onRemove = onRemove,
-                    onPresent = onPresent,
-                    onEditLabel = onEditLabel,
-                    onEditActions = onEditActions,
-                    onMarkNotDone = onMarkNotDone,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            if (isSection) {
+                Text(
+                    text = item.displayText,
+                    style = AppTheme.typography.labelBold,
+                    color = look.sectionText,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            } else {
+                ScheduleItemContent(
+                    item = item,
+                    density = look.density,
+                    isSelected = look.isSelected,
+                    timing = look.timing,
+                    clock = look.clock,
+                    isLive = look.isLive,
                 )
             }
         }
+
+        if (!legacyRowActions) {
+            ScheduleRowHoverActions(
+                isSection = isSection,
+                alpha = actionsAlpha,
+                cardBg = cardBg,
+                onSelect = onSelect,
+                onMoveUp = onMoveUp,
+                onMoveDown = onMoveDown,
+                onToggleNote = onToggleNote,
+                onRemove = onRemove,
+                onPresent = onPresent,
+                onEditLabel = onEditLabel,
+                onEditActions = onEditActions,
+                onMarkNotDone = onMarkNotDone,
+                moreButton = moreButton,
+            )
+        }
+    }
 }
 
 @Composable
@@ -258,14 +264,14 @@ internal fun BoxScope.ScheduleRowAccent(leftAccent: Color) {
     Box(
         modifier = Modifier
             .matchParentSize()
-            .padding(start = ACCENT_START, top = ACCENT_INSET, bottom = ACCENT_INSET)
+            .padding(start = ACCENT_START, top = ACCENT_INSET, bottom = ACCENT_INSET),
     ) {
         Box(
             modifier = Modifier
                 .width(ACCENT_WIDTH)
                 .fillMaxHeight()
                 .testTag(SCHEDULE_ROW_ACCENT_TAG)
-                .background(leftAccent, AppTheme.shapes.mark)
+                .background(leftAccent, AppTheme.shapes.mark),
         )
     }
 }
@@ -308,3 +314,41 @@ internal fun scheduleRowColors(item: ScheduleItem, isSelected: Boolean, isLive: 
 
 /** A row's note as the card holds it: the saved [text], whether it is open, and what is being typed. */
 internal data class RowNote(val text: String, val expanded: Boolean, val typing: String)
+
+internal fun rowActionSize(isSection: Boolean) = if (isSection) IconButtonSize.Compact else IconButtonSize.Small
+
+private val CARD_LIFT = 2.dp
+private val CARD_LIFT_SELECTED = 4.dp
+private const val CARD_TOP_LIFT = 0.05f
+
+/**
+ * Raised off the list in its own color: a touch lighter along the top, a soft shadow, lifted further
+ * while selected and a step more under the pointer.
+ */
+@Composable
+internal fun Modifier.scheduleRowCard(colors: ScheduleRowColors, hovered: Boolean, isSelected: Boolean): Modifier =
+    raised(
+        CARD_SHAPE,
+        RaisedFill(
+            top = lerp(colors.card, AppTheme.colors.shine, CARD_TOP_LIFT),
+            bottom = colors.card,
+            ink = AppTheme.colors.onSurface,
+            highlight = Color.Transparent,
+            glow = AppTheme.colors.scrim,
+        ),
+        elevationPalette(),
+        hovered = hovered,
+        lift = if (isSelected) CARD_LIFT_SELECTED else CARD_LIFT,
+        moves = false,
+    )
+        .border(1.dp, colors.border, CARD_SHAPE)
+
+/** The title line's room: clear of the accent bar, and as tall as [density] asks of an item's row. */
+internal fun Modifier.scheduleTitleLine(isSection: Boolean, density: ScheduleDensity): Modifier {
+    val vertical = if (isSection) SECTION_ROW_PADDING else density.rowPadding()
+    // Where the accent used to stand, plus the gap after it: the bar is drawn over the card now, and
+    // this keeps the drag handle where it always was.
+    return padding(start = ACCENT_START + ACCENT_WIDTH + 5.dp, end = 6.dp, top = vertical, bottom = vertical)
+        .heightIn(min = if (isSection) 0.dp else density.rowMinHeight())
+        .height(IntrinsicSize.Min)
+}

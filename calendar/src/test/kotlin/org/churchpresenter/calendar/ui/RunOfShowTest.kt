@@ -23,7 +23,11 @@ class RunOfShowTest {
         song("a", "Amazing Grace"),
         ScheduleItem.MediaItem(id = "m", mediaUrl = "/clips/welcome.mp4", mediaTitle = "Welcome", mediaType = "local"),
         ScheduleItem.AnnouncementItem(
-            id = "t", text = "", isTimer = true, timerMode = TimerModes.DURATION, timerMinutes = 5,
+            id = "t",
+            text = "",
+            isTimer = true,
+            timerMode = TimerModes.DURATION,
+            timerMinutes = 5,
         ),
     )
 
@@ -123,7 +127,7 @@ class RunOfShowTest {
 
     @Test
     fun `an empty run of show asks for something to be added`() = withCalendar(
-        documentWith(service(items = emptyList(), planned = emptyMap()))
+        documentWith(service(items = emptyList(), planned = emptyMap())),
     ) {
         awaitText("Sunday Morning")
 

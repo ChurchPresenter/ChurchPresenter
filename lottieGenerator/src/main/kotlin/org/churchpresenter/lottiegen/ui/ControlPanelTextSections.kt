@@ -1,34 +1,32 @@
 package org.churchpresenter.lottiegen.ui
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.interaction.rowClick
-import org.churchpresenter.lottiegen.editor.ui.OptionDropdown
-import org.churchpresenter.hosanna.composables.model.MenuEntry
-import org.churchpresenter.hosanna.composables.field.Dropdown
-import java.text.MessageFormat
-import org.churchpresenter.lottiegen.ControlTag
-import org.churchpresenter.lottiegen.GuidedControl
-import org.churchpresenter.lottiegen.NoControlTag
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.sp
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.interaction.rowClick
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.lottiegen.ControlTag
+import org.churchpresenter.lottiegen.GuidedControl
 import org.churchpresenter.lottiegen.LottieGenState
+import org.churchpresenter.lottiegen.NoControlTag
 import org.churchpresenter.lottiegen.band.BandFontPicker
+import org.churchpresenter.lottiegen.editor.ui.OptionDropdown
 import org.churchpresenter.lottiegen.lottie.TextShaping
 import org.churchpresenter.lottiegen.lottie.rememberSystemFonts
 import org.churchpresenter.lottiegen.model.LottieFont
@@ -42,6 +40,7 @@ import org.churchpresenter.lottiegen.ui.components.SectionCard
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
+import java.text.MessageFormat
 
 private const val BOLD_WEIGHT = 700
 private const val NORMAL_WEIGHT = 400
@@ -61,8 +60,11 @@ internal fun TextSection(viewModel: LottieGenState, controlTag: ControlTag = NoC
             label = Strings.name,
             trailingIcon = if (cfg.hideName && cfg.nameText.isNotEmpty()) {
                 { HiddenFieldWarning(fieldHiddenTooltip(Strings.hideName)) }
-            } else null,
-            modifier = Modifier.fillMaxWidth().then(controlTag(GuidedControl.NAME)), singleLine = true,
+            } else {
+                null
+            },
+            modifier = Modifier.fillMaxWidth().then(controlTag(GuidedControl.NAME)),
+            singleLine = true,
         )
         LottieTextField(
             value = cfg.infoText,
@@ -70,8 +72,11 @@ internal fun TextSection(viewModel: LottieGenState, controlTag: ControlTag = NoC
             label = Strings.info,
             trailingIcon = if (cfg.hideInfo && cfg.infoText.isNotEmpty()) {
                 { HiddenFieldWarning(fieldHiddenTooltip(Strings.hideInfo)) }
-            } else null,
-            modifier = Modifier.fillMaxWidth().then(controlTag(GuidedControl.INFO)), singleLine = true,
+            } else {
+                null
+            },
+            modifier = Modifier.fillMaxWidth().then(controlTag(GuidedControl.INFO)),
+            singleLine = true,
         )
         LottieTextField(
             value = cfg.detailText,
@@ -79,8 +84,11 @@ internal fun TextSection(viewModel: LottieGenState, controlTag: ControlTag = NoC
             label = Strings.detail,
             trailingIcon = if (cfg.hideDetail && cfg.detailText.isNotEmpty()) {
                 { HiddenFieldWarning(fieldHiddenTooltip(Strings.hideDetail)) }
-            } else null,
-            modifier = Modifier.fillMaxWidth(), singleLine = true,
+            } else {
+                null
+            },
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true,
         )
     }
 }
@@ -108,8 +116,11 @@ private fun TextShapingRow(viewModel: LottieGenState) {
         onSelect = { mode -> viewModel.updateConfig { it.copy(textShaping = mode.key) } },
         modifier = Modifier.fillMaxWidth(),
     )
-    Text(Strings.textShapingHint, fontSize = AppTheme.typography.overline.fontSize, lineHeight = 14.sp,
-        color = Tokens.UnitText)
+    Text(
+        Strings.textShapingHint,
+        fontSize = AppTheme.typography.overline.fontSize,
+        color = Tokens.UnitText,
+    )
 }
 
 /** The family, the base size, and the two line sizes. */
@@ -143,7 +154,8 @@ private fun FontAndSizeRows(viewModel: LottieGenState, fontPicker: BandFontPicke
             value = cfg.baseSize,
             onCommit = { s -> viewModel.updateConfig { c -> c.copy(baseSize = s) } },
             range = MIN_BASE_SIZE..MAX_BASE_SIZE,
-            modifier = Modifier.weight(1f),)
+            modifier = Modifier.weight(1f),
+        )
     }
     FieldRow {
         LottieFloatField(
@@ -153,7 +165,8 @@ private fun FontAndSizeRows(viewModel: LottieGenState, fontPicker: BandFontPicke
             range = MIN_TEXT_EM..MAX_TEXT_EM,
             step = EM_STEP,
             decimals = 2,
-            modifier = Modifier.weight(1f),)
+            modifier = Modifier.weight(1f),
+        )
         LottieFloatField(
             label = Strings.infoSize,
             value = cfg.infoSize,
@@ -161,7 +174,8 @@ private fun FontAndSizeRows(viewModel: LottieGenState, fontPicker: BandFontPicke
             range = MIN_TEXT_EM..MAX_TEXT_EM,
             step = EM_STEP,
             decimals = 2,
-            modifier = Modifier.weight(1f),)
+            modifier = Modifier.weight(1f),
+        )
     }
     FieldRow {
         LottieFloatField(
@@ -171,7 +185,8 @@ private fun FontAndSizeRows(viewModel: LottieGenState, fontPicker: BandFontPicke
             range = MIN_TEXT_EM..MAX_TEXT_EM,
             step = EM_STEP,
             decimals = 2,
-            modifier = Modifier.weight(1f),)
+            modifier = Modifier.weight(1f),
+        )
         Box(Modifier.weight(1f))
     }
 }
@@ -257,13 +272,17 @@ internal fun ColorsSection(viewModel: LottieGenState) {
         Column(verticalArrangement = Arrangement.spacedBy(spacing10)) {
             FieldRow {
                 ColorPickerRow(
-                    Strings.colorNameText, cfg.nameColor, cfg.nameColorAlpha,
+                    Strings.colorNameText,
+                    cfg.nameColor,
+                    cfg.nameColorAlpha,
                     { viewModel.updateConfig { c -> c.copy(nameColor = it) } },
                     { viewModel.updateConfig { c -> c.copy(nameColorAlpha = it) } },
                     modifier = Modifier.weight(1f),
                 )
                 ColorPickerRow(
-                    Strings.colorInfoText, cfg.infoColor, cfg.infoColorAlpha,
+                    Strings.colorInfoText,
+                    cfg.infoColor,
+                    cfg.infoColorAlpha,
                     { viewModel.updateConfig { c -> c.copy(infoColor = it) } },
                     { viewModel.updateConfig { c -> c.copy(infoColorAlpha = it) } },
                     modifier = Modifier.weight(1f),
@@ -271,13 +290,17 @@ internal fun ColorsSection(viewModel: LottieGenState) {
             }
             FieldRow {
                 ColorPickerRow(
-                    Strings.colorDetailText, cfg.detailColor, cfg.detailColorAlpha,
+                    Strings.colorDetailText,
+                    cfg.detailColor,
+                    cfg.detailColorAlpha,
                     { viewModel.updateConfig { c -> c.copy(detailColor = it) } },
                     { viewModel.updateConfig { c -> c.copy(detailColorAlpha = it) } },
                     modifier = Modifier.weight(1f),
                 )
                 ColorPickerRow(
-                    Strings.colorAccent, cfg.accentColor, cfg.accentColorAlpha,
+                    Strings.colorAccent,
+                    cfg.accentColor,
+                    cfg.accentColorAlpha,
                     { viewModel.updateConfig { c -> c.copy(accentColor = it) } },
                     { viewModel.updateConfig { c -> c.copy(accentColorAlpha = it) } },
                     modifier = Modifier.weight(1f),
@@ -285,13 +308,17 @@ internal fun ColorsSection(viewModel: LottieGenState) {
             }
             FieldRow {
                 ColorPickerRow(
-                    Strings.colorBackground, cfg.bgColor, cfg.bgColorAlpha,
+                    Strings.colorBackground,
+                    cfg.bgColor,
+                    cfg.bgColorAlpha,
                     { viewModel.updateConfig { c -> c.copy(bgColor = it) } },
                     { viewModel.updateConfig { c -> c.copy(bgColorAlpha = it) } },
                     modifier = Modifier.weight(1f),
                 )
                 ColorPickerRow(
-                    Strings.colorBorder, cfg.borderColor, cfg.borderColorAlpha,
+                    Strings.colorBorder,
+                    cfg.borderColor,
+                    cfg.borderColorAlpha,
                     { viewModel.updateConfig { c -> c.copy(borderColor = it) } },
                     { viewModel.updateConfig { c -> c.copy(borderColorAlpha = it) } },
                     modifier = Modifier.weight(1f),
@@ -310,7 +337,7 @@ internal fun ColorsSection(viewModel: LottieGenState) {
             Row(
                 modifier = Modifier.fillMaxWidth().rowClick { viewModel.loadColorTheme(i) },
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(spacing08)
+                horizontalArrangement = Arrangement.spacedBy(spacing08),
             ) {
                 Text(
                     theme.name,

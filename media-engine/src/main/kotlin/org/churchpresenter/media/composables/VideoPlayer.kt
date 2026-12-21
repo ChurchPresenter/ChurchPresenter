@@ -4,9 +4,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.awt.SwingPanel
+import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.media.viewmodel.MediaViewModel
 import org.churchpresenter.media.viewmodel.SubtitleTrack
-import org.churchpresenter.diagnostics.Log
 import uk.co.caprica.vlcj.player.base.MediaPlayer
 import uk.co.caprica.vlcj.player.component.CallbackMediaPlayerComponent
 import uk.co.caprica.vlcj.player.component.EmbeddedMediaPlayerComponent
@@ -59,8 +59,11 @@ internal fun createMediaPlayerComponent(): Component? {
         // On the run's one libVLC (SharedVlcFactory), with the arguments the no-argument
         // constructors pass, so making a player no longer loads VLC.
         val factory = SharedVlcFactory.get()
-        if (isMacOS()) CallbackMediaPlayerComponent(factory, null, null, true, null, null, null, null)
-        else EmbeddedMediaPlayerComponent(factory, null, null, null, null)
+        if (isMacOS()) {
+            CallbackMediaPlayerComponent(factory, null, null, true, null, null, null, null)
+        } else {
+            EmbeddedMediaPlayerComponent(factory, null, null, null, null)
+        }
     } catch (@Suppress("TooGenericExceptionCaught") e: Throwable) {
         // The component loads libvlc: a missing or wrong-architecture library is an Error.
         val msg = e.message ?: e.toString()
@@ -98,11 +101,15 @@ fun VideoPlayer(
     viewModel: MediaViewModel,
     modifier: Modifier = Modifier,
     audioEnabled: Boolean = true,
-    audioDeviceId: String = ""
+    audioDeviceId: String = "",
 ) {
     val component = remember { createMediaPlayerComponent() } ?: return
     EmbeddedPlayback(
-        viewModel, component.mediaPlayer(), audioEnabled, audioDeviceId, release = { component.releasePlayer() },
+        viewModel,
+        component.mediaPlayer(),
+        audioEnabled,
+        audioDeviceId,
+        release = { component.releasePlayer() },
     )
     SwingPanel(factory = { component }, modifier = modifier)
 }

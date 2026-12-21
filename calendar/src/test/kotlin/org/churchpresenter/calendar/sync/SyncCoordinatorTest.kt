@@ -82,7 +82,12 @@ class SyncCoordinatorTest {
         updatedAt: String = "2026-09-19T00:00:00Z",
         version: Long = 1L,
     ) = PlannedService(
-        id = id, date = "2026-09-27", name = name, startTime = "10:00", updatedAt = updatedAt, version = version,
+        id = id,
+        date = "2026-09-27",
+        name = name,
+        startTime = "10:00",
+        updatedAt = updatedAt,
+        version = version,
         items = listOf(ScheduleItem.WebsiteItem("w", "https://church.example/live", "Stream")),
     )
 
@@ -94,13 +99,25 @@ class SyncCoordinatorTest {
         version: Long = 2L,
         editedAt: String = "2026-09-20T09:00:00Z",
     ) = RemoteService(
-        id = id, date = "2026-09-27", startTime = "10:00", name = name, rows = rows.toList(),
-        version = version, editedAt = editedAt,
+        id = id,
+        date = "2026-09-27",
+        startTime = "10:00",
+        name = name,
+        rows = rows.toList(),
+        version = version,
+        editedAt = editedAt,
     )
 
     private fun phoneDeletion(id: String, version: Long = 2L) =
-        RemoteService(id = id, date = "2026-09-20", startTime = "", name = "", deleted = true, version = version,
-            editedAt = "2026-09-20T09:00:00Z")
+        RemoteService(
+            id = id,
+            date = "2026-09-20",
+            startTime = "",
+            name = "",
+            deleted = true,
+            version = version,
+            editedAt = "2026-09-20T09:00:00Z",
+        )
 
     private fun registered(): String {
         relay.desktopToken = "desk-token"
@@ -195,7 +212,7 @@ class SyncCoordinatorTest {
                 services = listOf(localService("s1", "Restored", version = 3L)),
                 deletedServices = mapOf("s1" to "2026-09-18T00:00:00Z"),
                 deletedVersions = mapOf("s1" to 2L),
-            )
+            ),
         )
 
         coordinator().pushLocal(token, cursor = 0)
@@ -275,8 +292,14 @@ class SyncCoordinatorTest {
             reply
         }
         val coordinator = SyncCoordinator(
-            store, presetStore, RelayClient("https://relay.example", "inst", "install-A", racing), sealing, "install-A",
-            songs = { songs }, today = { today }, now = { Instant.parse("2026-09-20T12:00:00Z") },
+            store,
+            presetStore,
+            RelayClient("https://relay.example", "inst", "install-A", racing),
+            sealing,
+            "install-A",
+            songs = { songs },
+            today = { today },
+            now = { Instant.parse("2026-09-20T12:00:00Z") },
         )
 
         coordinator.sync(token, cursor = 0)
@@ -297,7 +320,8 @@ class SyncCoordinatorTest {
             RelayClient("https://relay.example", "inst", "install-A", alwaysStale),
             sealing,
             "install-A",
-            songs = { songs }, today = { today },
+            songs = { songs },
+            today = { today },
         )
 
         assertFailsWith<RelayFailure.Conflict> { coordinator.sync(token, 0) }

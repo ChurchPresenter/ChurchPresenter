@@ -13,9 +13,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.theme.keyboardFocusRing
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -30,16 +27,18 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.utils.Utils.parseHexColor
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.hoverTint
-import org.churchpresenter.theme.sunken
-import kotlin.math.roundToInt
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.theme.hoverTint
+import org.churchpresenter.theme.keyboardFocusRing
+import org.churchpresenter.theme.sunken
+import kotlin.math.roundToInt
 
 private const val CHECKERBOARD_COLOR = 0xFFCCCCCC
 private const val CHECKER_CELLS = 4
@@ -81,27 +80,24 @@ fun ColorPickerField(
             .hoverTint(AppTheme.shapes.control)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
-                indication = null
+                indication = null,
             ) { showDialog = true }
             .padding(start = spacing08, end = spacing08, top = spacing02, bottom = spacing02),
-        verticalArrangement = Arrangement.Center
+        verticalArrangement = Arrangement.Center,
     ) {
         if (label.isNotEmpty()) {
             Text(
                 text = label.uppercase(),
-                fontSize = AppTheme.typography.overline.fontSize,
-                lineHeight = 11.sp,
-                fontWeight = FontWeight.SemiBold,
-                letterSpacing = 0.sp,
+                style = AppTheme.typography.overlineSemiBold,
                 color = AppTheme.colors.onSurface.copy(alpha = 0.5f),
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis,
             )
             Spacer(Modifier.height(1.dp))
         }
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(spacing06)
+            horizontalArrangement = Arrangement.spacedBy(spacing06),
         ) {
             // A checkerboard under the color, so a translucent one shows its opacity rather than
             // reading as the solid color it is not.
@@ -109,7 +105,7 @@ fun ColorPickerField(
                 modifier = Modifier
                     .size(SWATCH_SIZE)
                     .clip(AppTheme.shapes.tag)
-                    .border(1.dp, AppTheme.colors.outline.copy(alpha = 0.4f), AppTheme.shapes.tag)
+                    .border(1.dp, AppTheme.colors.outline.copy(alpha = 0.4f), AppTheme.shapes.tag),
             ) {
                 Canvas(modifier = Modifier.matchParentSize()) {
                     val sq = size.width / CHECKER_CELLS
@@ -119,7 +115,7 @@ fun ColorPickerField(
                             drawRect(
                                 Color(CHECKERBOARD_COLOR),
                                 topLeft = Offset(col * sq, row * sq),
-                                size = Size(sq, sq)
+                                size = Size(sq, sq),
                             )
                         }
                     }
@@ -131,8 +127,7 @@ fun ColorPickerField(
                 text = if (opacity == null) color else "#" + color.removePrefix("#").takeLast(HEX_RGB_DIGITS),
                 style = AppTheme.typography.caption.copy(
                     fontSize = AppTheme.typography.label.fontSize,
-                    lineHeight = 14.sp,
-                    fontWeight = FontWeight.Medium
+                    fontWeight = FontWeight.Medium,
                 ),
                 color = AppTheme.colors.onSurfaceVariant,
                 // No weight(1f) here: this Row has no fillMaxWidth of its own, so a weighted
@@ -142,13 +137,14 @@ fun ColorPickerField(
                 // made siblings wrap prematurely even with visible room left. maxLines+ellipsis
                 // below already handles the rare long-value case without needing to expand.
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis,
             )
             if (opacity != null) {
                 Text(
                     text = "$opacity%",
-                    style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.caption.fontSize,
-                        lineHeight = 14.sp),
+                    style = AppTheme.typography.caption.copy(
+                        fontSize = AppTheme.typography.caption.fontSize,
+                    ),
                     color = AppTheme.colors.onSurfaceVariant.copy(alpha = OPACITY_TEXT_ALPHA),
                     maxLines = 1,
                 )

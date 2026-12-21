@@ -8,7 +8,7 @@ internal fun BibleViewModel.canonicalBookIdForDisplayIndex(displayIndex: Int): I
 internal fun BibleViewModel.canonicalRefForDisplay(
     displayBookIndex: Int,
     chapter: Int,
-    verse: Int?
+    verse: Int?,
 ): Triple<Int, Int, Int?>? {
     val bible = _primaryBible.value ?: return null
     val bookId = bible.getBookId(displayBookIndex)
@@ -22,7 +22,7 @@ internal fun BibleViewModel.displayIndexForBookName(bookName: String): Int =
 internal fun BibleViewModel.canonicalRefForBookName(
     bookName: String,
     chapter: Int,
-    verse: Int
+    verse: Int,
 ): Triple<Int, Int, Int>? {
     val displayIndex = displayIndexForBookName(bookName).takeIf { it >= 0 } ?: return null
     val (book, mappedChapter, mappedVerse) =

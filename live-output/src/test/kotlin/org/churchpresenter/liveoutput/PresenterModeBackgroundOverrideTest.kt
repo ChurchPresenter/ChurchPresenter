@@ -1,27 +1,27 @@
 package org.churchpresenter.liveoutput
 
-import org.churchpresenter.settings.BackgroundLook
-import org.churchpresenter.settings.MediaLook
-import org.churchpresenter.settings.OutputLook
-import org.churchpresenter.settings.SlideLook
 import androidx.compose.runtime.Composable
-import org.churchpresenter.presenter.LocalInMergedTile
-import androidx.compose.ui.test.hasTestTag
-import androidx.compose.ui.test.assertCountEquals
-import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.core.models.bible.SelectedVerse
-import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.media.viewmodel.MediaViewModel
+import org.churchpresenter.presenter.LocalInMergedTile
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.BackgroundLook
+import org.churchpresenter.settings.MediaLook
+import org.churchpresenter.settings.OutputLook
+import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.SlideLook
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.stt.STTManager
 import kotlin.test.Test
 import kotlin.test.assertTrue
@@ -30,7 +30,9 @@ import kotlin.test.assertTrue
 class PresenterModeBackgroundOverrideTest {
 
     private val verse = SelectedVerse(
-        bookName = "John", chapter = 3, verseNumber = 16,
+        bookName = "John",
+        chapter = 3,
+        verseNumber = 16,
         verseText = "For God so loved the world",
     )
 

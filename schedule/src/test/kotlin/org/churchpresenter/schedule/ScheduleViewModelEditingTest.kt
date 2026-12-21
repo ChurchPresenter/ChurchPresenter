@@ -1,7 +1,7 @@
 package org.churchpresenter.schedule
 
-import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.sharedui.models.Presenting
 import java.io.File
 import java.nio.file.Files
@@ -258,7 +258,7 @@ class ScheduleViewModelEditingTest {
             onPresentLowerThird = { d.items.add(it) },
             onPresentWebsite = { d.items.add(it) },
             onPresentScene = { d.items.add(it) },
-            onPresentDictionary = { d.items.add(it) }
+            onPresentDictionary = { d.items.add(it) },
         )
         return d
     }
@@ -298,7 +298,7 @@ class ScheduleViewModelEditingTest {
             word = "agathos",
             transliteration = "agathos",
             definition = "good",
-        )
+        ),
     )
 
     @Test
@@ -323,7 +323,7 @@ class ScheduleViewModelEditingTest {
             "announcement" to Presenting.ANNOUNCEMENTS,
             "website" to Presenting.WEBSITE,
             "scene" to Presenting.CANVAS,
-            "dict" to Presenting.ANNOUNCEMENTS
+            "dict" to Presenting.ANNOUNCEMENTS,
         )
         allItemTypes().filter { it.id in expected }.forEach { item ->
             assertEquals(listOf(expected.getValue(item.id)), vm.presentBare(item), "wrong tab for ${item.id}")
@@ -336,7 +336,7 @@ class ScheduleViewModelEditingTest {
         val lowerThird = allItemTypes().single { it.id == "lt" }
         assertTrue(
             vm.presentBare(lowerThird).isEmpty(),
-            "a lower third overlays the current output; it must not take the screen over"
+            "a lower third overlays the current output; it must not take the screen over",
         )
     }
 

@@ -1,9 +1,9 @@
 package org.churchpresenter.bibleformats
 
-import java.io.File
-import javax.xml.parsers.DocumentBuilderFactory
 import org.w3c.dom.Element
 import org.w3c.dom.Node
+import java.io.File
+import javax.xml.parsers.DocumentBuilderFactory
 
 /**
  * Reads USFX — the XML scripture format published by eBible.org — into the same [ParsedBible] the
@@ -35,7 +35,7 @@ object UsfxToSpbConverter {
         "HAG", "ZEC", "MAL",
         "MAT", "MRK", "LUK", "JHN", "ACT", "ROM", "1CO", "2CO", "GAL", "EPH", "PHP", "COL",
         "1TH", "2TH", "1TI", "2TI", "TIT", "PHM", "HEB", "JAS", "1PE", "2PE", "1JN", "2JN",
-        "3JN", "JUD", "REV"
+        "3JN", "JUD", "REV",
     ).withIndex().associate { (index, code) -> code to index + 1 }
 
     /**
@@ -46,10 +46,10 @@ object UsfxToSpbConverter {
      * front matter are editorial rather than part of any verse.
      */
     private val SKIPPED_ELEMENTS = setOf(
-        "f", "fe", "x", "ef", "ex",           // footnotes and cross references
-        "s", "r", "sp", "ms", "mr",           // headings, parallel refs, speaker labels
-        "toc", "h", "id", "ide", "rem",       // front matter
-        "fig", "cl", "cp", "va", "vp"         // figures and alternate numbering
+        "f", "fe", "x", "ef", "ex", // footnotes and cross references
+        "s", "r", "sp", "ms", "mr", // headings, parallel refs, speaker labels
+        "toc", "h", "id", "ide", "rem", // front matter
+        "fig", "cl", "cp", "va", "vp", // figures and alternate numbering
     )
     // `d` — the descriptor marker — is deliberately absent: it carries Psalm superscriptions and
     // prophetic-oracle titles, which are scripture rather than editorial, and in some translations
@@ -61,7 +61,7 @@ object UsfxToSpbConverter {
         name: String,
         language: String?,
         rights: String = "",
-        source: String = ""
+        source: String = "",
     ): ParsedBible {
         val factory = DocumentBuilderFactory.newInstance()
         factory.isNamespaceAware = false
@@ -80,7 +80,7 @@ object UsfxToSpbConverter {
             books = books,
             title = name,
             rights = rights,
-            source = source
+            source = source,
         )
     }
 
@@ -139,7 +139,7 @@ object UsfxToSpbConverter {
     /** Accumulates the running text into books/chapters/verses as the milestones go past. */
     private class Collector(
         private val bookNames: Map<String, String>,
-        private val language: String?
+        private val language: String?,
     ) {
         private var bookNumber: Int? = null
         private var bookName: String = ""
@@ -197,8 +197,8 @@ object UsfxToSpbConverter {
                     BibleBook(
                         number = number,
                         name = bookName,
-                        chapters = chapters.map { (chapter, verses) -> BibleChapter(chapter, verses) }
-                    )
+                        chapters = chapters.map { (chapter, verses) -> BibleChapter(chapter, verses) },
+                    ),
                 )
             }
             chapters.clear()

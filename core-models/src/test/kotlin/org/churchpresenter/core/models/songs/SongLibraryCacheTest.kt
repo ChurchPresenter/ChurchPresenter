@@ -310,7 +310,7 @@ class SongLibraryCacheTest {
         val storageDirectory = library.absolutePath.replace("\\", "\\\\")
         cacheFile.writeText(
             """{"storageDirectory":"$storageDirectory","songs":[""" +
-                """{"number":"1","title":"From an old cache","songbook":"Hymnal"}],"cachedSongs":[]}"""
+                """{"number":"1","title":"From an old cache","songbook":"Hymnal"}],"cachedSongs":[]}""",
         )
 
         assertEquals(

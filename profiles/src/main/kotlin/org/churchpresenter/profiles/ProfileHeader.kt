@@ -1,7 +1,5 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.interaction.chipClick
-import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -18,8 +16,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.LinkOff
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -27,10 +23,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.chipClick
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.output_profile_badge_full
 import org.churchpresenter.strings.generated.resources.output_profile_badge_lower_third
@@ -42,15 +41,14 @@ import org.churchpresenter.strings.generated.resources.profile_link_standalone
 import org.churchpresenter.strings.generated.resources.profile_not_in_use
 import org.churchpresenter.strings.generated.resources.profile_page_title
 import org.churchpresenter.strings.generated.resources.profile_shown_on
-import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.settings.utils.Constants
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.DefaultAppShapes
+import org.jetbrains.compose.resources.stringResource
 
 private const val BADGE_FILL_ALPHA = 0.16f
 
@@ -90,8 +88,7 @@ internal fun ProfilePageHeader(
                 ) {
                     Text(
                         text = stringResource(Res.string.profile_page_title, profile.displayName(), page.label()),
-                        fontSize = AppTheme.typography.headline.fontSize,
-                        fontWeight = FontWeight.SemiBold,
+                        style = AppTheme.typography.headlineSemiBold,
                         color = AppTheme.colors.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -181,8 +178,7 @@ internal fun OutputChip(label: String) {
         Box(Modifier.size(6.dp).background(AppTheme.colors.success, CircleShape))
         Text(
             label,
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.captionSmallSemiBold,
             color = AppTheme.colors.onPrimaryContainer,
             maxLines = 1,
         )
@@ -239,9 +235,7 @@ internal fun ProfileModeBadge(displayMode: String) {
     }
     Text(
         text = label.uppercase(),
-        fontSize = AppTheme.typography.micro.fontSize,
-        fontWeight = FontWeight.Bold,
-        letterSpacing = 0.6.sp,
+        style = AppTheme.typography.microBold,
         color = color,
         maxLines = 1,
         modifier = Modifier

@@ -1,15 +1,13 @@
 package org.churchpresenter.serverui
 
-import org.churchpresenter.hosanna.composables.interaction.tabSelect
-import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -19,9 +17,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -32,13 +27,15 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.theme.components.toggleRow
-import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.tabSelect
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.selection.SwitchControl
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing06
@@ -46,6 +43,8 @@ import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.components.toggleRow
+import org.churchpresenter.theme.keyboardFocusRing
 
 // The Server page's cards: one shell -- a tinted chip, the title, a line under it and the header's
 // own controls -- and the rows the cards are built from.
@@ -85,7 +84,7 @@ internal fun ServerSettingsCard(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(spacing08),
                 ) {
-                    Text(title, style = AppTheme.typography.title, fontWeight = FontWeight.Bold)
+                    Text(title, style = AppTheme.typography.titleBold)
                     titleExtra()
                 }
                 DimText(description)
@@ -126,7 +125,7 @@ internal fun ColumnScope.SwitchBlock(
             horizontalArrangement = Arrangement.spacedBy(spacing12),
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(title, style = AppTheme.typography.body, fontWeight = FontWeight.SemiBold)
+                Text(title, style = AppTheme.typography.bodySemiBold)
                 DimText(description)
             }
             SwitchControl(checked = checked, onCheckedChange = null, interactionSource = interaction)
@@ -212,8 +211,7 @@ internal fun CardTab(
             ) {
                 Text(
                     count.toString(),
-                    fontSize = AppTheme.typography.captionSmall.fontSize,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.captionSmallBold,
                     color = if (selected) primary else AppTheme.colors.onSurfaceVariant,
                 )
             }

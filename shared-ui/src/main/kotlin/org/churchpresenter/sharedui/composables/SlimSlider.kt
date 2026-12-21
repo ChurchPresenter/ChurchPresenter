@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.widthIn
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -32,11 +31,12 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.ElevationPalette
 import org.churchpresenter.theme.elevationPalette
 import kotlin.math.abs
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing10
 
 private const val DISABLED_ALPHA = 0.5f
 private const val HANDLE_REST_SCALE = 0.85f
@@ -99,7 +99,7 @@ fun SlimSlider(
     Row(
         modifier = modifier.alpha(if (enabled) 1f else DISABLED_ALPHA),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing10)
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
     ) {
         Box(
             modifier = Modifier
@@ -114,13 +114,19 @@ fun SlimSlider(
                 }
                 .pointerInput(enabled, start, end) {
                     detectHorizontalDragGestures(
-                        onDragStart = { offset -> dragging = true; seekToX(offset.x, size.width) },
-                        onDragEnd = { dragging = false; currentOnValueChangeFinished?.invoke() },
+                        onDragStart = { offset ->
+                            dragging = true
+                            seekToX(offset.x, size.width)
+                        },
+                        onDragEnd = {
+                            dragging = false
+                            currentOnValueChangeFinished?.invoke()
+                        },
                         onDragCancel = { dragging = false },
-                        onHorizontalDrag = { change, _ -> seekToX(change.position.x, size.width) }
+                        onHorizontalDrag = { change, _ -> seekToX(change.position.x, size.width) },
                     )
                 },
-            contentAlignment = Alignment.CenterStart
+            contentAlignment = Alignment.CenterStart,
         ) {
             Canvas(modifier = Modifier.fillMaxSize()) {
                 drawElevatedSlider(originFraction, fraction, handleScale, palette)
@@ -133,7 +139,7 @@ fun SlimSlider(
                 color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 1,
                 textAlign = TextAlign.End,
-                modifier = Modifier.widthIn(min = 44.dp)
+                modifier = Modifier.widthIn(min = 44.dp),
             )
         }
     }
@@ -158,11 +164,11 @@ private fun DrawScope.drawElevatedSlider(
         brush = Brush.verticalGradient(
             listOf(palette.wellShadow, palette.wellTop, palette.wellBottom),
             startY = top,
-            endY = top + trackH
+            endY = top + trackH,
         ),
         topLeft = Offset(0f, top),
         size = Size(size.width, trackH),
-        cornerRadius = radius
+        cornerRadius = radius,
     )
     if (fraction != originFraction) {
         val fillStart = size.width * minOf(originFraction, fraction)
@@ -171,11 +177,11 @@ private fun DrawScope.drawElevatedSlider(
             brush = Brush.horizontalGradient(
                 listOf(palette.accent.bottom, palette.accent.top),
                 startX = fillStart,
-                endX = fillStart + playedW.coerceAtLeast(trackH)
+                endX = fillStart + playedW.coerceAtLeast(trackH),
             ),
             topLeft = Offset(fillStart, top),
             size = Size(playedW, trackH),
-            cornerRadius = radius
+            cornerRadius = radius,
         )
     }
     // The raised knob: a soft drop shadow, then a top-lit disc with a hairline edge.
@@ -184,21 +190,21 @@ private fun DrawScope.drawElevatedSlider(
     drawCircle(
         color = palette.dropShadow.copy(alpha = KNOB_SHADOW_ALPHA),
         radius = knobR + 1.dp.toPx(),
-        center = Offset(hx, cy + 1.dp.toPx())
+        center = Offset(hx, cy + 1.dp.toPx()),
     )
     drawCircle(
         brush = Brush.verticalGradient(
             listOf(palette.key.top, palette.key.bottom),
             startY = cy - knobR,
-            endY = cy + knobR
+            endY = cy + knobR,
         ),
         radius = knobR,
-        center = Offset(hx, cy)
+        center = Offset(hx, cy),
     )
     drawCircle(
         color = palette.dropShadow.copy(alpha = KNOB_EDGE_ALPHA),
         radius = knobR,
         center = Offset(hx, cy),
-        style = Stroke(HAIRLINE.toPx())
+        style = Stroke(HAIRLINE.toPx()),
     )
 }

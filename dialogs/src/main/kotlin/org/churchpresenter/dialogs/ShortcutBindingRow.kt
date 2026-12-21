@@ -1,6 +1,5 @@
 package org.churchpresenter.dialogs
 
-import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -20,16 +19,12 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.DefaultAppShapes
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.sharedui.guide.guideTarget
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
@@ -39,14 +34,24 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.core.models.shortcuts.KeyChord
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_close
 import org.churchpresenter.icons.generated.resources.ic_undo
 import org.churchpresenter.icons.generated.resources.ic_warning
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
+import org.churchpresenter.sharedui.models.ShortcutAction
+import org.churchpresenter.sharedui.utils.keyCaps
+import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.shortcut_capture_conflict
 import org.churchpresenter.strings.generated.resources.shortcut_capture_title
 import org.churchpresenter.strings.generated.resources.shortcut_rebind_hint
@@ -54,22 +59,16 @@ import org.churchpresenter.strings.generated.resources.shortcut_recording_stop
 import org.churchpresenter.strings.generated.resources.shortcut_settings_clear
 import org.churchpresenter.strings.generated.resources.shortcut_settings_reset
 import org.churchpresenter.strings.generated.resources.shortcut_unbound
-import org.churchpresenter.core.models.shortcuts.KeyChord
-import org.churchpresenter.sharedui.models.ShortcutAction
-import org.churchpresenter.sharedui.utils.keyCaps
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.DefaultAppShapes
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /** Chords of a multi-key binding are drawn as two cap groups separated by this. */
 private const val CAP_GROUP_SEPARATOR = "/"
@@ -175,7 +174,7 @@ internal fun ShortcutBindingRow(
             // be put back. Offering both at once would widen every row for a control most never
             // need.
             val revert = stringResource(
-                if (customized) Res.string.shortcut_settings_reset else Res.string.shortcut_settings_clear
+                if (customized) Res.string.shortcut_settings_reset else Res.string.shortcut_settings_clear,
             )
             Tooltip(revert) {
                 IconButton(
@@ -229,7 +228,7 @@ internal fun ShortcutGestureRow(
             ) {
                 Text(
                     text = gesture,
-                    style = AppTheme.typography.captionStrong,
+                    style = AppTheme.typography.captionSemiBold,
                     color = colors.onSurfaceVariant,
                     maxLines = 1,
                 )
@@ -348,50 +347,50 @@ private fun KeycapBinding(
     }
 
     Tooltip(stringResource(Res.string.shortcut_rebind_hint)) {
-    Row(
-        modifier = modifier
-            .heightIn(min = 30.dp)
-            .border(1.dp, outline.copy(alpha = 0.45f), CHIP_SHAPE)
-            .clickable(
-                interactionSource = remember { MutableInteractionSource() },
-                indication = null,
-                onClick = onClick,
-            )
-            .padding(horizontal = spacing06, vertical = spacing04)
-            .semantics { contentDescription = label },
-        horizontalArrangement = Arrangement.spacedBy(spacing04),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        if (chords.isEmpty()) {
-            Text(
-                text = stringResource(Res.string.shortcut_unbound),
-                style = AppTheme.typography.captionStrong,
-                color = colors.onSurfaceVariant,
-                maxLines = 1,
-            )
-        }
-        chords.forEachIndexed { index, chord ->
-            if (index > 0) {
+        Row(
+            modifier = modifier
+                .heightIn(min = 30.dp)
+                .border(1.dp, outline.copy(alpha = 0.45f), CHIP_SHAPE)
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClick = onClick,
+                )
+                .padding(horizontal = spacing06, vertical = spacing04)
+                .semantics { contentDescription = label },
+            horizontalArrangement = Arrangement.spacedBy(spacing04),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (chords.isEmpty()) {
                 Text(
-                    text = CAP_GROUP_SEPARATOR,
-                    style = AppTheme.typography.captionSmall,
-                    color = colors.onSurfaceVariant.copy(alpha = 0.6f),
+                    text = stringResource(Res.string.shortcut_unbound),
+                    style = AppTheme.typography.captionSemiBold,
+                    color = colors.onSurfaceVariant,
+                    maxLines = 1,
                 )
             }
-            // Built with a loop rather than a mapped list: keyCaps() reads string resources and so
-            // has to be called from a composable context.
-            chord.keyCaps().forEachIndexed { part, cap ->
-                if (part > 0) {
+            chords.forEachIndexed { index, chord ->
+                if (index > 0) {
                     Text(
-                        text = "+",
+                        text = CAP_GROUP_SEPARATOR,
                         style = AppTheme.typography.captionSmall,
                         color = colors.onSurfaceVariant.copy(alpha = 0.6f),
                     )
                 }
-                Keycap(text = cap, background = background, outline = outline, content = content)
+                // Built with a loop rather than a mapped list: keyCaps() reads string resources and so
+                // has to be called from a composable context.
+                chord.keyCaps().forEachIndexed { part, cap ->
+                    if (part > 0) {
+                        Text(
+                            text = "+",
+                            style = AppTheme.typography.captionSmall,
+                            color = colors.onSurfaceVariant.copy(alpha = 0.6f),
+                        )
+                    }
+                    Keycap(text = cap, background = background, outline = outline, content = content)
+                }
             }
         }
-    }
     }
 }
 
@@ -411,8 +410,7 @@ private fun Keycap(text: String, background: Color, outline: Color, content: Col
     ) {
         Text(
             text = text,
-            style = AppTheme.typography.captionStrong,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.captionSemiBold,
             color = content,
             maxLines = 1,
         )
@@ -446,8 +444,7 @@ private fun RecordingChip(onCaptured: (KeyChord) -> Unit, modifier: Modifier = M
     ) {
         Text(
             text = stringResource(Res.string.shortcut_capture_title),
-            style = AppTheme.typography.captionStrong,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.captionSemiBold,
             color = colors.onPrimaryContainer,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

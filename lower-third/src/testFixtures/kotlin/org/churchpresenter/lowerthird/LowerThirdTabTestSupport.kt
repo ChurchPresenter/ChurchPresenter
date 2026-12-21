@@ -2,7 +2,6 @@
 
 package org.churchpresenter.lowerthird
 
-import org.churchpresenter.sharedui.utils.PreviewOutput
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
@@ -13,7 +12,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
-import org.churchpresenter.sharedui.screenshot.RENDER_TIMEOUT_MS
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -23,11 +21,13 @@ import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.AtemSettings
 import org.churchpresenter.settings.StreamingSettings
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.sharedui.screenshot.RENDER_TIMEOUT_MS
+import org.churchpresenter.sharedui.utils.PreviewOutput
 import org.churchpresenter.theme.ChurchPresenterTheme
 import org.churchpresenter.theme.ThemeMode
 import java.io.File
 import java.nio.file.Files
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
 
 /**
  * Harness and fixtures shared by the `LowerThirdTab` test classes.
@@ -175,7 +175,7 @@ fun lowerThirdTab(
                             settings(
                                 AppSettings(
                                     streamingSettings = StreamingSettings(
-                                        lowerThirdFolder = folder?.absolutePath ?: ""
+                                        lowerThirdFolder = folder?.absolutePath ?: "",
                                     ),
                                     atemSettings = if (atemReachable) {
                                         AtemSettings(
@@ -188,8 +188,8 @@ fun lowerThirdTab(
                                     } else {
                                         AtemSettings()
                                     },
-                                )
-                            )
+                                ),
+                            ),
                         )
                     }
                     val onSettingsChange: ((AppSettings) -> AppSettings) -> Unit = { transform ->
@@ -281,6 +281,9 @@ object LowerThirdLabel {
 
 @Composable
 private fun ThemedForTest(themeMode: ThemeMode?, content: @Composable () -> Unit) {
-    if (themeMode == null) MaterialTheme(content = content)
-    else ChurchPresenterTheme(themeMode = themeMode, content = content)
+    if (themeMode == null) {
+        MaterialTheme(content = content)
+    } else {
+        ChurchPresenterTheme(themeMode = themeMode, content = content)
+    }
 }

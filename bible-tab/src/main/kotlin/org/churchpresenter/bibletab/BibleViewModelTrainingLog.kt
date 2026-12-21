@@ -14,17 +14,17 @@ fun BibleViewModel.logLiveReference(reference: LiveReference) {
     val canonical = canonicalRefForDisplay(displayBookIndex, chapter, verseStart)
     val canonicalEnd = verseEnd?.let { canonicalRefForDisplay(displayBookIndex, chapter, it)?.third }
     TrainingDataLogger.logLiveReference(
-        book              = canonical?.first ?: canonicalBookIdForDisplayIndex(displayBookIndex),
-        chapter           = canonical?.second ?: chapter,
-        verseStart        = canonical?.third ?: verseStart,
-        verseEnd          = canonicalEnd ?: verseEnd,
-        source            = source,
-        segmentId         = lastDetectionSegmentId,
-        autoFollow        = autoFollow,
-        matchType         = matchType,
-        displayChapter    = chapter,
+        book = canonical?.first ?: canonicalBookIdForDisplayIndex(displayBookIndex),
+        chapter = canonical?.second ?: chapter,
+        verseStart = canonical?.third ?: verseStart,
+        verseEnd = canonicalEnd ?: verseEnd,
+        source = source,
+        segmentId = lastDetectionSegmentId,
+        autoFollow = autoFollow,
+        matchType = matchType,
+        displayChapter = chapter,
         displayVerseStart = verseStart,
-        displayVerseEnd   = verseEnd,
+        displayVerseEnd = verseEnd,
     )
 }
 
@@ -40,21 +40,25 @@ internal fun BibleViewModel.logOperatorFlag(
         ?.takeIf { it >= 0 }
     val canonical = if (displayIndex != null && chapter != null) {
         canonicalRefForDisplay(displayIndex, chapter, verseStart)
-    } else null
+    } else {
+        null
+    }
     val canonicalEnd = if (displayIndex != null && chapter != null && verseEnd != null) {
         canonicalRefForDisplay(displayIndex, chapter, verseEnd)?.third
-    } else null
+    } else {
+        null
+    }
     TrainingDataLogger.logOperatorFlag(
-        kind              = kind,
-        book              = canonical?.first ?: displayIndex?.let { canonicalBookIdForDisplayIndex(it) },
-        chapter           = canonical?.second ?: chapter,
-        verseStart        = canonical?.third ?: verseStart,
-        verseEnd          = canonicalEnd ?: verseEnd,
-        segmentId         = lastDetectionSegmentId,
-        matchType         = matchType,
-        displayChapter    = chapter,
+        kind = kind,
+        book = canonical?.first ?: displayIndex?.let { canonicalBookIdForDisplayIndex(it) },
+        chapter = canonical?.second ?: chapter,
+        verseStart = canonical?.third ?: verseStart,
+        verseEnd = canonicalEnd ?: verseEnd,
+        segmentId = lastDetectionSegmentId,
+        matchType = matchType,
+        displayChapter = chapter,
         displayVerseStart = verseStart,
-        displayVerseEnd   = verseEnd,
+        displayVerseEnd = verseEnd,
     )
 }
 
@@ -65,14 +69,14 @@ internal fun BibleViewModel.logDetectionOutcome(ref: DetectedReference, action: 
         ?.let { code -> Triple(code.first, code.second, ref.verseStart?.let { code.third }) }
         ?: canonicalRefForDisplay(ref.bookIndex, ref.chapter, ref.verseStart)
     TrainingDataLogger.logSuggestionOutcome(
-        suggestedBook    = canonical?.first ?: canonicalBookIdForDisplayIndex(ref.bookIndex),
+        suggestedBook = canonical?.first ?: canonicalBookIdForDisplayIndex(ref.bookIndex),
         suggestedChapter = canonical?.second ?: ref.chapter,
-        suggestedVerse   = canonical?.third ?: ref.verseStart,
-        action           = action,
-        correctedRef     = correctedRef,
-        matchType        = ref.matchTypeLabel(),
-        displayChapter   = ref.chapter,
-        displayVerse     = ref.verseStart,
+        suggestedVerse = canonical?.third ?: ref.verseStart,
+        action = action,
+        correctedRef = correctedRef,
+        matchType = ref.matchTypeLabel(),
+        displayChapter = ref.chapter,
+        displayVerse = ref.verseStart,
     )
 }
 

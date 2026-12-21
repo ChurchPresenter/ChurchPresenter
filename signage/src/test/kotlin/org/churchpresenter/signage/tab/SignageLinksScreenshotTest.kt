@@ -2,7 +2,6 @@
 
 package org.churchpresenter.signage.tab
 
-import org.churchpresenter.signage.smugmug.SmugMugProgress
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -23,15 +22,16 @@ import org.churchpresenter.signage.core.PlayerMessage
 import org.churchpresenter.signage.core.WebTestRun
 import org.churchpresenter.signage.hub.PairedScreen
 import org.churchpresenter.signage.hub.ScreenLink
-import kotlin.io.path.Path
-import kotlin.test.Test
 import org.churchpresenter.signage.smugmug.SmugMugAlbum
+import org.churchpresenter.signage.smugmug.SmugMugProgress
 import org.churchpresenter.signage.smugmug.SmugMugSite
 import org.churchpresenter.signage.smugmug.SmugMugState
 import org.churchpresenter.signage.smugmug.SmugMugSync
 import java.time.Clock
 import java.time.Instant
 import java.time.ZoneOffset
+import kotlin.io.path.Path
+import kotlin.test.Test
 
 /**
  * Playlists added by hand and the web page test, in both themes: the list with every kind and a
@@ -55,7 +55,10 @@ class SignageLinksScreenshotTest {
     )
     private val screen = PairedScreen("p", "Lobby", "h", Platform.LINUX_ARM64, "26.0.31", 1920, 1080, 0)
     private val link = ScreenLink(
-        "192.168.2.78", 0, "v", session = 1,
+        "192.168.2.78",
+        0,
+        "v",
+        session = 1,
         features = listOf(Features.WIPE, Features.STREAM, Features.WEB, Features.WEB_TEST),
         status = PlayerMessage.Status(showingPlaylistId = "folder:", cec = CecState.WORKING),
     )
@@ -83,7 +86,12 @@ class SignageLinksScreenshotTest {
         val rows = listOf("Lobby photos", "Kids wing", "Youth", "Office")
             .mapIndexed { i, name ->
                 PlaylistSummary(
-                    "smugmug:$i", name, pictures = 50, kind = SourceKind.SMUGMUG, detail = SMUGMUG_SITE, seconds = 8,
+                    "smugmug:$i",
+                    name,
+                    pictures = 50,
+                    kind = SourceKind.SMUGMUG,
+                    detail = SMUGMUG_SITE,
+                    seconds = 8,
                 )
             }
         val state = SignageFolderState(
@@ -150,8 +158,11 @@ class SignageLinksScreenshotTest {
             onAdd = {},
             onDismiss = {},
             initial = LinkPlaylist(
-                "link:2", "Fall retreat sign-up", "https://www.churchcenter.com/registrations/events/123",
-                LinkKind.WEB, interactive = InteractiveLink(120, listOf("pay.churchcenter.com")),
+                "link:2",
+                "Fall retreat sign-up",
+                "https://www.churchcenter.com/registrations/events/123",
+                LinkKind.WEB,
+                interactive = InteractiveLink(120, listOf("pay.churchcenter.com")),
             ),
         )
     }
@@ -164,10 +175,16 @@ class SignageLinksScreenshotTest {
                 onAdd = {},
                 onDismiss = {},
                 initial = LinkPlaylist(
-                    "link:3", "Photos", "https://photos.example.org", LinkKind.WEB, refreshMinutes = 60,
+                    "link:3",
+                    "Photos",
+                    "https://photos.example.org",
+                    LinkKind.WEB,
+                    refreshMinutes = 60,
                     interactive = InteractiveLink(
-                        90, listOf(InteractiveLink.ANY_HOST),
-                        idleUrl = "https://photos.example.org/slideshow", idlePrompt = "Tap the screen to start",
+                        90,
+                        listOf(InteractiveLink.ANY_HOST),
+                        idleUrl = "https://photos.example.org/slideshow",
+                        idlePrompt = "Tap the screen to start",
                         idleRefreshMinutes = 30,
                     ),
                 ),
@@ -182,10 +199,15 @@ class SignageLinksScreenshotTest {
                 onAdd = {},
                 onDismiss = {},
                 initial = LinkPlaylist(
-                    "link:4", "Photos", "https://photos.example.org", LinkKind.WEB,
+                    "link:4",
+                    "Photos",
+                    "https://photos.example.org",
+                    LinkKind.WEB,
                     interactive = InteractiveLink(
-                        90, listOf(InteractiveLink.ANY_HOST),
-                        idlePlaylistId = "folder:Events", idlePrompt = "Tap the screen to start",
+                        90,
+                        listOf(InteractiveLink.ANY_HOST),
+                        idlePlaylistId = "folder:Events",
+                        idlePrompt = "Tap the screen to start",
                     ),
                 ),
                 idlePlaylists = listOf(
@@ -205,7 +227,10 @@ class SignageLinksScreenshotTest {
             onAdd = {},
             onDismiss = {},
             initial = LinkPlaylist(
-                "link:3", "Events", "https://www.churchcenter.com/events", LinkKind.WEB,
+                "link:3",
+                "Events",
+                "https://www.churchcenter.com/events",
+                LinkKind.WEB,
                 pageCode = PageCode(
                     "header, .site-nav, footer {\n  display: none !important;\n}",
                     "document.querySelectorAll('a[href=\"/\"]')\n  .forEach(a => a.href = location.href);",

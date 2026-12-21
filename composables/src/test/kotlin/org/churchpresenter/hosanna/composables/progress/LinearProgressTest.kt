@@ -41,8 +41,12 @@ class LinearProgressTest {
         setContent {
             HosannaSurface {
                 LinearProgress(
-                    1f, width, label = "Downloading", detail = "30 of 30",
-                    status = ProgressStatus.Finished, statusText = "Done",
+                    1f,
+                    width,
+                    label = "Downloading",
+                    detail = "30 of 30",
+                    status = ProgressStatus.Finished,
+                    statusText = "Done",
                 )
             }
         }
@@ -56,10 +60,23 @@ class LinearProgressTest {
         setContent {
             HosannaSurface {
                 Column {
-                    LinearProgress(0.6f, width, label = "A", status = ProgressStatus.Failed, statusText = "Failed",
-                        retryText = "Retry", onRetry = { retries++ })
-                    LinearProgress(0.6f, width, label = "B", status = ProgressStatus.Paused, statusText = "Paused",
-                        retryText = "Retry")
+                    LinearProgress(
+                        0.6f,
+                        width,
+                        label = "A",
+                        status = ProgressStatus.Failed,
+                        statusText = "Failed",
+                        retryText = "Retry",
+                        onRetry = { retries++ },
+                    )
+                    LinearProgress(
+                        0.6f,
+                        width,
+                        label = "B",
+                        status = ProgressStatus.Paused,
+                        statusText = "Paused",
+                        retryText = "Retry",
+                    )
                 }
             }
         }

@@ -4,7 +4,15 @@ package org.churchpresenter.schedule
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.sharedui.testing.renderedText
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
@@ -12,13 +20,6 @@ import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.assertIsOff
-import androidx.compose.ui.test.assertIsOn
-import androidx.compose.ui.test.onNodeWithTag
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.sharedui.testing.renderedText
 
 class ScheduleTabDefaultsTest {
 
@@ -113,20 +114,22 @@ class ScheduleTabDefaultsTest {
             onNodeWithTag(ScheduleToolbarTags.OPTIONS).performClick()
             waitForIdle()
             listOf(
-                ScheduleToolbarTags.OPTIONS_LEGACY_ACTIONS, ScheduleToolbarTags.OPTIONS_THUMBNAILS,
-                ScheduleToolbarTags.OPTIONS_HIGHLIGHT_LIVE, ScheduleToolbarButton.ZOOM.menuTag,
+                ScheduleRowButtons.UNDER_TITLE.menuTag,
+                ScheduleToolbarTags.OPTIONS_THUMBNAILS,
+                ScheduleToolbarTags.OPTIONS_HIGHLIGHT_LIVE,
+                ScheduleToolbarButton.ZOOM.menuTag,
                 ScheduleToolbarIconSize.LARGE.menuTag,
             ).forEach {
                 onNodeWithTag(it).performClick()
                 waitForIdle()
             }
-            onNodeWithTag(ScheduleToolbarTags.OPTIONS_LEGACY_ACTIONS).assertIsOff()
+            onNodeWithTag(ScheduleRowButtons.OVER_TITLE.menuTag).assertIsSelected()
             onNodeWithTag(ScheduleToolbarTags.OPTIONS_THUMBNAILS).assertIsOff()
             onNodeWithTag(ScheduleToolbarTags.OPTIONS_HIGHLIGHT_LIVE).assertIsOff()
             onNodeWithTag(ScheduleToolbarButton.ZOOM.menuTag).assertIsOn()
             onNodeWithText(ScheduleLabel.EMPTY).performClick()
             waitForIdle()
-            onNodeWithTag(ScheduleToolbarTags.OPTIONS_LEGACY_ACTIONS).assertDoesNotExist()
+            onNodeWithTag(ScheduleRowButtons.UNDER_TITLE.menuTag).assertDoesNotExist()
         }
 
     @Test

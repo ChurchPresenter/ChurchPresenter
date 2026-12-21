@@ -1,13 +1,5 @@
 package org.churchpresenter.helper.ui
 
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.strings.generated.resources.helper_teaser_dismiss
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.Icons
-import androidx.compose.foundation.layout.Row
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.StartOffset
 import androidx.compose.animation.core.animateFloat
@@ -16,42 +8,43 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.keyframes
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.hoverable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsHoveredAsState
-import androidx.compose.foundation.interaction.collectIsPressedAsState
-import androidx.compose.runtime.State
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.hoverable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -60,14 +53,19 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.helper.HelperText
 import org.churchpresenter.helper.resolve
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.helper_close
-import org.churchpresenter.strings.generated.resources.helper_name
-import org.churchpresenter.strings.generated.resources.helper_intro_replay
 import org.churchpresenter.strings.generated.resources.helper_intro_pointer
+import org.churchpresenter.strings.generated.resources.helper_intro_replay
+import org.churchpresenter.strings.generated.resources.helper_name
 import org.churchpresenter.strings.generated.resources.helper_open
-import org.churchpresenter.theme.elevationPalette
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.strings.generated.resources.helper_teaser_dismiss
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
@@ -75,6 +73,8 @@ import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.SpeechFromEndShape
+import org.churchpresenter.theme.elevationPalette
+import org.jetbrains.compose.resources.stringResource
 
 // Wick's own colours: the teal of its lamp and the gold of its flame, the same in every theme.
 private val TealLight = Color(0xFF1A9A80)
@@ -207,12 +207,14 @@ private fun launcherMotion(): LauncherMotion {
     val ring = infiniteRepeatable<Float>(tween(RING_MS, easing = EaseOut))
     val ringA = transition.animateFloat(0f, 1f, ring, label = "ringA")
     val ringB = transition.animateFloat(
-        0f, 1f,
+        0f,
+        1f,
         infiniteRepeatable(tween(RING_MS, easing = EaseOut), initialStartOffset = StartOffset(RING_MS / 2)),
         label = "ringB",
     )
     val bobY = transition.animateFloat(
-        0f, 0f,
+        0f,
+        0f,
         infiniteRepeatable(
             keyframes {
                 durationMillis = BOB_MS
@@ -225,7 +227,8 @@ private fun launcherMotion(): LauncherMotion {
         label = "bobY",
     )
     val bobTurn = transition.animateFloat(
-        0f, 0f,
+        0f,
+        0f,
         infiniteRepeatable(
             keyframes {
                 durationMillis = BOB_MS
@@ -280,8 +283,7 @@ internal fun Teaser(text: HelperText, caption: String, onOpen: () -> Unit, onDis
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     stringResource(Res.string.helper_name),
-                    style = AppTheme.typography.captionStrong,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.captionBold,
                 )
                 NoticeCaption(caption, Modifier.padding(start = spacing08).weight(1f))
                 IconButton(
@@ -324,8 +326,7 @@ internal fun IntroPointer(onOpen: () -> Unit, onReplay: () -> Unit) {
             Text(stringResource(Res.string.helper_intro_pointer), style = AppTheme.typography.caption)
             Text(
                 stringResource(Res.string.helper_intro_replay),
-                style = AppTheme.typography.captionStrong,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.primary,
                 modifier = Modifier.padding(top = spacing04).clickable(onClick = onReplay),
             )

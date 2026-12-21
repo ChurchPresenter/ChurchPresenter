@@ -19,7 +19,7 @@ enum class StageMonitorContentType {
     ANNOUNCEMENT_TEXT,
 
     /** Next Bible verse (when presenting Bible) or next song line/section (when presenting Songs). */
-    NEXT
+    NEXT,
 }
 
 /**
@@ -60,26 +60,26 @@ enum class StageMonitorLayout(val rows: List<StageMonitorRow>) {
         listOf(
             row(2f, StageMonitorStyleZone.A),
             row(1f, StageMonitorStyleZone.B, StageMonitorStyleZone.C),
-        )
+        ),
     ),
     THREE_ROWS(
         listOf(
             row(2f, StageMonitorStyleZone.A),
             row(1f, StageMonitorStyleZone.B),
             row(1f, StageMonitorStyleZone.C),
-        )
+        ),
     ),
     QUAD(
         listOf(
             row(1f, StageMonitorStyleZone.A, StageMonitorStyleZone.B),
             row(1f, StageMonitorStyleZone.C, StageMonitorStyleZone.D),
-        )
+        ),
     ),
     TOP_THREE_BELOW(
         listOf(
             row(2f, StageMonitorStyleZone.A),
             row(1f, StageMonitorStyleZone.B, StageMonitorStyleZone.C, StageMonitorStyleZone.D),
-        )
+        ),
     ),
 
     /**
@@ -97,7 +97,7 @@ enum class StageMonitorLayout(val rows: List<StageMonitorRow>) {
                     StageMonitorCell(StageMonitorStyleZone.E),
                 ),
             ),
-        )
+        ),
     ),
     TOP_FOUR_BELOW(
         listOf(
@@ -109,8 +109,9 @@ enum class StageMonitorLayout(val rows: List<StageMonitorRow>) {
                 StageMonitorStyleZone.D,
                 StageMonitorStyleZone.E,
             ),
-        )
-    );
+        ),
+    ),
+    ;
 
     /** The slots this layout draws, in drawing order. */
     val slots: List<StageMonitorStyleZone> get() = rows.flatMap { r -> r.cells.map { it.slot } }
@@ -158,7 +159,7 @@ data class StageMonitorZoneStyle(
      * them — face, size, weight — follows [color] and [fontType], so a chart reads as this zone's
      * own words with the chords lifted above them; only the colour separates the two.
      */
-    val chordColor: String = "#4FD3E8"
+    val chordColor: String = "#4FD3E8",
 )
 
 private const val DEFAULT_TRANSITION_MS = 500f
@@ -243,32 +244,32 @@ data class StageMonitorSettings(
                 StageMonitorContentType.SONGS to StageMonitorZone.A,
                 StageMonitorContentType.NEXT to StageMonitorZone.B,
                 StageMonitorContentType.CLOCK to StageMonitorZone.D,
-                StageMonitorContentType.ANNOUNCEMENT_TEXT to StageMonitorZone.C
+                StageMonitorContentType.ANNOUNCEMENT_TEXT to StageMonitorZone.C,
             )
 
         @Suppress("MagicNumber")
         fun defaultZoneStyles(): Map<StageMonitorStyleZone, StageMonitorZoneStyle> = mapOf(
             StageMonitorStyleZone.A to StageMonitorZoneStyle(
-                fontSize = 35, color = "#FFFFFF", bgColor = "#000000", shadow = true
+                fontSize = 35, color = "#FFFFFF", bgColor = "#000000", shadow = true,
             ),
             StageMonitorStyleZone.B to StageMonitorZoneStyle(
                 fontSize = 35, color = "#FFFFFF", bgColor = "#000000", bold = true,
-                verticalAlignment = Constants.MIDDLE, horizontalAlignment = Constants.CENTER
+                verticalAlignment = Constants.MIDDLE, horizontalAlignment = Constants.CENTER,
             ),
             StageMonitorStyleZone.C to StageMonitorZoneStyle(
-                fontSize = 35, color = "#FFFFFF", bgColor = "#000000", italic = true
+                fontSize = 35, color = "#FFFFFF", bgColor = "#000000", italic = true,
             ),
             StageMonitorStyleZone.D to StageMonitorZoneStyle(
                 fontSize = 35, color = "#FFFFFF", bgColor = "#000000",
-                verticalAlignment = Constants.MIDDLE, horizontalAlignment = Constants.CENTER
+                verticalAlignment = Constants.MIDDLE, horizontalAlignment = Constants.CENTER,
             ),
             StageMonitorStyleZone.E to StageMonitorZoneStyle(
-                fontSize = 35, color = "#FFFFFF", bgColor = "#000000"
+                fontSize = 35, color = "#FFFFFF", bgColor = "#000000",
             ),
             StageMonitorStyleZone.FULL_SCREEN to StageMonitorZoneStyle(
                 fontSize = 80, color = "#FFFFFF", bgColor = "#000000",
-                verticalAlignment = Constants.MIDDLE, horizontalAlignment = Constants.CENTER
-            )
+                verticalAlignment = Constants.MIDDLE, horizontalAlignment = Constants.CENTER,
+            ),
         )
     }
 }

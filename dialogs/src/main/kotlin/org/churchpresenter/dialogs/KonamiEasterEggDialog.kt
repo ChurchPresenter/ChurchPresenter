@@ -8,8 +8,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -23,25 +21,26 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.rotate
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import org.churchpresenter.sharedui.utils.OwnedDialogWindow
+import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.konami_dialog_blessings
 import org.churchpresenter.strings.generated.resources.konami_dialog_button
 import org.churchpresenter.strings.generated.resources.konami_dialog_headline
 import org.churchpresenter.strings.generated.resources.konami_dialog_message
 import org.churchpresenter.strings.generated.resources.konami_dialog_title
-import org.churchpresenter.sharedui.utils.LocalMainWindowState
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing32
 import org.churchpresenter.theme.ProvideUiScale
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.sin
 import kotlin.random.Random
-import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing32
 
 private const val WOBBLE_FREQUENCY = 20f
 private const val CONFETTI_HEIGHT_DIVISOR = 4
@@ -55,13 +54,18 @@ private data class ConfettiParticle(
     val size: Float,
     val rotation: Float,
     val rotationSpeed: Float,
-    val wobble: Float
+    val wobble: Float,
 )
 
 private val confettiColors = listOf(
-    Color(0xFFE53935), Color(0xFF8E24AA), Color(0xFF1E88E5),
-    Color(0xFF00ACC1), Color(0xFF43A047), Color(0xFFFDD835),
-    Color(0xFFFB8C00), Color(0xFFFFB300)
+    Color(0xFFE53935),
+    Color(0xFF8E24AA),
+    Color(0xFF1E88E5),
+    Color(0xFF00ACC1),
+    Color(0xFF43A047),
+    Color(0xFFFDD835),
+    Color(0xFFFB8C00),
+    Color(0xFFFFB300),
 )
 
 @Composable
@@ -76,12 +80,12 @@ fun KonamiEasterEggDialog(
         onCloseRequest = onDismiss,
         state = rememberCenteredDialogState(mainWindowState, KONAMI_DIALOG_WIDTH, KONAMI_DIALOG_HEIGHT),
         title = stringResource(Res.string.konami_dialog_title),
-        resizable = false
+        resizable = false,
     ) {
         ProvideUiScale {
             Panel(
                 modifier = Modifier.fillMaxSize(),
-                color = AppTheme.colors.background
+                color = AppTheme.colors.background,
             ) {
                 Box(modifier = Modifier.fillMaxSize()) {
                     ConfettiOverlay()
@@ -97,27 +101,25 @@ internal fun KonamiEasterEggDialogContent(onDismiss: () -> Unit) {
     Column(
         modifier = Modifier.fillMaxSize().padding(spacing32),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+        verticalArrangement = Arrangement.Center,
     ) {
         Text(
             text = stringResource(Res.string.konami_dialog_headline),
-            style = AppTheme.typography.headline,
-            fontWeight = FontWeight.Bold,
-            textAlign = TextAlign.Center
+            style = AppTheme.typography.headlineBold,
+            textAlign = TextAlign.Center,
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
             text = stringResource(Res.string.konami_dialog_blessings),
-            style = AppTheme.typography.title,
+            style = AppTheme.typography.titleSemiBold,
             color = AppTheme.colors.primary,
-            fontWeight = FontWeight.SemiBold
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
             text = stringResource(Res.string.konami_dialog_message),
             style = AppTheme.typography.body,
             color = AppTheme.colors.onSurfaceVariant,
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
         )
         Spacer(modifier = Modifier.height(24.dp))
         StandardButton(
@@ -142,9 +144,9 @@ internal fun ConfettiOverlay() {
                     size = 6f + rng.nextFloat() * 6f,
                     rotation = rng.nextFloat() * 360f,
                     rotationSpeed = (rng.nextFloat() - 0.5f) * 4f,
-                    wobble = rng.nextFloat() * 10f
+                    wobble = rng.nextFloat() * 10f,
                 )
-            }
+            },
         )
     }
 
@@ -165,7 +167,7 @@ internal fun ConfettiOverlay() {
                         size = p.size,
                         rotation = p.rotation + p.rotationSpeed * dt,
                         rotationSpeed = p.rotationSpeed,
-                        wobble = p.wobble
+                        wobble = p.wobble,
                     )
                 }
             }
@@ -180,7 +182,7 @@ internal fun ConfettiOverlay() {
                 drawRect(
                     color = p.color.copy(alpha = 0.85f),
                     topLeft = Offset(px - p.size / 2, py - p.size / CONFETTI_HEIGHT_DIVISOR),
-                    size = Size(p.size, p.size / 2)
+                    size = Size(p.size, p.size / 2),
                 )
             }
         }

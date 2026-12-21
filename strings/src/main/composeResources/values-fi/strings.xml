@@ -608,7 +608,11 @@
     <string name="schedule_density_normal">Normaali</string>
     <string name="schedule_density_detailed">Yksityiskohtainen</string>
     <string name="tooltip_schedule_options">Ohjelman asetukset</string>
-    <string name="schedule_show_buttons_under_title">Näytä painikkeet otsikon alla</string>
+    <string name="schedule_row_buttons">Rivin painikkeet</string>
+    <string name="schedule_row_buttons_over_title">Otsikon päällä</string>
+    <string name="schedule_row_buttons_play_menu">Valikko</string>
+    <string name="schedule_row_buttons_under_title">Otsikon alla</string>
+    <string name="schedule_row_more">Lisää valintoja</string>
     <string name="schedule_option_item_count">Kohteiden määrä</string>
     <string name="schedule_option_zoom">Zoomauspainikkeet</string>
     <string name="schedule_option_icon_size">Työkalurivin kuvakkeiden koko</string>

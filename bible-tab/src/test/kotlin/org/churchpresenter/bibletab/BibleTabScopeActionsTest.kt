@@ -11,17 +11,17 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
+import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.test.v2.runComposeUiTest
 import kotlinx.coroutines.Dispatchers
 import org.churchpresenter.bible.SpbFixture
 import org.churchpresenter.core.models.bible.SelectedVerse
@@ -112,11 +112,15 @@ class BibleTabScopeActionsTest {
                     onOpenBibleSettings = {},
                     onAddToSchedule = if (withCallbacks) {
                         { book, chapter, verse, _, _, _ -> calls.scheduled += "$book $chapter:$verse" }
-                    } else null,
+                    } else {
+                        null
+                    },
                     onVerseSelected = { calls.selected += it },
                     onInstanceLinkSendVerse = if (withCallbacks) {
                         { book, chapter, verse, _, _ -> calls.linked += "$book $chapter:$verse" }
-                    } else null,
+                    } else {
+                        null
+                    },
                     onInstanceLinkSendBibleHold = if (withCallbacks) { { calls.holds += it } } else null,
                     onPresenting = { calls.presenting += it },
                     bibleOutput = output,
@@ -130,8 +134,13 @@ class BibleTabScopeActionsTest {
                     live = BibleLiveNavState(),
                     ui = BibleTabUiState(),
                     widths = BibleColumnWidths(
-                        mutableStateOf(100f), mutableStateOf(100f), mutableStateOf(100f), mutableStateOf(100f),
-                        Density(1f), true, mutableStateOf({}),
+                        mutableStateOf(100f),
+                        mutableStateOf(100f),
+                        mutableStateOf(100f),
+                        mutableStateOf(100f),
+                        Density(1f),
+                        true,
+                        mutableStateOf({}),
                     ),
                     displayedVersesState = mutableStateOf(emptyList()),
                     currentIsPresentingState = mutableStateOf(false),
@@ -193,7 +202,10 @@ class BibleTabScopeActionsTest {
 
     @Test
     fun `the mic disconnects a connected feed`() = runComposeUiTest {
-        val stt = STTManager().also { managers += it; it.applyConnected() }
+        val stt = STTManager().also {
+            managers += it
+            it.applyConnected()
+        }
         val tab = scope(stt = stt)
 
         runOnIdle { tab.toggleStt() }
@@ -487,7 +499,8 @@ class BibleTabScopeActionsTest {
     fun `in split mode a split live verse steps to its other half first`() = runComposeUiTest {
         vm.dispose()
         SpbFixture.spbFile(
-            dir, name = "test.spb",
+            dir,
+            name = "test.spb",
             content = SpbFixture.buildContent(
                 title = "Long",
                 books = listOf(SpbFixture.Book(1, "Genesis", 1)),

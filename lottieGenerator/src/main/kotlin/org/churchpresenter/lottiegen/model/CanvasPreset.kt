@@ -11,7 +11,7 @@ val CANVAS_PRESETS = listOf(
     CanvasPreset("16:10", 1728, 1080),
     CanvasPreset("21:9", 2560, 1080),
     CanvasPreset("1:1", 1080, 1080),
-    CanvasPreset("9:16", 1080, 1920)
+    CanvasPreset("9:16", 1080, 1920),
 )
 
 /** How far two shapes may differ and still count as one: 1920×1080 and 1366×768 are both 16:9. */
@@ -49,5 +49,5 @@ data class TimingPreset(val labelKey: String, val animDuration: Float, val holdD
 val TIMING_PRESETS = listOf(
     TimingPreset("fast", 2f, 2f),
     TimingPreset("medium", 4f, 3f),
-    TimingPreset("slow", 6f, 5f)
+    TimingPreset("slow", 6f, 5f),
 )

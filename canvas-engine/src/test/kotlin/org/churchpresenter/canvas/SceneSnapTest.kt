@@ -17,8 +17,8 @@ import kotlin.test.assertTrue
 class SceneSnapTest {
 
     private val w = 1000f
-    private val h = 1000f            // threshold = 6/1000 = 0.006 on each axis
-    private val size = 0.2f          // the dragged source is 0.2 x 0.2
+    private val h = 1000f // threshold = 6/1000 = 0.006 on each axis
+    private val size = 0.2f // the dragged source is 0.2 x 0.2
 
     private fun snap(x: Float, y: Float, sources: List<SceneSource> = emptyList(), excludeId: String = "self") =
         computeSnap(SnapBox(x, y, size, size), SnapTargets(sources, excludeId, canvasWidth = w, canvasHeight = h))
@@ -26,7 +26,9 @@ class SceneSnapTest {
     private fun approx(a: Float, b: Float) = abs(a - b) <= 0.0005f
 
     private fun source(id: String, x: Float, visible: Boolean = true) = SceneSource.ImageSource(
-        id = id, name = id, filePath = "",
+        id = id,
+        name = id,
+        filePath = "",
         transform = SourceTransform(x = x, y = 0f, width = 0.1f, height = 0.1f),
         visible = visible,
     )
@@ -84,7 +86,9 @@ class SceneSnapTest {
     @Test
     fun `a closer target found later replaces the guide snapped to first, on each axis`() {
         val near = SceneSource.ImageSource(
-            id = "near", name = "near", filePath = "",
+            id = "near",
+            name = "near",
+            filePath = "",
             transform = SourceTransform(x = 0.001f, y = 0.001f, width = 0.1f, height = 0.1f),
         )
 

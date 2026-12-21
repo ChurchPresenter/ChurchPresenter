@@ -1,48 +1,17 @@
 package org.churchpresenter.songs
 
-import org.churchpresenter.strings.generated.resources.songs_empty_folder_dialog
-import org.churchpresenter.strings.generated.resources.songs_empty_open_settings
-import org.churchpresenter.strings.generated.resources.songs_empty_choose_folder
-import org.churchpresenter.strings.generated.resources.songs_empty_body
-import org.churchpresenter.strings.generated.resources.songs_empty_title
-import org.churchpresenter.icons.generated.resources.ic_settings
-import org.churchpresenter.icons.generated.resources.ic_folder
-import org.churchpresenter.icons.generated.resources.ic_storage_songs
-import kotlin.io.path.absolutePathString
-import kotlinx.coroutines.launch
-import androidx.compose.runtime.rememberCoroutineScope
-import org.churchpresenter.sharedui.filechooser.FileChooser
-import org.churchpresenter.sharedui.composables.EmptyStateSecondaryButton
-import org.churchpresenter.sharedui.composables.EmptyStateContent
-import org.churchpresenter.sharedui.composables.EmptyStateButton
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.sharedui.guide.guideTarget
-import org.churchpresenter.sharedui.composables.OrderEntry
-import org.churchpresenter.sharedui.composables.OrderRename
-import org.churchpresenter.sharedui.composables.OrderSelector
-import org.churchpresenter.settings.SongSettings
-import org.churchpresenter.settings.languageDisplayOrder
-import org.churchpresenter.sharedui.utils.defaultSongLanguageName
-import org.churchpresenter.settings.languageLabel
-import org.churchpresenter.settings.panelLanguageSlots
-import org.churchpresenter.sharedui.composables.OrderShown
-import org.churchpresenter.strings.generated.resources.song_language_panel_hint
-import org.churchpresenter.strings.generated.resources.song_language_panel_shown
-import org.churchpresenter.strings.generated.resources.profile_box_languages
-import org.churchpresenter.strings.generated.resources.song_language_places_subtitle
-import org.churchpresenter.strings.generated.resources.move_language_up
-import org.churchpresenter.strings.generated.resources.move_language_down
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
-import org.churchpresenter.theme.DefaultAppShapes
-import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -53,75 +22,101 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.ui.draw.clip
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.hoverable
+import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Tv
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
-import org.churchpresenter.sharedui.composables.SectionLabelRow
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Tv
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.icons.generated.resources.ic_playlist_add
-import org.churchpresenter.sharedui.utils.label
-import org.churchpresenter.sharedui.composables.FocusHintBanner
-import org.churchpresenter.sharedui.composables.SearchKeyboardBanner
-import org.churchpresenter.sharedui.models.ShortcutAction
-import org.churchpresenter.sharedui.utils.LocalShortcuts
-import org.churchpresenter.sharedui.utils.labelOrUnbound
-import org.churchpresenter.sharedui.utils.sectionLabelOf
-import org.churchpresenter.sharedui.composables.FocusLostBanner
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import kotlinx.coroutines.launch
+import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.core.models.songs.MAX_SONG_TRANSLATIONS
+import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_add
+import org.churchpresenter.icons.generated.resources.ic_edit
+import org.churchpresenter.icons.generated.resources.ic_folder
+import org.churchpresenter.icons.generated.resources.ic_playlist_add
+import org.churchpresenter.icons.generated.resources.ic_settings
+import org.churchpresenter.icons.generated.resources.ic_storage_songs
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.SongSettings
+import org.churchpresenter.settings.languageDisplayOrder
+import org.churchpresenter.settings.languageLabel
+import org.churchpresenter.settings.operatorSongSettings
+import org.churchpresenter.settings.panelLanguageSlots
+import org.churchpresenter.sharedui.composables.EmptyStateButton
+import org.churchpresenter.sharedui.composables.EmptyStateContent
+import org.churchpresenter.sharedui.composables.EmptyStateSecondaryButton
+import org.churchpresenter.sharedui.composables.FocusHintBanner
+import org.churchpresenter.sharedui.composables.FocusLostBanner
+import org.churchpresenter.sharedui.composables.FocusLostRescueState
+import org.churchpresenter.sharedui.composables.OrderEntry
+import org.churchpresenter.sharedui.composables.OrderRename
+import org.churchpresenter.sharedui.composables.OrderSelector
+import org.churchpresenter.sharedui.composables.OrderShown
+import org.churchpresenter.sharedui.composables.SearchKeyboardBanner
+import org.churchpresenter.sharedui.composables.SectionLabelRow
+import org.churchpresenter.sharedui.composables.bibleListCard
+import org.churchpresenter.sharedui.composables.bibleRowColors
+import org.churchpresenter.sharedui.composables.finalPassCombinedClickable
+import org.churchpresenter.sharedui.composables.initialPassCombinedClickable
+import org.churchpresenter.sharedui.composables.rememberRowHover
+import org.churchpresenter.sharedui.composables.rowPad
+import org.churchpresenter.sharedui.filechooser.FileChooser
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.models.ShortcutAction
+import org.churchpresenter.sharedui.utils.LocalShortcuts
+import org.churchpresenter.sharedui.utils.defaultSongLanguageName
+import org.churchpresenter.sharedui.utils.label
+import org.churchpresenter.sharedui.utils.labelOrUnbound
+import org.churchpresenter.sharedui.utils.sectionLabelOf
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.add_to_schedule
 import org.churchpresenter.strings.generated.resources.edit_song
 import org.churchpresenter.strings.generated.resources.go_live
-import org.churchpresenter.icons.generated.resources.ic_add
-import org.churchpresenter.icons.generated.resources.ic_edit
+import org.churchpresenter.strings.generated.resources.move_language_down
+import org.churchpresenter.strings.generated.resources.move_language_up
 import org.churchpresenter.strings.generated.resources.no_lyrics_available
-import org.churchpresenter.strings.generated.resources.songs_browse_paused_hint
-import org.churchpresenter.strings.generated.resources.tab_focus_lost
-import org.churchpresenter.strings.generated.resources.song_title_slide
-import org.churchpresenter.strings.generated.resources.title
-import org.churchpresenter.strings.generated.resources.song_language_name_hint
-import org.churchpresenter.strings.generated.resources.song_translation_label
-import org.churchpresenter.sharedui.composables.initialPassCombinedClickable
-import org.churchpresenter.sharedui.composables.finalPassCombinedClickable
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.operatorSongSettings
-import org.churchpresenter.core.models.songs.SongItem
-import org.churchpresenter.core.models.songs.LyricSection
-import androidx.compose.ui.draw.alpha
-import org.churchpresenter.sharedui.models.Presenting
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.composables.FocusLostRescueState
-import androidx.compose.foundation.layout.RowScope
-import org.churchpresenter.sharedui.composables.bibleListCard
-import org.churchpresenter.sharedui.composables.bibleRowColors
-import org.churchpresenter.sharedui.composables.rememberRowHover
-import org.churchpresenter.sharedui.composables.rowPad
+import org.churchpresenter.strings.generated.resources.profile_box_languages
 import org.churchpresenter.strings.generated.resources.song_add_translation
-import org.churchpresenter.core.models.songs.MAX_SONG_TRANSLATIONS
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.mutableIntStateOf
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.strings.generated.resources.song_language_name_hint
+import org.churchpresenter.strings.generated.resources.song_language_panel_hint
+import org.churchpresenter.strings.generated.resources.song_language_panel_shown
+import org.churchpresenter.strings.generated.resources.song_language_places_subtitle
+import org.churchpresenter.strings.generated.resources.song_title_slide
+import org.churchpresenter.strings.generated.resources.song_translation_label
+import org.churchpresenter.strings.generated.resources.songs_browse_paused_hint
+import org.churchpresenter.strings.generated.resources.songs_empty_body
+import org.churchpresenter.strings.generated.resources.songs_empty_choose_folder
+import org.churchpresenter.strings.generated.resources.songs_empty_folder_dialog
+import org.churchpresenter.strings.generated.resources.songs_empty_open_settings
+import org.churchpresenter.strings.generated.resources.songs_empty_title
+import org.churchpresenter.strings.generated.resources.tab_focus_lost
+import org.churchpresenter.strings.generated.resources.title
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
@@ -130,6 +125,11 @@ import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.DefaultAppShapes
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import kotlin.io.path.absolutePathString
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /**
  * The lyrics panel down the right of the Songs tab.
@@ -187,7 +187,7 @@ internal fun RowScope.SongLyricsPanel(
             .width(with(density) { lyricsPanelPx.toDp() })
             .fillMaxHeight()
             .padding(top = spacing04, end = spacing04, bottom = spacing04)
-            .bibleListCard()
+            .bibleListCard(),
     ) {
         val currentSong = filteredSongs.getOrNull(selectedSongIndex)
         LyricsActionBar(
@@ -240,7 +240,7 @@ internal fun RowScope.SongLyricsPanel(
                 text = lineNavHintStr,
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
-                modifier = Modifier.padding(start = spacing08, end = spacing08, bottom = spacing04)
+                modifier = Modifier.padding(start = spacing08, end = spacing08, bottom = spacing04),
             )
         }
 
@@ -279,7 +279,10 @@ internal fun RowScope.SongLyricsPanel(
             SongsLoaded(justLoadedSongs)
         } else {
             currentSong?.notes?.takeIf { it.isNotBlank() }?.let { notes ->
-                SongNotesCard(notes, onEdit = { dialogs.edit(currentSong); tabFocusRequester.requestFocus() })
+                SongNotesCard(notes, onEdit = {
+                    dialogs.edit(currentSong)
+                    tabFocusRequester.requestFocus()
+                })
             }
             LyricsList(
                 appSettings = appSettings,
@@ -317,8 +320,8 @@ private fun LyricsActionBar(
     onRenameLanguage: (slot: Int, name: String) -> Unit,
     onShowLanguageInPanel: (slot: Int, shown: Boolean) -> Unit,
 ) {
-    val editSongStr    = stringResource(Res.string.edit_song)
-    val goLiveStr      = stringResource(Res.string.go_live)
+    val editSongStr = stringResource(Res.string.edit_song)
+    val goLiveStr = stringResource(Res.string.go_live)
     val addScheduleStr = stringResource(Res.string.add_to_schedule)
 
     FlowRow(
@@ -328,45 +331,15 @@ private fun LyricsActionBar(
             .heightIn(min = SongsTopBarMinHeight)
             .padding(start = spacing16, end = spacing16, top = spacing10, bottom = spacing08),
         horizontalArrangement = Arrangement.spacedBy(spacing06, Alignment.End),
-        verticalArrangement = Arrangement.spacedBy(spacing04, Alignment.CenterVertically)
+        verticalArrangement = Arrangement.spacedBy(spacing04, Alignment.CenterVertically),
     ) {
-        // The install's song languages: their names and the order every output showing more than one
-        // follows. Always here, so a language can be added and named before any song is written in
-        // it -- the selected song's languages, every named one, and any just added to be named.
-        val songLanguages = currentSong?.let { 1 + it.extraTranslations().size } ?: 1
-        val named = songSettings.languageNames.indexOfLast { it.isNotBlank() } + 1
-        var added by remember { mutableIntStateOf(0) }
-        val languages = maxOf(songLanguages, named, added).coerceIn(1, MAX_SONG_TRANSLATIONS)
-        OrderSelector(
-            label = stringResource(Res.string.profile_box_languages),
-            entries = songSettings.languageDisplayOrder()
-                .filter { it < languages }
-                .map { slot ->
-                    OrderEntry(
-                        key = slot.toString(),
-                        name = songSettings.languageLabel(slot),
-                        placeholder = defaultSongLanguageName(slot),
-                        shown = slot !in panelHiddenLanguages,
-                    )
-                },
-            subtitle = stringResource(Res.string.song_language_places_subtitle),
-            moveUpLabel = stringResource(Res.string.move_language_up),
-            moveDownLabel = stringResource(Res.string.move_language_down),
-            onMove = { index, offset -> onMoveLanguage(languages, index, offset) },
-            rename = OrderRename(
-                label = stringResource(Res.string.song_translation_label),
-                hint = stringResource(Res.string.song_language_name_hint),
-                onRename = { key, name -> onRenameLanguage(key.toInt(), name) },
-                addLabel = stringResource(Res.string.song_add_translation),
-                onAdd = { added = languages + 1 }.takeIf { languages < MAX_SONG_TRANSLATIONS },
-            ),
-            shown = OrderShown(
-                label = stringResource(Res.string.song_language_panel_shown),
-                hint = stringResource(Res.string.song_language_panel_hint),
-                onToggle = { key, shown -> onShowLanguageInPanel(key.toInt(), shown) },
-            ),
-            // As tall as the 34dp buttons beside it.
-            modifier = Modifier.widthIn(min = 127.dp, max = 174.dp).height(34.dp),
+        SongLanguageOrder(
+            currentSong,
+            songSettings,
+            panelHiddenLanguages,
+            onMoveLanguage,
+            onRenameLanguage,
+            onShowLanguageInPanel,
         )
 
         if (currentSong != null) {
@@ -374,7 +347,10 @@ private fun LyricsActionBar(
                 IconButton(
                     icon = painterResource(IconRes.drawable.ic_edit),
                     contentDescription = editSongStr,
-                    onClick = { dialogs.edit(currentSong); tabFocusRequester.requestFocus() },
+                    onClick = {
+                        dialogs.edit(currentSong)
+                        tabFocusRequester.requestFocus()
+                    },
                     modifier = Modifier.guideTarget(GuideTargets.EDIT_SONG),
                     hierarchy = ButtonHierarchy.Primary,
                     intent = ButtonIntent.Warning,
@@ -387,7 +363,10 @@ private fun LyricsActionBar(
             IconButton(
                 icon = painterResource(IconRes.drawable.ic_add),
                 contentDescription = newSongStr,
-                onClick = { dialogs.createNew(); tabFocusRequester.requestFocus() },
+                onClick = {
+                    dialogs.createNew()
+                    tabFocusRequester.requestFocus()
+                },
                 modifier = Modifier.guideTarget(GuideTargets.NEW_SONG),
                 hierarchy = ButtonHierarchy.Primary,
                 intent = ButtonIntent.Warning,
@@ -424,7 +403,11 @@ private fun LyricsActionBar(
             IconButton(
                 icon = Icons.Default.Tv,
                 contentDescription = goLiveStr,
-                onClick = { sendToPresenter(true); onPresenting(Presenting.LYRICS); tabFocusRequester.requestFocus() },
+                onClick = {
+                    sendToPresenter(true)
+                    onPresenting(Presenting.LYRICS)
+                    tabFocusRequester.requestFocus()
+                },
                 enabled = hasSongSelected,
                 hierarchy = ButtonHierarchy.Primary,
             )
@@ -569,14 +552,14 @@ private fun LyricsList(
                     Text(
                         text = stringResource(Res.string.no_lyrics_available),
                         style = AppTheme.typography.body,
-                        color = AppTheme.colors.onSurfaceVariant
+                        color = AppTheme.colors.onSurfaceVariant,
                     )
                 }
             }
         }
         VerticalScrollbar(
             modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-            adapter = rememberScrollbarAdapter(scrollState = lyricsListState)
+            adapter = rememberScrollbarAdapter(scrollState = lyricsListState),
         )
     }
 }
@@ -617,16 +600,17 @@ private fun TitleSlideEntry(
                 // Clicking in this pane also takes the keyboard back: it is
                 // the operator saying "I am working here now", and a caret left
                 // in the search box means the verse keys still do nothing.
-                onClick = { sendTitleSlide(isPresenting); tabFocusRequester.requestFocus() },
+                onClick = {
+                    sendTitleSlide(isPresenting)
+                    tabFocusRequester.requestFocus()
+                },
                 onDoubleClick = {
                     sendTitleSlide(true)
                     onPresenting(Presenting.LYRICS)
                     tabFocusRequester.requestFocus()
-                }
+                },
             )
-            .padding(
-                start = rowPad(spacing12), top = rowPad(spacing10), end = rowPad(spacing12), bottom = rowPad(spacing12),
-            )
+            .padding(start = rowPad(14.dp), top = rowPad(10.dp), end = rowPad(14.dp), bottom = rowPad(12.dp)),
     ) {
         // Same chip the lyric sections use, so the title slide reads as
         // one more entry in the list rather than a differently-styled one.
@@ -636,16 +620,15 @@ private fun TitleSlideEntry(
         )
         Text(
             text = titleLine,
-            style = AppTheme.typography.body,
-            fontWeight = FontWeight.Bold,
-            color = contentColor
+            style = AppTheme.typography.bodyBold,
+            color = contentColor,
         )
         if (creditLine.isNotBlank()) {
             Text(
                 text = creditLine,
                 style = AppTheme.typography.caption,
                 color = contentColor.copy(alpha = 0.7f),
-                modifier = Modifier.padding(top = spacing02)
+                modifier = Modifier.padding(top = spacing02),
             )
         }
     }
@@ -692,11 +675,9 @@ private fun LyricSectionEntry(
                     sendToPresenter(true)
                     onPresenting(Presenting.LYRICS)
                     tabFocusRequester.requestFocus()
-                }
+                },
             )
-            .padding(
-                start = rowPad(spacing12), top = rowPad(spacing10), end = rowPad(spacing12), bottom = rowPad(spacing12),
-            )
+            .padding(start = rowPad(14.dp), top = rowPad(10.dp), end = rowPad(14.dp), bottom = rowPad(12.dp)),
     ) {
         // A section the song's order leaves out stays in the list, faded, so it can still be
         // clicked onto the screen when the pastor calls for it after all.
@@ -707,8 +688,11 @@ private fun LyricSectionEntry(
             else -> baseColor.copy(alpha = SKIPPED_ALPHA)
         }
 
-        val activeLineIndex = if (isPerLineMode && sectionIndex == selectedSectionIndex)
-            selectedLineIndex else -1
+        val activeLineIndex = if (isPerLineMode && sectionIndex == selectedSectionIndex) {
+            selectedLineIndex
+        } else {
+            -1
+        }
 
         // Render section header if present — the same chip the editor's
         // preview uses, so a verse is recognised the same way in both.
@@ -733,42 +717,34 @@ private fun LyricSectionEntry(
         // its Languages menu. What an output shows is that output's business, not this list's.
         val panelLanguages = panelColumnLines(section, columns)
 
-        val lineClickHandler: ((Int) -> Unit)? = if (isPerLineMode) { lineIdx ->
-            onSectionSelected(sectionIndex)
-            onLineSelected(lineIdx)
-            live.titleSlideSelected = false
-            sendToPresenter(isPresenting)
-            tabFocusRequester.requestFocus()
-        } else null
+        val lineClickHandler: ((Int) -> Unit)? = if (isPerLineMode) {
+            { lineIdx ->
+                onSectionSelected(sectionIndex)
+                onLineSelected(lineIdx)
+                live.titleSlideSelected = false
+                sendToPresenter(isPresenting)
+                tabFocusRequester.requestFocus()
+            }
+        } else {
+            null
+        }
         // Double-click on the words goes live too — at the clicked LINE,
         // so per-line display mode stays line-accurate (the section's own
         // double-click below the text still covers the background).
-        val lineDoubleClickHandler: ((Int) -> Unit)? = if (isPerLineMode) { lineIdx ->
-            onSectionSelected(sectionIndex)
-            onLineSelected(lineIdx)
-            live.titleSlideSelected = false
-            sendToPresenter(true)
-            onPresenting(Presenting.LYRICS)
-            tabFocusRequester.requestFocus()
-        } else null
-
-        if (panelLanguages.size > 1) {
-            Row(modifier = Modifier.fillMaxWidth()) {
-                panelLanguages.forEach { languageLines ->
-                    Column(modifier = Modifier.weight(1f)) {
-                        LyricLines(
-                            languageLines, textColor, activeLineIndex,
-                            lineClickHandler, lineDoubleClickHandler,
-                        )
-                    }
-                }
+        val lineDoubleClickHandler: ((Int) -> Unit)? = if (isPerLineMode) {
+            { lineIdx ->
+                onSectionSelected(sectionIndex)
+                onLineSelected(lineIdx)
+                live.titleSlideSelected = false
+                sendToPresenter(true)
+                onPresenting(Presenting.LYRICS)
+                tabFocusRequester.requestFocus()
             }
         } else {
-            LyricLines(
-                panelLanguages.first(),
-                textColor, activeLineIndex, lineClickHandler, lineDoubleClickHandler,
-            )
+            null
         }
+
+        LyricColumns(panelLanguages, textColor, activeLineIndex, lineClickHandler, lineDoubleClickHandler)
     }
 }
 
@@ -776,3 +752,88 @@ private val LyricSectionShape = DefaultAppShapes.section
 
 /** The banners' side inset: the 8dp Back to Live and the lyrics sit in by. */
 private val LYRICS_BANNER_SIDE_PADDING = spacing08
+
+/**
+ * The install's song languages: their names and the order every output showing more than one
+ * follows. Always here, so a language can be added and named before any song is written in it --
+ * the selected song's languages, every named one, and any just added to be named.
+ */
+@Composable
+private fun SongLanguageOrder(
+    currentSong: SongItem?,
+    songSettings: SongSettings,
+    panelHiddenLanguages: List<Int>,
+    onMoveLanguage: (available: Int, index: Int, offset: Int) -> Unit,
+    onRenameLanguage: (slot: Int, name: String) -> Unit,
+    onShowLanguageInPanel: (slot: Int, shown: Boolean) -> Unit,
+) {
+    val songLanguages = currentSong?.let { 1 + it.extraTranslations().size } ?: 1
+    val named = songSettings.languageNames.indexOfLast { it.isNotBlank() } + 1
+    var added by remember { mutableIntStateOf(0) }
+    val languages = maxOf(songLanguages, named, added).coerceIn(1, MAX_SONG_TRANSLATIONS)
+    OrderSelector(
+        label = stringResource(Res.string.profile_box_languages),
+        entries = songSettings.languageDisplayOrder()
+            .filter { it < languages }
+            .map { slot ->
+                OrderEntry(
+                    key = slot.toString(),
+                    name = songSettings.languageLabel(slot),
+                    placeholder = defaultSongLanguageName(slot),
+                    shown = slot !in panelHiddenLanguages,
+                )
+            },
+        subtitle = stringResource(Res.string.song_language_places_subtitle),
+        moveUpLabel = stringResource(Res.string.move_language_up),
+        moveDownLabel = stringResource(Res.string.move_language_down),
+        onMove = { index, offset -> onMoveLanguage(languages, index, offset) },
+        rename = OrderRename(
+            label = stringResource(Res.string.song_translation_label),
+            hint = stringResource(Res.string.song_language_name_hint),
+            onRename = { key, name -> onRenameLanguage(key.toInt(), name) },
+            addLabel = stringResource(Res.string.song_add_translation),
+            onAdd = { added = languages + 1 }.takeIf { languages < MAX_SONG_TRANSLATIONS },
+        ),
+        shown = OrderShown(
+            label = stringResource(Res.string.song_language_panel_shown),
+            hint = stringResource(Res.string.song_language_panel_hint),
+            onToggle = { key, shown -> onShowLanguageInPanel(key.toInt(), shown) },
+        ),
+        // As tall as the 34dp buttons beside it.
+        modifier = Modifier.widthIn(min = 127.dp, max = 174.dp).height(34.dp),
+    )
+}
+
+/** A section's words: one column for each language the panel keeps. */
+@Composable
+private fun LyricColumns(
+    panelLanguages: List<List<String>>,
+    textColor: Color,
+    activeLineIndex: Int,
+    lineClickHandler: ((Int) -> Unit)?,
+    lineDoubleClickHandler: ((Int) -> Unit)?,
+) {
+    if (panelLanguages.size > 1) {
+        Row(modifier = Modifier.fillMaxWidth()) {
+            panelLanguages.forEach { languageLines ->
+                Column(modifier = Modifier.weight(1f)) {
+                    LyricLines(
+                        languageLines,
+                        textColor,
+                        activeLineIndex,
+                        lineClickHandler,
+                        lineDoubleClickHandler,
+                    )
+                }
+            }
+        }
+    } else {
+        LyricLines(
+            panelLanguages.first(),
+            textColor,
+            activeLineIndex,
+            lineClickHandler,
+            lineDoubleClickHandler,
+        )
+    }
+}

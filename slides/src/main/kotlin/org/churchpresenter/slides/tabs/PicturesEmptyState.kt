@@ -1,30 +1,29 @@
 package org.churchpresenter.slides.tabs
 
-import org.churchpresenter.strings.generated.resources.pictures_cant_open_choose
-import org.churchpresenter.theme.spacing08
-import org.churchpresenter.strings.generated.resources.pictures_cant_open_retry
-import org.churchpresenter.strings.generated.resources.pictures_cant_open_body
-import org.churchpresenter.strings.generated.resources.pictures_cant_open_title
-import org.churchpresenter.icons.generated.resources.ic_refresh
-import org.churchpresenter.icons.generated.resources.ic_warning_outline
-import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import org.churchpresenter.sharedui.composables.EmptyStateSecondaryButton
-import org.churchpresenter.sharedui.composables.EmptyStateButton
-import org.churchpresenter.sharedui.composables.EmptyStateContent
-import org.churchpresenter.sharedui.composables.EmptyStatePanel
-import org.churchpresenter.sharedui.composables.FileDrop
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import org.churchpresenter.icons.generated.resources.ic_folder
+import org.churchpresenter.icons.generated.resources.ic_refresh
 import org.churchpresenter.icons.generated.resources.ic_storage_pictures
+import org.churchpresenter.icons.generated.resources.ic_warning_outline
+import org.churchpresenter.sharedui.composables.EmptyStateButton
+import org.churchpresenter.sharedui.composables.EmptyStateContent
+import org.churchpresenter.sharedui.composables.EmptyStatePanel
+import org.churchpresenter.sharedui.composables.EmptyStateSecondaryButton
+import org.churchpresenter.sharedui.composables.FileDrop
 import org.churchpresenter.slides.viewmodel.PicturesViewModel
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.no_folder_selected
+import org.churchpresenter.strings.generated.resources.pictures_cant_open_body
+import org.churchpresenter.strings.generated.resources.pictures_cant_open_choose
+import org.churchpresenter.strings.generated.resources.pictures_cant_open_retry
+import org.churchpresenter.strings.generated.resources.pictures_cant_open_title
 import org.churchpresenter.strings.generated.resources.pictures_drop_body
 import org.churchpresenter.strings.generated.resources.pictures_drop_title
 import org.churchpresenter.strings.generated.resources.pictures_empty_body
@@ -35,6 +34,7 @@ import org.churchpresenter.strings.generated.resources.pictures_empty_folder_bod
 import org.churchpresenter.strings.generated.resources.pictures_empty_folder_title
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.theme.spacing08
 
 /**
  * What the Pictures tab shows with no pictures: no folder chosen yet, or a folder with none in it.

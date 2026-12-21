@@ -1,25 +1,5 @@
 package org.churchpresenter.schedule
 
-import org.churchpresenter.core.models.songs.SongItem
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.announcements
-import org.churchpresenter.strings.generated.resources.bible
-import org.churchpresenter.strings.generated.resources.media
-import org.churchpresenter.strings.generated.resources.pictures
-import org.churchpresenter.strings.generated.resources.presentation
-import org.churchpresenter.strings.generated.resources.display_lower_third
-import org.churchpresenter.strings.generated.resources.songs
-import org.churchpresenter.strings.generated.resources.schedule_kind_ministry
-import org.churchpresenter.strings.generated.resources.schedule_kind_cue
-import org.churchpresenter.strings.generated.resources.tab_canvas
-import org.churchpresenter.strings.generated.resources.tab_dictionary
-import org.churchpresenter.strings.generated.resources.tab_web
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.settings.utils.Constants
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertNull
-import kotlin.test.assertTrue
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Label
 import androidx.compose.material.icons.automirrored.filled.MenuBook
@@ -32,6 +12,26 @@ import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Slideshow
 import androidx.compose.material.icons.filled.Subtitles
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.announcements
+import org.churchpresenter.strings.generated.resources.bible
+import org.churchpresenter.strings.generated.resources.display_lower_third
+import org.churchpresenter.strings.generated.resources.media
+import org.churchpresenter.strings.generated.resources.pictures
+import org.churchpresenter.strings.generated.resources.presentation
+import org.churchpresenter.strings.generated.resources.schedule_kind_cue
+import org.churchpresenter.strings.generated.resources.schedule_kind_ministry
+import org.churchpresenter.strings.generated.resources.songs
+import org.churchpresenter.strings.generated.resources.tab_canvas
+import org.churchpresenter.strings.generated.resources.tab_dictionary
+import org.churchpresenter.strings.generated.resources.tab_web
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 /**
  * How schedule rows are labelled — the type icon, the grey detail line, and the timer preview.
@@ -198,47 +198,62 @@ class ScheduleItemDisplayTest {
         // harmless if a future refactor ever did reach it.
         assertEquals(
             Res.string.songs,
-            scheduleItemKindLabel(ScheduleItem.LabelItem(
-                id = "1",
-                text = "l",
-                textColor = "#fff",
-                backgroundColor = "#000",
-            )),
+            scheduleItemKindLabel(
+                ScheduleItem.LabelItem(
+                    id = "1",
+                    text = "l",
+                    textColor = "#fff",
+                    backgroundColor = "#000",
+                ),
+            ),
         )
 
     // ── detail line ────────────────────────────────────────────────────────────
 
     @Test fun `a short bible verse shows in full`() =
-        assertEquals("For God so loved", scheduleItemDetailText(
-            ScheduleItem.BibleVerseItem(
-                id = "1",
-                bookName = "John",
-                chapter = 3,
-                verseNumber = 16,
-                verseText = "For God so loved",
-            )))
+        assertEquals(
+            "For God so loved",
+            scheduleItemDetailText(
+                ScheduleItem.BibleVerseItem(
+                    id = "1",
+                    bookName = "John",
+                    chapter = 3,
+                    verseNumber = 16,
+                    verseText = "For God so loved",
+                ),
+            ),
+        )
 
     @Test fun `a long bible verse is truncated to 100 chars with an ellipsis`() {
         val verse = "a".repeat(150)
         val detail = scheduleItemDetailText(
-            ScheduleItem.BibleVerseItem(id = "1", bookName = "John", chapter = 3, verseNumber = 16, verseText = verse))
+            ScheduleItem.BibleVerseItem(id = "1", bookName = "John", chapter = 3, verseNumber = 16, verseText = verse),
+        )
         assertEquals(103, detail!!.length, "100 chars + ellipsis")
         assertTrue(detail.endsWith("..."))
     }
 
     @Test fun `a presentation detail is its uppercased type and path`() =
-        assertEquals("PPTX - /decks/a.pptx", scheduleItemDetailText(
-            ScheduleItem.PresentationItem(
-                id = "1",
-                filePath = "/decks/a.pptx",
-                fileName = "a",
-                slideCount = 3,
-                fileType = "pptx",
-            )))
+        assertEquals(
+            "PPTX - /decks/a.pptx",
+            scheduleItemDetailText(
+                ScheduleItem.PresentationItem(
+                    id = "1",
+                    filePath = "/decks/a.pptx",
+                    fileName = "a",
+                    slideCount = 3,
+                    fileType = "pptx",
+                ),
+            ),
+        )
 
     @Test fun `a media detail is its uppercased type and url`() =
-        assertEquals("LOCAL - /clips/a.mp4", scheduleItemDetailText(
-            ScheduleItem.MediaItem(id = "1", mediaUrl = "/clips/a.mp4", mediaTitle = "a", mediaType = "local")))
+        assertEquals(
+            "LOCAL - /clips/a.mp4",
+            scheduleItemDetailText(
+                ScheduleItem.MediaItem(id = "1", mediaUrl = "/clips/a.mp4", mediaTitle = "a", mediaType = "local"),
+            ),
+        )
 
     @Test fun `a type with no simple detail line returns null`() =
         assertNull(scheduleItemDetailText(ScheduleItem.SongItem(id = "1", songNumber = 1, title = "t", songbook = "b")))

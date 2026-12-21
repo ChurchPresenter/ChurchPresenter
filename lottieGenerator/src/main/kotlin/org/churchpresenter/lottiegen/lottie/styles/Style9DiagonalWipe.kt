@@ -1,6 +1,5 @@
 package org.churchpresenter.lottiegen.lottie.styles
 
-import org.churchpresenter.lottiegen.lottie.TextRun
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.buildJsonArray
 import org.churchpresenter.lottiegen.lottie.Easing
@@ -9,6 +8,7 @@ import org.churchpresenter.lottiegen.lottie.KeyframeInput
 import org.churchpresenter.lottiegen.lottie.LottieBuilder
 import org.churchpresenter.lottiegen.lottie.PERCENT_SCALE
 import org.churchpresenter.lottiegen.lottie.TextMeasurer
+import org.churchpresenter.lottiegen.lottie.TextRun
 import org.churchpresenter.lottiegen.lottie.buildKeyframes
 import org.churchpresenter.lottiegen.lottie.emToPx
 import org.churchpresenter.lottiegen.lottie.hexToLottie
@@ -73,13 +73,25 @@ private class WipeGeometry(builder: LottieBuilder, val cfg: LottieGenConfig) {
     val infoSizePx = emToPx(cfg.infoSize.toDouble(), baseSize)
     val detailSizePx = emToPx(cfg.detailSize.toDouble(), baseSize)
     val nameM = TextMeasurer.measure(
-        cfg.nameText, cfg.fontFamily, nameSizePx.toFloat(), cfg.nameWeight, cfg.nameTransform,
+        cfg.nameText,
+        cfg.fontFamily,
+        nameSizePx.toFloat(),
+        cfg.nameWeight,
+        cfg.nameTransform,
     )
     val infoM = TextMeasurer.measure(
-        cfg.infoText, cfg.fontFamily, infoSizePx.toFloat(), cfg.infoWeight, cfg.infoTransform,
+        cfg.infoText,
+        cfg.fontFamily,
+        infoSizePx.toFloat(),
+        cfg.infoWeight,
+        cfg.infoTransform,
     )
     val detailM = TextMeasurer.measure(
-        cfg.detailText, cfg.fontFamily, detailSizePx.toFloat(), cfg.detailWeight, cfg.detailTransform,
+        cfg.detailText,
+        cfg.fontFamily,
+        detailSizePx.toFloat(),
+        cfg.detailWeight,
+        cfg.detailTransform,
     )
 
     private val lineSpacingPx = emToPx(cfg.lineSpacing.toDouble(), baseSize)
@@ -165,13 +177,17 @@ private class WipeGeometry(builder: LottieBuilder, val cfg: LottieGenConfig) {
 
     val maskVertices: List<List<Double>> = if (isRight) {
         listOf(
-            listOf(-halfMW, -halfMH), listOf(halfMW, -halfMH),
-            listOf(halfMW, halfMH), listOf(-halfMW + slant, halfMH),
+            listOf(-halfMW, -halfMH),
+            listOf(halfMW, -halfMH),
+            listOf(halfMW, halfMH),
+            listOf(-halfMW + slant, halfMH),
         )
     } else {
         listOf(
-            listOf(-halfMW, -halfMH), listOf(halfMW, -halfMH),
-            listOf(halfMW - slant, halfMH), listOf(-halfMW, halfMH),
+            listOf(-halfMW, -halfMH),
+            listOf(halfMW, -halfMH),
+            listOf(halfMW - slant, halfMH),
+            listOf(-halfMW, halfMH),
         )
     }
     val lineVertices: List<List<Double>> = if (isRight) {
@@ -338,7 +354,8 @@ private fun LottieBuilder.addDiagonalRule(g: WipeGeometry) {
         add(makeGroup(items))
     }
     addShapeLayer(
-        "Diagonal Line", shapes,
+        "Diagonal Line",
+        shapes,
         LottieBuilder.defaultTransform(
             opacity = LottieBuilder.animatedProp(g.lineOpacityKeyframes()),
             position = LottieBuilder.animatedProp(g.lineKeyframes()),
@@ -403,7 +420,8 @@ private fun LottieBuilder.addLogo(g: WipeGeometry) {
     )
     addImageAsset("logo", cfg.logoData, cfg.logoW, cfg.logoH)
     addImageLayer(
-        "Logo", "logo",
+        "Logo",
+        "logo",
         LottieBuilder.defaultTransform(
             position = LottieBuilder.staticPropArray(cx, g.logoCenterY, 0.0),
             anchor = LottieBuilder.staticPropArray(cfg.logoW / 2.0, cfg.logoH / 2.0, 0.0),

@@ -33,12 +33,12 @@ import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.defaults.FieldDefaults
+import org.churchpresenter.hosanna.composables.testing.HosannaSurface
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.churchpresenter.hosanna.composables.defaults.FieldDefaults
-import org.churchpresenter.hosanna.composables.testing.HosannaSurface
 
 class SearchFieldTest {
 
@@ -111,8 +111,13 @@ class SearchFieldTest {
         setContent {
             HosannaSurface {
                 SearchField(
-                    query, { query = it }, "Search", "Clear search", width,
-                    detection = "Reference", onDetectionClick = { switched++ },
+                    query,
+                    { query = it },
+                    "Search",
+                    "Clear search",
+                    width,
+                    detection = "Reference",
+                    onDetectionClick = { switched++ },
                 )
             }
         }
@@ -133,8 +138,13 @@ class SearchFieldTest {
         setContent {
             HosannaSurface {
                 SearchField(
-                    query, { query = it }, "Search", "Clear", width,
-                    onSearch = { searches++ }, onMoveDown = { moves++ },
+                    query,
+                    { query = it },
+                    "Search",
+                    "Clear",
+                    width,
+                    onSearch = { searches++ },
+                    onMoveDown = { moves++ },
                 )
             }
         }

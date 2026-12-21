@@ -1,23 +1,23 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.presenter.styleElement
-import org.churchpresenter.presenter.withElementStyle
-import org.churchpresenter.presenter.elementStyle
+import androidx.compose.runtime.Composable
+import org.churchpresenter.core.models.songs.MAX_SONG_TRANSLATIONS
 import org.churchpresenter.presenter.SongElementStyle
 import org.churchpresenter.presenter.SongStyleElement
 import org.churchpresenter.presenter.SongStyleTarget
+import org.churchpresenter.presenter.elementStyle
+import org.churchpresenter.presenter.styleElement
 import org.churchpresenter.presenter.translationElement
-import androidx.compose.runtime.Composable
-import org.churchpresenter.core.models.songs.MAX_SONG_TRANSLATIONS
+import org.churchpresenter.presenter.withElementStyle
 import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.settings.languageDisplayOrder
 import org.churchpresenter.settings.songLanguagePicks
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.profile_bible_translation_place
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.settings.translationSettings
 import org.churchpresenter.settings.withTranslationSettings
 import org.churchpresenter.sharedui.utils.songLanguageName
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.profile_bible_translation_place
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * Which look of a song's languages the tab is styling -- a place's look in the Songs tab's display

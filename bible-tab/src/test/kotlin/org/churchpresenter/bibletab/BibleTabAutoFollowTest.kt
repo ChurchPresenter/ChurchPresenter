@@ -5,15 +5,15 @@ package org.churchpresenter.bibletab
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import org.churchpresenter.settings.BibleEngineSettings
+import org.churchpresenter.sharedui.testing.renderedText
+import org.churchpresenter.sharedui.testing.showsContainingText
+import org.churchpresenter.sharedui.testing.showsExactly
 import org.churchpresenter.stt.STTManager
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.testing.renderedText
-import org.churchpresenter.sharedui.testing.showsContainingText
-import org.churchpresenter.sharedui.testing.showsExactly
 
 /**
  * The Bible tab's auto-follow panel — the row that appears once speech-to-text is connected.
@@ -56,14 +56,16 @@ class BibleTabAutoFollowTest {
      * John 3:16, mat 1, or a word", so an assertion looking for "John 3:16" anywhere on screen
      * passes whether the detection row is drawn or not.
      */
-    private fun BibleViewModel.detect(verseStart: Int = 17, verseEnd: Int? = null) = onEngineScripture(EngineScripture(
-        bookId = 43,
-        chapter = 3,
-        verseStart = verseStart,
-        verseEnd = verseEnd,
-        verseText = "For God so loved the world.",
-        matchType = "explicit",
-    ))
+    private fun BibleViewModel.detect(verseStart: Int = 17, verseEnd: Int? = null) = onEngineScripture(
+        EngineScripture(
+            bookId = 43,
+            chapter = 3,
+            verseStart = verseStart,
+            verseEnd = verseEnd,
+            verseText = "For God so loved the world.",
+            matchType = "explicit",
+        ),
+    )
 
     private fun engine(
         enabled: Boolean = true,

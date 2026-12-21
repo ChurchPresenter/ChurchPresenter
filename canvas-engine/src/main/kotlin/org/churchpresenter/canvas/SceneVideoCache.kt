@@ -10,16 +10,17 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import org.churchpresenter.diagnostics.CrashReporter
+import org.churchpresenter.media.composables.isVlcAvailable
 import uk.co.caprica.vlcj.factory.MediaPlayerFactory
+import uk.co.caprica.vlcj.media.TrackType
 import uk.co.caprica.vlcj.player.base.MediaPlayer
 import uk.co.caprica.vlcj.player.base.MediaPlayerEventAdapter
-import uk.co.caprica.vlcj.media.TrackType
 import uk.co.caprica.vlcj.player.embedded.EmbeddedMediaPlayer
 import uk.co.caprica.vlcj.player.embedded.videosurface.callback.BufferFormat
 import uk.co.caprica.vlcj.player.embedded.videosurface.callback.BufferFormatCallback
@@ -33,7 +34,6 @@ import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.atomic.AtomicReference
-import org.churchpresenter.media.composables.isVlcAvailable
 
 /** How often the shared conversion loop looks for a new decoded frame — about 60fps. */
 private const val VIDEO_POLL_MS = 16L
@@ -275,7 +275,11 @@ internal fun openVlcSceneVideo(spec: SceneVideoSpec): SceneVideoHandle? {
     try {
         if (spec.loop) {
             player.media().play(
-                file.absolutePath, VLC_OPT_SOFTWARE_CODEC, VLC_OPT_FAST_DECODE, VLC_OPT_TIGHT_CLOCK, VLC_OPT_LOOP,
+                file.absolutePath,
+                VLC_OPT_SOFTWARE_CODEC,
+                VLC_OPT_FAST_DECODE,
+                VLC_OPT_TIGHT_CLOCK,
+                VLC_OPT_LOOP,
             )
         } else {
             player.media().play(file.absolutePath, VLC_OPT_SOFTWARE_CODEC, VLC_OPT_FAST_DECODE, VLC_OPT_TIGHT_CLOCK)

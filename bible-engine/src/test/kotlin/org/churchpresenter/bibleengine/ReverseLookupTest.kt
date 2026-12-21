@@ -28,7 +28,7 @@ class ReverseLookupTest {
 
     private fun requireBibles() = assumeTrue(
         hasKjv && hasRst,
-        "KJV/RST not found at Config.bibleRoot='${Config.bibleRoot}' — install ChurchPresenter or set bible.root"
+        "KJV/RST not found at Config.bibleRoot='${Config.bibleRoot}' — install ChurchPresenter or set bible.root",
     )
 
     @Test fun `for God so loved the world finds John 3 16`() {
@@ -52,7 +52,9 @@ class ReverseLookupTest {
         requireBibles()
         // Psalm 51:1 — "lovingkindness" disambiguates from other "have mercy upon me" Psalms
         val result = ReverseLookup.search(
-            "Have mercy upon me O God according to thy lovingkindness", index, translations
+            "Have mercy upon me O God according to thy lovingkindness",
+            index,
+            translations,
         )
         assertNotNull(result)
         assertEquals(19, result.bookNum, "Expected Psalms (book 19)")

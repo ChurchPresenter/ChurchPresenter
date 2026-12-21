@@ -3,11 +3,10 @@ package org.churchpresenter.dialogs
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.text.font.FontWeight
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.STTTabView
 import org.churchpresenter.sharedui.composables.DropdownSettingsField
@@ -28,10 +27,10 @@ import org.churchpresenter.strings.generated.resources.stt_tab_shows_both
 import org.churchpresenter.strings.generated.resources.stt_tab_shows_hint
 import org.churchpresenter.strings.generated.resources.stt_tab_translation_in_progress
 import org.churchpresenter.strings.generated.resources.stt_translation_label
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * The STT tab's own preview, as its settings dialog edits it ([STTTabView]): what it shows, how many
@@ -45,8 +44,7 @@ internal fun STTTabViewFields(view: STTTabView, onSettingsChange: ((AppSettings)
     Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
         Text(
             stringResource(Res.string.stt_tab_section),
-            style = AppTheme.typography.subtitle,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.subtitleBold,
             color = AppTheme.colors.onSurface,
         )
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {

@@ -120,7 +120,7 @@ internal object MotionPathFlattener {
         p1: Pair<Double, Double>,
         p2: Pair<Double, Double>,
         p3: Pair<Double, Double>,
-        t: Double
+        t: Double,
     ): Pair<Double, Double> {
         val u = 1 - t
         val x = u * u * u * p0.first + 3 * u * u * t * p1.first + 3 * u * t * t * p2.first + t * t * t * p3.first
@@ -146,7 +146,7 @@ internal object MotionPathFlattener {
             val t = if (segLen <= 0.0) 0.0 else (target - cumulative[seg]) / segLen
             result.add(
                 (points[seg].first + (points[seg + 1].first - points[seg].first) * t) to
-                    (points[seg].second + (points[seg + 1].second - points[seg].second) * t)
+                    (points[seg].second + (points[seg + 1].second - points[seg].second) * t),
             )
         }
         return result

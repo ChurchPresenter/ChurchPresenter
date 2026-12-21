@@ -1,10 +1,5 @@
 package org.churchpresenter.sharedui.composables
 
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.selection.CheckboxControl
-
-import org.churchpresenter.hosanna.composables.interaction.menuItemToggle
 import androidx.compose.foundation.background
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -18,8 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Lock
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -33,18 +26,23 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.menuItemToggle
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.selection.CheckboxControl
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.toggle_menu_always
 import org.churchpresenter.strings.generated.resources.toggle_menu_count
 import org.churchpresenter.strings.generated.resources.toggle_menu_show_all
-import org.churchpresenter.theme.DefaultAppShapes
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.DefaultAppShapes
+import org.jetbrains.compose.resources.stringResource
 
 private val ToggleItemShape = DefaultAppShapes.control
 private val ToggleChipShape = DefaultAppShapes.chip
@@ -62,7 +60,6 @@ fun ToggleMenuSectionLabel(text: String, modifier: Modifier = Modifier) {
         modifier = modifier,
         style = AppTheme.typography.captionSmall,
         fontWeight = FontWeight.ExtraBold,
-        letterSpacing = 0.1.em,
         color = AppTheme.colors.onSurfaceVariant,
         maxLines = 1,
     )
@@ -127,7 +124,7 @@ fun ToggleMenuItem(
             .alpha(if (enabled) 1f else DISABLED_ALPHA)
             .clip(ToggleItemShape)
             .background(
-                if (hovered && toggleEnabled) scheme.onSurface.copy(alpha = ITEM_HOVER_ALPHA) else Color.Transparent
+                if (hovered && toggleEnabled) scheme.onSurface.copy(alpha = ITEM_HOVER_ALPHA) else Color.Transparent,
             )
             .hoverable(interaction, enabled = toggleEnabled)
             .menuItemToggle(

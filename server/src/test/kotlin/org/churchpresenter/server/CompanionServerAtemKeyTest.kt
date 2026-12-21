@@ -8,6 +8,8 @@ import io.ktor.client.statement.bodyAsText
 import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeoutOrNull
+import org.churchpresenter.atem.AtemConnectionManager
+import org.churchpresenter.atem.FakeAtemSwitcher
 import org.churchpresenter.settings.AtemSettings
 import org.junit.AfterClass
 import org.junit.BeforeClass
@@ -16,8 +18,6 @@ import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import org.churchpresenter.atem.AtemConnectionManager
-import org.churchpresenter.atem.FakeAtemSwitcher
 
 /**
  * `/api/atem/key/on` and `/api/atem/key/off` all the way through to a switcher — the Stream Deck
@@ -132,7 +132,7 @@ class CompanionServerAtemKeyTest {
                 detectedKeyersPerMe = listOf(4, 4, 4, 4),
                 detectedDownstreamKeyers = 2,
             ),
-            lowerThirdFolder = ""
+            lowerThirdFolder = "",
         )
     }
 
@@ -239,7 +239,7 @@ class CompanionServerAtemKeyTest {
             fake.awaitCommandsNamed("CKOn", 1)
             assertTrue(
                 fake.commandsNamed("CDsL").isEmpty() && fake.commandsNamed("DDsA").isEmpty(),
-                "the override has to win, or a request aimed at the programme bus lands on the DSK"
+                "the override has to win, or a request aimed at the programme bus lands on the DSK",
             )
         }
     }

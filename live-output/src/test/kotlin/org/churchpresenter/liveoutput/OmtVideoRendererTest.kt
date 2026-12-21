@@ -15,12 +15,12 @@ import org.churchpresenter.omt.OmtSender
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.models.Presenting
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.models.Presenting
 
 private const val OUTPUT_NAME = "Lower Third"
 private const val W = 8
@@ -76,7 +76,13 @@ class OmtVideoRendererTest {
             kind = OffscreenOutputKind.OMT,
         )
         return OmtVideoRenderer(
-            sender, context, assignment, width = W, height = H, fps = 60, onReceiverSeen = onReceiverSeen,
+            sender,
+            context,
+            assignment,
+            width = W,
+            height = H,
+            fps = 60,
+            onReceiverSeen = onReceiverSeen,
         )
     }
 

@@ -1,15 +1,12 @@
 package org.churchpresenter.schedule
 
-import org.churchpresenter.theme.AppRadius
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.hoverable
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -21,45 +18,39 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.automirrored.filled.List
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.surface.Panel
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsHoveredAsState
-import org.churchpresenter.hosanna.composables.text.Text
-import org.churchpresenter.hosanna.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.surface.VerticalDivider
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_add
-import org.churchpresenter.strings.generated.resources.schedule
-import org.churchpresenter.strings.generated.resources.schedule_item_count
-import org.churchpresenter.strings.generated.resources.schedule_add_files
 import org.churchpresenter.sharedui.composables.ConditionalTooltipArea
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
-import java.io.File
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.keyboardFocusRing
-import org.churchpresenter.theme.sunken
-import org.churchpresenter.theme.raised
 import org.churchpresenter.sharedui.composables.bibleListCardFill
 import org.churchpresenter.sharedui.composables.topBarCard
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.schedule
+import org.churchpresenter.strings.generated.resources.schedule_add_files
+import org.churchpresenter.strings.generated.resources.schedule_item_count
+import org.churchpresenter.theme.AppRadius
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
@@ -67,6 +58,14 @@ import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.theme.keyboardFocusRing
+import org.churchpresenter.theme.raised
+import org.churchpresenter.theme.sunken
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import java.io.File
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 private const val MENU_OFFSET_DP = 8
 private const val TOOLTIP_GAP_DP = 4
@@ -94,8 +93,8 @@ internal fun ScheduleHeader(
     onOpenCalendar: () -> Unit,
     onClearSchedule: () -> Unit,
     canClear: Boolean = true,
-    legacyRowActions: Boolean = false,
-    onLegacyRowActionsChange: (Boolean) -> Unit = {},
+    rowButtons: ScheduleRowButtons = ScheduleRowButtons.OVER_TITLE,
+    onRowButtonsChange: (ScheduleRowButtons) -> Unit = {},
     showThumbnails: Boolean,
     onShowThumbnailsChange: (Boolean) -> Unit,
     highlightLive: Boolean,
@@ -105,7 +104,7 @@ internal fun ScheduleHeader(
     hiddenButtons: Set<String> = emptySet(),
     onToggleButton: (ScheduleToolbarButton) -> Unit = {},
     toolbarIconSize: ScheduleToolbarIconSize = ScheduleToolbarIconSize.SMALL,
-    onToolbarIconSizeChange: (ScheduleToolbarIconSize) -> Unit = {}
+    onToolbarIconSizeChange: (ScheduleToolbarIconSize) -> Unit = {},
 ) {
     Column(
         modifier = Modifier
@@ -113,32 +112,30 @@ internal fun ScheduleHeader(
             // Flush against the splitter on the right, like every other panel's cards.
             .topBarCard(end = 0.dp)
             .padding(spacing10),
-        verticalArrangement = Arrangement.spacedBy(spacing08)
+        verticalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(spacing06),
             verticalArrangement = Arrangement.spacedBy(spacing04),
-            itemVerticalAlignment = Alignment.CenterVertically
+            itemVerticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
                 text = stringResource(Res.string.schedule),
-                style = AppTheme.typography.title,
-                fontWeight = FontWeight.Bold,
-                color = AppTheme.colors.onSurface
+                style = AppTheme.typography.titleBold,
+                color = AppTheme.colors.onSurface,
             )
 
             if (ScheduleToolbarButton.ITEM_COUNT.shownIn(hiddenButtons)) {
                 // The count sits in a sunken pill: it is a readout, not something to press.
                 Text(
                     text = stringResource(Res.string.schedule_item_count, itemCount),
-                    style = AppTheme.typography.captionSmall,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.captionSmallBold,
                     color = AppTheme.colors.onSurfaceVariant,
                     maxLines = 1,
                     modifier = Modifier
                         .sunken(CircleShape, elevationPalette())
-                        .padding(horizontal = spacing04, vertical = spacing02)
+                        .padding(horizontal = spacing04, vertical = spacing02),
                 )
             }
             Spacer(modifier = Modifier.weight(1f))
@@ -146,8 +143,8 @@ internal fun ScheduleHeader(
                 ScheduleZoomPill(density, canZoomOut, canZoomIn, onZoomOut, onZoomIn)
             }
             ScheduleOptionsButton(
-                legacyRowActions = legacyRowActions,
-                onLegacyRowActionsChange = onLegacyRowActionsChange,
+                rowButtons = rowButtons,
+                onRowButtonsChange = onRowButtonsChange,
                 showThumbnails = showThumbnails,
                 onShowThumbnailsChange = onShowThumbnailsChange,
                 highlightLive = highlightLive,
@@ -162,26 +159,36 @@ internal fun ScheduleHeader(
         }
 
         if (scheduleToolbarVisible(hiddenButtons)) {
-        FlowRow(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(spacing06),
-            verticalArrangement = Arrangement.spacedBy(spacing04),
-            itemVerticalAlignment = Alignment.CenterVertically
-        ) {
-            PillGroup {
-                ScheduleFileButtons(
-                    hiddenButtons, toolbarIconSize,
-                    onNewSchedule, onOpenSchedule, onSaveSchedule, onClearSchedule, canClear,
-                )
-                if (scheduleToolbarDividerVisible(0, hiddenButtons)) PillDivider()
-                ScheduleHistoryButtons(hiddenButtons, toolbarIconSize, canUndo, canRedo, onUndo, onRedo)
-                if (scheduleToolbarDividerVisible(1, hiddenButtons)) PillDivider()
-                SchedulePlanningButtons(
-                    hiddenButtons, toolbarIconSize, onAddLabel, onImportPlanningCenter, onOpenCalendar,
-                    canResetProgress, onResetProgress,
-                )
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(spacing06),
+                verticalArrangement = Arrangement.spacedBy(spacing04),
+                itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
+                PillGroup {
+                    ScheduleFileButtons(
+                        hiddenButtons,
+                        toolbarIconSize,
+                        onNewSchedule,
+                        onOpenSchedule,
+                        onSaveSchedule,
+                        onClearSchedule,
+                        canClear,
+                    )
+                    if (scheduleToolbarDividerVisible(0, hiddenButtons)) PillDivider()
+                    ScheduleHistoryButtons(hiddenButtons, toolbarIconSize, canUndo, canRedo, onUndo, onRedo)
+                    if (scheduleToolbarDividerVisible(1, hiddenButtons)) PillDivider()
+                    SchedulePlanningButtons(
+                        hiddenButtons,
+                        toolbarIconSize,
+                        onAddLabel,
+                        onImportPlanningCenter,
+                        onOpenCalendar,
+                        canResetProgress,
+                        onResetProgress,
+                    )
+                }
             }
-        }
         }
     }
 }
@@ -198,7 +205,7 @@ internal fun PillGroup(content: @Composable () -> Unit) {
             .padding(spacing02),
         verticalArrangement = Arrangement.spacedBy(spacing02),
         itemVerticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing01)
+        horizontalArrangement = Arrangement.spacedBy(spacing01),
     ) { content() }
 }
 
@@ -207,7 +214,7 @@ internal fun PillDivider() {
     VerticalDivider(
         modifier = Modifier.height(14.dp).padding(horizontal = spacing02),
         color = AppTheme.colors.outlineVariant,
-        thickness = 1.dp
+        thickness = 1.dp,
     )
 }
 
@@ -230,29 +237,29 @@ internal fun ScheduleRowActionButton(
             TooltipPlacement.ComponentRect(
                 anchor = Alignment.BottomCenter,
                 alignment = Alignment.BottomCenter,
-                offset = DpOffset(0.dp, TOOLTIP_GAP_DP.dp)
+                offset = DpOffset(0.dp, TOOLTIP_GAP_DP.dp),
             )
         } else {
             TooltipPlacement.ComponentRect(
                 anchor = Alignment.CenterStart,
                 alignment = Alignment.CenterStart,
-                offset = DpOffset((-MENU_OFFSET_DP).dp, 0.dp)
+                offset = DpOffset((-MENU_OFFSET_DP).dp, 0.dp),
             )
         },
         tooltip = {
             Panel(
                 color = AppTheme.colors.inverseSurface,
                 shape = AppTheme.shapes.xs,
-                tonalElevation = 4.dp
+                tonalElevation = 4.dp,
             ) {
                 Text(
                     text = text,
                     color = AppTheme.colors.inverseOnSurface,
                     style = AppTheme.typography.caption,
-                    modifier = Modifier.padding(horizontal = spacing08, vertical = spacing04)
+                    modifier = Modifier.padding(horizontal = spacing08, vertical = spacing04),
                 )
             }
-        }
+        },
     ) {
         IconButton(
             icon = painter,
@@ -270,10 +277,16 @@ internal fun ScheduleAddFilesButton(onClick: () -> Unit, modifier: Modifier = Mo
     val interactionSource = remember { MutableInteractionSource() }
     val hovered by interactionSource.collectIsHoveredAsState()
     val shape = AppTheme.shapes.control
-    val borderColor = if (hovered) AppTheme.colors.primary.copy(alpha = 0.7f)
-                       else AppTheme.colors.outlineVariant
-    val contentColor = if (hovered) AppTheme.colors.primary
-                        else AppTheme.colors.onSurfaceVariant
+    val borderColor = if (hovered) {
+        AppTheme.colors.primary.copy(alpha = 0.7f)
+    } else {
+        AppTheme.colors.outlineVariant
+    }
+    val contentColor = if (hovered) {
+        AppTheme.colors.primary
+    } else {
+        AppTheme.colors.onSurfaceVariant
+    }
     // The same fill as the cards around it; the accent wash on hover sits over it.
     val hoverWash = if (hovered) AppTheme.colors.primary.copy(alpha = 0.08f) else Color.Transparent
     val strokeWidthPx = with(LocalDensity.current) { 1.dp.toPx() }
@@ -292,28 +305,27 @@ internal fun ScheduleAddFilesButton(onClick: () -> Unit, modifier: Modifier = Mo
                     color = borderColor,
                     style = Stroke(
                         width = strokeWidthPx,
-                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(DASH_ON_PX, DASH_OFF_PX))
+                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(DASH_ON_PX, DASH_OFF_PX)),
                     ),
-                    cornerRadius = CornerRadius(cornerRadiusPx)
+                    cornerRadius = CornerRadius(cornerRadiusPx),
                 )
             }
             .keyboardFocusRing(shape)
             .clickable(interactionSource = interactionSource, indication = null, onClick = onClick),
         horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
             painter = painterResource(IconRes.drawable.ic_add),
             contentDescription = null,
             tint = contentColor,
-            modifier = Modifier.size(11.dp)
+            modifier = Modifier.size(11.dp),
         )
         Spacer(modifier = Modifier.width(7.dp))
         Text(
             text = stringResource(Res.string.schedule_add_files),
             color = contentColor,
-            style = AppTheme.typography.captionStrong,
-            fontWeight = FontWeight.SemiBold
+            style = AppTheme.typography.captionSemiBold,
         )
     }
 }

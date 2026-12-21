@@ -50,7 +50,7 @@ Requires JDK 21.
 
 ## Integration with ChurchPresenter
 
-This project is a Gradle module of the ChurchPresenter build (`:lottieGenerator`). The app takes it as `implementation(projects.lottieGenerator)` and launches it as a separate Compose window from the Lower Third settings.
+This project is a Gradle module of the ChurchPresenter build (`:lottieGenerator`). The app takes it as `implementation(project(":lottieGenerator"))` and launches it as a separate Compose window from the Lower Third settings.
 
 When running inside ChurchPresenter:
 - Canvas size defaults to the presenter display resolution

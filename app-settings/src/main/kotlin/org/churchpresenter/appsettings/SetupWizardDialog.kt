@@ -21,8 +21,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.filled.Language
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.surface.Panel
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -37,45 +35,47 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.WindowPosition
 import androidx.compose.ui.window.rememberWindowState
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.setup_wizard_title
-import org.churchpresenter.strings.generated.resources.background
-import org.churchpresenter.strings.generated.resources.bible
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.icons.generated.resources.ic_app_icon
-import org.churchpresenter.strings.generated.resources.media
-import org.churchpresenter.strings.generated.resources.menu_language
-import org.churchpresenter.strings.generated.resources.projection
-import org.churchpresenter.strings.generated.resources.setup_language_count
-import org.churchpresenter.strings.generated.resources.setup_media_ready
-import org.churchpresenter.strings.generated.resources.setup_rail_appearance
-import org.churchpresenter.strings.generated.resources.setup_rail_ready
-import org.churchpresenter.strings.generated.resources.setup_rail_songs
-import org.churchpresenter.strings.generated.resources.setup_rail_welcome
-import org.churchpresenter.strings.generated.resources.setup_theme_count
-import org.churchpresenter.strings.generated.resources.setup_wizard_done
 import org.churchpresenter.media.composables.isVlcArchMismatch
 import org.churchpresenter.media.composables.isVlcAvailable
 import org.churchpresenter.media.composables.isVlcLoadFailed
 import org.churchpresenter.profiles.FileManager
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.withInstalledBible
-import org.churchpresenter.strings.generated.resources.setup_media_failed_status
-import org.churchpresenter.strings.generated.resources.setup_media_missing_status
-import org.churchpresenter.strings.generated.resources.setup_media_wrong_arch_status
 import org.churchpresenter.sharedui.language.Language
 import org.churchpresenter.sharedui.language.LanguageProvider
-import org.churchpresenter.sharedui.utils.themeDisplayName
 import org.churchpresenter.sharedui.utils.AppWindowRoot
 import org.churchpresenter.sharedui.utils.LocalToolWindowOwner
-import org.churchpresenter.theme.ThemeMode
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.sharedui.utils.themeDisplayName
 import org.churchpresenter.sharedui.utils.uiScaledWindowSize
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.background
+import org.churchpresenter.strings.generated.resources.bible
+import org.churchpresenter.strings.generated.resources.media
+import org.churchpresenter.strings.generated.resources.menu_language
+import org.churchpresenter.strings.generated.resources.projection
+import org.churchpresenter.strings.generated.resources.setup_language_count
+import org.churchpresenter.strings.generated.resources.setup_media_failed_status
+import org.churchpresenter.strings.generated.resources.setup_media_missing_status
+import org.churchpresenter.strings.generated.resources.setup_media_ready
+import org.churchpresenter.strings.generated.resources.setup_media_wrong_arch_status
+import org.churchpresenter.strings.generated.resources.setup_rail_appearance
+import org.churchpresenter.strings.generated.resources.setup_rail_ready
+import org.churchpresenter.strings.generated.resources.setup_rail_songs
+import org.churchpresenter.strings.generated.resources.setup_rail_welcome
+import org.churchpresenter.strings.generated.resources.setup_theme_count
+import org.churchpresenter.strings.generated.resources.setup_wizard_done
+import org.churchpresenter.strings.generated.resources.setup_wizard_title
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing20
 import org.churchpresenter.theme.spacing28
+import org.churchpresenter.theme.ThemeMode
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /*
  * Getting Started — eight steps in a two-column window.
@@ -153,7 +153,7 @@ private fun SetupWizardWindow(onClose: () -> Unit, alwaysOnTop: Boolean, content
     val childWindowOpen = remember { mutableStateOf(false) }
     val windowState = rememberWindowState(
         size = uiScaledWindowSize(1120.dp, 760.dp),
-        position = WindowPosition(Alignment.Center)
+        position = WindowPosition(Alignment.Center),
     )
 
     Window(
@@ -164,7 +164,7 @@ private fun SetupWizardWindow(onClose: () -> Unit, alwaysOnTop: Boolean, content
         resizable = true,
         // Stands down while a step has a window of its own open (the Bible catalogue), which
         // would otherwise open behind it.
-        alwaysOnTop = alwaysOnTop && !childWindowOpen.value
+        alwaysOnTop = alwaysOnTop && !childWindowOpen.value,
     ) {
         CompositionLocalProvider(
             LocalToolWindowOwner provides window,
@@ -250,7 +250,7 @@ fun SetupWizardContent(
                                 (slideInHorizontally { it * shift / SLIDE_DIVISOR } + fadeIn()) togetherWith
                                     (slideOutHorizontally { -it * shift / SLIDE_DIVISOR } + fadeOut())
                             },
-                            label = "wizard_step"
+                            label = "wizard_step",
                         ) { currentStep ->
                             WizardStep(
                                 step = currentStep,
@@ -263,7 +263,7 @@ fun SetupWizardContent(
                                 onOpenConverter = onOpenConverter,
                                 onOpenBibleConverter = onOpenBibleConverter,
                                 folders = WizardFolders(bibleDirectory, songsDirectory, fileManager),
-                                                    onSettingsChange = onSettingsChange,
+                                onSettingsChange = onSettingsChange,
                                 onGoToStep = { target ->
                                     goingForward = target > step
                                     step = target

@@ -436,7 +436,11 @@ class StockMediaClientTest {
         isVideo: Boolean = false,
         url: String = "https://img/orig.jpg",
     ) = StockMediaClient.StockMediaItem(
-        id = id, source = source, isVideo = isVideo, thumbnailUrl = url, downloadUrl = url,
+        id = id,
+        source = source,
+        isVideo = isVideo,
+        thumbnailUrl = url,
+        downloadUrl = url,
     )
 
     @Test
@@ -455,11 +459,13 @@ class StockMediaClientTest {
     fun `a downloaded video is named as one`() {
         respondWithBytes("mp4-bytes".toByteArray())
 
-        val outcome = runBlocking { StockMediaClient.download(
-            item(id = "77", source = pixabay, isVideo = true, url = "https://v/hd.mp4"),
-            http = http,
-            downloadDir = downloadDir,
-        ) }
+        val outcome = runBlocking {
+            StockMediaClient.download(
+                item(id = "77", source = pixabay, isVideo = true, url = "https://v/hd.mp4"),
+                http = http,
+                downloadDir = downloadDir,
+            )
+        }
 
         assertEquals(
             "pixabay_77.mp4",
@@ -496,7 +502,7 @@ class StockMediaClientTest {
             MockEngine {
                 delay(150)
                 respond("mp4-bytes", HttpStatusCode.OK)
-            }
+            },
         ) {
             install(HttpTimeout) { requestTimeoutMillis = 20 }
         }

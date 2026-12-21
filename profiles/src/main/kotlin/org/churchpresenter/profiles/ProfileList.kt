@@ -1,12 +1,6 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.interaction.rowClick
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.ContextMenuArea
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.sharedui.guide.guideTarget
 import androidx.compose.foundation.ContextMenuItem
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -33,8 +27,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.DragIndicator
 import androidx.compose.material.icons.filled.SubdirectoryArrowRight
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -68,25 +60,30 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.rowClick
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.OWN_SECTION
+import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.sharedui.composables.SettingsScrollbar
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.drag_to_reorder
 import org.churchpresenter.strings.generated.resources.output_profile_delete
 import org.churchpresenter.strings.generated.resources.output_profile_duplicate
-import org.churchpresenter.strings.generated.resources.output_profiles_tab
-import org.churchpresenter.strings.generated.resources.profile_list_hint
-import org.churchpresenter.strings.generated.resources.profile_list_new
-import org.churchpresenter.strings.generated.resources.profile_menu_create_linked
-import org.churchpresenter.strings.generated.resources.profile_list_more_master
-import org.churchpresenter.strings.generated.resources.profile_list_more_masters
 import org.churchpresenter.strings.generated.resources.output_profile_move_down
 import org.churchpresenter.strings.generated.resources.output_profile_move_up
+import org.churchpresenter.strings.generated.resources.output_profiles_tab
+import org.churchpresenter.strings.generated.resources.profile_list_hint
+import org.churchpresenter.strings.generated.resources.profile_list_more_master
+import org.churchpresenter.strings.generated.resources.profile_list_more_masters
+import org.churchpresenter.strings.generated.resources.profile_list_new
+import org.churchpresenter.strings.generated.resources.profile_menu_create_linked
 import org.churchpresenter.strings.generated.resources.profile_menu_rename
-import kotlin.math.roundToInt
-import org.churchpresenter.sharedui.composables.SettingsScrollbar
-import org.churchpresenter.settings.OWN_SECTION
-import org.churchpresenter.settings.OutputProfile
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
@@ -95,6 +92,8 @@ import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
+import org.jetbrains.compose.resources.stringResource
+import kotlin.math.roundToInt
 
 /** The profile list is this wide: a name, its badge, and what uses it under them. */
 private val PROFILE_LIST_WIDTH = 250.dp
@@ -278,7 +277,6 @@ private fun ProfileListHint() {
     Text(
         text = stringResource(Res.string.profile_list_hint),
         fontSize = AppTheme.typography.captionSmall.fontSize,
-        lineHeight = 15.sp,
         color = palette.faintText,
         modifier = Modifier.padding(start = spacing16, end = spacing16, top = spacing08, bottom = spacing12),
     )
@@ -365,8 +363,14 @@ private fun ProfileListRow(
                     // Alt+↑ / Alt+↓ move the focused profile a place, as the menu's Move does.
                     if (event.type != KeyEventType.KeyDown || !event.isAltPressed) return@onPreviewKeyEvent false
                     when (event.key) {
-                        Key.DirectionUp -> { onMoveBy(-1); true }
-                        Key.DirectionDown -> { onMoveBy(1); true }
+                        Key.DirectionUp -> {
+                            onMoveBy(-1)
+                            true
+                        }
+                        Key.DirectionDown -> {
+                            onMoveBy(1)
+                            true
+                        }
                         else -> false
                     }
                 }

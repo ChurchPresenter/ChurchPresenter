@@ -1,11 +1,5 @@
 package org.churchpresenter.liveoutput.settings
 
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.sharedui.guide.guideTarget
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.settings.mergingProfileOf
-import org.churchpresenter.settings.utils.Constants
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,8 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.surface.AlertDialog
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -29,12 +21,39 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.liveoutput.OmtManager
+import org.churchpresenter.liveoutput.OmtVideoRenderer
+import org.churchpresenter.omt.OmtOutputMode
+import org.churchpresenter.omt.OmtQuality
+import org.churchpresenter.omt.OmtRuntimeStatus
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.ScreenAssignment
+import org.churchpresenter.settings.addOmtOutput
+import org.churchpresenter.settings.mergingProfileOf
+import org.churchpresenter.settings.removeOmtOutput
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.settings.withOmtOutput
+import org.churchpresenter.sharedui.composables.LabeledSwitch
+import org.churchpresenter.sharedui.composables.SettingsSection
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.add_omt_output
 import org.churchpresenter.strings.generated.resources.apply
 import org.churchpresenter.strings.generated.resources.cancel
-import org.churchpresenter.strings.generated.resources.ffmpeg_clear
 import org.churchpresenter.strings.generated.resources.confirm_delete
+import org.churchpresenter.strings.generated.resources.ffmpeg_clear
 import org.churchpresenter.strings.generated.resources.identify_screen
 import org.churchpresenter.strings.generated.resources.ndi_confirm_remove_message
 import org.churchpresenter.strings.generated.resources.ndi_enabled
@@ -42,6 +61,7 @@ import org.churchpresenter.strings.generated.resources.ndi_fps
 import org.churchpresenter.strings.generated.resources.ndi_mode
 import org.churchpresenter.strings.generated.resources.ndi_mode_alpha
 import org.churchpresenter.strings.generated.resources.ndi_mode_fill
+import org.churchpresenter.strings.generated.resources.ndi_name_tooltip
 import org.churchpresenter.strings.generated.resources.ndi_no_receivers
 import org.churchpresenter.strings.generated.resources.ndi_receivers
 import org.churchpresenter.strings.generated.resources.ndi_resolution
@@ -61,7 +81,6 @@ import org.churchpresenter.strings.generated.resources.omt_library_path
 import org.churchpresenter.strings.generated.resources.omt_library_path_help
 import org.churchpresenter.strings.generated.resources.omt_mode_alpha_help
 import org.churchpresenter.strings.generated.resources.omt_mode_fill_help
-import org.churchpresenter.strings.generated.resources.ndi_name_tooltip
 import org.churchpresenter.strings.generated.resources.omt_output_numbered
 import org.churchpresenter.strings.generated.resources.omt_outputs
 import org.churchpresenter.strings.generated.resources.omt_outputs_help
@@ -74,34 +93,15 @@ import org.churchpresenter.strings.generated.resources.omt_quality_low
 import org.churchpresenter.strings.generated.resources.omt_quality_medium
 import org.churchpresenter.strings.generated.resources.output_profile_picker_tooltip
 import org.churchpresenter.strings.generated.resources.remove
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import org.churchpresenter.sharedui.composables.LabeledSwitch
-import org.churchpresenter.sharedui.composables.SettingsSection
-import org.churchpresenter.liveoutput.OmtManager
-import org.churchpresenter.liveoutput.OmtVideoRenderer
-import org.churchpresenter.omt.OmtOutputMode
-import org.churchpresenter.omt.OmtQuality
-import org.churchpresenter.omt.OmtRuntimeStatus
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.settings.ScreenAssignment
-import org.churchpresenter.settings.addOmtOutput
-import org.churchpresenter.settings.removeOmtOutput
-import org.churchpresenter.settings.withOmtOutput
-import org.jetbrains.compose.resources.stringResource
-import kotlin.io.path.Path
-import kotlin.io.path.absolutePathString
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
+import org.jetbrains.compose.resources.stringResource
+import kotlin.io.path.Path
+import kotlin.io.path.absolutePathString
 
 private const val DISABLED_ALPHA = 0.5f
 private val NAME_FIELD_WIDTH = 150.dp
@@ -218,7 +218,7 @@ private fun OmtLibraryRow(
                             directory = true,
                         ) ?: return@launch
                         val selected = chosen.absolutePathString()
-                        // Only written back: main.kt's effect is keyed on this path and loads it.
+                        // Only written back: Main.kt's effect is keyed on this path and loads it.
                         onSettingsChange { s ->
                             s.copy(projectionSettings = s.projectionSettings.copy(omtLibraryPath = selected))
                         }
@@ -342,7 +342,7 @@ private fun OmtDiscoveryServerRow(
 
 /** One configured OMT output: its name, mode, quality, size, rate and profile. */
 @Composable
-@Suppress("LongMethod", "LongParameterList")  // One card row, in the shape the NDI card established.
+@Suppress("LongMethod", "LongParameterList") // One card row, in the shape the NDI card established.
 private fun OmtOutputRow(
     index: Int,
     output: ScreenAssignment,

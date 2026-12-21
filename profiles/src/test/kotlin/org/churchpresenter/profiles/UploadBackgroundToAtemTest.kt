@@ -9,8 +9,8 @@ import java.io.IOException
 import javax.imageio.ImageIO
 import kotlin.coroutines.intrinsics.suspendCoroutineUninterceptedOrReturn
 import kotlin.test.Test
-import kotlin.test.assertTrue
 import kotlin.test.assertFailsWith
+import kotlin.test.assertTrue
 
 /**
  * Covers the part of `uploadBackgroundToAtem` that runs before it goes near the network: reading the

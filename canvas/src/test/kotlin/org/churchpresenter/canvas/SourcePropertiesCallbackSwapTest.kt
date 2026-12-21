@@ -41,12 +41,20 @@ class SourcePropertiesCallbackSwapTest {
                         source = state,
                         appSettings = AppSettings(),
                         cameraHost = cameraHost,
-                        onSourceUpdate = { updated -> received += gen to updated; state = updated },
+                        onSourceUpdate = { updated ->
+                            received += gen to updated
+                            state = updated
+                        },
                     )
                 }
             }
             waitForIdle()
-            block(Swap({ generation++; waitForIdle() }, { received.toList() }))
+            block(
+                Swap({
+                    generation++
+                    waitForIdle()
+                }, { received.toList() }),
+            )
         }
     }
 
@@ -102,7 +110,11 @@ class SourcePropertiesCallbackSwapTest {
         listOf(ClockModes.COUNTDOWN, ClockModes.COUNT_UP, ClockModes.TARGET_TIME).forEach { mode ->
             assertSwapChangesNothing(
                 SceneSource.ClockSource(
-                    id = "clk-$mode", name = mode, mode = mode, timeFormat = "12h", targetMinute = 1,
+                    id = "clk-$mode",
+                    name = mode,
+                    mode = mode,
+                    timeFormat = "12h",
+                    targetMinute = 1,
                 ),
             )
         }
@@ -136,7 +148,10 @@ class SourcePropertiesCallbackSwapTest {
     fun `swapping the callback leaves a camera editor with a device as it was`() =
         assertSwapChangesNothing(
             SceneSource.CameraSource(
-                id = "cam-dev", name = "Cam", devicePath = camera.path, deviceName = camera.name,
+                id = "cam-dev",
+                name = "Cam",
+                devicePath = camera.path,
+                deviceName = camera.name,
             ),
             CameraHost(listOf(camera), ffmpegAvailable = true),
         )
@@ -145,8 +160,13 @@ class SourcePropertiesCallbackSwapTest {
     fun `swapping the callback leaves a DeckLink editor as it was`() =
         assertSwapChangesNothing(
             SceneSource.CameraSource(
-                id = "cam-dl", name = "Stage", devicePath = deckLinkRecorder.path,
-                deviceName = deckLinkRecorder.name, isDeckLink = true, deckLinkIndex = 0, videoConnection = 1,
+                id = "cam-dl",
+                name = "Stage",
+                devicePath = deckLinkRecorder.path,
+                deviceName = deckLinkRecorder.name,
+                isDeckLink = true,
+                deckLinkIndex = 0,
+                videoConnection = 1,
             ),
             CameraHost(listOf(deckLinkRecorder), ffmpegAvailable = true, deckLink = FakeCard()),
         )

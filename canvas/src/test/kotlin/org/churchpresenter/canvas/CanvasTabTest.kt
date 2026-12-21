@@ -3,12 +3,12 @@
 package org.churchpresenter.canvas
 
 import androidx.compose.ui.test.performClick
+import org.churchpresenter.sharedui.testing.renderedText
+import org.churchpresenter.sharedui.testing.showsExactly
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.testing.renderedText
-import org.churchpresenter.sharedui.testing.showsExactly
 
 /**
  * The Canvas tab: the scene compositor's control surface.
@@ -62,7 +62,10 @@ class CanvasTabTest {
 
     @Test
     fun `duplicating a scene adds a named copy with the same sources and makes it current`() =
-        canvasTab(seed = { addScene("Welcome"); seedSources("Title", "Logo") }) { vm, _ ->
+        canvasTab(seed = {
+            addScene("Welcome")
+            seedSources("Title", "Logo")
+        }) { vm, _ ->
             val original = vm.scenes.single()
 
             canvasButton(CanvasLabel.DUPLICATE_SCENE).performClick()
@@ -121,7 +124,10 @@ class CanvasTabTest {
 
     @Test
     fun `deleting removes the selected source and leaves the rest`() =
-        canvasTab(seed = { addScene("Scene"); seedSources("Keep", "Drop") }) { vm, _ ->
+        canvasTab(seed = {
+            addScene("Scene")
+            seedSources("Keep", "Drop")
+        }) { vm, _ ->
             vm.selectSource("src-Drop")
             waitForIdle()
 
@@ -135,7 +141,10 @@ class CanvasTabTest {
 
     @Test
     fun `moving a source changes which one is drawn on top`() =
-        canvasTab(seed = { addScene("Scene"); seedSources("Lower", "Upper") }) { vm, _ ->
+        canvasTab(seed = {
+            addScene("Scene")
+            seedSources("Lower", "Upper")
+        }) { vm, _ ->
             vm.selectSource("src-Upper")
             waitForIdle()
             val before = vm.sourceNames()
@@ -153,7 +162,10 @@ class CanvasTabTest {
 
     @Test
     fun `moving back and forward returns a source to where it started`() =
-        canvasTab(seed = { addScene("Scene"); seedSources("Lower", "Upper") }) { vm, _ ->
+        canvasTab(seed = {
+            addScene("Scene")
+            seedSources("Lower", "Upper")
+        }) { vm, _ ->
             vm.selectSource("src-Upper")
             waitForIdle()
             val before = vm.sourceNames()

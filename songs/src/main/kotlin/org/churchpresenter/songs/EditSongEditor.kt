@@ -1,15 +1,6 @@
 package org.churchpresenter.songs
 
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.model.SwitchLayout
-import org.churchpresenter.hosanna.composables.selection.Switch
-import org.churchpresenter.hosanna.composables.chip.ActionChip
-import org.churchpresenter.hosanna.composables.model.ChipSize
-
-import org.churchpresenter.songchords.SecondVoice
 import androidx.compose.foundation.ExperimentalFoundationApi
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.sharedui.guide.guideTarget
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,29 +10,37 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.core.models.songs.MAX_SONG_EXTRA_TRANSLATIONS
 import org.churchpresenter.core.models.songs.SongBackground
+import org.churchpresenter.hosanna.composables.chip.ActionChip
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.model.ChipSize
+import org.churchpresenter.hosanna.composables.model.SwitchLayout
+import org.churchpresenter.hosanna.composables.selection.Switch
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.ColorPickerDialog
 import org.churchpresenter.sharedui.composables.ConditionalTooltipArea
 import org.churchpresenter.sharedui.composables.PaneTab
 import org.churchpresenter.sharedui.composables.PaneTabRow
 import org.churchpresenter.sharedui.composables.SectionInk
 import org.churchpresenter.sharedui.composables.SongSectionKind
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.songchords.ChordSheetImporter
 import org.churchpresenter.songchords.ChordTransposer
+import org.churchpresenter.songchords.SecondVoice
+import org.churchpresenter.songchords.VoiceKey
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.enter_lyrics_here
 import org.churchpresenter.strings.generated.resources.enter_secondary_lyrics_here
@@ -51,21 +50,18 @@ import org.churchpresenter.strings.generated.resources.song_background_untitled_
 import org.churchpresenter.strings.generated.resources.song_background_whole_song
 import org.churchpresenter.strings.generated.resources.song_chords
 import org.churchpresenter.strings.generated.resources.song_chords_toggle
+import org.churchpresenter.strings.generated.resources.song_insert_color
+import org.churchpresenter.strings.generated.resources.song_insert_color_hint
+import org.churchpresenter.strings.generated.resources.song_insert_second_voice
+import org.churchpresenter.strings.generated.resources.song_insert_second_voice_hint
 import org.churchpresenter.strings.generated.resources.song_insert_section
 import org.churchpresenter.strings.generated.resources.song_insert_slide_break
+import org.churchpresenter.strings.generated.resources.song_insert_third_voice
+import org.churchpresenter.strings.generated.resources.song_insert_third_voice_hint
+import org.churchpresenter.strings.generated.resources.song_language_names_where
 import org.churchpresenter.strings.generated.resources.song_pane_lyrics
 import org.churchpresenter.strings.generated.resources.song_syntax
 import org.churchpresenter.strings.generated.resources.song_syntax_chord_hint
-import org.churchpresenter.strings.generated.resources.song_insert_second_voice
-import org.churchpresenter.strings.generated.resources.song_insert_second_voice_hint
-import org.churchpresenter.strings.generated.resources.song_insert_third_voice
-import org.churchpresenter.strings.generated.resources.song_insert_color
-import org.churchpresenter.strings.generated.resources.song_insert_color_hint
-import org.churchpresenter.songchords.VoiceKey
-import org.churchpresenter.sharedui.composables.ColorPickerDialog
-import org.churchpresenter.strings.generated.resources.song_insert_third_voice_hint
-import org.churchpresenter.strings.generated.resources.song_language_names_where
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
@@ -73,6 +69,7 @@ import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * The editor's left-hand column: the pane tabs with the background and chord controls, the section
@@ -102,7 +99,7 @@ internal fun EditSongEditorColumn(
             onValueChange = { state.setPaneValue(it) },
             onPasteChordSheet = { sheet ->
                 state.setPaneValue(
-                    insertSnippet(state.paneValue, ChordSheetImporter.convert(sheet), ownLine = false)
+                    insertSnippet(state.paneValue, ChordSheetImporter.convert(sheet), ownLine = false),
                 )
             },
             modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = spacing12)
@@ -191,9 +188,7 @@ private fun SectionMarkerChips(state: EditSongState) {
     ) {
         Text(
             text = stringResource(Res.string.song_insert_section).uppercase(),
-            fontSize = AppTheme.typography.micro.fontSize,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 1.0.sp,
+            style = AppTheme.typography.microBold,
             color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.align(Alignment.CenterVertically).padding(end = spacing02),
         )

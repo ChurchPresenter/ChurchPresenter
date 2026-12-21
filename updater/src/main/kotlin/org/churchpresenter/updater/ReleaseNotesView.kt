@@ -25,8 +25,6 @@ import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.QuestionAnswer
 import androidx.compose.material.icons.filled.Slideshow
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Alignment
@@ -42,10 +40,10 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.sharedui.composables.SettingsScrollbar
 import org.churchpresenter.sharedui.composables.SettingsScrollbarGutter
-import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
@@ -53,6 +51,7 @@ import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.DefaultAppShapes
 
 private val PanelShape = DefaultAppShapes.panel
 private val GroupChipShape = DefaultAppShapes.tile
@@ -115,8 +114,7 @@ private fun GroupTitle(title: String, icon: ImageVector, accent: Color) {
         }
         Text(
             title,
-            style = AppTheme.typography.body,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.bodyBold,
             color = AppTheme.colors.onSurface,
         )
     }
@@ -139,7 +137,7 @@ private fun NotesLineRow(line: NotesLine, accent: Color, onOpenUrl: (String) -> 
         Text(
             text = notesLineText(line, onOpenUrl),
             modifier = Modifier.weight(1f),
-            style = AppTheme.typography.caption.copy(lineHeight = 19.sp),
+            style = AppTheme.typography.caption,
             color = AppTheme.colors.onSurfaceVariant,
         )
     }

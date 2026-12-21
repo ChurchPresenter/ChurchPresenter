@@ -22,17 +22,16 @@ import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.Repeat
 import androidx.compose.material.icons.filled.Tv
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.sharedui.composables.ZoneLabel
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
@@ -109,8 +108,7 @@ internal fun CountedHeading(text: String, count: Int?, modifier: Modifier = Modi
         if (count != null) {
             Text(
                 count.toString(),
-                fontSize = AppTheme.typography.captionSmall.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.captionSmallBold,
                 color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier
                     .background(AppTheme.colors.onSurface.copy(alpha = TAG_ALPHA), CircleShape)
@@ -130,8 +128,12 @@ internal fun StatusPill(text: String, color: Color) {
     ) {
         Spacer(Modifier.size(6.dp).background(color, CircleShape))
         Spacer(Modifier.size(5.dp))
-        Text(text, fontSize = AppTheme.typography.captionSmall.fontSize, fontWeight = FontWeight.Bold, color = color,
-            maxLines = 1)
+        Text(
+            text,
+            style = AppTheme.typography.captionSmallBold,
+            color = color,
+            maxLines = 1,
+        )
     }
 }
 
@@ -150,8 +152,11 @@ internal fun HealthChip(name: String, value: String, warn: Color?) {
     ) {
         Text(name, fontSize = AppTheme.typography.captionSmall.fontSize, color = warn ?: scheme.onSurfaceVariant)
         Spacer(Modifier.size(5.dp))
-        Text(value, fontSize = AppTheme.typography.captionSmall.fontSize, fontWeight = FontWeight.SemiBold,
-            color = warn ?: scheme.onSurface)
+        Text(
+            value,
+            style = AppTheme.typography.captionSmallSemiBold,
+            color = warn ?: scheme.onSurface,
+        )
     }
 }
 

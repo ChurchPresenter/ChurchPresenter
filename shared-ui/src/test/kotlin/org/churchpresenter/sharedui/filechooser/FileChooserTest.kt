@@ -772,7 +772,10 @@ class XdgPortalRequestTest {
             ),
             uniqueName = ":1.42",
             token = "tok",
-        ) { options, _ -> seenOptions = options; null }
+        ) { options, _ ->
+            seenOptions = options
+            null
+        }
 
         assertEquals("schedule.cps", seenOptions?.get("current_name")?.value)
     }
@@ -906,7 +909,10 @@ class XdgPortalRequestTest {
             val result = XdgFileChooser.withNativeDialog(
                 context = "test",
                 attempt = { throw IndexOutOfBoundsException("Index 0 out of bounds for length 0") },
-                fallback = { fellBack = true; "swing" },
+                fallback = {
+                    fellBack = true
+                    "swing"
+                },
             )
 
             assertEquals("swing", result, "no portal must still leave the operator a dialog")
@@ -930,7 +936,10 @@ class XdgPortalRequestTest {
             val result = XdgFileChooser.withNativeDialog(
                 context = "test",
                 attempt = { throw PortalUnavailableException() },
-                fallback = { fellBack = true; "swing" },
+                fallback = {
+                    fellBack = true
+                    "swing"
+                },
             )
 
             assertEquals("swing", result)

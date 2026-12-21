@@ -126,7 +126,10 @@ class PicturePartsTest {
     @Test
     fun `a decoder that fails on its own state is retried and its reason recorded`() = runTest {
         var calls = 0
-        val thumbs = PictureThumbnails(state, Dispatchers.Unconfined) { calls++; error("decoder closed") }
+        val thumbs = PictureThumbnails(state, Dispatchers.Unconfined) {
+            calls++
+            error("decoder closed")
+        }
         val file = File(dir, "x.png").apply { writeText("x") }
         assertNotNull(thumbs.decodeThumbnail(file, attempts = 2))
         assertEquals(2, calls)

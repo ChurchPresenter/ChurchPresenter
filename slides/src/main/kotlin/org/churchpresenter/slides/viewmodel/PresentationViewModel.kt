@@ -1,9 +1,10 @@
 package org.churchpresenter.slides.viewmodel
 
+import androidx.compose.runtime.State
 import androidx.compose.runtime.snapshots.SnapshotStateList
-import kotlinx.coroutines.CoroutineScope
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.toComposeImageBitmap
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
@@ -18,7 +19,6 @@ import org.churchpresenter.presentationengine.PresentationLoader
 import org.churchpresenter.presentationengine.cache.SlideDiskCache
 import org.churchpresenter.presentationengine.model.Deck
 import org.churchpresenter.presentationengine.model.DeckLoadError
-import androidx.compose.runtime.State
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.slides.data.HiddenItemsStore
 import org.churchpresenter.slides.data.nextVisibleIndex
@@ -202,7 +202,7 @@ class PresentationViewModel private constructor(
         scheduleItemId: String,
         filePath: String,
         slideCount: Int,
-        fetchBytes: suspend (index: Int) -> ByteArray?
+        fetchBytes: suspend (index: Int) -> ByteArray?,
     ) {
         val syntheticFile = File(filePath)
         val existingFile = state.presentations.find { it.absolutePath == syntheticFile.absolutePath }
@@ -221,7 +221,7 @@ class PresentationViewModel private constructor(
             }
             val cacheDir = File(
                 File(System.getProperty("user.home"), ".churchpresenter/slides"),
-                "remote_$scheduleItemId"
+                "remote_$scheduleItemId",
             )
                 .also { it.mkdirs() }
             parts.loader.downloadSlides(cacheDir, slideCount, fetchBytes)

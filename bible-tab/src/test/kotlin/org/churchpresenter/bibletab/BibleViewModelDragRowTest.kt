@@ -1,9 +1,9 @@
 package org.churchpresenter.bibletab
 
+import kotlinx.coroutines.Dispatchers
 import org.churchpresenter.bible.SpbFixture
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleSettings
-import kotlinx.coroutines.Dispatchers
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
@@ -23,11 +23,15 @@ class BibleViewModelDragRowTest {
     @BeforeTest
     fun loadBible() {
         dir = Files.createTempDirectory("cp-bible-drag-test").toFile()
-        SpbFixture.spbFile(dir, name = "test.spb", content = SpbFixture.buildContent(
-            title = "Drag Bible",
-            books = listOf(SpbFixture.Book(43, "John", 1)),
-            verses = (1..5).map { SpbFixture.Verse(43, 1, it, "Verse $it.") },
-        ))
+        SpbFixture.spbFile(
+            dir,
+            name = "test.spb",
+            content = SpbFixture.buildContent(
+                title = "Drag Bible",
+                books = listOf(SpbFixture.Book(43, "John", 1)),
+                verses = (1..5).map { SpbFixture.Verse(43, 1, it, "Verse $it.") },
+            ),
+        )
         vm = BibleViewModel(
             AppSettings(bibleSettings = BibleSettings(storageDirectory = dir.absolutePath, primaryBible = "test.spb")),
             dispatcher = Dispatchers.Unconfined,

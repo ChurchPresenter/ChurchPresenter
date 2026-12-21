@@ -1,6 +1,5 @@
 package org.churchpresenter.helper.ui
 
-import org.churchpresenter.hosanna.composables.surface.Panel
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -9,8 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Tv
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -27,6 +24,9 @@ import org.churchpresenter.helper.display.identifyAgain
 import org.churchpresenter.helper.display.screenLabel
 import org.churchpresenter.helper.helperText
 import org.churchpresenter.helper.resolve
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.sharedui.guide.SettingsPage
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.helper_back
@@ -40,13 +40,13 @@ import org.churchpresenter.strings.generated.resources.helper_display_show_numbe
 import org.churchpresenter.strings.generated.resources.helper_display_test
 import org.churchpresenter.strings.generated.resources.helper_display_test_no
 import org.churchpresenter.strings.generated.resources.helper_display_test_yes
+import org.churchpresenter.strings.generated.resources.helper_display_title
 import org.churchpresenter.strings.generated.resources.helper_do_it
 import org.churchpresenter.strings.generated.resources.helper_ok
 import org.churchpresenter.strings.generated.resources.helper_open_projection
-import org.churchpresenter.strings.generated.resources.helper_display_title
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing12
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * Display setup, step by step inside the bubble: find the screens, pick the one the congregation

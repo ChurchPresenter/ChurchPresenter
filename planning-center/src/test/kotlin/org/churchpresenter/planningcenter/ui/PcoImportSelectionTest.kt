@@ -51,10 +51,19 @@ class PcoImportSelectionTest {
         home.deleteRecursively()
     }
 
-    private fun item(id: String, type: String, title: String = "Item $id", description: String = "",
-        songTitle: String? = null) =
+    private fun item(
+        id: String,
+        type: String,
+        title: String = "Item $id",
+        description: String = "",
+        songTitle: String? = null,
+    ) =
         PlanningCenterClient.PlanItem(
-            id = id, title = title, description = description, itemType = type, sequence = 0,
+            id = id,
+            title = title,
+            description = description,
+            itemType = type,
+            sequence = 0,
             songTitle = songTitle,
         )
 
@@ -260,8 +269,13 @@ class PcoImportSelectionTest {
     @Test
     fun `a new song opens with the plan's details, filed under the default songbook`() {
         val pco = PlanningCenterClient.PlanItem(
-            id = "s", title = "Plan title", itemType = PcoItemType.SONG, sequence = 0,
-            description = "Line one\nLine two", songAuthor = "Newton", songCcliNumber = "22025",
+            id = "s",
+            title = "Plan title",
+            itemType = PcoItemType.SONG,
+            sequence = 0,
+            description = "Line one\nLine two",
+            songAuthor = "Newton",
+            songCcliNumber = "22025",
         )
         val song = runBlocking { newSongPrefill(viewModel(emptyList()), pco) }
         assertEquals("Plan title", song.title)

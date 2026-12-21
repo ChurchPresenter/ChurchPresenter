@@ -29,18 +29,22 @@ class BibleViewModelLookAheadTest {
     fun loadBible() {
         dir = Files.createTempDirectory("cp-bible-lookahead-test").toFile()
         // Genesis: 2 chapters x 2 verses; Exodus: 1 chapter x 2 verses.
-        SpbFixture.spbFile(dir, name = "test.spb", content = SpbFixture.buildContent(
-            title = "Look-ahead Bible",
-            books = listOf(SpbFixture.Book(1, "Genesis", 2), SpbFixture.Book(2, "Exodus", 1)),
-            verses = buildList {
-                add(SpbFixture.Verse(1, 1, 1, "Gen one one"))
-                add(SpbFixture.Verse(1, 1, 2, "Gen one two"))
-                add(SpbFixture.Verse(1, 2, 1, "Gen two one"))
-                add(SpbFixture.Verse(1, 2, 2, "Gen two two"))
-                add(SpbFixture.Verse(2, 1, 1, "Exo one one"))
-                add(SpbFixture.Verse(2, 1, 2, "Exo one two"))
-            },
-        ))
+        SpbFixture.spbFile(
+            dir,
+            name = "test.spb",
+            content = SpbFixture.buildContent(
+                title = "Look-ahead Bible",
+                books = listOf(SpbFixture.Book(1, "Genesis", 2), SpbFixture.Book(2, "Exodus", 1)),
+                verses = buildList {
+                    add(SpbFixture.Verse(1, 1, 1, "Gen one one"))
+                    add(SpbFixture.Verse(1, 1, 2, "Gen one two"))
+                    add(SpbFixture.Verse(1, 2, 1, "Gen two one"))
+                    add(SpbFixture.Verse(1, 2, 2, "Gen two two"))
+                    add(SpbFixture.Verse(2, 1, 1, "Exo one one"))
+                    add(SpbFixture.Verse(2, 1, 2, "Exo one two"))
+                },
+            ),
+        )
         vm = BibleViewModel(
             AppSettings(bibleSettings = BibleSettings(storageDirectory = dir.absolutePath, primaryBible = "test.spb")),
         )

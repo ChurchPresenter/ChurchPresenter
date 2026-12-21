@@ -1,19 +1,11 @@
 package org.churchpresenter.schedule
 
-import org.churchpresenter.showcontrol.Action
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
-import org.churchpresenter.sharedui.utils.GuardedShutdownHook
-import org.churchpresenter.sharedui.utils.addGuardedShutdownHook
-import org.churchpresenter.core.models.io.writeTextAtomically
-import org.churchpresenter.core.models.schedule.RowTiming
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import java.io.File
-import java.time.LocalTime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -21,6 +13,14 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
+import org.churchpresenter.core.models.io.writeTextAtomically
+import org.churchpresenter.core.models.schedule.RowTiming
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.sharedui.utils.GuardedShutdownHook
+import org.churchpresenter.sharedui.utils.addGuardedShutdownHook
+import org.churchpresenter.showcontrol.Action
+import java.io.File
+import java.time.LocalTime
 
 private const val AUTOSAVE_INTERVAL_MS = 60_000L
 private const val MAX_UNDO_DEPTH = 50
@@ -179,7 +179,11 @@ class ScheduleViewModel(
         internal set
 
     // Fields a newer build adds are skipped, not a reason to read the file as something else.
-    internal val json = Json { prettyPrint = true; encodeDefaults = true; ignoreUnknownKeys = true }
+    internal val json = Json {
+        prettyPrint = true
+        encodeDefaults = true
+        ignoreUnknownKeys = true
+    }
     internal var currentFilePath: String? = null
 
     // ── Undo / Redo ───────────────────────────────────────────────────────────

@@ -1,11 +1,5 @@
 package org.churchpresenter.lottiegen.band.ui
 
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -16,23 +10,19 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
-import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.RestartAlt
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -41,12 +31,19 @@ import androidx.compose.ui.window.PopupProperties
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.swing.Swing
 import kotlinx.coroutines.withContext
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.lottiegen.band.BandColorRole
 import org.churchpresenter.lottiegen.band.BandImage
 import org.churchpresenter.lottiegen.band.BibleLottieGenViewModel
 import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.Tokens
-import java.io.File
 import org.churchpresenter.lottiegen.ui.components.LocalLottieGenPickers
 import org.churchpresenter.lottiegen.ui.components.LottieGenPickers
 import org.churchpresenter.theme.AppTheme
@@ -54,6 +51,8 @@ import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.DefaultAppShapes
+import java.io.File
 
 private const val MAX_BLUR_PX = 60f
 private const val MAX_OFFSET_PERCENT = 100f
@@ -99,13 +98,18 @@ internal fun LookPopover(
                 .padding(spacing12),
             verticalArrangement = Arrangement.spacedBy(spacing10),
         ) {
-            Text(roleLabel(role), fontSize = AppTheme.typography.subtitle.fontSize, fontWeight = FontWeight.Bold,
-                color = Tokens.TitleText)
+            Text(
+                roleLabel(role),
+                style = AppTheme.typography.subtitleBold,
+                color = Tokens.TitleText,
+            )
             Row(
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08),
             ) {
                 HexAlphaField(
-                    Strings.bandLookWash, look.washColor, look.washAlpha,
+                    Strings.bandLookWash,
+                    look.washColor,
+                    look.washAlpha,
                     onChange = { c, a -> viewModel.updateLook(role) { it.copy(washColor = c, washAlpha = a) } },
                     modifier = Modifier.weight(1f),
                 )
@@ -115,9 +119,12 @@ internal fun LookPopover(
             ) {
                 PictureButton(onClick = { viewModel.chooseBandImage(role, pickImage ?: { chooseWith(pickers) }) })
                 Text(
-                    image?.name ?: Strings.bandImageNone, fontSize = AppTheme.typography.overline.fontSize,
+                    image?.name ?: Strings.bandImageNone,
+                    fontSize = AppTheme.typography.overline.fontSize,
                     color = if (image != null) Tokens.OutlineText else Tokens.HintText,
-                    maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
                 )
                 if (image != null) {
                     IconButton(
@@ -167,8 +174,10 @@ private fun PictureTransformSliders(viewModel: BibleLottieGenViewModel, role: Ba
             onClick = {
                 update {
                     it.copy(
-                        offsetXPercent = 0, offsetYPercent = 0,
-                        scalePercent = DEFAULT_SCALE_PERCENT, rotationDegrees = 0,
+                        offsetXPercent = 0,
+                        offsetYPercent = 0,
+                        scalePercent = DEFAULT_SCALE_PERCENT,
+                        rotationDegrees = 0,
                     )
                 }
             },
@@ -239,7 +248,9 @@ internal fun ColorRoleRow(viewModel: BibleLottieGenViewModel, role: BandColorRol
             // The colour's opacity is in its own field, on the row: it is the first thing reached
             // for on a band meant to sit over video.
             HexAlphaField(
-                roleLabel(role), cfg.colorOf(role), cfg.alphaOf(role),
+                roleLabel(role),
+                cfg.colorOf(role),
+                cfg.alphaOf(role),
                 onChange = { c, a -> viewModel.updateConfig { it.withColor(role, c).withAlpha(role, a) } },
                 // Only as wide as the field draws, so the pencil follows it by the row's gap.
                 modifier = Modifier.weight(1f, fill = false),
@@ -260,8 +271,10 @@ internal fun ColorRoleRow(viewModel: BibleLottieGenViewModel, role: BandColorRol
             Box(Modifier.size(IMAGE_MARK_SIZE), contentAlignment = Alignment.Center) {
                 if (hasImage) {
                     Icon(
-                        Icons.Default.Image, contentDescription = cfg.images[role]?.name,
-                        tint = Tokens.Accent, modifier = Modifier.size(IMAGE_MARK_SIZE),
+                        Icons.Default.Image,
+                        contentDescription = cfg.images[role]?.name,
+                        tint = Tokens.Accent,
+                        modifier = Modifier.size(IMAGE_MARK_SIZE),
                     )
                 }
             }

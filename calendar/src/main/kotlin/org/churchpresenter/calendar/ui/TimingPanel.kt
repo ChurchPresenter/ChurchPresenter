@@ -1,17 +1,14 @@
 package org.churchpresenter.calendar.ui
 
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.Box
-import org.churchpresenter.hosanna.composables.model.NumberRange
-import org.churchpresenter.hosanna.composables.field.NumberField
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -22,43 +19,46 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.calendar.generated.resources.Res
 import org.churchpresenter.calendar.generated.resources.calendar_duration_hint
 import org.churchpresenter.calendar.generated.resources.calendar_timing_at_end
+import org.churchpresenter.calendar.generated.resources.calendar_timing_before
 import org.churchpresenter.calendar.generated.resources.calendar_timing_blank
+import org.churchpresenter.calendar.generated.resources.calendar_timing_blank_hint
 import org.churchpresenter.calendar.generated.resources.calendar_timing_cued
-import org.churchpresenter.calendar.generated.resources.calendar_timing_times_hint_long
-import org.churchpresenter.calendar.generated.resources.calendar_timing_own_hint
-import org.churchpresenter.calendar.generated.resources.calendar_timing_next_hint
-import org.churchpresenter.calendar.generated.resources.calendar_timing_loop_hint
-import org.churchpresenter.calendar.generated.resources.calendar_timing_hold_hint
 import org.churchpresenter.calendar.generated.resources.calendar_timing_cued_hint
 import org.churchpresenter.calendar.generated.resources.calendar_timing_follows
 import org.churchpresenter.calendar.generated.resources.calendar_timing_follows_hint
-import org.churchpresenter.calendar.generated.resources.calendar_timing_blank_hint
-import org.churchpresenter.calendar.generated.resources.calendar_timing_before
 import org.churchpresenter.calendar.generated.resources.calendar_timing_hold
+import org.churchpresenter.calendar.generated.resources.calendar_timing_hold_hint
 import org.churchpresenter.calendar.generated.resources.calendar_timing_loop
+import org.churchpresenter.calendar.generated.resources.calendar_timing_loop_hint
 import org.churchpresenter.calendar.generated.resources.calendar_timing_minus
 import org.churchpresenter.calendar.generated.resources.calendar_timing_next
+import org.churchpresenter.calendar.generated.resources.calendar_timing_next_hint
 import org.churchpresenter.calendar.generated.resources.calendar_timing_on_time
 import org.churchpresenter.calendar.generated.resources.calendar_timing_once
 import org.churchpresenter.calendar.generated.resources.calendar_timing_or
 import org.churchpresenter.calendar.generated.resources.calendar_timing_own
+import org.churchpresenter.calendar.generated.resources.calendar_timing_own_hint
 import org.churchpresenter.calendar.generated.resources.calendar_timing_repeats
 import org.churchpresenter.calendar.generated.resources.calendar_timing_runs
 import org.churchpresenter.calendar.generated.resources.calendar_timing_starts
+import org.churchpresenter.calendar.generated.resources.calendar_timing_times_hint_long
 import org.churchpresenter.calendar.generated.resources.calendar_timing_usually_hint
 import org.churchpresenter.calendar.generated.resources.calendar_usually
 import org.churchpresenter.calendar.model.clockText
 import org.churchpresenter.calendar.model.formatDuration
 import org.churchpresenter.calendar.model.parseStoredTime
 import org.churchpresenter.core.models.schedule.RowEnd
-import org.jetbrains.compose.resources.stringResource
-import java.time.LocalTime
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.field.NumberField
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.NumberRange
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
+import org.jetbrains.compose.resources.stringResource
+import java.time.LocalTime
 
 /** The start chips, in minutes before the service; `0` is on time. */
 private val START_OFFSETS = listOf(60, 45, 30, 20, 15, 10, 5, 0)
@@ -148,7 +148,7 @@ private fun StartRows(
                         // service moves, and a hover answers "so when is that?" without arithmetic.
                         hint = clockText(at, use24Hour),
                         selected = pickedStart == at,
-                                onClick = {
+                        onClick = {
                             onChange(draft.copy(startText = clockText(at, use24Hour), followsPrevious = false))
                         },
                     )
@@ -166,7 +166,7 @@ private fun StartRows(
                             draft.copy(
                                 startText = clockText(start.minusMinutes(minutes.toLong()), use24Hour),
                                 followsPrevious = false,
-                            )
+                            ),
                         )
                     },
                     label = "",
@@ -207,7 +207,7 @@ private fun RunRows(draft: TimingDraft, measuredSeconds: Int?, onChange: (Timing
                     label = stringResource(Res.string.calendar_usually, formatDuration(measuredSeconds)),
                     hint = stringResource(Res.string.calendar_timing_usually_hint),
                     selected = draft.runSeconds() == measuredSeconds,
-                        onClick = { onChange(draft.copy(durationText = formatDuration(measuredSeconds))) },
+                    onClick = { onChange(draft.copy(durationText = formatDuration(measuredSeconds))) },
                 )
             }
             RUN_CHOICES.forEach { seconds ->
@@ -279,14 +279,14 @@ private fun EndRow(draft: TimingDraft, onChange: (TimingDraft) -> Unit) {
                             RowEnd.NEXT -> Res.string.calendar_timing_next
                             RowEnd.BLANK -> Res.string.calendar_timing_blank
                             else -> Res.string.calendar_timing_hold
-                        }
+                        },
                     ),
                     hint = stringResource(
                         when (end) {
                             RowEnd.NEXT -> Res.string.calendar_timing_next_hint
                             RowEnd.BLANK -> Res.string.calendar_timing_blank_hint
                             else -> Res.string.calendar_timing_hold_hint
-                        }
+                        },
                     ),
                     selected = draft.atEnd == end,
                     onClick = { onChange(draft.copy(atEnd = end)) },

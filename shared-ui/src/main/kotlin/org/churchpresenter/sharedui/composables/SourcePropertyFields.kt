@@ -1,17 +1,12 @@
 package org.churchpresenter.sharedui.composables
 
-import org.churchpresenter.hosanna.composables.field.TextField
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -19,22 +14,27 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.core.models.scene.SourceTransform
-import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.canvas_opacity
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun PropertyTextField(
     label: String,
     value: String,
     modifier: Modifier = Modifier,
-    onValueChange: (String) -> Unit
+    onValueChange: (String) -> Unit,
 ) {
     var text by remember(value) { mutableStateOf(value) }
     TextField(
@@ -121,7 +121,7 @@ fun PropertyFloatField(
     label: String,
     value: Float,
     modifier: Modifier = Modifier,
-    onValueChange: (Float) -> Unit
+    onValueChange: (Float) -> Unit,
 ) {
     var text by remember(value) { mutableStateOf("%.3f".format(value)) }
     var hasFocus by remember { mutableStateOf(false) }
@@ -155,14 +155,14 @@ fun PropertySlider(label: String, value: Float, min: Float, max: Float, onValueC
         Text(
             label,
             style = AppTheme.typography.captionSmall,
-            color = AppTheme.colors.onSurfaceVariant
+            color = AppTheme.colors.onSurfaceVariant,
         )
         SlimSlider(
             value = value,
             onValueChange = onValueChange,
             valueRange = min..max,
             trailingLabel = if (min == 0f && max == 1f) "${(value * 100).toInt()}%" else "%.2f".format(value),
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         )
     }
 }
@@ -174,18 +174,18 @@ fun PropertySliderWithInput(
     min: Float,
     max: Float,
     suffix: String = "",
-    onValueChange: (Float) -> Unit
+    onValueChange: (Float) -> Unit,
 ) {
     var textValue by remember(value) { mutableStateOf(value.toInt().toString()) }
     Column {
         Text(
             label,
             style = AppTheme.typography.captionSmall,
-            color = AppTheme.colors.onSurfaceVariant
+            color = AppTheme.colors.onSurfaceVariant,
         )
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(spacing04)
+            horizontalArrangement = Arrangement.spacedBy(spacing04),
         ) {
             SlimSlider(
                 value = value.coerceIn(min, max),
@@ -194,7 +194,7 @@ fun PropertySliderWithInput(
                     onValueChange(it)
                 },
                 valueRange = min..max,
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
             )
             var hasFocus by remember { mutableStateOf(false) }
             val commitValue = {
@@ -210,7 +210,7 @@ fun PropertySliderWithInput(
                 },
                 suffix = suffix.ifEmpty { null },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
-                keyboardActions = KeyboardActions(onDone = { commitValue() })
+                keyboardActions = KeyboardActions(onDone = { commitValue() }),
             )
         }
     }

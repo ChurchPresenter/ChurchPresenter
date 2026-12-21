@@ -50,7 +50,11 @@ class SwingSettingsActionUiTest {
         assertFalse(SwingSettingsActionUi.confirm("Clear the cache?", "Import", SettingsQuestionKind.QUESTION))
         verify {
             JOptionPane.showConfirmDialog(
-                any(), "Clear the cache?", "Import", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE,
+                any(),
+                "Clear the cache?",
+                "Import",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.QUESTION_MESSAGE,
             )
         }
     }
@@ -61,8 +65,14 @@ class SwingSettingsActionUiTest {
         assertEquals(1, SwingSettingsActionUi.pickOption("Which?", "Import", options))
         verify {
             JOptionPane.showOptionDialog(
-                any(), "Which?", "Import", JOptionPane.YES_NO_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE,
-                null, options, "Keep",
+                any(),
+                "Which?",
+                "Import",
+                JOptionPane.YES_NO_CANCEL_OPTION,
+                JOptionPane.QUESTION_MESSAGE,
+                null,
+                options,
+                "Keep",
             )
         }
     }

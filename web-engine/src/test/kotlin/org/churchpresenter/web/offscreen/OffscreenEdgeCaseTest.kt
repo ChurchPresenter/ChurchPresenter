@@ -1,11 +1,11 @@
 package org.churchpresenter.web.offscreen
 
 import androidx.compose.ui.unit.IntSize
-import org.churchpresenter.web.presenter.JcefShutdownHook
-import org.jetbrains.skia.ColorType
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
+import org.churchpresenter.web.presenter.JcefShutdownHook
+import org.jetbrains.skia.ColorType
 import java.awt.Canvas
 import java.awt.Rectangle
 import java.awt.event.KeyEvent

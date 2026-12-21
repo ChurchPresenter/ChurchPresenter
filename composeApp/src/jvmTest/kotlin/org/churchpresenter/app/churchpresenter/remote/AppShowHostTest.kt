@@ -1,20 +1,20 @@
 package org.churchpresenter.app.churchpresenter.remote
 
 import kotlinx.coroutines.runBlocking
+import org.churchpresenter.atem.AtemClient
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.schedule.TimerModes
 import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.liveoutput.messageOnAir
 import org.churchpresenter.liveoutput.propsOnAir
 import org.churchpresenter.liveoutput.setPropOn
 import org.churchpresenter.liveoutput.showMessage
-import org.churchpresenter.atem.AtemClient
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.core.models.schedule.TimerModes
 import org.churchpresenter.liveshow.Cue
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.ClearGroup
 import org.churchpresenter.settings.MessageTemplate
-import org.churchpresenter.settings.PropDefinition
 import org.churchpresenter.settings.ProjectionSettings
+import org.churchpresenter.settings.PropDefinition
 import org.churchpresenter.settings.StreamingSettings
 import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.showcontrol.Action
@@ -209,9 +209,14 @@ class AppShowHostTest {
         run(Action.Retreat)
         assertEquals(
             listOf(
-                "song:Advance(forward=true)", "song:Advance(forward=false)",
-                "slide:Advance(forward=true)", "slide:Advance(forward=false)",
-                "live:s2x1", "actions:s2@0", "live:s1x1", "actions:s1@0",
+                "song:Advance(forward=true)",
+                "song:Advance(forward=false)",
+                "slide:Advance(forward=true)",
+                "slide:Advance(forward=false)",
+                "live:s2x1",
+                "actions:s2@0",
+                "live:s1x1",
+                "actions:s1@0",
             ),
             done,
         )

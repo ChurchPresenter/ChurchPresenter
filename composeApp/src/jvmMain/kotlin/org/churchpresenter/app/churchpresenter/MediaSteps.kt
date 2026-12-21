@@ -1,8 +1,8 @@
 package org.churchpresenter.app.churchpresenter
 
 import org.churchpresenter.app.churchpresenter.remote.MediaChange
-import org.churchpresenter.media.viewmodel.MediaViewModel
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.media.viewmodel.MediaViewModel
 import org.churchpresenter.sharedui.models.Presenting
 
 /**

@@ -72,7 +72,10 @@ class RunFillGuardTest {
 
     @Test
     fun `a field run is hidden like a text run`() {
-        val field = CTTextField.Factory.newInstance().apply { id = "{0}"; type = "slidenum" }
+        val field = CTTextField.Factory.newInstance().apply {
+            id = "{0}"
+            type = "slidenum"
+        }
         val guard = assertNotNull(RunFillGuard.hide(field))
         assertTrue(field.rPr.isSetSolidFill)
         guard.restore()

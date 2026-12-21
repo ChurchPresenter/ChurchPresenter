@@ -96,13 +96,17 @@ data class ScreenMessage(
 
 @Serializable
 enum class Orientation {
-    @SerialName("landscape") LANDSCAPE,
+    @SerialName("landscape")
+    LANDSCAPE,
 
-    @SerialName("portrait") PORTRAIT,
+    @SerialName("portrait")
+    PORTRAIT,
 
-    @SerialName("landscape_flipped") LANDSCAPE_FLIPPED,
+    @SerialName("landscape_flipped")
+    LANDSCAPE_FLIPPED,
 
-    @SerialName("portrait_flipped") PORTRAIT_FLIPPED,
+    @SerialName("portrait_flipped")
+    PORTRAIT_FLIPPED,
 }
 
 @Serializable
@@ -213,15 +217,19 @@ data class PlaylistItem(
  */
 @Serializable
 enum class MediaKind {
-    @SerialName("image") IMAGE,
+    @SerialName("image")
+    IMAGE,
 
-    @SerialName("video") VIDEO,
+    @SerialName("video")
+    VIDEO,
 
     /** A video or live stream at a URL (a file, HLS, RTSP, or a page yt-dlp reads, such as YouTube). */
-    @SerialName("stream") STREAM,
+    @SerialName("stream")
+    STREAM,
 
     /** A web page, drawn by the player's Chromium. */
-    @SerialName("web") WEB,
+    @SerialName("web")
+    WEB,
     ;
 
     /** Opened from a URL rather than a file. */
@@ -230,9 +238,11 @@ enum class MediaKind {
 
 @Serializable
 enum class Transition {
-    @SerialName("crossfade") CROSSFADE,
+    @SerialName("crossfade")
+    CROSSFADE,
 
-    @SerialName("cut") CUT,
+    @SerialName("cut")
+    CUT,
 }
 
 /** What a screen shows when nothing else can play. */

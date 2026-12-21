@@ -1,16 +1,10 @@
 package org.churchpresenter.app.churchpresenter.composables
 
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.padding
@@ -18,6 +12,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -26,9 +24,11 @@ import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
-import java.awt.Cursor
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing08
+import java.awt.Cursor
 
 private const val GRIP_ALPHA = 0.16f
 private const val HOVER_ALPHA = 0.05f
@@ -89,8 +89,11 @@ internal fun PanelResizeHandle(
             .fillMaxHeight()
             .padding(vertical = spacing08)
             .background(
-                if (hovered && !collapsed) AppTheme.colors.onSurface.copy(alpha = HOVER_ALPHA)
-                else Color.Transparent,
+                if (hovered && !collapsed) {
+                    AppTheme.colors.onSurface.copy(alpha = HOVER_ALPHA)
+                } else {
+                    Color.Transparent
+                },
                 AppTheme.shapes.chip,
             )
             .hoverable(interaction)
@@ -102,7 +105,10 @@ internal fun PanelResizeHandle(
                 if (!collapsed) {
                     detectHorizontalDragGestures(
                         onDragStart = { dragging = true },
-                        onDragEnd = { dragging = false; onResizeEnd() },
+                        onDragEnd = {
+                            dragging = false
+                            onResizeEnd()
+                        },
                         onDragCancel = { dragging = false },
                     ) { _, amount ->
                         onResize(amount)
@@ -110,13 +116,16 @@ internal fun PanelResizeHandle(
                 }
             }
             .pointerHoverIcon(
-                if (collapsed) PointerIcon.Default else PointerIcon(Cursor(Cursor.E_RESIZE_CURSOR))
+                if (collapsed) PointerIcon.Default else PointerIcon(Cursor(Cursor.E_RESIZE_CURSOR)),
             ),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         if (!collapsed) {
-            val gripColor = if (dragging) AppTheme.colors.primary
-            else AppTheme.colors.onSurface.copy(alpha = GRIP_ALPHA)
+            val gripColor = if (dragging) {
+                AppTheme.colors.primary
+            } else {
+                AppTheme.colors.onSurface.copy(alpha = GRIP_ALPHA)
+            }
             Grip(gripColor, Modifier.align(Alignment.TopCenter).padding(top = spacing08))
             Grip(gripColor, Modifier.align(Alignment.BottomCenter).padding(bottom = spacing08))
         }

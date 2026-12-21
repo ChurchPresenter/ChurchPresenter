@@ -39,10 +39,9 @@ import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.window.Popup
-import androidx.compose.ui.zIndex
 import androidx.compose.ui.window.PopupProperties
+import androidx.compose.ui.zIndex
 import kotlinx.coroutines.awaitCancellation
-import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.button.SegmentedButton
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -66,6 +65,7 @@ import org.churchpresenter.hosanna.composables.selection.Checkbox
 import org.churchpresenter.icons.generated.resources.Res
 import org.churchpresenter.icons.generated.resources.ic_drag_handle
 import org.churchpresenter.icons.generated.resources.ic_visibility
+import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.painterResource
 
 /**
@@ -215,21 +215,7 @@ private fun TabRow(
                 if (dragging) Modifier.background(colors.surfaceContainerHighest, AppTheme.shapes.m) else Modifier,
             )
             .hoverable(rowSource)
-            .onPreviewKeyEvent { event ->
-                if (event.type != KeyEventType.KeyDown || !event.isAltPressed) return@onPreviewKeyEvent false
-                when (event.key) {
-                    Key.DirectionUp -> if (canMoveUp) move(-1)
-                    Key.DirectionDown -> if (canMoveDown) move(1)
-                    else -> return@onPreviewKeyEvent false
-                }
-                true
-            }
-            .semantics {
-                customActions = listOfNotNull(
-                    if (!first) CustomAccessibilityAction(labels.move.up) { move(-1); true } else null,
-                    if (!last) CustomAccessibilityAction(labels.move.down) { move(1); true } else null,
-                )
-            }
+            .tabMoves(labels, canMoveUp = { canMoveUp }, canMoveDown = { canMoveDown }) { move(it) }
             .padding(start = TabMenuDefaults.RowPadding, end = TabMenuDefaults.RowPadding),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -250,19 +236,69 @@ private fun TabRow(
                 .alpha(if (hovered || dragging) 1f else 0f)
                 .pointerInput(Unit) {
                     detectDragGestures(
-                        onDragStart = { dragging = true; offset = 0f },
-                        onDragEnd = { dragging = false; offset = 0f },
-                        onDragCancel = { dragging = false; offset = 0f },
+                        onDragStart = {
+                            dragging = true
+                            offset = 0f
+                        },
+                        onDragEnd = {
+                            dragging = false
+                            offset = 0f
+                        },
+                        onDragCancel = {
+                            dragging = false
+                            offset = 0f
+                        },
                     ) { change, amount ->
                         change.consume()
                         offset += amount.y
                         when {
-                            offset > row / 2 && canMoveDown -> { move(1); offset -= row }
-                            offset < -row / 2 && canMoveUp -> { move(-1); offset += row }
+                            offset > row / 2 && canMoveDown -> {
+                                move(1)
+                                offset -= row
+                            }
+                            offset < -row / 2 && canMoveUp -> {
+                                move(-1)
+                                offset += row
+                            }
                         }
                     }
                 },
             colorFilter = ColorFilter.tint(colors.onSurfaceFaint),
         )
     }
+}
+
+/** Moving a tab without the mouse: Alt with the arrows, and the same two moves as accessibility actions. */
+private fun Modifier.tabMoves(
+    labels: TabMenuLabels,
+    canMoveUp: () -> Boolean,
+    canMoveDown: () -> Boolean,
+    move: (Int) -> Unit,
+): Modifier = onPreviewKeyEvent { event ->
+    if (event.type != KeyEventType.KeyDown || !event.isAltPressed) return@onPreviewKeyEvent false
+    when (event.key) {
+        Key.DirectionUp -> if (canMoveUp()) move(-1)
+        Key.DirectionDown -> if (canMoveDown()) move(1)
+        else -> return@onPreviewKeyEvent false
+    }
+    true
+}.semantics {
+    customActions = listOfNotNull(
+        if (canMoveUp()) {
+            CustomAccessibilityAction(labels.move.up) {
+                move(-1)
+                true
+            }
+        } else {
+            null
+        },
+        if (canMoveDown()) {
+            CustomAccessibilityAction(labels.move.down) {
+                move(1)
+                true
+            }
+        } else {
+            null
+        },
+    )
 }

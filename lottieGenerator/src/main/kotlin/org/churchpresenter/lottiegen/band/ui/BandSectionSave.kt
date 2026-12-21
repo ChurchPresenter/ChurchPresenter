@@ -1,22 +1,21 @@
 package org.churchpresenter.lottiegen.band.ui
 
-import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.lottiegen.band.BibleLottieGenViewModel
 import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.Tokens
-import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
@@ -55,16 +54,29 @@ internal fun SaveSection(viewModel: BibleLottieGenViewModel) {
         onClick = { viewModel.save() },
         modifier = Modifier.fillMaxWidth(),
     )
-    Text(Strings.bandSaveHint, fontSize = AppTheme.typography.overline.fontSize, lineHeight = 15.sp,
-        color = Tokens.HintText)
+    Text(
+        Strings.bandSaveHint,
+        fontSize = AppTheme.typography.overline.fontSize,
+        color = Tokens.HintText,
+    )
 }
 
 @Composable
 private fun SummaryRow(label: String, value: String) {
     Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
-        Text(label, fontSize = AppTheme.typography.overline.fontSize, color = Tokens.HintText, maxLines = 1,
-            modifier = Modifier.width(74.dp))
-        Text(value, fontSize = AppTheme.typography.captionSmall.fontSize, color = Tokens.OutlineText, maxLines = 1,
-            overflow = TextOverflow.Ellipsis)
+        Text(
+            label,
+            fontSize = AppTheme.typography.overline.fontSize,
+            color = Tokens.HintText,
+            maxLines = 1,
+            modifier = Modifier.width(74.dp),
+        )
+        Text(
+            value,
+            fontSize = AppTheme.typography.captionSmall.fontSize,
+            color = Tokens.OutlineText,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }

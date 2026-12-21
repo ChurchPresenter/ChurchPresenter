@@ -27,13 +27,13 @@ import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.test.withKeyDown
 import androidx.compose.ui.unit.dp
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 import org.churchpresenter.hosanna.composables.defaults.HoldRepeatDefaults
 import org.churchpresenter.hosanna.composables.model.NumberFieldActions
 import org.churchpresenter.hosanna.composables.model.NumberRange
 import org.churchpresenter.hosanna.composables.testing.HosannaSurface
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 class NumberFieldTest {
 
@@ -108,7 +108,10 @@ class NumberFieldTest {
         mainClock.autoAdvance = false
         val value = numberField(1.0)
         mainClock.advanceTimeByFrame()
-        onNodeWithContentDescription("Increase").performMouseInput { moveTo(center); press() }
+        onNodeWithContentDescription("Increase").performMouseInput {
+            moveTo(center)
+            press()
+        }
         mainClock.advanceTimeBy(HoldRepeatDefaults.DELAY_MILLIS + HoldRepeatDefaults.REPEAT_MILLIS * 3)
         onNodeWithContentDescription("Increase").performMouseInput { release() }
         mainClock.advanceTimeByFrame()
@@ -156,11 +159,17 @@ class NumberFieldTest {
     @Test
     fun `the wheel steps only while focused`() = runComposeUiTest {
         val value = numberField(50.0)
-        input().performMouseInput { moveTo(center); scroll(-1f) }
+        input().performMouseInput {
+            moveTo(center)
+            scroll(-1f)
+        }
         waitForIdle()
         assertEquals(50.0, value())
         input().requestFocus()
-        input().performMouseInput { moveTo(center); scroll(-1f) }
+        input().performMouseInput {
+            moveTo(center)
+            scroll(-1f)
+        }
         waitForIdle()
         assertEquals(51.0, value())
     }

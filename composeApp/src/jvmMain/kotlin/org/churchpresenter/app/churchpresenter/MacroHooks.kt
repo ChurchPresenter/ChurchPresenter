@@ -1,28 +1,27 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.theme.spacing04
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import androidx.compose.ui.Modifier
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.macros.slotKeyLabel
-import org.churchpresenter.macros.MacroDeckState
-import org.churchpresenter.macros.MacroDeckActions
-import org.churchpresenter.macros.MacroDeckRuns
-import org.churchpresenter.macros.MacroStrip
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.hosanna.composables.surface.AlertDialog
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.macros.MacroBuilderContext
 import org.churchpresenter.macros.MacroBuilderDialog
+import org.churchpresenter.macros.MacroDeckActions
+import org.churchpresenter.macros.MacroDeckRuns
+import org.churchpresenter.macros.MacroDeckState
 import org.churchpresenter.macros.MacroRunStatus
+import org.churchpresenter.macros.MacroStrip
+import org.churchpresenter.macros.slotKeyLabel
 import org.churchpresenter.schedule.LocalActionChoices
 import org.churchpresenter.schedule.LocalShowControlDevMode
+import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.Macro
 import org.churchpresenter.sharedui.utils.ShortcutMap
 import org.churchpresenter.strings.generated.resources.Res
@@ -30,6 +29,7 @@ import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.macros_deck_ask
 import org.churchpresenter.strings.generated.resources.macros_run
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.spacing04
 
 /** What the Macros deck and the Macros button read and do, wired to the app's macro runs. */
 class MacroHooks(

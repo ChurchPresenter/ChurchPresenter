@@ -1,6 +1,5 @@
 package org.churchpresenter.bibletab
 
-import org.churchpresenter.hosanna.composables.interaction.chipClick
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
@@ -13,10 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -34,11 +29,15 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import org.churchpresenter.bibleengine.version.VERSION_LABEL_SEPARATOR
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.chipClick
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_close
 import org.churchpresenter.icons.generated.resources.ic_storage_bible
 import org.churchpresenter.strings.generated.resources.Res
@@ -46,16 +45,16 @@ import org.churchpresenter.strings.generated.resources.bible_cross_references_di
 import org.churchpresenter.strings.generated.resources.bible_stt_detected_version_title
 import org.churchpresenter.strings.generated.resources.bible_stt_detected_version_tooltip
 import org.churchpresenter.strings.generated.resources.close
-import org.churchpresenter.theme.keyboardFocusRing
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
-import org.json.JSONObject
-import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.keyboardFocusRing
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.json.JSONObject
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 private val VERSION_POPOVER_WIDTH = 240.dp
 private const val FIRST_ROW_TINT = 0.14f
@@ -79,8 +78,11 @@ internal fun versionLabel(message: JSONObject, nameKey: String, sharesKey: Strin
 /** [versionLabel]'s label taken apart again, in the order given. */
 internal fun versionGuesses(label: String): List<VersionGuess> = label.split(VERSION_LABEL_SEPARATOR).map { part ->
     val share = SHARE_SUFFIX.find(part)
-    if (share == null) VersionGuess(part, null)
-    else VersionGuess(part.removeRange(share.range), share.groupValues[1].toInt())
+    if (share == null) {
+        VersionGuess(part, null)
+    } else {
+        VersionGuess(part.removeRange(share.range), share.groupValues[1].toInt())
+    }
 }
 
 private val SHARE_SUFFIX = Regex(" (\\d{1,3})%$")
@@ -155,8 +157,7 @@ private fun DetectedVersionPopover(versions: List<VersionGuess>, onClose: () -> 
                 )
                 Text(
                     text = stringResource(Res.string.bible_stt_detected_version_title),
-                    style = AppTheme.typography.captionStrong,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.captionSemiBold,
                     color = AppTheme.colors.onSurface,
                     modifier = Modifier.weight(1f),
                 )
@@ -208,8 +209,7 @@ private fun DetectedVersionRow(rank: Int, version: VersionGuess) {
         )
         Text(
             text = version.name,
-            style = AppTheme.typography.caption,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.captionSemiBold,
             color = if (first) AppTheme.colors.primary else AppTheme.colors.onSurface,
             modifier = Modifier.weight(1f),
         )

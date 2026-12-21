@@ -20,8 +20,8 @@ import androidx.compose.ui.test.SemanticsNodeInteractionCollection
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.performKeyInput
-import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runComposeUiTest
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.AtemSettings
@@ -67,7 +67,10 @@ internal fun atemTab(
             var state by remember { mutableStateOf(current) }
             AtemSettingsTab(
                 settings = state,
-                onSettingsChange = { transform -> state = transform(state); current = state },
+                onSettingsChange = { transform ->
+                    state = transform(state)
+                    current = state
+                },
             )
         }
     }
@@ -88,16 +91,16 @@ internal fun atemAllDistinct(): AppSettings =
         copy(
             host = "10.0.0.5",
             port = 9911,
-            defaultStillSlot = 4,      // shown 5
-            defaultClipSlot = 6,       // shown 7
-            backgroundSlot1 = 8,       // shown 9
-            backgroundSlot2 = 10,      // shown 11
+            defaultStillSlot = 4, // shown 5
+            defaultClipSlot = 6, // shown 7
+            backgroundSlot1 = 8, // shown 9
+            backgroundSlot2 = 10, // shown 11
             renderWidth = 1280,
             renderHeight = 720,
             clipFps = 25.0,
-            keyMixEffect = 1,          // shown 2
-            keyIndex = 2,              // shown 3
-            dskIndex = 3,              // shown 4
+            keyMixEffect = 1, // shown 2
+            keyIndex = 2, // shown 3
+            dskIndex = 3, // shown 4
             keyPreRollMs = 150,
             keyPostRollMs = 250,
             detectedStillSlots = 20,
@@ -224,9 +227,11 @@ private fun ComposeUiTest.boxes(): List<SemanticsNode> =
     atemBoxes().fetchSemanticsNodes(atLeastOneRootRequired = false)
 
 private fun ComposeUiTest.hostRowBoxes(): List<SemanticsNode> {
-    val caption = onAllNodes(SemanticsMatcher("row caption \"${AtemLabel.HOST_ROW}\"") { node ->
-        node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { it.text == AtemLabel.HOST_ROW }
-    }).fetchSemanticsNodes(atLeastOneRootRequired = false)
+    val caption = onAllNodes(
+        SemanticsMatcher("row caption \"${AtemLabel.HOST_ROW}\"") { node ->
+            node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { it.text == AtemLabel.HOST_ROW }
+        },
+    ).fetchSemanticsNodes(atLeastOneRootRequired = false)
         .minByOrNull { it.boundsInRoot.top }
         ?: error("no \"${AtemLabel.HOST_ROW}\" row on screen")
     val bounds = caption.boundsInRoot

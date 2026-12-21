@@ -243,7 +243,7 @@ class STTManagerCaptureTest {
         assertEquals("sqlite bytes", File(logDir, "2026-08-02_101010.db").readText())
         assertTrue(
             requested.any { it == "/api/file-manager/download?path=recordings%2F2026-08-02_101010.db" },
-            "the path has to be encoded or a db in a subfolder is never found; asked: $requested"
+            "the path has to be encoded or a db in a subfolder is never found; asked: $requested",
         )
     }
 

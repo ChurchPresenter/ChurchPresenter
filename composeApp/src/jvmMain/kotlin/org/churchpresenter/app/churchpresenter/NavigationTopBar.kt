@@ -5,7 +5,12 @@ import androidx.compose.ui.input.key.KeyShortcut
 import androidx.compose.ui.window.FrameWindowScope
 import androidx.compose.ui.window.MenuBar
 import androidx.compose.ui.window.MenuBarScope
+import org.churchpresenter.sharedui.language.Language
+import org.churchpresenter.sharedui.models.ShortcutAction
+import org.churchpresenter.sharedui.utils.LocalShortcuts
+import org.churchpresenter.sharedui.utils.themeDisplayName
 import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.add_to_schedule
 import org.churchpresenter.strings.generated.resources.language_arabic
 import org.churchpresenter.strings.generated.resources.language_belarusian
 import org.churchpresenter.strings.generated.resources.language_chinese
@@ -43,56 +48,51 @@ import org.churchpresenter.strings.generated.resources.language_turkish
 import org.churchpresenter.strings.generated.resources.language_ukrainian
 import org.churchpresenter.strings.generated.resources.language_uzbek
 import org.churchpresenter.strings.generated.resources.menu_about
-import org.churchpresenter.strings.generated.resources.menu_getting_started
-import org.churchpresenter.strings.generated.resources.menu_show_helper
-import org.churchpresenter.strings.generated.resources.add_to_schedule
-import org.churchpresenter.strings.generated.resources.menu_keyboard_shortcuts
+import org.churchpresenter.strings.generated.resources.menu_actual_size
+import org.churchpresenter.strings.generated.resources.menu_check_for_updates
 import org.churchpresenter.strings.generated.resources.menu_clear_schedule
 import org.churchpresenter.strings.generated.resources.menu_close_schedule
 import org.churchpresenter.strings.generated.resources.menu_connect_to_instance
+import org.churchpresenter.strings.generated.resources.menu_contact_us
+import org.churchpresenter.strings.generated.resources.menu_customize_theme
 import org.churchpresenter.strings.generated.resources.menu_developer
 import org.churchpresenter.strings.generated.resources.menu_developer_always_on_top
+import org.churchpresenter.strings.generated.resources.menu_developer_bible_editor
 import org.churchpresenter.strings.generated.resources.menu_developer_display
+import org.churchpresenter.strings.generated.resources.menu_developer_log_retention
+import org.churchpresenter.strings.generated.resources.menu_developer_memory_monitor
 import org.churchpresenter.strings.generated.resources.menu_developer_show_window
 import org.churchpresenter.strings.generated.resources.menu_developer_simulate_missing_outputs
-import org.churchpresenter.strings.generated.resources.menu_developer_style_editor
-import org.churchpresenter.strings.generated.resources.menu_developer_memory_monitor
 import org.churchpresenter.strings.generated.resources.menu_developer_story_prompt
-import org.churchpresenter.strings.generated.resources.menu_developer_bible_editor
+import org.churchpresenter.strings.generated.resources.menu_developer_style_editor
 import org.churchpresenter.strings.generated.resources.menu_developer_wick_intro
 import org.churchpresenter.strings.generated.resources.menu_disconnect
 import org.churchpresenter.strings.generated.resources.menu_exit
 import org.churchpresenter.strings.generated.resources.menu_file
+import org.churchpresenter.strings.generated.resources.menu_getting_started
 import org.churchpresenter.strings.generated.resources.menu_help
 import org.churchpresenter.strings.generated.resources.menu_how_to_blog
-import org.churchpresenter.strings.generated.resources.menu_tutorial_videos
-import org.churchpresenter.strings.generated.resources.open_converter
-import org.churchpresenter.strings.generated.resources.open_calendar_manager
-import org.churchpresenter.strings.generated.resources.open_song_library
-import org.churchpresenter.strings.generated.resources.menu_check_for_updates
-import org.churchpresenter.strings.generated.resources.menu_contact_us
+import org.churchpresenter.strings.generated.resources.menu_keyboard_shortcuts
 import org.churchpresenter.strings.generated.resources.menu_language
-import org.churchpresenter.strings.generated.resources.menu_customize_theme
-import org.churchpresenter.strings.generated.resources.menu_actual_size
-import org.churchpresenter.strings.generated.resources.menu_zoom_out
-import org.churchpresenter.strings.generated.resources.menu_zoom_in
-import org.churchpresenter.strings.generated.resources.menu_view
-import org.churchpresenter.strings.generated.resources.tooltip_new_schedule
-import org.churchpresenter.strings.generated.resources.tooltip_open_schedule
 import org.churchpresenter.strings.generated.resources.menu_remove_from_schedule
-import org.churchpresenter.strings.generated.resources.tooltip_save_schedule
 import org.churchpresenter.strings.generated.resources.menu_save_schedule_as
 import org.churchpresenter.strings.generated.resources.menu_settings
+import org.churchpresenter.strings.generated.resources.menu_show_helper
 import org.churchpresenter.strings.generated.resources.menu_statistics
 import org.churchpresenter.strings.generated.resources.menu_tools
-import org.churchpresenter.sharedui.language.Language
-import org.churchpresenter.sharedui.models.ShortcutAction
-import org.churchpresenter.sharedui.utils.LocalShortcuts
-import org.churchpresenter.sharedui.utils.themeDisplayName
+import org.churchpresenter.strings.generated.resources.menu_tutorial_videos
+import org.churchpresenter.strings.generated.resources.menu_view
+import org.churchpresenter.strings.generated.resources.menu_zoom_in
+import org.churchpresenter.strings.generated.resources.menu_zoom_out
+import org.churchpresenter.strings.generated.resources.open_calendar_manager
+import org.churchpresenter.strings.generated.resources.open_converter
+import org.churchpresenter.strings.generated.resources.open_song_library
+import org.churchpresenter.strings.generated.resources.tooltip_new_schedule
+import org.churchpresenter.strings.generated.resources.tooltip_open_schedule
+import org.churchpresenter.strings.generated.resources.tooltip_save_schedule
 import org.churchpresenter.theme.ThemeMode
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.strings.generated.resources.menu_developer_log_retention
 
 @Composable
 fun FrameWindowScope.NavigationTopBar(
@@ -164,28 +164,52 @@ fun FrameWindowScope.NavigationTopBar(
         shortcuts.chordsFor(action).firstOrNull()?.toKeyShortcut()
 
     MenuBar {
-        FileMenu(fileLabel, fileMnemonic, ::accelerator, onNewSchedule, onOpenSchedule, onSaveSchedule,
+        FileMenu(
+            fileLabel, fileMnemonic, ::accelerator, onNewSchedule, onOpenSchedule, onSaveSchedule,
             onSaveScheduleAs, onCloseSchedule, onAddToSchedule, onRemoveFromSchedule, onClearSchedule, onSettings,
-            onExit)
+            onExit,
+        )
         ToolsMenu(
-            toolsLabel, toolsMnemonic, ::accelerator,
+            toolsLabel,
+            toolsMnemonic,
+            ::accelerator,
             ToolsActions(
-                onConverter, onSongLibrary, onCalendar, onOpenBibleEditor, onStatistics,
+                onConverter,
+                onSongLibrary,
+                onCalendar,
+                onOpenBibleEditor,
+                onStatistics,
                 InstanceActions(onConnectToInstance, onDisconnectInstance, isInstanceLinkConnected),
             ),
         )
-        ViewMenu(theme, currentTheme, hasCustomTheme, onCustomizeTheme,
-            ZoomActions(onZoomIn, onZoomOut, onActualSize), ::accelerator)
+        ViewMenu(
+            theme,
+            currentTheme,
+            hasCustomTheme,
+            onCustomizeTheme,
+            ZoomActions(onZoomIn, onZoomOut, onActualSize),
+            ::accelerator,
+        )
         LanguageMenu(onLanguageChange)
-        HelpMenu(helpLabel, helpMnemonic, ::accelerator, onGettingStarted, onShowHelper, onKeyboardShortcuts,
-            onHowToBlog, onTutorialVideos, onAbout, onHelp, onContactUs, onCheckForUpdates)
+        HelpMenu(
+            helpLabel, helpMnemonic, ::accelerator, onGettingStarted, onShowHelper, onKeyboardShortcuts,
+            onHowToBlog, onTutorialVideos, onAbout, onHelp, onContactUs, onCheckForUpdates,
+        )
         if (showDeveloperMenu) {
             DeveloperMenu(
                 DeveloperDisplayToggles(
-                    isPresenterWindowVisible, onSetPresenterWindowVisible, isDevWindowAlwaysOnTop,
-                    onSetDevWindowAlwaysOnTop, isSimulatingMissingOutputs, onSetSimulatingMissingOutputs,
+                    isPresenterWindowVisible,
+                    onSetPresenterWindowVisible,
+                    isDevWindowAlwaysOnTop,
+                    onSetDevWindowAlwaysOnTop,
+                    isSimulatingMissingOutputs,
+                    onSetSimulatingMissingOutputs,
                 ),
-                onOpenStyleEditor, onOpenMemoryMonitor, onOpenStoryPrompt, onOpenWickIntro, onOpenLogRetention,
+                onOpenStyleEditor,
+                onOpenMemoryMonitor,
+                onOpenStoryPrompt,
+                onOpenWickIntro,
+                onOpenLogRetention,
             )
         }
     }
@@ -218,51 +242,51 @@ private fun MenuBarScope.FileMenu(
         Item(
             stringResource(Res.string.tooltip_new_schedule),
             onClick = onNewSchedule,
-            shortcut = accel(ShortcutAction.NEW_SCHEDULE)
+            shortcut = accel(ShortcutAction.NEW_SCHEDULE),
         )
         Item(
             stringResource(Res.string.tooltip_open_schedule),
             onClick = onOpenSchedule,
-            shortcut = accel(ShortcutAction.OPEN_SCHEDULE)
+            shortcut = accel(ShortcutAction.OPEN_SCHEDULE),
         )
         Item(
             stringResource(Res.string.tooltip_save_schedule),
             onClick = onSaveSchedule,
-            shortcut = accel(ShortcutAction.SAVE_SCHEDULE)
+            shortcut = accel(ShortcutAction.SAVE_SCHEDULE),
         )
         Item(
             stringResource(Res.string.menu_save_schedule_as),
             onClick = onSaveScheduleAs,
-            shortcut = accel(ShortcutAction.SAVE_SCHEDULE_AS)
+            shortcut = accel(ShortcutAction.SAVE_SCHEDULE_AS),
         )
         Item(
             stringResource(Res.string.menu_close_schedule),
             onClick = onCloseSchedule,
-            shortcut = accel(ShortcutAction.CLOSE_SCHEDULE)
+            shortcut = accel(ShortcutAction.CLOSE_SCHEDULE),
         )
         Separator()
         Item(
             stringResource(Res.string.add_to_schedule),
             onClick = onAddToSchedule,
-            shortcut = accel(ShortcutAction.ADD_TO_SCHEDULE)
+            shortcut = accel(ShortcutAction.ADD_TO_SCHEDULE),
         )
         Item(
             stringResource(Res.string.menu_remove_from_schedule),
             onClick = onRemoveFromSchedule,
-            shortcut = accel(ShortcutAction.REMOVE_FROM_SCHEDULE)
+            shortcut = accel(ShortcutAction.REMOVE_FROM_SCHEDULE),
         )
         Item(stringResource(Res.string.menu_clear_schedule), onClick = onClearSchedule)
         Separator()
         Item(
             stringResource(Res.string.menu_settings),
             onClick = onSettings,
-            shortcut = accel(ShortcutAction.OPEN_SETTINGS)
+            shortcut = accel(ShortcutAction.OPEN_SETTINGS),
         )
         Separator()
         Item(
             stringResource(Res.string.menu_exit),
             onClick = onExit,
-            shortcut = accel(ShortcutAction.EXIT)
+            shortcut = accel(ShortcutAction.EXIT),
         )
     }
 }
@@ -337,7 +361,7 @@ private fun MenuBarScope.ViewMenu(
             RadioButtonItem(
                 text = themeDisplayName(mode),
                 selected = currentTheme == mode,
-                onClick = { theme.invoke(mode) }
+                onClick = { theme.invoke(mode) },
             )
         }
         Separator()
@@ -346,7 +370,7 @@ private fun MenuBarScope.ViewMenu(
             RadioButtonItem(
                 text = themeDisplayName(ThemeMode.CUSTOM),
                 selected = currentTheme == ThemeMode.CUSTOM,
-                onClick = { theme.invoke(ThemeMode.CUSTOM) }
+                onClick = { theme.invoke(ThemeMode.CUSTOM) },
             )
         }
         Item(stringResource(Res.string.menu_customize_theme), onClick = onCustomizeTheme)
@@ -372,7 +396,7 @@ private fun MenuBarScope.LanguageMenu(onLanguageChange: (Language) -> Unit) {
         LANGUAGES.forEach { entry ->
             Item(
                 text = "${entry.flag} ${stringResource(entry.label)}",
-                onClick = { onLanguageChange(entry.language) }
+                onClick = { onLanguageChange(entry.language) },
             )
         }
     }
@@ -447,7 +471,7 @@ private fun MenuBarScope.HelpMenu(
         Item(
             stringResource(Res.string.menu_keyboard_shortcuts),
             onClick = onKeyboardShortcuts,
-            shortcut = accel(ShortcutAction.KEYBOARD_SHORTCUTS)
+            shortcut = accel(ShortcutAction.KEYBOARD_SHORTCUTS),
         )
         Item(stringResource(Res.string.menu_how_to_blog), onClick = onHowToBlog)
         Item(stringResource(Res.string.menu_tutorial_videos), onClick = onTutorialVideos)
@@ -482,17 +506,17 @@ private fun MenuBarScope.DeveloperMenu(
             CheckboxItem(
                 text = stringResource(Res.string.menu_developer_show_window),
                 checked = display.isPresenterWindowVisible,
-                onCheckedChange = display.onSetPresenterWindowVisible
+                onCheckedChange = display.onSetPresenterWindowVisible,
             )
             CheckboxItem(
                 text = stringResource(Res.string.menu_developer_always_on_top),
                 checked = display.isDevWindowAlwaysOnTop,
-                onCheckedChange = display.onSetDevWindowAlwaysOnTop
+                onCheckedChange = display.onSetDevWindowAlwaysOnTop,
             )
             CheckboxItem(
                 text = stringResource(Res.string.menu_developer_simulate_missing_outputs),
                 checked = display.isSimulatingMissingOutputs,
-                onCheckedChange = display.onSetSimulatingMissingOutputs
+                onCheckedChange = display.onSetSimulatingMissingOutputs,
             )
         }
         Item(stringResource(Res.string.menu_developer_style_editor), onClick = onOpenStyleEditor)

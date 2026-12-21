@@ -1,6 +1,5 @@
 package org.churchpresenter.presenter
 
-import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,6 +15,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.settings.sideBySideLanguageGap
 import org.churchpresenter.settings.stackedLanguageGap
@@ -61,7 +61,7 @@ internal fun SongSlide.SongSlideLayout() {
                 } else {
                     Modifier.fillMaxSize()
                 },
-                contentAlignment = if (isLowerThird) Alignment.BottomCenter else contentAlignment
+                contentAlignment = if (isLowerThird) Alignment.BottomCenter else contentAlignment,
             ) {
                 HeldOnLyrics(fillHeight = stackedBands) {
                     LanguageBlocksLayout()
@@ -112,7 +112,7 @@ private fun SongSlide.LanguageBlocksLayout() {
         val onlyBlock = languageBlocks.firstOrNull()
         Column(
             modifier = Modifier.fillMaxWidth().wrapContentHeight(),
-            verticalArrangement = if (isLowerThird) Arrangement.Bottom else Arrangement.Top
+            verticalArrangement = if (isLowerThird) Arrangement.Bottom else Arrangement.Top,
         ) {
             if (onlyBlock != null) {
                 LanguageLines(onlyBlock)

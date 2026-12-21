@@ -31,7 +31,10 @@ class PageKeysTest {
     private fun keys(os: String) = PageKeys(target, { mine }, { focused }, os)
 
     private fun key(id: Int, code: Int, char: Char, mods: Int = 0) = KeyEvent(
-        Canvas(), id, 0, mods,
+        Canvas(),
+        id,
+        0,
+        mods,
         if (id == KeyEvent.KEY_TYPED) KeyEvent.VK_UNDEFINED else code,
         char,
         if (id == KeyEvent.KEY_TYPED) KeyEvent.KEY_LOCATION_UNKNOWN else KeyEvent.KEY_LOCATION_STANDARD,

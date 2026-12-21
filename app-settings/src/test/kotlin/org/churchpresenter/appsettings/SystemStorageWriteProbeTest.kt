@@ -1,10 +1,10 @@
 package org.churchpresenter.appsettings
 
+import org.junit.jupiter.api.io.TempDir
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.junit.jupiter.api.io.TempDir
 
 /**
  * The write probe behind the System Storage card must leave nothing behind — and must clear away

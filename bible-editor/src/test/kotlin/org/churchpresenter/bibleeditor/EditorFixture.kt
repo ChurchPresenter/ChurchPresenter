@@ -74,12 +74,18 @@ class EditorFixture(rstContent: String = rst()) {
             (1..count).map { n -> SpbFixture.Verse(book, chapter, n, known.getOrNull(n - 1) ?: "Verse $chapter:$n.") }
 
         private fun firstChapters() =
-            chapter(MATTHEW, 1, MATTHEW_1_VERSES, listOf("The book of the generation of Jesus Christ.",
-                "Abraham begat Isaac.")) +
+            chapter(
+                MATTHEW, 1, MATTHEW_1_VERSES,
+                listOf(
+                    "The book of the generation of Jesus Christ.",
+                    "Abraham begat Isaac.",
+                ),
+            ) +
                 chapter(MARK, 1, MARK_1_VERSES, listOf("The beginning of the gospel of Jesus Christ."))
 
         fun kjv(): String = SpbFixture.buildContent(
-            "King James Version", books(),
+            "King James Version",
+            books(),
             firstChapters() + chapter(MATTHEW, 17, MATTHEW_17_VERSES, KJV_17),
         )
 
@@ -109,7 +115,8 @@ class EditorFixture(rstContent: String = rst()) {
         }
 
         fun rst(): String = SpbFixture.buildContent(
-            "Russian Synodal", books() + SpbFixture.Book(ROMANS, "Romans", 16),
+            "Russian Synodal",
+            books() + SpbFixture.Book(ROMANS, "Romans", 16),
             firstChapters() + chapter(MATTHEW, 17, MATTHEW_17_VERSES, KJV_17).mapNotNull { v ->
                 when (v.verse) {
                     11 -> null
@@ -120,10 +127,18 @@ class EditorFixture(rstContent: String = rst()) {
             } + chapter(ROMANS, 14, ROMANS_14_SYNODAL) + chapter(ROMANS, 16, ROMANS_16_SYNODAL),
         )
 
-        private fun entry(id: Long, ago: Long, verse: Int, before: VerseChange?, after: VerseChange?,
-            revertOf: Long? = null) =
-            EditEntry(id, NOW - ago, "rst.spb", MATTHEW, 17, verse, before, after, revertOf,
-                original = "Original $verse.")
+        private fun entry(
+            id: Long,
+            ago: Long,
+            verse: Int,
+            before: VerseChange?,
+            after: VerseChange?,
+            revertOf: Long? = null,
+        ) =
+            EditEntry(
+                id, NOW - ago, "rst.spb", MATTHEW, 17, verse, before, after, revertOf,
+                original = "Original $verse.",
+            )
 
         /** One of every kind: edited, added, removed, restored and reverted, from minutes to days ago. */
         fun everyKind() = listOf(
@@ -136,10 +151,26 @@ class EditorFixture(rstContent: String = rst()) {
 
         /** Two saved fixes in RST: verse 2 yesterday, verse 9 three hours ago. */
         fun savedFixes() = listOf(
-            EditEntry(1, NOW - 27 * HOUR, "rst.spb", MATTHEW, 17, 2, after = VerseChange(text = KJV_17[1]),
-                original = RST_TYPO_2),
-            EditEntry(2, NOW - 3 * HOUR, "rst.spb", MATTHEW, 17, 9, after = VerseChange(text = KJV_17[8]),
-                original = RST_TYPO_9),
+            EditEntry(
+                1,
+                NOW - 27 * HOUR,
+                "rst.spb",
+                MATTHEW,
+                17,
+                2,
+                after = VerseChange(text = KJV_17[1]),
+                original = RST_TYPO_2,
+            ),
+            EditEntry(
+                2,
+                NOW - 3 * HOUR,
+                "rst.spb",
+                MATTHEW,
+                17,
+                9,
+                after = VerseChange(text = KJV_17[8]),
+                original = RST_TYPO_9,
+            ),
         )
     }
 }

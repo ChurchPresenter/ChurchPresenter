@@ -3,7 +3,6 @@ package org.churchpresenter.canvas
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-
 import org.churchpresenter.sharedui.utils.CommandRunner
 import org.churchpresenter.sharedui.utils.readCommandOutput
 
@@ -22,7 +21,7 @@ internal fun openWindowsFor(osName: String, run: CommandRunner): List<WindowInfo
 
 internal fun linuxWindowsFrom(run: CommandRunner): List<WindowInfo> {
     val windowIds = parseXpropWindowIds(
-        run(listOf("xprop", "-root", "_NET_CLIENT_LIST_STACKING"), 0L).output
+        run(listOf("xprop", "-root", "_NET_CLIENT_LIST_STACKING"), 0L).output,
     )
     if (windowIds.isNotEmpty()) {
         val windows = windowIds
@@ -58,7 +57,9 @@ internal fun parseWmctrlWindows(output: String): List<WindowInfo> =
                 val id = parts[0].removePrefix("0x").toLongOrNull(HEX_RADIX) ?: 0L
                 val title = parts[3]
                 if (title.isNotBlank()) WindowInfo(title, id) else null
-            } else null
+            } else {
+                null
+            }
         }
 
 private fun listWindowsWindows(): List<WindowInfo> {

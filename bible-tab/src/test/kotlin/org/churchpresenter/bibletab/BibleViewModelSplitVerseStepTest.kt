@@ -22,16 +22,20 @@ class BibleViewModelSplitVerseStepTest {
     @BeforeTest
     fun setUp() {
         dir = Files.createTempDirectory("cp-bible-split-step").toFile()
-        SpbFixture.spbFile(dir, name = "test.spb", content = SpbFixture.buildContent(
-            title = "Long",
-            books = listOf(SpbFixture.Book(1, "Genesis", 2), SpbFixture.Book(43, "John", 1)),
-            verses = listOf(
-                SpbFixture.Verse(1, 1, 1, LONG_VERSE),
-                SpbFixture.Verse(1, 1, 2, "And the earth was without form, and void."),
-                SpbFixture.Verse(1, 1, 3, "And God said, Let there be light."),
-                SpbFixture.Verse(1, 2, 1, "Thus the heavens and the earth were finished."),
+        SpbFixture.spbFile(
+            dir,
+            name = "test.spb",
+            content = SpbFixture.buildContent(
+                title = "Long",
+                books = listOf(SpbFixture.Book(1, "Genesis", 2), SpbFixture.Book(43, "John", 1)),
+                verses = listOf(
+                    SpbFixture.Verse(1, 1, 1, LONG_VERSE),
+                    SpbFixture.Verse(1, 1, 2, "And the earth was without form, and void."),
+                    SpbFixture.Verse(1, 1, 3, "And God said, Let there be light."),
+                    SpbFixture.Verse(1, 2, 1, "Thus the heavens and the earth were finished."),
+                ),
             ),
-        ))
+        )
         vm = BibleViewModel(
             AppSettings().withBibleEverywhere(
                 BibleSettings(

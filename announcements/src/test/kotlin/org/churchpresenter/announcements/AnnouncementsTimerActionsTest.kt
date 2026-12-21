@@ -20,7 +20,10 @@ class AnnouncementsTimerActionsTest {
     fun cleanUp() = created.forEach { it.dispose() }
 
     private fun viewModel(settings: AnnouncementsSettings) =
-        AnnouncementsViewModel().also { created += it; it.syncFromSettings(settings) }
+        AnnouncementsViewModel().also {
+            created += it
+            it.syncFromSettings(settings)
+        }
 
     @Test
     fun `a countdown starts from its configured length`() {
@@ -82,7 +85,7 @@ class AnnouncementsTimerActionsTest {
     @Test
     fun `a specific time counts down to its target, and stops again`() {
         val vm = viewModel(
-            AnnouncementsSettings(timerMode = Constants.TIMER_MODE_CLOCK, targetHour = 9, targetMinute = 30)
+            AnnouncementsSettings(timerMode = Constants.TIMER_MODE_CLOCK, targetHour = 9, targetMinute = 30),
         )
         val output = FakeAnnouncementsOutput()
 
@@ -97,7 +100,7 @@ class AnnouncementsTimerActionsTest {
     @Test
     fun `a clock shows the time in its format, and stops again`() {
         val vm = viewModel(
-            AnnouncementsSettings(timerMode = Constants.TIMER_MODE_CLOCK_DISPLAY, liveClockFormat = "HH:mm")
+            AnnouncementsSettings(timerMode = Constants.TIMER_MODE_CLOCK_DISPLAY, liveClockFormat = "HH:mm"),
         )
         val output = FakeAnnouncementsOutput()
 

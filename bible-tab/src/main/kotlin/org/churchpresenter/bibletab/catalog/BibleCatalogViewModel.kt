@@ -3,16 +3,15 @@ package org.churchpresenter.bibletab.catalog
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import java.io.File
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.churchpresenter.bibleformats.catalog.BibleCatalogOutcome
 import org.churchpresenter.bibleformats.catalog.BibleInstallOutcome
 import org.churchpresenter.bibleformats.catalog.BibleModule
@@ -20,11 +19,12 @@ import org.churchpresenter.bibleformats.catalog.BibleSource
 import org.churchpresenter.bibleformats.catalog.InstallPhase
 import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.diagnostics.Log
+import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.utils.UsageEvent
 import org.churchpresenter.sharedui.utils.UsageEventStore
 import org.churchpresenter.sharedui.utils.UsageEvents
-import org.churchpresenter.settings.BibleSettings
+import java.io.File
 
 enum class BibleCatalogError { NETWORK_ERROR, RATE_LIMITED, FAILURE }
 
@@ -188,7 +188,7 @@ class BibleCatalogViewModel(
                                 // shares the code, so one carrying only the autonym still supplies it.
                                 nativeName = group
                                     .firstNotNullOfOrNull { it.languageNativeName.takeIf(String::isNotBlank) }
-                                    .orEmpty()
+                                    .orEmpty(),
                             )
                         }
                         // Alphabetical by what the row actually reads as, so a named language sorts

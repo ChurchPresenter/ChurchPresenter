@@ -20,7 +20,10 @@ class SongSourceEdgesTest {
     }
 
     private fun file(name: String, body: String): File =
-        File(temp, name).apply { parentFile.mkdirs(); writeText(body, Charsets.UTF_8) }
+        File(temp, name).apply {
+            parentFile.mkdirs()
+            writeText(body, Charsets.UTF_8)
+        }
 
     private val empty = SongPreviewInfo("", sectionCount = 0, songCount = 0, verseOrder = emptyList())
 
@@ -58,7 +61,7 @@ class SongSourceEdgesTest {
     fun `a Quelea section without its own lyrics element is read from its text`() {
         val lyrics = parseXmlRoot(
             "<lyrics><section title=\"Verse 1\">Amazing grace<br/>How sweet</section>" +
-                "<section title=\"Verse 2\"><lyrics>  </lyrics></section></lyrics>"
+                "<section title=\"Verse 2\"><lyrics>  </lyrics></section></lyrics>",
         )
         assertEquals(
             listOf(SongSection("Verse 1", listOf("Amazing grace", "How sweet"))),

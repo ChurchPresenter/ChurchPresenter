@@ -46,8 +46,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
-import org.churchpresenter.theme.StateAlpha
-import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.defaults.ThumbnailDefaults
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
@@ -57,12 +55,14 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ThumbnailLabels
 import org.churchpresenter.hosanna.composables.model.ThumbnailSize
 import org.churchpresenter.hosanna.composables.model.ThumbnailStatus
-import org.churchpresenter.theme.tabular
 import org.churchpresenter.icons.generated.resources.Res
 import org.churchpresenter.icons.generated.resources.ic_broken_image
 import org.churchpresenter.icons.generated.resources.ic_play
 import org.churchpresenter.icons.generated.resources.ic_visibility
 import org.churchpresenter.icons.generated.resources.ic_visibility_off
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.StateAlpha
+import org.churchpresenter.theme.tabular
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 
@@ -139,7 +139,7 @@ private fun BoxScope.Missing(look: ThumbnailLook, labels: ThumbnailLabels, onLoc
             if (look.hover && onLocate != null) {
                 StandardButton(labels.file.locate, onLocate, hierarchy = ButtonHierarchy.Tertiary)
             } else {
-                BasicText(labels.file.missing, style = AppTheme.typography.captionStrong.copy(color = ink))
+                BasicText(labels.file.missing, style = AppTheme.typography.captionSemiBold.copy(color = ink))
             }
         }
     }
@@ -205,7 +205,7 @@ private fun Badge(text: String, background: Color, ink: Color, modifier: Modifie
             .padding(horizontal = ThumbnailDefaults.BadgePadding),
         contentAlignment = Alignment.Center,
     ) {
-        BasicText(text, style = AppTheme.typography.captionStrong.tabular().copy(color = ink))
+        BasicText(text, style = AppTheme.typography.captionSemiBold.tabular().copy(color = ink))
     }
 }
 
@@ -265,7 +265,7 @@ internal fun ThumbnailCaption(
     modifier: Modifier,
 ) {
     var cut by remember { mutableStateOf(false) }
-    val style = AppTheme.typography.captionStrong
+    val style = AppTheme.typography.captionSemiBold
     Column(modifier) {
         Tooltip(caption, enabled = cut) {
             BasicText(

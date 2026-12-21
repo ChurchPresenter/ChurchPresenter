@@ -3,27 +3,27 @@ package org.churchpresenter.macros
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
-import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.schedule.ActionKind
 import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.macro_group_announcements
+import org.churchpresenter.strings.generated.resources.macro_group_bible
 import org.churchpresenter.strings.generated.resources.macro_group_display
 import org.churchpresenter.strings.generated.resources.macro_group_flow
 import org.churchpresenter.strings.generated.resources.macro_group_integrations
-import org.churchpresenter.strings.generated.resources.macro_group_media
 import org.churchpresenter.strings.generated.resources.macro_group_lower_third
-import org.churchpresenter.strings.generated.resources.macro_group_outputs
-import org.churchpresenter.strings.generated.resources.macro_group_qa
-import org.churchpresenter.strings.generated.resources.macro_group_web_canvas
-import org.churchpresenter.strings.generated.resources.macro_group_schedule
+import org.churchpresenter.strings.generated.resources.macro_group_media
 import org.churchpresenter.strings.generated.resources.macro_group_navigation
-import org.churchpresenter.strings.generated.resources.macro_group_bible
-import org.churchpresenter.strings.generated.resources.macro_group_announcements
-import org.churchpresenter.strings.generated.resources.macro_group_songs
+import org.churchpresenter.strings.generated.resources.macro_group_outputs
 import org.churchpresenter.strings.generated.resources.macro_group_pictures
 import org.churchpresenter.strings.generated.resources.macro_group_presentation
-import org.jetbrains.compose.resources.StringResource
-import org.churchpresenter.theme.MacroPalette
+import org.churchpresenter.strings.generated.resources.macro_group_qa
+import org.churchpresenter.strings.generated.resources.macro_group_schedule
+import org.churchpresenter.strings.generated.resources.macro_group_songs
+import org.churchpresenter.strings.generated.resources.macro_group_web_canvas
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.MacroPalette
+import org.churchpresenter.theme.elevationPalette
+import org.jetbrains.compose.resources.StringResource
 
 /**
  * The Macro Builder's action library: what a step can do, in the groups the design lays out, each

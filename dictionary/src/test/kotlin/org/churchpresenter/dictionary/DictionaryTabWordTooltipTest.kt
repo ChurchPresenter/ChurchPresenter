@@ -6,9 +6,9 @@ import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performMouseInput
+import org.churchpresenter.core.models.dictionary.StrongsEntry
 import org.churchpresenter.dictionary.data.InterlinearVerse
 import org.churchpresenter.dictionary.data.InterlinearWord
-import org.churchpresenter.core.models.dictionary.StrongsEntry
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -74,7 +74,8 @@ class DictionaryTabWordTooltipTest {
             hoverChip("αγαπη")
 
             assertEquals(
-                before + 1, countOf(agape.number),
+                before + 1,
+                countOf(agape.number),
                 "the tooltip adds a second place the entry's number is shown",
             )
             assertTrue(
@@ -117,7 +118,8 @@ class DictionaryTabWordTooltipTest {
             val expected = verbose.definition.take(200) + "…"
             assertTrue(countOf(expected) > 0, "the tooltip shows exactly 200 characters and an ellipsis")
             assertEquals(
-                fullBefore, countOf(verbose.definition),
+                fullBefore,
+                countOf(verbose.definition),
                 "and never the whole thing — the detail pane is where that belongs",
             )
         }
@@ -147,9 +149,9 @@ class DictionaryTabWordTooltipTest {
                     InterlinearVerse(
                         ref = "043003016",
                         words = listOf(InterlinearWord(text = "ξενον", strongsNumber = unknown)),
-                    )
-                )
-            )
+                    ),
+                ),
+            ),
         ) { _, _ ->
             open(agape)
             assertTrue(countOf("ξενον") > 0, "the untagged word is still part of the verse")

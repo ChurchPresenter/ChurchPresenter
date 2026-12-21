@@ -4,11 +4,11 @@ import org.apache.poi.sl.usermodel.PictureData
 import org.apache.poi.xslf.usermodel.XMLSlideShow
 import org.apache.poi.xslf.usermodel.XSLFRelation
 import org.apache.poi.xslf.usermodel.XSLFTextShape
-import org.openxmlformats.schemas.presentationml.x2006.main.CTPicture
 import org.churchpresenter.presentationengine.model.Deck
 import org.churchpresenter.presentationengine.model.DeckFormat
 import org.churchpresenter.presentationengine.model.Fidelity
 import org.churchpresenter.presentationengine.model.LayerSpec
+import org.openxmlformats.schemas.presentationml.x2006.main.CTPicture
 import java.awt.Color
 import java.awt.Rectangle
 import java.awt.image.BufferedImage
@@ -373,7 +373,11 @@ class PptxDeckPipelineTest {
 
     private fun pngBytes(): ByteArray {
         val image = BufferedImage(32, 18, BufferedImage.TYPE_INT_RGB)
-        image.createGraphics().apply { paint = Color.BLUE; fillRect(0, 0, 32, 18); dispose() }
+        image.createGraphics().apply {
+            paint = Color.BLUE
+            fillRect(0, 0, 32, 18)
+            dispose()
+        }
         val out = java.io.ByteArrayOutputStream()
         javax.imageio.ImageIO.write(image, "png", out)
         return out.toByteArray()

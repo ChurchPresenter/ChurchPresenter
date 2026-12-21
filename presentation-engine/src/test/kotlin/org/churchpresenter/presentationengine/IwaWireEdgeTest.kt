@@ -16,7 +16,10 @@ class IwaWireEdgeTest {
 
     @Test
     fun `present fields are listed and absent ones read as empty`() {
-        val bytes = ProtoWriter().apply { varintField(3, 1); floatField(4, 2f) }.toByteArray()
+        val bytes = ProtoWriter().apply {
+            varintField(3, 1)
+            floatField(4, 2f)
+        }.toByteArray()
         val message = assertNotNull(IwaMessage.parse(bytes))
         assertTrue(message.has(3))
         assertFalse(message.has(9))
@@ -38,8 +41,8 @@ class IwaWireEdgeTest {
                     varintField(1, 6)
                     fixed32Field(1, 7)
                     bytesField(1, bytes(9, 0x80))
-                }.toByteArray()
-            )
+                }.toByteArray(),
+            ),
         )
         assertEquals(listOf(5L, 6L, 9L), message.varints(1))
     }
@@ -72,10 +75,13 @@ class IwaWireEdgeTest {
         val info = ProtoWriter().apply {
             identifier?.let { varintField(1, it) }
             messages.forEachIndexed { i, (type, body) ->
-                bytesField(2, ProtoWriter().apply {
-                    type?.let { varintField(1, it.toLong()) }
-                    varintField(3, declaredLengths?.get(i) ?: body.size.toLong())
-                }.toByteArray())
+                bytesField(
+                    2,
+                    ProtoWriter().apply {
+                        type?.let { varintField(1, it.toLong()) }
+                        varintField(3, declaredLengths?.get(i) ?: body.size.toLong())
+                    }.toByteArray(),
+                )
             }
         }.toByteArray()
         return ProtoWriter().apply { writeVarint(info.size.toLong()) }.toByteArray() + info +

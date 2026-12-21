@@ -10,15 +10,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Text
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
@@ -32,26 +30,28 @@ import androidx.compose.ui.graphics.toComposeImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.test.doubleClick
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.performTouchInput
-import androidx.compose.ui.test.doubleClick
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.flow.map
-import org.churchpresenter.serverui.ConnectionQrDialogContent
-import org.churchpresenter.serverui.RemoteClientManager
-import org.churchpresenter.serverui.ServerSettingsTab
+import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import org.apache.poi.xslf.usermodel.XMLSlideShow
+import org.apache.poi.xslf.usermodel.XSLFSlide
+import org.apache.poi.xslf.usermodel.XSLFTextShape
 import org.churchpresenter.app.churchpresenter.RemoteControlFlows
 import org.churchpresenter.app.churchpresenter.screenshot.LIBRARY
 import org.churchpresenter.app.churchpresenter.screenshot.library
@@ -63,28 +63,28 @@ import org.churchpresenter.server.RemoteEvent
 import org.churchpresenter.server.RemoteEventType
 import org.churchpresenter.server.TunnelStatus
 import org.churchpresenter.server.broadcastSlideChange
+import org.churchpresenter.server.updateFileUploadEnabled
 import org.churchpresenter.server.updatePresentation
 import org.churchpresenter.server.updatePresentationLiveStatus
-import org.churchpresenter.server.updateFileUploadEnabled
 import org.churchpresenter.server.updatePresentationRemoteSettings
+import org.churchpresenter.serverui.ConnectionQrDialogContent
+import org.churchpresenter.serverui.RemoteClientManager
+import org.churchpresenter.serverui.ServerSettingsTab
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.slides.data.RecentPresentationFiles
+import java.awt.Dimension
+import java.awt.Rectangle
 import java.io.File
 import java.net.URI
 import java.net.http.HttpClient
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse
 import java.util.Base64
-import kotlin.math.abs
 import java.util.concurrent.TimeUnit
 import javax.imageio.ImageIO
-import org.apache.poi.xslf.usermodel.XMLSlideShow
-import org.apache.poi.xslf.usermodel.XSLFSlide
-import org.apache.poi.xslf.usermodel.XSLFTextShape
-import java.awt.Dimension
-import java.awt.Color as AwtColor
-import java.awt.Rectangle
+import kotlin.math.abs
 import kotlin.test.Test
+import java.awt.Color as AwtColor
 
 /**
  * Changing the slides from a tablet: the deck loaded and Remote Control switched on at the church
@@ -757,7 +757,7 @@ private fun XSLFSlide.line(
     val box = createTextBox()
     box.anchor = at
     box.clearText()
-    box.addNewTextParagraph().addNewTextRun().apply {
+    box.textParagraphs.first().addNewTextRun().apply {
         setText(text)
         fontSize = size
         setFontColor(color)

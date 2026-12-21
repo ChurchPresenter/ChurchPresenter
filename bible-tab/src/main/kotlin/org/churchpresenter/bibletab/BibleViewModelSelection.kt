@@ -58,7 +58,7 @@ internal fun BibleViewModel.primaryPassage(indices: List<Int>, bookId: Int, numb
         verseNumber = verseNumbers.first(),
         verseText = texts.joinToString(" "),
         verseRange = formatVerseRange(verseNumbers),
-        bookId = bookId
+        bookId = bookId,
     )
 }
 
@@ -87,8 +87,8 @@ private fun BibleViewModel.singleVerseSelection(bookId: Int): List<SelectedVerse
                 chapter = _selectedChapter.value,
                 verseNumber = verseNumber,
                 verseText = primaryVerseText,
-                bookId = bookId
-            )
+                bookId = bookId,
+            ),
         )
     }
 
@@ -151,7 +151,7 @@ internal fun BibleViewModel.buildNextVerseList(
     bookId: Int,
     chapter: Int,
     verseNumber: Int,
-    verseText: String
+    verseText: String,
 ): List<SelectedVerse> {
     val verseList = mutableListOf<SelectedVerse>()
     if (verseText.isNotEmpty()) {
@@ -163,8 +163,8 @@ internal fun BibleViewModel.buildNextVerseList(
                 bookName = _primaryBible.value?.getBookName(bookId) ?: "",
                 chapter = chapter,
                 verseNumber = verseNumber,
-                verseText = verseText
-            )
+                verseText = verseText,
+            ),
         )
     }
     // The look-ahead never carried a book id for the other translations; it still does not.

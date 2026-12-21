@@ -5,6 +5,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import org.churchpresenter.core.models.output.BrowserSourceFrame
+import org.churchpresenter.core.models.output.FrameRect
 import org.churchpresenter.settings.ScreenAssignment
 import java.nio.ByteBuffer
 import kotlin.test.Test
@@ -12,19 +14,22 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertSame
 import kotlin.test.assertTrue
-import org.churchpresenter.core.models.output.BrowserSourceFrame
-import org.churchpresenter.core.models.output.FrameRect
 
 class BrowserSourceHubTest {
 
     private fun hub() = BrowserSourceHub(
         CoroutineScope(SupervisorJob() + Dispatchers.Unconfined),
-        MutableStateFlow("")
+        MutableStateFlow(""),
     )
 
     private fun frame(
-        x: Int = 0, y: Int = 0, w: Int = 0, h: Int = 0,
-        fullW: Int = 0, fullH: Int = 0, png: ByteArray = ByteArray(0),
+        x: Int = 0,
+        y: Int = 0,
+        w: Int = 0,
+        h: Int = 0,
+        fullW: Int = 0,
+        fullH: Int = 0,
+        png: ByteArray = ByteArray(0),
     ) = BrowserSourceFrame(FrameRect(x, y, w, h), fullW, fullH, png)
 
     @Test
@@ -90,7 +95,7 @@ class BrowserSourceHubTest {
     fun `a frame is encoded as six ints of geometry followed by its png`() {
         val png = byteArrayOf(9, 8, 7)
         val bytes = hub().encodeBrowserSourceFrameMessage(
-            frame(x = 1, y = 2, w = 3, h = 4, fullW = 5, fullH = 6, png = png)
+            frame(x = 1, y = 2, w = 3, h = 4, fullW = 5, fullH = 6, png = png),
         )
         assertEquals(24 + png.size, bytes.size)
         val buf = ByteBuffer.wrap(bytes)
@@ -117,7 +122,7 @@ class BrowserSourceHubTest {
     @Test
     fun `a full-frame update encodes the whole surface as its rectangle`() {
         val bytes = hub().encodeBrowserSourceFrameMessage(
-            frame(w = 1920, h = 1080, fullW = 1920, fullH = 1080, png = ByteArray(10))
+            frame(w = 1920, h = 1080, fullW = 1920, fullH = 1080, png = ByteArray(10)),
         )
         val buf = ByteBuffer.wrap(bytes)
         assertEquals(0, buf.int)

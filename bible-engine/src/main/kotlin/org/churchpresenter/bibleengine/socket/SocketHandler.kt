@@ -1,14 +1,10 @@
 package org.churchpresenter.bibleengine.socket
 
-import org.churchpresenter.bibleengine.Config
-import org.churchpresenter.bibleengine.engine.DetectionEngine
 import io.ktor.server.routing.Route
 import io.ktor.server.websocket.webSocket
 import io.ktor.websocket.Frame
 import io.ktor.websocket.WebSocketSession
 import io.ktor.websocket.readText
-import kotlin.coroutines.CoroutineContext
-import kotlin.coroutines.EmptyCoroutineContext
 import kotlinx.coroutines.channels.ClosedSendChannelException
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -16,7 +12,11 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import org.churchpresenter.bibleengine.Config
+import org.churchpresenter.bibleengine.engine.DetectionEngine
 import java.io.IOException
+import kotlin.coroutines.CoroutineContext
+import kotlin.coroutines.EmptyCoroutineContext
 
 private val json = Json {
     ignoreUnknownKeys = true

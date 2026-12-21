@@ -2,11 +2,6 @@
 
 package org.churchpresenter.slides.tabs
 
-import org.churchpresenter.slides.viewmodel.PicturesViewModel
-import org.churchpresenter.sharedui.utils.ShortcutMap
-import org.churchpresenter.settings.AppSettings
-import kotlinx.coroutines.withTimeout
-import kotlinx.coroutines.runBlocking
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.onNodeWithText
@@ -14,11 +9,16 @@ import androidx.compose.ui.test.performClick
 import io.mockk.every
 import io.mockk.mockkObject
 import io.mockk.unmockkObject
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
+import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.sharedui.filechooser.FileChooser
 import org.churchpresenter.sharedui.testing.RecentFilesSwap
+import org.churchpresenter.sharedui.utils.ShortcutMap
 import org.churchpresenter.slides.data.RecentPresentationFiles
 import org.churchpresenter.slides.pdfDeck
 import org.churchpresenter.slides.tempDir
+import org.churchpresenter.slides.viewmodel.PicturesViewModel
 import java.io.File
 import javax.swing.filechooser.FileNameExtensionFilter
 import kotlin.io.path.Path
@@ -61,7 +61,10 @@ class SlidesFileChooserTest {
 
     private val folders = RecentFilesSwap(
         readPaths = { RecentPictureFolders.file to RecentPictureFolders.pinnedFile },
-        writePaths = { f, p -> RecentPictureFolders.file = f; RecentPictureFolders.pinnedFile = p },
+        writePaths = { f, p ->
+            RecentPictureFolders.file = f
+            RecentPictureFolders.pinnedFile = p
+        },
         entries = RecentPictureFolders.folders,
         pinned = RecentPictureFolders.pinned,
         prefix = "cp-slides-chooser-folders",
@@ -69,7 +72,10 @@ class SlidesFileChooserTest {
 
     private val decks = RecentFilesSwap(
         readPaths = { RecentPresentationFiles.file to RecentPresentationFiles.pinnedFile },
-        writePaths = { f, p -> RecentPresentationFiles.file = f; RecentPresentationFiles.pinnedFile = p },
+        writePaths = { f, p ->
+            RecentPresentationFiles.file = f
+            RecentPresentationFiles.pinnedFile = p
+        },
         entries = RecentPresentationFiles.files,
         pinned = RecentPresentationFiles.pinned,
         prefix = "cp-slides-chooser-decks",

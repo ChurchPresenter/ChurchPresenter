@@ -20,14 +20,14 @@ object SwingFileChooser : FileChooser() {
         filters: List<FileNameExtensionFilter>,
         title: String,
         selectDirectory: Boolean,
-        multiple: Boolean
+        multiple: Boolean,
     ): List<Path>? = chooseImpl(path, filters, title, selectDirectory, multiple)
 
     internal suspend fun fallbackSave(
         location: Path,
         suggestedName: String,
         filters: List<FileNameExtensionFilter>,
-        title: String
+        title: String,
     ): Path? = saveImpl(location, suggestedName, filters, title)
 
     /**
@@ -58,7 +58,7 @@ object SwingFileChooser : FileChooser() {
         suggestedName: String,
         filters: List<FileNameExtensionFilter>,
         title: String,
-        show: (JFileChooser) -> Int
+        show: (JFileChooser) -> Int,
     ): Path? {
         val chooser = JFileChooser(location.toFile())
         configureSave(chooser, location, suggestedName, filters, title)
@@ -74,7 +74,7 @@ object SwingFileChooser : FileChooser() {
     internal fun runOpen(
         request: DialogRequest,
         frame: JFrame,
-        showDialog: (JFileChooser, JFrame) -> Int
+        showDialog: (JFileChooser, JFrame) -> Int,
     ): List<Path>? = onEventDispatchThread {
         openWith(request) { chooser ->
             showOwned(frame) { showDialog(chooser, it) }
@@ -85,7 +85,7 @@ object SwingFileChooser : FileChooser() {
     internal fun runSave(
         request: DialogRequest,
         frame: JFrame,
-        showDialog: (JFileChooser, JFrame) -> Int
+        showDialog: (JFileChooser, JFrame) -> Int,
     ): Path? = onEventDispatchThread {
         saveWith(request.path, request.suggestedName.orEmpty(), request.filters, request.title) { chooser ->
             showOwned(frame) { showDialog(chooser, it) }
@@ -118,7 +118,7 @@ object SwingFileChooser : FileChooser() {
         filters: List<FileNameExtensionFilter>,
         title: String,
         selectDirectory: Boolean,
-        multiple: Boolean
+        multiple: Boolean,
     ): List<Path>? = dialogOrCancelled("SwingFileChooser.chooseImpl") {
         val request = DialogRequest(path, filters, title, selectDirectory = selectDirectory, multiple = multiple)
         runOpen(request, ownerFrame) { chooser, frame ->
@@ -131,7 +131,7 @@ object SwingFileChooser : FileChooser() {
         location: Path,
         suggestedName: String,
         filters: List<FileNameExtensionFilter>,
-        title: String
+        title: String,
     ): Path? = dialogOrCancelled("SwingFileChooser.saveImpl") {
         runSave(DialogRequest(location, filters, title, suggestedName = suggestedName), ownerFrame) { chooser, frame ->
             chooser.showSaveDialog(frame)
@@ -195,7 +195,7 @@ internal fun configureOpen(
     filters: List<FileNameExtensionFilter>,
     title: String,
     selectDirectory: Boolean,
-    multiple: Boolean
+    multiple: Boolean,
 ) {
     chooser.dialogTitle = title
     chooser.fileSelectionMode =
@@ -210,7 +210,7 @@ internal fun configureSave(
     location: Path,
     suggestedName: String,
     filters: List<FileNameExtensionFilter>,
-    title: String
+    title: String,
 ) {
     chooser.dialogTitle = title
     chooser.selectedFile = location.resolve(suggestedName).toFile()

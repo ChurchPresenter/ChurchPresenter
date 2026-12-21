@@ -1,8 +1,8 @@
 package org.churchpresenter.helper.intent.semantic
 
 import org.churchpresenter.helper.action.HelperAction
-import org.churchpresenter.helper.intent.ResolveContext
 import org.churchpresenter.helper.intent.Resolution
+import org.churchpresenter.helper.intent.ResolveContext
 import org.churchpresenter.helper.intent.RuleIntentResolver
 import org.churchpresenter.sharedui.guide.SettingsPage
 import org.churchpresenter.sharedui.models.Tabs

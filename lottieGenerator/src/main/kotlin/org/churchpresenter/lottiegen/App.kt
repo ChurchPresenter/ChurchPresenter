@@ -7,12 +7,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.lottiegen.band.BandFontPicker
-import org.churchpresenter.lottiegen.ui.LottieGenTheme
-import org.churchpresenter.lottiegen.ui.ProvideLottieGenPalette
-import org.churchpresenter.lottiegen.ui.paletteFrom
-import org.churchpresenter.lottiegen.ui.Tokens
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -25,14 +19,20 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.lottiegen.band.BandFontPicker
 import org.churchpresenter.lottiegen.ui.ControlPanel
+import org.churchpresenter.lottiegen.ui.LottieGenTheme
 import org.churchpresenter.lottiegen.ui.PreviewPanel
+import org.churchpresenter.lottiegen.ui.ProvideLottieGenPalette
+import org.churchpresenter.lottiegen.ui.Tokens
+import org.churchpresenter.lottiegen.ui.paletteFrom
 import org.churchpresenter.lottiegen.viewmodel.LottieGenViewModel
 import org.churchpresenter.lottiegen.viewmodel.StyleThumbnails
 import org.churchpresenter.lottiegen.viewmodel.ThumbnailDiagnostics
+import org.churchpresenter.theme.AppTheme
 import java.awt.Cursor
 import java.io.File
-import org.churchpresenter.theme.AppTheme
 
 /**
  * The generator.
@@ -92,7 +92,7 @@ fun App(
                                 val deltaDp = with(density) { dragAmount.x.toDp().value }
                                 controlPanelWidth = (controlPanelWidth + deltaDp).coerceIn(350f, 800f)
                             }
-                        }
+                        },
                 )
 
                 PreviewPanel(
@@ -101,7 +101,7 @@ fun App(
                     statusText = viewModel.statusText,
                     canvasW = viewModel.config.canvasW,
                     canvasH = viewModel.config.canvasH,
-                    durationSeconds = viewModel.config.animDuration + viewModel.config.holdDuration
+                    durationSeconds = viewModel.config.animDuration + viewModel.config.holdDuration,
                 )
             }
         }

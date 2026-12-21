@@ -1,5 +1,6 @@
 package org.churchpresenter.bibleengine.engine
 
+import kotlinx.serialization.Serializable
 import org.churchpresenter.bibleengine.Config
 import org.churchpresenter.bibleengine.bible.BibleIndex
 import org.churchpresenter.bibleengine.bible.EngineTranslation
@@ -8,7 +9,6 @@ import org.churchpresenter.bibleengine.detection.ReferenceWatcher
 import org.churchpresenter.bibleengine.detection.ReverseLookup
 import org.churchpresenter.bibleengine.version.VersionCorpus
 import org.churchpresenter.bibleengine.version.VersionDetector
-import kotlinx.serialization.Serializable
 
 @Serializable
 data class ScriptureReference(
@@ -53,12 +53,12 @@ data class ScriptureEvent(
     val detectedVersionConfidence: Double? = null,
     val detectedVersionShares: List<Int> = emptyList(),
     // ── Diagnostics (logged for training; not used by the UI) ──
-    val tier: Int? = null,             // explicit-ref tier (1/2); null for reverse/continuation
-    val bm25Score: Double? = null,     // reverse: top BM25 score
-    val bm25Ratio: Double? = null,     // reverse: top-1/top-2 score ratio (margin over runner-up)
-    val speechType: String? = null,    // STT speech_type at decision time (Speaking/Quiet/Music)
-    val stickyBook: Int? = null,       // sticky context book when this fired
-    val stickyChapter: Int? = null,    // sticky context chapter when this fired
+    val tier: Int? = null, // explicit-ref tier (1/2); null for reverse/continuation
+    val bm25Score: Double? = null, // reverse: top BM25 score
+    val bm25Ratio: Double? = null, // reverse: top-1/top-2 score ratio (margin over runner-up)
+    val speechType: String? = null, // STT speech_type at decision time (Speaking/Quiet/Music)
+    val stickyBook: Int? = null, // sticky context book when this fired
+    val stickyChapter: Int? = null, // sticky context chapter when this fired
 )
 
 private const val MAX_UTTERANCES = 128
@@ -86,13 +86,19 @@ class DetectionEngine(
     // Index every loaded translation by default; an explicit Config.defaultTranslations allow-list
     // can restrict it (e.g. to cap memory when many large translations are present).
     private val indexTranslations =
-        if (Config.defaultTranslations.isEmpty()) translations
-        else translations.filter { it.id in Config.defaultTranslations }.ifEmpty { translations }
+        if (Config.defaultTranslations.isEmpty()) {
+            translations
+        } else {
+            translations.filter { it.id in Config.defaultTranslations }.ifEmpty { translations }
+        }
     private val index = BibleIndex(indexTranslations)
     private val stabilizer = Stabilizer(clock)
     private val versionDetector =
-        if (versionScoringExecutor == null) VersionDetector(versionCorpus, clock, onVersionChanged)
-        else VersionDetector(versionCorpus, clock, onVersionChanged, versionScoringExecutor)
+        if (versionScoringExecutor == null) {
+            VersionDetector(versionCorpus, clock, onVersionChanged)
+        } else {
+            VersionDetector(versionCorpus, clock, onVersionChanged, versionScoringExecutor)
+        }
     private val events = DetectionEvents(translations)
     private val recorder = DetectionRecorder(clock, versionDetector)
 
@@ -169,13 +175,18 @@ class DetectionEngine(
         val prevWatchBook = state.watchBook
         val prevWatchChapter = state.watchChapter
         val refs = ReferenceWatcher.process(
-            state.transcript, state.translation, state, now, isMusic = isMusic(state.speechType),
+            state.transcript,
+            state.translation,
+            state,
+            now,
+            isMusic = isMusic(state.speechType),
         )
         // Trace every sticky change — even when nothing emits — so an unexpected jump (e.g. a stale
         // sticky with no corresponding logged detection) can be diagnosed after the fact.
         if (state.watchBook != prevWatchBook || state.watchChapter != prevWatchChapter) {
             DetectionLogger.logStickyChange(
-                state.transcript, state.translation,
+                state.transcript,
+                state.translation,
                 StickyChange(prevWatchBook, prevWatchChapter, state.watchBook, state.watchChapter),
             )
         }

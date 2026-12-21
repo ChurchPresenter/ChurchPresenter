@@ -9,11 +9,11 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import kotlinx.coroutines.CompletableDeferred
+import org.churchpresenter.sharedui.testing.showsContainingText
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.testing.showsContainingText
 
 /**
  * The two book/chapter filters — one over the entry *list*, gated on whatever books have tagged

@@ -137,7 +137,11 @@ class SetupSummaryTest {
 
     @Test
     fun `the summary reports both folders together`() = runBlocking {
-        val bibles = dir("s-bibles").also { it.bible("kjv"); it.bible("web"); it.bible("asv") }
+        val bibles = dir("s-bibles").also {
+            it.bible("kjv")
+            it.bible("web")
+            it.bible("asv")
+        }
         val songs = dir("s-songs")
         File(songs, "Hymnal").mkdirs().also { File(songs, "Hymnal/a.song").writeText("x") }
         File(songs, "Modern").mkdirs().also { File(songs, "Modern/b.song").writeText("x") }
@@ -156,7 +160,10 @@ class SetupSummaryTest {
     fun `songs filed deeper than the scan reaches are not counted`() {
         val root = dir("deep")
         var folder = root
-        repeat(6) { level -> folder = File(folder, "level$level").apply { mkdirs() }; folder.song("song$level") }
+        repeat(6) { level ->
+            folder = File(folder, "level$level").apply { mkdirs() }
+            folder.song("song$level")
+        }
 
         assertEquals(3, countSongs(root.absolutePath))
         assertEquals(1, countSongBooks(root.absolutePath))

@@ -5,11 +5,11 @@ package org.churchpresenter.qa
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import org.churchpresenter.sharedui.testing.renderedText
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.testing.renderedText
 
 /**
  * The Q&A history view — where questions go when a session ends.
@@ -100,7 +100,7 @@ class QATabHistoryTest {
         qaTab(seed = { askAll("From the first session") }) { qa, _, _ ->
             qa.toggleSession()
             waitForIdle()
-            qa.toggleSession()          // start a new session
+            qa.toggleSession() // start a new session
             qa.addQuestion("From the second session")
             waitForIdle()
 

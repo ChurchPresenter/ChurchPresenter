@@ -1,5 +1,14 @@
 package org.churchpresenter.bibleengine
 
+import io.ktor.server.application.install
+import io.ktor.server.engine.embeddedServer
+import io.ktor.server.netty.Netty
+import io.ktor.server.routing.routing
+import io.ktor.server.websocket.WebSockets
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.cancel
 import org.churchpresenter.bibleengine.bible.EngineTranslation
 import org.churchpresenter.bibleengine.bible.SpbLoader
 import org.churchpresenter.bibleengine.detection.BookResolver
@@ -10,20 +19,11 @@ import org.churchpresenter.bibleengine.socket.SttSocketClient
 import org.churchpresenter.bibleengine.socket.bibleEngineSocket
 import org.churchpresenter.bibleengine.version.VersionCorpus
 import org.churchpresenter.bibleengine.version.VersionCorpusLoader
-import io.ktor.server.application.install
-import io.ktor.server.engine.embeddedServer
-import io.ktor.server.netty.Netty
-import io.ktor.server.routing.routing
-import io.ktor.server.websocket.WebSockets
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.asCoroutineDispatcher
-import kotlinx.coroutines.cancel
+import org.churchpresenter.bibleengine.version.VersionScorer
 import java.io.File
 import java.net.URISyntaxException
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicReference
-import org.churchpresenter.bibleengine.version.VersionScorer
 
 /**
  * Handle to a running engine instance; call [stop] to shut it (and its STT client) down.
@@ -89,7 +89,10 @@ object EngineServer {
                         },
                     )
                 }
-                    .onSuccess { versionCorpus.set(it); System.err.println(versionCorpusReport(it.labels)) }
+                    .onSuccess {
+                        versionCorpus.set(it)
+                        System.err.println(versionCorpusReport(it.labels))
+                    }
                     .onFailure { System.err.println("bible-engine: version corpus failed to build — ${it.message}") }
             }, "ble-version-corpus").apply { isDaemon = true }.start()
         }
@@ -116,9 +119,11 @@ object EngineServer {
                 broadcaster.broadcastVersion(
                     if (verdict == null) {
                         """{"type":"version_detected","version":null,"versionId":null,"confidence":null}"""
-                    } else """{"type":"version_detected","version":"${jsonEscape(verdict.label)}",""" +
-                        """"versionId":"${jsonEscape(verdict.id)}","confidence":${verdict.confidence},""" +
-                        """"shares":[${verdict.shares.joinToString(",")}]}"""
+                    } else {
+                        """{"type":"version_detected","version":"${jsonEscape(verdict.label)}",""" +
+                            """"versionId":"${jsonEscape(verdict.id)}","confidence":${verdict.confidence},""" +
+                            """"shares":[${verdict.shares.joinToString(",")}]}"""
+                    },
                 )
             },
         )
@@ -168,10 +173,15 @@ object EngineServer {
             try {
                 if (sttUrl.isNotBlank()) {
                     SttSocketClient(
-                        sttUrl, detectionEngine, broadcaster, detectionScope,
-                        onSttStatus = { connected -> broadcaster.broadcastStatus(statusJson(connected)) }
+                        sttUrl,
+                        detectionEngine,
+                        broadcaster,
+                        detectionScope,
+                        onSttStatus = { connected -> broadcaster.broadcastStatus(statusJson(connected)) },
                     ).also { it.connect() }
-                } else null
+                } else {
+                    null
+                }
             } catch (e: URISyntaxException) {
                 // IO.socket's one failure: the url does not parse. Connecting itself is asynchronous.
                 runCatching { server.stop(STOP_GRACE_MS, STOP_TIMEOUT_MS) }

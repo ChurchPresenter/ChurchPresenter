@@ -1,6 +1,5 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -20,9 +19,10 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.sharedui.presenter.PresentedBlock
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
 import java.awt.Cursor
 import kotlin.math.roundToInt
-import org.churchpresenter.theme.AppTheme
 
 private const val UNPICKED_ALPHA = 0.55f
 
@@ -50,43 +50,48 @@ internal fun BlockOutlines(targets: BlockTargets, frames: List<AdjustFrame?>, sc
     // it can be moved, when it is the handle that moves it.
     val referencePicked = targets.reference?.picked == true
     val shift by rememberUpdatedState(targets.shift)
-    if (frames.size > 1 || referencePicked || targets.shift != null) frames.forEachIndexed { index, frame ->
-        if (frame == null) return@forEachIndexed
-        // With the reference picked, its verse's block is a click away from being picked again.
-        val picked = index == targets.selected && !referencePicked
-        // Where the drag began and what the block's move was then, noted on the first frame the
-        // picked block's move is to hand -- a block picked by the drag itself only gets one after.
-        var from by remember { mutableStateOf<Pair<Int, Int>?>(null) }
-        var base by remember { mutableStateOf(Offset.Zero) }
-        Box(
-            Modifier
-                .offset(frame.left, frame.top)
-                .size(frame.width, frame.height)
-                .then(
-                    if (picked) {
-                        Modifier.border(2.dp, semantic.adjustHandle, AppTheme.shapes.tag)
-                    } else {
-                        Modifier
-                            .dashedBorder(semantic.adjustHandle.copy(alpha = UNPICKED_ALPHA), DefaultAppShapes.tag)
-                            .clickable { targets.onSelect(index) }
-                    },
-                )
-                .pointerHoverIcon(PointerIcon(Cursor(Cursor.MOVE_CURSOR)))
-                .adjustDrag(
-                    scale,
-                    onStart = {
-                        if (!picked) targets.onSelect(index)
-                        from = null
-                    },
-                    onDrag = { total ->
-                        val move = shift ?: return@adjustDrag
-                        val start = from ?: move.value.also { from = it; base = total }
-                        val x = (start.first + total.x - base.x).roundToInt()
-                        move.onChange(x to (start.second + total.y - base.y).roundToInt())
-                    },
-                )
-                .testTag(adjustBlockTag(index)),
-        )
+    if (frames.size > 1 || referencePicked || targets.shift != null) {
+        frames.forEachIndexed { index, frame ->
+            if (frame == null) return@forEachIndexed
+            // With the reference picked, its verse's block is a click away from being picked again.
+            val picked = index == targets.selected && !referencePicked
+            // Where the drag began and what the block's move was then, noted on the first frame the
+            // picked block's move is to hand -- a block picked by the drag itself only gets one after.
+            var from by remember { mutableStateOf<Pair<Int, Int>?>(null) }
+            var base by remember { mutableStateOf(Offset.Zero) }
+            Box(
+                Modifier
+                    .offset(frame.left, frame.top)
+                    .size(frame.width, frame.height)
+                    .then(
+                        if (picked) {
+                            Modifier.border(2.dp, semantic.adjustHandle, AppTheme.shapes.tag)
+                        } else {
+                            Modifier
+                                .dashedBorder(semantic.adjustHandle.copy(alpha = UNPICKED_ALPHA), DefaultAppShapes.tag)
+                                .clickable { targets.onSelect(index) }
+                        },
+                    )
+                    .pointerHoverIcon(PointerIcon(Cursor(Cursor.MOVE_CURSOR)))
+                    .adjustDrag(
+                        scale,
+                        onStart = {
+                            if (!picked) targets.onSelect(index)
+                            from = null
+                        },
+                        onDrag = { total ->
+                            val move = shift ?: return@adjustDrag
+                            val start = from ?: move.value.also {
+                                from = it
+                                base = total
+                            }
+                            val x = (start.first + total.x - base.x).roundToInt()
+                            move.onChange(x to (start.second + total.y - base.y).roundToInt())
+                        },
+                    )
+                    .testTag(adjustBlockTag(index)),
+            )
+        }
     }
 }
 
@@ -120,8 +125,11 @@ private fun ReferenceHandle(reference: ReferenceTarget, frame: AdjustFrame, boun
             .offset(frame.left, frame.top)
             .size(frame.width, frame.height)
             .then(
-                if (reference.picked) Modifier.border(2.dp, accent, AppTheme.shapes.tag)
-                else Modifier.dashedBorder(accent, DefaultAppShapes.badge),
+                if (reference.picked) {
+                    Modifier.border(2.dp, accent, AppTheme.shapes.tag)
+                } else {
+                    Modifier.dashedBorder(accent, DefaultAppShapes.badge)
+                },
             )
             .pointerHoverIcon(PointerIcon(Cursor(Cursor.MOVE_CURSOR)))
             .clickable { reference.onPick() }

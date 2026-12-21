@@ -10,9 +10,9 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import org.churchpresenter.media.composables.SharedVideoOutputDisplay
+import org.churchpresenter.media.viewmodel.LocalMediaViewModel
 import org.churchpresenter.settings.MediaSettings
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.media.viewmodel.LocalMediaViewModel
 
 @Composable
 fun MediaPresenter(
@@ -50,7 +50,7 @@ fun MediaPresenter(
         modifier = modifier
             .fillMaxSize()
             .background(Color.Black)
-            .alpha(transitionAlpha)
+            .alpha(transitionAlpha),
     ) {
         if (viewModel.isLoaded && isVisible) {
             // No VLC instance here — the single master SoftwareVideoPlayer (hosted in

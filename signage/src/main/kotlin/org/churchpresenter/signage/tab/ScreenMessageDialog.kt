@@ -1,10 +1,15 @@
 package org.churchpresenter.signage.tab
 
-import org.churchpresenter.hosanna.composables.field.TextField
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -13,8 +18,6 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Campaign
-import org.churchpresenter.hosanna.composables.surface.AlertDialog
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -23,60 +26,56 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
-import org.churchpresenter.strings.generated.resources.signage_message_band_title
-import org.churchpresenter.strings.generated.resources.signage_message_block_touch
-import org.churchpresenter.strings.generated.resources.signage_message_block_touch_hint
-import org.churchpresenter.strings.generated.resources.signage_message_full_title
-import org.churchpresenter.strings.generated.resources.signage_message_preview
-import org.churchpresenter.strings.generated.resources.signage_message_subtitle
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.sharedui.composables.DropdownSettingsField
 import org.churchpresenter.sharedui.composables.LabeledCheckbox
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.signage_message_active
 import org.churchpresenter.strings.generated.resources.signage_message_active_until
 import org.churchpresenter.strings.generated.resources.signage_message_band
+import org.churchpresenter.strings.generated.resources.signage_message_band_title
+import org.churchpresenter.strings.generated.resources.signage_message_block_touch
+import org.churchpresenter.strings.generated.resources.signage_message_block_touch_hint
 import org.churchpresenter.strings.generated.resources.signage_message_clear
 import org.churchpresenter.strings.generated.resources.signage_message_edit
 import org.churchpresenter.strings.generated.resources.signage_message_for_hour
 import org.churchpresenter.strings.generated.resources.signage_message_for_hours
 import org.churchpresenter.strings.generated.resources.signage_message_for_minutes
 import org.churchpresenter.strings.generated.resources.signage_message_full
+import org.churchpresenter.strings.generated.resources.signage_message_full_title
 import org.churchpresenter.strings.generated.resources.signage_message_length
+import org.churchpresenter.strings.generated.resources.signage_message_preview
 import org.churchpresenter.strings.generated.resources.signage_message_screens
 import org.churchpresenter.strings.generated.resources.signage_message_show
+import org.churchpresenter.strings.generated.resources.signage_message_subtitle
 import org.churchpresenter.strings.generated.resources.signage_message_text
 import org.churchpresenter.strings.generated.resources.signage_message_title
 import org.churchpresenter.strings.generated.resources.signage_message_too_old
 import org.churchpresenter.strings.generated.resources.signage_message_until_cleared
 import org.churchpresenter.strings.generated.resources.signage_message_until_time
-import org.jetbrains.compose.resources.stringResource
-import java.time.Instant
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
+import org.jetbrains.compose.resources.stringResource
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 
 /** How long a message stays: until cleared, a number of minutes, or (editing one) until it was due to end. */
 private sealed interface MessageLength {
@@ -254,8 +253,7 @@ private fun MessagePreview(text: String, fullScreen: Boolean) {
                     Text(
                         text,
                         color = AppTheme.colors.shine,
-                        fontSize = AppTheme.typography.label.fontSize,
-                        fontWeight = FontWeight.Bold,
+                        style = AppTheme.typography.labelBold,
                         textAlign = TextAlign.Center,
                         maxLines = 4,
                         overflow = TextOverflow.Ellipsis,
@@ -266,13 +264,14 @@ private fun MessagePreview(text: String, fullScreen: Boolean) {
                 Text(
                     text,
                     color = AppTheme.colors.shine,
-                    fontSize = AppTheme.typography.micro.fontSize,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.microBold,
                     textAlign = TextAlign.Center,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.fillMaxWidth().background(TvArt.TV_BAND).padding(horizontal = spacing08,
-                        vertical = spacing04),
+                    modifier = Modifier.fillMaxWidth().background(TvArt.TV_BAND).padding(
+                        horizontal = spacing08,
+                        vertical = spacing04,
+                    ),
                 )
             }
         }
@@ -307,8 +306,7 @@ internal fun ActiveMessageCard(
         title = {
             Text(
                 message.text,
-                style = AppTheme.typography.body,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.bodyBold,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )

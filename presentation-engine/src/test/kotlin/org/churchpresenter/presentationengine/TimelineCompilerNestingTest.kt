@@ -37,7 +37,7 @@ class TimelineCompilerNestingTest {
                 TimelineCompiler.LayerIdWithBounds(
                     layerId = if (paragraph == null) "shape-$shapeId" else "shape-$shapeId-p$paragraph",
                     boundsPt = bounds,
-                )
+                ),
             )
         },
         warnings = warnings,
@@ -64,7 +64,11 @@ class TimelineCompilerNestingTest {
     private fun fade(shapeId: Long = 1L, durMs: Long? = 500) = node(
         TimeNodeKind.BEHAVIOR,
         behavior = TimingBehavior.AnimEffect(
-            BehaviorTarget(shapeId, paragraphIndex = null), durMs, 0, "in", "fade",
+            BehaviorTarget(shapeId, paragraphIndex = null),
+            durMs,
+            0,
+            "in",
+            "fade",
         ),
     )
 

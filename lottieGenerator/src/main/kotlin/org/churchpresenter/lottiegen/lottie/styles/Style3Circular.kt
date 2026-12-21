@@ -1,6 +1,5 @@
 package org.churchpresenter.lottiegen.lottie.styles
 
-import org.churchpresenter.lottiegen.lottie.TextRun
 import kotlinx.serialization.json.buildJsonArray
 import org.churchpresenter.lottiegen.lottie.Easing
 import org.churchpresenter.lottiegen.lottie.FULL_PERCENT_D
@@ -8,6 +7,7 @@ import org.churchpresenter.lottiegen.lottie.KeyframeInput
 import org.churchpresenter.lottiegen.lottie.LottieBuilder
 import org.churchpresenter.lottiegen.lottie.PERCENT_SCALE
 import org.churchpresenter.lottiegen.lottie.TextMeasurer
+import org.churchpresenter.lottiegen.lottie.TextRun
 import org.churchpresenter.lottiegen.lottie.buildKeyframes
 import org.churchpresenter.lottiegen.lottie.emToPx
 import org.churchpresenter.lottiegen.lottie.hexToLottie
@@ -84,13 +84,25 @@ private class CircleGeometry(builder: LottieBuilder, val cfg: LottieGenConfig) {
     val infoSizePx = emToPx(cfg.infoSize.toDouble(), baseSize)
     val detailSizePx = emToPx(cfg.detailSize.toDouble(), baseSize)
     val nameM = TextMeasurer.measure(
-        cfg.nameText, cfg.fontFamily, nameSizePx.toFloat(), cfg.nameWeight, cfg.nameTransform,
+        cfg.nameText,
+        cfg.fontFamily,
+        nameSizePx.toFloat(),
+        cfg.nameWeight,
+        cfg.nameTransform,
     )
     val infoM = TextMeasurer.measure(
-        cfg.infoText, cfg.fontFamily, infoSizePx.toFloat(), cfg.infoWeight, cfg.infoTransform,
+        cfg.infoText,
+        cfg.fontFamily,
+        infoSizePx.toFloat(),
+        cfg.infoWeight,
+        cfg.infoTransform,
     )
     val detailM = TextMeasurer.measure(
-        cfg.detailText, cfg.fontFamily, detailSizePx.toFloat(), cfg.detailWeight, cfg.detailTransform,
+        cfg.detailText,
+        cfg.fontFamily,
+        detailSizePx.toFloat(),
+        cfg.detailWeight,
+        cfg.detailTransform,
     )
 
     val circleSize = emToPx(CIRCLE_SIZE_EM, baseSize)
@@ -157,8 +169,11 @@ private class CircleGeometry(builder: LottieBuilder, val cfg: LottieGenConfig) {
     /** The square leans one way on the left and the other on the right before righting itself. */
     val spinFrom = if (isRight) -SPIN_DEGREES else SPIN_DEGREES
     val logoScale =
-        if (hasLogo) (emToPx(LOGO_MAX_EM, baseSize) / max(cfg.logoW, cfg.logoH).toDouble()) * PERCENT_SCALE
-        else 0.0
+        if (hasLogo) {
+            (emToPx(LOGO_MAX_EM, baseSize) / max(cfg.logoW, cfg.logoH).toDouble()) * PERCENT_SCALE
+        } else {
+            0.0
+        }
 
     fun keyframes(vararg points: KeyframeInput) =
         buildKeyframes(points.toList(), inF, holdF, outF, Easing.DEFAULT)
@@ -254,7 +269,8 @@ private fun LottieBuilder.addLogo(g: CircleGeometry) {
         KeyframeInput(END_PCT, jsonArrayOf(g.logoScale, g.logoScale, FULL_PERCENT_D)),
     )
     addImageLayer(
-        "Logo", "logo_0",
+        "Logo",
+        "logo_0",
         LottieBuilder.defaultTransform(
             rotation = LottieBuilder.animatedProp(g.spinKeyframes()),
             position = LottieBuilder.staticPropArray(g.circleX, g.baseY, 0.0),

@@ -17,16 +17,16 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.canvas_decklink_device
 import org.churchpresenter.canvas.CameraDevice
 import org.churchpresenter.canvas.CameraDeviceCatalog
 import org.churchpresenter.canvas.selectableCameras
 import org.churchpresenter.core.models.camera.CameraDeviceRef
 import org.churchpresenter.core.models.songs.SongBackground
 import org.churchpresenter.core.models.songs.SongBackgroundType
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.canvas_decklink_device
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * One tile per camera this machine has.
@@ -75,8 +75,11 @@ internal fun rememberCameras(
 
 /** Whether this device is the one [camera] names — by card index, or by the path it was listed at. */
 private fun CameraDevice.selects(camera: CameraDeviceRef): Boolean =
-    if (isDeckLink) camera.isDeckLink && camera.deckLinkIndex == deckLinkIndex
-    else !camera.isDeckLink && camera.devicePath == path
+    if (isDeckLink) {
+        camera.isDeckLink && camera.deckLinkIndex == deckLinkIndex
+    } else {
+        !camera.isDeckLink && camera.devicePath == path
+    }
 
 /**
  * [background] pointed at [device].

@@ -312,8 +312,8 @@ class QAManagerTest {
     fun `clearAll empties the live queue while clearHistory empties the archive`() {
         val qa = openSession()
         qa.submitQuestion("Live")
-        qa.toggleSession()  // archive it
-        qa.toggleSession()  // reopen
+        qa.toggleSession() // archive it
+        qa.toggleSession() // reopen
         qa.submitQuestion("Also live")
 
         qa.clearAll()

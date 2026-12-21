@@ -245,7 +245,10 @@ class CefEngineTest {
         val client = mockk<CefClient>(relaxed = true)
         var made = 0
         engine.applyInstallOutcome(JcefInstall.Outcome.Installed(root))
-        engine.clientSource = { made++; client }
+        engine.clientSource = {
+            made++
+            client
+        }
         val work = mutableListOf<() -> Unit>()
 
         engine.startEarly { work += it }

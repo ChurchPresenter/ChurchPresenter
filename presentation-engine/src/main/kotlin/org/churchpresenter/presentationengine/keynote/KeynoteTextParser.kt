@@ -1,7 +1,7 @@
 package org.churchpresenter.presentationengine.keynote
 
-import org.churchpresenter.presentationengine.keynote.KnFields as F
 import java.awt.Color
+import org.churchpresenter.presentationengine.keynote.KnFields as F
 
 /** A text storage's paragraphs, each with the character and paragraph style in force at its start. */
 internal object KeynoteTextParser {
@@ -52,8 +52,8 @@ internal object KeynoteTextParser {
                     bold = charProps?.bold ?: paraProps?.bold ?: false,
                     italic = charProps?.italic ?: paraProps?.italic ?: false,
                     color = charProps?.color ?: paraProps?.color ?: Color.BLACK,
-                    alignment = alignment
-                )
+                    alignment = alignment,
+                ),
             )
             start += line.length + 1
         }

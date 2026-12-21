@@ -3,7 +3,6 @@ package org.churchpresenter.converter.library
 import org.churchpresenter.converter.song.MarkdownToSongConverter
 import org.churchpresenter.converter.song.ParsedSong
 import org.churchpresenter.converter.song.SongSection
-
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
@@ -55,7 +54,7 @@ class DuplicateFinderTest {
     fun `similarity ignores case, punctuation and spacing`() {
         assertTrue(
             DuplicateFinder.similarity("Amazing Grace!", "amazing   grace") > 0.99,
-            "only letters and digits carry meaning for a match"
+            "only letters and digits carry meaning for a match",
         )
     }
 
@@ -68,10 +67,10 @@ class DuplicateFinderTest {
     fun `a Latin lookalike inside Cyrillic text still compares equal`() {
         // "Слава" with a Latin "a" in place of the Cyrillic one — indistinguishable on screen.
         val cyrillic = "Слава Богу"
-        val withLatinA = "Сл${'а'}в${'a'} Богу"   // second 'a' is Latin U+0061
+        val withLatinA = "Сл${'а'}в${'a'} Богу" // second 'a' is Latin U+0061
         assertTrue(
             DuplicateFinder.similarity(cyrillic, withLatinA) > 0.95,
-            "homoglyphs are folded before comparison, got ${DuplicateFinder.similarity(cyrillic, withLatinA)}"
+            "homoglyphs are folded before comparison, got ${DuplicateFinder.similarity(cyrillic, withLatinA)}",
         )
     }
 
@@ -99,7 +98,7 @@ class DuplicateFinderTest {
                 ParsedSong(
                     title = "Amazing Grace",
                     sections = listOf(SongSection("Verse 1", listOf("Amazing grace how sweet"))),
-                )
+                ),
             ),
             Charsets.UTF_8,
         )
@@ -114,9 +113,10 @@ class DuplicateFinderTest {
         file.writeText(
             MarkdownToSongConverter.buildSongContent(
                 ParsedSong(
-                    title = "Amazing Grace", author = "Newton",
+                    title = "Amazing Grace",
+                    author = "Newton",
                     sections = listOf(SongSection("Verse 1", listOf("Amazing grace how sweet"))),
-                )
+                ),
             ),
             Charsets.UTF_8,
         )
@@ -211,7 +211,7 @@ class DuplicateFinderTest {
 
     @Test
     fun `a Cyrillic lyric containing Latin lookalikes is flagged`() {
-        val file = song(temp, "mixed", "Слава", "Славa Богу")   // Latin 'a' in the lyric
+        val file = song(temp, "mixed", "Слава", "Славa Богу") // Latin 'a' in the lyric
         assertTrue(DuplicateFinder.hasHomoglyphs(file))
     }
 

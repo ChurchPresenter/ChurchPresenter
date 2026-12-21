@@ -85,7 +85,7 @@ fun STTManager.translateInProgress(text: String) {
 fun STTManager.highlight(vararg words: Pair<String, String>, enabled: Boolean = true) {
     val entries = words.map { (word, color) -> """{"word":"$word","color":"$color"}""" }
     transcript.handleWordHighlightingUpdate(
-        JSONObject("""{"enabled":$enabled,"words":[${entries.joinToString(",")}]}""")
+        JSONObject("""{"enabled":$enabled,"words":[${entries.joinToString(",")}]}"""),
     )
 }
 

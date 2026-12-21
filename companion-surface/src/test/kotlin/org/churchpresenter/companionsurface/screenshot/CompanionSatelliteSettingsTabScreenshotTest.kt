@@ -15,13 +15,16 @@ import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.v2.runComposeUiTest
+import org.churchpresenter.companionsatellite.CompanionConnectionStatus
 import org.churchpresenter.companionsurface.CompanionSatelliteSettingsTab
 import org.churchpresenter.companionsurface.CompanionSatelliteViewModel
-import org.churchpresenter.companionsatellite.CompanionConnectionStatus
 import org.churchpresenter.core.models.companion.CompanionSurfacePlacement
 import org.churchpresenter.core.models.companion.CompanionSurfaceSlot
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.CompanionSatelliteSettings
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureTo
 import org.churchpresenter.theme.ChurchPresenterTheme
 import org.churchpresenter.theme.ThemeMode
 import java.io.File
@@ -29,9 +32,6 @@ import java.net.ServerSocket
 import java.net.Socket
 import kotlin.test.AfterTest
 import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.sharedui.screenshot.bothThemes
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
 
 /**
  * The Companion Satellite tab of the settings dialog, in both themes.
@@ -164,7 +164,10 @@ class CompanionSatelliteSettingsTabScreenshotTest {
         registration: Registration,
         expected: CompanionConnectionStatus,
     ) = bothThemes(SECTION, name) { mode, file ->
-        val fake = FakeCompanion(registration).also { fakes += it; it.start() }
+        val fake = FakeCompanion(registration).also {
+            fakes += it
+            it.start()
+        }
         val model = viewModel()
         model.connectAll(connectionFor(host = LOOPBACK, port = fake.port))
         awaitStatus(model, expected)
@@ -268,7 +271,10 @@ class CompanionSatelliteSettingsTabScreenshotTest {
                 runCatching {
                     server.accept().use { socket -> serve(socket) }
                 }
-            }.apply { isDaemon = true; start() }
+            }.apply {
+                isDaemon = true
+                start()
+            }
         }
 
         private fun serve(socket: Socket) {
@@ -282,8 +288,11 @@ class CompanionSatelliteSettingsTabScreenshotTest {
             writer.flush()
             reader.readLine() // the client's ADD-DEVICE
             writer.write(
-                if (registration == Registration.ACCEPT) "ADD-DEVICE OK DEVICEID=$DEVICE_ID\n"
-                else "ADD-DEVICE DEVICEID=$DEVICE_ID MESSAGE=\"Surface not found in Companion\"\n"
+                if (registration == Registration.ACCEPT) {
+                    "ADD-DEVICE OK DEVICEID=$DEVICE_ID\n"
+                } else {
+                    "ADD-DEVICE DEVICEID=$DEVICE_ID MESSAGE=\"Surface not found in Companion\"\n"
+                },
             )
             writer.flush()
             reader.readLines() // hold the connection until the client hangs up

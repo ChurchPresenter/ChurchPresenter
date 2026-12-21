@@ -162,7 +162,7 @@ object GpuInfo {
                     adapterName = readCString(d.DeviceString),
                     deviceId = readCString(d.DeviceID),
                     active = (d.StateFlags and DISPLAY_DEVICE_ACTIVE) != 0,
-                )
+                ),
             )
         }
         return out
@@ -173,7 +173,7 @@ object GpuInfo {
         return try {
             enumerateWith { i, d -> Display.INSTANCE.EnumDisplayDevicesW(null, i, d, 0) }
         } catch (_: Throwable) {
-            emptyList()   // a missing user32 export must never stop the app starting
+            emptyList() // a missing user32 export must never stop the app starting
         }
     }
 

@@ -53,7 +53,7 @@ class SectionNamingAcrossFormatsTest {
                 "Verse 1\nfirst\n", "Chorus\nsecond\n", "Refrain\nthird\n", "Bridge\nfourth\n",
                 "Pre-Chorus\nfifth\n", "PreChorus\nsixth\n", "Ending\nseventh\n", "Outro\neighth\n",
                 "Intro\nninth\n",
-            )
+            ),
         )
         assertEquals(
             listOf("Verse 1", "Chorus", "Chorus", "Bridge", "Pre-Chorus", "Pre-Chorus", "Ending", "Ending", "Intro"),
@@ -65,9 +65,14 @@ class SectionNamingAcrossFormatsTest {
     fun `every Russian section name SongBeamer writes is recognised`() {
         val labels = labelsOf(
             sng(
-                "Куплет 1\nпервый\n", "Припев\nвторой\n", "Хор\nтретий\n", "Мост\nчетвёртый\n",
-                "Окончание\nпятый\n", "Конец\nшестой\n", "Вступление\nседьмой\n",
-            )
+                "Куплет 1\nпервый\n",
+                "Припев\nвторой\n",
+                "Хор\nтретий\n",
+                "Мост\nчетвёртый\n",
+                "Окончание\nпятый\n",
+                "Конец\nшестой\n",
+                "Вступление\nседьмой\n",
+            ),
         )
         assertEquals(
             listOf("Verse 1", "Chorus", "Chorus", "Bridge", "Ending", "Ending", "Intro"),
@@ -120,7 +125,7 @@ class SectionNamingAcrossFormatsTest {
     fun `a Windows-1251 file is read in its own encoding`() {
         val file = File(temp, "cp1251.sng").apply {
             writeBytes(
-                "#Title=Слава\n---\nКуплет 1\nСлава Богу\n".toByteArray(Charset.forName("windows-1251"))
+                "#Title=Слава\n---\nКуплет 1\nСлава Богу\n".toByteArray(Charset.forName("windows-1251")),
             )
         }
         val song = SngToSongConverter.parse(file)
@@ -133,7 +138,7 @@ class SectionNamingAcrossFormatsTest {
         val file = File(temp, "bom.sng").apply {
             writeBytes(
                 byteArrayOf(0xEF.toByte(), 0xBB.toByte(), 0xBF.toByte()) +
-                    "#Title=Marked\n---\nVerse 1\nthe line\n".toByteArray(Charsets.UTF_8)
+                    "#Title=Marked\n---\nVerse 1\nthe line\n".toByteArray(Charsets.UTF_8),
             )
         }
         assertEquals("Marked", SngToSongConverter.parse(file).title)
@@ -173,7 +178,7 @@ class SectionNamingAcrossFormatsTest {
 
             Tag
             eighth line
-            """.trimIndent()
+            """.trimIndent(),
         )
         assertEquals(
             listOf("Verse 1", "Chorus", "Bridge", "Pre-Chorus", "Ending", "Intro", "Coda", "Tag"),
@@ -198,7 +203,7 @@ class SectionNamingAcrossFormatsTest {
 
             Окончание
             четвёртая строка
-            """.trimIndent()
+            """.trimIndent(),
         )
         assertEquals(listOf("Verse 1", "Chorus", "Bridge", "Ending"), labels)
     }
@@ -214,7 +219,7 @@ class SectionNamingAcrossFormatsTest {
 
             ### Verse 2
             the second verse
-            """.trimIndent()
+            """.trimIndent(),
         )
         assertEquals(listOf("Chorus", "Verse 2"), labels)
     }

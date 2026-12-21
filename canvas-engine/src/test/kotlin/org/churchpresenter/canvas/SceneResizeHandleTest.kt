@@ -53,9 +53,14 @@ class SceneResizeHandleTest {
         assertEquals(8, handles.size)
         assertEquals(
             listOf(
-                0f to 0f, 0.5f to 0f, 1f to 0f,
-                0f to 0.5f, 1f to 0.5f,
-                0f to 1f, 0.5f to 1f, 1f to 1f,
+                0f to 0f,
+                0.5f to 0f,
+                1f to 0f,
+                0f to 0.5f,
+                1f to 0.5f,
+                0f to 1f,
+                0.5f to 1f,
+                1f to 1f,
             ),
             handles.map { it.anchorX to it.anchorY },
             "the drawing order is NW, N, NE, W, E, SW, S, SE",

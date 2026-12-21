@@ -331,7 +331,7 @@ before moving any composition into it.
 ### Release builds report their stalls
 
 A stall "seen in the field" needs a watchdog in the field, so `UiWatchdog` now runs in every build,
-started in `main.kt` once `CrashReporter` is set up. `UiStallReporter` decides what each stall is:
+started in `Main.kt` once `CrashReporter` is set up. `UiStallReporter` decides what each stall is:
 
 - **The budget follows the outputs**: 100 ms (six frames at 60 Hz) while any output shows content,
   500 ms otherwise in a release build, 250 ms in a debug build. A ping keeps the budget it was posted

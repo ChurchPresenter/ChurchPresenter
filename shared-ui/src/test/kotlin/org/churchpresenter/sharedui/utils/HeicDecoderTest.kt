@@ -32,8 +32,11 @@ class HeicDecoderTest {
     @Test
     fun `sips wins on macOS and nothing else runs`() {
         val out = HeicDecoder.toJpegBytes(
-            File("photo.heic"), onMac = true,
-            sips = { stubBytes(1) }, imageIo = neverCalled, ffmpeg = neverCalled
+            File("photo.heic"),
+            onMac = true,
+            sips = { stubBytes(1) },
+            imageIo = neverCalled,
+            ffmpeg = neverCalled,
         )
 
         assertContentEquals(stubBytes(1), out)
@@ -42,8 +45,11 @@ class HeicDecoderTest {
     @Test
     fun `sips is never asked off macOS`() {
         val out = HeicDecoder.toJpegBytes(
-            File("photo.heic"), onMac = false,
-            sips = neverCalled, imageIo = { stubBytes(2) }, ffmpeg = neverCalled
+            File("photo.heic"),
+            onMac = false,
+            sips = neverCalled,
+            imageIo = { stubBytes(2) },
+            ffmpeg = neverCalled,
         )
 
         assertContentEquals(stubBytes(2), out)
@@ -54,8 +60,11 @@ class HeicDecoderTest {
         // The case every Windows and Linux user was in: nothing on the classpath claims HEIF, so
         // ImageIO returns null — and before this there was nothing after it.
         val out = HeicDecoder.toJpegBytes(
-            File("photo.heic"), onMac = false,
-            sips = neverCalled, imageIo = cannotDecode, ffmpeg = { stubBytes(3) }
+            File("photo.heic"),
+            onMac = false,
+            sips = neverCalled,
+            imageIo = cannotDecode,
+            ffmpeg = { stubBytes(3) },
         )
 
         assertContentEquals(stubBytes(3), out)
@@ -64,8 +73,11 @@ class HeicDecoderTest {
     @Test
     fun `a Mac whose sips failed still falls through to the rest`() {
         val out = HeicDecoder.toJpegBytes(
-            File("photo.heic"), onMac = true,
-            sips = cannotDecode, imageIo = cannotDecode, ffmpeg = { stubBytes(4) }
+            File("photo.heic"),
+            onMac = true,
+            sips = cannotDecode,
+            imageIo = cannotDecode,
+            ffmpeg = { stubBytes(4) },
         )
 
         assertContentEquals(stubBytes(4), out)
@@ -74,8 +86,11 @@ class HeicDecoderTest {
     @Test
     fun `null when every converter available here failed`() {
         val out = HeicDecoder.toJpegBytes(
-            File("photo.heic"), onMac = true,
-            sips = cannotDecode, imageIo = cannotDecode, ffmpeg = cannotDecode
+            File("photo.heic"),
+            onMac = true,
+            sips = cannotDecode,
+            imageIo = cannotDecode,
+            ffmpeg = cannotDecode,
         )
 
         assertNull(out)

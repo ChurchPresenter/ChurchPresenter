@@ -2,6 +2,9 @@
 
 package org.churchpresenter.app.churchpresenter.dialogs
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotSelected
@@ -20,24 +23,21 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runComposeUiTest
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.width
-import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.waitUntilAtLeastOneExists
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.test.waitUntilAtLeastOneExists
 import org.churchpresenter.app.churchpresenter.TestSingletons
 import org.churchpresenter.app.churchpresenter.composables.TAB_STRIP_ARROW_BACK_TAG
 import org.churchpresenter.app.churchpresenter.composables.TAB_STRIP_ARROW_FORWARD_TAG
+import org.churchpresenter.obs.OBSWebSocketManager
+import org.churchpresenter.server.CompanionServer
 import org.churchpresenter.serverui.RemoteClientManager
-import org.churchpresenter.settings.SettingsManager
 import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.SettingsManager
 import org.churchpresenter.settings.TabLabelMargin
 import org.churchpresenter.settings.TabLabelStyle
-import org.churchpresenter.server.CompanionServer
-import org.churchpresenter.theme.ThemeMode
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.obs.OBSWebSocketManager
+import org.churchpresenter.theme.ThemeMode
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
@@ -89,20 +89,20 @@ class OptionsContentTest {
         val result = Result()
         runComposeUiTest {
             setContent {
-              Box(modifier = if (width == Dp.Unspecified) Modifier else Modifier.width(width)) {
-                OptionsDialogContent(
-                    theme = ThemeMode.LIGHT,
-                    settingsManager = SettingsManager(),
-                    companionServer = CompanionServer(shutdownGraceMs = 0),
-                    remoteClientManager = RemoteClientManager(),
-                    onDismiss = { result.dismissed++ },
-                    onSave = { result.saved = it },
-                    obsManager = obsManager,
-                    initialTab = initialTab,
-                    initialSettings = initialSettings,
-                    detectScreens = { emptyList() },
-                )
-              }
+                Box(modifier = if (width == Dp.Unspecified) Modifier else Modifier.width(width)) {
+                    OptionsDialogContent(
+                        theme = ThemeMode.LIGHT,
+                        settingsManager = SettingsManager(),
+                        companionServer = CompanionServer(shutdownGraceMs = 0),
+                        remoteClientManager = RemoteClientManager(),
+                        onDismiss = { result.dismissed++ },
+                        onSave = { result.saved = it },
+                        obsManager = obsManager,
+                        initialTab = initialTab,
+                        initialSettings = initialSettings,
+                        detectScreens = { emptyList() },
+                    )
+                }
             }
             block(result)
         }
@@ -120,8 +120,14 @@ class OptionsContentTest {
     @Test
     fun `every settings tab is shown without an OBS connection`() = dialog {
         listOf(
-            "System", "Bible", "Profiles", "Background", "Projection",
-            "Server", "ATEM", "Companion Satellite",
+            "System",
+            "Bible",
+            "Profiles",
+            "Background",
+            "Projection",
+            "Server",
+            "ATEM",
+            "Companion Satellite",
         ).forEach { tab(it).assertExists() }
         onNodeWithText("OBS").assertDoesNotExist()
     }
@@ -236,7 +242,11 @@ class OptionsContentTest {
     @Test
     fun `every tab renders its own settings content when selected`() = dialog {
         listOf(
-            "System", "Background", "Projection", "Server", "ATEM",
+            "System",
+            "Background",
+            "Projection",
+            "Server",
+            "ATEM",
         ).forEach { label ->
             onNode(hasText(label) and hasClickAction()).performClick()
             onNode(hasText(label) and hasClickAction()).assertIsSelected()
@@ -281,15 +291,15 @@ class OptionsContentTest {
     @Test
     fun `changing the background type dropdown on the Background tab feeds back into saved settings`() =
         dialog(initialTab = 3) { result ->
-        // The tab opens on the Default surface, whose type segments sit in the editor beside the
-        // rail. "Image" names exactly one of them; the rail rows carry their own type as a meta
-        // line, so the segment is the only *clickable* node reading it on its own.
-        onNode(hasTextExactly("Image") and hasClickAction()).performScrollTo().performClick()
-        waitForIdle()
-        onNodeWithText("Apply").performClick()
+            // The tab opens on the Default surface, whose type segments sit in the editor beside the
+            // rail. "Image" names exactly one of them; the rail rows carry their own type as a meta
+            // line, so the segment is the only *clickable* node reading it on its own.
+            onNode(hasTextExactly("Image") and hasClickAction()).performScrollTo().performClick()
+            waitForIdle()
+            onNodeWithText("Apply").performClick()
 
-        assertEquals(Constants.BACKGROUND_IMAGE, result.saved?.backgroundSettings?.defaultBackgroundType)
-    }
+            assertEquals(Constants.BACKGROUND_IMAGE, result.saved?.backgroundSettings?.defaultBackgroundType)
+        }
 
     // The Lower Third tab's window-left field was exercised here, as this suite's proof that a tab
     // with only number fields feeds Apply. The insets went first -- a Lottie file is self-contained
@@ -299,12 +309,12 @@ class OptionsContentTest {
     @Test
     fun `toggling API Key Protection on the Server tab feeds back into saved settings`() =
         dialog(initialTab = 6) { result ->
-        // Ordinal 0 is Enable Server, which starts a real server on a real port — never touch it.
-        onAllNodes(isToggleable())[1].performScrollTo().performClick()
-        onNodeWithText("Apply").performClick()
+            // Ordinal 0 is Enable Server, which starts a real server on a real port — never touch it.
+            onAllNodes(isToggleable())[1].performScrollTo().performClick()
+            onNodeWithText("Apply").performClick()
 
-        assertEquals(true, result.saved?.serverSettings?.apiKeyEnabled)
-    }
+            assertEquals(true, result.saved?.serverSettings?.apiKeyEnabled)
+        }
 
     @Test
     fun `editing the host field on the ATEM tab feeds back into saved settings`() = dialog(initialTab = 7) { result ->
@@ -317,11 +327,11 @@ class OptionsContentTest {
     @Test
     fun `adding a Companion Satellite connection without OBS feeds back into saved settings`() =
         dialog(initialTab = 8) { result ->
-        onNodeWithText("+ Add Connection").performScrollTo().performClick()
-        onNodeWithText("Apply").performClick()
+            onNodeWithText("+ Add Connection").performScrollTo().performClick()
+            onNodeWithText("Apply").performClick()
 
-        assertEquals(2, result.saved?.companionSatelliteConnections?.size)
-    }
+            assertEquals(2, result.saved?.companionSatelliteConnections?.size)
+        }
 
     @Test
     fun `the OBS and Companion Satellite tabs feed control changes back into saved settings`() = dialog(
@@ -342,20 +352,20 @@ class OptionsContentTest {
     @Test
     fun `the tab strip's overflow arrows appear with the overflow and scroll it`() =
         dialog(width = OVERFLOWING_STRIP_WIDTH) {
-        // The tabs do not fit this width, which is the whole reason the arrows exist: there is
-        // somewhere to go forward to, and nowhere to go back to until we have.
-        onNodeWithTag(TAB_STRIP_ARROW_BACK_TAG).assertDoesNotExist()
-        onNodeWithTag(TAB_STRIP_ARROW_FORWARD_TAG).assertExists()
+            // The tabs do not fit this width, which is the whole reason the arrows exist: there is
+            // somewhere to go forward to, and nowhere to go back to until we have.
+            onNodeWithTag(TAB_STRIP_ARROW_BACK_TAG).assertDoesNotExist()
+            onNodeWithTag(TAB_STRIP_ARROW_FORWARD_TAG).assertExists()
 
-        onNodeWithTag(TAB_STRIP_ARROW_FORWARD_TAG).performClick()
-        // The strip moved: there is now a way back, which there was not a moment ago.
-        waitUntilAtLeastOneExists(hasTestTag(TAB_STRIP_ARROW_BACK_TAG))
+            onNodeWithTag(TAB_STRIP_ARROW_FORWARD_TAG).performClick()
+            // The strip moved: there is now a way back, which there was not a moment ago.
+            waitUntilAtLeastOneExists(hasTestTag(TAB_STRIP_ARROW_BACK_TAG))
 
-        // And back again returns the first tab to view.
-        onNodeWithTag(TAB_STRIP_ARROW_BACK_TAG).performClick()
-        waitUntilAtLeastOneExists(hasText("System") and hasClickAction())
-        onNodeWithText("System").assertIsDisplayed()
-    }
+            // And back again returns the first tab to view.
+            onNodeWithTag(TAB_STRIP_ARROW_BACK_TAG).performClick()
+            waitUntilAtLeastOneExists(hasText("System") and hasClickAction())
+            onNodeWithText("System").assertIsDisplayed()
+        }
 
     @Test
     fun `an OBS connection adds an OBS tab ahead of Companion Satellite`() = dialog(

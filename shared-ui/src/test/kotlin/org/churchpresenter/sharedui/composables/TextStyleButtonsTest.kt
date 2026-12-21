@@ -26,8 +26,14 @@ class TextStyleButtonsTest {
         setContent {
             MaterialTheme {
                 TextStyleButtons(
-                    bold = false, italic = false, underline = false, shadow = false,
-                    onBoldChange = {}, onItalicChange = {}, onUnderlineChange = {}, onShadowChange = {},
+                    bold = false,
+                    italic = false,
+                    underline = false,
+                    shadow = false,
+                    onBoldChange = {},
+                    onItalicChange = {},
+                    onUnderlineChange = {},
+                    onShadowChange = {},
                 )
             }
         }
@@ -43,8 +49,14 @@ class TextStyleButtonsTest {
         setContent {
             MaterialTheme {
                 TextStyleButtons(
-                    bold = bold, italic = false, underline = false, shadow = false,
-                    onBoldChange = { bold = it }, onItalicChange = {}, onUnderlineChange = {}, onShadowChange = {},
+                    bold = bold,
+                    italic = false,
+                    underline = false,
+                    shadow = false,
+                    onBoldChange = { bold = it },
+                    onItalicChange = {},
+                    onUnderlineChange = {},
+                    onShadowChange = {},
                 )
             }
         }
@@ -58,8 +70,14 @@ class TextStyleButtonsTest {
         setContent {
             MaterialTheme {
                 TextStyleButtons(
-                    bold = false, italic = italic, underline = false, shadow = false,
-                    onBoldChange = {}, onItalicChange = { italic = it }, onUnderlineChange = {}, onShadowChange = {},
+                    bold = false,
+                    italic = italic,
+                    underline = false,
+                    shadow = false,
+                    onBoldChange = {},
+                    onItalicChange = { italic = it },
+                    onUnderlineChange = {},
+                    onShadowChange = {},
                 )
             }
         }
@@ -74,9 +92,14 @@ class TextStyleButtonsTest {
         setContent {
             MaterialTheme {
                 TextStyleButtons(
-                    bold = false, italic = false, underline = underline, shadow = shadow,
-                    onBoldChange = {}, onItalicChange = {},
-                    onUnderlineChange = { underline = it }, onShadowChange = { shadow = it },
+                    bold = false,
+                    italic = false,
+                    underline = underline,
+                    shadow = shadow,
+                    onBoldChange = {},
+                    onItalicChange = {},
+                    onUnderlineChange = { underline = it },
+                    onShadowChange = { shadow = it },
                 )
             }
         }
@@ -91,8 +114,14 @@ class TextStyleButtonsTest {
         setContent {
             MaterialTheme {
                 TextStyleButtons(
-                    bold = false, italic = false, underline = false, shadow = false,
-                    onBoldChange = {}, onItalicChange = {}, onUnderlineChange = {}, onShadowChange = {},
+                    bold = false,
+                    italic = false,
+                    underline = false,
+                    shadow = false,
+                    onBoldChange = {},
+                    onItalicChange = {},
+                    onUnderlineChange = {},
+                    onShadowChange = {},
                 )
             }
         }

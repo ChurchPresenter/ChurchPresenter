@@ -1,8 +1,8 @@
 package org.churchpresenter.bibleengine.replay
 
 import org.churchpresenter.bibleengine.AppConfig
-import java.io.File
 import org.churchpresenter.bibleengine.engine.ScriptureEvent
+import java.io.File
 
 /**
  * Scores a replayed session against operator ground truth — run via `./gradlew replayEval`:
@@ -38,7 +38,11 @@ object ReplayEval {
      * number Psalms differently), so they are matched the old way.
      */
     data class GroundTruth(
-        val tsMs: Long, val book: Int, val chapter: Int, val verse: Int, val canonical: Boolean = false,
+        val tsMs: Long,
+        val book: Int,
+        val chapter: Int,
+        val verse: Int,
+        val canonical: Boolean = false,
     )
 
     /** `BxxxCyyyVzzz` → book/chapter/verse, the numbering every module agrees on. */

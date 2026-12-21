@@ -1,10 +1,5 @@
 package org.churchpresenter.lottiegen.editor.ui
 
-import org.churchpresenter.hosanna.composables.interaction.toggleRowClick
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.model.MenuEntry
-import org.churchpresenter.hosanna.composables.field.Dropdown
-import org.churchpresenter.hosanna.composables.selection.CheckboxControl
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.layout.Arrangement
@@ -19,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -27,6 +21,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.interaction.toggleRowClick
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.selection.CheckboxControl
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.lottiegen.ui.components.LottieNumberField
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
@@ -50,7 +50,7 @@ fun NumberField(
     label: String,
     value: Double,
     onCommit: (Double) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     LottieNumberField(
         label = label,
@@ -70,7 +70,7 @@ fun <T> OptionDropdown(
     selected: T,
     display: (T) -> String,
     onSelect: (T) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Dropdown(
         entries = options.mapIndexed { index, option -> MenuEntry.Item(index.toString(), display(option)) },
@@ -89,7 +89,7 @@ fun <T> OptionDropdown(
 @Composable
 fun ScrollableDialogColumn(
     maxHeight: Dp = 400.dp,
-    content: @Composable ColumnScope.() -> Unit
+    content: @Composable ColumnScope.() -> Unit,
 ) {
     Box(modifier = Modifier.heightIn(max = maxHeight)) {
         val scrollState = rememberScrollState()
@@ -97,13 +97,13 @@ fun ScrollableDialogColumn(
             verticalArrangement = Arrangement.spacedBy(spacing02),
             modifier = Modifier
                 .verticalScroll(scrollState)
-                .padding(end = spacing12)
+                .padding(end = spacing12),
         ) {
             content()
         }
         VerticalScrollbar(
             adapter = rememberScrollbarAdapter(scrollState),
-            modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight()
+            modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
         )
     }
 }
@@ -113,14 +113,14 @@ fun CheckboxRow(
     label: String,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Row(
         modifier = modifier
             .fillMaxWidth()
             .toggleRowClick { onCheckedChange(!checked) }
             .padding(vertical = spacing02),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         CheckboxControl(checked = checked, onCheckedChange = onCheckedChange)
         Text(label, style = AppTheme.typography.body)

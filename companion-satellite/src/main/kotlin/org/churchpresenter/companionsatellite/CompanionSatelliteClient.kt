@@ -27,7 +27,7 @@ data class CompanionButtonUpdate(
     val textColor: String? = null,
     val pressed: Boolean = false,
     /** Parsed from `LOCATION="page/row/column"` (API >= 1.10.0) — null if Companion omits it. */
-    val page: Int? = null
+    val page: Int? = null,
 )
 
 /**
@@ -48,7 +48,7 @@ class CompanionSatelliteClient(
     private val onStatusChanged: (CompanionConnectionStatus, String?) -> Unit,
     private val onButtonUpdated: (CompanionButtonUpdate) -> Unit,
     private val onButtonsReset: (count: Int) -> Unit,
-    private val onBrightnessChanged: (percent: Int) -> Unit = {}
+    private val onBrightnessChanged: (percent: Int) -> Unit = {},
 ) {
     companion object {
         /** Companion's TCP layer times out an idle socket after 5s — ping comfortably under that. */
@@ -95,7 +95,7 @@ class CompanionSatelliteClient(
         host: String,
         port: Int,
         surface: SurfaceSpec,
-        reconnectDelayMs: Long = 2000L
+        reconnectDelayMs: Long = 2000L,
     ) {
         disconnect()
         // A port no socket can use is a setting to fix, not a connection to retry.
@@ -162,7 +162,7 @@ class CompanionSatelliteClient(
         host: String,
         port: Int,
         surface: SurfaceSpec,
-        reconnectDelayMs: Long
+        reconnectDelayMs: Long,
     ) {
         while (scope.isActive && generation == this.generation) {
             setStatus(CompanionConnectionStatus.CONNECTING, null)

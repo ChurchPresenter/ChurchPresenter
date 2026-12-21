@@ -28,9 +28,14 @@ class SourcePropertiesCameraSelectionTest {
         videoFormat: String = "",
         videoConnection: Int = 0,
     ) = SceneSource.CameraSource(
-        id = "cam", name = "Cam", devicePath = devicePath, deviceName = deviceName,
-        videoFormat = videoFormat, videoConnection = videoConnection,
-        isDeckLink = isDeckLink, deckLinkIndex = deckLinkIndex,
+        id = "cam",
+        name = "Cam",
+        devicePath = devicePath,
+        deviceName = deviceName,
+        videoFormat = videoFormat,
+        videoConnection = videoConnection,
+        isDeckLink = isDeckLink,
+        deckLinkIndex = deckLinkIndex,
     )
 
     private val webcam = CameraDevice("FaceTime HD Camera", "avfoundation://0", "FaceTime HD Camera")
@@ -137,7 +142,9 @@ class SourcePropertiesCameraSelectionTest {
     @Test
     fun `switching device clears the previous device's format and connection`() {
         val configured = camera(
-            devicePath = "avfoundation://0", videoFormat = "1920x1080@60", videoConnection = 4,
+            devicePath = "avfoundation://0",
+            videoFormat = "1920x1080@60",
+            videoConnection = 4,
         )
 
         val updated = cameraSourceOn(configured, virtual)
@@ -149,7 +156,9 @@ class SourcePropertiesCameraSelectionTest {
     @Test
     fun `switching device leaves everything that is not about the device alone`() {
         val configured = camera(devicePath = "avfoundation://0").copy(
-            name = "Stage Left", visible = false, locked = true,
+            name = "Stage Left",
+            visible = false,
+            locked = true,
         )
 
         val updated = cameraSourceOn(configured, virtual)
@@ -173,7 +182,8 @@ class SourcePropertiesCameraSelectionTest {
     @Test
     fun `a connection this card does not offer falls back to its first`() {
         assertEquals(
-            "SDI", selectedConnectionName(listOf(sdi, hdmi), videoConnection = 99),
+            "SDI",
+            selectedConnectionName(listOf(sdi, hdmi), videoConnection = 99),
             "a connection saved against other hardware must not be named as if it were live",
         )
     }
@@ -213,7 +223,8 @@ class SourcePropertiesCameraSelectionTest {
     @Test
     fun `a mode is looked up while the card is still reporting nothing`() {
         assertEquals(
-            "Auto", selectedModeName(emptyList(), videoFormat = "Hp59", autoLabel = "Auto"),
+            "Auto",
+            selectedModeName(emptyList(), videoFormat = "Hp59", autoLabel = "Auto"),
             "modes load asynchronously — until they arrive the dropdown reads Auto, not blank",
         )
     }

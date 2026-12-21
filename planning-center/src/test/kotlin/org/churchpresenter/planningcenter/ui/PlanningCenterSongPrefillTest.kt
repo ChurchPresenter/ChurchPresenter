@@ -70,8 +70,14 @@ class PlanningCenterSongPrefillTest {
         songId: String? = null,
         arrangementId: String? = null,
     ) = PlanningCenterClient.PlanItem(
-        id = id, title = "A Song", description = description, htmlDetails = htmlDetails,
-        itemType = "song", sequence = 0, songId = songId, arrangementId = arrangementId,
+        id = id,
+        title = "A Song",
+        description = description,
+        htmlDetails = htmlDetails,
+        itemType = "song",
+        sequence = 0,
+        songId = songId,
+        arrangementId = arrangementId,
     )
 
     @Test
@@ -161,12 +167,14 @@ class PlanningCenterSongPrefillTest {
     @Test
     fun `a song with no number is filed under its title`() {
         val created = assertNotNull(
-            createLocalSong(SongItem(
-                number = "",
-                title = "No Number",
-                songbook = "Hymnal",
-                lyrics = listOf("l"),
-            )),
+            createLocalSong(
+                SongItem(
+                    number = "",
+                    title = "No Number",
+                    songbook = "Hymnal",
+                    lyrics = listOf("l"),
+                ),
+            ),
         )
         assertTrue(created.sourceFile.endsWith("No Number.song"))
     }

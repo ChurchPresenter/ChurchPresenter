@@ -90,8 +90,10 @@ class PlanningCenterDownloadTest {
             val deadline = System.currentTimeMillis() + 5000
             while (System.currentTimeMillis() < deadline) {
                 val code = runCatching {
-                    (java.net.URI("http://127.0.0.1:$port/attachment.pdf").toURL().openConnection()
-                        as java.net.HttpURLConnection).run {
+                    (
+                        java.net.URI("http://127.0.0.1:$port/attachment.pdf").toURL().openConnection()
+                            as java.net.HttpURLConnection
+                        ).run {
                         connectTimeout = 200
                         readTimeout = 200
                         requestMethod = "GET"
@@ -200,11 +202,11 @@ class PlanningCenterDownloadTest {
         assertTrue(reported.contains("planning-center"), "nothing was reported at all: '$reported'")
         assertTrue(
             reported.contains(deadUrl),
-            "the URL that failed has to be in it, or it names no target: '$reported'"
+            "the URL that failed has to be in it, or it names no target: '$reported'",
         )
         assertTrue(
             reported.substringAfter("failed — ").trim().isNotEmpty(),
-            "and the exception, or it says no more than the outcome already did: '$reported'"
+            "and the exception, or it says no more than the outcome already did: '$reported'",
         )
     }
 

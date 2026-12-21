@@ -1,41 +1,41 @@
 package org.churchpresenter.app.churchpresenter
 
-import java.io.File
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.Composable
-import org.churchpresenter.media.utils.mediaDurationSeconds
-import org.churchpresenter.strings.generated.resources.Res
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.churchpresenter.bibletab.BibleBookAbbreviations
-import org.churchpresenter.statistics.asDurationRow
 import org.churchpresenter.app.churchpresenter.dialogs.CalendarWindow
-import org.churchpresenter.strings.generated.resources.calendar_locate_folder_title
-import org.churchpresenter.strings.generated.resources.calendar_choose_logo_title
-import org.churchpresenter.strings.generated.resources.calendar_export_title
-import org.churchpresenter.strings.generated.resources.calendar_locate_file_title
-import org.churchpresenter.canvas.ScenePresenter
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.serverui.CalendarEnrollQrDialog
-import org.churchpresenter.server.asInvite
-import org.churchpresenter.sharedui.filechooser.FileChooser
-import org.churchpresenter.server.calendarBibleBooks
+import org.churchpresenter.app.churchpresenter.utils.slideThumbnails
+import org.churchpresenter.bibletab.BibleBookAbbreviations
+import org.churchpresenter.bibletab.BibleBookNames
 import org.churchpresenter.calendar.CalendarCloudSync
 import org.churchpresenter.calendar.CalendarHost
 import org.churchpresenter.calendar.ui.PreviewSources
-import org.churchpresenter.presenter.LoopingVideoBackground
-import org.churchpresenter.app.churchpresenter.utils.slideThumbnails
-import org.churchpresenter.settings.calendarFolder
+import org.churchpresenter.canvas.ScenePresenter
+import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.diagnostics.CrashReporter
+import org.churchpresenter.media.utils.mediaDurationSeconds
+import org.churchpresenter.presenter.LoopingVideoBackground
+import org.churchpresenter.server.asInvite
+import org.churchpresenter.server.calendarBibleBooks
+import org.churchpresenter.serverui.CalendarEnrollQrDialog
+import org.churchpresenter.settings.calendarFolder
+import org.churchpresenter.sharedui.filechooser.FileChooser
 import org.churchpresenter.sharedui.utils.UsageEvents
+import org.churchpresenter.statistics.asDurationRow
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.calendar_choose_logo_title
+import org.churchpresenter.strings.generated.resources.calendar_export_title
+import org.churchpresenter.strings.generated.resources.calendar_locate_file_title
+import org.churchpresenter.strings.generated.resources.calendar_locate_folder_title
 import org.churchpresenter.telemetry.calendarUsageEvent
-import org.churchpresenter.bibletab.BibleBookNames
-import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.getString
-import javax.swing.filechooser.FileNameExtensionFilter
+import org.jetbrains.compose.resources.stringResource
+import java.io.File
 import java.nio.file.Files
+import javax.swing.filechooser.FileNameExtensionFilter
 
 /** The Calendar Manager window, with everything it reaches back into the app for. */
 @Composable
@@ -131,7 +131,7 @@ internal fun MainWindowScope.CalendarManagerWindow() {
                     }
                 },
                 newServiceFromSchedule = calendarNewServiceFromSchedule,
-                onClose = { showCalendarWindow = false }
+                onClose = { showCalendarWindow = false },
             )
         }
     }
@@ -172,7 +172,8 @@ private suspend fun locateMissingFolder(missing: File): File? =
         path = missing.parentFile?.toPath()?.takeIf { Files.isDirectory(it) },
         filters = emptyList(),
         title = getString(
-            Res.string.calendar_locate_folder_title, missing.name,
+            Res.string.calendar_locate_folder_title,
+            missing.name,
         ),
         selectDirectory = true,
     )?.toFile()
@@ -182,9 +183,9 @@ private suspend fun chooseCalendarExportFile(suggested: String, folder: File?): 
         location = folder?.toPath(),
         suggestedName = suggested,
         filters = listOf(
-            FileNameExtensionFilter("PDF Document (*.pdf)", "pdf")
+            FileNameExtensionFilter("PDF Document (*.pdf)", "pdf"),
         ),
-        title = getString(Res.string.calendar_export_title)
+        title = getString(Res.string.calendar_export_title),
     )?.toFile()
 
 private suspend fun chooseCalendarLogoFile(): File? =
@@ -192,8 +193,11 @@ private suspend fun chooseCalendarLogoFile(): File? =
         path = null,
         filters = listOf(
             FileNameExtensionFilter(
-                "Images (*.png, *.jpg)", "png", "jpg", "jpeg",
-            )
+                "Images (*.png, *.jpg)",
+                "png",
+                "jpg",
+                "jpeg",
+            ),
         ),
         title = getString(Res.string.calendar_choose_logo_title),
         selectDirectory = false,

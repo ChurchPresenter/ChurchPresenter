@@ -22,12 +22,12 @@ import org.churchpresenter.calendar.CalendarHost
 import org.churchpresenter.calendar.PresetStore
 import org.churchpresenter.calendar.model.CalendarDocument
 import org.churchpresenter.calendar.model.ItemPreset
-import org.churchpresenter.calendar.model.PresetDocument
-import org.churchpresenter.core.models.songs.SongItem
-import org.churchpresenter.core.models.songs.SongLibrary
 import org.churchpresenter.calendar.model.PlannedService
+import org.churchpresenter.calendar.model.PresetDocument
 import org.churchpresenter.core.models.schedule.RowTiming
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.core.models.songs.SongLibrary
 import org.churchpresenter.theme.AppThemeWrapper
 import org.churchpresenter.theme.ThemeMode
 import java.io.File
@@ -53,7 +53,7 @@ internal fun withCalendar(
     try {
         if (document != CalendarDocument()) {
             File(folder, "calendar.json").writeText(
-                documentJson.encodeToString(CalendarDocument.serializer(), document)
+                documentJson.encodeToString(CalendarDocument.serializer(), document),
             )
         }
         runComposeUiTest {
@@ -66,7 +66,7 @@ internal fun withCalendar(
                         songFolder = songFolder,
                         host = host,
                         watchStoreFolder = false,
-                    io = Dispatchers.Unconfined,
+                        io = Dispatchers.Unconfined,
                         today = TODAY,
                         newServiceFromSchedule = newServiceFromSchedule,
                         onClose = {},
@@ -91,7 +91,7 @@ internal fun withCalendarEditor(
     val folder = Files.createTempDirectory("calendar-editor").toFile()
     try {
         File(folder, "calendar.json").writeText(
-            documentJson.encodeToString(CalendarDocument.serializer(), document)
+            documentJson.encodeToString(CalendarDocument.serializer(), document),
         )
         runComposeUiTest {
             setContent {
@@ -102,7 +102,7 @@ internal fun withCalendarEditor(
                         host = CalendarHost(),
                         songEditor = songEditor,
                         watchStoreFolder = false,
-                    io = Dispatchers.Unconfined,
+                        io = Dispatchers.Unconfined,
                         today = TODAY,
                         onClose = {},
                     )
@@ -169,11 +169,18 @@ internal val documentJson = Json { encodeDefaults = true }
 internal val TODAY: LocalDate = LocalDate.of(2026, 9, 20)
 
 internal fun song(id: String, title: String = "Song $id") = ScheduleItem.SongItem(
-    id = id, songNumber = 1, title = title, songbook = "Hymns", songId = "Hymns::1",
+    id = id,
+    songNumber = 1,
+    title = title,
+    songbook = "Hymns",
+    songId = "Hymns::1",
 )
 
 internal fun heading(id: String, text: String = "Worship") = ScheduleItem.LabelItem(
-    id = id, text = text, textColor = "#FFFFFF", backgroundColor = "#5B9DF5",
+    id = id,
+    text = text,
+    textColor = "#FFFFFF",
+    backgroundColor = "#5B9DF5",
 )
 
 internal fun service(

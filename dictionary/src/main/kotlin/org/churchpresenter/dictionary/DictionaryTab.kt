@@ -14,15 +14,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.core.models.dictionary.StrongsEntry
+import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.sharedui.composables.DragHandle
 import org.churchpresenter.sharedui.composables.SearchFieldFocus
-import org.churchpresenter.sharedui.composables.goLiveKeyTarget
 import org.churchpresenter.sharedui.composables.bibleListCard
+import org.churchpresenter.sharedui.composables.goLiveKeyTarget
 
 /** The divider between the entry list and the detail pane, dragged to resize the list. */
 internal const val DICTIONARY_LIST_DIVIDER_TAG = "dictionary-list-divider"
@@ -67,7 +67,7 @@ fun DictionaryTab(
         modifier = modifier.goLiveKeyTarget(
             enabled = entry != null && onGoLive != null && entry.number != liveEntryNumber,
             focusOnOpen = !searchFirst,
-        ) { entry?.let { onGoLive?.invoke(it) } }
+        ) { entry?.let { onGoLive?.invoke(it) } },
     ) {
         DictionaryListPane(
             modifier = Modifier.width(with(density) { listWidthPx.toDp() }).fillMaxHeight()
@@ -89,7 +89,7 @@ fun DictionaryTab(
             listWidthPx = (listWidthPx + delta)
                 .coerceIn(
                     with(density) { 180.dp.toPx() },
-                    with(density) { 600.dp.toPx() }
+                    with(density) { 600.dp.toPx() },
                 )
         }
         DictionaryDetailPane(
@@ -120,7 +120,10 @@ fun DictionaryTab(
             onVerseClick = onVerseClick,
             getEntry = { number -> entryIndex[number] },
             onAddToSchedule = onAddToSchedule?.let { cb ->
-                { e -> cb(e.number, e.word, e.transliteration, e.definition) }
+                {
+                        e ->
+                    cb(e.number, e.word, e.transliteration, e.definition)
+                }
             },
             onGoLive = onGoLive,
             onPickEntry = viewModel::selectByNumber,

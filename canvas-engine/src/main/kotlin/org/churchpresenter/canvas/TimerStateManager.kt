@@ -29,7 +29,7 @@ object TimerStateManager {
         val remainingSeconds: Int,
         val isRunning: Boolean,
         /** Which way [TimerState.remainingSeconds] moves while running: up for a stopwatch. */
-        val countUp: Boolean = false
+        val countUp: Boolean = false,
     )
 
     // Compose-observable map: sourceId -> TimerState
@@ -67,7 +67,7 @@ object TimerStateManager {
             val next = current.remainingSeconds - 1
             _states[sourceId] = current.copy(
                 remainingSeconds = next,
-                isRunning = next > 0
+                isRunning = next > 0,
             )
         }
     }

@@ -1,6 +1,7 @@
 package org.churchpresenter.liveoutput
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -11,7 +12,6 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.v2.runComposeUiTest
-import androidx.compose.foundation.layout.size
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.bible.SelectedVerse
 import org.churchpresenter.core.models.songs.LyricSection
@@ -68,28 +68,28 @@ class PersistentBackgroundTest {
         seed: PresenterManager.() -> Unit,
         body: ComposeUiTest.(PresenterManager) -> Unit,
     ) = runComposeUiTest {
-            val manager = PresenterManager(showPresenterWindowInitially = false).apply {
-                setPresentingMode(mode)
-                seed()
-            }
-            setContent {
-                Box(Modifier.size(160.dp, 90.dp).testTag(OUTPUT)) {
-                    OffscreenOutputContent(
-                        OffscreenOutputContext(
-                            presenterManager = manager,
-                            appSettingsState = mutableStateOf(settings()),
-                            screenAssignmentState = mutableStateOf(ScreenAssignment(activeProfileId = "p")),
-                            effectiveModeState = mutableStateOf(mode),
-                            outputIndex = 0,
-                            kind = OffscreenOutputKind.NDI,
-                        ),
-                        transparentBlanking = false,
-                    )
-                }
-            }
-            waitForIdle()
-            body(manager)
+        val manager = PresenterManager(showPresenterWindowInitially = false).apply {
+            setPresentingMode(mode)
+            seed()
         }
+        setContent {
+            Box(Modifier.size(160.dp, 90.dp).testTag(OUTPUT)) {
+                OffscreenOutputContent(
+                    OffscreenOutputContext(
+                        presenterManager = manager,
+                        appSettingsState = mutableStateOf(settings()),
+                        screenAssignmentState = mutableStateOf(ScreenAssignment(activeProfileId = "p")),
+                        effectiveModeState = mutableStateOf(mode),
+                        outputIndex = 0,
+                        kind = OffscreenOutputKind.NDI,
+                    ),
+                    transparentBlanking = false,
+                )
+            }
+        }
+        waitForIdle()
+        body(manager)
+    }
 
     private fun ComposeUiTest.corner(): Color {
         waitForIdle()

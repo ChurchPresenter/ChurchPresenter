@@ -2,13 +2,13 @@
 
 package org.churchpresenter.profiles
 
-import org.churchpresenter.presenter.numberOffset
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import org.churchpresenter.presenter.numberOffset
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.SongNumberOffset
 import org.churchpresenter.settings.SongSettings

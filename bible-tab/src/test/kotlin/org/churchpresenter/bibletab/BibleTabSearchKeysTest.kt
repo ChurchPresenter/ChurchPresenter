@@ -2,9 +2,7 @@
 
 package org.churchpresenter.bibletab
 
-import org.churchpresenter.core.models.schedule.ScheduleItem
 import androidx.compose.runtime.mutableStateOf
-import org.churchpresenter.settings.AppSettings
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.assertIsFocused
@@ -16,6 +14,8 @@ import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.test.withKeyDown
 import org.churchpresenter.core.models.bible.SelectedVerse
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.sharedui.models.Presenting
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -48,7 +48,11 @@ class BibleTabSearchKeysTest {
         getSelectedVerses().firstOrNull()?.let { Triple(it.bookName, it.chapter, it.verseNumber) }
 
     private fun verse(book: String, chapter: Int, number: Int, text: String) = SelectedVerse(
-        bibleName = "Test Bible", bookName = book, chapter = chapter, verseNumber = number, verseText = text,
+        bibleName = "Test Bible",
+        bookName = book,
+        chapter = chapter,
+        verseNumber = number,
+        verseText = text,
     )
 
     /** Genesis 1:1 on screen, as if it had gone live. */
@@ -73,9 +77,9 @@ class BibleTabSearchKeysTest {
     @Test
     fun `a tab whose verse is live opens on the verse, not the search box`() =
         bibleTab(isPresenting = true, focusSearchOnOpen = true) { _, _ ->
-        waitForIdle()
-        bibleSearchBox().assertIsNotFocused()
-    }
+            waitForIdle()
+            bibleSearchBox().assertIsNotFocused()
+        }
 
     // ── Stepping from the search box ─────────────────────────────────────────────────────────────
 
@@ -573,7 +577,11 @@ class BibleTabSearchKeysTest {
     @Test
     fun `a tab opened from the schedule keeps the keyboard on the verse`() {
         val row = ScheduleItem.BibleVerseItem(
-            id = "v", bookName = "John", chapter = 3, verseNumber = 16, verseText = "For God so loved the world.",
+            id = "v",
+            bookName = "John",
+            chapter = 3,
+            verseNumber = 16,
+            verseText = "For God so loved the world.",
         )
         bibleTab(focusSearchOnOpen = true, selectedVerseItem = row) { _, _ ->
             waitForIdle()
@@ -584,10 +592,18 @@ class BibleTabSearchKeysTest {
     @Test
     fun `a new schedule verse, or the same one handed over again, is acted on each time`() {
         val john = ScheduleItem.BibleVerseItem(
-            id = "j", bookName = "John", chapter = 3, verseNumber = 16, verseText = "x",
+            id = "j",
+            bookName = "John",
+            chapter = 3,
+            verseNumber = 16,
+            verseText = "x",
         )
         val psalm = ScheduleItem.BibleVerseItem(
-            id = "p", bookName = "Psalms", chapter = 23, verseNumber = 1, verseText = "y",
+            id = "p",
+            bookName = "Psalms",
+            chapter = 23,
+            verseNumber = 1,
+            verseText = "y",
         )
         val verse = mutableStateOf<ScheduleItem.BibleVerseItem?>(john)
         val version = mutableStateOf(0)

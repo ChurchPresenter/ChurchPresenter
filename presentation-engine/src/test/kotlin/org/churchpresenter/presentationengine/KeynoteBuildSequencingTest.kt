@@ -1,16 +1,15 @@
 package org.churchpresenter.presentationengine
 
-import org.junit.jupiter.api.io.TempDir
 import org.churchpresenter.presentationengine.Fixtures.ProtoWriter
 import org.churchpresenter.presentationengine.keynote.IwaMessage
 import org.churchpresenter.presentationengine.keynote.KeynoteBuildMapper
 import org.churchpresenter.presentationengine.keynote.KnDrawable
-import org.churchpresenter.presentationengine.keynote.KnFields as F
 import org.churchpresenter.presentationengine.keynote.KnGeometry
 import org.churchpresenter.presentationengine.keynote.KnParagraph
 import org.churchpresenter.presentationengine.keynote.KnPlacedDrawable
 import org.churchpresenter.presentationengine.keynote.ObjectIndex
 import org.churchpresenter.presentationengine.model.EffectSpec
+import org.junit.jupiter.api.io.TempDir
 import java.awt.Color
 import java.io.File
 import kotlin.test.Test
@@ -18,6 +17,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import org.churchpresenter.presentationengine.keynote.KnFields as F
 
 /**
  * How a Keynote slide's builds become **click steps**.
@@ -117,8 +117,8 @@ class KeynoteBuildSequencingTest {
                             ProtoWriter().apply { varintField(F.REFERENCE_IDENTIFIER, 900L + i) }.toByteArray(),
                         )
                     }
-                }.toByteArray()
-            )
+                }.toByteArray(),
+            ),
         )
         return KeynoteBuildMapper.map(index, slide, drawables)
     }
@@ -138,7 +138,7 @@ class KeynoteBuildSequencingTest {
                 chunks = listOf(ChunkSpec(100L), ChunkSpec(101L)),
                 drawables = listOf(shapeDrawable(1L), shapeDrawable(2L)),
                 name = "two-clicks",
-            )
+            ),
         )
         val timeline = assertNotNull(result.timeline)
         assertEquals(2, timeline.stepCount)
@@ -153,7 +153,7 @@ class KeynoteBuildSequencingTest {
                 chunks = listOf(ChunkSpec(100L), ChunkSpec(101L, automatic = true)),
                 drawables = listOf(shapeDrawable(1L), shapeDrawable(2L)),
                 name = "auto-follow",
-            )
+            ),
         )
         val timeline = assertNotNull(result.timeline)
         assertEquals(1, timeline.stepCount, "the second build follows on the same click")
@@ -168,7 +168,7 @@ class KeynoteBuildSequencingTest {
                 chunks = listOf(ChunkSpec(100L), ChunkSpec(101L, automatic = true, delaySeconds = 0.25)),
                 drawables = listOf(shapeDrawable(1L), shapeDrawable(2L)),
                 name = "auto-delay",
-            )
+            ),
         )
         val intervals = assertNotNull(result.timeline).steps.single().intervals
         assertEquals(0L, intervals[0].beginMs)
@@ -184,7 +184,7 @@ class KeynoteBuildSequencingTest {
                 chunks = listOf(ChunkSpec(100L, delaySeconds = 0.75)),
                 drawables = listOf(shapeDrawable(1L)),
                 name = "click-delay",
-            )
+            ),
         )
         assertEquals(750L, assertNotNull(result.timeline).steps.single().intervals.single().beginMs)
     }
@@ -197,7 +197,7 @@ class KeynoteBuildSequencingTest {
                 chunks = listOf(ChunkSpec(100L, automatic = true)),
                 drawables = listOf(shapeDrawable(1L)),
                 name = "auto-first",
-            )
+            ),
         )
         assertEquals(1, assertNotNull(result.timeline).stepCount, "there is nothing to follow, so it leads")
     }
@@ -210,7 +210,7 @@ class KeynoteBuildSequencingTest {
                 chunks = listOf(ChunkSpec(101L), ChunkSpec(100L)),
                 drawables = listOf(shapeDrawable(1L), shapeDrawable(2L)),
                 name = "chunk-order",
-            )
+            ),
         )
         val timeline = assertNotNull(result.timeline)
         assertEquals(
@@ -228,7 +228,7 @@ class KeynoteBuildSequencingTest {
                 chunks = null,
                 drawables = listOf(shapeDrawable(1L), shapeDrawable(2L)),
                 name = "no-chunks",
-            )
+            ),
         )
         assertEquals(2, assertNotNull(result.timeline).stepCount)
     }
@@ -241,7 +241,7 @@ class KeynoteBuildSequencingTest {
                 chunks = listOf(ChunkSpec(buildId = null), ChunkSpec(100L)),
                 drawables = listOf(shapeDrawable(1L)),
                 name = "orphan-chunk",
-            )
+            ),
         )
         assertEquals(1, assertNotNull(result.timeline).stepCount)
     }
@@ -274,8 +274,8 @@ class KeynoteBuildSequencingTest {
                         F.SLIDE_BUILDS,
                         ProtoWriter().apply { varintField(F.REFERENCE_IDENTIFIER, 100L) }.toByteArray(),
                     )
-                }.toByteArray()
-            )
+                }.toByteArray(),
+            ),
         )
         assertNull(KeynoteBuildMapper.map(index, slide, listOf(shapeDrawable(1L))))
     }
@@ -288,7 +288,7 @@ class KeynoteBuildSequencingTest {
                 chunks = listOf(ChunkSpec(buildId = null)),
                 drawables = listOf(shapeDrawable(1L)),
                 name = "all-orphans",
-            )
+            ),
         )
     }
 
@@ -302,7 +302,7 @@ class KeynoteBuildSequencingTest {
                 chunks = listOf(ChunkSpec(100L)),
                 drawables = listOf(KnPlacedDrawable(1L, text(paragraphs = 3))),
                 name = "by-paragraph",
-            )
+            ),
         )
         val timeline = assertNotNull(result.timeline)
         assertEquals(3, timeline.stepCount)
@@ -324,7 +324,7 @@ class KeynoteBuildSequencingTest {
                 chunks = listOf(ChunkSpec(100L), ChunkSpec(101L, automatic = true)),
                 drawables = listOf(shapeDrawable(1L), KnPlacedDrawable(2L, text(paragraphs = 3))),
                 name = "auto-paragraph",
-            )
+            ),
         )
         val timeline = assertNotNull(result.timeline)
         assertEquals(3, timeline.stepCount, "first bullet joins the opening click; the other two are their own")
@@ -339,7 +339,7 @@ class KeynoteBuildSequencingTest {
                 chunks = listOf(ChunkSpec(100L)),
                 drawables = listOf(KnPlacedDrawable(1L, text(paragraphs = 1))),
                 name = "one-paragraph",
-            )
+            ),
         )
         assertEquals(1, assertNotNull(result.timeline).stepCount)
         assertTrue(result.paragraphBuiltDrawableIds.isEmpty(), "nothing was fanned out, so nothing is flagged")
@@ -356,7 +356,7 @@ class KeynoteBuildSequencingTest {
                 chunks = listOf(ChunkSpec(100L)),
                 drawables = listOf(KnPlacedDrawable(1L, text(paragraphs = 3))),
                 name = "by-word",
-            )
+            ),
         )
         assertEquals(1, assertNotNull(result.timeline).stepCount)
         assertTrue(result.paragraphBuiltDrawableIds.isEmpty())
@@ -373,7 +373,7 @@ class KeynoteBuildSequencingTest {
                 chunks = listOf(ChunkSpec(100L)),
                 drawables = listOf(shapeDrawable(1L)),
                 name = "movie-role",
-            )
+            ),
         )
         val effect = assertNotNull(result.timeline).steps.single().intervals.single().effect
         assertEquals(
@@ -392,7 +392,7 @@ class KeynoteBuildSequencingTest {
                     chunks = listOf(ChunkSpec(100L)),
                     drawables = listOf(shapeDrawable(1L)),
                     name = name,
-                )
+                ),
             )
             return assertNotNull(result.timeline).steps.single().intervals.single().effect.role
         }
@@ -429,8 +429,8 @@ class KeynoteBuildSequencingTest {
                         F.SLIDE_BUILDS,
                         ProtoWriter().apply { varintField(F.REFERENCE_IDENTIFIER, 100L) }.toByteArray(),
                     )
-                }.toByteArray()
-            )
+                }.toByteArray(),
+            ),
         )
         val result = assertNotNull(KeynoteBuildMapper.map(index, slide, listOf(shapeDrawable(1L))))
         assertEquals(500L, assertNotNull(result.timeline).steps.single().intervals.single().durMs)

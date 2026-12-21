@@ -6,19 +6,19 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.SemanticsMatcher
-import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.performClick
 import org.churchpresenter.settings.BibleEngineSettings
+import org.churchpresenter.sharedui.testing.renderedText
+import org.churchpresenter.sharedui.testing.showsExactly
 import org.churchpresenter.stt.STTManager
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.testing.renderedText
-import org.churchpresenter.sharedui.testing.showsExactly
 
 /**
  * Why a verse was detected, as the auto-follow panel shows it — and the Help Dev flags.
@@ -60,16 +60,18 @@ class BibleTabDetectionBadgesTest {
         verseStart: Int = 17,
         tracks: List<String> = emptyList(),
         detectedVersion: String? = null,
-    ) = onEngineScripture(EngineScripture(
-        bookId = 43,
-        chapter = 3,
-        verseStart = verseStart,
-        verseEnd = null,
-        verseText = "For God so loved the world.",
-        matchType = matchType,
-        tracks = tracks,
-        detectedVersion = detectedVersion,
-    ))
+    ) = onEngineScripture(
+        EngineScripture(
+            bookId = 43,
+            chapter = 3,
+            verseStart = verseStart,
+            verseEnd = null,
+            verseText = "For God so loved the world.",
+            matchType = matchType,
+            tracks = tracks,
+            detectedVersion = detectedVersion,
+        ),
+    )
 
     /** Every content description on screen — the badges publish themselves this way. */
     private fun ComposeUiTest.descriptions(): List<String> =

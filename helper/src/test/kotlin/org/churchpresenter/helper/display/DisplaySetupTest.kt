@@ -1,12 +1,12 @@
 package org.churchpresenter.helper.display
 
+import org.churchpresenter.helper.HelperActionExecutor
 import org.churchpresenter.helper.HelperReply
 import org.churchpresenter.helper.HelperState
 import org.churchpresenter.helper.HelperText
 import org.churchpresenter.helper.action.ActionOutcome
 import org.churchpresenter.helper.action.HelperAction
 import org.churchpresenter.helper.action.UndoEntry
-import org.churchpresenter.helper.HelperActionExecutor
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs

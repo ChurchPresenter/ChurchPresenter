@@ -103,7 +103,9 @@ internal suspend fun avfSourceToOpen(
 
     val listing = if (catalogDevices == null) {
         withContext(Dispatchers.IO) { macListing(run) }
-    } else null
+    } else {
+        null
+    }
     val known = catalogDevices ?: listing?.devices
 
     return when (val resolution = resolveAvfoundationDevice(source, known)) {
@@ -112,7 +114,7 @@ internal suspend fun avfSourceToOpen(
                 Log.info(
                     "Camera",
                     "'${source.deviceName}' has moved to ${resolution.devicePath} " +
-                        "(saved as ${source.devicePath}) — opening it where it is now"
+                        "(saved as ${source.devicePath}) — opening it where it is now",
                 )
             }
             // The cache key is built from the *stored* path (see `keyFor`), and `release` looks its
@@ -125,7 +127,7 @@ internal suspend fun avfSourceToOpen(
             Log.warn(
                 "Camera",
                 "Refusing ${source.devicePath}: it holds " +
-                    "'${refused.ifBlank { "nothing" }}' now, not '${source.deviceName}'"
+                    "'${refused.ifBlank { "nothing" }}' now, not '${source.deviceName}'",
             )
             onRefused(CameraFailure.DEVICE_NOT_FOUND)
             reportAvfIndexDrift(source, refused, CameraDeviceCatalog.lastEnumeration ?: listing?.facts, gate)

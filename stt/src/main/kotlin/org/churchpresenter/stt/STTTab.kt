@@ -1,9 +1,6 @@
 package org.churchpresenter.stt
 
 import androidx.compose.foundation.layout.Arrangement
-import org.churchpresenter.theme.spacing04
-import org.churchpresenter.theme.spacing08
-import org.churchpresenter.theme.spacing12
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -14,19 +11,22 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import org.churchpresenter.core.models.stt.HighlightedWord
 import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.sharedui.utils.Utils
-import androidx.compose.ui.text.AnnotatedString
 import org.churchpresenter.sharedui.composables.bibleListCard
 import org.churchpresenter.sharedui.composables.goLiveKeyTarget
 import org.churchpresenter.sharedui.composables.searchBarCard
-import org.churchpresenter.core.models.stt.HighlightedWord
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.utils.Utils
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
 
 @Composable
 fun STTTab(
@@ -91,14 +91,17 @@ fun STTTab(
 
 /** What Connect connects to: what was typed, with `http://` put in front when no scheme was given. */
 internal fun connectUrl(typed: String): String =
-    if (typed.isNotBlank() && !typed.startsWith("http://") && !typed.startsWith("https://")) "http://$typed"
-    else typed
+    if (typed.isNotBlank() && !typed.startsWith("http://") && !typed.startsWith("https://")) {
+        "http://$typed"
+    } else {
+        typed
+    }
 
 internal fun applyHighlighting(
     text: String,
     highlightedWords: List<HighlightedWord>,
     enabled: Boolean,
-    baseColor: Color
+    baseColor: Color,
 ): AnnotatedString {
     if (!enabled || highlightedWords.isEmpty()) {
         return buildAnnotatedString {

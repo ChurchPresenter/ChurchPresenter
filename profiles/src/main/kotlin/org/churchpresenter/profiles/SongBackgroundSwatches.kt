@@ -20,20 +20,18 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyGridScope
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.LazyGridState
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollbarAdapter
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -41,32 +39,34 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.churchpresenter.canvas.CameraDevice
+import org.churchpresenter.core.models.songs.SongBackground
+import org.churchpresenter.core.models.songs.SongBackgroundType
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.media.data.StockMediaClient
+import org.churchpresenter.sharedui.filechooser.FileChooser
+import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.song_background_category_cameras
 import org.churchpresenter.strings.generated.resources.song_background_browse
+import org.churchpresenter.strings.generated.resources.song_background_category_cameras
 import org.churchpresenter.strings.generated.resources.song_background_category_colors
 import org.churchpresenter.strings.generated.resources.song_background_category_images
 import org.churchpresenter.strings.generated.resources.song_background_category_videos
 import org.churchpresenter.strings.generated.resources.song_background_option_count
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import kotlin.coroutines.CoroutineContext
-import org.churchpresenter.media.data.StockMediaClient
-import org.churchpresenter.sharedui.filechooser.FileChooser
-import org.churchpresenter.sharedui.utils.Utils.parseHexColor
-import org.churchpresenter.canvas.CameraDevice
-import org.churchpresenter.core.models.songs.SongBackground
-import org.churchpresenter.core.models.songs.SongBackgroundType
-import org.jetbrains.compose.resources.stringResource
-import java.io.File
-import javax.swing.filechooser.FileNameExtensionFilter
-import kotlin.io.path.Path
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
+import org.jetbrains.compose.resources.stringResource
+import java.io.File
+import javax.swing.filechooser.FileNameExtensionFilter
+import kotlin.coroutines.CoroutineContext
+import kotlin.io.path.Path
 
 /** The design's library column: the category row, then the only part of the panel that scrolls. */
 @Composable
@@ -96,14 +96,22 @@ internal fun SongBackgroundLibrary(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(spacing04),
         ) {
-            CategoryPill(stringResource(Res.string.song_background_category_colors),
-                category == SongBackgroundType.COLOR) { category = SongBackgroundType.COLOR }
-            CategoryPill(stringResource(Res.string.song_background_category_images),
-                category == SongBackgroundType.IMAGE) { category = SongBackgroundType.IMAGE }
-            CategoryPill(stringResource(Res.string.song_background_category_videos),
-                category == SongBackgroundType.VIDEO) { category = SongBackgroundType.VIDEO }
-            CategoryPill(stringResource(Res.string.song_background_category_cameras),
-                category == SongBackgroundType.CAMERA) { category = SongBackgroundType.CAMERA }
+            CategoryPill(
+                stringResource(Res.string.song_background_category_colors),
+                category == SongBackgroundType.COLOR,
+            ) { category = SongBackgroundType.COLOR }
+            CategoryPill(
+                stringResource(Res.string.song_background_category_images),
+                category == SongBackgroundType.IMAGE,
+            ) { category = SongBackgroundType.IMAGE }
+            CategoryPill(
+                stringResource(Res.string.song_background_category_videos),
+                category == SongBackgroundType.VIDEO,
+            ) { category = SongBackgroundType.VIDEO }
+            CategoryPill(
+                stringResource(Res.string.song_background_category_cameras),
+                category == SongBackgroundType.CAMERA,
+            ) { category = SongBackgroundType.CAMERA }
             Spacer(Modifier.weight(1f))
             Text(
                 text = stringResource(Res.string.song_background_option_count, count),
@@ -223,9 +231,9 @@ private fun ColorTileFill(entry: ColorSwatchDef, background: SongBackground) {
         entry.gradient -> Box(
             modifier.background(
                 Brush.verticalGradient(
-                    listOf(parseHexColor(entry.color), parseHexColor(entry.colorEnd.orEmpty()))
-                )
-            )
+                    listOf(parseHexColor(entry.color), parseHexColor(entry.colorEnd.orEmpty())),
+                ),
+            ),
         )
         else -> Box(modifier.background(parseHexColor(entry.color)))
     }
@@ -279,8 +287,11 @@ internal const val SONG_BACKGROUND_THUMBNAIL_LOADING_TAG = "song_background_thum
 @Composable
 private fun rememberMediaEntries(category: String): List<LibraryEntry> {
     if (category == SongBackgroundType.COLOR) return emptyList()
-    val mediaType = if (category == SongBackgroundType.VIDEO) StockMediaClient.StockMediaType.VIDEO
-                    else StockMediaClient.StockMediaType.PHOTO
+    val mediaType = if (category == SongBackgroundType.VIDEO) {
+        StockMediaClient.StockMediaType.VIDEO
+    } else {
+        StockMediaClient.StockMediaType.PHOTO
+    }
     val loadOn = LocalThumbnailContext.current
     var library by remember(category) { mutableStateOf(StockLibrary()) }
     LaunchedEffect(category) {
@@ -299,8 +310,11 @@ private fun categoryOf(type: String): String = when (type) {
 
 /** [background] pointing at [path], as a picture or a clip. */
 private fun mediaBackground(background: SongBackground, isVideo: Boolean, path: String): SongBackground =
-    if (isVideo) background.copy(type = SongBackgroundType.VIDEO, video = path)
-    else background.copy(type = SongBackgroundType.IMAGE, image = path)
+    if (isVideo) {
+        background.copy(type = SongBackgroundType.VIDEO, video = path)
+    } else {
+        background.copy(type = SongBackgroundType.IMAGE, image = path)
+    }
 
 private suspend fun browseForMedia(isVideo: Boolean, filterLabel: String): String? {
     val filter = if (isVideo) {

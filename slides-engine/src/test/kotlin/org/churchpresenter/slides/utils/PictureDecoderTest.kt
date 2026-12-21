@@ -3,8 +3,8 @@ package org.churchpresenter.slides.utils
 import java.awt.Color
 import java.awt.image.BufferedImage
 import java.io.File
-import java.util.Random
 import java.nio.file.Files
+import java.util.Random
 import javax.imageio.ImageIO
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
@@ -95,18 +95,18 @@ class PictureDecoderTest {
         val out = java.io.ByteArrayOutputStream()
         java.io.DataOutputStream(out).use { data ->
             data.writeBytes("8BPS")
-            data.writeShort(1)                  // version
-            repeat(6) { data.writeByte(0) }     // reserved
-            data.writeShort(3)                  // channels: R, G, B
-            data.writeInt(1)                    // height
-            data.writeInt(1)                    // width
-            data.writeShort(8)                  // bits per channel
-            data.writeShort(3)                  // colour mode: RGB
-            data.writeInt(0)                    // colour mode data
-            data.writeInt(0)                    // image resources
-            data.writeInt(0)                    // layer and mask info
-            data.writeShort(0)                  // compression: raw
-            data.write(byteArrayOf(0x7F, 0x00, 0x00))  // one pixel, one byte per channel
+            data.writeShort(1) // version
+            repeat(6) { data.writeByte(0) } // reserved
+            data.writeShort(3) // channels: R, G, B
+            data.writeInt(1) // height
+            data.writeInt(1) // width
+            data.writeShort(8) // bits per channel
+            data.writeShort(3) // colour mode: RGB
+            data.writeInt(0) // colour mode data
+            data.writeInt(0) // image resources
+            data.writeInt(0) // layer and mask info
+            data.writeShort(0) // compression: raw
+            data.write(byteArrayOf(0x7F, 0x00, 0x00)) // one pixel, one byte per channel
         }
         return out.toByteArray()
     }
@@ -144,11 +144,18 @@ class PictureDecoderTest {
         // The same container carrying video is not a picture and must not reach the HEIC decoder.
         assertTrue(!PictureDecoder.isHeif(ftyp("isom")))
         assertTrue(!PictureDecoder.isHeif(ByteArray(4)))
-        assertTrue(!PictureDecoder.isHeif(image().let { ImageIO.write(
-            it,
-            "png",
-            File(folder, "p.png"),
-        ); File(folder, "p.png").readBytes() }))
+        assertTrue(
+            !PictureDecoder.isHeif(
+                image().let {
+                    ImageIO.write(
+                        it,
+                        "png",
+                        File(folder, "p.png"),
+                    )
+                    File(folder, "p.png").readBytes()
+                },
+            ),
+        )
     }
 
     @Test
@@ -229,7 +236,10 @@ class PictureDecoderTest {
     @Test
     fun `cover still never upscales a picture smaller than the box`() {
         val scaled = PictureDecoder.decodeScaled(
-            write("small.png", "png"), maxWidth = 1920, maxHeight = 1080, cover = true,
+            write("small.png", "png"),
+            maxWidth = 1920,
+            maxHeight = 1080,
+            cover = true,
         )
 
         assertEquals(12, scaled.width)

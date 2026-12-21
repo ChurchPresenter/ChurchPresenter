@@ -27,7 +27,7 @@ internal data class TimeNode(
     val iterateType: String?,
     val children: List<TimeNode>,
     /** Non-null only when [kind] == [TimeNodeKind.BEHAVIOR]. */
-    val behavior: TimingBehavior?
+    val behavior: TimingBehavior?,
 ) {
     companion object {
         const val INDEFINITE_MS = -1L
@@ -44,7 +44,7 @@ internal data class TimeCondition(
     /** Shape id of an interactive trigger target, when the condition references one. */
     val triggerShapeId: Long?,
     /** Time node id the condition references (for onEnd-of-node chains). */
-    val triggerNodeId: Long?
+    val triggerNodeId: Long?,
 )
 
 /** The animation target: a shape, optionally narrowed to one paragraph. */
@@ -53,7 +53,7 @@ internal data class BehaviorTarget(
     /** Paragraph index when the target is a text range (pRg with st == end). */
     val paragraphIndex: Int?,
     /** True when a paragraph range spanned more than one paragraph (degrades to whole shape). */
-    val widensToShape: Boolean = false
+    val widensToShape: Boolean = false,
 )
 
 internal sealed interface TimingBehavior {
@@ -67,7 +67,7 @@ internal sealed interface TimingBehavior {
         override val durMs: Long?,
         override val delayMs: Long,
         val attribute: String?,
-        val toValue: String?
+        val toValue: String?,
     ) : TimingBehavior
 
     /** `<p:animEffect>` — named transition filter (fade, wipe(down), blinds(horizontal), …). */
@@ -77,7 +77,7 @@ internal sealed interface TimingBehavior {
         override val delayMs: Long,
         /** "in" or "out". */
         val transition: String,
-        val filter: String?
+        val filter: String?,
     ) : TimingBehavior
 
     /** `<p:anim>` — raw attribute curve. */
@@ -90,7 +90,7 @@ internal sealed interface TimingBehavior {
         val to: String?,
         val by: String?,
         /** (normalizedTime 0..1, expression) keyframes from tavLst. */
-        val keyframes: List<Pair<Double, String>>
+        val keyframes: List<Pair<Double, String>>,
     ) : TimingBehavior
 
     /** `<p:animMotion>` — motion along a path in normalized slide space. */
@@ -98,7 +98,7 @@ internal sealed interface TimingBehavior {
         override val target: BehaviorTarget?,
         override val durMs: Long?,
         override val delayMs: Long,
-        val path: String?
+        val path: String?,
     ) : TimingBehavior
 
     /** `<p:animRot>` — rotation; degrees (converted from 60000ths). */
@@ -108,7 +108,7 @@ internal sealed interface TimingBehavior {
         override val delayMs: Long,
         val fromDeg: Double?,
         val toDeg: Double?,
-        val byDeg: Double?
+        val byDeg: Double?,
     ) : TimingBehavior
 
     /** `<p:animScale>` — scale; factors (converted from percent-thousandths). */
@@ -116,9 +116,12 @@ internal sealed interface TimingBehavior {
         override val target: BehaviorTarget?,
         override val durMs: Long?,
         override val delayMs: Long,
-        val fromX: Double?, val fromY: Double?,
-        val toX: Double?, val toY: Double?,
-        val byX: Double?, val byY: Double?
+        val fromX: Double?,
+        val fromY: Double?,
+        val toX: Double?,
+        val toY: Double?,
+        val byX: Double?,
+        val byY: Double?,
     ) : TimingBehavior
 
     /**
@@ -131,6 +134,6 @@ internal sealed interface TimingBehavior {
         override val target: BehaviorTarget?,
         override val durMs: Long?,
         override val delayMs: Long,
-        val verb: String
+        val verb: String,
     ) : TimingBehavior
 }

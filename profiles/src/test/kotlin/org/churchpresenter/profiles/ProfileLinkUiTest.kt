@@ -1,8 +1,5 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.settings.OutputLook
-import org.churchpresenter.settings.SlideLook
-import org.churchpresenter.settings.withLook
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SkikoComposeUiTest
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -19,11 +16,14 @@ import androidx.compose.ui.test.performScrollTo
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.BibleTranslationSettings
+import org.churchpresenter.settings.OutputLook
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.ProjectionSettings
 import org.churchpresenter.settings.ScreenAssignment
+import org.churchpresenter.settings.SlideLook
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.settings.withLinksResolved
+import org.churchpresenter.settings.withLook
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -52,7 +52,9 @@ class ProfileLinkUiTest {
 
     private fun doc(extraYouthOverrides: Map<String, (OutputProfile) -> OutputProfile> = emptyMap()): AppSettings {
         var youth = OutputProfile(
-            id = "youth", name = "Youth night", parentId = "main",
+            id = "youth",
+            name = "Youth night",
+            parentId = "main",
             bibleSettings = bible.copy(
                 translations = bible.translations.map {
                     if (it.fileName == "kjv.spb") it.copy(textFontSize = 50) else it
@@ -114,9 +116,13 @@ class ProfileLinkUiTest {
             assertTrue(countTag(OVERRIDE_DOT_TAG) >= 1)
             assertShown("Sanctuary: 70")
             // The section list counts them per page.
-            assertTrue(onAllNodes(hasTextExactly("2") and hasAnyAncestor(hasTestTag(CHANGES_CHIP_TAG)),
-                    useUnmergedTree = true)
-                .fetchSemanticsNodes().isNotEmpty())
+            assertTrue(
+                onAllNodes(
+                    hasTextExactly("2") and hasAnyAncestor(hasTestTag(CHANGES_CHIP_TAG)),
+                    useUnmergedTree = true,
+                )
+                    .fetchSemanticsNodes().isNotEmpty(),
+            )
         }
 
     @Test
@@ -178,9 +184,14 @@ class ProfileLinkUiTest {
     fun `a long list of differences shows six, then the rest on asking`() = profilesTab(
         doc(
             listOf(
-                "look.media.pictures", "look.media.video", "look.slide.web", "look.slide.canvas", "look.graphics",
+                "look.media.pictures",
+                "look.media.video",
+                "look.slide.web",
+                "look.slide.canvas",
+                "look.graphics",
             ).associateWith { path ->
-                { p: OutputProfile ->
+                {
+                        p: OutputProfile ->
                     when (path) {
                         "look.media.pictures" -> p.withLook { copy(media = media.copy(pictures = false)) }
                         "look.media.video" -> p.withLook { copy(media = media.copy(video = false)) }
@@ -193,13 +204,23 @@ class ProfileLinkUiTest {
         ),
     ) { _ ->
         select("youth")
-        assertEquals(6, onAllNodes(hasTestTag(REVERT_LINK_TAG) and hasAnyAncestor(hasTestTag(CONTEXT_CARD_TAG)),
-                useUnmergedTree = true)
-            .fetchSemanticsNodes().size)
+        assertEquals(
+            6,
+            onAllNodes(
+                hasTestTag(REVERT_LINK_TAG) and hasAnyAncestor(hasTestTag(CONTEXT_CARD_TAG)),
+                useUnmergedTree = true,
+            )
+                .fetchSemanticsNodes().size,
+        )
         tap(linkTag("Show 2 more"))
-        assertEquals(8, onAllNodes(hasTestTag(REVERT_LINK_TAG) and hasAnyAncestor(hasTestTag(CONTEXT_CARD_TAG)),
-                useUnmergedTree = true)
-            .fetchSemanticsNodes().size)
+        assertEquals(
+            8,
+            onAllNodes(
+                hasTestTag(REVERT_LINK_TAG) and hasAnyAncestor(hasTestTag(CONTEXT_CARD_TAG)),
+                useUnmergedTree = true,
+            )
+                .fetchSemanticsNodes().size,
+        )
     }
 
     @Test
@@ -218,7 +239,10 @@ class ProfileLinkUiTest {
     @Test
     fun `a master's card lists its followers, and one click opens a follower`() = profilesTab(doc()) { _ ->
         onNodeWithText("Linked profiles").assertExists()
-        onAllNodes(hasTextExactly("Youth night") and hasAnyAncestor(hasTestTag(CONTEXT_CARD_TAG)), useUnmergedTree = true)[0]
+        onAllNodes(
+            hasTextExactly("Youth night") and hasAnyAncestor(hasTestTag(CONTEXT_CARD_TAG)),
+            useUnmergedTree = true,
+        )[0]
             .performClick()
         waitForIdle()
         assertShown("Linked to Sanctuary")
@@ -252,7 +276,9 @@ class ProfileLinkUiTest {
             segment("Lower third").performClick()
             waitForIdle()
             assertEquals(Constants.DISPLAY_MODE_FULLSCREEN, made.last().displayMode)
-            assertEquals(Constants.DISPLAY_MODE_FULLSCREEN,
-                    get().projectionSettings.outputProfiles.last { it.parentId == "main" }.displayMode)
+            assertEquals(
+                Constants.DISPLAY_MODE_FULLSCREEN,
+                get().projectionSettings.outputProfiles.last { it.parentId == "main" }.displayMode,
+            )
         }
 }

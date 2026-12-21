@@ -6,14 +6,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasClickAction
-import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.hasScrollToNodeAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.click
 import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -23,8 +23,8 @@ import io.mockk.unmockkAll
 import org.churchpresenter.sharedui.filechooser.FileChooser
 import org.churchpresenter.theme.ThemeMode
 import java.io.File
-import java.time.LocalDate
 import java.nio.file.Files
+import java.time.LocalDate
 import javax.swing.filechooser.FileNameExtensionFilter
 import kotlin.io.path.Path
 import kotlin.test.AfterTest
@@ -425,7 +425,7 @@ class CCLIReportContentShellTest {
             waitForIdle()
 
             onNodeWithText(
-                "Remove Amazing Grace from the statistics for Last 3 Months? This cannot be undone."
+                "Remove Amazing Grace from the statistics for Last 3 Months? This cannot be undone.",
             ).assertIsDisplayed()
         }
 
@@ -440,7 +440,7 @@ class CCLIReportContentShellTest {
             waitForIdle()
 
             onNodeWithText(
-                "Remove Amazing Grace from the statistics for All Time? This cannot be undone."
+                "Remove Amazing Grace from the statistics for All Time? This cannot be undone.",
             ).assertIsDisplayed()
         }
 
@@ -460,7 +460,7 @@ class CCLIReportContentShellTest {
             waitForIdle()
 
             onNodeWithText(
-                "Remove Amazing Grace from the statistics for $thisYear? This cannot be undone."
+                "Remove Amazing Grace from the statistics for $thisYear? This cannot be undone.",
             ).assertIsDisplayed()
         }
 
@@ -473,7 +473,7 @@ class CCLIReportContentShellTest {
             waitForIdle()
 
             onNodeWithText(
-                "Remove Amazing Grace from the statistics for the selected dates? This cannot be undone."
+                "Remove Amazing Grace from the statistics for the selected dates? This cannot be undone.",
             ).assertIsDisplayed()
         }
 

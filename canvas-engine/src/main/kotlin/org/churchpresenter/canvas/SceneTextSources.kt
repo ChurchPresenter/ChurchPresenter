@@ -1,7 +1,7 @@
 package org.churchpresenter.canvas
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import org.churchpresenter.strings.generated.resources.canvas_bible_select_verse
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -9,45 +9,43 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.TextUnit
-import androidx.compose.ui.unit.em
-import kotlin.math.PI
-import kotlin.math.abs
-import androidx.compose.ui.graphics.drawscope.rotate
-import androidx.compose.ui.text.drawText
-import androidx.compose.ui.text.rememberTextMeasurer
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.strings.generated.resources.Res
+import androidx.compose.ui.unit.em
 import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.core.models.text.TextOutline
-import org.churchpresenter.sharedui.utils.Utils.parseHexColor
-
-import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
-import org.jetbrains.compose.resources.stringResource
-import kotlin.math.cos
-import androidx.compose.foundation.Canvas
-
-import androidx.compose.ui.graphics.drawscope.Stroke
 import org.churchpresenter.sharedui.composables.OutlinedText
 import org.churchpresenter.sharedui.composables.backdropRoom
 import org.churchpresenter.sharedui.composables.rememberTextBackdropPainter
+import org.churchpresenter.sharedui.utils.Utils.parseHexColor
+import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.canvas_bible_select_verse
+import org.jetbrains.compose.resources.stringResource
+import kotlin.math.PI
+import kotlin.math.abs
+import kotlin.math.cos
 
 /**
  * Tracking as Compose wants it: [TextUnit.Unspecified] for none at all, rather than a spacing of
@@ -68,10 +66,11 @@ internal fun textDecorationOf(underline: Boolean, strikethrough: Boolean): TextD
 
 @Composable
 internal fun TextSourceContent(source: SceneSource.TextSource, modifier: Modifier, fontScale: Float = 1f) {
-    val bgColor = if (source.backgroundColor.equals("#00000000", ignoreCase = true))
+    val bgColor = if (source.backgroundColor.equals("#00000000", ignoreCase = true)) {
         Color.Transparent
-    else
+    } else {
         parseHexColor(source.backgroundColor)
+    }
     val textColor = parseHexColor(source.fontColor)
     val fontFamily = remember(source.fontFamily) { systemFontFamilyOrDefault(source.fontFamily) }
     val align = when (source.horizontalAlignment) {
@@ -88,7 +87,7 @@ internal fun TextSourceContent(source: SceneSource.TextSource, modifier: Modifie
 
     Box(
         modifier = modifier.fillMaxSize().background(bgColor).clipToBounds(),
-        contentAlignment = verticalAlign
+        contentAlignment = verticalAlign,
     ) {
         if (source.curve != 0f) {
             CurvedText(
@@ -103,7 +102,7 @@ internal fun TextSourceContent(source: SceneSource.TextSource, modifier: Modifie
                     textDecoration = textDecorationOf(source.underline, source.strikethrough),
                     letterSpacing = trackingOf(source.letterSpacing),
                 ),
-                modifier = Modifier.fillMaxSize().padding(4.dp)
+                modifier = Modifier.fillMaxSize().padding(4.dp),
             )
         } else {
             val painter = rememberTextBackdropPainter(source.backdrop, fontScale)
@@ -206,7 +205,7 @@ private fun CurvedBibleText(
     textColor: Color,
     refColor: Color,
     fontFamily: FontFamily,
-    fontScale: Float
+    fontScale: Float,
 ) {
     Column(modifier = Modifier.fillMaxSize().padding(8.dp)) {
         CurvedText(
@@ -237,7 +236,7 @@ private fun CurvedBibleText(
                     fontStyle = if (source.referenceItalic) FontStyle.Italic else FontStyle.Normal,
                     textDecoration = textDecorationOf(
                         source.referenceUnderline,
-                        source.referenceStrikethrough
+                        source.referenceStrikethrough,
                     ),
                     letterSpacing = trackingOf(source.letterSpacing),
                 ),
@@ -253,10 +252,11 @@ private fun CurvedBibleText(
 
 @Composable
 internal fun BibleSourceContent(source: SceneSource.BibleSource, modifier: Modifier, fontScale: Float = 1f) {
-    val bgColor = if (source.backgroundColor.equals("#00000000", ignoreCase = true))
+    val bgColor = if (source.backgroundColor.equals("#00000000", ignoreCase = true)) {
         Color.Transparent
-    else
+    } else {
         parseHexColor(source.backgroundColor)
+    }
     val textColor = parseHexColor(source.fontColor)
     val refColor = parseHexColor(source.referenceFontColor)
     val fontFamily = remember(source.fontFamily) { systemFontFamilyOrDefault(source.fontFamily) }
@@ -274,7 +274,7 @@ internal fun BibleSourceContent(source: SceneSource.BibleSource, modifier: Modif
 
     Box(
         modifier = modifier.fillMaxSize().background(bgColor).clipToBounds(),
-        contentAlignment = verticalAlign
+        contentAlignment = verticalAlign,
     ) {
         if (source.curve != 0f) {
             CurvedBibleText(source, textColor, refColor, fontFamily, fontScale)
@@ -286,7 +286,7 @@ internal fun BibleSourceContent(source: SceneSource.BibleSource, modifier: Modif
                 "left" -> Alignment.Start
                 "right" -> Alignment.End
                 else -> Alignment.CenterHorizontally
-            }
+            },
         ) {
             val versePainter = rememberTextBackdropPainter(source.backdrop, fontScale)
             val refPainter = rememberTextBackdropPainter(source.referenceBackdrop, fontScale)

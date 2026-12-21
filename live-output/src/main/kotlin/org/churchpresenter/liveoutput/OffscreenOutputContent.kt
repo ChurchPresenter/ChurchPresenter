@@ -1,16 +1,5 @@
 package org.churchpresenter.liveoutput
 
-import org.churchpresenter.presenter.LocalBandOutgoing
-import org.churchpresenter.presenter.LocalBandSongLineIndex
-import org.churchpresenter.presenter.LocalLottieBandClock
-import org.churchpresenter.presenter.LocalTitleSlideClock
-import org.churchpresenter.presenter.LocalTransparentBlanking
-import org.churchpresenter.presenter.LowerThirdLayout
-import org.churchpresenter.presenter.MergedTile
-import org.churchpresenter.presenter.showsContentFor
-import org.churchpresenter.canvas.liveMerges
-import org.churchpresenter.settings.ScreenAssignment
-import org.churchpresenter.settings.AppSettings
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
@@ -32,11 +21,22 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
+import org.churchpresenter.canvas.liveMerges
+import org.churchpresenter.media.viewmodel.LocalMediaViewModel
+import org.churchpresenter.presenter.LocalBandOutgoing
+import org.churchpresenter.presenter.LocalBandSongLineIndex
+import org.churchpresenter.presenter.LocalLottieBandClock
+import org.churchpresenter.presenter.LocalTitleSlideClock
+import org.churchpresenter.presenter.LocalTransparentBlanking
+import org.churchpresenter.presenter.LowerThirdLayout
+import org.churchpresenter.presenter.MergedTile
+import org.churchpresenter.presenter.showsContentFor
+import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.profileFor
 import org.churchpresenter.settings.resolvedFor
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.media.viewmodel.LocalMediaViewModel
 import org.churchpresenter.sharedui.models.Presenting
 
 /**
@@ -69,117 +69,119 @@ fun OffscreenOutputContent(
      */
     transparentBlanking: Boolean = true,
 ) {
-        val appSettingsState = context.appSettingsState
-        val screenAssignmentState = context.screenAssignmentState
-        val effectiveModeState = context.effectiveModeState
-        val presenterManager = context.presenterManager
-        val outputIndex = context.outputIndex
-        val mediaViewModel = context.mediaViewModel
-        // Transparent blanking (real alpha for OBS keying) + the media view model
-        // for MEDIA playback — the same CompositionLocal the real windows provide.
-        CompositionLocalProvider(
-            LocalTransparentBlanking provides transparentBlanking,
-            LocalMediaViewModel provides mediaViewModel
-        ) {
-            val globalSettings by appSettingsState
-            val rawScreenAssignment by screenAssignmentState
-            // The profile this output is assigned to -- everything about how it looks and what it
-            // shows. Everything below reads this, never the raw assignment.
-            val profile = remember(globalSettings.projectionSettings, rawScreenAssignment) {
-                globalSettings.projectionSettings.profileFor(rawScreenAssignment) ?: OutputProfile()
-            }
-            // What THIS output renders with: the same profile resolution the presenter windows do
-            // in PresenterOutputContent.
-            // Remembered for the reason the presenter windows remember theirs: the merge decodes.
-            val appSettings = remember(globalSettings, profile) {
-                globalSettings.resolvedFor(profile)
-            }
-            val effectiveMode = presenterManager.shownModeFor(profile, effectiveModeState.value)
-            val isIdentifying = when (context.kind) {
-                OffscreenOutputKind.BROWSER_SOURCE ->
-                    presenterManager.browserSourceIdentifying.value.contains(outputIndex)
-                OffscreenOutputKind.NDI -> presenterManager.ndiIdentifying.value.contains(outputIndex)
-                OffscreenOutputKind.OMT -> presenterManager.omtIdentifying.value.contains(outputIndex)
-            }
-            // A musician's transpose is a Browser Source feature: its musician page is where it is
-            // set. NDI outputs draw the song in the key it is written in.
-            val transposes by presenterManager.browserSourceTranspose.collectAsState()
-            val transposeSteps = if (context.kind == OffscreenOutputKind.BROWSER_SOURCE) {
-                transposes[outputIndex] ?: 0
-            } else {
-                0
-            }
-            val isLowerThird = profile.isLowerThird
-            val isStageMonitor = profile.displayMode == Constants.DISPLAY_MODE_STAGE_MONITOR
-            val outputRole = Constants.OUTPUT_ROLE_NORMAL
-            // General per-output background toggle — same field/logic as native output
-            // (main.kt). look.background.bible/songs below are an additional
-            // layer on top of this, not a replacement for it.
-            val showBg = if (isLowerThird) profile.look.background.lowerThird else profile.look.background.fullscreen
-            // One tile of a merged picture shows only its own part of it -- see MergeTile.kt. The
-            // identify card below is left out of that, so it names this output, not the picture.
-            val mergeOutput = Constants.previewOutputKey(context.kind.previewKind, outputIndex)
-            val merge = remember(globalSettings.projectionSettings) {
-                globalSettings.projectionSettings.liveMerges()[mergeOutput]
-            }
+    val appSettingsState = context.appSettingsState
+    val screenAssignmentState = context.screenAssignmentState
+    val effectiveModeState = context.effectiveModeState
+    val presenterManager = context.presenterManager
+    val outputIndex = context.outputIndex
+    val mediaViewModel = context.mediaViewModel
+    // Transparent blanking (real alpha for OBS keying) + the media view model
+    // for MEDIA playback — the same CompositionLocal the real windows provide.
+    CompositionLocalProvider(
+        LocalTransparentBlanking provides transparentBlanking,
+        LocalMediaViewModel provides mediaViewModel,
+    ) {
+        val globalSettings by appSettingsState
+        val rawScreenAssignment by screenAssignmentState
+        // The profile this output is assigned to -- everything about how it looks and what it
+        // shows. Everything below reads this, never the raw assignment.
+        val profile = remember(globalSettings.projectionSettings, rawScreenAssignment) {
+            globalSettings.projectionSettings.profileFor(rawScreenAssignment) ?: OutputProfile()
+        }
+        // What THIS output renders with: the same profile resolution the presenter windows do
+        // in PresenterOutputContent.
+        // Remembered for the reason the presenter windows remember theirs: the merge decodes.
+        val appSettings = remember(globalSettings, profile) {
+            globalSettings.resolvedFor(profile)
+        }
+        val effectiveMode = presenterManager.shownModeFor(profile, effectiveModeState.value)
+        val isIdentifying = when (context.kind) {
+            OffscreenOutputKind.BROWSER_SOURCE ->
+                presenterManager.browserSourceIdentifying.value.contains(outputIndex)
+            OffscreenOutputKind.NDI -> presenterManager.ndiIdentifying.value.contains(outputIndex)
+            OffscreenOutputKind.OMT -> presenterManager.omtIdentifying.value.contains(outputIndex)
+        }
+        // A musician's transpose is a Browser Source feature: its musician page is where it is
+        // set. NDI outputs draw the song in the key it is written in.
+        val transposes by presenterManager.browserSourceTranspose.collectAsState()
+        val fromBrowser = context.kind == OffscreenOutputKind.BROWSER_SOURCE
+        val transposeSteps = transposes[outputIndex].takeIf { fromBrowser } ?: 0
+        val isLowerThird = profile.isLowerThird
+        val isStageMonitor = profile.displayMode == Constants.DISPLAY_MODE_STAGE_MONITOR
+        val outputRole = Constants.OUTPUT_ROLE_NORMAL
+        // General per-output background toggle — same field/logic as native output
+        // (Main.kt). look.background.bible/songs below are an additional
+        // layer on top of this, not a replacement for it.
+        val showBg = if (isLowerThird) profile.look.background.lowerThird else profile.look.background.fullscreen
+        // One tile of a merged picture shows only its own part of it -- see MergeTile.kt. The
+        // identify card below is left out of that, so it names this output, not the picture.
+        val mergeOutput = Constants.previewOutputKey(context.kind.previewKind, outputIndex)
+        val merge = remember(globalSettings.projectionSettings) {
+            globalSettings.projectionSettings.liveMerges()[mergeOutput]
+        }
 
-            if (isIdentifying) {
-                IdentifyCard(identifyLabel(context.kind, rawScreenAssignment, outputIndex))
-            } else MergedTile(merge, mergeOutput) { if (isStageMonitor) {
-                OffscreenStageMonitor(appSettings, profile, effectiveMode, transposeSteps, presenterManager)
-            } else {
-                PresenterScreen(
-                    appSettings = appSettings,
-                    outputRole = outputRole,
-                    isLowerThird = isLowerThird,
-                    showBackground = showBg
-                ) {
-                    // Mode-to-mode crossfade, as the real output windows do it.
-                    val modeCrossfadeDuration = BrowserSourceVideoRenderer.crossfadeDurationMs(
-                        appSettings.bibleSettings.crossfade, appSettings.bibleSettings.transitionDuration.toInt(),
-                        appSettings.songSettings.crossfade, appSettings.songSettings.transitionDuration.toInt()
-                    )
-                    val screenCrossfadeActive = rememberScreenCrossfadeActive(appSettings, effectiveMode)
-                    val modeContent: @Composable (Presenting) -> Unit = { mode ->
-                        val showsContent = showsContentFor(mode, profile)
-                        if (mode != Presenting.NONE && showsContent) {
-                            CompositionLocalProvider(
-                                LocalLottieBandClock provides presenterManager.lottieBandClock,
-                                LocalTitleSlideClock provides presenterManager.titleSlideClock,
-                                LocalBandSongLineIndex provides presenterManager.bandSongLineIndex.value,
-                                LocalBandOutgoing provides presenterManager.bandOutgoing.value,
-                            ) {
-                            LowerThirdLayout(mode, profile, appSettings, showBg) {
-                            OutputLayers(
-                                mode = mode,
-                                surface = OutputSurface(
-                                    kind = OutputSurfaceKind.OFFSCREEN,
-                                    profile = profile,
-                                    appSettings = appSettings,
-                                    presenterManager = presenterManager,
-                                    outputRole = outputRole,
-                                    showBg = showBg,
-                                    mediaViewModel = mediaViewModel,
-                                    sttManager = context.sttManager,
-                                    qrCodeUrl = qaQrCodeUrl(
-                                        context.qaDisplayUrlState?.value.orEmpty(),
-                                        context.serverUrlState?.value.orEmpty(),
-                                    ),
-                                ),
-                            )
-                            }
+        if (isIdentifying) {
+            IdentifyCard(identifyLabel(context.kind, rawScreenAssignment, outputIndex))
+        } else {
+            MergedTile(merge, mergeOutput) {
+                if (isStageMonitor) {
+                    OffscreenStageMonitor(appSettings, profile, effectiveMode, transposeSteps, presenterManager)
+                } else {
+                    PresenterScreen(
+                        appSettings = appSettings,
+                        outputRole = outputRole,
+                        isLowerThird = isLowerThird,
+                        showBackground = showBg,
+                    ) {
+                        // Mode-to-mode crossfade, as the real output windows do it.
+                        val modeCrossfadeDuration = BrowserSourceVideoRenderer.crossfadeDurationMs(
+                            appSettings.bibleSettings.crossfade,
+                            appSettings.bibleSettings.transitionDuration.toInt(),
+                            appSettings.songSettings.crossfade,
+                            appSettings.songSettings.transitionDuration.toInt(),
+                        )
+                        val screenCrossfadeActive = rememberScreenCrossfadeActive(appSettings, effectiveMode)
+                        val modeContent: @Composable (Presenting) -> Unit = { mode ->
+                            val showsContent = showsContentFor(mode, profile)
+                            if (mode != Presenting.NONE && showsContent) {
+                                CompositionLocalProvider(
+                                    LocalLottieBandClock provides presenterManager.lottieBandClock,
+                                    LocalTitleSlideClock provides presenterManager.titleSlideClock,
+                                    LocalBandSongLineIndex provides presenterManager.bandSongLineIndex.value,
+                                    LocalBandOutgoing provides presenterManager.bandOutgoing.value,
+                                ) {
+                                    LowerThirdLayout(mode, profile, appSettings, showBg) {
+                                        OutputLayers(
+                                            mode = mode,
+                                            surface = OutputSurface(
+                                                kind = OutputSurfaceKind.OFFSCREEN,
+                                                profile = profile,
+                                                appSettings = appSettings,
+                                                presenterManager = presenterManager,
+                                                outputRole = outputRole,
+                                                showBg = showBg,
+                                                mediaViewModel = mediaViewModel,
+                                                sttManager = context.sttManager,
+                                                qrCodeUrl = qaQrCodeUrl(
+                                                    context.qaDisplayUrlState?.value.orEmpty(),
+                                                    context.serverUrlState?.value.orEmpty(),
+                                                ),
+                                            ),
+                                        )
+                                    }
+                                }
                             }
                         }
+                        Crossfade(
+                            targetState = effectiveMode,
+                            animationSpec = if (screenCrossfadeActive) tween(modeCrossfadeDuration) else snap(),
+                        ) { mode -> modeContent(mode) }
+                        OverlayModes(presenterManager, profile, effectiveMode, modeContent)
                     }
-                    Crossfade(
-                        targetState = effectiveMode,
-                        animationSpec = if (screenCrossfadeActive) tween(modeCrossfadeDuration) else snap()
-                    ) { mode -> modeContent(mode) }
-                    OverlayModes(presenterManager, profile, effectiveMode, modeContent)
                 }
             }
-            }
         }
+    }
 }
 
 /**
@@ -190,8 +192,10 @@ fun OffscreenOutputContent(
 private fun rememberScreenCrossfadeActive(appSettings: AppSettings, effectiveMode: Presenting): Boolean {
     var prevEffectiveMode by remember { mutableStateOf(effectiveMode) }
     val active = BrowserSourceVideoRenderer.isScreenCrossfadeActive(
-        appSettings.bibleSettings.crossfade, appSettings.songSettings.crossfade,
-        effectiveMode, prevEffectiveMode
+        appSettings.bibleSettings.crossfade,
+        appSettings.songSettings.crossfade,
+        effectiveMode,
+        prevEffectiveMode,
     )
     if (effectiveMode != prevEffectiveMode) prevEffectiveMode = effectiveMode
     return active
@@ -202,7 +206,7 @@ private fun rememberScreenCrossfadeActive(appSettings: AppSettings, effectiveMod
 private fun IdentifyCard(label: String) {
     Box(
         modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.75f)),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         BasicText(
             text = label,
@@ -210,8 +214,8 @@ private fun IdentifyCard(label: String) {
                 color = Color.White,
                 fontSize = 96.sp,
                 fontWeight = FontWeight.Bold,
-                textAlign = TextAlign.Center
-            )
+                textAlign = TextAlign.Center,
+            ),
         )
     }
 }
@@ -257,7 +261,7 @@ private fun OffscreenStageMonitor(
         displayedQuestion = presenterManager.displayedQuestion.value,
         qaSettings = appSettings.qaSettings,
         displayedDictionaryEntry = presenterManager.displayedDictionaryEntry.value,
-        dictionarySettings = appSettings.dictionarySettings
+        dictionarySettings = appSettings.dictionarySettings,
     )
 }
 

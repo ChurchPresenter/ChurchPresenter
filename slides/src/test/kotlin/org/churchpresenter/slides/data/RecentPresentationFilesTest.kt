@@ -32,7 +32,10 @@ class RecentPresentationFilesTest {
 
     private val swap = RecentFilesSwap(
         readPaths = { RecentPresentationFiles.file to RecentPresentationFiles.pinnedFile },
-        writePaths = { f, p -> RecentPresentationFiles.file = f; RecentPresentationFiles.pinnedFile = p },
+        writePaths = { f, p ->
+            RecentPresentationFiles.file = f
+            RecentPresentationFiles.pinnedFile = p
+        },
         entries = RecentPresentationFiles.files,
         pinned = RecentPresentationFiles.pinned,
         prefix = "cp-recent-presentation-files",
@@ -57,13 +60,19 @@ class RecentPresentationFilesTest {
     }
 
     private fun savedRecents(): List<String> = flushWrites().let {
-        if (!recentsFile.exists()) emptyList()
-        else Json.decodeFromString(ListSerializer(String.serializer()), recentsFile.readText())
+        if (!recentsFile.exists()) {
+            emptyList()
+        } else {
+            Json.decodeFromString(ListSerializer(String.serializer()), recentsFile.readText())
+        }
     }
 
     private fun savedPinned(): List<String> = flushWrites().let {
-        if (!pinnedFile.exists()) emptyList()
-        else Json.decodeFromString(ListSerializer(String.serializer()), pinnedFile.readText())
+        if (!pinnedFile.exists()) {
+            emptyList()
+        } else {
+            Json.decodeFromString(ListSerializer(String.serializer()), pinnedFile.readText())
+        }
     }
 
     private val recents get() = RecentPresentationFiles.files.toList()
@@ -254,10 +263,12 @@ class RecentPresentationFilesTest {
     @Test
     fun `a list saved by a build with a bigger cap is trimmed on the way in`() {
         recentsFile.parentFile?.mkdirs()
-        recentsFile.writeText(Json.encodeToString(
-            ListSerializer(String.serializer()),
-            (1..25).map { "/decks/deck$it.pptx" },
-        ))
+        recentsFile.writeText(
+            Json.encodeToString(
+                ListSerializer(String.serializer()),
+                (1..25).map { "/decks/deck$it.pptx" },
+            ),
+        )
 
         reload()
 

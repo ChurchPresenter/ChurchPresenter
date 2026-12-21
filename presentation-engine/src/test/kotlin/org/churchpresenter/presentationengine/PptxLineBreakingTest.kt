@@ -8,17 +8,17 @@ import org.apache.poi.sl.usermodel.TextParagraph
 import org.apache.poi.xslf.usermodel.XMLSlideShow
 import org.apache.poi.xslf.usermodel.XSLFTextBox
 import org.apache.poi.xslf.usermodel.XSLFTextRun
+import org.churchpresenter.presentationengine.fonts.SlideFontRegistry
 import org.churchpresenter.presentationengine.pptx.SlideDrawFactory
 import org.openxmlformats.schemas.drawingml.x2006.main.CTRegularTextRun
 import java.awt.Color
 import java.awt.Font
 import java.awt.Graphics2D
 import java.awt.Rectangle
+import java.awt.font.TextAttribute
 import java.awt.font.TextLayout
 import java.awt.geom.Rectangle2D
 import java.awt.image.BufferedImage
-import java.awt.font.TextAttribute
-import org.churchpresenter.presentationengine.fonts.SlideFontRegistry
 import kotlin.math.ceil
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -59,7 +59,7 @@ class PptxLineBreakingTest {
             box.anchor = Rectangle2D.Double(0.0, 0.0, width, 400.0)
             box.leftInset = 0.0
             box.rightInset = 0.0
-            box.clearText()
+            box.removeAllParagraphs()
             val run = box.addNewTextParagraph().addNewTextRun()
             run.setText(text)
             run.fontSize = size
@@ -157,7 +157,7 @@ class PptxLineBreakingTest {
         XMLSlideShow().use { ppt ->
             val box = ppt.createSlide().createTextBox()
             box.anchor = Rectangle(0, 0, 300, 60)
-            box.clearText()
+            box.removeAllParagraphs()
             val run = box.addNewTextParagraph().addNewTextRun()
             run.setText("Linked")
             run.fontSize = size
@@ -206,7 +206,7 @@ class PptxLineBreakingTest {
             XMLSlideShow().use { ppt ->
                 val box = ppt.createSlide().createTextBox()
                 box.anchor = Rectangle(0, 0, 300, 120)
-                box.clearText()
+                box.removeAllParagraphs()
                 repeat(2) {
                     val paragraph = box.addNewTextParagraph()
                     if (on) {
@@ -215,7 +215,10 @@ class PptxLineBreakingTest {
                         paragraph.leftMargin = 30.0
                         paragraph.indent = -30.0
                     }
-                    paragraph.addNewTextRun().apply { setText("Item"); fontSize = size }
+                    paragraph.addNewTextRun().apply {
+                        setText("Item")
+                        fontSize = size
+                    }
                 }
                 val canvas = BufferedImage(300, 120, BufferedImage.TYPE_INT_ARGB)
                 val graphics = canvas.createGraphics()

@@ -27,10 +27,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.unit.Dp
-import org.churchpresenter.theme.ThemeColors
-import org.churchpresenter.theme.ElevationLevel
-import org.churchpresenter.theme.StateAlpha
-import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.defaults.IconSegmentDefaults
 import org.churchpresenter.hosanna.composables.defaults.SplitButtonDefaults
 import org.churchpresenter.hosanna.composables.foundation.ButtonState
@@ -40,19 +36,24 @@ import org.churchpresenter.hosanna.composables.foundation.IconSegmentTrack
 import org.churchpresenter.hosanna.composables.foundation.SegmentGlyph
 import org.churchpresenter.hosanna.composables.foundation.SegmentRole
 import org.churchpresenter.hosanna.composables.foundation.buttonState
+import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
 import org.churchpresenter.hosanna.composables.foundation.focusRing
 import org.churchpresenter.hosanna.composables.model.TextStyleToggle
-import org.churchpresenter.theme.elevationShadow
 import org.churchpresenter.icons.generated.resources.Res
 import org.churchpresenter.icons.generated.resources.ic_arrow_down
 import org.churchpresenter.icons.generated.resources.ic_format_bold
 import org.churchpresenter.icons.generated.resources.ic_format_italic
+import org.churchpresenter.icons.generated.resources.ic_format_outline
 import org.churchpresenter.icons.generated.resources.ic_format_shadow
 import org.churchpresenter.icons.generated.resources.ic_format_strikethrough
 import org.churchpresenter.icons.generated.resources.ic_format_underline
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.ElevationLevel
+import org.churchpresenter.theme.StateAlpha
+import org.churchpresenter.theme.ThemeColors
+import org.churchpresenter.theme.elevationShadow
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
-import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
 
 internal fun TextStyleToggle.icon(): DrawableResource = when (this) {
     TextStyleToggle.Bold -> Res.drawable.ic_format_bold
@@ -60,10 +61,14 @@ internal fun TextStyleToggle.icon(): DrawableResource = when (this) {
     TextStyleToggle.Underline -> Res.drawable.ic_format_underline
     TextStyleToggle.Strikethrough -> Res.drawable.ic_format_strikethrough
     TextStyleToggle.Shadow -> Res.drawable.ic_format_shadow
+    TextStyleToggle.Outline -> Res.drawable.ic_format_outline
 }
 
+private val DefaultTextStyles = TextStyleToggle.entries.toSet() - TextStyleToggle.Outline
+
 /**
- * Bold, italic, underline, strikethrough and shadow toggles in one group. A style can be mixed across a selection.
+ * Bold, italic, underline, strikethrough and shadow toggles in one group, and outline where [shown] asks for it. A
+ * style can be mixed across a selection.
  *
  * @param states each style's state: on, off or mixed.
  * @param onToggle called with the style pressed.
@@ -72,7 +77,7 @@ internal fun TextStyleToggle.icon(): DrawableResource = when (this) {
  * @param interactionSources per style; pass them to watch or freeze each toggle's looks.
  * @param enabled whether any style can be pressed.
  * @param disabled styles that cannot be pressed right now.
- * @param shown the styles drawn at all.
+ * @param shown the styles drawn at all; all but outline unless given.
  */
 @Composable
 fun TextStyleToggles(
@@ -84,7 +89,7 @@ fun TextStyleToggles(
         remember { TextStyleToggle.entries.associateWith { MutableInteractionSource() } },
     enabled: Boolean = true,
     disabled: Set<TextStyleToggle> = emptySet(),
-    shown: Set<TextStyleToggle> = TextStyleToggle.entries.toSet(),
+    shown: Set<TextStyleToggle> = DefaultTextStyles,
 ) {
     IconSegmentGroup(
         options = TextStyleToggle.entries.filter { it in shown }.map {
@@ -195,7 +200,11 @@ fun SplitToggleButton(
                 enabled = enabled,
                 contentDescription = optionsContentDescription,
                 click = Modifier.clickable(
-                    optionsInteractionSource, null, enabled, role = Role.Button, onClick = onOpenOptions,
+                    optionsInteractionSource,
+                    null,
+                    enabled,
+                    role = Role.Button,
+                    onClick = onOpenOptions,
                 ),
             ) {
                 SegmentGlyph(painterResource(Res.drawable.ic_arrow_down), base.content, SplitButtonDefaults.ChevronIcon)

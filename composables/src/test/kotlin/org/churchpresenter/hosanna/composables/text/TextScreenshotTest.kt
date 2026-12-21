@@ -1,6 +1,5 @@
 package org.churchpresenter.hosanna.composables.text
 
-import org.churchpresenter.hosanna.composables.surface.Panel
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.width
 import androidx.compose.ui.Modifier
@@ -10,6 +9,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.testing.hosannaComponent
 import org.churchpresenter.theme.AppTheme
 import kotlin.test.Test

@@ -7,6 +7,7 @@ import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -18,7 +19,6 @@ import org.churchpresenter.settings.PropDefinition
 import org.churchpresenter.settings.PropKind
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import androidx.compose.ui.test.onNodeWithContentDescription
 
 /** The Props dialog: switching props on and off, and adding, editing and deleting them. */
 class PropsDialogContentTest {
@@ -86,13 +86,13 @@ class PropsDialogContentTest {
     @Test
     fun `a countdown keeps its time, and a prop with no name is named for its kind`() =
         dialog(props = emptyList()) { seen ->
-        onNodeWithTag(PROP_ADD_TAG).performClick()
-        onNodeWithTag(propKindTag(PropKind.COUNTDOWN)).performClick()
-        field(PROP_COUNTDOWN_TAG).performTextInput("10:30:00")
-        onNodeWithTag(PROP_SAVE_TAG).performClick()
-        assertEquals("countdown", seen.props?.single()?.name)
-        assertEquals("10:30", seen.props?.single()?.countdownTo)
-    }
+            onNodeWithTag(PROP_ADD_TAG).performClick()
+            onNodeWithTag(propKindTag(PropKind.COUNTDOWN)).performClick()
+            field(PROP_COUNTDOWN_TAG).performTextInput("10:30:00")
+            onNodeWithTag(PROP_SAVE_TAG).performClick()
+            assertEquals("countdown", seen.props?.single()?.name)
+            assertEquals("10:30", seen.props?.single()?.countdownTo)
+        }
 
     @Test
     fun `a picture is chosen for a prop being edited`() = dialog { seen ->

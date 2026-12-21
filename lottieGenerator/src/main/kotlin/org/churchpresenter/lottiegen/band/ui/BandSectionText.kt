@@ -1,16 +1,7 @@
 package org.churchpresenter.lottiegen.band.ui
 
-import org.churchpresenter.hosanna.composables.model.TextStyleToggle
-import org.churchpresenter.hosanna.composables.button.TextStyleToggles
-import androidx.compose.ui.state.ToggleableState
-import org.churchpresenter.hosanna.composables.model.SegmentedButtonSize
-import org.churchpresenter.hosanna.composables.model.SegmentedOption
-import org.churchpresenter.hosanna.composables.button.SegmentedButton
-import org.churchpresenter.hosanna.composables.model.MenuEntry
-import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -18,7 +9,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.sp
+import androidx.compose.ui.state.ToggleableState
+import org.churchpresenter.hosanna.composables.button.SegmentedButton
+import org.churchpresenter.hosanna.composables.button.TextStyleToggles
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.model.SegmentedButtonSize
+import org.churchpresenter.hosanna.composables.model.SegmentedOption
+import org.churchpresenter.hosanna.composables.model.TextStyleToggle
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.lottiegen.band.BandFontPicker
 import org.churchpresenter.lottiegen.band.BibleLottieGenConfig
 import org.churchpresenter.lottiegen.band.BibleLottieGenViewModel
@@ -27,7 +27,6 @@ import org.churchpresenter.lottiegen.lottie.rememberSystemFonts
 import org.churchpresenter.lottiegen.model.LottieFont
 import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.Tokens
-import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing08
 
@@ -86,12 +85,16 @@ internal fun TextSection(viewModel: BibleLottieGenViewModel, fontPicker: BandFon
     // colour is the preview's and the app's Bible settings supply the real one.
     Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
         HexAlphaField(
-            Strings.bandLabel("preview_text_1", kind).substringBefore(' '), cfg.previewTextColor, cfg.textAlpha,
+            Strings.bandLabel("preview_text_1", kind).substringBefore(' '),
+            cfg.previewTextColor,
+            cfg.textAlpha,
             onChange = { c, a -> viewModel.updateConfig { it.copy(previewTextColor = c, textAlpha = a) } },
             modifier = Modifier.weight(1f),
         )
         HexAlphaField(
-            Strings.bandLabel("reference", kind), cfg.previewReferenceColor, cfg.referenceAlpha,
+            Strings.bandLabel("reference", kind),
+            cfg.previewReferenceColor,
+            cfg.referenceAlpha,
             onChange = { c, a -> viewModel.updateConfig { it.copy(previewReferenceColor = c, referenceAlpha = a) } },
             modifier = Modifier.weight(1f),
         )
@@ -99,20 +102,38 @@ internal fun TextSection(viewModel: BibleLottieGenViewModel, fontPicker: BandFon
     SliderGrid(
         listOf(
             GridSlider(
-                Strings.bandLabel("text_size", kind), cfg.previewTextSizePx, MAX_PREVIEW_SIZE, MIN_PREVIEW_SIZE,
+                Strings.bandLabel("text_size", kind),
+                cfg.previewTextSizePx,
+                MAX_PREVIEW_SIZE,
+                MIN_PREVIEW_SIZE,
             ) { v -> viewModel.updateConfig { it.copy(previewTextSizePx = v) } },
             GridSlider(
-                Strings.bandLabel("reference_size", kind), cfg.previewReferenceSizePx, MAX_PREVIEW_SIZE,
+                Strings.bandLabel("reference_size", kind),
+                cfg.previewReferenceSizePx,
+                MAX_PREVIEW_SIZE,
                 MIN_PREVIEW_SIZE,
             ) { v -> viewModel.updateConfig { it.copy(previewReferenceSizePx = v) } },
         ),
     )
     EnumDropdown(
-        Strings.textShaping, cfg.textShaping, TextShaping.entries, { Strings.bandEnumLabel("shaping", it.key) },
+        Strings.textShaping,
+        cfg.textShaping,
+        TextShaping.entries,
+        { Strings.bandEnumLabel("shaping", it.key) },
     ) { v -> viewModel.updateConfig { it.copy(textShaping = v) } }
-    Text(Strings.textShapingHint, fontSize = AppTheme.typography.overline.fontSize, lineHeight = 14.sp,
-        color = Tokens.HintText)
+    Text(
+        Strings.textShapingHint,
+        fontSize = AppTheme.typography.overline.fontSize,
+        color = Tokens.HintText,
+    )
     Hairline()
+    BandSampleTextFields(viewModel, kind)
+}
+
+/** The sample verse and reference the preview draws, one tab per language the layout has a cell for. */
+@Composable
+private fun BandSampleTextFields(viewModel: BibleLottieGenViewModel, kind: String) {
+    val cfg = viewModel.config
     var lang by remember { mutableStateOf(0) }
     // As many tabs as the layout has cells for -- one for [SlotLayout.SINGLE], up to four for a
     // grid -- so a language whose tab has scrolled out of reach by a layout change is never left

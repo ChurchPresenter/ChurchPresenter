@@ -6,33 +6,32 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.canvas_placeholder_camera
 import org.churchpresenter.strings.generated.resources.background_camera_option
+import org.churchpresenter.strings.generated.resources.canvas_placeholder_camera
 import org.churchpresenter.strings.generated.resources.canvas_placeholder_ndi
 import org.churchpresenter.strings.generated.resources.canvas_placeholder_ndi_default
 import org.churchpresenter.strings.generated.resources.canvas_placeholder_ndi_waiting
 import org.churchpresenter.strings.generated.resources.canvas_placeholder_omt
 import org.churchpresenter.strings.generated.resources.canvas_placeholder_omt_default
 import org.churchpresenter.strings.generated.resources.canvas_placeholder_screen_capture
-import org.churchpresenter.core.models.scene.SceneSource
-
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.graphics.ImageBitmap
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -44,7 +43,7 @@ internal fun CameraSourceContent(
     if (source.devicePath.isBlank()) {
         Box(
             modifier = modifier.fillMaxSize().background(Color.DarkGray),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             Text(
                 text = if (source.deviceName.isNotEmpty()) {
@@ -53,7 +52,7 @@ internal fun CameraSourceContent(
                     stringResource(Res.string.background_camera_option)
                 },
                 color = Color.White,
-                fontSize = 14.sp
+                fontSize = 14.sp,
             )
         }
         return
@@ -87,12 +86,12 @@ internal fun CameraSourceContent(
             bitmap = frame!!,
             contentDescription = source.deviceName,
             contentScale = ContentScale.Crop,
-            modifier = modifier.fillMaxSize()
+            modifier = modifier.fillMaxSize(),
         )
     } else {
         Box(
             modifier = modifier.fillMaxSize().background(Color.DarkGray),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             val shownError = error?.takeIf { showDiagnostics }
             Text(
@@ -104,7 +103,7 @@ internal fun CameraSourceContent(
                     },
                 color = if (shownError != null) Color(SOURCE_ERROR_TEXT_COLOR) else Color.White,
                 fontSize = 14.sp,
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
             )
         }
     }
@@ -146,14 +145,17 @@ internal fun NdiSourceContent(source: SceneSource.NdiSource, modifier: Modifier)
             bitmap = shown,
             contentDescription = label,
             contentScale = ContentScale.Fit,
-            modifier = modifier.fillMaxSize()
+            modifier = modifier.fillMaxSize(),
         )
     } else {
         // Connected but with nothing on the wire yet is "waiting"; not connected is a runtime that
         // is not installed or a source that has gone away, and the two read differently on purpose.
         NetworkSourcePlaceholder(
-            text = if (connected) stringResource(Res.string.canvas_placeholder_ndi_waiting, label)
-                   else stringResource(Res.string.canvas_placeholder_ndi, label),
+            text = if (connected) {
+                stringResource(Res.string.canvas_placeholder_ndi_waiting, label)
+            } else {
+                stringResource(Res.string.canvas_placeholder_ndi, label)
+            },
             modifier = modifier,
         )
     }
@@ -191,12 +193,15 @@ internal fun OmtSourceContent(source: SceneSource.OmtSource, modifier: Modifier)
             bitmap = shown,
             contentDescription = source.sourceAddress,
             contentScale = ContentScale.Fit,
-            modifier = modifier.fillMaxSize()
+            modifier = modifier.fillMaxSize(),
         )
     } else {
         NetworkSourcePlaceholder(
-            text = if (connected) stringResource(Res.string.canvas_placeholder_ndi_waiting, source.sourceAddress)
-                   else stringResource(Res.string.canvas_placeholder_omt, source.sourceAddress),
+            text = if (connected) {
+                stringResource(Res.string.canvas_placeholder_ndi_waiting, source.sourceAddress)
+            } else {
+                stringResource(Res.string.canvas_placeholder_omt, source.sourceAddress)
+            },
             modifier = modifier,
         )
     }
@@ -206,7 +211,7 @@ internal fun OmtSourceContent(source: SceneSource.OmtSource, modifier: Modifier)
 private fun NetworkSourcePlaceholder(text: String, modifier: Modifier) {
     Box(
         modifier = modifier.fillMaxSize().background(Color.DarkGray),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Text(text = text, color = Color.White, fontSize = 14.sp, textAlign = TextAlign.Center)
     }
@@ -230,7 +235,7 @@ internal fun ScreenCaptureSourceContent(source: SceneSource.ScreenCaptureSource,
 
     Box(
         modifier = modifier.fillMaxSize().background(Color.Black),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         val currentFrame = frame
         if (currentFrame != null) {
@@ -238,7 +243,7 @@ internal fun ScreenCaptureSourceContent(source: SceneSource.ScreenCaptureSource,
                 painter = BitmapPainter(currentFrame),
                 contentDescription = null,
                 modifier = Modifier.fillMaxSize(),
-                contentScale = ContentScale.Fit
+                contentScale = ContentScale.Fit,
             )
         } else {
             Text(stringResource(Res.string.canvas_placeholder_screen_capture), color = Color.White, fontSize = 14.sp)

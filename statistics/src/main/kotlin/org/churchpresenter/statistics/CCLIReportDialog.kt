@@ -1,25 +1,17 @@
 package org.churchpresenter.statistics
 
-import org.churchpresenter.hosanna.composables.navigation.TabRow
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.hosanna.composables.surface.AlertDialog
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -31,9 +23,23 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.navigation.TabRow
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.sharedui.utils.AppWindowRoot
+import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import org.churchpresenter.sharedui.utils.OwnedDialogWindow
+import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.obs_mode_bible
+import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.ccli_export_csv
 import org.churchpresenter.strings.generated.resources.ccli_export_xls
 import org.churchpresenter.strings.generated.resources.ccli_exported_error
@@ -42,38 +48,32 @@ import org.churchpresenter.strings.generated.resources.ccli_file_chooser_csv
 import org.churchpresenter.strings.generated.resources.ccli_file_chooser_xls
 import org.churchpresenter.strings.generated.resources.ccli_file_filter_csv
 import org.churchpresenter.strings.generated.resources.ccli_file_filter_xls
-import org.churchpresenter.strings.generated.resources.obs_mode_songs
 import org.churchpresenter.strings.generated.resources.ccli_no_events
-import org.churchpresenter.strings.generated.resources.cancel
+import org.churchpresenter.strings.generated.resources.ccli_report_title
+import org.churchpresenter.strings.generated.resources.ccli_tab_activity
 import org.churchpresenter.strings.generated.resources.clear_statistics
+import org.churchpresenter.strings.generated.resources.close
 import org.churchpresenter.strings.generated.resources.confirm_delete
 import org.churchpresenter.strings.generated.resources.delete_saved_string
-import org.churchpresenter.strings.generated.resources.ccli_report_title
+import org.churchpresenter.strings.generated.resources.obs_mode_bible
+import org.churchpresenter.strings.generated.resources.obs_mode_songs
 import org.churchpresenter.strings.generated.resources.stats_clear_all_confirm
 import org.churchpresenter.strings.generated.resources.stats_clear_item_confirm
 import org.churchpresenter.strings.generated.resources.stats_period_all_time
+import org.churchpresenter.strings.generated.resources.stats_period_custom
 import org.churchpresenter.strings.generated.resources.stats_period_last_12_months
 import org.churchpresenter.strings.generated.resources.stats_period_last_3_months
 import org.churchpresenter.strings.generated.resources.stats_period_last_6_months
-import org.churchpresenter.strings.generated.resources.stats_period_custom
-import org.churchpresenter.strings.generated.resources.ccli_tab_activity
-import org.churchpresenter.strings.generated.resources.close
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import org.churchpresenter.sharedui.utils.LocalMainWindowState
-import org.churchpresenter.sharedui.utils.AppWindowRoot
-import org.churchpresenter.theme.ThemeMode
-import org.jetbrains.compose.resources.stringResource
-import java.time.LocalDate
-import java.time.ZoneId
-import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.spacing32
+import org.churchpresenter.theme.ThemeMode
+import org.jetbrains.compose.resources.stringResource
+import java.time.LocalDate
+import java.time.ZoneId
 
 /** The tab indices, so the filter row can tell which library it is narrowing. */
 private const val SONGS_TAB = 0
@@ -96,7 +96,7 @@ fun CCLIReportDialog(
         onCloseRequest = onDismiss,
         state = rememberCenteredDialogState(mainWindowState, 1140.dp, 820.dp),
         title = stringResource(Res.string.ccli_report_title),
-        resizable = true
+        resizable = true,
     ) {
         CCLIReportContent(
             theme = theme,
@@ -168,7 +168,8 @@ fun CCLIReportContent(
     val successMsg = stringResource(Res.string.ccli_exported_success)
     val errorMsg = stringResource(Res.string.ccli_exported_error)
     val onExported: (Boolean) -> Unit = { ok ->
-        statusIsSuccess = ok; statusMessage = if (ok) successMsg else errorMsg
+        statusIsSuccess = ok
+        statusMessage = if (ok) successMsg else errorMsg
     }
 
     AppWindowRoot(theme = theme) {
@@ -219,13 +220,15 @@ fun CCLIReportContent(
             if (pending != null) {
                 ConfirmClearDialog(
                     message = stringResource(
-                        Res.string.stats_clear_item_confirm, pending.label, periodLabel(range.activePeriod),
+                        Res.string.stats_clear_item_confirm,
+                        pending.label,
+                        periodLabel(range.activePeriod),
                     ),
                     onConfirm = {
                         pendingClear = null
                         clearThenReload { pending.clear(range.fromMs(), range.toMs()) }
                     },
-                    onDismiss = { pendingClear = null }
+                    onDismiss = { pendingClear = null },
                 )
             }
 
@@ -237,7 +240,7 @@ fun CCLIReportContent(
                         statusMessage = null
                         clearThenReload { statisticsManager.clearStatistics() }
                     },
-                    onDismiss = { confirmClearAll = false }
+                    onDismiss = { confirmClearAll = false },
                 )
             }
         }
@@ -300,7 +303,7 @@ private fun ColumnScope.NoEventsMessage() {
             style = AppTheme.typography.body,
             color = AppTheme.colors.onSurfaceVariant,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(spacing32)
+            modifier = Modifier.padding(spacing32),
         )
     }
 }
@@ -324,7 +327,7 @@ private fun ReportFooter(
             } else {
                 AppTheme.colors.error
             },
-            modifier = Modifier.padding(horizontal = spacing16, vertical = spacing02)
+            modifier = Modifier.padding(horizontal = spacing16, vertical = spacing02),
         )
     }
 
@@ -333,7 +336,7 @@ private fun ReportFooter(
     Row(
         modifier = Modifier.fillMaxWidth().background(AppTheme.colors.surface).padding(spacing12),
         horizontalArrangement = Arrangement.spacedBy(spacing08),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         exports()
 
@@ -372,7 +375,7 @@ private fun ConfirmClearDialog(message: String, onConfirm: () -> Unit, onDismiss
                 onClick = onDismiss,
                 hierarchy = ButtonHierarchy.Tertiary,
             )
-        }
+        },
     )
 }
 
@@ -388,16 +391,20 @@ private fun RowScope.ReportExports(
     ExportButton(
         label = stringResource(Res.string.ccli_export_csv),
         file = ExportFile(
-            "ccli_report.csv", "csv",
-            stringResource(Res.string.ccli_file_filter_csv), stringResource(Res.string.ccli_file_chooser_csv),
+            "ccli_report.csv",
+            "csv",
+            stringResource(Res.string.ccli_file_filter_csv),
+            stringResource(Res.string.ccli_file_chooser_csv),
         ),
         onExported = onExported,
     ) { file -> statisticsManager.exportCcliCsv(file, range.fromMs(), range.toMs()) }
     ExportButton(
         label = stringResource(Res.string.ccli_export_xls),
         file = ExportFile(
-            "ccli_report.xls", "xls",
-            stringResource(Res.string.ccli_file_filter_xls), stringResource(Res.string.ccli_file_chooser_xls),
+            "ccli_report.xls",
+            "xls",
+            stringResource(Res.string.ccli_file_filter_xls),
+            stringResource(Res.string.ccli_file_chooser_xls),
         ),
         onExported = onExported,
     ) { file -> statisticsManager.exportFilteredXls(file, range.fromMs(), range.toMs()) }

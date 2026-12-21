@@ -1,11 +1,9 @@
 package org.churchpresenter.app.churchpresenter
 
-import kotlinx.coroutines.runBlocking
-import androidx.compose.ui.test.ComposeUiTest
-import org.churchpresenter.app.churchpresenter.remote.RemoteSongSelection
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
 import kotlinx.coroutines.Dispatchers
@@ -14,17 +12,19 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.yield
-import org.churchpresenter.statistics.StatisticsManager
-import org.churchpresenter.server.SelectBibleVerseRequest
+import org.churchpresenter.app.churchpresenter.remote.RemoteSongSelection
 import org.churchpresenter.bibletab.BibleViewModel
-import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.liveoutput.PresenterManager
+import org.churchpresenter.server.SelectBibleVerseRequest
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.models.Tabs
 import org.churchpresenter.slides.viewmodel.PicturesViewModel
 import org.churchpresenter.slides.viewmodel.PresentationViewModel
+import org.churchpresenter.statistics.StatisticsManager
 import java.awt.image.BufferedImage
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -130,7 +130,10 @@ class RemoteCommandFlowLifecycleTest {
                 onPresentationItemSelected = {},
                 onMediaItemSelected = {},
                 onSelectTab = { tabs += it },
-                pushCurrentSlideIfLive = { yield(); pushes++ },
+                pushCurrentSlideIfLive = {
+                    yield()
+                    pushes++
+                },
                 remotePresentationPlayPauseFlow = w.playPause,
                 remotePresentationLoopToggleFlow = w.loop,
                 remotePresentationGotoFlow = w.goto,
@@ -172,7 +175,11 @@ class RemoteCommandFlowLifecycleTest {
             picture = flowOf(ScheduleItem.PictureItem(id = "p", folderPath = "/x", folderName = "x", imageCount = 0)),
             presentation = flowOf(
                 ScheduleItem.PresentationItem(
-                    id = "d", filePath = "/d", fileName = "d", slideCount = 0, fileType = "pdf",
+                    id = "d",
+                    filePath = "/d",
+                    fileName = "d",
+                    slideCount = 0,
+                    fileType = "pdf",
                 ),
             ),
             media = flowOf(ScheduleItem.MediaItem(id = "m", mediaUrl = "u", mediaTitle = "t", mediaType = "local")),
@@ -244,7 +251,10 @@ class RemoteCommandFlowLifecycleTest {
                 Wired(
                     verse = flowOf(
                         SelectBibleVerseRequest(
-                            bookName = "John", chapter = 3, verseNumber = 16, verseText = "For God",
+                            bookName = "John",
+                            chapter = 3,
+                            verseNumber = 16,
+                            verseText = "For God",
                         ),
                     ),
                 )
@@ -292,7 +302,11 @@ class RemoteCommandFlowLifecycleTest {
             picture = later(ScheduleItem.PictureItem(id = "p", folderPath = "/x", folderName = "x", imageCount = 0)),
             presentation = later(
                 ScheduleItem.PresentationItem(
-                    id = "d", filePath = "/d", fileName = "d", slideCount = 0, fileType = "pdf",
+                    id = "d",
+                    filePath = "/d",
+                    fileName = "d",
+                    slideCount = 0,
+                    fileType = "pdf",
                 ),
             ),
             media = later(ScheduleItem.MediaItem(id = "m", mediaUrl = "u", mediaTitle = "t", mediaType = "local")),

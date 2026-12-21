@@ -1,19 +1,19 @@
 package org.churchpresenter.statistics
 
-import org.churchpresenter.core.models.io.LatestWriteQueue
-import org.churchpresenter.core.models.io.writeTextAtomically
-import java.io.File
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import org.churchpresenter.core.models.io.LatestWriteQueue
+import org.churchpresenter.core.models.io.writeTextAtomically
+import java.io.File
 
 // ── Aggregate statistics (existing, all-time) ─────────────────────────────────
 
 @Serializable
 data class DisplayStatistics(
     val songDisplayCounts: Map<String, SongDisplayEntry> = emptyMap(),
-    val verseDisplayCounts: Map<String, VerseDisplayEntry> = emptyMap()
+    val verseDisplayCounts: Map<String, VerseDisplayEntry> = emptyMap(),
 )
 
 @Serializable
@@ -21,7 +21,7 @@ data class SongDisplayEntry(
     val songNumber: Int = 0,
     val title: String = "",
     val songbook: String = "",
-    val count: Int = 0
+    val count: Int = 0,
 )
 
 @Serializable
@@ -30,7 +30,7 @@ data class VerseDisplayEntry(
     val bookName: String = "",
     val chapter: Int = 0,
     val verseNumber: Int = 0,
-    val count: Int = 0
+    val count: Int = 0,
 )
 
 // ── Timestamped event log ─────────────────────────────────────────────────────
@@ -41,7 +41,7 @@ data class SongPlayEvent(
     val title: String = "",
     val songbook: String = "",
     val author: String = "",
-    val timestamp: Long = 0L
+    val timestamp: Long = 0L,
 )
 
 @Serializable
@@ -50,13 +50,13 @@ data class VersePlayEvent(
     val bookName: String = "",
     val chapter: Int = 0,
     val verseNumber: Int = 0,
-    val timestamp: Long = 0L
+    val timestamp: Long = 0L,
 )
 
 @Serializable
 data class PlayEventLog(
     val songEvents: List<SongPlayEvent> = emptyList(),
-    val verseEvents: List<VersePlayEvent> = emptyList()
+    val verseEvents: List<VersePlayEvent> = emptyList(),
 )
 
 // ── Computed summaries (in-memory only) ───────────────────────────────────────
@@ -69,7 +69,7 @@ data class SongSummary(
     val ccliNumber: String,
     val count: Int,
     val firstUsed: Long,
-    val lastUsed: Long
+    val lastUsed: Long,
 )
 
 data class VerseSummary(
@@ -79,13 +79,13 @@ data class VerseSummary(
     val verseNumber: Int,
     val count: Int,
     val firstUsed: Long,
-    val lastUsed: Long
+    val lastUsed: Long,
 )
 
 data class ActivityPoint(
     val label: String,
     val songCount: Int,
-    val verseCount: Int
+    val verseCount: Int,
 )
 
 // ── Item identity ─────────────────────────────────────────────────────────────
@@ -135,7 +135,7 @@ internal fun Long.inRange(fromMs: Long?, toMs: Long?): Boolean =
 internal fun Map<String, SongDisplayEntry>.withSongCleared(
     key: SongKey,
     removed: Int,
-    clearAll: Boolean
+    clearAll: Boolean,
 ): Map<String, SongDisplayEntry> = mapNotNull { (mapKey, entry) ->
     if (entry.key() != key) return@mapNotNull mapKey to entry
     if (clearAll) return@mapNotNull null
@@ -147,7 +147,7 @@ internal fun Map<String, SongDisplayEntry>.withSongCleared(
 internal fun Map<String, VerseDisplayEntry>.withVerseCleared(
     key: VerseKey,
     removed: Int,
-    clearAll: Boolean
+    clearAll: Boolean,
 ): Map<String, VerseDisplayEntry> = mapNotNull { (mapKey, entry) ->
     if (entry.key() != key) return@mapNotNull mapKey to entry
     if (clearAll) return@mapNotNull null
@@ -182,16 +182,18 @@ class StatisticsManager {
             val key = songId.ifBlank { "$songbook::$songNumber" }
             val existing = statistics.songDisplayCounts[key]
             statistics = statistics.copy(
-                songDisplayCounts = statistics.songDisplayCounts + (key to SongDisplayEntry(
-                    songNumber = songNumber, title = title, songbook = songbook,
-                    count = (existing?.count ?: 0) + 1
-                ))
+                songDisplayCounts = statistics.songDisplayCounts + (
+                    key to SongDisplayEntry(
+                        songNumber = songNumber, title = title, songbook = songbook,
+                        count = (existing?.count ?: 0) + 1,
+                    )
+                    ),
             )
             eventLog = eventLog.copy(
                 songEvents = eventLog.songEvents + SongPlayEvent(
                     songNumber = songNumber, title = title, songbook = songbook,
-                    author = author, timestamp = System.currentTimeMillis()
-                )
+                    author = author, timestamp = System.currentTimeMillis(),
+                ),
             )
             files.save(statistics, eventLog)
         }
@@ -202,16 +204,18 @@ class StatisticsManager {
             val key = "$bibleName::$bookName::$chapter::$verseNumber"
             val existing = statistics.verseDisplayCounts[key]
             statistics = statistics.copy(
-                verseDisplayCounts = statistics.verseDisplayCounts + (key to VerseDisplayEntry(
-                    bibleName = bibleName, bookName = bookName, chapter = chapter,
-                    verseNumber = verseNumber, count = (existing?.count ?: 0) + 1
-                ))
+                verseDisplayCounts = statistics.verseDisplayCounts + (
+                    key to VerseDisplayEntry(
+                        bibleName = bibleName, bookName = bookName, chapter = chapter,
+                        verseNumber = verseNumber, count = (existing?.count ?: 0) + 1,
+                    )
+                    ),
             )
             eventLog = eventLog.copy(
                 verseEvents = eventLog.verseEvents + VersePlayEvent(
                     bibleName = bibleName, bookName = bookName, chapter = chapter,
-                    verseNumber = verseNumber, timestamp = System.currentTimeMillis()
-                )
+                    verseNumber = verseNumber, timestamp = System.currentTimeMillis(),
+                ),
             )
             files.save(statistics, eventLog)
         }
@@ -238,7 +242,7 @@ class StatisticsManager {
                         ccliNumber = ccliLookup.resolve(e.songbook, e.songNumber, e.title),
                         count = events.size,
                         firstUsed = events.minOf { it.timestamp },
-                        lastUsed = events.maxOf { it.timestamp }
+                        lastUsed = events.maxOf { it.timestamp },
                     )
                 }
                 .sortedByDescending { it.count }
@@ -258,7 +262,7 @@ class StatisticsManager {
                     verseNumber = e.verseNumber,
                     count = events.size,
                     firstUsed = events.minOf { it.timestamp },
-                    lastUsed = events.maxOf { it.timestamp }
+                    lastUsed = events.maxOf { it.timestamp },
                 )
             }
             .sortedByDescending { it.count }
@@ -278,7 +282,7 @@ class StatisticsManager {
         val removed = eventLog.songEvents.size - kept.size
         eventLog = eventLog.copy(songEvents = kept)
         statistics = statistics.copy(
-            songDisplayCounts = statistics.songDisplayCounts.withSongCleared(key, removed, clearAll)
+            songDisplayCounts = statistics.songDisplayCounts.withSongCleared(key, removed, clearAll),
         )
         files.save(statistics, eventLog)
         removed
@@ -291,7 +295,7 @@ class StatisticsManager {
         val removed = eventLog.verseEvents.size - kept.size
         eventLog = eventLog.copy(verseEvents = kept)
         statistics = statistics.copy(
-            verseDisplayCounts = statistics.verseDisplayCounts.withVerseCleared(key, removed, clearAll)
+            verseDisplayCounts = statistics.verseDisplayCounts.withVerseCleared(key, removed, clearAll),
         )
         files.save(statistics, eventLog)
         removed
@@ -313,7 +317,10 @@ private class StatisticsFiles(private val writer: LatestWriteQueue = LatestWrite
     private val statsFile = File(appDataDir, "statistics.json")
     private val logFile = File(appDataDir, "play_log.json")
 
-    private val jsonFormat = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+    private val jsonFormat = Json {
+        ignoreUnknownKeys = true
+        encodeDefaults = true
+    }
 
     // Each load waits for a write to the same file still on its way -- this manager's or another's.
     fun loadStatistics(): DisplayStatistics = try {

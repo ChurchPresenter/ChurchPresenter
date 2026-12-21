@@ -53,10 +53,12 @@ class ScheduleEdgeCasesTest {
         val items = readDroppedFiles(listOf(pics, a, File("loose.jpg"), orphan, clip, odd))
         assertEquals(
             listOf(
-                DroppedItem.PictureFolder(pics, 2), DroppedItem.Picture(a, 2),
+                DroppedItem.PictureFolder(pics, 2),
+                DroppedItem.Picture(a, 2),
                 DroppedItem.Picture(File("loose.jpg"), 1),
                 DroppedItem.Picture(orphan, 1),
-                DroppedItem.ByType(clip, DroppedFileAction.MEDIA), DroppedItem.Skipped(odd),
+                DroppedItem.ByType(clip, DroppedFileAction.MEDIA),
+                DroppedItem.Skipped(odd),
             ),
             items,
         )

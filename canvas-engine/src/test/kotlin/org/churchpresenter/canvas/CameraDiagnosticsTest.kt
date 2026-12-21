@@ -2,8 +2,8 @@ package org.churchpresenter.canvas
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNotEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNotEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -90,8 +90,10 @@ class CameraDiagnosticsTest {
 
     @Test
     fun `a device unplugged since it was enumerated is recognised as gone`() {
-        val gone = listOf("[dshow @ 0000019] Could not find video device with name [USB Capture] among source devices",
-            "video=USB Capture: I/O error")
+        val gone = listOf(
+            "[dshow @ 0000019] Could not find video device with name [USB Capture] among source devices",
+            "video=USB Capture: I/O error",
+        )
         // "I/O error" also appears here; the device-not-found marker is what matters, so the
         // ordering must not let the busy check swallow it.
         assertEquals(CameraFailure.DEVICE_NOT_FOUND, classifyCameraFfmpegStderr(gone))
@@ -128,7 +130,7 @@ class CameraDiagnosticsTest {
     fun `the pixel formats a device offers are read off its complaint`() {
         assertEquals(
             listOf("uyvy422", "yuyv422", "nv12", "0rgb", "bgr0"),
-            parseSupportedPixelFormats(unsupportedPixelFormat)
+            parseSupportedPixelFormats(unsupportedPixelFormat),
         )
     }
 
@@ -150,7 +152,7 @@ class CameraDiagnosticsTest {
         assertEquals(listOf(30.0), parseSupportedFramerates(unsupportedFramerate))
         assertEquals(
             listOf(30.0, 60.0),
-            parseSupportedFramerates(listOf("Supported framerates:", "  30.000000 60.000000"))
+            parseSupportedFramerates(listOf("Supported framerates:", "  30.000000 60.000000")),
         )
     }
 
@@ -169,7 +171,10 @@ class CameraDiagnosticsTest {
     @Test
     fun `a refused pixel format becomes the next attempt's explicit format`() {
         val next = nextCaptureOverride(
-            CameraFailure.UNSUPPORTED_PIXEL_FORMAT, unsupportedPixelFormat, emptyList(), emptySet()
+            CameraFailure.UNSUPPORTED_PIXEL_FORMAT,
+            unsupportedPixelFormat,
+            emptyList(),
+            emptySet(),
         )
         assertEquals(CaptureOverride(pixelFormat = "uyvy422"), next)
     }
@@ -180,7 +185,7 @@ class CameraDiagnosticsTest {
             failure = CameraFailure.UNSUPPORTED_FRAMERATE,
             stderrTail = listOf("Selected framerate (29.970030) is not supported by the device."),
             knownFormats = listOf(CameraFormat(1920, 1080, 25)),
-            alreadyTried = emptySet()
+            alreadyTried = emptySet(),
         )
         assertEquals(CaptureOverride(framerate = "25"), next)
     }
@@ -191,7 +196,7 @@ class CameraDiagnosticsTest {
         // is exactly what it did before there was an override at all.
         val tried = setOf(CaptureOverride(pixelFormat = "uyvy422"))
         assertNull(
-            nextCaptureOverride(CameraFailure.UNSUPPORTED_PIXEL_FORMAT, unsupportedPixelFormat, emptyList(), tried)
+            nextCaptureOverride(CameraFailure.UNSUPPORTED_PIXEL_FORMAT, unsupportedPixelFormat, emptyList(), tried),
         )
     }
 
@@ -238,7 +243,7 @@ class CameraDiagnosticsTest {
     fun `a device that refused the requested mode and fell back is not called busy`() {
         val fellBack = listOf(
             "[AVFoundation indev @ 0x7fe465804b40] Configuration of video device failed, " +
-                "falling back to default."
+                "falling back to default.",
         )
         assertEquals(CameraFailure.DEVICE_CONFIG_REFUSED, classifyCameraFfmpegStderr(fellBack, "avfoundation"))
     }
@@ -300,7 +305,7 @@ class CameraDiagnosticsTest {
     fun `the reported command keeps what explains the attempt and drops what names the machine`() {
         val command = listOf(
             "/opt/homebrew/bin/ffmpeg", "-f", "dshow", "-framerate", "30", "-pixel_format", "uyvy422",
-            "-i", "video=Elgato Cam Link 4K", "-f", "rawvideo", "-"
+            "-i", "video=Elgato Cam Link 4K", "-f", "rawvideo", "-",
         )
 
         val redacted = redactedFfmpegCommand(command)

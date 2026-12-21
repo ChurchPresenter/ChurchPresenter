@@ -1,10 +1,10 @@
 package org.churchpresenter.sharedui.composables
 
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.theme.AppShape
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
-import org.churchpresenter.theme.AppShape
 
 /**
  * The corner rounding of one chip in a segmented row: round on the outside of the row, square

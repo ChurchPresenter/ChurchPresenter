@@ -8,12 +8,13 @@
 package org.churchpresenter.profiles
 
 import androidx.compose.foundation.layout.Arrangement
-import org.churchpresenter.theme.spacing06
-import org.churchpresenter.theme.spacing10
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.BackgroundConfig
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.background_above_band_caption
 import org.churchpresenter.strings.generated.resources.background_above_band_fill
@@ -22,11 +23,10 @@ import org.churchpresenter.strings.generated.resources.background_above_band_opa
 import org.churchpresenter.strings.generated.resources.background_camera_option
 import org.churchpresenter.strings.generated.resources.background_image_file
 import org.churchpresenter.strings.generated.resources.background_video_file
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.BackgroundConfig
-import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing10
 
 /**
  * What covers the two thirds a band does not: a wash, a picture, a clip, a camera, or nothing.
@@ -78,12 +78,14 @@ internal fun AboveBandSection(
         }
         if (config.aboveBandType.drawsAboveBand()) {
             // A fill color carries its opacity in its own field; a picture or video keeps the slider.
-            if (config.aboveBandType != Constants.BACKGROUND_COLOR) CaptionedSlider(
-                caption = stringResource(Res.string.background_above_band_opacity),
-                readout = percentReadout(config.aboveBandOpacity),
-                value = config.aboveBandOpacity,
-                onValueChange = { onConfigChange(config.copy(aboveBandOpacity = it)) }
-            )
+            if (config.aboveBandType != Constants.BACKGROUND_COLOR) {
+                CaptionedSlider(
+                    caption = stringResource(Res.string.background_above_band_opacity),
+                    readout = percentReadout(config.aboveBandOpacity),
+                    value = config.aboveBandOpacity,
+                    onValueChange = { onConfigChange(config.copy(aboveBandOpacity = it)) },
+                )
+            }
             ToggleControl(
                 label = stringResource(Res.string.background_above_band_fills_behind_band),
                 checked = config.aboveBandFillsBehindBand,

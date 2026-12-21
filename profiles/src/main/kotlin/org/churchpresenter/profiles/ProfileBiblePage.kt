@@ -1,28 +1,50 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.presenter.styleElement
-import org.churchpresenter.presenter.withElementStyle
-import org.churchpresenter.presenter.elementStyle
-import org.churchpresenter.presenter.BibleElementStyle
-import org.churchpresenter.presenter.BibleStyleElement
-import org.churchpresenter.presenter.BibleStyleTarget
-import org.churchpresenter.presenter.defaultElementStyle
-import org.churchpresenter.bibletab.LONG_VERSE_WORDS_MAX
-import org.churchpresenter.bibletab.LONG_VERSE_WORDS_MIN
-import org.churchpresenter.bibletab.LONG_VERSE_WORDS_STEP
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.bible.defaultTranslationAbbreviation
+import org.churchpresenter.bibletab.LONG_VERSE_WORDS_MAX
+import org.churchpresenter.bibletab.LONG_VERSE_WORDS_MIN
+import org.churchpresenter.bibletab.LONG_VERSE_WORDS_STEP
+import org.churchpresenter.presenter.BibleElementStyle
+import org.churchpresenter.presenter.BibleStyleElement
+import org.churchpresenter.presenter.BibleStyleTarget
+import org.churchpresenter.presenter.bibleBoxKey
+import org.churchpresenter.presenter.defaultElementStyle
+import org.churchpresenter.presenter.elementStyle
+import org.churchpresenter.presenter.movedOn
+import org.churchpresenter.presenter.referenceShiftFor
+import org.churchpresenter.presenter.styleElement
+import org.churchpresenter.presenter.withElementStyle
+import org.churchpresenter.presenter.withMovesCleared
+import org.churchpresenter.presenter.withReferenceShift
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.BibleSettings
+import org.churchpresenter.settings.BibleTranslationSettings
+import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.allStyle
+import org.churchpresenter.settings.boxAt
+import org.churchpresenter.settings.clearOwnStyle
+import org.churchpresenter.settings.profilePaths
+import org.churchpresenter.settings.updateAllLayer
+import org.churchpresenter.settings.updateOwnStyle
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.settings.withBox
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.presenter.PresentedBlock
+import org.churchpresenter.sharedui.utils.rememberSystemFonts
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.content_bible_translations_all
 import org.churchpresenter.strings.generated.resources.bible
+import org.churchpresenter.strings.generated.resources.bible_split_long_verses
+import org.churchpresenter.strings.generated.resources.content_bible_translations_all
 import org.churchpresenter.strings.generated.resources.customize_group_reference
 import org.churchpresenter.strings.generated.resources.customize_group_verse_text
 import org.churchpresenter.strings.generated.resources.customize_show_abbreviation
 import org.churchpresenter.strings.generated.resources.pixels_short
+import org.churchpresenter.strings.generated.resources.profile_bible_translation_place
 import org.churchpresenter.strings.generated.resources.profile_group_text
 import org.churchpresenter.strings.generated.resources.profile_group_translations
 import org.churchpresenter.strings.generated.resources.profile_layout
@@ -32,32 +54,10 @@ import org.churchpresenter.strings.generated.resources.profile_reference
 import org.churchpresenter.strings.generated.resources.profile_shift
 import org.churchpresenter.strings.generated.resources.profile_shift_element_sub
 import org.churchpresenter.strings.generated.resources.profile_shift_sub
-import org.churchpresenter.strings.generated.resources.profile_bible_translation_place
 import org.churchpresenter.strings.generated.resources.profile_space_between_translations
-import org.churchpresenter.strings.generated.resources.bible_split_long_verses
 import org.churchpresenter.strings.generated.resources.profile_split_words
 import org.churchpresenter.strings.generated.resources.profile_translation_divider
 import org.churchpresenter.strings.generated.resources.words_suffix
-import org.churchpresenter.sharedui.presenter.PresentedBlock
-import org.churchpresenter.presenter.bibleBoxKey
-import org.churchpresenter.presenter.movedOn
-import org.churchpresenter.presenter.referenceShiftFor
-import org.churchpresenter.presenter.withMovesCleared
-import org.churchpresenter.presenter.withReferenceShift
-import org.churchpresenter.sharedui.utils.rememberSystemFonts
-import org.churchpresenter.bible.defaultTranslationAbbreviation
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.BibleSettings
-import org.churchpresenter.settings.BibleTranslationSettings
-import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.settings.allStyle
-import org.churchpresenter.settings.boxAt
-import org.churchpresenter.settings.profilePaths
-import org.churchpresenter.settings.clearOwnStyle
-import org.churchpresenter.settings.updateAllLayer
-import org.churchpresenter.settings.updateOwnStyle
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.settings.withBox
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -259,35 +259,37 @@ private fun BibleTextGroup(
     ) {
         // Keyed on what the rows point at: one set of controls stands for many stored styles, and
         // without this a field keeps the text it was typing into the translation it left.
-        key(edit.index, edit.styleElement) { CompositionLocalProvider(LocalStyleTarget provides edit.styleTarget()) {
-            val boxes = edit.boxTarget()
-            // A boxed element is placed by its box; its shift stands aside until the box is off.
-            val boxed = boxes?.box?.enabled == true
-            TextLookRows(
-                look = style.toLook(),
-                onChange = { look -> edit.writeStyle(style.withLook(look)) },
-                fonts = rememberSystemFonts(),
-                paths = lookPaths,
-                leading = {
-                    if (edit.styleElement == BibleStyleElement.REFERENCE) {
-                        SettingsSwitchRow(
-                            Res.string.customize_show_abbreviation,
-                            edit.shown.showAbbreviation,
-                            { v -> edit.updateEntry { it.copy(showAbbreviation = v) } },
-                        )
-                        if (edit.shown.showAbbreviation) TranslationLabelStyleRow(edit)
-                    }
-                },
-                extraBasic = { BibleBoxRows(boxes, edit) },
-                extraAdvanced = {
-                    when {
-                        boxed -> Unit
-                        edit.styleElement == BibleStyleElement.REFERENCE -> ReferenceShiftRow(edit)
-                        edit.picked -> ShiftRow(edit)
-                    }
-                },
-            )
-        } }
+        key(edit.index, edit.styleElement) {
+            CompositionLocalProvider(LocalStyleTarget provides edit.styleTarget()) {
+                val boxes = edit.boxTarget()
+                // A boxed element is placed by its box; its shift stands aside until the box is off.
+                val boxed = boxes?.box?.enabled == true
+                TextLookRows(
+                    look = style.toLook(),
+                    onChange = { look -> edit.writeStyle(style.withLook(look)) },
+                    fonts = rememberSystemFonts(),
+                    paths = lookPaths,
+                    leading = {
+                        if (edit.styleElement == BibleStyleElement.REFERENCE) {
+                            SettingsSwitchRow(
+                                Res.string.customize_show_abbreviation,
+                                edit.shown.showAbbreviation,
+                                { v -> edit.updateEntry { it.copy(showAbbreviation = v) } },
+                            )
+                            if (edit.shown.showAbbreviation) TranslationLabelStyleRow(edit)
+                        }
+                    },
+                    extraBasic = { BibleBoxRows(boxes, edit) },
+                    extraAdvanced = {
+                        when {
+                            boxed -> Unit
+                            edit.styleElement == BibleStyleElement.REFERENCE -> ReferenceShiftRow(edit)
+                            edit.picked -> ShiftRow(edit)
+                        }
+                    },
+                )
+            }
+        }
     }
 }
 
@@ -492,8 +494,13 @@ private val SPACING_RANGE = -20..160
 
 /** Everything the Translations group writes. */
 private val TRANSLATIONS_PATHS = listOf(
-    "bilingualLayout", "bilingualLayoutLowerThird", "multiTranslationDivider", "multiTranslationSpacing",
-    "splitLongVerses", "longVerseWordCount", "looksFollowPosition",
+    "bilingualLayout",
+    "bilingualLayoutLowerThird",
+    "multiTranslationDivider",
+    "multiTranslationSpacing",
+    "splitLongVerses",
+    "longVerseWordCount",
+    "looksFollowPosition",
 ).map { "bibleSettings.$it" }
 private const val SPACING_STEP = 4
 
@@ -513,7 +520,8 @@ private fun TranslationsGroup(edit: BibleEdit, profile: OutputProfile) {
         (profile.bibleTranslations.size > 1 || profile.bibleTranslations.isEmpty()) &&
         stack.size > 1
     SettingsGroup(
-        caption = stringResource(Res.string.profile_group_translations), key = "translations",
+        caption = stringResource(Res.string.profile_group_translations),
+        key = "translations",
         paths = TRANSLATIONS_PATHS,
         action = ResetAction(bs.translationsGroupChanged()) { updateBible { it.withTranslationsGroupReset() } },
     ) {
@@ -726,10 +734,14 @@ private fun bibleBlocks(
             val now = if (lowerThird) entry.lowerThirdShiftX to entry.lowerThirdShiftY else entry.shiftX to entry.shiftY
             Adjustable(now) { (x, y) ->
                 edit.updateEntry {
-                    if (lowerThird) it.copy(
-                        lowerThirdShiftX = x,
-                        lowerThirdShiftY = y,
-                    ) else it.copy(shiftX = x, shiftY = y)
+                    if (lowerThird) {
+                        it.copy(
+                            lowerThirdShiftX = x,
+                            lowerThirdShiftY = y,
+                        )
+                    } else {
+                        it.copy(shiftX = x, shiftY = y)
+                    }
                 }
             }
         } else {

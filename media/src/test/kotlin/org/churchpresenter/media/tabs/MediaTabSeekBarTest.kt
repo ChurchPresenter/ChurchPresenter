@@ -8,8 +8,8 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performMouseInput
-import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.media.viewmodel.MediaViewModel
+import org.churchpresenter.settings.utils.Constants
 import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -46,7 +46,7 @@ class MediaTabSeekBarTest {
         val actual = position.toFloat() / duration
         assertTrue(
             abs(actual - expectedFraction) <= tolerance,
-            "expected about ${expectedFraction * 100}% of $duration ms, got $position (${actual * 100}%)"
+            "expected about ${expectedFraction * 100}% of $duration ms, got $position (${actual * 100}%)",
         )
     }
 
@@ -58,7 +58,7 @@ class MediaTabSeekBarTest {
         waitForIdle()
         assertTrue(
             onAllNodesWithText("3:20").fetchSemanticsNodes(atLeastOneRootRequired = false).isEmpty(),
-            "with no duration reported yet there is nothing to seek along"
+            "with no duration reported yet there is nothing to seek along",
         )
 
         vm.position.setDuration(200_000L)
@@ -114,7 +114,7 @@ class MediaTabSeekBarTest {
 
         assertTrue(
             vm.currentPosition < vm.duration / 10,
-            "a click at the left end should rewind to near the start, got ${vm.currentPosition}"
+            "a click at the left end should rewind to near the start, got ${vm.currentPosition}",
         )
     }
 

@@ -204,7 +204,9 @@ class TableTest {
         setContent {
             HosannaSurface {
                 Table(
-                    columns, if (loading) rows else emptyList(), loading = loading,
+                    columns,
+                    if (loading) rows else emptyList(),
+                    loading = loading,
                     empty = { TableEmpty("No songs match “zz”", actionText = "Clear search") },
                 )
             }

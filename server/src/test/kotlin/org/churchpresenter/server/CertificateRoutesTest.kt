@@ -60,7 +60,7 @@ class CertificateRoutesTest {
         assertEquals(HttpStatusCode.OK, response.status)
         assertTrue(
             response.headers["Content-Disposition"]?.contains("ChurchPresenter-CA.crt") == true,
-            "the browser must be offered a file to install, not shown bytes"
+            "the browser must be offered a file to install, not shown bytes",
         )
     }
 

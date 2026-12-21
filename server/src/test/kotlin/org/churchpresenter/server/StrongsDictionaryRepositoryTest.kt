@@ -167,7 +167,11 @@ class StrongsDictionaryRepositoryTest {
     }
 
     private fun entry(number: String, definition: String) = StrongsEntry(
-        number = number, word = "w", transliteration = "t", pronunciation = "p", definition = definition,
+        number = number,
+        word = "w",
+        transliteration = "t",
+        pronunciation = "p",
+        definition = definition,
     )
 
     @Test

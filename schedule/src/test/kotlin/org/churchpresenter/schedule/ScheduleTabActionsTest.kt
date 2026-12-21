@@ -9,11 +9,11 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.sharedui.models.Presenting
-import kotlin.test.Test
-import kotlin.test.assertFalse
-import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 import org.churchpresenter.sharedui.testing.showsExactly
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 /**
  * The buttons: the toolbar across the top and the per-row actions.
@@ -222,9 +222,9 @@ class ScheduleTabActionsTest {
     @Test
     fun `each row goes live through its own kind of handler`() =
         scheduleTab(seed = { seedService() }) { _, reports ->
-            buttonAt(ScheduleLabel.GO_LIVE, 1).performClick()   // the verse
+            buttonAt(ScheduleLabel.GO_LIVE, 1).performClick() // the verse
             waitForIdle()
-            buttonAt(ScheduleLabel.GO_LIVE, 2).performClick()   // the website
+            buttonAt(ScheduleLabel.GO_LIVE, 2).performClick() // the website
             waitForIdle()
 
             assertTrue(
@@ -239,7 +239,7 @@ class ScheduleTabActionsTest {
         // A host that does not take pictures itself still gets the output switched, so the operator
         // is not left looking at the previous content with nothing having visibly happened.
         scheduleTab(
-            seed = { addPicture(folderPath = "/tmp/slides", folderName = "Slides", imageCount = 3) }
+            seed = { addPicture(folderPath = "/tmp/slides", folderName = "Slides", imageCount = 3) },
         ) { _, reports ->
             buttonAt(ScheduleLabel.GO_LIVE, 0).performClick()
             waitForIdle()

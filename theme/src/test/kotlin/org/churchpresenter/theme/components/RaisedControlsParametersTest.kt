@@ -49,8 +49,13 @@ class RaisedControlsParametersTest {
                 val padding = PaddingValues(2.dp)
                 Column {
                     RaisedButton(
-                        onClick = { clicks++ }, modifier = Modifier.testTag("raised"), enabled = true, shape = shape,
-                        colors = ButtonDefaults.buttonColors(), border = border, contentPadding = padding,
+                        onClick = { clicks++ },
+                        modifier = Modifier.testTag("raised"),
+                        enabled = true,
+                        shape = shape,
+                        colors = ButtonDefaults.buttonColors(),
+                        border = border,
+                        contentPadding = padding,
                         interactionSource = MutableInteractionSource(),
                     ) { Text("R") }
                     KeyButton(
@@ -59,8 +64,13 @@ class RaisedControlsParametersTest {
                         interactionSource = MutableInteractionSource(), fill = elevationPalette().key,
                     ) { Text("K") }
                     GhostButton(
-                        onClick = { clicks++ }, modifier = Modifier, enabled = false, shape = shape,
-                        colors = ButtonDefaults.textButtonColors(), border = border, contentPadding = padding,
+                        onClick = { clicks++ },
+                        modifier = Modifier,
+                        enabled = false,
+                        shape = shape,
+                        colors = ButtonDefaults.textButtonColors(),
+                        border = border,
+                        contentPadding = padding,
                         interactionSource = MutableInteractionSource(),
                     ) { Text("G") }
                 }
@@ -83,26 +93,43 @@ class RaisedControlsParametersTest {
                 val shape = RoundedCornerShape(4.dp)
                 Column {
                     KeyIconButton(
-                        onClick = { clicks++ }, modifier = Modifier, enabled = true, shape = shape,
-                        colors = IconButtonDefaults.iconButtonColors(), interactionSource = MutableInteractionSource(),
+                        onClick = { clicks++ },
+                        modifier = Modifier,
+                        enabled = true,
+                        shape = shape,
+                        colors = IconButtonDefaults.iconButtonColors(),
+                        interactionSource = MutableInteractionSource(),
                     ) { Text("I") }
                     RaisedIconButton(
-                        onClick = { clicks++ }, modifier = Modifier, enabled = true, shape = shape,
-                        colors = IconButtonDefaults.filledIconButtonColors(), border = null,
+                        onClick = { clicks++ },
+                        modifier = Modifier,
+                        enabled = true,
+                        shape = shape,
+                        colors = IconButtonDefaults.filledIconButtonColors(),
+                        border = null,
                         interactionSource = MutableInteractionSource(),
                     ) { Text("F") }
                     RaisedSwitch(
-                        checked = true, onCheckedChange = { clicks++ }, modifier = Modifier.testTag("sw"),
-                        enabled = true, interactionSource = MutableInteractionSource(),
+                        checked = true,
+                        onCheckedChange = { clicks++ },
+                        modifier = Modifier.testTag("sw"),
+                        enabled = true,
+                        interactionSource = MutableInteractionSource(),
                     )
                     RaisedCheckbox(
-                        checked = true, onCheckedChange = { clicks++ }, modifier = Modifier.testTag("cb"),
-                        enabled = true, colors = CheckboxDefaults.colors(),
+                        checked = true,
+                        onCheckedChange = { clicks++ },
+                        modifier = Modifier.testTag("cb"),
+                        enabled = true,
+                        colors = CheckboxDefaults.colors(),
                         interactionSource = MutableInteractionSource(),
                     )
                     RaisedRadioButton(
-                        selected = false, onClick = { clicks++ }, modifier = Modifier.testTag("rb"),
-                        enabled = true, colors = RadioButtonDefaults.colors(),
+                        selected = false,
+                        onClick = { clicks++ },
+                        modifier = Modifier.testTag("rb"),
+                        enabled = true,
+                        colors = RadioButtonDefaults.colors(),
                         interactionSource = MutableInteractionSource(),
                     )
                     RaisedRadioButton(selected = true, onClick = { clicks++ }, enabled = false)

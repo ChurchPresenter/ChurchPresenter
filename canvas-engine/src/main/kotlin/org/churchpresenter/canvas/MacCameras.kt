@@ -3,8 +3,8 @@ package org.churchpresenter.canvas
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import org.churchpresenter.sharedui.utils.FfmpegBinary
 import org.churchpresenter.sharedui.utils.CommandRunner
+import org.churchpresenter.sharedui.utils.FfmpegBinary
 
 /** How long to wait for the format probe. It answers in well under a second or it is not going to. */
 private const val AVF_FORMAT_PROBE_TIMEOUT_S = 5L
@@ -30,11 +30,16 @@ internal fun avfoundationFormatsFrom(deviceIndex: String, run: CommandRunner): L
     parseAvfoundationFormats(
         run(
             listOf(
-                FfmpegBinary.path, "-f", "avfoundation",
-                "-video_size", "1x1", "-i", "$deviceIndex:none",
+                FfmpegBinary.path,
+                "-f",
+                "avfoundation",
+                "-video_size",
+                "1x1",
+                "-i",
+                "$deviceIndex:none",
             ),
             AVF_FORMAT_PROBE_TIMEOUT_S,
-        ).output
+        ).output,
     )
 
 /**
@@ -120,16 +125,18 @@ private fun avfoundationCamerasFrom(ffmpegOutput: String): List<CameraDevice> {
             val name = quotedMatch.groupValues[1]
             if (name.lowercase() !in seenNames) {
                 devices.add(
-                    CameraDevice(name = name, path = "avfoundation://${devices.size}", displayName = name)
+                    CameraDevice(name = name, path = "avfoundation://${devices.size}", displayName = name),
                 )
                 seenNames.add(name.lowercase())
             }
             continue
         }
 
-        if (line.contains("AVFoundation video devices")) isVideo = true
-        else if (line.contains("AVFoundation audio devices")) isVideo = false
-        else if (isVideo) addIndexedAvfDevice(line, devices, seenNames)
+        if (line.contains("AVFoundation video devices")) {
+            isVideo = true
+        } else if (line.contains("AVFoundation audio devices")) {
+            isVideo = false
+        } else if (isVideo) addIndexedAvfDevice(line, devices, seenNames)
     }
 
     return devices

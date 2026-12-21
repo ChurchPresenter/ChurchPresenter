@@ -1,10 +1,10 @@
 package org.churchpresenter.settings
 
-import org.churchpresenter.controlin.ControlSettings
 import kotlinx.serialization.Serializable
+import org.churchpresenter.controlin.ControlSettings
+import org.churchpresenter.core.models.songs.SongTuning
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.settings.utils.UpdateCheckInterval
-import org.churchpresenter.core.models.songs.SongTuning
 
 @Serializable
 data class AppSettings(
@@ -79,6 +79,12 @@ data class AppSettings(
      * always visible, instead of the hover overlay that paints over the title's right-hand end.
      */
     val scheduleLegacyRowActions: Boolean = false,
+    /**
+     * Where a schedule row's buttons go, by `ScheduleRowButtons` name. Empty falls back to
+     * [scheduleLegacyRowActions], the on/off setting this replaced, which is still written so an
+     * older build keeps the buttons under the title.
+     */
+    val scheduleRowButtons: String = "",
     /** Schedule rows draw a picture of a picture, deck or video in place of their type chip (#1050). */
     val scheduleThumbnails: Boolean = false,
     /** The Schedule marks the row that is on screen (#1049). */
@@ -167,8 +173,12 @@ data class AppSettings(
      */
     val songPanelHiddenLanguages: List<Int> = emptyList(),
     val songHiddenCols: Set<String> = setOf(
-        SongColumnId.TUNE, SongColumnId.PLAY_COUNT, SongColumnId.AUTHOR, SongColumnId.COMPOSER,
-        SongColumnId.ORDER, SongColumnId.ALIAS,
+        SongColumnId.TUNE,
+        SongColumnId.PLAY_COUNT,
+        SongColumnId.AUTHOR,
+        SongColumnId.COMPOSER,
+        SongColumnId.ORDER,
+        SongColumnId.ALIAS,
     ),
     val setupWizardShown: Boolean = false,
     val analyticsReportingEnabled: Boolean = true,

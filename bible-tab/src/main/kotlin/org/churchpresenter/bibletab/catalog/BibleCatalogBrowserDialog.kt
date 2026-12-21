@@ -1,13 +1,11 @@
 package org.churchpresenter.bibletab.catalog
 
-import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
-import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
+import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,17 +17,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import org.churchpresenter.sharedui.guide.LocalSpotlightHost
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.sharedui.guide.guideTarget
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Warning
-import org.churchpresenter.hosanna.composables.surface.AlertDialog
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -39,9 +29,27 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.bibleformats.catalog.BebliaSource
+import org.churchpresenter.bibleformats.catalog.BibleModule
+import org.churchpresenter.bibleformats.catalog.BibleSource
+import org.churchpresenter.bibleformats.catalog.EBibleSource
+import org.churchpresenter.bibleformats.catalog.ZefaniaSource
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.LocalSpotlightHost
+import org.churchpresenter.sharedui.guide.guideTarget
+import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import org.churchpresenter.sharedui.utils.OwnedDialogWindow
+import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_catalog_attribution
 import org.churchpresenter.strings.generated.resources.bible_catalog_done
@@ -52,33 +60,24 @@ import org.churchpresenter.strings.generated.resources.bible_catalog_installed_s
 import org.churchpresenter.strings.generated.resources.bible_catalog_loading
 import org.churchpresenter.strings.generated.resources.bible_catalog_retry
 import org.churchpresenter.strings.generated.resources.bible_catalog_rights
+import org.churchpresenter.strings.generated.resources.bible_catalog_source_beblia
 import org.churchpresenter.strings.generated.resources.bible_catalog_source_ebible
 import org.churchpresenter.strings.generated.resources.bible_catalog_source_zefania
 import org.churchpresenter.strings.generated.resources.bible_catalog_title
-import org.churchpresenter.strings.generated.resources.bible_catalog_source_beblia
 import org.churchpresenter.strings.generated.resources.ok
-import org.churchpresenter.sharedui.utils.LocalMainWindowState
-import org.churchpresenter.bibleformats.catalog.BebliaSource
-import org.churchpresenter.bibleformats.catalog.BibleModule
-import org.churchpresenter.bibleformats.catalog.BibleSource
-import org.churchpresenter.bibleformats.catalog.EBibleSource
-import org.churchpresenter.bibleformats.catalog.ZefaniaSource
-import org.churchpresenter.theme.ProvideUiScale
-import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing20
+import org.churchpresenter.theme.ProvideUiScale
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun BibleCatalogBrowserDialog(
     storageDirectory: String,
     onDismiss: () -> Unit,
-    onBibleInstalled: (fileName: String) -> Unit
+    onBibleInstalled: (fileName: String) -> Unit,
 ) {
     val sources: List<Pair<BibleSource, StringResource>> = remember {
         listOf(
@@ -102,7 +101,7 @@ fun BibleCatalogBrowserDialog(
         onCloseRequest = onDismiss,
         state = dialogState,
         title = stringResource(Res.string.bible_catalog_title),
-        resizable = true
+        resizable = true,
     ) {
         ProvideUiScale {
             // This window's own spotlight: Wick's "add a Bible translation" tour rings its list.
@@ -123,7 +122,7 @@ fun BibleCatalogBrowserDialogContent(
     viewModels: List<BibleCatalogViewModel>,
     tabLabels: List<String>,
     onDismiss: () -> Unit,
-    onBibleInstalled: (fileName: String) -> Unit
+    onBibleInstalled: (fileName: String) -> Unit,
 ) {
     var selectedTab by remember { mutableStateOf(0) }
     val viewModel = viewModels[selectedTab]
@@ -153,7 +152,7 @@ fun BibleCatalogBrowserDialogContent(
                 SourceSegmentedControl(
                     tabLabels = tabLabels,
                     selectedTab = selectedTab,
-                    onSelect = { selectedTab = it }
+                    onSelect = { selectedTab = it },
                 )
                 Spacer(Modifier.weight(1f))
                 LanguageDropdown(
@@ -190,7 +189,7 @@ fun BibleCatalogBrowserDialogContent(
                 pendingInstall = null
                 viewModel.install(module, markInstalledEverywhere)
             },
-            onDismiss = { pendingInstall = null }
+            onDismiss = { pendingInstall = null },
         )
     }
 
@@ -209,14 +208,14 @@ private fun CatalogModuleArea(
             viewModel.isLoading && viewModel.modules.isEmpty() -> {
                 Column(
                     modifier = Modifier.align(Alignment.Center),
-                    horizontalAlignment = Alignment.CenterHorizontally
+                    horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     ProgressSpinner(size = ProgressSpinnerSize.Regular)
                     Spacer(Modifier.height(12.dp))
                     Text(
                         text = stringResource(Res.string.bible_catalog_loading),
                         style = AppTheme.typography.body,
-                        color = AppTheme.colors.onSurface.copy(alpha = 0.7f)
+                        color = AppTheme.colors.onSurface.copy(alpha = 0.7f),
                     )
                 }
             }
@@ -231,26 +230,25 @@ private fun CatalogModuleArea(
             viewModel.visibleModules.isEmpty() -> {
                 Column(
                     modifier = Modifier.align(Alignment.Center),
-                    horizontalAlignment = Alignment.CenterHorizontally
+                    horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Icon(
                         Icons.Default.Search,
                         contentDescription = null,
                         modifier = Modifier.size(32.dp),
-                        tint = AppTheme.colors.onSurface.copy(alpha = 0.35f)
+                        tint = AppTheme.colors.onSurface.copy(alpha = 0.35f),
                     )
                     Spacer(Modifier.height(8.dp))
                     Text(
                         text = stringResource(Res.string.bible_catalog_empty),
-                        style = AppTheme.typography.body,
-                        fontWeight = FontWeight.SemiBold,
-                        color = AppTheme.colors.onSurface.copy(alpha = 0.8f)
+                        style = AppTheme.typography.bodySemiBold,
+                        color = AppTheme.colors.onSurface.copy(alpha = 0.8f),
                     )
                     Spacer(Modifier.height(2.dp))
                     Text(
                         text = stringResource(Res.string.bible_catalog_empty_hint),
                         style = AppTheme.typography.caption,
-                        color = AppTheme.colors.onSurface.copy(alpha = 0.6f)
+                        color = AppTheme.colors.onSurface.copy(alpha = 0.6f),
                     )
                 }
             }
@@ -262,7 +260,7 @@ private fun CatalogModuleArea(
                         .fillMaxSize()
                         .guideTarget(GuideTargets.BIBLE_CATALOG_LIST)
                         .padding(end = spacing12),
-                    verticalArrangement = Arrangement.spacedBy(spacing04)
+                    verticalArrangement = Arrangement.spacedBy(spacing04),
                 ) {
                     items(viewModel.visibleModules, key = { it.key }) { module ->
                         ModuleRow(
@@ -273,13 +271,13 @@ private fun CatalogModuleArea(
                             phase = viewModel.installPhase,
                             progress = viewModel.installProgress,
                             anyInstallRunning = viewModel.installingKey != null,
-                            onInstall = { onInstall(module) }
+                            onInstall = { onInstall(module) },
                         )
                     }
                 }
                 VerticalScrollbar(
                     adapter = rememberScrollbarAdapter(listState),
-                    modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight()
+                    modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
                 )
             }
         }
@@ -294,14 +292,14 @@ private fun CatalogFooter(onDismiss: () -> Unit) {
             Icons.Filled.Warning,
             contentDescription = null,
             modifier = Modifier.size(16.dp),
-            tint = AppTheme.colors.onSurface.copy(alpha = 0.6f)
+            tint = AppTheme.colors.onSurface.copy(alpha = 0.6f),
         )
         Spacer(Modifier.width(8.dp))
         Text(
             text = stringResource(Res.string.bible_catalog_attribution),
             style = AppTheme.typography.caption,
             color = AppTheme.colors.onSurface.copy(alpha = 0.6f),
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         )
         Spacer(Modifier.width(12.dp))
 
@@ -324,7 +322,7 @@ private fun InstalledNotice(viewModel: BibleCatalogViewModel) {
                     Text(
                         text = stringResource(Res.string.bible_catalog_rights, installed.rights),
                         style = AppTheme.typography.caption,
-                        color = AppTheme.colors.onSurface.copy(alpha = 0.7f)
+                        color = AppTheme.colors.onSurface.copy(alpha = 0.7f),
                     )
                 }
             }
@@ -335,6 +333,6 @@ private fun InstalledNotice(viewModel: BibleCatalogViewModel) {
                 onClick = { viewModel.dismissInstalledNotice() },
                 hierarchy = ButtonHierarchy.Tertiary,
             )
-        }
+        },
     )
 }

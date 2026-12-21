@@ -29,23 +29,27 @@ class BibleViewModelBookMatchTest {
     @BeforeTest
     fun loadBible() {
         dir = Files.createTempDirectory("cp-bible-bookmatch-test").toFile()
-        SpbFixture.spbFile(dir, name = "test.spb", content = SpbFixture.buildContent(
-            title = "Book Match Bible",
-            books = listOf(
-                SpbFixture.Book(1, "Genesis", 1),
-                SpbFixture.Book(2, "Exodus", 1),
-                SpbFixture.Book(43, "John", 1),
-                SpbFixture.Book(46, "1 Corinthians", 1),
-                SpbFixture.Book(47, "2 Corinthians", 1),
+        SpbFixture.spbFile(
+            dir,
+            name = "test.spb",
+            content = SpbFixture.buildContent(
+                title = "Book Match Bible",
+                books = listOf(
+                    SpbFixture.Book(1, "Genesis", 1),
+                    SpbFixture.Book(2, "Exodus", 1),
+                    SpbFixture.Book(43, "John", 1),
+                    SpbFixture.Book(46, "1 Corinthians", 1),
+                    SpbFixture.Book(47, "2 Corinthians", 1),
+                ),
+                verses = listOf(
+                    SpbFixture.Verse(1, 1, 1, "In the beginning"),
+                    SpbFixture.Verse(2, 1, 1, "These are the names"),
+                    SpbFixture.Verse(43, 1, 1, "In the beginning was the Word"),
+                    SpbFixture.Verse(46, 1, 1, "Paul called"),
+                    SpbFixture.Verse(47, 1, 1, "Paul an apostle"),
+                ),
             ),
-            verses = listOf(
-                SpbFixture.Verse(1, 1, 1, "In the beginning"),
-                SpbFixture.Verse(2, 1, 1, "These are the names"),
-                SpbFixture.Verse(43, 1, 1, "In the beginning was the Word"),
-                SpbFixture.Verse(46, 1, 1, "Paul called"),
-                SpbFixture.Verse(47, 1, 1, "Paul an apostle"),
-            ),
-        ))
+        )
         vm = BibleViewModel(
             AppSettings(bibleSettings = BibleSettings(storageDirectory = dir.absolutePath, primaryBible = "test.spb")),
         )

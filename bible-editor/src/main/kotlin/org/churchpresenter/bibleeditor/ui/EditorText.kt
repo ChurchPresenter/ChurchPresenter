@@ -1,8 +1,5 @@
 package org.churchpresenter.bibleeditor.ui
 
-import org.churchpresenter.theme.ScriptureFontFamily
-import org.churchpresenter.bibleedits.EditKind
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
@@ -12,9 +9,10 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.bibleeditor.DiffKind
 import org.churchpresenter.bibleeditor.DiffSpan
+import org.churchpresenter.bibleedits.EditKind
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_editor_day_time
 import org.churchpresenter.strings.generated.resources.bible_editor_just_now
@@ -26,6 +24,8 @@ import org.churchpresenter.strings.generated.resources.bible_editor_kind_reverte
 import org.churchpresenter.strings.generated.resources.bible_editor_minutes_ago
 import org.churchpresenter.strings.generated.resources.bible_editor_today
 import org.churchpresenter.strings.generated.resources.bible_editor_yesterday
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.ScriptureFontFamily
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import java.time.Instant
@@ -33,7 +33,6 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
-import org.churchpresenter.theme.AppTheme
 
 private const val MINUTE_MS = 60_000L
 private const val HOUR_MS = 3_600_000L
@@ -79,8 +78,11 @@ internal fun stamp(time: Long, now: Long): String {
     val zone = ZoneId.systemDefault()
     val day = Instant.ofEpochMilli(time).atZone(zone).toLocalDate()
     val today = Instant.ofEpochMilli(now).atZone(zone).toLocalDate()
-    return if (day == today) relativeTime(time, now)
-    else stringResource(Res.string.bible_editor_day_time, dayLabel(time, now), clockTime(time))
+    return if (day == today) {
+        relativeTime(time, now)
+    } else {
+        stringResource(Res.string.bible_editor_day_time, dayLabel(time, now), clockTime(time))
+    }
 }
 
 private fun clockTime(time: Long): String =
@@ -108,13 +110,20 @@ internal fun DiffText(spans: List<DiffSpan>, modifier: Modifier = Modifier) {
             val style = when (span.kind) {
                 DiffKind.SAME -> SpanStyle()
                 DiffKind.DELETED -> SpanStyle(
-                    color = colors.bad, background = colors.badBg, textDecoration = TextDecoration.LineThrough,
+                    color = colors.bad,
+                    background = colors.badBg,
+                    textDecoration = TextDecoration.LineThrough,
                 )
                 DiffKind.INSERTED -> SpanStyle(color = colors.good, background = colors.goodBg)
             }
             withStyle(style) { append(span.text) }
         }
     }
-    Text(text, modifier, color = colors.dim, fontFamily = ScriptureFamily,
-        fontSize = AppTheme.typography.body.fontSize, lineHeight = 21.sp)
+    Text(
+        text,
+        modifier,
+        color = colors.dim,
+        fontFamily = ScriptureFamily,
+        fontSize = AppTheme.typography.body.fontSize,
+    )
 }

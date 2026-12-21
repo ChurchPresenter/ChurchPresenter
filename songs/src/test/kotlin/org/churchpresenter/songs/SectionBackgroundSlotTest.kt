@@ -21,7 +21,11 @@ import kotlin.test.assertTrue
 class SectionBackgroundSlotTest {
 
     private val dusk = SongBackground(
-        type = SongBackgroundType.GRADIENT, color = "#131a3a", colorEnd = "#3a2352", dim = 25, blur = 3,
+        type = SongBackgroundType.GRADIENT,
+        color = "#131a3a",
+        colorEnd = "#3a2352",
+        dim = 25,
+        blur = 3,
     )
     private val band = SongBackground(type = SongBackgroundType.COLOR, color = "#2a1130", dim = 65)
     private val stageCamera = SongBackground(
@@ -79,8 +83,13 @@ class SectionBackgroundSlotTest {
     @Test
     fun `the two outputs are held apart`() {
         val slots = sectionBackgroundSlots(
-            listOf("{Chorus}", "[lower-third-background: color]", "[lower-third-background-color: #2a1130]",
-                "[lower-third-background-dim: 65]", "b"),
+            listOf(
+                "{Chorus}",
+                "[lower-third-background: color]",
+                "[lower-third-background-color: #2a1130]",
+                "[lower-third-background-dim: 65]",
+                "b",
+            ),
         )
 
         assertEquals(band, slots.single().lowerThirdBackground)
@@ -105,8 +114,15 @@ class SectionBackgroundSlotTest {
         val out = withSectionBackground(lines, 1, SONG_BACKGROUND_PREFIX, band)
 
         assertEquals(
-            listOf("[Verse 1]", "a", "{Chorus}", "[background: color]", "[background-color: #2a1130]",
-                "[background-dim: 65]", "b"),
+            listOf(
+                "[Verse 1]",
+                "a",
+                "{Chorus}",
+                "[background: color]",
+                "[background-color: #2a1130]",
+                "[background-dim: 65]",
+                "b",
+            ),
             out,
         )
     }

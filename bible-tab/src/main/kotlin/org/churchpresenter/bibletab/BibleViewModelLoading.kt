@@ -1,24 +1,26 @@
 package org.churchpresenter.bibletab
 
+import androidx.compose.runtime.MutableState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import androidx.compose.runtime.MutableState
+import org.churchpresenter.bible.Bible
+import org.churchpresenter.bible.BibleLoadError
+import org.churchpresenter.bibleedits.BibleEditsStore
+import org.churchpresenter.bibleedits.applySavedEdits
+import org.churchpresenter.bibleformats.catalog.BibleInstallSupport
+import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.BibleSyncMode
 import org.churchpresenter.settings.BibleTranslationSettings
 import org.churchpresenter.settings.operatorBibleSettings
-import org.churchpresenter.bible.Bible
-import org.churchpresenter.bibleformats.catalog.BibleInstallSupport
-import org.churchpresenter.bible.BibleLoadError
-import org.churchpresenter.bibleedits.BibleEditsStore
-import org.churchpresenter.bibleedits.applySavedEdits
 import java.io.File
+import java.io.IOException
 
 /**
  * Reading modules off disk, following a settings change, and mirroring a linked instance.
@@ -115,16 +117,23 @@ private val cacheFileMoveLock = Any()
  * The moves themselves take turns. On Windows the fallback in `moveIntoPlace` deletes the destination
  * and then renames onto it, so a second writer landing between those steps fails the first with
  * `FileAlreadyExistsException`.
+ *
+ * A write that fails keeps the copy already cached. On Windows a module this instance has open
+ * cannot be replaced ("being used by another process"), and that must not end the sync.
  */
 internal fun writeCacheFile(cacheFile: File, bytes: ByteArray) {
-    val part = File.createTempFile("${cacheFile.name}.", ".part", cacheFile.parentFile)
     try {
-        part.writeBytes(bytes)
-        synchronized(cacheFileMoveLock) {
-            BibleInstallSupport.moveIntoPlace(part, cacheFile)
+        val part = File.createTempFile("${cacheFile.name}.", ".part", cacheFile.parentFile)
+        try {
+            part.writeBytes(bytes)
+            synchronized(cacheFileMoveLock) {
+                BibleInstallSupport.moveIntoPlace(part, cacheFile)
+            }
+        } finally {
+            part.delete()
         }
-    } finally {
-        part.delete()
+    } catch (e: IOException) {
+        Log.warn("bible-sync", "could not update ${cacheFile.name}, keeping the cached copy: ${e.message}")
     }
 }
 
@@ -134,8 +143,9 @@ fun BibleViewModel.invalidateInstanceLinkBibleCache() {
     val dynamicDeleted = remoteTranslationCacheFiles.fold(false) { deleted, (_, file) -> file.delete() or deleted }
     val deleted = primary.delete() or secondary.delete() or dynamicDeleted
     remoteTranslationCacheFiles = emptyList()
-    remoteSyncLog("cache_invalidated",
-        mapOf("kind" to "bible", "deleted" to deleted)
+    remoteSyncLog(
+        "cache_invalidated",
+        mapOf("kind" to "bible", "deleted" to deleted),
     )
 }
 
@@ -163,8 +173,9 @@ fun BibleViewModel.setInstanceLinkSource(
         remoteBibleCacheFile = null
         remoteSecondaryBibleCacheFile = null
         remoteTranslationCacheFiles = emptyList()
-        remoteSyncLog("bible_sync_result",
-            mapOf("mode" to mode.name, "primaryDownloaded" to false, "secondaryDownloaded" to false)
+        remoteSyncLog(
+            "bible_sync_result",
+            mapOf("mode" to mode.name, "primaryDownloaded" to false, "secondaryDownloaded" to false),
         )
         loadBibles()
         return
@@ -190,13 +201,14 @@ fun BibleViewModel.setInstanceLinkSource(
         if (!cacheFile.exists()) {
             val bytes = fetchBibleFile?.invoke()
             if (bytes == null) {
-                remoteSyncLog("bible_sync_result",
+                remoteSyncLog(
+                    "bible_sync_result",
                     mapOf(
                         "mode" to mode.name,
                         "primaryDownloaded" to false,
                         "secondaryDownloaded" to false,
-                        "reason" to "primary_fetch_failed"
-                    )
+                        "reason" to "primary_fetch_failed",
+                    ),
                 )
                 return@launch
             }
@@ -222,12 +234,13 @@ fun BibleViewModel.setInstanceLinkSource(
         }
         remoteSecondaryBibleCacheFile = secondaryCacheFile.takeIf { it.exists() }
 
-        remoteSyncLog("bible_sync_result",
+        remoteSyncLog(
+            "bible_sync_result",
             mapOf(
                 "mode" to mode.name,
                 "primaryDownloaded" to primaryDownloaded,
-                "secondaryDownloaded" to secondaryDownloaded
-            )
+                "secondaryDownloaded" to secondaryDownloaded,
+            ),
         )
         loadBibles()
     }
@@ -293,13 +306,14 @@ internal fun BibleViewModel.loadBibles() {
             _loadWarnings.value = if (remoteModeActive) emptyList() else rowWarningsFor(translationSources, loaded)
 
             if (remoteModeActive) {
-                remoteSyncLog("bible_load_result",
+                remoteSyncLog(
+                    "bible_load_result",
                     mapOf(
                         "primaryPath" to primaryPath?.absolutePath,
                         "secondaryPath" to secondaryPath?.absolutePath,
                         "primaryLoaded" to (primary != null),
-                        "secondaryLoaded" to (secondary != null)
-                    )
+                        "secondaryLoaded" to (secondary != null),
+                    ),
                 )
             }
 
@@ -308,8 +322,10 @@ internal fun BibleViewModel.loadBibles() {
             _loadedTranslations.value = loaded
             _loadedBibles.value = loaded.map { it.bible }
             onBibleFilePathsChanged?.invoke(translationSources.map { it.second.absolutePath })
-            if (secondary != null) secondaryPath?.let {
-                onSecondaryBibleFilePathChanged?.invoke(it.absolutePath)
+            if (secondary != null) {
+                secondaryPath?.let {
+                    onSecondaryBibleFilePathChanged?.invoke(it.absolutePath)
+                }
             }
 
             if (primary != null) {
@@ -362,7 +378,9 @@ private fun BibleViewModel.resolveTranslationSources(
     }
 
     val present = files.map { it.first }.toSet()
-    val missing = if (useReplica) emptyList() else {
+    val missing = if (useReplica) {
+        emptyList()
+    } else {
         configuredTranslations
             .filter { it.fileName.isNotEmpty() && it.fileName !in present }
             .map {
@@ -434,10 +452,16 @@ private suspend fun BibleViewModel.loadModules(
         loadedByFile[fileName]?.let { BibleViewModel.LoadedTranslation(fileName, it) }
     }
     val useRemoteIdentities = useReplica && remoteTranslationCacheFiles.isNotEmpty()
-    val primaryIdentity = if (useRemoteIdentities) orderedIdentities.firstOrNull()
-        else configuredTranslations.firstOrNull()?.fileName ?: orderedIdentities.firstOrNull()
-    val secondaryIdentity = if (useRemoteIdentities) orderedIdentities.getOrNull(1)
-        else configuredTranslations.getOrNull(1)?.fileName ?: orderedIdentities.getOrNull(1)
+    val primaryIdentity = if (useRemoteIdentities) {
+        orderedIdentities.firstOrNull()
+    } else {
+        configuredTranslations.firstOrNull()?.fileName ?: orderedIdentities.firstOrNull()
+    }
+    val secondaryIdentity = if (useRemoteIdentities) {
+        orderedIdentities.getOrNull(1)
+    } else {
+        configuredTranslations.getOrNull(1)?.fileName ?: orderedIdentities.getOrNull(1)
+    }
 
     // A module that threw is reported as such; one that read is reported by its own loadError,
     // which is null — and so dropped — when it read cleanly.

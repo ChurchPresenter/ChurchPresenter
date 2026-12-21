@@ -228,8 +228,10 @@ class LottieGenViewModelTest {
     @Test
     fun `deleting a preset removes it and persists the removal`() {
         val vm = viewModel()
-        vm.updateConfig { it.copy(nameText = "First") }; vm.savePreset()
-        vm.updateConfig { it.copy(nameText = "Second") }; vm.savePreset()
+        vm.updateConfig { it.copy(nameText = "First") }
+        vm.savePreset()
+        vm.updateConfig { it.copy(nameText = "Second") }
+        vm.savePreset()
 
         vm.deletePreset(0)
         assertEquals(1, vm.presets.size)
@@ -239,8 +241,10 @@ class LottieGenViewModelTest {
     @Test
     fun `applying the current style rewrites every preset but keeps their text`() {
         val vm = viewModel()
-        vm.updateConfig { it.copy(nameText = "One", infoText = "A") }; vm.savePreset()
-        vm.updateConfig { it.copy(nameText = "Two", infoText = "B") }; vm.savePreset()
+        vm.updateConfig { it.copy(nameText = "One", infoText = "A") }
+        vm.savePreset()
+        vm.updateConfig { it.copy(nameText = "Two", infoText = "B") }
+        vm.savePreset()
 
         vm.updateConfig { it.copy(nameColor = "#00FF00") }
         vm.applyStyleToAll()
@@ -311,7 +315,8 @@ class LottieGenViewModelTest {
     @Test
     fun `saved themes get distinct names`() {
         val vm = viewModel()
-        vm.saveColorTheme(); vm.saveColorTheme()
+        vm.saveColorTheme()
+        vm.saveColorTheme()
         val names = vm.colorThemes.map { it.name }
         assertEquals(names.size, names.distinct().size)
     }
@@ -447,8 +452,10 @@ class LottieGenViewModelTest {
     fun `batch download writes one file per preset`() {
         val dir = outDir()
         val vm = viewModel()
-        vm.updateConfig { it.copy(nameText = "One", infoText = "") }; vm.savePreset()
-        vm.updateConfig { it.copy(nameText = "Two", infoText = "") }; vm.savePreset()
+        vm.updateConfig { it.copy(nameText = "One", infoText = "") }
+        vm.savePreset()
+        vm.updateConfig { it.copy(nameText = "Two", infoText = "") }
+        vm.savePreset()
 
         vm.batchDownloadAll(dir)
         // The status line is written after the last file, so it — not the file count — is the
@@ -464,9 +471,12 @@ class LottieGenViewModelTest {
     fun `batch download names each file by what its preset carries, and numbers repeats`() {
         val dir = outDir()
         val vm = viewModel()
-        vm.updateConfig { it.copy(nameText = "Ann", infoText = "Elder") }; vm.savePreset()
-        vm.updateConfig { it.copy(nameText = "", infoText = "Choir") }; vm.savePreset()
-        vm.updateConfig { it.copy(nameText = "", infoText = "") }; vm.savePreset()
+        vm.updateConfig { it.copy(nameText = "Ann", infoText = "Elder") }
+        vm.savePreset()
+        vm.updateConfig { it.copy(nameText = "", infoText = "Choir") }
+        vm.savePreset()
+        vm.updateConfig { it.copy(nameText = "", infoText = "") }
+        vm.savePreset()
         File(dir, "Choir - 01.json").writeText("{}")
 
         vm.batchDownloadAll(dir)
@@ -509,7 +519,8 @@ class LottieGenViewModelTest {
         val dir = outDir()
         var saved = 0
         val vm = viewModel(outputDir = dir, onFileSaved = { saved++ })
-        vm.updateConfig { it.copy(nameText = "One", infoText = "") }; vm.savePreset()
+        vm.updateConfig { it.copy(nameText = "One", infoText = "") }
+        vm.savePreset()
         vm.batchDownloadAll(null)
         waitFor("the batch to finish") { vm.statusText.startsWith("Saved ") }
         assertEquals(listOf("One - 01.json"), dir.listFiles()!!.map { it.name })
@@ -527,7 +538,8 @@ class LottieGenViewModelTest {
     @Test
     fun `batch download to a path that is not a folder does nothing`() {
         val vm = viewModel()
-        vm.updateConfig { it.copy(nameText = "One") }; vm.savePreset()
+        vm.updateConfig { it.copy(nameText = "One") }
+        vm.savePreset()
         vm.batchDownloadAll(File(temp, "nope"))
         assertTrue(!File(temp, "nope").exists())
     }

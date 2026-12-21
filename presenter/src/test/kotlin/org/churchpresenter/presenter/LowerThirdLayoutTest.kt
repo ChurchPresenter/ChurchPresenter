@@ -20,13 +20,13 @@ import org.churchpresenter.settings.LowerThirdPlacement
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.PlaceableContent
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.models.Presenting
 import java.awt.image.BufferedImage
 import java.io.File
 import javax.imageio.ImageIO
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
-import org.churchpresenter.sharedui.models.Presenting
 
 /**
  * Where band-less content lands on a lower-third output, and what the standalone Lottie lower third
@@ -166,7 +166,10 @@ class LowerThirdLayoutTest {
             ),
         )
         val (above, _) = render(
-            Presenting.LOWER_THIRD, lowerThird, withPicture, content = null,
+            Presenting.LOWER_THIRD,
+            lowerThird,
+            withPicture,
+            content = null,
             awaitAbove = { it.blue < 0.1f && it.green > 0.9f },
         )
         assertRgb(Color.Yellow, above, "the picture must be drawn above the band")

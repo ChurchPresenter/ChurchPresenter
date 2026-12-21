@@ -81,7 +81,10 @@ class EmbeddedPlaybackTest {
 
     @Test
     fun `playing while the view model is playing is left alone`() {
-        val vm = MediaViewModel().apply { loadMedia(url, "url"); play() }
+        val vm = MediaViewModel().apply {
+            loadMedia(url, "url")
+            play()
+        }
         val timer = mutableStateOf<javax.swing.Timer?>(null)
         val (mp, _) = player()
         events(vm, timer = timer).playing(mp)
@@ -127,7 +130,10 @@ class EmbeddedPlaybackTest {
 
     @Test
     fun `the end of the file finishes the clip`() {
-        val vm = MediaViewModel().apply { loadMedia(url, "url"); play() }
+        val vm = MediaViewModel().apply {
+            loadMedia(url, "url")
+            play()
+        }
         val (mp, _) = player()
         events(vm).finished(mp)
         assertTrue(vm.mediaFinished)
@@ -136,7 +142,10 @@ class EmbeddedPlaybackTest {
 
     @Test
     fun `a playback error pauses the clip`() {
-        val vm = MediaViewModel().apply { loadMedia(url, "url"); play() }
+        val vm = MediaViewModel().apply {
+            loadMedia(url, "url")
+            play()
+        }
         val (mp, _) = player()
         events(vm).error(mp)
         SwingUtilities.invokeAndWait { }
@@ -164,7 +173,10 @@ class EmbeddedPlaybackTest {
     @Test
     fun `a load with sound sets the volume and stays muted until played`() {
         val (mp, media) = player()
-        val vm = MediaViewModel().apply { loadMedia(url, "url"); audio.setVolume(0.3f) }
+        val vm = MediaViewModel().apply {
+            loadMedia(url, "url")
+            audio.setVolume(0.3f)
+        }
         loadEmbedded(mp, vm, audioEnabled = true)
         verify { mp.audio().setVolume(30) }
         verify { mp.audio().setMute(true) }
@@ -174,7 +186,10 @@ class EmbeddedPlaybackTest {
     @Test
     fun `a load that is already playing is not muted`() {
         val (mp, _) = player()
-        val vm = MediaViewModel().apply { loadMedia(url, "url"); play() }
+        val vm = MediaViewModel().apply {
+            loadMedia(url, "url")
+            play()
+        }
         loadEmbedded(mp, vm, audioEnabled = true)
         verify { mp.audio().setMute(false) }
     }
@@ -209,7 +224,11 @@ class EmbeddedPlaybackTest {
     @Test
     fun `a loop restart opens the clip again`() = runComposeUiTest {
         val (mp, media) = player()
-        val vm = MediaViewModel().apply { loadMedia(url, "url"); looping.setLooping(true); play() }
+        val vm = MediaViewModel().apply {
+            loadMedia(url, "url")
+            looping.setLooping(true)
+            play()
+        }
         setContent { EmbeddedPlayback(vm, mp, audioEnabled = false) }
         waitForIdle()
         vm.markFinished()

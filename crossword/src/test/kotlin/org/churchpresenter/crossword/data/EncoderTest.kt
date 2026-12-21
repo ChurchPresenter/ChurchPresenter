@@ -76,7 +76,8 @@ class EncoderTest {
     @Test
     fun `a layout section records the placed position and direction of each clue`() {
         val text = toPlaintext(
-            "T", clues,
+            "T",
+            clues,
             layout = mapOf(1 to (0 to 0), 2 to (0 to 3)),
             placedDirections = mapOf(1 to Direction.ACROSS, 2 to Direction.DOWN),
         )
@@ -90,7 +91,8 @@ class EncoderTest {
         // The engine may flip a clue to its opposite direction to make it fit; the layout has to
         // record where it really ended up or the puzzle cannot be rebuilt from the file.
         val text = toPlaintext(
-            "T", listOf(ClueEntry(1, Direction.ACROSS, "c", "PEACE")),
+            "T",
+            listOf(ClueEntry(1, Direction.ACROSS, "c", "PEACE")),
             layout = mapOf(1 to (0 to 0)),
             placedDirections = mapOf(1 to Direction.DOWN),
         )
@@ -124,7 +126,7 @@ class EncoderTest {
             DOWN:
             2. two | BETA
             3. three | GAMMA
-            """.trimIndent()
+            """.trimIndent(),
         )!!
         assertEquals(Direction.ACROSS, parsed.single { it.number == 1 }.direction)
         assertEquals(Direction.DOWN, parsed.single { it.number == 2 }.direction)
@@ -157,7 +159,7 @@ class EncoderTest {
             1. fine | ALPHA
             this line has no number or pipe
             2. also fine | BETA
-            """.trimIndent()
+            """.trimIndent(),
         )!!
         assertEquals(listOf("ALPHA", "BETA"), parsed.map { it.answer })
     }
@@ -182,7 +184,7 @@ class EncoderTest {
             ACROSS:
             1. numbered | ALPHA
             bare clue | BETA
-            """.trimIndent()
+            """.trimIndent(),
         )!!
         assertEquals(listOf("BETA"), parsed.map { it.answer }, "only the bare line is taken")
     }

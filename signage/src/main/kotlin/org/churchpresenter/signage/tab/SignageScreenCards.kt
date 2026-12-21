@@ -1,21 +1,21 @@
 package org.churchpresenter.signage.tab
 
-import org.churchpresenter.hosanna.composables.field.DropdownTrigger
-import org.churchpresenter.hosanna.composables.field.MenuItem
-import org.churchpresenter.hosanna.composables.field.Menu
-import org.churchpresenter.signage.core.CecState
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DeleteSweep
@@ -23,7 +23,6 @@ import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.Visibility
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -32,69 +31,64 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.signage.core.Features
-import org.churchpresenter.signage.core.PowerAction
-import org.churchpresenter.signage.core.Platform
-import org.churchpresenter.signage.hub.PendingScreen
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.DropdownTrigger
+import org.churchpresenter.hosanna.composables.field.Menu
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.sharedui.composables.TooltipIconButton
 import org.churchpresenter.sharedui.composables.bibleListCard
+import org.churchpresenter.signage.core.CecState
+import org.churchpresenter.signage.core.Features
+import org.churchpresenter.signage.core.Platform
+import org.churchpresenter.signage.core.PowerAction
+import org.churchpresenter.signage.core.UpdateState
+import org.churchpresenter.signage.hub.PendingScreen
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.signage_approve
+import org.churchpresenter.strings.generated.resources.signage_code
 import org.churchpresenter.strings.generated.resources.signage_decline
+import org.churchpresenter.strings.generated.resources.signage_factory_reset
+import org.churchpresenter.strings.generated.resources.signage_factory_reset_text
+import org.churchpresenter.strings.generated.resources.signage_factory_reset_title
 import org.churchpresenter.strings.generated.resources.signage_identify
 import org.churchpresenter.strings.generated.resources.signage_new_screen
 import org.churchpresenter.strings.generated.resources.signage_new_screen_hint
 import org.churchpresenter.strings.generated.resources.signage_no_preview
-import org.churchpresenter.strings.generated.resources.signage_preview_not_connected
-import org.churchpresenter.strings.generated.resources.signage_preview_unsupported
-import org.churchpresenter.strings.generated.resources.signage_waiting_hint
+import org.churchpresenter.strings.generated.resources.signage_nothing
 import org.churchpresenter.strings.generated.resources.signage_online
 import org.churchpresenter.strings.generated.resources.signage_platform_android_tv
 import org.churchpresenter.strings.generated.resources.signage_platform_linux_arm64
 import org.churchpresenter.strings.generated.resources.signage_platform_linux_x64
 import org.churchpresenter.strings.generated.resources.signage_platform_windows_x64
 import org.churchpresenter.strings.generated.resources.signage_plays
-import org.churchpresenter.strings.generated.resources.signage_factory_reset
-import org.churchpresenter.strings.generated.resources.signage_factory_reset_text
-import org.churchpresenter.strings.generated.resources.signage_factory_reset_title
-import org.churchpresenter.strings.generated.resources.signage_nothing
+import org.churchpresenter.strings.generated.resources.signage_preview_not_connected
+import org.churchpresenter.strings.generated.resources.signage_preview_unsupported
+import org.churchpresenter.strings.generated.resources.signage_restart
+import org.churchpresenter.strings.generated.resources.signage_restart_text
+import org.churchpresenter.strings.generated.resources.signage_restart_title
 import org.churchpresenter.strings.generated.resources.signage_schedule
 import org.churchpresenter.strings.generated.resources.signage_schedule_summary
 import org.churchpresenter.strings.generated.resources.signage_screen_settings
 import org.churchpresenter.strings.generated.resources.signage_showing
 import org.churchpresenter.strings.generated.resources.signage_showing_idle
-import org.churchpresenter.strings.generated.resources.signage_restart
-import org.churchpresenter.strings.generated.resources.signage_restart_text
-import org.churchpresenter.strings.generated.resources.signage_restart_title
 import org.churchpresenter.strings.generated.resources.signage_shut_down
 import org.churchpresenter.strings.generated.resources.signage_shut_down_text
 import org.churchpresenter.strings.generated.resources.signage_shut_down_title
+import org.churchpresenter.strings.generated.resources.signage_status_offline
+import org.churchpresenter.strings.generated.resources.signage_status_updating
+import org.churchpresenter.strings.generated.resources.signage_waiting_hint
+import org.churchpresenter.strings.generated.resources.signage_web_test
 import org.churchpresenter.strings.generated.resources.signage_wipe
 import org.churchpresenter.strings.generated.resources.signage_wipe_confirm
 import org.churchpresenter.strings.generated.resources.signage_wipe_text
-import org.churchpresenter.strings.generated.resources.signage_web_test
 import org.churchpresenter.strings.generated.resources.signage_wipe_title
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.widthIn
-import org.churchpresenter.hosanna.composables.icon.Icon
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.sp
-import org.churchpresenter.signage.core.UpdateState
-import org.churchpresenter.strings.generated.resources.signage_code
-import org.churchpresenter.strings.generated.resources.signage_status_offline
-import org.churchpresenter.strings.generated.resources.signage_status_updating
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.sunken
-import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
@@ -103,6 +97,10 @@ import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.theme.sunken
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
 
 /** A player waiting on the TV with its code, to approve or decline. */
 @Composable
@@ -123,8 +121,7 @@ internal fun PendingScreenCard(player: PendingScreen, onApprove: () -> Unit, onD
                 Spacer(Modifier.width(8.dp))
                 Text(
                     stringResource(Res.string.signage_new_screen),
-                    style = AppTheme.typography.subtitle,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.subtitleBold,
                 )
             }
             Text(
@@ -177,8 +174,7 @@ private fun PairingCode(code: String) {
                 Text(
                     digit.toString(),
                     fontFamily = AppTheme.typography.code.fontFamily,
-                    fontSize = AppTheme.typography.headline.fontSize,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.headlineBold,
                 )
             }
         }
@@ -299,8 +295,7 @@ private fun RowScope.ScreenDetails(
             ) {
                 Text(
                     screen.name,
-                    style = AppTheme.typography.title,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.titleBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false),
@@ -439,16 +434,13 @@ private fun PlaylistPicker(row: ScreenRowState, onPlay: (String) -> Unit) {
             ) {
                 Text(
                     plays.uppercase(),
-                    fontSize = AppTheme.typography.overline.fontSize,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 0.6.sp,
+                    style = AppTheme.typography.overlineBold,
                     color = AppTheme.colors.outline,
                 )
                 current?.let { KindTile(tileKindOf(it.kind), size = 18.dp) }
                 Text(
                     current?.name ?: nothing,
-                    style = AppTheme.typography.body,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.bodySemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.widthIn(max = PICKER_MAX_NAME),

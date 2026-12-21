@@ -215,7 +215,9 @@ private object Teal {
 /** The design's gradients, placed in the 256-unit square the way SVG lays them over each shape's box. */
 private object LampPaint {
     val background = Brush.radialGradient(
-        0f to Color(0xFF1FA186), 0.6f to Color(0xFF0F6F5C), 1f to Color(0xFF0A4A3E),
+        0f to Color(0xFF1FA186),
+        0.6f to Color(0xFF0F6F5C),
+        1f to Color(0xFF0A4A3E),
         center = Offset(HALF, VIEW * 0.38f),
         radius = VIEW * 0.68f,
     )
@@ -227,23 +229,29 @@ private object LampPaint {
         radius = 70f,
     )
     val shade = Brush.radialGradient(
-        0f to Color(0xFF03231D).copy(alpha = 0.45f), 1f to Color(0xFF03231D).copy(alpha = 0f),
+        0f to Color(0xFF03231D).copy(alpha = 0.45f),
+        1f to Color(0xFF03231D).copy(alpha = 0f),
         center = Offset(HALF, 198f),
         radius = 64f,
     )
     val body = Brush.verticalGradient(
-        0f to Color(0xFF7FE3CF), 0.5f to Color(0xFF4CC4AD), 1f to Color(0xFF2C9A85),
+        0f to Color(0xFF7FE3CF),
+        0.5f to Color(0xFF4CC4AD),
+        1f to Color(0xFF2C9A85),
         startY = 138f,
         endY = 196f,
     )
     val gloss = Brush.verticalGradient(
-        0f to Color.White.copy(alpha = 0.5f), 1f to Color.White.copy(alpha = 0f),
+        0f to Color.White.copy(alpha = 0.5f),
+        1f to Color.White.copy(alpha = 0f),
         startY = 146f,
         endY = 186f,
     )
     val rim = Brush.verticalGradient(listOf(Color(0xFFB6F3E6), Color(0xFF5FD0B9)), startY = 127f, endY = 149f)
     val flameOuter = Brush.verticalGradient(
-        0f to Color(0xFFFFD36B), 0.55f to Color(0xFFFF9A2E), 1f to Color(0xFFF26A1B),
+        0f to Color(0xFFFFD36B),
+        0.55f to Color(0xFFFF9A2E),
+        1f to Color(0xFFF26A1B),
         startY = 40f,
         endY = 120f,
     )

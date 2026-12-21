@@ -1,6 +1,5 @@
 package org.churchpresenter.updater
 
-import org.churchpresenter.hosanna.composables.interaction.linkClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,8 +15,6 @@ import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Download
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -27,7 +24,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.linkClick
+import org.churchpresenter.hosanna.composables.model.SwitchLayout
+import org.churchpresenter.hosanna.composables.selection.Switch
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.update_already_latest
 import org.churchpresenter.strings.generated.resources.update_dialog_beta_hint
@@ -40,15 +41,6 @@ import org.churchpresenter.strings.generated.resources.update_dialog_released
 import org.churchpresenter.strings.generated.resources.update_dialog_size_mb
 import org.churchpresenter.strings.generated.resources.update_dialog_up_to_date_title
 import org.churchpresenter.strings.generated.resources.update_dialog_whats_new
-import org.churchpresenter.theme.DefaultAppShapes
-import org.jetbrains.compose.resources.stringResource
-import java.time.Instant
-import java.time.ZoneOffset
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
-import java.util.Locale
-import org.churchpresenter.hosanna.composables.model.SwitchLayout
-import org.churchpresenter.hosanna.composables.selection.Switch
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
@@ -57,6 +49,13 @@ import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.spacing24
 import org.churchpresenter.theme.spacing28
+import org.churchpresenter.theme.DefaultAppShapes
+import org.jetbrains.compose.resources.stringResource
+import java.time.Instant
+import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import java.util.Locale
 
 private val HeroTileShape = DefaultAppShapes.hero
 private val PillShape = DefaultAppShapes.full
@@ -90,8 +89,7 @@ internal fun UpdateHero(info: UpdateInfo) {
     HeroRow(icon = Icons.Default.Download, accent = AppTheme.colors.primary) {
         Text(
             stringResource(Res.string.update_dialog_ready_title),
-            style = AppTheme.typography.headline,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.headlineBold,
             color = AppTheme.colors.onSurface,
         )
         Row(
@@ -114,8 +112,7 @@ internal fun UpdateHero(info: UpdateInfo) {
             }
             Text(
                 info.latestVersion,
-                style = AppTheme.typography.body,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.bodyBold,
                 color = AppTheme.colors.onSurface,
             )
             ChannelBadge(info.isPrerelease)
@@ -137,8 +134,7 @@ internal fun UpToDateHero() {
     HeroRow(icon = Icons.Default.Check, accent = AppTheme.colors.success) {
         Text(
             stringResource(Res.string.update_dialog_up_to_date_title),
-            style = AppTheme.typography.headline,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.headlineBold,
             color = AppTheme.colors.onSurface,
         )
         Text(
@@ -219,7 +215,6 @@ internal fun ColumnScope.WhatsNew(info: UpdateInfo, onOpenUrl: (String) -> Unit)
                 modifier = Modifier.weight(1f),
                 style = AppTheme.typography.captionSmall,
                 fontWeight = FontWeight.ExtraBold,
-                letterSpacing = 0.11.em,
                 color = AppTheme.colors.outline,
             )
             Row(
@@ -230,8 +225,7 @@ internal fun ColumnScope.WhatsNew(info: UpdateInfo, onOpenUrl: (String) -> Unit)
             ) {
                 Text(
                     stringResource(Res.string.update_dialog_full_notes),
-                    style = AppTheme.typography.captionStrong,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.captionSemiBold,
                     color = AppTheme.colors.primary,
                 )
                 Icon(

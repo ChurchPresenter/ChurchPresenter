@@ -1,15 +1,5 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.interaction.toggleRow
-import org.churchpresenter.hosanna.composables.interaction.linkClick
-import androidx.compose.ui.graphics.RectangleShape
-import org.churchpresenter.theme.bottom
-import org.churchpresenter.theme.top
-import org.churchpresenter.theme.DefaultAppShapes
-import org.churchpresenter.hosanna.composables.selection.SwitchControl
-import org.churchpresenter.sharedui.guide.GuideTarget
-import org.churchpresenter.sharedui.guide.LocalGuideSession
-import org.churchpresenter.sharedui.guide.guideTarget
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -27,8 +17,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.RestartAlt
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
@@ -37,22 +25,29 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.linkClick
+import org.churchpresenter.hosanna.composables.interaction.toggleRow
+import org.churchpresenter.hosanna.composables.selection.SwitchControl
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.sharedui.guide.GuideTarget
+import org.churchpresenter.sharedui.guide.LocalGuideSession
+import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.profile_group_fold
 import org.churchpresenter.strings.generated.resources.profile_group_open
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
@@ -62,6 +57,10 @@ import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.DefaultAppShapes
+import org.churchpresenter.theme.bottom
+import org.churchpresenter.theme.top
+import org.jetbrains.compose.resources.stringResource
 
 private val GROUP_GAP = spacing16
 private val CAPTION_GAP = spacing06
@@ -165,16 +164,7 @@ internal fun SettingsGroup(
             },
             { footer?.let { Box(Modifier.fillMaxWidth().clip(AppTheme.shapes.card.bottom())) { it() } } },
         ),
-        modifier = modifier.fillMaxWidth().drawBehind {
-            if (card.height <= 0f) return@drawBehind
-            // The card's own outline, from the same card shape the clips above use, so the drawn
-            // corner and the clipped rows round off together.
-            val outline = DefaultAppShapes.card.createOutline(Size(size.width, card.height), layoutDirection, this)
-            translate(top = card.top) {
-                drawOutline(outline, palette.card)
-                drawOutline(outline, palette.cardBorder, style = Stroke(1.dp.toPx()))
-            }
-        },
+        modifier = modifier.fillMaxWidth().drawBehind { with(card) { drawCard(palette) } },
     ) { measurables, constraints ->
         val (captionM, headerM, rowsM) = measurables
         val footerM = measurables[FOOTER_SLOT]
@@ -204,7 +194,10 @@ internal fun SettingsGroup(
         layout(width, cardTop + cardHeight) {
             captionP?.place(0, gap)
             var y = cardTop
-            headerP?.let { it.place(0, y); y += it.height }
+            headerP?.let {
+                it.place(0, y)
+                y += it.height
+            }
             rows.place(0, y)
             y += rows.height
             footerP?.place(0, y)
@@ -271,6 +264,18 @@ private fun GroupSummary(text: String) {
 private class CardBounds {
     var top = 0f
     var height = 0f
+
+    /** Draws the group's card behind its rows, as tall and as far down as the last layout made it. */
+    fun DrawScope.drawCard(palette: ProfilesPalette) {
+        if (height <= 0f) return
+        // The card's own outline, from the same card shape the clips above use, so the drawn
+        // corner and the clipped rows round off together.
+        val outline = DefaultAppShapes.card.createOutline(Size(size.width, height), layoutDirection, this)
+        translate(top = top) {
+            drawOutline(outline, palette.card)
+            drawOutline(outline, palette.cardBorder, style = Stroke(1.dp.toPx()))
+        }
+    }
 }
 
 /** The group's caption: small, bold, tracked out, upper case. */
@@ -278,9 +283,7 @@ private class CardBounds {
 internal fun GroupCaption(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text.uppercase(),
-        fontSize = AppTheme.typography.overline.fontSize,
-        fontWeight = FontWeight.Bold,
-        letterSpacing = 1.2.sp,
+        style = AppTheme.typography.overlineBold,
         color = AppTheme.colors.tertiary,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
@@ -305,8 +308,12 @@ internal fun GroupCaptionAction(
         horizontalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         Icon(icon, contentDescription = null, modifier = Modifier.size(13.dp), tint = profilesPalette().faintText)
-        Text(label, fontSize = AppTheme.typography.captionSmall.fontSize, color = AppTheme.colors.onSurfaceVariant,
-            maxLines = 1)
+        Text(
+            label,
+            fontSize = AppTheme.typography.captionSmall.fontSize,
+            color = AppTheme.colors.onSurfaceVariant,
+            maxLines = 1,
+        )
     }
 }
 
@@ -388,7 +395,6 @@ internal fun SettingsRowBody(
                             Text(
                                 text = sub,
                                 fontSize = AppTheme.typography.captionSmall.fontSize,
-                                lineHeight = 14.sp,
                                 color = palette.faintText,
                             )
                         }

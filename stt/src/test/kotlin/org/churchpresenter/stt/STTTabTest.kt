@@ -11,12 +11,12 @@ import androidx.compose.ui.test.performTextInput
 import org.churchpresenter.settings.STTSettings
 import org.churchpresenter.settings.STTTabView
 import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.testing.renderedText
+import org.churchpresenter.sharedui.testing.showsExactly
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.testing.renderedText
-import org.churchpresenter.sharedui.testing.showsExactly
 
 /**
  * What the STT tab shows and what its controls do.
@@ -153,7 +153,10 @@ class STTTabTest {
 
     @Test
     fun `an unexpected drop is named as reconnecting, and takes precedence over unreachable`() {
-        sttTab(seed = { applyConnectError(); applyDisconnected(reason = "transport close") }) { _, _, _ ->
+        sttTab(seed = {
+            applyConnectError()
+            applyDisconnected(reason = "transport close")
+        }) { _, _, _ ->
             assertTrue(showsExactly(STTLabel.RECONNECTING), renderedText().toString())
             assertFalse(showsExactly(STTLabel.UNREACHABLE))
         }
@@ -196,7 +199,10 @@ class STTTabTest {
     fun `an in-progress phrase alone counts as content`() {
         sttTab(
             settings = STTSettings(serverUrl = SILENT_STT_URL, tab = STTTabView(showInProgress = true)),
-            seed = { applyConnected(); transcribeInProgress("half a sen") },
+            seed = {
+                applyConnected()
+                transcribeInProgress("half a sen")
+            },
         ) { _, _, _ ->
             assertFalse(showsExactly(STTLabel.WAITING), renderedText().toString())
             assertTrue(showsExactly("half a sen"))
@@ -207,7 +213,10 @@ class STTTabTest {
     fun `the in-progress phrase is hidden when the setting is off`() {
         sttTab(
             settings = STTSettings(serverUrl = SILENT_STT_URL, tab = STTTabView(showInProgress = false)),
-            seed = { live("said already"); transcribeInProgress("half a sen") },
+            seed = {
+                live("said already")
+                transcribeInProgress("half a sen")
+            },
         ) { _, _, _ ->
             assertTrue(showsExactly("said already"))
             assertFalse(showsExactly("half a sen"), renderedText().toString())
@@ -248,7 +257,10 @@ class STTTabTest {
         listOf("transcribe", "translate", "both").forEach { mode ->
             sttTab(
                 settings = STTSettings(serverUrl = SILENT_STT_URL, displayMode = mode),
-                seed = { live("spoken"); translate("translated") },
+                seed = {
+                    live("spoken")
+                    translate("translated")
+                },
             ) { _, _, _ ->
                 assertTrue(showsExactly(STTLabel.TRANSCRIPTION), "$mode: ${renderedText()}")
                 assertTrue(showsExactly(STTLabel.TRANSLATION), mode)
@@ -277,7 +289,10 @@ class STTTabTest {
                 serverUrl = SILENT_STT_URL,
                 tab = STTTabView(shows = "translate", showTranslationInProgress = true),
             ),
-            seed = { applyConnected(); translateInProgress("halfway trans") },
+            seed = {
+                applyConnected()
+                translateInProgress("halfway trans")
+            },
         ) { _, _, _ ->
             assertTrue(showsExactly("halfway trans"), renderedText().toString())
         }
@@ -287,7 +302,11 @@ class STTTabTest {
                 serverUrl = SILENT_STT_URL,
                 tab = STTTabView(shows = "translate", showTranslationInProgress = false),
             ),
-            seed = { applyConnected(); translate("done"); translateInProgress("halfway trans") },
+            seed = {
+                applyConnected()
+                translate("done")
+                translateInProgress("halfway trans")
+            },
         ) { _, _, _ ->
             assertTrue(showsExactly("done"))
             assertFalse(showsExactly("halfway trans"), renderedText().toString())
@@ -327,7 +346,10 @@ class STTTabTest {
                 serverUrl = SILENT_STT_URL,
                 tab = STTTabView(shows = "translate", maxSegments = 1),
             ),
-            seed = { applyConnected(); translate("older line", "newest line") },
+            seed = {
+                applyConnected()
+                translate("older line", "newest line")
+            },
         ) { _, _, _ ->
             assertFalse(showsExactly("older line"), renderedText().toString())
             assertTrue(showsExactly("newest line"))
@@ -342,7 +364,10 @@ class STTTabTest {
         // it on doesn't change, split or drop the caption the tab draws.
         sttTab(
             settings = STTSettings(serverUrl = SILENT_STT_URL, tab = STTTabView(wordHighlighting = true)),
-            seed = { live("praise the Lord"); highlight("Lord" to "#ff0000") },
+            seed = {
+                live("praise the Lord")
+                highlight("Lord" to "#ff0000")
+            },
         ) { _, _, _ ->
             assertTrue(showsExactly("praise the Lord"), renderedText().toString())
         }
@@ -352,7 +377,10 @@ class STTTabTest {
     fun `a caption with a highlight and the label both render`() {
         sttTab(
             settings = STTSettings(serverUrl = SILENT_STT_URL, tab = STTTabView(wordHighlighting = true)),
-            seed = { live("grace"); highlight("grace" to "#00ff00") },
+            seed = {
+                live("grace")
+                highlight("grace" to "#00ff00")
+            },
         ) { _, _, _ ->
             // The column header and the caption are separate nodes, not one merged string.
             onNode(hasText(STTLabel.TRANSCRIPTION)).assertExists()
@@ -369,7 +397,10 @@ class STTTabTest {
                 serverUrl = SILENT_STT_URL,
                 tab = STTTabView(shows = STTTabView.SHOWS_TRANSCRIPTION),
             ),
-            seed = { live("spoken"); translate("translated") },
+            seed = {
+                live("spoken")
+                translate("translated")
+            },
         ) { _, _, _ ->
             assertTrue(showsExactly("spoken"), renderedText().toString())
             assertFalse(showsExactly(STTLabel.TRANSLATION))
@@ -395,7 +426,10 @@ class STTTabTest {
     fun `one under the other puts the translation below the transcription`() {
         sttTab(
             settings = STTSettings(serverUrl = SILENT_STT_URL, tab = STTTabView(layout = STTTabView.LAYOUT_STACKED)),
-            seed = { live("spoken"); translate("translated") },
+            seed = {
+                live("spoken")
+                translate("translated")
+            },
         ) { _, _, _ ->
             val spoken = onNode(hasText("spoken")).fetchSemanticsNode().boundsInRoot
             val translated = onNode(hasText("translated")).fetchSemanticsNode().boundsInRoot
@@ -408,7 +442,10 @@ class STTTabTest {
     fun `side by side puts the translation beside the transcription`() {
         sttTab(
             settings = STTSettings(serverUrl = SILENT_STT_URL),
-            seed = { live("spoken"); translate("translated") },
+            seed = {
+                live("spoken")
+                translate("translated")
+            },
         ) { _, _, _ ->
             val spoken = onNode(hasText("spoken")).fetchSemanticsNode().boundsInRoot
             val translated = onNode(hasText("translated")).fetchSemanticsNode().boundsInRoot
@@ -435,7 +472,10 @@ class STTTabTest {
     fun `with highlighting off a highlighted caption still renders`() {
         sttTab(
             settings = STTSettings(serverUrl = SILENT_STT_URL, tab = STTTabView(wordHighlighting = false)),
-            seed = { live("praise the Lord"); highlight("Lord" to "#ff0000") },
+            seed = {
+                live("praise the Lord")
+                highlight("Lord" to "#ff0000")
+            },
         ) { _, _, _ ->
             assertTrue(showsExactly("praise the Lord"), renderedText().toString())
         }

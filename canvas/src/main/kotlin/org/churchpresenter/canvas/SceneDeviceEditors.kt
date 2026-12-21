@@ -2,12 +2,10 @@ package org.churchpresenter.canvas
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
-import org.churchpresenter.hosanna.composables.model.MenuEntry
-import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -16,48 +14,50 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import org.jetbrains.compose.resources.stringResource
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.churchpresenter.core.models.scene.SceneSource
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.ndi.NdiSourceInfo
+import org.churchpresenter.sharedui.composables.LabeledCheckbox
+import org.churchpresenter.sharedui.composables.mode
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.background_camera_option
-import org.churchpresenter.strings.generated.resources.canvas_source_screen_capture
+import org.churchpresenter.strings.generated.resources.canvas_camera_connection
 import org.churchpresenter.strings.generated.resources.canvas_camera_device
-import org.churchpresenter.strings.generated.resources.canvas_camera_is_screen_capture
-import org.churchpresenter.strings.generated.resources.canvas_camera_refresh
 import org.churchpresenter.strings.generated.resources.canvas_camera_format
 import org.churchpresenter.strings.generated.resources.canvas_camera_format_auto
-import org.churchpresenter.strings.generated.resources.canvas_camera_connection
-import org.churchpresenter.strings.generated.resources.canvas_clock_mode
+import org.churchpresenter.strings.generated.resources.canvas_camera_is_screen_capture
 import org.churchpresenter.strings.generated.resources.canvas_camera_mode_auto
-import org.churchpresenter.strings.generated.resources.canvas_capture_x
-import org.churchpresenter.strings.generated.resources.canvas_capture_y
-import org.churchpresenter.strings.generated.resources.canvas_capture_width
+import org.churchpresenter.strings.generated.resources.canvas_camera_refresh
 import org.churchpresenter.strings.generated.resources.canvas_capture_height
+import org.churchpresenter.strings.generated.resources.canvas_capture_interval
 import org.churchpresenter.strings.generated.resources.canvas_capture_mode
 import org.churchpresenter.strings.generated.resources.canvas_capture_mode_region
 import org.churchpresenter.strings.generated.resources.canvas_capture_mode_window
 import org.churchpresenter.strings.generated.resources.canvas_capture_refresh_windows
-import org.churchpresenter.strings.generated.resources.canvas_capture_interval
-import org.churchpresenter.strings.generated.resources.canvas_decklink_io_warning
+import org.churchpresenter.strings.generated.resources.canvas_capture_width
+import org.churchpresenter.strings.generated.resources.canvas_capture_x
+import org.churchpresenter.strings.generated.resources.canvas_capture_y
+import org.churchpresenter.strings.generated.resources.canvas_clock_mode
 import org.churchpresenter.strings.generated.resources.canvas_decklink_device
-import org.churchpresenter.strings.generated.resources.canvas_source_ndi
-import org.churchpresenter.strings.generated.resources.canvas_ndi_source
-import org.churchpresenter.strings.generated.resources.canvas_ndi_refresh
-import org.churchpresenter.strings.generated.resources.canvas_ndi_none_found
-import org.churchpresenter.strings.generated.resources.canvas_ndi_searching
+import org.churchpresenter.strings.generated.resources.canvas_decklink_io_warning
 import org.churchpresenter.strings.generated.resources.canvas_ndi_low_bandwidth
 import org.churchpresenter.strings.generated.resources.canvas_ndi_low_bandwidth_help
+import org.churchpresenter.strings.generated.resources.canvas_ndi_none_found
+import org.churchpresenter.strings.generated.resources.canvas_ndi_refresh
 import org.churchpresenter.strings.generated.resources.canvas_ndi_runtime_missing
-import androidx.compose.runtime.DisposableEffect
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import org.churchpresenter.ndi.NdiSourceInfo
-import org.churchpresenter.core.models.scene.SceneSource
-import org.churchpresenter.sharedui.composables.LabeledCheckbox
-import org.churchpresenter.sharedui.composables.mode
-import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.strings.generated.resources.canvas_ndi_searching
+import org.churchpresenter.strings.generated.resources.canvas_ndi_source
+import org.churchpresenter.strings.generated.resources.canvas_source_ndi
+import org.churchpresenter.strings.generated.resources.canvas_source_screen_capture
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.jetbrains.compose.resources.stringResource
 
 private const val MIN_CAPTURE_INTERVAL_MS = 33f
 private const val MAX_CAPTURE_INTERVAL_MS = 1000f
@@ -93,8 +93,8 @@ internal fun NdiProperties(
 ) {
     Text(
         stringResource(Res.string.canvas_source_ndi),
-        style = AppTheme.typography.captionStrong,
-        color = AppTheme.colors.onSurfaceVariant
+        style = AppTheme.typography.captionSemiBold,
+        color = AppTheme.colors.onSurfaceVariant,
     )
 
     // Collected rather than read once: an operator who installs the runtime and presses "check
@@ -105,7 +105,7 @@ internal fun NdiProperties(
             text = stringResource(Res.string.canvas_ndi_runtime_missing),
             color = AppTheme.colors.error,
             fontSize = AppTheme.typography.caption.fontSize,
-            modifier = Modifier.padding(vertical = spacing04)
+            modifier = Modifier.padding(vertical = spacing04),
         )
         return
     }
@@ -142,11 +142,14 @@ internal fun NdiProperties(
     val names = ndiSourceChoices(discovered, source.sourceName)
     if (names.isEmpty()) {
         Text(
-            text = if (looked) stringResource(Res.string.canvas_ndi_none_found)
-                   else stringResource(Res.string.canvas_ndi_searching),
+            text = if (looked) {
+                stringResource(Res.string.canvas_ndi_none_found)
+            } else {
+                stringResource(Res.string.canvas_ndi_searching)
+            },
             color = AppTheme.colors.onSurfaceVariant,
             fontSize = AppTheme.typography.caption.fontSize,
-            modifier = Modifier.padding(vertical = spacing04)
+            modifier = Modifier.padding(vertical = spacing04),
         )
     } else {
         Dropdown(
@@ -213,8 +216,8 @@ internal fun CameraProperties(
 ) {
     Text(
         stringResource(Res.string.background_camera_option),
-        style = AppTheme.typography.captionStrong,
-        color = AppTheme.colors.onSurfaceVariant
+        style = AppTheme.typography.captionSemiBold,
+        color = AppTheme.colors.onSurfaceVariant,
     )
 
     val deckLinkDeviceFormat = stringResource(Res.string.canvas_decklink_device)
@@ -267,7 +270,7 @@ internal fun CameraProperties(
                 text = stringResource(Res.string.canvas_camera_is_screen_capture),
                 color = AppTheme.colors.error,
                 fontSize = AppTheme.typography.caption.fontSize,
-                modifier = Modifier.padding(vertical = spacing04)
+                modifier = Modifier.padding(vertical = spacing04),
             )
         }
 
@@ -311,7 +314,7 @@ private fun DeckLinkInputSettings(
             text = stringResource(Res.string.canvas_decklink_io_warning),
             color = AppTheme.colors.error,
             fontSize = AppTheme.typography.caption.fontSize,
-            modifier = Modifier.padding(vertical = spacing04)
+            modifier = Modifier.padding(vertical = spacing04),
         )
     }
 
@@ -413,7 +416,7 @@ private fun CameraToolHints(
         Text(
             stringResource(hint),
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.onSurfaceVariant
+            color = AppTheme.colors.onSurfaceVariant,
         )
     }
 }
@@ -427,8 +430,8 @@ internal fun ScreenCaptureProperties(
 ) {
     Text(
         stringResource(Res.string.canvas_source_screen_capture),
-        style = AppTheme.typography.captionStrong,
-        color = AppTheme.colors.onSurfaceVariant
+        style = AppTheme.typography.captionSemiBold,
+        color = AppTheme.colors.onSurfaceVariant,
     )
     val regionLabel = stringResource(Res.string.canvas_capture_mode_region)
     val windowLabel = stringResource(Res.string.canvas_capture_mode_window)
@@ -500,7 +503,7 @@ internal fun ScreenCaptureProperties(
         source.captureInterval.toFloat(),
         MIN_CAPTURE_INTERVAL_MS,
         MAX_CAPTURE_INTERVAL_MS,
-        "ms"
+        "ms",
     ) { v ->
         onUpdate(source.copy(captureInterval = v.toInt()))
     }

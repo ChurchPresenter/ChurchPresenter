@@ -6,12 +6,12 @@ import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import org.churchpresenter.settings.BibleSettings
+import org.churchpresenter.sharedui.testing.showsContainingText
+import org.churchpresenter.sharedui.testing.showsExactly
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.testing.showsContainingText
-import org.churchpresenter.sharedui.testing.showsExactly
 
 /**
  * Browsing in `BibleTab`: the three columns, and what changes when a row in one of them is clicked.
@@ -114,7 +114,7 @@ class BibleTabBrowseTest {
         bibleTab(
             settings = {
                 it.copy(bibleSettings = it.bibleSettings.copy(secondaryBible = "second.spb"))
-            }
+            },
         ) { _, _ ->
             assertTrue(hasActionButton(BibleLabel.SWAP), "swap is offered once there are two Bibles")
         }
@@ -122,7 +122,7 @@ class BibleTabBrowseTest {
 
     @Test
     fun `swapping exchanges the primary and secondary Bibles`() = bibleTab(
-        settings = { it.copy(bibleSettings = it.bibleSettings.copy(secondaryBible = "second.spb")) }
+        settings = { it.copy(bibleSettings = it.bibleSettings.copy(secondaryBible = "second.spb")) },
     ) { _, reports ->
         actionButton(BibleLabel.SWAP).performClick()
         waitForIdle()

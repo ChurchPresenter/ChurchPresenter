@@ -11,8 +11,8 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.settings.STTSettings
 import org.churchpresenter.core.models.stt.STTSegment
+import org.churchpresenter.settings.STTSettings
 import kotlin.test.Test
 
 /**
@@ -34,7 +34,7 @@ class STTPresenterDripFeedRenderTest {
 
     private val screen = Modifier.size(1920.dp, 1080.dp)
 
-    private val spoken = "Blessed are the peacemakers"   // 27 characters
+    private val spoken = "Blessed are the peacemakers" // 27 characters
     private val alsoSpoken = "Rejoice and be glad"
 
     private fun segment(text: String, id: Int) =
@@ -73,13 +73,13 @@ class STTPresenterDripFeedRenderTest {
     fun `a fast speed has more of the sentence on screen than a slow one`() {
         runDrip(dripping(speedMs = 25)) { speak, _ ->
             speak(listOf(segment(spoken, id = 1)))
-            mainClock.advanceTimeBy(300)   // 12 letters at 25ms
+            mainClock.advanceTimeBy(300) // 12 letters at 25ms
             onNodeWithText("Blessed are", substring = true)
                 .assertExists("at 25 ms/letter 300 ms must have typed well past the first word")
         }
         runDrip(dripping(speedMs = 200)) { speak, _ ->
             speak(listOf(segment(spoken, id = 1)))
-            mainClock.advanceTimeBy(300)   // 1 letter at 200ms
+            mainClock.advanceTimeBy(300) // 1 letter at 200ms
             onNodeWithText("Blessed", substring = true)
                 .assertDoesNotExist()
         }
@@ -89,7 +89,7 @@ class STTPresenterDripFeedRenderTest {
     fun `a segment arriving mid-reveal does not snap the sentence before it to full`() {
         runDrip(dripping(speedMs = 100)) { speak, _ ->
             speak(listOf(segment(spoken, id = 1)))
-            mainClock.advanceTimeBy(350)   // 3 letters in — nowhere near the whole sentence
+            mainClock.advanceTimeBy(350) // 3 letters in — nowhere near the whole sentence
             onNodeWithText(spoken, substring = true).assertDoesNotExist()
 
             // The bug: a new segment reset the cursor, which dumped the sentence before it on
@@ -118,7 +118,7 @@ class STTPresenterDripFeedRenderTest {
     fun `changing the speed applies to the reveal already in flight`() {
         runDrip(dripping(speedMs = 1_000)) { speak, retune ->
             speak(listOf(segment(spoken, id = 1)))
-            mainClock.advanceTimeBy(1_100)   // 1 letter at 1000ms
+            mainClock.advanceTimeBy(1_100) // 1 letter at 1000ms
             onNodeWithText("Blessed", substring = true).assertDoesNotExist()
 
             retune(dripping(speedMs = 1))

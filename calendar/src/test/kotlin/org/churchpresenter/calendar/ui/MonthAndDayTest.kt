@@ -50,7 +50,7 @@ class MonthAndDayTest {
         documentWith(
             service(id = "m", name = "Morning", start = "10:00"),
             service(id = "e", name = "Evening", start = "18:00"),
-        )
+        ),
     ) {
         awaitText("Morning")
 
@@ -62,7 +62,7 @@ class MonthAndDayTest {
         documentWith(
             service(id = "m", name = "Morning", start = "10:00", items = listOf(song("a", "First song"))),
             service(id = "e", name = "Evening", start = "18:00", items = listOf(song("b", "Second song"))),
-        )
+        ),
     ) {
         awaitText("First song")
 

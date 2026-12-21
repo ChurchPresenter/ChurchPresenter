@@ -10,7 +10,10 @@ import kotlin.test.assertTrue
 /** The new song settings as they are stored: credits under the title, holy names and the editor choice. */
 class SongTitleCreditsSettingsTest {
 
-    private val json = Json { ignoreUnknownKeys = true; encodeDefaults = false }
+    private val json = Json {
+        ignoreUnknownKeys = true
+        encodeDefaults = false
+    }
 
     @Test
     fun `the credits line starts off, in the title's face and the standard size`() {
@@ -38,7 +41,10 @@ class SongTitleCreditsSettingsTest {
                     capitalizeHolyNames = true,
                     holyNames = listOf("God", "Lamb"),
                     titleCredits = SongTitleCredits(
-                        showAuthor = true, showComposer = true, fontType = "Serif", fontSize = 30,
+                        showAuthor = true,
+                        showComposer = true,
+                        fontType = "Serif",
+                        fontSize = 30,
                     ),
                 ),
             ),

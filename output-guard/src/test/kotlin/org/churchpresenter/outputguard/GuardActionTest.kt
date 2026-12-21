@@ -29,7 +29,13 @@ class GuardActionTest {
         val asked = mutableListOf<Long>()
         val self = ProcessHandle.current()
 
-        assertEquals(self, appToWatch(state()) { asked += it; self })
+        assertEquals(
+            self,
+            appToWatch(state()) {
+                asked += it
+                self
+            },
+        )
         assertEquals(listOf(10L), asked)
         assertEquals(null, appToWatch(GuardState.inMemory()) { self }, "no app of this build wrote it")
         assertEquals(null, appToWatch(state()) { null }, "the app is already gone")

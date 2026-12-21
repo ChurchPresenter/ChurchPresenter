@@ -2,55 +2,55 @@
 
 package org.churchpresenter.bibletab.screenshot
 
-import androidx.compose.ui.test.onAllNodesWithText
-import org.churchpresenter.bibletab.searchInPrimary
-import org.churchpresenter.bibletab.searchInEnglish
-import org.churchpresenter.bibletab.ENGLISH_MODULE
-import org.churchpresenter.settings.BracketMarkupFeature
-import org.churchpresenter.bibletab.onEngineScripture
-import org.churchpresenter.bibletab.EngineScripture
-import org.churchpresenter.bibletab.ctrlClickVerse
-import org.churchpresenter.bibletab.cycleSearchMode
-import org.churchpresenter.bibletab.selectBook
-import org.churchpresenter.bibletab.selectChapter
-import org.churchpresenter.bibletab.selectVerse
-import org.churchpresenter.bibletab.shiftClickVerse
-import org.churchpresenter.bibletab.withBibleEverywhere
-import org.churchpresenter.bibletab.FakeBibleOutput
-import org.churchpresenter.diagnostics.CrashReportSweep
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.waitUntilAtLeastOneExists
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.rightClick
-import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.waitUntilAtLeastOneExists
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.bible.SpbFixture
+import org.churchpresenter.bibletab.BibleLabel
+import org.churchpresenter.bibletab.BibleViewModel
 import org.churchpresenter.bibletab.CrossReferenceRepository
+import org.churchpresenter.bibletab.ENGLISH_MODULE
+import org.churchpresenter.bibletab.EngineScripture
+import org.churchpresenter.bibletab.FakeBibleOutput
+import org.churchpresenter.bibletab.SCOPE_CURRENT_BOOK
+import org.churchpresenter.bibletab.actionButton
+import org.churchpresenter.bibletab.bibleFixture
+import org.churchpresenter.bibletab.bibleSearch
+import org.churchpresenter.bibletab.bibleTab
+import org.churchpresenter.bibletab.ctrlClickVerse
+import org.churchpresenter.bibletab.cycleSearchMode
+import org.churchpresenter.bibletab.onEngineScripture
+import org.churchpresenter.bibletab.searchInEnglish
+import org.churchpresenter.bibletab.searchInPrimary
+import org.churchpresenter.bibletab.selectBook
+import org.churchpresenter.bibletab.selectChapter
+import org.churchpresenter.bibletab.selectVerse
+import org.churchpresenter.bibletab.shiftClickVerse
+import org.churchpresenter.bibletab.splitIntoPages
+import org.churchpresenter.bibletab.updateSelectedModeIndex
+import org.churchpresenter.bibletab.updateSelectedScopeIndex
+import org.churchpresenter.bibletab.withBibleEverywhere
+import org.churchpresenter.core.models.bible.SelectedVerse
+import org.churchpresenter.diagnostics.CrashReportSweep
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.BibleTranslationSettings
-import org.churchpresenter.bibletab.BibleLabel
-import org.churchpresenter.bibletab.actionButton
-import org.churchpresenter.bibletab.bibleSearch
-import org.churchpresenter.bibletab.bibleTab
-import org.churchpresenter.bible.SpbFixture
-import org.churchpresenter.core.models.bible.SelectedVerse
-import org.churchpresenter.bibletab.bibleFixture
-import org.churchpresenter.bibletab.splitIntoPages
-import org.churchpresenter.bibletab.BibleViewModel
+import org.churchpresenter.settings.BracketMarkupFeature
+import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureTo
 import org.churchpresenter.stt.STTManager
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
-import org.churchpresenter.bibletab.updateSelectedModeIndex
-import org.churchpresenter.bibletab.updateSelectedScopeIndex
-import org.churchpresenter.bibletab.SCOPE_CURRENT_BOOK
-import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.sharedui.screenshot.bothThemes
 
 class BibleTabScreenshotTest {
 
@@ -378,8 +378,13 @@ class BibleTabScreenshotTest {
     ) { vm ->
         vm.onEngineScripture(
             EngineScripture(
-                bookId = 43, chapter = 3, verseStart = 16, verseEnd = null, verseText = "For God so loved the world.",
-                matchType = "explicit", detectedVersion = "NASB 48% / ESV 17% / KJV 11%",
+                bookId = 43,
+                chapter = 3,
+                verseStart = 16,
+                verseEnd = null,
+                verseText = "For God so loved the world.",
+                matchType = "explicit",
+                detectedVersion = "NASB 48% / ESV 17% / KJV 11%",
             ),
         )
         waitForIdle()
@@ -438,6 +443,11 @@ class BibleTabScreenshotTest {
     @Test
     fun `damaged verses warning`() = shoot("damaged_verses_warning", content = damagedContent, offerFix = true)
 
+    /** The same warning on a narrow tab, where its buttons have the least room. */
+    @Test
+    fun `damaged verses warning on a narrow tab`() =
+        shoot("damaged_verses_warning_narrow", content = damagedContent, offerFix = true, width = 420.dp)
+
     /** Show verses opened: the affected verses are listed under the file's line. */
     @Test
     fun `damaged verses listed`() = shoot("damaged_verses_listed", content = damagedContent, offerFix = true) {
@@ -450,9 +460,9 @@ class BibleTabScreenshotTest {
     /** 60 words, past the count that makes a verse worth splitting. */
     private val longVerse =
         "And the king's scribes were called at that time in the third month, that is, the month " +
-        "Sivan, on the three and twentieth day thereof; and it was written according to all that " +
-        "Mordecai commanded unto the Jews, and to the lieutenants, and the deputies and rulers " +
-        "of the provinces which are from India unto Ethiopia, an hundred twenty and seven."
+            "Sivan, on the three and twentieth day thereof; and it was written according to all that " +
+            "Mordecai commanded unto the Jews, and to the lieutenants, and the deputies and rulers " +
+            "of the provinces which are from India unto Ethiopia, an hundred twenty and seven."
 
     private fun longVerseFixture() = SpbFixture.buildContent(
         title = "Test Bible",
@@ -472,7 +482,11 @@ class BibleTabScreenshotTest {
         setDisplayedVerses(
             listOf(
                 SelectedVerse(
-                    bookName = "Esther", chapter = 1, verseNumber = 2, verseText = half, bookId = 17,
+                    bookName = "Esther",
+                    chapter = 1,
+                    verseNumber = 2,
+                    verseText = half,
+                    bookId = 17,
                 ),
             ),
         )
@@ -530,17 +544,23 @@ class BibleTabScreenshotTest {
         verses = listOf(
             SpbFixture.Verse(1, 1, 1, "In the beginning God created the heaven and the earth."),
             SpbFixture.Verse(
-                1, 1, 2,
+                1,
+                1,
+                2,
                 "And the earth was without form, and void; and darkness [was] upon the face of the deep. " +
                     "And the Spirit of God moved upon the face of the waters.",
             ),
             SpbFixture.Verse(1, 1, 3, "And God said, Let there be light: and there was light."),
             SpbFixture.Verse(
-                1, 1, 4,
+                1,
+                1,
+                4,
                 "And God saw the light, that [it was] good: and God divided the light from the darkness.",
             ),
             SpbFixture.Verse(
-                1, 1, 5,
+                1,
+                1,
+                5,
                 "And God called the light Day, and the darkness he called Night. " +
                     "And the evening and the morning were the first day.",
             ),

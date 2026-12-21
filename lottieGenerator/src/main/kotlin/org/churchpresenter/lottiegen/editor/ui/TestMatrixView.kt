@@ -1,7 +1,5 @@
 package org.churchpresenter.lottiegen.editor.ui
 
-import org.churchpresenter.lottiegen.render.rememberTextGrouping
-import org.churchpresenter.lottiegen.render.rememberShapedLottiePainter
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -15,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
@@ -26,8 +23,11 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import io.github.alexzhirkevich.compottie.LottieCompositionSpec
 import io.github.alexzhirkevich.compottie.rememberLottieComposition
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.lottiegen.editor.EditorState
 import org.churchpresenter.lottiegen.editor.MatrixCell
+import org.churchpresenter.lottiegen.render.rememberShapedLottiePainter
+import org.churchpresenter.lottiegen.render.rememberTextGrouping
 import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing08
@@ -50,20 +50,20 @@ fun TestMatrixView(state: EditorState, modifier: Modifier = Modifier) {
 
     Column(
         modifier = modifier.padding(spacing16).verticalScroll(rememberScrollState()),
-        verticalArrangement = Arrangement.spacedBy(spacing12)
+        verticalArrangement = Arrangement.spacedBy(spacing12),
     ) {
         if (cells.isEmpty()) {
             Text(
                 Strings.generating,
                 style = AppTheme.typography.body,
-                color = AppTheme.colors.onSurfaceVariant
+                color = AppTheme.colors.onSurfaceVariant,
             )
             return@Column
         }
         for (align in listOf("left", "center", "right")) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(spacing08)
+                horizontalArrangement = Arrangement.spacedBy(spacing08),
             ) {
                 for (cell in cells.filter { it.align == align }) {
                     MatrixCellView(cell, endOfInProgress, aspect, Modifier.weight(1f))
@@ -83,7 +83,7 @@ private fun MatrixCellView(cell: MatrixCell, progress: Float, aspect: Float, mod
                 if (cell.bg) append(" · ${Strings.editorMatrixTagBg}")
             },
             style = AppTheme.typography.captionSmall,
-            color = AppTheme.colors.onSurfaceVariant
+            color = AppTheme.colors.onSurfaceVariant,
         )
         Box(
             modifier = Modifier
@@ -91,7 +91,7 @@ private fun MatrixCellView(cell: MatrixCell, progress: Float, aspect: Float, mod
                 .aspectRatio(aspect)
                 .clip(AppTheme.shapes.tag)
                 .border(1.dp, CellBorderColor, AppTheme.shapes.tag)
-                .background(CellBackgroundColor)
+                .background(CellBackgroundColor),
         ) {
             val composition by rememberLottieComposition(cell.json) {
                 LottieCompositionSpec.JsonString(cell.json)
@@ -104,7 +104,7 @@ private fun MatrixCellView(cell: MatrixCell, progress: Float, aspect: Float, mod
                     painter = rememberShapedLottiePainter(composition = it, progress = { current }, grouped = grouped),
                     contentDescription = null,
                     contentScale = ContentScale.Fit,
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier.fillMaxSize(),
                 )
             }
         }

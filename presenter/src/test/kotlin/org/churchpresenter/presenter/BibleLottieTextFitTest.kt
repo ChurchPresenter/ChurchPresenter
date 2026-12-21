@@ -1,7 +1,6 @@
 package org.churchpresenter.presenter
 
 import org.churchpresenter.lottiegen.lottie.ShapedLines
-
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue

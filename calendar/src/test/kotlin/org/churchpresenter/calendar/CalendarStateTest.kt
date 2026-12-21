@@ -82,7 +82,9 @@ class CalendarStateTest {
         state.addItems(planned.id, listOf(song("loaded")))
 
         val service = state.addService(
-            "Built by hand", "18:00", ServiceKind.SUNDAY,
+            "Built by hand",
+            "18:00",
+            ServiceKind.SUNDAY,
             ServiceTemplate.FromSchedule(listOf(song("by-hand"), song("loaded"))),
         )
 
@@ -365,7 +367,7 @@ class CalendarStateTest {
         store.save(
             store.load().document.copy(
                 services = listOf(PlannedService(id = "s", date = today.toString(), name = "x", startTime = "10:00")),
-            )
+            ),
         )
         // A second save, so there is a backup to fall back to, then wreck the current file.
         store.save(store.load().document)
@@ -436,7 +438,10 @@ class CalendarStateTest {
 
         state.checkService(
             state.document.serviceById(service.id)!!,
-            resolveBook = { name -> resolved += name; if (name == "Psalm") 19 else null },
+            resolveBook = { name ->
+                resolved += name
+                if (name == "Psalm") 19 else null
+            },
             io = Dispatchers.Unconfined,
         )
 

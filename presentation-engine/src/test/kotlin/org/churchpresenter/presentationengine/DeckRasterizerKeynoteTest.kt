@@ -1,7 +1,6 @@
 package org.churchpresenter.presentationengine
 
 import org.churchpresenter.presentationengine.Fixtures.ProtoWriter
-import org.churchpresenter.presentationengine.keynote.KnFields as F
 import org.churchpresenter.presentationengine.model.Deck
 import org.churchpresenter.presentationengine.model.Fidelity
 import org.churchpresenter.presentationengine.model.LayerSpec
@@ -17,6 +16,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertIs
 import kotlin.test.assertTrue
+import org.churchpresenter.presentationengine.keynote.KnFields as F
 
 /**
  * Which source a Keynote deck actually renders from.
@@ -43,11 +43,17 @@ class DeckRasterizerKeynoteTest {
     private fun geometry(x: Float, y: Float, w: Float, h: Float) = ProtoWriter().apply {
         bytesField(
             F.GEOMETRY_POSITION,
-            ProtoWriter().apply { floatField(F.POINT_X, x); floatField(F.POINT_Y, y) }.toByteArray(),
+            ProtoWriter().apply {
+                floatField(F.POINT_X, x)
+                floatField(F.POINT_Y, y)
+            }.toByteArray(),
         )
         bytesField(
             F.GEOMETRY_SIZE,
-            ProtoWriter().apply { floatField(F.SIZE_WIDTH, w); floatField(F.SIZE_HEIGHT, h) }.toByteArray(),
+            ProtoWriter().apply {
+                floatField(F.SIZE_WIDTH, w)
+                floatField(F.SIZE_HEIGHT, h)
+            }.toByteArray(),
         )
     }.toByteArray()
 
@@ -81,7 +87,11 @@ class DeckRasterizerKeynoteTest {
     /** PNG rather than JPEG: the assertions key on the exact colour, and JPEG shifts it. */
     private fun thumbnail(color: Color): ByteArray {
         val image = BufferedImage(80, 45, BufferedImage.TYPE_INT_RGB)
-        image.createGraphics().apply { paint = color; fillRect(0, 0, 80, 45); dispose() }
+        image.createGraphics().apply {
+            paint = color
+            fillRect(0, 0, 80, 45)
+            dispose()
+        }
         val out = ByteArrayOutputStream()
         ImageIO.write(image, "png", out)
         return out.toByteArray()
@@ -232,7 +242,7 @@ class DeckRasterizerKeynoteTest {
                 objects = nativeObjects(gated = true, slides = 2),
                 thumbnailColors = listOf(Color.GREEN, Color.BLUE),
                 name = "mixed",
-            )
+            ),
         )
         assertEquals(Fidelity.NATIVE, deck.slides[0].fidelity)
         assertEquals(Fidelity.STATIC_FALLBACK, deck.slides[1].fidelity)
@@ -260,7 +270,7 @@ class DeckRasterizerKeynoteTest {
                 objects = nativeObjects(gated = true, slides = 1),
                 thumbnailColors = listOf(Color.GREEN, Color.BLUE),
                 name = "unaligned",
-            )
+            ),
         )
         DeckRasterizer(deck, targetWidthPx = 120).use { rasterizer ->
             val frame = rasterizer.renderFinalFrame(0)

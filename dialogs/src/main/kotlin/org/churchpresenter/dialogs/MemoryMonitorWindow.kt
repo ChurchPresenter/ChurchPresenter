@@ -5,13 +5,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -25,9 +24,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.progress.LinearProgress
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.sharedui.utils.AppWindowRoot
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.memory_monitor_committed
 import org.churchpresenter.strings.generated.resources.memory_monitor_force_gc
@@ -38,19 +42,14 @@ import org.churchpresenter.strings.generated.resources.memory_monitor_native_not
 import org.churchpresenter.strings.generated.resources.memory_monitor_non_heap
 import org.churchpresenter.strings.generated.resources.memory_monitor_used
 import org.churchpresenter.strings.generated.resources.memory_monitor_window_title
-import kotlinx.coroutines.delay
-import org.churchpresenter.sharedui.utils.AppWindowRoot
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.ThemeMode
 import org.jetbrains.compose.resources.stringResource
 import java.lang.management.GarbageCollectorMXBean
 import java.lang.management.ManagementFactory
 import java.lang.management.MemoryMXBean
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.progress.LinearProgress
-import androidx.compose.foundation.layout.fillMaxSize
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing16
 
 private const val BYTES_PER_MB = 1024L * 1024L
 private const val REFRESH_INTERVAL_MS = 1000L
@@ -66,7 +65,7 @@ internal data class MemorySnapshot(
     val nonHeapUsed: Long,
     val nonHeapCommitted: Long,
     val gcCount: Long,
-    val gcTimeMs: Long
+    val gcTimeMs: Long,
 )
 
 /**
@@ -84,7 +83,7 @@ internal fun readMemorySnapshot(memoryBean: MemoryMXBean, gcBeans: List<GarbageC
         nonHeapUsed = nonHeap.used,
         nonHeapCommitted = nonHeap.committed,
         gcCount = gcBeans.sumOf { if (it.collectionCount >= 0) it.collectionCount else 0L },
-        gcTimeMs = gcBeans.sumOf { if (it.collectionTime >= 0) it.collectionTime else 0L }
+        gcTimeMs = gcBeans.sumOf { if (it.collectionTime >= 0) it.collectionTime else 0L },
     )
 }
 
@@ -195,8 +194,7 @@ internal fun MemoryMonitorDialogContent(
         Column(modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(spacing16)) {
             Text(
                 text = stringResource(Res.string.memory_monitor_heap),
-                style = AppTheme.typography.title,
-                fontWeight = FontWeight.Bold
+                style = AppTheme.typography.titleBold,
             )
             Spacer(Modifier.height(6.dp))
             LinearProgress(progress = usedFraction, modifier = Modifier.fillMaxWidth())
@@ -205,7 +203,7 @@ internal fun MemoryMonitorDialogContent(
             StatRow(stringResource(Res.string.memory_monitor_committed), formatMb(heapCommitted))
             StatRow(
                 stringResource(Res.string.memory_monitor_max),
-                if (heapMax > 0) formatMb(heapMax) else "—"
+                if (heapMax > 0) formatMb(heapMax) else "—",
             )
 
             Spacer(Modifier.height(14.dp))
@@ -214,8 +212,7 @@ internal fun MemoryMonitorDialogContent(
             Spacer(Modifier.height(14.dp))
             Text(
                 text = stringResource(Res.string.memory_monitor_non_heap),
-                style = AppTheme.typography.title,
-                fontWeight = FontWeight.Bold
+                style = AppTheme.typography.titleBold,
             )
             Spacer(Modifier.height(6.dp))
             StatRow(stringResource(Res.string.memory_monitor_used), formatMb(nonHeapUsed))
@@ -228,13 +225,13 @@ internal fun MemoryMonitorDialogContent(
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
                     text = stringResource(Res.string.memory_monitor_native_note),
                     style = AppTheme.typography.caption,
                     color = AppTheme.colors.onSurfaceVariant,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
                 )
                 Spacer(Modifier.height(8.dp))
                 StandardButton(
@@ -250,13 +247,13 @@ internal fun MemoryMonitorDialogContent(
 private fun StatRow(label: String, value: String) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(vertical = spacing02),
-        horizontalArrangement = Arrangement.SpaceBetween
+        horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Text(label, style = AppTheme.typography.body)
         Text(
             value,
             style = AppTheme.typography.body,
-            fontFamily = AppTheme.typography.code.fontFamily
+            fontFamily = AppTheme.typography.code.fontFamily,
         )
     }
 }
@@ -277,7 +274,7 @@ private fun HeapSparkline(history: List<Long>) {
         drawPath(
             path = path,
             color = lineColor,
-            style = Stroke(width = 2f)
+            style = Stroke(width = 2f),
         )
         // End-point marker
         val lastX = (history.size - 1) * stepX

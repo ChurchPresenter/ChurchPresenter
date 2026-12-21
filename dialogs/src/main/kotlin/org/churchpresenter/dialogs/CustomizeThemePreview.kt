@@ -6,16 +6,28 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.hosanna.composables.field.SearchField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.sharedui.composables.rowPad
+import org.churchpresenter.sharedui.composables.rowSpan
 import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.clear
 import org.churchpresenter.strings.generated.resources.customize_theme_preview_body
 import org.churchpresenter.strings.generated.resources.customize_theme_preview_button
 import org.churchpresenter.strings.generated.resources.customize_theme_preview_chip
@@ -27,24 +39,12 @@ import org.churchpresenter.strings.generated.resources.customize_theme_preview_s
 import org.churchpresenter.strings.generated.resources.customize_theme_preview_song_selected
 import org.churchpresenter.strings.generated.resources.customize_theme_preview_success
 import org.churchpresenter.strings.generated.resources.customize_theme_preview_warning
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.hosanna.composables.field.SearchField
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.chip.FilterChip
-import org.churchpresenter.strings.generated.resources.clear
-import org.churchpresenter.sharedui.composables.rowPad
-import org.churchpresenter.sharedui.composables.rowSpan
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.width
-import androidx.compose.ui.Alignment
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
+import org.jetbrains.compose.resources.stringResource
 
 private val PREVIEW_GAP = spacing06
 

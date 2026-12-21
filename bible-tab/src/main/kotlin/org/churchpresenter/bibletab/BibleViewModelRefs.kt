@@ -1,12 +1,12 @@
 package org.churchpresenter.bibletab
 
-import org.churchpresenter.bibletab.BibleViewModel.ModuleRef
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.churchpresenter.bible.Bible
 import org.churchpresenter.bibletab.BibleViewModel.Companion.CANONICAL_BOOK_COUNT
+import org.churchpresenter.bibletab.BibleViewModel.ModuleRef
 
 internal fun Bible.getCanonicalBooks(): List<String> = getBooks().take(BibleViewModel.CANONICAL_BOOK_COUNT)
 
@@ -82,8 +82,8 @@ fun BibleViewModel.addCurrentVerseToSchedule(
         verseNumber: Int,
         verseText: String,
         verseRange: String,
-        bookId: Int
-    ) -> Unit
+        bookId: Int,
+    ) -> Unit,
 ): Boolean {
     if (_verses.value.isEmpty()) return false
     val idx = _selectedVerseIndex.value
@@ -109,7 +109,7 @@ fun BibleViewModel.addCanonicalRefToSchedule(
         verseNumber: Int,
         verseText: String,
         verseRange: String,
-        bookId: Int
+        bookId: Int,
     ) -> Unit,
 ): Boolean {
     val bible = _primaryBible.value ?: return false

@@ -82,5 +82,5 @@ private fun CanvasTextStyle.toggled(toggle: TextStyleToggle): CanvasTextStyle = 
     TextStyleToggle.Italic -> copy(italic = !italic)
     TextStyleToggle.Underline -> copy(underline = !underline)
     TextStyleToggle.Strikethrough -> copy(strikethrough = !strikethrough)
-    TextStyleToggle.Shadow -> this
+    TextStyleToggle.Shadow, TextStyleToggle.Outline -> this
 }

@@ -37,8 +37,14 @@ class TextStyleToggleButtonTest {
         setContent {
             MaterialTheme {
                 TextStyleToggleButton(
-                    label = "B", tooltip = "Bold", isActive = bold, fontWeight = FontWeight.Bold,
-                    onClick = { clicks++; bold = !bold },
+                    label = "B",
+                    tooltip = "Bold",
+                    isActive = bold,
+                    fontWeight = FontWeight.Bold,
+                    onClick = {
+                        clicks++
+                        bold = !bold
+                    },
                 )
             }
         }
@@ -68,10 +74,16 @@ class TextStyleToggleButtonTest {
         setContent {
             MaterialTheme {
                 TextStyleToggleButton(
-                    label = "I", tooltip = "Italic", isActive = true, fontStyle = FontStyle.Italic,
+                    label = "I",
+                    tooltip = "Italic",
+                    isActive = true,
+                    fontStyle = FontStyle.Italic,
                 ) { }
                 TextStyleToggleButton(
-                    label = "U", tooltip = "Underline", isActive = false, textDecoration = TextDecoration.Underline,
+                    label = "U",
+                    tooltip = "Underline",
+                    isActive = false,
+                    textDecoration = TextDecoration.Underline,
                 ) { }
                 ControlTooltip("Shown under the pointer")
             }
@@ -86,8 +98,13 @@ class TextStyleToggleButtonTest {
         setContent {
             MaterialTheme {
                 TextStyleToggleButton(
-                    label = "S", tooltip = "Shadow", isActive = false, fontWeight = FontWeight.Normal,
-                    fontStyle = FontStyle.Normal, textDecoration = null, buttonSize = 42.dp,
+                    label = "S",
+                    tooltip = "Shadow",
+                    isActive = false,
+                    fontWeight = FontWeight.Normal,
+                    fontStyle = FontStyle.Normal,
+                    textDecoration = null,
+                    buttonSize = 42.dp,
                     onClick = { },
                 )
             }

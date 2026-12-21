@@ -12,7 +12,10 @@ import kotlin.random.Random
  */
 fun stubOffscreenPage(onReport: (Any) -> Unit = {}): OffscreenPage = checkNotNull(
     OffscreenPage.openWith(
-        mockk(relaxed = true), "https://example.org/", {}, {},
+        mockk(relaxed = true),
+        "https://example.org/",
+        {},
+        {},
         OffscreenPage.Options("Mac OS X", reports = true, mobileMode = { false }, start = {}, send = { onReport(it) }),
     ),
 )

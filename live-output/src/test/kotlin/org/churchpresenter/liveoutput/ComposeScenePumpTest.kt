@@ -10,17 +10,17 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
-import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.runBlocking
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import java.util.concurrent.atomic.AtomicLong
 
 private const val W = 8
 private const val H = 4
@@ -121,8 +121,13 @@ class ComposeScenePumpTest {
         shouldRender: () -> Boolean = { true },
         onPark: () -> Unit = {},
     ) = ComposeScenePump(
-        width = W, height = H, fps = 60, shouldRender = shouldRender, onPark = onPark,
-        onUnchanged = { repeats.incrementAndGet() }, unchangedRenderMs = renderAfterMs,
+        width = W,
+        height = H,
+        fps = 60,
+        shouldRender = shouldRender,
+        onPark = onPark,
+        onUnchanged = { repeats.incrementAndGet() },
+        unchangedRenderMs = renderAfterMs,
     ) {
         Box(modifier = Modifier.fillMaxSize().background(colour()))
     }
@@ -200,7 +205,10 @@ class ComposeScenePumpTest {
             width = W,
             height = H,
             fps = 60,
-            shouldRender = { polls.incrementAndGet(); false },
+            shouldRender = {
+                polls.incrementAndGet()
+                false
+            },
             onPark = { parks.incrementAndGet() },
         ) { Box(modifier = Modifier.fillMaxSize()) }
         pump.start(scope) { _, _, _, _ -> }
@@ -330,7 +338,7 @@ class ComposeScenePumpTest {
      */
     @Test
     fun `a slow frame callback does not add to the tick period`() {
-        val fps = 20                       // 50ms ticks, so a 40ms callback leaves 10ms
+        val fps = 20 // 50ms ticks, so a 40ms callback leaves 10ms
         val callbackMs = 40L
         val frames = java.util.concurrent.atomic.AtomicInteger()
         val pump = ComposeScenePump(width = 8, height = 8, fps = fps) { Box(Modifier.fillMaxSize()) }

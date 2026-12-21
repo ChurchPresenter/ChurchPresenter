@@ -2,7 +2,6 @@
 
 package org.churchpresenter.slides.tabs
 
-import kotlinx.coroutines.runBlocking
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.onNodeWithText
@@ -11,10 +10,13 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runComposeUiTest
+import kotlinx.coroutines.runBlocking
 import org.churchpresenter.core.models.presentation.AnimationType
 import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.testing.renderedText
+import org.churchpresenter.sharedui.testing.showsContainingText
 import org.churchpresenter.slides.FakeSlidesOutput
 import org.churchpresenter.slides.viewmodel.PicturesViewModel
 import java.io.File
@@ -22,8 +24,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.testing.renderedText
-import org.churchpresenter.sharedui.testing.showsContainingText
 
 /**
  * The rest of the Pictures tab: going live, the animation dropdown reflecting a previously-saved
@@ -80,7 +80,7 @@ class PicturesTabExtraTest {
     fun `a saved slide-right setting is shown as Slide Right`() =
         picturesTab(
             settings =
-                { it.copy(pictureSettings = it.pictureSettings.copy(animationType = Constants.ANIMATION_SLIDE_RIGHT)) },
+            { it.copy(pictureSettings = it.pictureSettings.copy(animationType = Constants.ANIMATION_SLIDE_RIGHT)) },
         ) { _, _ ->
             assertTrue(showsContainingText("ANIMATION TYPE:Slide Right"), renderedText().toString())
         }
@@ -97,7 +97,7 @@ class PicturesTabExtraTest {
     fun `re-choosing Crossfade from the dropdown is a real choice, not a no-op`() =
         picturesTab(
             settings =
-                { it.copy(pictureSettings = it.pictureSettings.copy(animationType = Constants.ANIMATION_SLIDE_LEFT)) },
+            { it.copy(pictureSettings = it.pictureSettings.copy(animationType = Constants.ANIMATION_SLIDE_LEFT)) },
         ) { vm, reports ->
             openAnimationDropdown()
             onNodeWithText("Crossfade").performClick()

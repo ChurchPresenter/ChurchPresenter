@@ -8,17 +8,17 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.input.pointer.isAltPressed
-import androidx.compose.ui.input.pointer.PointerEventType
-import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.PointerEventType
+import androidx.compose.ui.input.pointer.isAltPressed
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -52,31 +52,44 @@ internal fun SceneSourceLayer(
                     Modifier.pointerInput(source.id) {
                         detectTapGestures { onSourceSelected(source.id) }
                     }
-                } else Modifier
+                } else {
+                    Modifier
+                },
             )
             .graphicsLayer {
                 rotationZ = t.rotation
                 alpha = t.opacity
-            }
+            },
     ) {
         SceneSourceRenderer(
             source = source,
             fontScale = fontScale,
-            showDiagnostics = isInteractive
+            showDiagnostics = isInteractive,
         )
     }
 }
 
-/** Places a box at [t]'s position and size on a canvas [canvasPx] pixels across. */
+/**
+ * Places a box at [t]'s position and size on a canvas [canvasPx] pixels across. A size beyond
+ * [MAX_LAYER_SPAN] canvases is drawn at that span: Compose cannot measure a box a million pixels
+ * wide, and a scene saved with one would otherwise fail every time it is drawn.
+ */
 @Composable
 private fun Modifier.layerBox(t: SourceTransform, canvasPx: Size): Modifier {
     val density = LocalDensity.current
     val sxDp = with(density) { (t.x * canvasPx.width).toInt().toDp() }
     val syDp = with(density) { (t.y * canvasPx.height).toInt().toDp() }
-    val swDp = with(density) { (t.width * canvasPx.width).toInt().toDp() }
-    val shDp = with(density) { (t.height * canvasPx.height).toInt().toDp() }
+    val swDp = with(density) { (layerSpan(t.width) * canvasPx.width).toInt().toDp() }
+    val shDp = with(density) { (layerSpan(t.height) * canvasPx.height).toInt().toDp() }
     return offset(sxDp, syDp).size(width = swDp, height = shDp)
 }
+
+/** [fraction] of the canvas as a drawable span: never negative, never past [MAX_LAYER_SPAN]. */
+internal fun layerSpan(fraction: Float): Float =
+    if (fraction.isNaN()) 0f else fraction.coerceIn(0f, MAX_LAYER_SPAN)
+
+/** The widest or tallest a layer is drawn, in canvases. */
+private const val MAX_LAYER_SPAN = 10f
 
 /**
  * The selected layer's outline, drag area and handles, drawn above every layer so a layer that
@@ -151,16 +164,18 @@ private fun SourceGrip(
 
                                     onTransformChanged(
                                         source.id,
-                                        ct.copy(x = snapResult.x, y = snapResult.y)
+                                        ct.copy(x = snapResult.x, y = snapResult.y),
                                     )
                                 }
-                            }
+                            },
                         )
                     }
-                } else Modifier
+                } else {
+                    Modifier
+                },
             )
             .graphicsLayer { rotationZ = t.rotation }
-            .border(2.dp, Color.Cyan)
+            .border(2.dp, Color.Cyan),
     )
 
     if (editable && cw > 0 && ch > 0) {
@@ -170,7 +185,7 @@ private fun SourceGrip(
             canvasHeight = ch,
             onTransformChanged = { newTransform ->
                 onTransformChanged(source.id, newTransform)
-            }
+            },
         )
         RotateHandle(
             transform = t,
@@ -178,7 +193,7 @@ private fun SourceGrip(
             canvasHeight = ch,
             onTransformChanged = { newTransform ->
                 onTransformChanged(source.id, newTransform)
-            }
+            },
         )
     }
 }

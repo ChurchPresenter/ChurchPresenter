@@ -1,7 +1,7 @@
 package org.churchpresenter.obs
 
-import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.settings.OBSSettings
+import org.churchpresenter.sharedui.models.Presenting
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -86,7 +86,8 @@ class ObsSceneSelectionTest {
         val obs = settings(default = "Wide", mappings = mapOf(Presenting.LYRICS.name to ""))
 
         assertEquals(
-            "Wide", obsSceneFor(Presenting.LYRICS, obs),
+            "Wide",
+            obsSceneFor(Presenting.LYRICS, obs),
             "clearing the text field leaves \"\" in the map; it must not reach OBS as a scene name",
         )
     }
@@ -120,7 +121,8 @@ class ObsSceneSelectionTest {
         val obs = settings(default = "Wide", mappings = mapOf("Lyrics" to "Worship"))
 
         assertEquals(
-            "Wide", obsSceneFor(Presenting.LYRICS, obs),
+            "Wide",
+            obsSceneFor(Presenting.LYRICS, obs),
             "keys are enum names — a stale or hand-edited key must not half-match",
         )
     }

@@ -4,15 +4,14 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import org.churchpresenter.core.models.songs.sectionOrderAbbreviation
 import org.churchpresenter.core.models.songs.sectionOrderLabel
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
@@ -34,8 +33,13 @@ fun SectionOrderTokens(order: List<String>, asWrittenLabel: String, modifier: Mo
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (order.isEmpty()) {
-            Text(text = asWrittenLabel, fontSize = AppTheme.typography.captionSmall.fontSize, color = muted,
-                maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                text = asWrittenLabel,
+                fontSize = AppTheme.typography.captionSmall.fontSize,
+                color = muted,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
             return@Row
         }
         order.take(ORDER_TOKENS_SHOWN).forEach { key ->
@@ -43,8 +47,7 @@ fun SectionOrderTokens(order: List<String>, asWrittenLabel: String, modifier: Mo
             Text(
                 text = sectionOrderAbbreviation(key),
                 fontFamily = AppTheme.typography.code.fontFamily,
-                fontSize = AppTheme.typography.overline.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.overlineBold,
                 color = ink,
                 maxLines = 1,
                 softWrap = false,

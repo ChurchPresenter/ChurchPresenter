@@ -1,6 +1,5 @@
 package org.churchpresenter.profiles
 
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
@@ -11,7 +10,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.OpenWith
-import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -19,12 +17,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.settings.ContentRegion
-import kotlin.math.roundToInt
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import kotlin.math.roundToInt
 
 private val MOVE_HANDLE = 26.dp
 
@@ -57,12 +57,16 @@ internal fun MoveHandle(model: AdjustModel, frame: AdjustFrame, scale: Float) {
                 },
                 onDrag = { total ->
                     dragged = total
-                    from?.let { model.region?.onChange?.invoke(it.movedBy(
-                        total,
-                        regionWidthPx,
-                        regionHeightPx,
-                        vertical = false,
-                    )) }
+                    from?.let {
+                        model.region?.onChange?.invoke(
+                            it.movedBy(
+                                total,
+                                regionWidthPx,
+                                regionHeightPx,
+                                vertical = false,
+                            ),
+                        )
+                    }
                 },
                 onEnd = { total ->
                     dragged = null
@@ -70,12 +74,14 @@ internal fun MoveHandle(model: AdjustModel, frame: AdjustFrame, scale: Float) {
                     val region = from
                     when {
                         snap != null -> model.alignment.onChange(snap)
-                        region != null -> model.region?.onChange?.invoke(region.movedBy(
-                            total,
-                            regionWidthPx,
-                            regionHeightPx,
-                            true,
-                        ))
+                        region != null -> model.region?.onChange?.invoke(
+                            region.movedBy(
+                                total,
+                                regionWidthPx,
+                                regionHeightPx,
+                                true,
+                            ),
+                        )
                     }
                 },
             )

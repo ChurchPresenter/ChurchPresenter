@@ -9,18 +9,18 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
 import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.media.viewmodel.MediaViewModel
 import org.churchpresenter.media.FakeMediaOutput
+import org.churchpresenter.media.viewmodel.MediaViewModel
 import org.churchpresenter.media.viewmodel.SubtitleTrack
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.testing.renderedText
+import org.churchpresenter.sharedui.testing.showsContainingText
+import org.churchpresenter.sharedui.testing.showsExactly
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.testing.renderedText
-import org.churchpresenter.sharedui.testing.showsContainingText
-import org.churchpresenter.sharedui.testing.showsExactly
 
 /**
  * Playback: the transport controls, mute, Go Live (including Instance Link), and what
@@ -196,7 +196,10 @@ class MediaTabPlaybackTest {
     @Test
     fun `a scheduled item with a subtitle file loads it into the player`() {
         val item = ScheduleItem.MediaItem(
-            id = "1", mediaUrl = "/media/clip.mp4", mediaTitle = "Clip", mediaType = Constants.MEDIA_TYPE_LOCAL,
+            id = "1",
+            mediaUrl = "/media/clip.mp4",
+            mediaTitle = "Clip",
+            mediaType = Constants.MEDIA_TYPE_LOCAL,
             subtitleUrl = "/media/en.srt",
         )
 

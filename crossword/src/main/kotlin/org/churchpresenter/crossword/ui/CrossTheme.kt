@@ -2,7 +2,6 @@ package org.churchpresenter.crossword.ui
 
 import androidx.compose.foundation.LocalScrollbarStyle
 import androidx.compose.foundation.ScrollbarStyle
-import org.churchpresenter.theme.AppTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
@@ -15,6 +14,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.churchpresenter.theme.AppTheme
 
 private val CrossColorScheme = darkColorScheme(
     primary = Color(0xFF90CAF9),
@@ -161,8 +161,8 @@ fun CrossTheme(content: @Composable () -> Unit) {
             small = AppTheme.shapes.chip,
             medium = AppTheme.shapes.control,
             large = AppTheme.shapes.card,
-            extraLarge = AppTheme.shapes.panel
-        )
+            extraLarge = AppTheme.shapes.panel,
+        ),
     ) {
         CompositionLocalProvider(
             LocalScrollbarStyle provides ScrollbarStyle(
@@ -171,8 +171,8 @@ fun CrossTheme(content: @Composable () -> Unit) {
                 shape = AppTheme.shapes.tag,
                 hoverDurationMillis = 150,
                 unhoverColor = CrossColorScheme.onSurface.copy(alpha = 0.25f),
-                hoverColor = CrossColorScheme.onSurface.copy(alpha = 0.45f)
-            )
+                hoverColor = CrossColorScheme.onSurface.copy(alpha = 0.45f),
+            ),
         ) {
             content()
         }

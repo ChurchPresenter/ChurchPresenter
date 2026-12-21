@@ -1,12 +1,12 @@
 package org.churchpresenter.canvas
 
+import org.churchpresenter.diagnostics.CrashReportSweep
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.churchpresenter.diagnostics.CrashReportSweep
 
 /**
  * The high-water marks of the native resources the app holds on someone else's behalf.
@@ -31,7 +31,8 @@ class ResourceCensusTest {
         ResourceCensus.record(SharedResource.VIDEO_DECODE, 2)
 
         assertEquals(
-            5, ResourceCensus.peak(SharedResource.VIDEO_DECODE),
+            5,
+            ResourceCensus.peak(SharedResource.VIDEO_DECODE),
             "a leak is visible in how high the count climbed, not in what it happens to be at shutdown",
         )
     }
@@ -51,7 +52,8 @@ class ResourceCensusTest {
         ResourceCensus.record(SharedResource.SCREEN_GRAB, 1)
 
         assertEquals(
-            SharedResource.entries.toSet(), ResourceCensus.snapshot().keys,
+            SharedResource.entries.toSet(),
+            ResourceCensus.snapshot().keys,
             "a missing key in a report reads as a resource that does not exist rather than one at zero",
         )
     }

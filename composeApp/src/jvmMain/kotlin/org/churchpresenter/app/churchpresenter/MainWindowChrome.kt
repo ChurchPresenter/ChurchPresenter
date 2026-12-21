@@ -1,14 +1,24 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.sharedui.guide.SettingsPage
-import org.churchpresenter.app.churchpresenter.dialogs.optionsTabIndexOf
-import org.churchpresenter.schedule.LocalShowControlEnabled
-import org.churchpresenter.showcontrol.Action
-import org.churchpresenter.schedule.LocalShowControlDevMode
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import org.churchpresenter.schedule.LocalActionChoices
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import kotlinx.coroutines.launch
+import org.churchpresenter.app.churchpresenter.dialogs.optionsTabIndexOf
+import org.churchpresenter.app.churchpresenter.remote.shouldUseRemoteContent
+import org.churchpresenter.calendar.ScheduleServiceLink
+import org.churchpresenter.calendar.model.UpcomingLoad
+import org.churchpresenter.converter.ui.ConverterTab
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.liveoutput.cuedModeOf
 import org.churchpresenter.liveoutput.shouldShowPresenterWindowFor
+import org.churchpresenter.schedule.LocalActionChoices
+import org.churchpresenter.schedule.LocalShowControlDevMode
+import org.churchpresenter.schedule.LocalShowControlEnabled
 import org.churchpresenter.server.broadcastFreezeChange
 import org.churchpresenter.server.broadcastSlideChange
 import org.churchpresenter.server.clearPresentationState
@@ -21,23 +31,13 @@ import org.churchpresenter.server.updatePresentation
 import org.churchpresenter.server.updateSchedule
 import org.churchpresenter.server.updateScheduleView
 import org.churchpresenter.server.updateSecondaryBibleFilePath
-import org.churchpresenter.core.models.songs.SongItem
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.setValue
-import androidx.compose.foundation.layout.size
-import androidx.compose.runtime.Composable
-import kotlinx.coroutines.launch
-import org.churchpresenter.converter.ui.ConverterTab
-import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.settings.InstanceLinkSettings
+import org.churchpresenter.sharedui.guide.SettingsPage
+import org.churchpresenter.sharedui.utils.UrlOpener
+import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.updater.UpdateChecker
 import java.io.File
 import java.util.Locale
-import org.churchpresenter.app.churchpresenter.remote.shouldUseRemoteContent
-import org.churchpresenter.sharedui.utils.UrlOpener
-import org.churchpresenter.calendar.model.UpcomingLoad
-import org.churchpresenter.settings.InstanceLinkSettings
-import org.churchpresenter.calendar.ScheduleServiceLink
 
 /** The menu bar. */
 @Composable
@@ -58,7 +58,7 @@ internal fun MainWindowScope.AppMenuBar() {
             onConnectToInstance = { showInstanceLinkDialog = true },
             onDisconnectInstance = { instanceLinkViewModel.disconnect() },
             isInstanceLinkConnected = isInstanceLinkActive(
-                instanceLinkViewModel.connectionStatus.collectAsState().value
+                instanceLinkViewModel.connectionStatus.collectAsState().value,
             ),
             onConverter = {
                 converterInitialTab = ConverterTab.BIBLES
@@ -74,11 +74,11 @@ internal fun MainWindowScope.AppMenuBar() {
             onCheckForUpdates = {
                 coroutineScope.launch {
                     pendingUpdateResult = UpdateChecker.checkForUpdate(
-                        includePrereleases = appSettings.participateInPrereleases
+                        includePrereleases = appSettings.participateInPrereleases,
                     )
                     pendingUpdateCheckWasManual = true
                     appSettings = appSettings.copy(
-                        lastUpdateCheckTimestamp = System.currentTimeMillis()
+                        lastUpdateCheckTimestamp = System.currentTimeMillis(),
                     )
                     settingsManager.saveSettings(appSettings)
                 }
@@ -121,7 +121,7 @@ internal fun MainWindowScope.AppMenuBar() {
             isSimulatingMissingOutputs = appSettings.projectionSettings.simulateMissingOutputs,
             onSetSimulatingMissingOutputs = { on ->
                 appSettings = appSettings.copy(
-                    projectionSettings = appSettings.projectionSettings.copy(simulateMissingOutputs = on)
+                    projectionSettings = appSettings.projectionSettings.copy(simulateMissingOutputs = on),
                 )
                 settingsManager.saveSettings(appSettings)
             },
@@ -188,7 +188,7 @@ internal fun MainWindowScope.MainDesktopHost() {
                             null,
                             "Please set a Lower Third folder in Settings first.",
                             "No Folder Configured",
-                            javax.swing.JOptionPane.WARNING_MESSAGE
+                            javax.swing.JOptionPane.WARNING_MESSAGE,
                         )
                     }
                 },
@@ -271,7 +271,7 @@ private fun MainWindowScope.servicePlanLink(
                     title = song.title,
                     songbook = song.songbook,
                     songId = song.songId,
-                )
+                ),
             )
         },
     )
@@ -297,8 +297,8 @@ private fun MainWindowScope.mainDesktopPublishers(): MainDesktopPublishers = wit
                 translation,
                 filePath = bibleFilePath(
                     appSettings.bibleSettings.storageDirectory,
-                    translation
-                )
+                    translation,
+                ),
             )
         },
         onScheduleChanged = { items ->
@@ -308,7 +308,12 @@ private fun MainWindowScope.mainDesktopPublishers(): MainDesktopPublishers = wit
         onScheduleViewChanged = companionServer::updateScheduleView,
         onPresentationSlidesLoaded = { id, filePath, fileName, fileType, slides, notes ->
             companionServer.updatePresentation(
-                id, filePath, fileName, fileType, slides, notes,
+                id,
+                filePath,
+                fileName,
+                fileType,
+                slides,
+                notes,
             )
         },
         onPicturesLoaded = { folderId, folderName, folderPath, imageFiles ->
@@ -382,18 +387,21 @@ private fun MainWindowScope.instanceLinkBridge(
         connectionStatus = instanceLinkViewModel.connectionStatus.collectAsState().value,
         nextRetryAtMs = instanceLinkViewModel.nextRetryAtMs.collectAsState().value,
         bibleUpdatedSignal =
-            instanceLinkViewModel.bibleUpdatedSignal.collectAsState().value,
+        instanceLinkViewModel.bibleUpdatedSignal.collectAsState().value,
         secondaryBibleUpdatedSignal =
-            instanceLinkViewModel.secondaryBibleUpdatedSignal.collectAsState().value,
+        instanceLinkViewModel.secondaryBibleUpdatedSignal.collectAsState().value,
         followingHost = appSettings.instanceLink.primaryHost,
         followerCount =
-            companionServer.connectedInstanceLinkFollowers.collectAsState().value.size,
+        companionServer.connectedInstanceLinkFollowers.collectAsState().value.size,
         onConnect = {
             val link = appSettings.instanceLink
             setInstanceLinkEnabled(true)
             instanceLinkViewModel.connect(
-                link.primaryHost, link.primaryPort, link.apiKey, link.deviceId,
-                link.reconnectDelayMs.toLong()
+                link.primaryHost,
+                link.primaryPort,
+                link.apiKey,
+                link.deviceId,
+                link.reconnectDelayMs.toLong(),
             )
         },
         onDisconnect = {
@@ -419,53 +427,53 @@ private fun MainWindowScope.instanceLinkBridge(
         },
         sendAddToSchedule = if (canPushToSchedule(appSettings.instanceLink)) {
             { item, index -> instanceLinkViewModel.sendAddToSchedule(item, index) }
-        } else null,
+        } else { null },
         sendRemoveFromSchedule = if (canPushToSchedule(appSettings.instanceLink)) {
             { id -> instanceLinkViewModel.sendRemoveFromSchedule(id) }
-        } else null,
+        } else { null },
         role = appSettings.instanceLink.role,
         sendProject = if (instanceLinkIsControllerConnected) {
             // A row cued on Preview is projected on the primary when it is taken, not before.
             { item ->
                 presenterManager.previewBus.onAir(cuedModeOf(item)) { instanceLinkViewModel.sendProject(item) }
             }
-        } else null,
+        } else { null },
         sendVerse = if (instanceLinkIsControllerConnected) {
             { bookName, chapter, verseNumber, verseText, verseRange ->
                 instanceLinkViewModel.sendSelectBibleVerse(bookName, chapter, verseNumber, verseText, verseRange)
             }
-        } else null,
+        } else { null },
         sendSongSection = if (instanceLinkIsControllerConnected) {
             { number, section, lineIndex ->
                 instanceLinkViewModel.sendSelectSongSection(number, section, lineIndex)
             }
-        } else null,
+        } else { null },
         sendClear = if (instanceLinkIsControllerConnected) {
             { instanceLinkViewModel.sendClear() }
-        } else null,
+        } else { null },
         sendBibleHold = if (instanceLinkIsControllerConnected) {
             { hold -> instanceLinkViewModel.sendBibleHold(hold) }
-        } else null,
+        } else { null },
         sendNextPicture = if (instanceLinkIsControllerConnected) {
             { instanceLinkViewModel.sendNextPicture() }
-        } else null,
+        } else { null },
         sendPreviousPicture = if (instanceLinkIsControllerConnected) {
             { instanceLinkViewModel.sendPreviousPicture() }
-        } else null,
+        } else { null },
         sendNextSlide = if (instanceLinkIsControllerConnected) {
             { instanceLinkViewModel.sendNextSlide() }
-        } else null,
+        } else { null },
         sendPreviousSlide = if (instanceLinkIsControllerConnected) {
             { instanceLinkViewModel.sendPreviousSlide() }
-        } else null,
+        } else { null },
         fetchPictureImageBytes = if (instanceLinkUsesRemoteContent) {
             { folderId, index ->
                 instanceLinkViewModel.fetchPictureImageBytes(folderId, index)
             }
-        } else null,
+        } else { null },
         fetchPresentationSlideBytes = if (instanceLinkUsesRemoteContent) {
             { id, index -> instanceLinkViewModel.fetchPresentationSlideBytes(id, index) }
-        } else null,
+        } else { null },
         mediaStreamUrl = remoteMediaStreamUrl(appSettings.instanceLink, instanceLinkUsesRemoteContent),
     )
 }
@@ -475,10 +483,13 @@ private fun remoteMediaStreamUrl(link: InstanceLinkSettings, usesRemoteContent: 
     if (usesRemoteContent) {
         { itemId: String ->
             instanceLinkMediaStreamUrl(
-                link.primaryHost, link.primaryPort, link.apiKey, itemId,
+                link.primaryHost,
+                link.primaryPort,
+                link.apiKey,
+                itemId,
             )
         }
-    } else null
+    } else { null }
 
 @Composable
 private fun MainWindowScope.webAccessState(): WebAccessState = with(root) {

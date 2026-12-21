@@ -1,51 +1,51 @@
 package org.churchpresenter.schedule
 
-import org.churchpresenter.core.models.songs.SongItem
-import org.churchpresenter.calendar.CueFeed
-import org.churchpresenter.core.models.schedule.RowEnd
-import org.churchpresenter.core.models.schedule.RowTiming
-import org.churchpresenter.strings.generated.resources.schedule_timing_blank
-import org.churchpresenter.strings.generated.resources.schedule_timing_loop
-import org.churchpresenter.strings.generated.resources.schedule_timing_next
-import org.churchpresenter.strings.generated.resources.schedule_timing_times
-import org.churchpresenter.calendar.model.PlanDrift
-import org.churchpresenter.calendar.model.RowClock
-import org.churchpresenter.calendar.model.clockText
-import org.churchpresenter.calendar.model.formatDuration
-import org.churchpresenter.calendar.model.storedTime
-import org.churchpresenter.calendar.model.localeUses24HourClock
-import androidx.compose.runtime.collectAsState
-import org.churchpresenter.strings.generated.resources.schedule_cue_fired
-import org.churchpresenter.strings.generated.resources.schedule_cue_skipped
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import org.churchpresenter.calendar.CueFeed
+import org.churchpresenter.calendar.model.PlanDrift
+import org.churchpresenter.calendar.model.RowClock
+import org.churchpresenter.calendar.model.clockText
+import org.churchpresenter.calendar.model.formatDuration
+import org.churchpresenter.calendar.model.localeUses24HourClock
+import org.churchpresenter.calendar.model.storedTime
+import org.churchpresenter.core.models.schedule.RowEnd
+import org.churchpresenter.core.models.schedule.RowTiming
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.pause_duration_ms
 import org.churchpresenter.strings.generated.resources.schedule_ahead_of_plan
 import org.churchpresenter.strings.generated.resources.schedule_behind_plan
+import org.churchpresenter.strings.generated.resources.schedule_cue_fired
+import org.churchpresenter.strings.generated.resources.schedule_cue_skipped
 import org.churchpresenter.strings.generated.resources.schedule_on_plan
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.strings.generated.resources.schedule_timing_blank
+import org.churchpresenter.strings.generated.resources.schedule_timing_loop
+import org.churchpresenter.strings.generated.resources.schedule_timing_next
+import org.churchpresenter.strings.generated.resources.schedule_timing_times
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
+import org.jetbrains.compose.resources.stringResource
 /**
  * What a schedule row *says* — the four lines `ScheduleItemContent` stacks.
  *
@@ -71,9 +71,8 @@ internal fun ScheduleRowTitleLine(
         if (item is ScheduleItem.SongItem && item.songNumber > 0) {
             Text(
                 text = item.songNumber.toString(),
-                style = AppTheme.typography.captionStrong,
-                fontWeight = FontWeight.Bold,
-                color = AppTheme.colors.primary
+                style = AppTheme.typography.captionBold,
+                color = AppTheme.colors.primary,
             )
         }
         Text(
@@ -84,7 +83,7 @@ internal fun ScheduleRowTitleLine(
             color = titleColor,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f, fill = false)
+            modifier = Modifier.weight(1f, fill = false),
         )
         // The row's own length, where the plan knows it -- `5:00`.
         timing.runSeconds?.let { seconds ->
@@ -149,8 +148,7 @@ private fun PlanDriftBadge(drift: PlanDrift) {
     }
     Text(
         text = text,
-        style = AppTheme.typography.captionSmall,
-        fontWeight = FontWeight.Bold,
+        style = AppTheme.typography.captionSmallBold,
         color = tone.copy(alpha = if (drift.exact) 1f else ESTIMATE_ALPHA),
         maxLines = 1,
         softWrap = false,
@@ -194,7 +192,7 @@ internal fun ScheduleRowTimingLine(timing: RowTiming) {
 /** The second line, which is a different thing for every kind of row. */
 @Composable
 internal fun ScheduleRowDetailLine(item: ScheduleItem, density: ScheduleDensity) {
-        val detailColor = AppTheme.colors.onSurfaceVariant
+    val detailColor = AppTheme.colors.onSurfaceVariant
 
     when (item) {
         is ScheduleItem.SongItem -> if (item.songbook.isNotBlank()) {
@@ -204,7 +202,7 @@ internal fun ScheduleRowDetailLine(item: ScheduleItem, density: ScheduleDensity)
                 color = detailColor,
                 maxLines = 1,
 
-                overflow = TextOverflow.StartEllipsis
+                overflow = TextOverflow.StartEllipsis,
             )
         }
         is ScheduleItem.BibleVerseItem -> Text(
@@ -242,7 +240,9 @@ internal fun ScheduleRowDetailLine(item: ScheduleItem, density: ScheduleDensity)
         is ScheduleItem.LowerThirdItem -> if (item.pauseAtFrame) {
             Text(
                 text = stringResource(Res.string.pause_duration_ms, item.pauseDurationMs),
-                style = AppTheme.typography.caption, color = detailColor, maxLines = 1
+                style = AppTheme.typography.caption,
+                color = detailColor,
+                maxLines = 1,
             )
         }
         is ScheduleItem.AnnouncementItem -> {
@@ -250,7 +250,9 @@ internal fun ScheduleRowDetailLine(item: ScheduleItem, density: ScheduleDensity)
             if (item.isTimer && timerSubtext != null) {
                 Text(
                     text = timerSubtext,
-                    style = AppTheme.typography.caption, color = detailColor, maxLines = 1
+                    style = AppTheme.typography.caption,
+                    color = detailColor,
+                    maxLines = 1,
                 )
             }
         }
@@ -276,7 +278,7 @@ internal fun ScheduleRowDetailLine(item: ScheduleItem, density: ScheduleDensity)
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
-        is ScheduleItem.LabelItem, is ScheduleItem.SceneItem -> {  }
+        is ScheduleItem.LabelItem, is ScheduleItem.SceneItem -> { }
     }
 }
 
@@ -306,14 +308,14 @@ private fun CueDetailLine(item: ScheduleItem.CueItem, detailColor: Color) {
             else -> AppTheme.colors.tertiary
         },
         maxLines = 1,
-        overflow = TextOverflow.Ellipsis
+        overflow = TextOverflow.Ellipsis,
     )
 }
 
 /** At the roomiest density: what kind of row this is, and the file behind it. */
 @Composable
 internal fun ScheduleRowKindChips(item: ScheduleItem, density: ScheduleDensity) {
-        val detailColor = AppTheme.colors.onSurfaceVariant
+    val detailColor = AppTheme.colors.onSurfaceVariant
 
     if (scheduleShowKindDetails(density.percent)) {
         val path = when (item) {
@@ -324,19 +326,18 @@ internal fun ScheduleRowKindChips(item: ScheduleItem, density: ScheduleDensity) 
         Row(
             modifier = Modifier.padding(top = spacing02),
             horizontalArrangement = Arrangement.spacedBy(spacing06),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             val (chipBg, chipFg) = scheduleChipColors(scheduleItemPaletteIndex(item))
             Box(
                 modifier = Modifier
                     .background(chipBg, AppTheme.shapes.tag)
-                    .padding(horizontal = spacing06, vertical = spacing01)
+                    .padding(horizontal = spacing06, vertical = spacing01),
             ) {
                 Text(
                     text = stringResource(scheduleItemKindLabel(item)).uppercase(),
-                    style = AppTheme.typography.micro,
-                    fontWeight = FontWeight.Bold,
-                    color = chipFg
+                    style = AppTheme.typography.microBold,
+                    color = chipFg,
                 )
             }
             if (path != null) {
@@ -345,7 +346,7 @@ internal fun ScheduleRowKindChips(item: ScheduleItem, density: ScheduleDensity) 
                     style = AppTheme.typography.captionSmall,
                     color = detailColor.copy(alpha = 0.7f),
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }

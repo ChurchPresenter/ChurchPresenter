@@ -14,7 +14,10 @@ private const val PAST_PATIENCE = 61
 class OmtSenderTest {
 
     private fun stillSender(lib: FakeOmtLibrary) =
-        OmtSender(lib, "Still", OmtOutputMode.ALPHA, 30).apply { open(); send(intArrayOf(HALF_RED), 1, 1) }
+        OmtSender(lib, "Still", OmtOutputMode.ALPHA, 30).apply {
+            open()
+            send(intArrayOf(HALF_RED), 1, 1)
+        }
 
     private fun copyOf(tag: Long) = OmtCompressedFrame(tag, byteArrayOf(tag.toByte()), 1, 1)
 

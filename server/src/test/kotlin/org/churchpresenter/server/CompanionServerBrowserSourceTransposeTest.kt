@@ -21,6 +21,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.withTimeoutOrNull
+import org.churchpresenter.core.models.output.BrowserSourceFrame
+import org.churchpresenter.core.models.output.FrameRect
 import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.utils.Constants
 import kotlin.test.AfterTest
@@ -29,15 +31,13 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.churchpresenter.core.models.output.BrowserSourceFrame
-import org.churchpresenter.core.models.output.FrameRect
 
 /**
  * The musicians' transpose buttons on a Browser Source page (issue #649): the handshake that asks
  * the desktop, the press route, and the state the page is sent back.
  *
  * The desktop's answer is played by a collector on [CompanionServer.onMusicianConnect] — the same
- * flow main.kt answers from — so the real approve/deny path runs with no dialog.
+ * flow Main.kt answers from — so the real approve/deny path runs with no dialog.
  */
 class CompanionServerBrowserSourceTransposeTest {
 
@@ -59,10 +59,12 @@ class CompanionServerBrowserSourceTransposeTest {
             }
         } ?: error("server did not start")
         client = HttpClient(CIO) { install(WebSockets) }
-        server.updateBrowserSourceOutputs(listOf(
-            ScreenAssignment(browserSourceEnabled = true),
-            ScreenAssignment(browserSourceEnabled = true),
-        ))
+        server.updateBrowserSourceOutputs(
+            listOf(
+                ScreenAssignment(browserSourceEnabled = true),
+                ScreenAssignment(browserSourceEnabled = true),
+            ),
+        )
     }
 
     @AfterTest

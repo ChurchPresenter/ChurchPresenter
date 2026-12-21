@@ -18,7 +18,10 @@ class DeckLinkBridgeTest {
 
     private val card = FakeDeckLinkCard()
     private var loads = 0
-    private val bridge = DeckLinkBridge(card, loadLibrary = { loads++; true }, settle = {})
+    private val bridge = DeckLinkBridge(card, loadLibrary = {
+        loads++
+        true
+    }, settle = {})
     private val absent = DeckLinkBridge(card, loadLibrary = { false })
 
     private lateinit var home: File

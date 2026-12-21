@@ -1,6 +1,5 @@
 package org.churchpresenter.serverui
 
-import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -18,25 +17,29 @@ import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.PhoneIphone
 import androidx.compose.material.icons.outlined.Refresh
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.churchpresenter.calendar.sync.PairedDevice
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.selection.SwitchControl
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.server.CalendarInvite
 import org.churchpresenter.server.CalendarSyncService
 import org.churchpresenter.server.CalendarSyncStatus
@@ -46,6 +49,7 @@ import org.churchpresenter.settings.CalendarSyncSettings
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.calendar_sync_card_title
 import org.churchpresenter.strings.generated.resources.calendar_sync_connection_details
 import org.churchpresenter.strings.generated.resources.calendar_sync_description
 import org.churchpresenter.strings.generated.resources.calendar_sync_description_computers
@@ -61,8 +65,12 @@ import org.churchpresenter.strings.generated.resources.calendar_sync_revoke
 import org.churchpresenter.strings.generated.resources.calendar_sync_start_over
 import org.churchpresenter.strings.generated.resources.calendar_sync_status_syncing
 import org.churchpresenter.strings.generated.resources.calendar_sync_sync_now
-import org.churchpresenter.strings.generated.resources.calendar_sync_card_title
 import org.churchpresenter.strings.generated.resources.calendar_sync_unpair_available_on
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 import org.jetbrains.compose.resources.stringResource
 import java.net.InetAddress
 import java.time.Instant
@@ -70,15 +78,6 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing06
-import org.churchpresenter.theme.spacing10
-import org.churchpresenter.theme.spacing12
-import org.churchpresenter.theme.spacing16
 
 /** The card that enrolls phones to this computer's calendar and says how the sync is doing. */
 @Composable
@@ -256,8 +255,7 @@ private fun CardHeader(
             ) {
                 Text(
                     stringResource(Res.string.calendar_sync_card_title),
-                    style = AppTheme.typography.title,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.titleBold,
                 )
                 StatusPill(enabled, status, clock)
             }

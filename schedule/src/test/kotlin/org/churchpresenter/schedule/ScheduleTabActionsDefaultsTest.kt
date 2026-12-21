@@ -1,13 +1,13 @@
 package org.churchpresenter.schedule
 
-import java.io.File
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 import org.churchpresenter.core.models.schedule.CueAction
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.core.models.text.TextBackdrop
 import org.churchpresenter.core.models.text.TextOutline
+import java.io.File
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 /**
  * `MainDesktop` holds a `ScheduleTabActions()` built from every default before the tab's own
@@ -74,11 +74,16 @@ class ScheduleTabActionsDefaultsTest {
         val root = java.nio.file.Files.createTempDirectory("tab-actions-library").toFile()
         try {
             val media = File(root, "Media").apply { mkdirs() }
-            val clip = File(root, "usb/clip.mp4").apply { parentFile.mkdirs(); writeText("x") }
+            val clip = File(root, "usb/clip.mp4").apply {
+                parentFile.mkdirs()
+                writeText("x")
+            }
             val vm = ScheduleViewModel(mediaFolder = { media.absolutePath }, picturesFolder = { "" })
             vm.addOrPush(
                 ScheduleItem.MediaItem(
-                    id = "clip", mediaUrl = clip.absolutePath, mediaTitle = "clip",
+                    id = "clip",
+                    mediaUrl = clip.absolutePath,
+                    mediaTitle = "clip",
                     mediaType = org.churchpresenter.settings.utils.Constants.MEDIA_TYPE_LOCAL,
                 ),
             )

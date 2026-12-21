@@ -1,14 +1,17 @@
 package org.churchpresenter.lottiegen.persistence
 
-import java.io.IOException
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import org.churchpresenter.lottiegen.model.Preset
 import java.io.File
+import java.io.IOException
 
 object PresetStorage {
 
-    private val json = Json { prettyPrint = true; ignoreUnknownKeys = true }
+    private val json = Json {
+        prettyPrint = true
+        ignoreUnknownKeys = true
+    }
 
     private fun presetsFile(): File {
         val dir = File(System.getProperty("user.home"), ".churchpresenter/churchpresenter-lottiegen")

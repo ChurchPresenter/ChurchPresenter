@@ -1,7 +1,5 @@
 package org.churchpresenter.dialogs
 
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -10,9 +8,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -21,6 +18,17 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.sharedui.utils.LocalMainWindowState
+import org.churchpresenter.sharedui.utils.SystemClipboard
+import org.churchpresenter.sharedui.utils.UrlOpener
+import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.contact_email_label
 import org.churchpresenter.strings.generated.resources.contact_error
@@ -35,22 +43,12 @@ import org.churchpresenter.strings.generated.resources.contact_type_feedback
 import org.churchpresenter.strings.generated.resources.contact_type_label
 import org.churchpresenter.strings.generated.resources.contact_type_testimonial
 import org.churchpresenter.strings.generated.resources.contact_us_title
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import org.churchpresenter.sharedui.utils.LocalMainWindowState
-import org.churchpresenter.theme.ProvideUiScale
 import org.churchpresenter.telemetry.ContactReporter
 import org.churchpresenter.telemetry.TelemetryIdentity
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.utils.SystemClipboard
-import org.churchpresenter.sharedui.utils.UrlOpener
-import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
-import org.churchpresenter.hosanna.composables.chip.FilterChip
-import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing08
-import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing24
+import org.churchpresenter.theme.ProvideUiScale
+import org.jetbrains.compose.resources.stringResource
 
 private const val SENT_CONFIRMATION_MS = 1500L
 
@@ -216,93 +214,93 @@ fun ContactUsDialogContent(
     // falls back to the OS's own open command, which a headless test JVM does not stop.
     openUrl: (String) -> Unit = { UrlOpener.launch(it) },
     // Same reason as openUrl: a test watches the copy instead of taking the real clipboard.
-    copyText: (String) -> Unit = { SystemClipboard.copy(it) }
+    copyText: (String) -> Unit = { SystemClipboard.copy(it) },
 ) {
-        Panel(
-            modifier = Modifier.fillMaxWidth(),
-            color = AppTheme.colors.surface
-        ) {
-            Column(modifier = Modifier.fillMaxWidth().padding(spacing24)) {
-                Text(
-                    text = stringResource(Res.string.contact_us_title),
-                    style = AppTheme.typography.headline,
-                    color = AppTheme.colors.onSurface
-                )
+    Panel(
+        modifier = Modifier.fillMaxWidth(),
+        color = AppTheme.colors.surface,
+    ) {
+        Column(modifier = Modifier.fillMaxWidth().padding(spacing24)) {
+            Text(
+                text = stringResource(Res.string.contact_us_title),
+                style = AppTheme.typography.headline,
+                color = AppTheme.colors.onSurface,
+            )
 
-                Spacer(modifier = Modifier.height(16.dp))
-                HorizontalDivider()
-                Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(16.dp))
+            HorizontalDivider()
+            Spacer(modifier = Modifier.height(20.dp))
 
-                Column(
-                    modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(spacing12)
-                ) {
-                    // Type selector — pill chips that wrap, mirroring the website's
-                    // contact form (a native dropdown here felt out of place).
-                    Column {
-                        FieldLabel(stringResource(Res.string.contact_type_label))
-                        Spacer(modifier = Modifier.height(6.dp))
-                        @OptIn(ExperimentalLayoutApi::class)
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(spacing08),
-                            verticalArrangement = Arrangement.spacedBy(spacing08)
-                        ) {
-                            types.forEach { type ->
-                                TypePill(
-                                    label = type.first,
-                                    selected = selectedType == type,
-                                    onClick = { onSelectedTypeChange(type) }
-                                )
-                            }
+            Column(
+                modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                // Type selector — pill chips that wrap, mirroring the website's
+                // contact form (a native dropdown here felt out of place).
+                Column {
+                    FieldLabel(stringResource(Res.string.contact_type_label))
+                    Spacer(modifier = Modifier.height(6.dp))
+                    @OptIn(ExperimentalLayoutApi::class)
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        types.forEach { type ->
+                            TypePill(
+                                label = type.first,
+                                selected = selectedType == type,
+                                onClick = { onSelectedTypeChange(type) },
+                            )
                         }
                     }
-
-                    TextField(
-                        value = name,
-                        onValueChange = onNameChange,
-                        modifier = Modifier.fillMaxWidth(),
-                        label = stringResource(Res.string.contact_name_label),
-                    )
-
-                    TextField(
-                        value = email,
-                        onValueChange = onEmailChange,
-                        modifier = Modifier.fillMaxWidth(),
-                        label = stringResource(Res.string.contact_email_label),
-                    )
-
-                    TextField(
-                        value = message,
-                        onValueChange = onMessageChange,
-                        modifier = Modifier.fillMaxWidth(),
-                        label = stringResource(Res.string.contact_message_label),
-                        multiline = true,
-                    )
                 }
 
-                ContactUsStatus(status, sentText)
+                TextField(
+                    value = name,
+                    onValueChange = onNameChange,
+                    modifier = Modifier.fillMaxWidth(),
+                    label = stringResource(Res.string.contact_name_label),
+                )
 
-                Spacer(modifier = Modifier.height(16.dp))
-                HorizontalDivider()
-                Spacer(modifier = Modifier.height(16.dp))
+                TextField(
+                    value = email,
+                    onValueChange = onEmailChange,
+                    modifier = Modifier.fillMaxWidth(),
+                    label = stringResource(Res.string.contact_email_label),
+                )
 
-                ContactUsActions(
-                    canSend = name.isNotBlank() && message.isNotBlank() && status != SendStatus.Sending,
-                    onOpenInBrowser = { runCatching { openUrl(ContactReporter.WEB_CONTACT_URL) } },
-                    onCopyLink = copyText,
-                    onDismiss = onDismiss,
-                    onSend = onSend,
+                TextField(
+                    value = message,
+                    onValueChange = onMessageChange,
+                    modifier = Modifier.fillMaxWidth(),
+                    label = stringResource(Res.string.contact_message_label),
+                    multiline = true,
                 )
             }
+
+            ContactUsStatus(status, sentText)
+
+            Spacer(modifier = Modifier.height(16.dp))
+            HorizontalDivider()
+            Spacer(modifier = Modifier.height(16.dp))
+
+            ContactUsActions(
+                canSend = name.isNotBlank() && message.isNotBlank() && status != SendStatus.Sending,
+                onOpenInBrowser = { runCatching { openUrl(ContactReporter.WEB_CONTACT_URL) } },
+                onCopyLink = copyText,
+                onDismiss = onDismiss,
+                onSend = onSend,
+            )
         }
     }
+}
 
 @Composable
 private fun FieldLabel(text: String) {
     Text(
         text = text,
         style = AppTheme.typography.caption,
-        color = AppTheme.colors.onSurfaceVariant
+        color = AppTheme.colors.onSurfaceVariant,
     )
 }
 

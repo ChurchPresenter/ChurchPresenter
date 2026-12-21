@@ -39,7 +39,14 @@ class ScreenGrabTest {
         title: String = "",
         id: String = "",
     ) = ScreenCaptureSpec(
-        mode, x = 5, y = 6, width = width, height = height, intervalMs = 100, windowTitle = title, windowId = id,
+        mode,
+        x = 5,
+        y = 6,
+        width = width,
+        height = height,
+        intervalMs = 100,
+        windowTitle = title,
+        windowId = id,
     )
 
     @Test

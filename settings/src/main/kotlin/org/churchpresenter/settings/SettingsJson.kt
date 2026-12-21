@@ -9,7 +9,7 @@ import kotlinx.serialization.json.jsonObject
 
 internal val settingsJson = Json {
     ignoreUnknownKeys = true // ignore extra fields in JSON
-    encodeDefaults = true    // always write defaults when saving
+    encodeDefaults = true // always write defaults when saving
 }
 
 internal fun parseSettingsRoot(raw: String): JsonObject? =

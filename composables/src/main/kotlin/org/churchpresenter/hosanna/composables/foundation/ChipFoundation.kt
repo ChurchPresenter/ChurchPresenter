@@ -32,14 +32,14 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
-import org.churchpresenter.theme.ThemeColors
-import org.churchpresenter.theme.StateAlpha
-import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.button.icon
 import org.churchpresenter.hosanna.composables.defaults.ChipDefaults
 import org.churchpresenter.hosanna.composables.model.ChipColor
 import org.churchpresenter.hosanna.composables.model.ChipColors
 import org.churchpresenter.hosanna.composables.model.ChipSize
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.StateAlpha
+import org.churchpresenter.theme.ThemeColors
 
 private val EaseOut = CubicBezierEasing(0f, 0f, 0.58f, 1f)
 
@@ -100,7 +100,7 @@ internal fun ThemeColors.chipColors(color: ChipColor, selected: Boolean, state: 
 
 @Composable
 internal fun chipTextStyle(size: ChipSize): TextStyle =
-    if (size == ChipSize.Small) AppTheme.typography.captionStrong else AppTheme.typography.label
+    if (size == ChipSize.Small) AppTheme.typography.captionSemiBold else AppTheme.typography.label
 
 @Composable
 internal fun ChipFrame(

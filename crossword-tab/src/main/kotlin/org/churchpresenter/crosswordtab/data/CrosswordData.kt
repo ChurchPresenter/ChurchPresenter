@@ -13,12 +13,12 @@ data class CrosswordClue(
     val number: Int,
     val direction: CrosswordDirection,
     val clue: String,
-    val answer: String
+    val answer: String,
 )
 
 data class CrosswordCell(
-    val answer: Char?,          // null = black/blocked cell
-    val clueNumber: Int? = null // smallest clue number starting at this cell
+    val answer: Char?, // null = black/blocked cell
+    val clueNumber: Int? = null, // smallest clue number starting at this cell
 )
 
 data class RenderedCrossword(
@@ -26,7 +26,7 @@ data class RenderedCrossword(
     val title: String,
     val grid: List<List<CrosswordCell>>,
     val acrossClues: List<Pair<Int, String>>,
-    val downClues: List<Pair<Int, String>>
+    val downClues: List<Pair<Int, String>>,
 )
 
 internal data class PlacedEntry(
@@ -34,7 +34,7 @@ internal data class PlacedEntry(
     val answer: String,
     val row: Int,
     val col: Int,
-    val direction: CrosswordDirection
+    val direction: CrosswordDirection,
 )
 
 // ---------------------------------------------------------------------------
@@ -50,7 +50,7 @@ object CrosswordDecoder {
      * Layout is null when the file predates the LAYOUT section.
      */
     fun decodeFile(
-        base64Content: String
+        base64Content: String,
     ): Triple<String, List<CrosswordClue>, Map<Pair<Int, CrosswordDirection>, Pair<Int, Int>>?>? = try {
         val bytes = Base64.getDecoder().decode(base64Content.trim())
         val keyBytes = CROSSWORD_XOR_KEY.encodeToByteArray()
@@ -85,7 +85,7 @@ object CrosswordDecoder {
     }
 
     private fun parseText(
-        text: String
+        text: String,
     ): Triple<String, List<CrosswordClue>, Map<Pair<Int, CrosswordDirection>, Pair<Int, Int>>?>? {
         var title = "Crossword"
         val clues = mutableListOf<CrosswordClue>()
@@ -98,17 +98,29 @@ object CrosswordDecoder {
         for (rawLine in text.lines()) {
             val line = rawLine.trim()
             when {
-                line.startsWith("#") -> { title = line.removePrefix("#").trim(); inLayout = false }
+                line.startsWith("#") -> {
+                    title = line.removePrefix("#").trim()
+                    inLayout = false
+                }
                 line.isBlank() -> Unit
-                line.equals("ACROSS:", ignoreCase = true) -> { direction = CrosswordDirection.ACROSS; inLayout = false }
-                line.equals("DOWN:", ignoreCase = true) -> { direction = CrosswordDirection.DOWN; inLayout = false }
+                line.equals("ACROSS:", ignoreCase = true) -> {
+                    direction = CrosswordDirection.ACROSS
+                    inLayout = false
+                }
+                line.equals("DOWN:", ignoreCase = true) -> {
+                    direction = CrosswordDirection.DOWN
+                    inLayout = false
+                }
                 line.equals("LAYOUT:", ignoreCase = true) -> inLayout = true
                 inLayout -> putLayoutEntry(line, layout)
                 else -> addClue(line, direction, clues)
             }
         }
-        return if (clues.isEmpty()) null
-        else Triple(title, clues, if (layout.isEmpty()) null else layout)
+        return if (clues.isEmpty()) {
+            null
+        } else {
+            Triple(title, clues, if (layout.isEmpty()) null else layout)
+        }
     }
 
     /** `"1 ACROSS 3 5"` → the clue key and its (row, col) origin, or null if the line is malformed. */
@@ -154,7 +166,7 @@ object CrosswordLayoutEngine {
         level: Int,
         title: String,
         clues: List<CrosswordClue>,
-        precomputedLayout: Map<Pair<Int, CrosswordDirection>, Pair<Int, Int>>? = null
+        precomputedLayout: Map<Pair<Int, CrosswordDirection>, Pair<Int, Int>>? = null,
     ): RenderedCrossword? {
         if (clues.isEmpty()) return null
 
@@ -204,8 +216,10 @@ object CrosswordLayoutEngine {
 
     private fun placeWord(
         grid: MutableMap<Pair<Int, Int>, Char>,
-        word: String, row: Int, col: Int,
-        dir: CrosswordDirection
+        word: String,
+        row: Int,
+        col: Int,
+        dir: CrosswordDirection,
     ) {
         word.forEachIndexed { i, ch ->
             val pos = if (dir == CrosswordDirection.ACROSS) row to col + i else row + i to col
@@ -219,7 +233,7 @@ object CrosswordLayoutEngine {
     internal fun findPlacement(
         grid: Map<Pair<Int, Int>, Char>,
         placed: List<PlacedEntry>,
-        clue: CrosswordClue
+        clue: CrosswordClue,
     ): Triple<Int, Int, CrosswordDirection>? {
         val opposite = if (clue.direction == CrosswordDirection.ACROSS) {
             CrosswordDirection.DOWN
@@ -241,19 +255,25 @@ object CrosswordLayoutEngine {
         grid: Map<Pair<Int, Int>, Char>,
         clue: CrosswordClue,
         pw: PlacedEntry,
-        dir: CrosswordDirection
+        dir: CrosswordDirection,
     ): Triple<Int, Int, CrosswordDirection>? {
         for ((i, ch) in clue.answer.withIndex()) {
             for ((j, pwCh) in pw.answer.withIndex()) {
                 if (ch != pwCh) continue
 
                 // The intersection cell in absolute coordinates
-                val (intRow, intCol) = if (pw.direction == CrosswordDirection.ACROSS)
-                    pw.row to pw.col + j else pw.row + j to pw.col
+                val (intRow, intCol) = if (pw.direction == CrosswordDirection.ACROSS) {
+                    pw.row to pw.col + j
+                } else {
+                    pw.row + j to pw.col
+                }
 
                 // Start of the new word given the intersection is at index i
-                val (startRow, startCol) = if (dir == CrosswordDirection.ACROSS)
-                    intRow to intCol - i else intRow - i to intCol
+                val (startRow, startCol) = if (dir == CrosswordDirection.ACROSS) {
+                    intRow to intCol - i
+                } else {
+                    intRow - i to intCol
+                }
 
                 if (isValid(grid, clue.answer, startRow, startCol, dir)) {
                     return Triple(startRow, startCol, dir)
@@ -265,12 +285,14 @@ object CrosswordLayoutEngine {
 
     internal fun isValid(
         grid: Map<Pair<Int, Int>, Char>,
-        word: String, row: Int, col: Int,
-        dir: CrosswordDirection
+        word: String,
+        row: Int,
+        col: Int,
+        dir: CrosswordDirection,
     ): Boolean {
         // Cells immediately before and after the word must be empty
         val before = if (dir == CrosswordDirection.ACROSS) row to col - 1 else row - 1 to col
-        val after  = if (dir == CrosswordDirection.ACROSS) row to col + word.length else row + word.length to col
+        val after = if (dir == CrosswordDirection.ACROSS) row to col + word.length else row + word.length to col
         if (grid.containsKey(before) || grid.containsKey(after)) return false
 
         var hasIntersection = false
@@ -279,17 +301,18 @@ object CrosswordLayoutEngine {
             if (blocksLetter(grid, r, c, word[i], dir)) return false
             if (grid.containsKey(r to c)) hasIntersection = true
         }
-        return hasIntersection  // must share at least one letter with an existing word
+        return hasIntersection // must share at least one letter with an existing word
     }
 
     private fun blocksLetter(
         grid: Map<Pair<Int, Int>, Char>,
-        r: Int, c: Int,
+        r: Int,
+        c: Int,
         letter: Char,
-        dir: CrosswordDirection
+        dir: CrosswordDirection,
     ): Boolean {
         val existing = grid[r to c]
-        if (existing != null) return existing != letter  // letter conflict
+        if (existing != null) return existing != letter // letter conflict
         // No parallel adjacency — perpendicular neighbours must be empty
         val n1 = if (dir == CrosswordDirection.ACROSS) r - 1 to c else r to c - 1
         val n2 = if (dir == CrosswordDirection.ACROSS) r + 1 to c else r to c + 1
@@ -297,10 +320,11 @@ object CrosswordLayoutEngine {
     }
 
     internal fun renderGrid(
-        level: Int, title: String,
+        level: Int,
+        title: String,
         placed: List<PlacedEntry>,
         grid: Map<Pair<Int, Int>, Char>,
-        originalClues: List<CrosswordClue>
+        originalClues: List<CrosswordClue>,
     ): RenderedCrossword {
         val minRow = grid.keys.minOf { it.first }
         val maxRow = grid.keys.maxOf { it.first }
@@ -328,7 +352,7 @@ object CrosswordLayoutEngine {
             (minCol..maxCol).map { c ->
                 CrosswordCell(
                     answer = grid[r to c],
-                    clueNumber = cellNumber[(r - minRow) to (c - minCol)]
+                    clueNumber = cellNumber[(r - minRow) to (c - minCol)],
                 )
             }
         }

@@ -7,13 +7,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import kotlin.test.Test
 import org.churchpresenter.hosanna.composables.foundation.ButtonState
 import org.churchpresenter.hosanna.composables.testing.frozenSource
 import org.churchpresenter.hosanna.composables.testing.hosannaComponent
 import org.churchpresenter.icons.generated.resources.Res
 import org.churchpresenter.icons.generated.resources.ic_search
 import org.jetbrains.compose.resources.painterResource
+import kotlin.test.Test
 
 class TextFieldScreenshotTest {
 
@@ -85,7 +85,9 @@ class TextFieldScreenshotTest {
             TextField("1920", {}, width, label = "Width", suffix = "px")
             TextField("Too long for the limit", {}, width, helper = "Short name", maxLength = 10)
             TextField(
-                "Grace", {}, width,
+                "Grace",
+                {},
+                width,
                 interactionSource = remember { frozenSource(ButtonState.Hovered) },
                 leadingIcon = painterResource(Res.drawable.ic_search),
                 clearContentDescription = "Clear",

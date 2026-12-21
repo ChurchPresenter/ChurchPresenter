@@ -38,7 +38,8 @@ class BibleViewModelRenameTest {
     private fun modules(): BibleSettings {
         listOf("kjv.spb" to "King James Version", "rst.spb" to "Synodal").forEach { (file, title) ->
             SpbFixture.spbFile(
-                dir, name = file,
+                dir,
+                name = file,
                 content = SpbFixture.buildContent(
                     title = title,
                     books = listOf(SpbFixture.Book(43, "John", 1)),

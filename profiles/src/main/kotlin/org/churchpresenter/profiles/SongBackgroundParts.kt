@@ -4,9 +4,6 @@
  */
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.interaction.tabClick
-import org.churchpresenter.hosanna.composables.interaction.chipClick
-import org.churchpresenter.hosanna.composables.interaction.buttonClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -23,16 +20,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.icons.generated.resources.Res
-import org.churchpresenter.icons.generated.resources.ic_check
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.PlayArrow
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -43,25 +36,29 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.sunken
-import org.jetbrains.compose.resources.painterResource
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.buttonClick
+import org.churchpresenter.hosanna.composables.interaction.chipClick
+import org.churchpresenter.hosanna.composables.interaction.tabClick
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.Res
+import org.churchpresenter.icons.generated.resources.ic_check
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.theme.sunken
+import org.jetbrains.compose.resources.painterResource
 
 /** The design's section caption: 9px, bold, wide-tracked, upper case. */
 @Composable
 internal fun PanelCaption(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text.uppercase(),
-        fontSize = AppTheme.typography.micro.fontSize,
-        fontWeight = FontWeight.Bold,
-        letterSpacing = 0.9.sp,
+        style = AppTheme.typography.microBold,
         color = AppTheme.colors.onSurfaceVariant,
         maxLines = 1,
         modifier = modifier,
@@ -98,8 +95,11 @@ internal fun Segment(label: String, selected: Boolean, enabled: Boolean = true, 
             fontSize = AppTheme.typography.captionSmall.fontSize,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
             maxLines = 1,
-            color = if (selected) AppTheme.colors.onPrimary
-                    else AppTheme.colors.onSurfaceVariant,
+            color = if (selected) {
+                AppTheme.colors.onPrimary
+            } else {
+                AppTheme.colors.onSurfaceVariant
+            },
         )
     }
 }
@@ -115,8 +115,11 @@ internal fun CategoryPill(label: String, selected: Boolean, onClick: () -> Unit)
             .height(24.dp)
             .clip(AppTheme.shapes.tile)
             .background(
-                if (selected) AppTheme.colors.secondaryContainer
-                else AppTheme.colors.surfaceContainerLowest
+                if (selected) {
+                    AppTheme.colors.secondaryContainer
+                } else {
+                    AppTheme.colors.surfaceContainerLowest
+                },
             )
             .border(
                 1.dp,
@@ -132,8 +135,11 @@ internal fun CategoryPill(label: String, selected: Boolean, onClick: () -> Unit)
             fontSize = AppTheme.typography.captionSmall.fontSize,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
             maxLines = 1,
-            color = if (selected) AppTheme.colors.onSecondaryContainer
-                    else AppTheme.colors.onSurfaceVariant,
+            color = if (selected) {
+                AppTheme.colors.onSecondaryContainer
+            } else {
+                AppTheme.colors.onSurfaceVariant
+            },
         )
     }
 }
@@ -146,8 +152,11 @@ internal fun PresetButton(label: String, selected: Boolean, modifier: Modifier =
             .height(23.dp)
             .clip(AppTheme.shapes.chip)
             .background(
-                if (selected) AppTheme.colors.secondaryContainer
-                else AppTheme.colors.surfaceContainerLowest
+                if (selected) {
+                    AppTheme.colors.secondaryContainer
+                } else {
+                    AppTheme.colors.surfaceContainerLowest
+                },
             )
             .border(
                 1.dp,
@@ -162,8 +171,11 @@ internal fun PresetButton(label: String, selected: Boolean, modifier: Modifier =
             fontSize = AppTheme.typography.overline.fontSize,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
             maxLines = 1,
-            color = if (selected) AppTheme.colors.onSecondaryContainer
-                    else AppTheme.colors.onSurfaceVariant,
+            color = if (selected) {
+                AppTheme.colors.onSecondaryContainer
+            } else {
+                AppTheme.colors.onSurfaceVariant
+            },
         )
     }
 }
@@ -225,8 +237,11 @@ internal fun SwatchTile(
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            color = if (selected) AppTheme.colors.onSurface
-                    else AppTheme.colors.onSurfaceVariant,
+            color = if (selected) {
+                AppTheme.colors.onSurface
+            } else {
+                AppTheme.colors.onSurfaceVariant
+            },
         )
     }
 }
@@ -271,8 +286,7 @@ internal fun PanelSlider(label: String, readout: String, value: Int, max: Int, o
             PanelCaption(label, Modifier.weight(1f))
             Text(
                 text = readout,
-                fontSize = AppTheme.typography.overline.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.overlineBold,
                 color = AppTheme.colors.primary,
             )
         }
@@ -287,12 +301,12 @@ internal fun PanelSlider(label: String, readout: String, value: Int, max: Int, o
         ) {
             Box(
                 Modifier.fillMaxWidth().height(4.dp).clip(CircleShape)
-                    .background(AppTheme.colors.surfaceContainerHighest)
+                    .background(AppTheme.colors.surfaceContainerHighest),
             )
             val fraction = if (max == 0) 0f else value.toFloat() / max
             Box(
                 Modifier.fillMaxWidth(fraction).height(4.dp).clip(CircleShape)
-                    .background(AppTheme.colors.primary)
+                    .background(AppTheme.colors.primary),
             )
             Box(
                 Modifier.fillMaxWidth(fraction).fillMaxHeight(),

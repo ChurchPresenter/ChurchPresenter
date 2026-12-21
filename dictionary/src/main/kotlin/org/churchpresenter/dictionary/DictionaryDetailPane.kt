@@ -1,6 +1,5 @@
 package org.churchpresenter.dictionary
 
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.layout.Arrangement
@@ -14,14 +13,13 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Tv
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -33,41 +31,39 @@ import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.add_to_schedule
-import org.churchpresenter.strings.generated.resources.dictionary_definition
-import org.churchpresenter.strings.generated.resources.dictionary_filter_greek
-import org.churchpresenter.strings.generated.resources.dictionary_filter_hebrew
-import org.churchpresenter.strings.generated.resources.dictionary_back
-import org.churchpresenter.strings.generated.resources.dictionary_forward
-import org.churchpresenter.strings.generated.resources.dictionary_switch_language
-import org.churchpresenter.icons.generated.resources.ic_redo
-import org.churchpresenter.icons.generated.resources.ic_playlist_add
+import org.churchpresenter.core.models.dictionary.StrongsEntry
+import org.churchpresenter.dictionary.data.InterlinearVerse
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_playlist_add
+import org.churchpresenter.icons.generated.resources.ic_redo
+import org.churchpresenter.icons.generated.resources.ic_undo
 import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.sharedui.utils.LocalShortcuts
 import org.churchpresenter.sharedui.utils.label
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Tv
-import org.churchpresenter.icons.generated.resources.ic_undo
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.add_to_schedule
+import org.churchpresenter.strings.generated.resources.dictionary_back
+import org.churchpresenter.strings.generated.resources.dictionary_definition
+import org.churchpresenter.strings.generated.resources.dictionary_filter_greek
+import org.churchpresenter.strings.generated.resources.dictionary_filter_hebrew
+import org.churchpresenter.strings.generated.resources.dictionary_forward
 import org.churchpresenter.strings.generated.resources.dictionary_kjv_usage
 import org.churchpresenter.strings.generated.resources.dictionary_pronunciation
+import org.churchpresenter.strings.generated.resources.dictionary_switch_language
 import org.churchpresenter.strings.generated.resources.dictionary_transliteration
 import org.churchpresenter.strings.generated.resources.go_live
-import org.churchpresenter.dictionary.data.InterlinearVerse
-import org.churchpresenter.core.models.dictionary.StrongsEntry
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
@@ -75,6 +71,9 @@ import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.spacing24
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -275,10 +274,11 @@ private fun StrongsEntrySummary(
     onStrongsClick: ((String) -> Unit)?,
 ) {
     val numberColor = if (entry.isHebrew) AppTheme.colors.hebrew else AppTheme.colors.greek
-    val languageLabel = if (entry.isHebrew)
+    val languageLabel = if (entry.isHebrew) {
         stringResource(Res.string.dictionary_filter_hebrew).uppercase()
-    else
+    } else {
         stringResource(Res.string.dictionary_filter_greek).uppercase()
+    }
 
     // Header: number + language badge
     Row(
@@ -287,8 +287,7 @@ private fun StrongsEntrySummary(
     ) {
         Text(
             text = entry.number,
-            style = AppTheme.typography.headline,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.headlineBold,
             color = numberColor,
         )
         Panel(
@@ -297,8 +296,7 @@ private fun StrongsEntrySummary(
         ) {
             Text(
                 text = languageLabel,
-                style = AppTheme.typography.captionSmall,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.captionSmallSemiBold,
                 color = numberColor,
                 modifier = Modifier.padding(horizontal = spacing08, vertical = spacing04),
             )
@@ -349,8 +347,7 @@ private fun DetailRow(label: String, value: String) {
     Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
         Text(
             text = "$label:",
-            style = AppTheme.typography.captionStrong,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.captionSemiBold,
             color = AppTheme.colors.onSurfaceVariant,
         )
         Text(
@@ -407,8 +404,7 @@ private fun DetailSection(
     Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
         Text(
             text = label,
-            style = AppTheme.typography.label,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.labelSemiBold,
             color = AppTheme.colors.onSurfaceVariant,
         )
         if (onStrongsClick != null) {
@@ -420,14 +416,12 @@ private fun DetailSection(
                 text = annotated,
                 style = AppTheme.typography.body,
                 color = AppTheme.colors.onSurface,
-                lineHeight = 22.sp,
             )
         } else {
             Text(
                 text = body,
                 style = AppTheme.typography.body,
                 color = AppTheme.colors.onSurface,
-                lineHeight = 22.sp,
             )
         }
     }

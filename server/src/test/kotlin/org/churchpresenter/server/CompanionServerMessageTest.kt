@@ -114,9 +114,12 @@ class CompanionServerMessageTest {
         val next = nextMessage()
         val response = post("""{"text":"Car KX12 has its lights on","durationSeconds":30}""")
         assertEquals(HttpStatusCode.OK, response.status)
-        assertEquals("Car KX12 has its lights on", runBlocking { response.bodyAsText() }.let {
-            json.parseToJsonElement(it).jsonObject.getValue("text").jsonPrimitive.content
-        })
+        assertEquals(
+            "Car KX12 has its lights on",
+            runBlocking { response.bodyAsText() }.let {
+                json.parseToJsonElement(it).jsonObject.getValue("text").jsonPrimitive.content
+            },
+        )
         assertEquals(RemoteMessage("Car KX12 has its lights on", null, 30), next.awaited())
     }
 
@@ -201,8 +204,15 @@ class ResolveMessageTest {
 
     @Test
     fun `the request's own text and duration win over the saved message's`() {
-        val message = resolveMessage(MessageRequest(text = "Child {number}", template = "Nursery", durationSeconds = 5,
-            tokens = mapOf("number" to "3")), saved)
+        val message = resolveMessage(
+            MessageRequest(
+                text = "Child {number}",
+                template = "Nursery",
+                durationSeconds = 5,
+                tokens = mapOf("number" to "3"),
+            ),
+            saved,
+        )
         assertEquals(RemoteMessage("Child 3", "Nursery", 5), message)
     }
 

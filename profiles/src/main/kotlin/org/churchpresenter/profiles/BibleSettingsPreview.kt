@@ -1,16 +1,11 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.presenter.BibleStyleTarget
-import org.churchpresenter.presenter.isLowerThird
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.presenter.textOnly
-import org.churchpresenter.presenter.wholeOutputRegion
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
@@ -18,6 +13,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.bible.PreviewVerse
+import org.churchpresenter.bible.VerseTarget
+import org.churchpresenter.bible.defaultTranslationAbbreviation
+import org.churchpresenter.core.models.bible.SelectedVerse
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.presenter.BiblePresenter
+import org.churchpresenter.presenter.BibleStyleTarget
+import org.churchpresenter.presenter.LocalTransparentBlanking
+import org.churchpresenter.presenter.isLowerThird
+import org.churchpresenter.presenter.textOnly
+import org.churchpresenter.presenter.usesBibleLottieBand
+import org.churchpresenter.presenter.wholeOutputRegion
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.BibleTranslationSettings
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_preview_full_screen
 import org.churchpresenter.strings.generated.resources.bible_preview_lower_third
@@ -26,18 +35,9 @@ import org.churchpresenter.strings.generated.resources.bible_preview_sample_book
 import org.churchpresenter.strings.generated.resources.bible_preview_sample_verse
 import org.churchpresenter.strings.generated.resources.bible_preview_sample_verse_long
 import org.churchpresenter.strings.generated.resources.bible_preview_sample_verse_short
-import org.churchpresenter.presenter.BiblePresenter
-import org.churchpresenter.presenter.usesBibleLottieBand
-import org.churchpresenter.bible.PreviewVerse
-import org.churchpresenter.bible.defaultTranslationAbbreviation
-import org.churchpresenter.bible.VerseTarget
-import org.churchpresenter.core.models.bible.SelectedVerse
-import org.churchpresenter.presenter.LocalTransparentBlanking
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.BibleTranslationSettings
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing06
+import org.jetbrains.compose.resources.stringResource
 
 private const val EMPTY_NOTE_ALPHA = 0.45f
 

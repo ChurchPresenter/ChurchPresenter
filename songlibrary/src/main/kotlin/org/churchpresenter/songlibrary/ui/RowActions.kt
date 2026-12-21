@@ -8,11 +8,10 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PriorityHigh
-import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -20,28 +19,29 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.songlibrary.generated.resources.Res
-import org.churchpresenter.songlibrary.generated.resources.problem_no_lyrics
-import org.churchpresenter.songlibrary.generated.resources.problem_sections
-import org.churchpresenter.songlibrary.generated.resources.problem_untitled
-import org.churchpresenter.songlibrary.generated.resources.compare_single_language
-import org.churchpresenter.songlibrary.generated.resources.compare_translations
-import org.churchpresenter.songlibrary.generated.resources.compare_translations_mismatch
-import org.churchpresenter.songlibrary.TranslationProblems
-import org.jetbrains.compose.resources.stringResource
-import kotlin.math.PI
-import kotlin.math.sin
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_swap
-import org.jetbrains.compose.resources.painterResource
-import androidx.compose.ui.graphics.painter.Painter
+import org.churchpresenter.songlibrary.TranslationProblems
+import org.churchpresenter.songlibrary.generated.resources.Res
+import org.churchpresenter.songlibrary.generated.resources.compare_single_language
+import org.churchpresenter.songlibrary.generated.resources.compare_translations
+import org.churchpresenter.songlibrary.generated.resources.compare_translations_mismatch
+import org.churchpresenter.songlibrary.generated.resources.problem_no_lyrics
+import org.churchpresenter.songlibrary.generated.resources.problem_sections
+import org.churchpresenter.songlibrary.generated.resources.problem_untitled
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import kotlin.math.PI
+import kotlin.math.sin
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 // The small controls on a song row: its buttons, and the mark that flags a translation problem.
 

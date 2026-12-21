@@ -90,8 +90,10 @@ class TextEffectsRenderTest {
 
         assertTrue(changed.isNotEmpty(), "the glow drew nothing")
         assertTrue(
-            changed.all { (x, y) -> Color(glowing.getRGB(x, y)).let { it.red + it.green + it.blue } <
-                Color(plain.getRGB(x, y)).let { it.red + it.green + it.blue } },
+            changed.all { (x, y) ->
+                Color(glowing.getRGB(x, y)).let { it.red + it.green + it.blue } <
+                    Color(plain.getRGB(x, y)).let { it.red + it.green + it.blue }
+            },
             "a black glow only darkens",
         )
         assertEquals(textBounds(plain), textBounds(glowing), "the text itself is still drawn white over it")
@@ -142,7 +144,7 @@ class TextEffectsRenderTest {
                 ppt.pageSize = Dimension(720, 405)
                 val box = ppt.createSlide().createTextBox()
                 box.anchor = Rectangle(40, 20, 640, 80)
-                box.clearText()
+                box.removeAllParagraphs()
                 val paragraph = box.addNewTextParagraph()
                 listOf("Plain words ", "Glow").forEachIndexed { index, text ->
                     val run = paragraph.addNewTextRun()

@@ -32,7 +32,7 @@ data class StyleSpec(
     val name: String = "Untitled",
     val layout: LayoutSpec = LayoutSpec(),
     /** Z-order: first element = topmost Lottie layer (matches hand-written add order). */
-    val elements: List<ElementSpec> = emptyList()
+    val elements: List<ElementSpec> = emptyList(),
 ) {
     companion object {
         const val CURRENT_FORMAT_VERSION = 1
@@ -54,7 +54,7 @@ data class LayoutSpec(
     val slots: List<SlotSpec> = listOf(
         SlotSpec("logo", SlotKind.LOGO, gapAfterEm = 0.8, visibleWhen = listOf(VisibilityRule.LOGO_ENABLED)),
         SlotSpec("accent", SlotKind.FIXED, widthEm = 0.3),
-        SlotSpec("text", SlotKind.TEXT, gapBeforeEm = 1.2)
+        SlotSpec("text", SlotKind.TEXT, gapBeforeEm = 1.2),
     ),
     /** Nominal content-block height in em (drives baseY and content-derived heights). */
     val blockHeightEm: Double = 3.5,
@@ -62,7 +62,7 @@ data class LayoutSpec(
      * When true and only one of name/info is visible, that line recenters vertically on
      * the block. False matches the classic styles (hiding a line leaves the other in place).
      */
-    val centerSingleLine: Boolean = false
+    val centerSingleLine: Boolean = false,
 )
 
 /**
@@ -79,7 +79,7 @@ data class SlotSpec(
     val gapBeforeEm: Double = 0.0,
     val gapAfterEm: Double = 0.0,
     /** ANDed; empty = always visible. */
-    val visibleWhen: List<VisibilityRule> = emptyList()
+    val visibleWhen: List<VisibilityRule> = emptyList(),
 )
 
 @Serializable
@@ -95,7 +95,7 @@ enum class SlotKind {
      * always measured regardless of hide toggles (classic-style behavior: hiding a line
      * does not shrink the block).
      */
-    TEXT
+    TEXT,
 }
 
 /** Config-driven visibility conditions. All listed rules must pass (AND). */
@@ -128,7 +128,7 @@ enum class VisibilityRule {
     DETAIL_HIDDEN,
 
     /** cfg.borderThickness > 0 */
-    BORDER_SET
+    BORDER_SET,
 }
 
 // ---------------------------------------------------------------------------
@@ -163,7 +163,7 @@ data class Placement(
     val pivotXEm: Double = 0.0,
     val pivotYEm: Double = 0.0,
     /** Keys "left"/"center"/"right"; individual fields override when non-null. */
-    val alignOverrides: Map<String, PlacementOverride> = emptyMap()
+    val alignOverrides: Map<String, PlacementOverride> = emptyMap(),
 )
 
 @Serializable
@@ -173,7 +173,7 @@ data class PlacementOverride(
     val offsetXEm: Double? = null,
     val offsetYEm: Double? = null,
     /** true = the element is not built at all for this alignment. */
-    val hidden: Boolean? = null
+    val hidden: Boolean? = null,
 )
 
 @Serializable
@@ -183,7 +183,7 @@ enum class AnchorIn {
     CENTER,
 
     /** Core edge farther from the alignment edge. */
-    END
+    END,
 }
 
 @Serializable
@@ -198,7 +198,7 @@ enum class LineAnchor {
     INFO_LINE,
 
     /** The detail line's text baseline anchor (classic baseline correction applied). */
-    DETAIL_LINE
+    DETAIL_LINE,
 }
 
 @Serializable
@@ -240,7 +240,7 @@ enum class TextFieldRef { NAME, INFO, DETAIL }
 @Serializable
 data class PaintSpec(
     val fill: FillSpec? = FillSpec(),
-    val stroke: StrokeSpec? = null
+    val stroke: StrokeSpec? = null,
 )
 
 @Serializable
@@ -249,7 +249,7 @@ data class FillSpec(
     /** When set, renders as a 2-stop color-to-transparent gradient instead of a flat fill. */
     val gradient: GradientSpec? = null,
     /** Multiplied into the role's alpha (derived translucency, e.g. ticker bands). */
-    val alphaFactor: Double = 1.0
+    val alphaFactor: Double = 1.0,
 )
 
 /** Gradient start/end in em relative to the element center; x is flow-signed. */
@@ -258,7 +258,7 @@ data class GradientSpec(
     val startXEm: Double,
     val startYEm: Double,
     val endXEm: Double,
-    val endYEm: Double
+    val endYEm: Double,
 )
 
 @Serializable
@@ -268,7 +268,7 @@ data class StrokeSpec(
     /** Equal dash/gap length in em; 0 = solid stroke. */
     val dashEm: Double = 0.0,
     /** Multiplied into the role's alpha. */
-    val alphaFactor: Double = 1.0
+    val alphaFactor: Double = 1.0,
 )
 
 @Serializable
@@ -319,7 +319,7 @@ data class AnimTrack(
     /** Unit for [AnimProperty.POSITION_OFFSET] values. */
     val offsetUnit: OffsetUnit = OffsetUnit.EM,
     /** Wholesale keyframe replacement per alignment ("left"/"center"/"right"). */
-    val alignOverrides: Map<String, List<SpecKeyframe>> = emptyMap()
+    val alignOverrides: Map<String, List<SpecKeyframe>> = emptyMap(),
 )
 
 @Serializable
@@ -350,7 +350,7 @@ enum class AnimProperty {
      * animate end 0→1 to grow a stroke along its path (vine/draw-on). Path, polygon
      * and rect-like shape elements (a stroked rect outline draws itself around the box).
      */
-    TRIM
+    TRIM,
 }
 
 @Serializable
@@ -361,7 +361,7 @@ enum class OffsetUnit {
     ELEMENT_WIDTH,
 
     /** Multiples of the element's resolved height. */
-    ELEMENT_HEIGHT
+    ELEMENT_HEIGHT,
 }
 
 @Serializable
@@ -398,7 +398,7 @@ data class RectElement(
     val corner: CornerSpec = CornerSpec.None,
     /** Anchor for RECT_SIZE growth. */
     val growFrom: GrowOrigin = GrowOrigin.CENTER,
-    val repeat: RepeatSpec? = null
+    val repeat: RepeatSpec? = null,
 ) : ElementSpec
 
 @Serializable
@@ -406,7 +406,7 @@ enum class GrowOrigin {
     CENTER,
 
     /** Grows inward from the alignment edge; center alignment grows from the center. */
-    ALIGN_EDGE
+    ALIGN_EDGE,
 }
 
 @Serializable
@@ -419,7 +419,7 @@ data class EllipseElement(
     override val tracks: List<AnimTrack> = emptyList(),
     val size: SizeSpec = SizeSpec.Em(1.0, 1.0),
     val paint: PaintSpec = PaintSpec(),
-    val repeat: RepeatSpec? = null
+    val repeat: RepeatSpec? = null,
 ) : ElementSpec
 
 /** Measured width a path/polygon can stretch to (see `fitWidthTo`). */
@@ -435,7 +435,7 @@ enum class WidthBasis {
     DETAIL,
 
     /** The widest text line (the TEXT slot's core width). */
-    TEXT_BLOCK
+    TEXT_BLOCK,
 }
 
 @Serializable
@@ -456,7 +456,7 @@ data class PolygonElement(
      * natural width matches the measured basis width — underlines/rules that span the
      * text at any length instead of a fixed em width.
      */
-    val fitWidthTo: WidthBasis? = null
+    val fitWidthTo: WidthBasis? = null,
 ) : ElementSpec
 
 /** One bezier vertex: position + tangent handles, all em, relative to the vertex; x flow-signed. */
@@ -467,7 +467,7 @@ data class CurveVertex(
     val inX: Double = 0.0,
     val inY: Double = 0.0,
     val outX: Double = 0.0,
-    val outY: Double = 0.0
+    val outY: Double = 0.0,
 )
 
 /**
@@ -486,11 +486,11 @@ data class PathElement(
     val closed: Boolean = false,
     val paint: PaintSpec = PaintSpec(
         fill = null,
-        stroke = StrokeSpec(ColorRole.ACCENT, StrokeWidthSpec.Em(DEFAULT_STROKE_EM))
+        stroke = StrokeSpec(ColorRole.ACCENT, StrokeWidthSpec.Em(DEFAULT_STROKE_EM)),
     ),
     val repeat: RepeatSpec? = null,
     /** See [PolygonElement.fitWidthTo] — scales vertex AND tangent x-coordinates. */
-    val fitWidthTo: WidthBasis? = null
+    val fitWidthTo: WidthBasis? = null,
 ) : ElementSpec
 
 /**
@@ -511,7 +511,7 @@ data class RepeatSpec(
      * the measured basis width — offsetXEm then only contributes its sign (row
      * direction) — bulb rows/dotted trails that hug the text at any length.
      */
-    val fitWidthTo: WidthBasis? = null
+    val fitWidthTo: WidthBasis? = null,
 )
 
 @Serializable
@@ -529,7 +529,7 @@ data class TextElement(
     /** When set, a matching mask layer clips the text (the classic td/tt reveal pattern). */
     val maskReveal: MaskRevealSpec? = null,
     /** Optional per-character animator. */
-    val animator: TextAnimatorSpec? = null
+    val animator: TextAnimatorSpec? = null,
 ) : ElementSpec
 
 /**
@@ -552,7 +552,7 @@ data class MaskRevealSpec(
     val offsetXEm: Double = 0.0,
     val offsetYEm: Double = 0.0,
     val skewXEm: Double = 0.0,
-    val tracks: List<AnimTrack> = emptyList()
+    val tracks: List<AnimTrack> = emptyList(),
 )
 
 @Serializable
@@ -561,7 +561,7 @@ data class TextAnimatorSpec(
     val startPct: Double,
     val endPct: Double,
     /** Per-character vertical offset in em (SEQUENTIAL_REVEAL only; +down). */
-    val posOffsetEm: Double = 0.0
+    val posOffsetEm: Double = 0.0,
 )
 
 @Serializable
@@ -576,7 +576,7 @@ data class LogoElement(
     override val placement: Placement = Placement(slot = "logo"),
     override val tracks: List<AnimTrack> = emptyList(),
     /** Rendered size in em; null = cfg.logoSize (styles with their own logo sizing). */
-    val sizeEm: Double? = null
+    val sizeEm: Double? = null,
 ) : ElementSpec
 
 /** How an image maps onto its resolved box (see [ImageElement.scaleMode]). */
@@ -589,7 +589,7 @@ enum class ImageScaleMode {
     STRETCH,
 
     /** Uniform scale filling the box, overflow cropped by the matte. */
-    COVER
+    COVER,
 }
 
 /**
@@ -621,7 +621,7 @@ data class ImageElement(
     /** Rounded-rect clip (td/tt matte); COVER always mattes, even with None. */
     val corner: CornerSpec = CornerSpec.None,
     /** Rest opacity multiplier (watermark/texture translucency). */
-    val alphaFactor: Double = 1.0
+    val alphaFactor: Double = 1.0,
 ) : ElementSpec
 
 @Serializable
@@ -637,5 +637,5 @@ data class BackgroundElement(
     val corner: CornerSpec = CornerSpec.FromConfig(DEFAULT_CORNER_FACTOR),
     /** Adds a BORDER-role stroke only when cfg.borderThickness > 0 (classic behavior). */
     val borderFromConfig: Boolean = true,
-    val growFrom: GrowOrigin = GrowOrigin.ALIGN_EDGE
+    val growFrom: GrowOrigin = GrowOrigin.ALIGN_EDGE,
 ) : ElementSpec

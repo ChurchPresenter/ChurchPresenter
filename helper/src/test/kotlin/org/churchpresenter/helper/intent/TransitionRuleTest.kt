@@ -24,8 +24,12 @@ class TransitionRuleTest {
     @Test
     fun `asked about transitions, however it is spelled, Wick goes to the Transition group`() {
         listOf(
-            "can i change the transitation", "change the transition", "how do I change transistion speed",
-            "make the songs crossfade", "turn off fade in", "slower fade between songs",
+            "can i change the transitation",
+            "change the transition",
+            "how do I change transistion speed",
+            "make the songs crossfade",
+            "turn off fade in",
+            "slower fade between songs",
         ).forEach { assertTrue(actionOf(it).ringsTransition(), it) }
     }
 

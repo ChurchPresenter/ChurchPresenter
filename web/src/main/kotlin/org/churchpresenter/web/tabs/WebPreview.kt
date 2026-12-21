@@ -1,7 +1,5 @@
 package org.churchpresenter.web.tabs
 
-import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
-import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -14,15 +12,16 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.nativeKeyCode
 import androidx.compose.ui.input.key.onKeyEvent
@@ -34,23 +33,24 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
+import org.cef.browser.CefBrowser
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.sharedui.composables.bibleListCard
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.web_preview_hint
 import org.churchpresenter.strings.generated.resources.web_snapshot_screen_recording_hint
 import org.churchpresenter.strings.generated.resources.web_snapshot_waiting
-import org.churchpresenter.web.offscreen.OffscreenWebControl
-import org.churchpresenter.web.presenter.EmbeddedWebView
-import org.jetbrains.compose.resources.stringResource
-import kotlinx.coroutines.delay
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.runtime.State
-import org.cef.browser.CefBrowser
-import org.churchpresenter.sharedui.composables.bibleListCard
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing16
+import org.churchpresenter.web.offscreen.OffscreenWebControl
+import org.churchpresenter.web.presenter.EmbeddedWebView
+import org.jetbrains.compose.resources.stringResource
 
 /** The output picker and the preview: the live mirror, the embedded browser, or a hint. */
 @Composable
@@ -58,7 +58,7 @@ internal fun WebTabScope.WebPreviewCard(modifier: Modifier) {
     Column(
         modifier = modifier.fillMaxWidth()
             .padding(start = spacing04, end = spacing04, bottom = spacing04)
-            .bibleListCard()
+            .bibleListCard(),
     ) {
         // ── Preview WebView ────────────────────────────────────────────────
         outputPicker(Modifier.padding(horizontal = spacing16, vertical = spacing06))
@@ -67,7 +67,7 @@ internal fun WebTabScope.WebPreviewCard(modifier: Modifier) {
             modifier = Modifier.weight(1f).fillMaxWidth().padding(
                 start = spacing10, end = spacing10, bottom = spacing10,
             ),
-            contentAlignment = Alignment.TopCenter
+            contentAlignment = Alignment.TopCenter,
         ) {
             // Pick the largest size that fits both width and height constraints
             val maxW = maxWidth
@@ -79,42 +79,45 @@ internal fun WebTabScope.WebPreviewCard(modifier: Modifier) {
             } else {
                 maxH * previewAspectRatio to maxH
             }
-        Box(
-            modifier = Modifier
-                .size(w, h)
-                .border(
-                    width = if (isLive) 2.dp else 1.dp,
-                    color = if (isLive) AppTheme.colors.primary
-                            else AppTheme.colors.outline,
-                    shape = AppTheme.shapes.tag
-                )
-        ) {
-            if (isLive && !useInteractivePreview) {
-                WebMirrorPreview()
-            } else if (liveUrl.isNotBlank()) {
-                EmbeddedWebView(
-                    url = liveUrl,
-                    modifier = Modifier.fillMaxSize(),
-                    onUrlChanged = { newUrl -> onPreviewNavigated(newUrl) },
-                    onTitleChanged = { title -> onTitleChanged(title) },
-                    navController = navController,
-                    onBrowserCreated = { browser -> browser.setZoomLevel(zoomLevel) }
-                )
-            } else {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .background(AppTheme.colors.surface),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = stringResource(Res.string.web_preview_hint),
-                        style = AppTheme.typography.body,
-                        color = AppTheme.colors.onSurfaceVariant
+            Box(
+                modifier = Modifier
+                    .size(w, h)
+                    .border(
+                        width = if (isLive) 2.dp else 1.dp,
+                        color = if (isLive) {
+                            AppTheme.colors.primary
+                        } else {
+                            AppTheme.colors.outline
+                        },
+                        shape = AppTheme.shapes.tag,
+                    ),
+            ) {
+                if (isLive && !useInteractivePreview) {
+                    WebMirrorPreview()
+                } else if (liveUrl.isNotBlank()) {
+                    EmbeddedWebView(
+                        url = liveUrl,
+                        modifier = Modifier.fillMaxSize(),
+                        onUrlChanged = { newUrl -> onPreviewNavigated(newUrl) },
+                        onTitleChanged = { title -> onTitleChanged(title) },
+                        navController = navController,
+                        onBrowserCreated = { browser -> browser.setZoomLevel(zoomLevel) },
                     )
+                } else {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(AppTheme.colors.surface),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = stringResource(Res.string.web_preview_hint),
+                            style = AppTheme.typography.body,
+                            color = AppTheme.colors.onSurfaceVariant,
+                        )
+                    }
                 }
             }
-        }
         }
     }
 }
@@ -149,7 +152,7 @@ private fun WebSnapshotImage(webSnapshot: ImageBitmap, liveBrowser: CefBrowser?)
             .fillMaxSize()
             .onSizeChanged { imageSize = it }
             .forwardBrowserInput(input, imageSizeState),
-        contentScale = ContentScale.Fit
+        contentScale = ContentScale.Fit,
     )
 }
 
@@ -213,7 +216,7 @@ private fun WebSnapshotWaiting() {
     }
     Box(
         Modifier.fillMaxSize().background(AppTheme.colors.surface),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             ProgressSpinner(size = ProgressSpinnerSize.Inline)
@@ -224,13 +227,13 @@ private fun WebSnapshotWaiting() {
                         stringResource(Res.string.web_snapshot_screen_recording_hint),
                         style = AppTheme.typography.captionSmall,
                         color = AppTheme.colors.onSurface.copy(alpha = 0.6f),
-                        textAlign = TextAlign.Center
+                        textAlign = TextAlign.Center,
                     )
                 } else {
                     Text(
                         stringResource(Res.string.web_snapshot_waiting),
                         style = AppTheme.typography.captionSmall,
-                        color = AppTheme.colors.onSurface.copy(alpha = 0.6f)
+                        color = AppTheme.colors.onSurface.copy(alpha = 0.6f),
                     )
                 }
             }

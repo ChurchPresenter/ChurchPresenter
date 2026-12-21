@@ -29,13 +29,13 @@ import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.rememberTextMeasurer
-import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.defaults.NavigationDefaults
 import org.churchpresenter.hosanna.composables.model.NavigationTab
 import org.churchpresenter.hosanna.composables.model.TabStyle
 import org.churchpresenter.hosanna.composables.model.fittedTabStyle
 import org.churchpresenter.hosanna.composables.model.neighbourTab
 import org.churchpresenter.hosanna.composables.model.tabsScroll
+import org.churchpresenter.theme.AppTheme
 import kotlin.math.abs
 
 /**
@@ -101,8 +101,8 @@ private fun TabRow(
     modifier: Modifier,
 ) {
     val measurer = rememberTextMeasurer()
-    val label = AppTheme.typography.bodyStrong
-    val badge = AppTheme.typography.captionStrong
+    val label = AppTheme.typography.bodySemiBold
+    val badge = AppTheme.typography.captionSemiBold
     val density = LocalDensity.current
     val requesters = remember(tabs.map { it.key }) { tabs.associate { it.key to FocusRequester() } }
     val scroll = rememberScrollState()

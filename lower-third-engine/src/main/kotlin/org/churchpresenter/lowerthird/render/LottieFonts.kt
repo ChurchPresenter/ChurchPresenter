@@ -43,14 +43,14 @@ object LottieFonts : LottieFontManager {
         "Noto Sans Devanagari" to ("NotoSansDevanagari-Regular.ttf" to "NotoSansDevanagari-Bold.ttf"),
         "Noto Sans Thai" to ("NotoSansThai-Regular.ttf" to "NotoSansThai-Bold.ttf"),
         "Noto Sans Lao" to ("NotoSansLao-Regular.ttf" to "NotoSansLao-Bold.ttf"),
-        "Noto Sans Tamil" to ("NotoSansTamil-Regular.ttf" to "NotoSansTamil-Bold.ttf")
+        "Noto Sans Tamil" to ("NotoSansTamil-Regular.ttf" to "NotoSansTamil-Bold.ttf"),
     )
 
     private val cache = mutableMapOf<String, Font?>()
 
     /**
      * Classpath resource paths of every bundled font file — registered into the slide-rendering
-     * font registry at startup (see main.kt) so POI resolves the same families Lottie does.
+     * font registry at startup (see Main.kt) so POI resolves the same families Lottie does.
      */
     fun bundledFontResources(): List<String> =
         fontFiles.values.flatMap { (regular, bold) -> listOfNotNull(regular, bold) }

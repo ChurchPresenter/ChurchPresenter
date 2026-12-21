@@ -7,9 +7,6 @@
  */
 package org.churchpresenter.profiles
 
-import org.churchpresenter.sharedui.composables.HexColorField
-import org.churchpresenter.hosanna.composables.model.NumberRange
-import org.churchpresenter.hosanna.composables.selection.Slider
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -26,50 +23,48 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.churchpresenter.core.models.songs.SONG_BACKGROUND_MAX_BLUR
+import org.churchpresenter.hosanna.composables.model.NumberRange
+import org.churchpresenter.hosanna.composables.selection.Slider
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.media.composables.isVlcAvailable
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.BackgroundConfig
+import org.churchpresenter.settings.operatorBibleSettings
+import org.churchpresenter.settings.operatorSongSettings
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.HexColorField
+import org.churchpresenter.sharedui.composables.HintTooltip
+import org.churchpresenter.sharedui.composables.RecentColors
+import org.churchpresenter.sharedui.composables.SettingsScrollbar
+import org.churchpresenter.sharedui.composables.SettingsScrollbarGutter
+import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.background_camera_required
 import org.churchpresenter.strings.generated.resources.background_color_caption
 import org.churchpresenter.strings.generated.resources.background_image_file
-import org.churchpresenter.strings.generated.resources.customize_background_opacity
-import org.churchpresenter.strings.generated.resources.customize_background_type
 import org.churchpresenter.strings.generated.resources.background_video_file
 import org.churchpresenter.strings.generated.resources.bottom
+import org.churchpresenter.strings.generated.resources.customize_background_opacity
+import org.churchpresenter.strings.generated.resources.customize_background_type
 import org.churchpresenter.strings.generated.resources.gradient_position
-import org.churchpresenter.strings.generated.resources.top
 import org.churchpresenter.strings.generated.resources.media_vlc_required
 import org.churchpresenter.strings.generated.resources.song_background_blur
 import org.churchpresenter.strings.generated.resources.song_background_dim
 import org.churchpresenter.strings.generated.resources.song_background_look
+import org.churchpresenter.strings.generated.resources.top
 import org.churchpresenter.strings.generated.resources.unit_px
-import org.churchpresenter.sharedui.composables.SettingsScrollbar
-import org.churchpresenter.sharedui.composables.SettingsScrollbarGutter
-import org.churchpresenter.media.composables.isVlcAvailable
-import org.churchpresenter.sharedui.composables.RecentColors
-import org.churchpresenter.sharedui.utils.Utils.parseHexColor
-import org.churchpresenter.core.models.songs.SONG_BACKGROUND_MAX_BLUR
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.BackgroundConfig
-import org.churchpresenter.settings.utils.Constants
-import org.jetbrains.compose.resources.stringResource
-import java.io.File
-import kotlin.math.roundToInt
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.sunken
-import org.churchpresenter.settings.operatorBibleSettings
-import org.churchpresenter.settings.operatorSongSettings
-import org.churchpresenter.sharedui.composables.HintTooltip
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
@@ -77,6 +72,11 @@ import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.theme.sunken
+import org.jetbrains.compose.resources.stringResource
+import java.io.File
+import kotlin.math.roundToInt
 
 /** The one editor, for whichever surface the rail has open. */
 @Composable
@@ -86,7 +86,7 @@ internal fun BackgroundControlsColumn(
     onConfigChange: (BackgroundConfig) -> Unit,
     onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
     bibleLowerThirdsDir: File? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val config = settings.backgroundSettings.configFor(scope)
     val scrollState = rememberScrollState()
@@ -97,7 +97,7 @@ internal fun BackgroundControlsColumn(
                 .verticalScroll(scrollState)
                 .padding(start = spacing12, top = spacing12, bottom = spacing12)
                 .padding(end = SettingsScrollbarGutter),
-            verticalArrangement = Arrangement.spacedBy(spacing12)
+            verticalArrangement = Arrangement.spacedBy(spacing12),
         ) {
             BackgroundTypeSegments(scope = scope, config = config, onConfigChange = onConfigChange)
             BackgroundSourceSection(
@@ -157,20 +157,20 @@ internal fun BackgroundTypeSegments(
             onConfigChange(
                 config.copy(
                     backgroundType = type,
-                    gradientEnabled = type == Constants.BACKGROUND_GRADIENT
-                )
+                    gradientEnabled = type == Constants.BACKGROUND_GRADIENT,
+                ),
             )
         },
         segmentFor = { type, draw ->
-                val videoWithoutVlc = type == Constants.BACKGROUND_VIDEO && !vlcAvailable()
-                // Camera does not go through VLC — it wants ffmpeg or a DeckLink card.
-                val cameraWithoutCapture =
-                    type == Constants.BACKGROUND_CAMERA && captureAvailable == false
-                val disabledHint = when {
-                    videoWithoutVlc -> vlcMissingHint
-                    cameraWithoutCapture -> cameraMissingHint
-                    else -> null
-                }
+            val videoWithoutVlc = type == Constants.BACKGROUND_VIDEO && !vlcAvailable()
+            // Camera does not go through VLC — it wants ffmpeg or a DeckLink card.
+            val cameraWithoutCapture =
+                type == Constants.BACKGROUND_CAMERA && captureAvailable == false
+            val disabledHint = when {
+                videoWithoutVlc -> vlcMissingHint
+                cameraWithoutCapture -> cameraMissingHint
+                else -> null
+            }
             // A machine without VLC still shows the Video segment, and one with no capture
             // device still shows Camera; hovering says why it is dead, which "it does nothing
             // when clicked" does not.
@@ -205,7 +205,7 @@ internal fun BackgroundTypeRow(
                 .sunken(AppTheme.shapes.control, elevationPalette())
                 .padding(spacing02),
             horizontalArrangement = Arrangement.spacedBy(spacing02),
-            verticalArrangement = Arrangement.spacedBy(spacing02)
+            verticalArrangement = Arrangement.spacedBy(spacing02),
         ) {
             options.forEach { type ->
                 segmentFor(type) { enabled ->
@@ -249,7 +249,7 @@ private fun BackgroundSourceSection(
                 pixabayApiKey = settings.stockPhotoSettings.pixabayApiKey,
                 onPixabayApiKeyChange = onPixabayKey,
                 atemSettings = settings.atemSettings,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             )
         }
         Constants.BACKGROUND_VIDEO -> Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
@@ -261,7 +261,7 @@ private fun BackgroundSourceSection(
                 onPexelsApiKeyChange = onPexelsKey,
                 pixabayApiKey = settings.stockPhotoSettings.pixabayApiKey,
                 onPixabayApiKeyChange = onPixabayKey,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             )
         }
         Constants.BACKGROUND_CAMERA -> CameraPickerRow(config, onConfigChange = onConfigChange)
@@ -307,7 +307,7 @@ internal fun BackgroundColorPicker(
                 label = "",
                 color = color,
                 onColorChange = onColorChange,
-                modifier = Modifier.width(COLOR_FIELD_WIDTH)
+                modifier = Modifier.width(COLOR_FIELD_WIDTH),
             )
         } else {
             OpacityColorField(
@@ -329,11 +329,14 @@ internal fun BackgroundColorPicker(
                         .background(parseHexColor(hex))
                         .border(
                             2.dp,
-                            if (selected) AppTheme.colors.primary
-                            else AppTheme.colors.outlineVariant,
-                            AppTheme.shapes.chip
+                            if (selected) {
+                                AppTheme.colors.primary
+                            } else {
+                                AppTheme.colors.outlineVariant
+                            },
+                            AppTheme.shapes.chip,
                         )
-                        .clickable { onColorChange(hex) }
+                        .clickable { onColorChange(hex) },
                 )
             }
         }
@@ -352,7 +355,7 @@ private fun BackgroundGradientSection(config: BackgroundConfig, onConfigChange: 
                 onChange = { hex, alpha ->
                     onConfigChange(config.copy(gradientTopColor = hex, gradientTopOpacity = alpha))
                 },
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
             )
             OpacityColorField(
                 label = stringResource(Res.string.bottom),
@@ -361,14 +364,14 @@ private fun BackgroundGradientSection(config: BackgroundConfig, onConfigChange: 
                 onChange = { hex, alpha ->
                     onConfigChange(config.copy(gradientBottomColor = hex, gradientBottomOpacity = alpha))
                 },
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
             )
         }
         CaptionedSlider(
             caption = stringResource(Res.string.gradient_position),
             readout = percentReadout(config.gradientPosition),
             value = config.gradientPosition,
-            onValueChange = { onConfigChange(config.copy(gradientPosition = it)) }
+            onValueChange = { onConfigChange(config.copy(gradientPosition = it)) },
         )
     }
 }
@@ -400,21 +403,21 @@ private fun BackgroundLookSliders(config: BackgroundConfig, onConfigChange: (Bac
             caption = stringResource(Res.string.customize_background_opacity),
             readout = percentReadout(config.backgroundOpacity),
             value = config.backgroundOpacity,
-            onValueChange = { onConfigChange(config.copy(backgroundOpacity = it)) }
+            onValueChange = { onConfigChange(config.copy(backgroundOpacity = it)) },
         )
         CaptionedSlider(
             caption = stringResource(Res.string.song_background_dim),
             readout = "${config.dim}%",
             value = config.dim.toFloat(),
             valueRange = 0f..BACKGROUND_DIM_MAX.toFloat(),
-            onValueChange = { onConfigChange(config.copy(dim = it.roundToInt())) }
+            onValueChange = { onConfigChange(config.copy(dim = it.roundToInt())) },
         )
         CaptionedSlider(
             caption = stringResource(Res.string.song_background_blur),
             readout = "${config.blur}${stringResource(Res.string.unit_px)}",
             value = config.blur.toFloat(),
             valueRange = 0f..SONG_BACKGROUND_MAX_BLUR.toFloat(),
-            onValueChange = { onConfigChange(config.copy(blur = it.roundToInt())) }
+            onValueChange = { onConfigChange(config.copy(blur = it.roundToInt())) },
         )
     }
 }
@@ -426,7 +429,7 @@ internal fun CaptionedSlider(
     readout: String,
     value: Float,
     onValueChange: (Float) -> Unit,
-    valueRange: ClosedFloatingPointRange<Float> = 0f..1f
+    valueRange: ClosedFloatingPointRange<Float> = 0f..1f,
 ) {
     val start = valueRange.start.toDouble()
     val end = valueRange.endInclusive.toDouble()
@@ -451,7 +454,7 @@ private val ADJUSTABLE_TYPES = setOf(
     Constants.BACKGROUND_COLOR,
     Constants.BACKGROUND_IMAGE,
     Constants.BACKGROUND_VIDEO,
-    Constants.BACKGROUND_CAMERA
+    Constants.BACKGROUND_CAMERA,
 )
 
 /** Dim is a percentage, like every other percentage in this tab. */

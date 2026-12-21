@@ -1,6 +1,5 @@
 package org.churchpresenter.bibletab
 
-import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
@@ -8,6 +7,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
@@ -39,7 +39,12 @@ class BibleCrossReferencePanelCardsTest {
     @Test
     fun `fallback rows take the book list's abbreviation, or nothing past its end`() {
         val spec = CrossRefRowSpec(
-            { _, _, _ -> null }, listOf("Gen", "Exo"), bookId = 2, chapter = 3, verse = 4, endVerse = 6,
+            { _, _, _ -> null },
+            listOf("Gen", "Exo"),
+            bookId = 2,
+            chapter = 3,
+            verse = 4,
+            endVerse = 6,
         )
         val row = crossRefRow(spec)
         assertEquals("Exo 3:4-6", row.label)
@@ -51,8 +56,14 @@ class BibleCrossReferencePanelCardsTest {
     @Test
     fun `module rows use the module's own position and text`() {
         val spec = CrossRefRowSpec(
-            { _, _, _ -> BibleViewModel.ModuleRef("Jn", 3, 17, "text") }, emptyList(), 43, 3, 16, null,
-            learned = true, count = 2,
+            { _, _, _ -> BibleViewModel.ModuleRef("Jn", 3, 17, "text") },
+            emptyList(),
+            43,
+            3,
+            16,
+            null,
+            learned = true,
+            count = 2,
         )
         val row = crossRefRow(spec)
         assertEquals("Jn 3:17", row.label)
@@ -97,8 +108,10 @@ class BibleCrossReferencePanelCardsTest {
         onAllNodes(hasContentDescription("Close panel"), useUnmergedTree = true)[0].performClick()
         waitForIdle()
         assertTrue("add 1" in clicks && "close" in clicks, clicks.toString())
-        assertTrue(onAllNodes(hasContentDescription("Add to Schedule Gen 1:1"), useUnmergedTree = true)
-            .fetchSemanticsNodes().isEmpty())
+        assertTrue(
+            onAllNodes(hasContentDescription("Add to Schedule Gen 1:1"), useUnmergedTree = true)
+                .fetchSemanticsNodes().isEmpty(),
+        )
 
         span = null
         rows = emptyList()

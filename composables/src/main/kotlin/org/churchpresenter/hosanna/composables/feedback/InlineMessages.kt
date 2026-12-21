@@ -28,7 +28,6 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
-import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.defaults.MessageDefaults
@@ -47,6 +46,7 @@ import org.churchpresenter.icons.generated.resources.ic_close
 import org.churchpresenter.icons.generated.resources.ic_error
 import org.churchpresenter.icons.generated.resources.ic_info
 import org.churchpresenter.icons.generated.resources.ic_warning
+import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 
@@ -111,7 +111,9 @@ private fun BannerBody(
         val hasActions = action != null || otherActions.isNotEmpty()
         Row(horizontalArrangement = Arrangement.spacedBy(MessageDefaults.BannerGap)) {
             MessageIcon(
-                intent, colors, MessageDefaults.BannerIcon,
+                intent,
+                colors,
+                MessageDefaults.BannerIcon,
                 Modifier.padding(top = MessageDefaults.BannerTextGap),
             )
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(MessageDefaults.ActionGap)) {

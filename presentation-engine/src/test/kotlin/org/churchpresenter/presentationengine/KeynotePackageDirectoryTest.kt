@@ -88,7 +88,11 @@ class KeynotePackageDirectoryTest {
 
     private fun jpeg(color: Color): ByteArray {
         val image = BufferedImage(64, 36, BufferedImage.TYPE_INT_RGB)
-        image.createGraphics().apply { paint = color; fillRect(0, 0, 64, 36); dispose() }
+        image.createGraphics().apply {
+            paint = color
+            fillRect(0, 0, 64, 36)
+            dispose()
+        }
         val out = ByteArrayOutputStream()
         ImageIO.write(image, "jpg", out)
         return out.toByteArray()

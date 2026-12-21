@@ -7,7 +7,7 @@ plugins {
 dependencies {
     // A run of show is a List<ScheduleItem> and nothing else, so the planner and the Schedule tab
     // speak one model; it is in this module's API.
-    api(projects.coreModels)
+    api(project(":core-models"))
 
     implementation(libs.kotlinx.coroutines.core)
     // The run-of-show PDF export. Already on the build for :presentation-engine and :converter, so
@@ -16,7 +16,7 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
 
     // RowSamples, the one list of every kind of row, shared with :calendar's suites.
-    testFixturesApi(projects.coreModels)
+    testFixturesApi(project(":core-models"))
 
     testImplementation(kotlin("test"))
     testImplementation(libs.kotlinx.coroutines.test)

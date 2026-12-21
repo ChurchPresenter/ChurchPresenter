@@ -1,7 +1,7 @@
 package org.churchpresenter.sharedui.utils
 
-import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.ScreenAssignment
 
 /** Standing in for an output whose real size nothing has reported yet. */
 private const val FALLBACK_OUTPUT_WIDTH = 1920
@@ -110,6 +110,9 @@ private fun sizeOrFallback(width: Int, height: Int): OutputSize =
 fun previewOutputSize(settings: AppSettings): OutputSize {
     val assigned = settings.projectionSettings.screenAssignments
         .firstOrNull { it.targetBoundsW > 0 && it.targetBoundsH > 0 }
-    return if (assigned != null) OutputSize(assigned.targetBoundsW, assigned.targetBoundsH)
-    else FallbackOutputSize
+    return if (assigned != null) {
+        OutputSize(assigned.targetBoundsW, assigned.targetBoundsH)
+    } else {
+        FallbackOutputSize
+    }
 }

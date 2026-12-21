@@ -2,20 +2,17 @@
 
 package org.churchpresenter.bibletab
 
-import org.churchpresenter.settings.KeyboardShortcutSettings
 import androidx.compose.foundation.layout.Box
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.MutableState
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import org.churchpresenter.theme.ChurchPresenterTheme
-import org.churchpresenter.theme.ThemeMode
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -27,15 +24,18 @@ import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.Dp
 import kotlinx.coroutines.Dispatchers
 import org.churchpresenter.bible.SpbFixture
+import org.churchpresenter.core.models.bible.SelectedVerse
+import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.BibleTranslationSettings
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.core.models.bible.SelectedVerse
+import org.churchpresenter.settings.KeyboardShortcutSettings
 import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.stt.STTManager
-import java.nio.file.Files
 import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.stt.STTManager
+import org.churchpresenter.theme.ChurchPresenterTheme
+import org.churchpresenter.theme.ThemeMode
+import java.nio.file.Files
 
 /**
  * Harness and fixtures shared by the `BibleTab` test classes.
@@ -121,6 +121,19 @@ class BibleReports {
 
     /** The most recent go-live selection, or null if the tab has sent none. */
     val live: List<SelectedVerse>? get() = selectedVerses.lastOrNull()
+}
+
+/** A view model that has read its Bibles by the time it is built. */
+private fun unconfinedViewModel(settings: AppSettings): BibleViewModel =
+    BibleViewModel(settings, dispatcher = Dispatchers.Unconfined, ioDispatcher = Dispatchers.Unconfined)
+
+/** The two-translation stack a [bibleTab] with a second module is configured with. */
+private fun stackOf(secondContent: String?): List<BibleTranslationSettings> {
+    if (secondContent == null) return emptyList()
+    return listOf(
+        BibleTranslationSettings(fileName = "test.spb"),
+        BibleTranslationSettings(fileName = SECOND_MODULE),
+    )
 }
 
 /**
@@ -258,18 +271,11 @@ fun bibleTab(
                     storageDirectory = dir.absolutePath,
                     primaryBible = "test.spb",
                     secondaryBible = if (secondContent != null) SECOND_MODULE else "",
-                    translations = if (secondContent == null) emptyList() else listOf(
-                        BibleTranslationSettings(fileName = "test.spb"),
-                        BibleTranslationSettings(fileName = SECOND_MODULE),
-                    ),
-                )
-            )
+                    translations = stackOf(secondContent),
+                ),
+            ),
         )
-        val vm = BibleViewModel(
-            initialSettings,
-            dispatcher = Dispatchers.Unconfined,
-            ioDispatcher = Dispatchers.Unconfined,
-        )
+        val vm = unconfinedViewModel(initialSettings)
         val reports = BibleReports()
         runComposeUiTest {
             setContent {
@@ -280,57 +286,67 @@ fun bibleTab(
                     // instance, has to reach BibleViewModel.updateSettings to reload anything.
                     var appSettings by remember { mutableStateOf(initialSettings) }
                     AppSideOfTheStack(
-                        vm, appSettings, { appSettings = it }, settingsEdit,
-                        followStack, presenter, isPresenting, reports,
+                        vm,
+                        appSettings,
+                        { appSettings = it },
+                        settingsEdit,
+                        followStack,
+                        presenter,
+                        isPresenting,
+                        reports,
                     )
                     ThemedForTest(themeMode) {
                         Box(modifier = width?.let { Modifier.width(it) } ?: Modifier) {
-                        key(tabVisit.value) {
-                        if (tabShown.value) BibleTab(
-                            viewModel = vm,
-                            appSettings = appSettings,
-                            onOpenBibleSettings = onOpenBibleSettings,
-                            onFixDamagedVerses = if (offerFix) ({ path -> reports.fixedPaths += path }) else null,
-                            onSettingsChange = { transform ->
-                                reports.settingsChanges++
-                                val updated = transform(appSettings)
-                                reports.settingsAfterChange = updated
-                                appSettings = updated
-                            },
-                            onAddToSchedule = { book, chapter, verse, _, _, _ ->
-                                reports.scheduled += "$book $chapter:$verse"
-                            },
-                            onVerseSelected = { reports.selectedVerses += it },
-                            onPresenting = { reports.presenting += it },
-                            sttManager = stt,
-                            bibleOutput = presenter,
-                            verseStatistics = statistics,
-                            onVerseWentLive = onVerseWentLive,
-                            verseSequenceLog = sequenceLog,
-                            crossReferences = crossReferences ?: noCrossReferences(),
-                            onInstanceLinkSendVerse = onInstanceLinkSendVerse?.let { send ->
-                                { book, chapter, verseNumber, verseText, verseRange ->
-                                    send(
-                                        SelectedVerse(
-                                            bookName = book,
-                                            chapter = chapter,
-                                            verseNumber = verseNumber,
-                                            verseText = verseText,
-                                            verseRange = verseRange,
-                                        )
+                            key(tabVisit.value) {
+                                if (tabShown.value) {
+                                    BibleTab(
+                                        viewModel = vm,
+                                        appSettings = appSettings,
+                                        onOpenBibleSettings = onOpenBibleSettings,
+                                        onFixDamagedVerses =
+                                        if (offerFix) ({ path -> reports.fixedPaths += path }) else null,
+                                        onSettingsChange = { transform ->
+                                            reports.settingsChanges++
+                                            val updated = transform(appSettings)
+                                            reports.settingsAfterChange = updated
+                                            appSettings = updated
+                                        },
+                                        onAddToSchedule = { book, chapter, verse, _, _, _ ->
+                                            reports.scheduled += "$book $chapter:$verse"
+                                        },
+                                        onVerseSelected = { reports.selectedVerses += it },
+                                        onPresenting = { reports.presenting += it },
+                                        sttManager = stt,
+                                        bibleOutput = presenter,
+                                        verseStatistics = statistics,
+                                        onVerseWentLive = onVerseWentLive,
+                                        verseSequenceLog = sequenceLog,
+                                        crossReferences = crossReferences ?: noCrossReferences(),
+                                        onInstanceLinkSendVerse = onInstanceLinkSendVerse?.let { send ->
+                                            {
+                                                    book, chapter, verseNumber, verseText, verseRange ->
+                                                send(
+                                                    SelectedVerse(
+                                                        bookName = book,
+                                                        chapter = chapter,
+                                                        verseNumber = verseNumber,
+                                                        verseText = verseText,
+                                                        verseRange = verseRange,
+                                                    ),
+                                                )
+                                            }
+                                        },
+                                        onInstanceLinkSendBibleHold = onInstanceLinkSendBibleHold,
+                                        selectedVerseItem = scheduleVerse?.value ?: selectedVerseItem,
+                                        selectedVerseItemVersion = selectedVerseItemVersion.value,
+                                        selectedVerseItemGoLive = selectedVerseItemGoLive,
+                                        dialogDismissSignal = dialogDismissSignal.value,
+                                        engineStatus = engineStatus,
+                                        isPresenting = isPresenting,
+                                        showBibleList = showBibleList,
                                     )
                                 }
-                            },
-                            onInstanceLinkSendBibleHold = onInstanceLinkSendBibleHold,
-                            selectedVerseItem = scheduleVerse?.value ?: selectedVerseItem,
-                            selectedVerseItemVersion = selectedVerseItemVersion.value,
-                            selectedVerseItemGoLive = selectedVerseItemGoLive,
-                            dialogDismissSignal = dialogDismissSignal.value,
-                            engineStatus = engineStatus,
-                            isPresenting = isPresenting,
-                            showBibleList = showBibleList,
-                        )
-                        }
+                            }
                         }
                     }
                 }
@@ -412,8 +428,11 @@ fun ComposeUiTest.hasActionButton(label: String): Boolean =
 
 @Composable
 private fun ThemedForTest(themeMode: ThemeMode?, content: @Composable () -> Unit) {
-    if (themeMode == null) MaterialTheme(content = content)
-    else ChurchPresenterTheme(themeMode = themeMode, content = content)
+    if (themeMode == null) {
+        MaterialTheme(content = content)
+    } else {
+        ChurchPresenterTheme(themeMode = themeMode, content = content)
+    }
 }
 
 /** What the app composes beside the tab: a settings change from outside it, and the follower of the stack. */

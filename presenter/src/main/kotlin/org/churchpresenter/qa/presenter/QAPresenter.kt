@@ -5,12 +5,12 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -18,15 +18,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import org.churchpresenter.sharedui.presenter.ReferenceScaledBox
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
@@ -38,11 +37,6 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.qa_qr_message_default
-import org.churchpresenter.strings.generated.resources.qr_code
-import org.churchpresenter.sharedui.composables.rememberTextBackdropPainter
-import org.churchpresenter.sharedui.composables.OutlinedText
 import org.churchpresenter.core.models.qa.Question
 import org.churchpresenter.settings.QASettings
 import org.churchpresenter.settings.QA_QR_CODE_BOX
@@ -51,16 +45,24 @@ import org.churchpresenter.settings.QA_QUESTION_BOX
 import org.churchpresenter.settings.TextBox
 import org.churchpresenter.settings.boxAt
 import org.churchpresenter.settings.textBoxKey
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.OutlinedText
+import org.churchpresenter.sharedui.composables.rememberTextBackdropPainter
+import org.churchpresenter.sharedui.presenter.BoxFitText
+import org.churchpresenter.sharedui.presenter.BoxedItem
+import org.churchpresenter.sharedui.presenter.ReferenceScaledBox
+import org.churchpresenter.sharedui.presenter.fitInBox
+import org.churchpresenter.sharedui.presenter.rectIn
 import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
 import org.churchpresenter.sharedui.utils.calculateAutoFitFontSize
 import org.churchpresenter.sharedui.utils.generateQRCodeBitmap
-import org.churchpresenter.sharedui.presenter.BoxFitText
-import org.churchpresenter.sharedui.presenter.BoxedItem
-import org.churchpresenter.sharedui.presenter.fitInBox
-import org.churchpresenter.sharedui.presenter.rectIn
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.qa_qr_message_default
+import org.churchpresenter.strings.generated.resources.qr_code
+import org.churchpresenter.theme.AppRadius
+import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 /** The card the question is drawn in, and so the space auto-fit measures against. */
 private val CARD_PADDING = 64.dp
@@ -96,11 +98,17 @@ private fun QAPresenterContent(
     val isKey = outputRole == Constants.OUTPUT_ROLE_KEY
     val textColor = if (isKey) Color.White else parseHexColor(qaSettings.textColor)
     val bgOpacity = (qaSettings.backgroundOpacity / 100f).coerceIn(0f, 1f)
-    val cardBg = if (isKey) Color.White
-                 else parseHexColor(
-                     if (qaSettings.backgroundColor == Constants.COLOR_VALUE_TRANSPARENT) "#1E1E2E"
-                     else qaSettings.backgroundColor
-                 ).copy(alpha = bgOpacity)
+    val cardBg = if (isKey) {
+        Color.White
+    } else {
+        parseHexColor(
+            if (qaSettings.backgroundColor == Constants.COLOR_VALUE_TRANSPARENT) {
+                "#1E1E2E"
+            } else {
+                qaSettings.backgroundColor
+            },
+        ).copy(alpha = bgOpacity)
+    }
     val fontFamily = systemFontFamilyOrDefault(qaSettings.fontType)
 
     val shadowColorBase = parseHexColor(qaSettings.shadowColor)
@@ -109,7 +117,7 @@ private fun QAPresenterContent(
     val qaShadow = Shadow(
         color = shadowColorBase.copy(alpha = shadowAlpha),
         offset = Offset(6f * shadowSizeMul, 6f * shadowSizeMul),
-        blurRadius = 12f * shadowSizeMul
+        blurRadius = 12f * shadowSizeMul,
     )
 
     val textStyle = TextStyle(
@@ -123,7 +131,7 @@ private fun QAPresenterContent(
             Constants.RIGHT -> TextAlign.Right
             else -> TextAlign.Center
         },
-        color = textColor
+        color = textColor,
     )
 
     val boxAlignment = positionToAlignment(qaSettings.position)
@@ -132,7 +140,7 @@ private fun QAPresenterContent(
         modifier = Modifier
             .fillMaxSize()
             .graphicsLayer { alpha = transitionAlpha },
-        contentAlignment = boxAlignment
+        contentAlignment = boxAlignment,
     ) {
         val questionBox = qaSettings.textBoxes.boxAt(textBoxKey(QA_QUESTION_BOX, lowerThird = false))
         if (question != null && questionBox.enabled) {
@@ -155,10 +163,10 @@ private fun QAPresenterContent(
             Box(
                 modifier = Modifier
                     .padding(CARD_PADDING)
-                    .clip(RoundedCornerShape(24.dp))
+                    .clip(AppTheme.shapes.xl)
                     .background(cardBg)
                     .padding(CARD_INNER_PADDING),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 val painter = rememberTextBackdropPainter(qaSettings.backdrop)
                 OutlinedText(
@@ -190,11 +198,17 @@ fun QAQRCodePresenter(
     val isKey = outputRole == Constants.OUTPUT_ROLE_KEY
     val textColor = if (isKey) Color.White else parseHexColor(qaSettings.textColor)
     val qrBgOpacity = (qaSettings.backgroundOpacity / 100f).coerceIn(0f, 1f)
-    val bgColor = if (isKey) Color.Transparent
-                  else parseHexColor(
-                      if (qaSettings.backgroundColor == Constants.COLOR_VALUE_TRANSPARENT) "#1E1E2E"
-                      else qaSettings.backgroundColor
-                  ).copy(alpha = qrBgOpacity)
+    val bgColor = if (isKey) {
+        Color.Transparent
+    } else {
+        parseHexColor(
+            if (qaSettings.backgroundColor == Constants.COLOR_VALUE_TRANSPARENT) {
+                "#1E1E2E"
+            } else {
+                qaSettings.backgroundColor
+            },
+        ).copy(alpha = qrBgOpacity)
+    }
 
     val qrFgArgb = remember(qaSettings.qrForegroundColor) { parseHexColor(qaSettings.qrForegroundColor).toArgb() }
     val qrBgArgb = remember(qaSettings.qrBackgroundColor, qaSettings.qrBackgroundOpacity) {
@@ -209,7 +223,7 @@ fun QAQRCodePresenter(
         modifier = modifier
             .fillMaxSize()
             .graphicsLayer { alpha = transitionAlpha },
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         val area = Rect(0f, 0f, maxWidth.value, maxHeight.value)
         if (codeBox.enabled && qrBitmap != null) {
@@ -230,9 +244,9 @@ fun QAQRCodePresenter(
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier
-                .clip(RoundedCornerShape((QR_CARD_CORNER * unit).dp))
+                .clip(RoundedCornerShape(AppRadius.XL * unit))
                 .background(bgColor)
-                .padding((QR_CARD_PADDING * unit).dp)
+                .padding((QR_CARD_PADDING * unit).dp),
         ) {
             if (qrBitmap != null && !codeBox.enabled) {
                 if (isKey) {
@@ -270,7 +284,6 @@ private const val QR_CARD_HEIGHT_FRACTION = QR_CARD_REFERENCE_SIDE / 1080f
 private const val QR_CARD_WIDTH_FRACTION = 0.7f
 private const val QR_CARD_PADDING = 48f
 private const val QR_CARD_GAP = 24f
-private const val QR_CARD_CORNER = 24f
 
 /** The QR code's message size, in the points the card draws it at. */
 private const val QR_MESSAGE_SIZE = 32
@@ -330,7 +343,7 @@ private fun BoxedQuestion(
     BoxedItem(rect, box, qaSettings.horizontalAlignment, textBoxKey(QA_QUESTION_BOX, false)) {
         Box(
             modifier = Modifier
-                .clip(RoundedCornerShape(24.dp))
+                .clip(AppTheme.shapes.xl)
                 .background(cardBg)
                 .padding(CARD_INNER_PADDING),
             contentAlignment = Alignment.Center,

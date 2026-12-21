@@ -2,6 +2,7 @@ package org.churchpresenter.media.composables
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.toComposeImageBitmap
 import kotlinx.coroutines.Dispatchers
@@ -13,7 +14,6 @@ import uk.co.caprica.vlcj.player.embedded.videosurface.callback.BufferFormat
 import uk.co.caprica.vlcj.player.embedded.videosurface.callback.BufferFormatCallback
 import uk.co.caprica.vlcj.player.embedded.videosurface.callback.RenderCallback
 import uk.co.caprica.vlcj.player.embedded.videosurface.callback.format.RV32BufferFormat
-import androidx.compose.runtime.MutableState
 import java.awt.image.BufferedImage
 import java.awt.image.DataBufferInt
 import java.nio.ByteBuffer
@@ -155,6 +155,6 @@ internal fun frameRenderCallback(
         buf.asIntBuffer().get(pixelData, 0, pixelData.size.coerceAtMost(buf.remaining() / RV32_BYTES_PER_PIXEL))
         displayHolder.value = pp.completeWrite()
         firstFrameCaptured.value = true
-        frameVersion.value++  // signal new frame available, conversion happens off-thread
+        frameVersion.value++ // signal new frame available, conversion happens off-thread
     } catch (_: Throwable) { }
 }

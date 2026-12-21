@@ -31,8 +31,11 @@ class LinkedProfilesTest {
         ),
     )
 
-    private fun follower(overrides: Set<String> = emptySet(), fontSize: Int = 70,
-            showQa: Boolean = true) = OutputProfile(
+    private fun follower(
+        overrides: Set<String> = emptySet(),
+        fontSize: Int = 70,
+        showQa: Boolean = true,
+    ) = OutputProfile(
         id = "youth",
         name = "Youth night",
         parentId = "main",
@@ -113,8 +116,12 @@ class LinkedProfilesTest {
     @Test
     fun `a link to a missing or linked master is cleared and the values are kept`() {
         val orphan = follower(setOf("look.slide.qa"), showQa = false).copy(parentId = "gone")
-        val chained = OutputProfile(id = "c", parentId = "youth",
-                overrides = setOf("look.media.pictures"), look = OutputLook(media = MediaLook(pictures = false)))
+        val chained = OutputProfile(
+            id = "c",
+            parentId = "youth",
+            overrides = setOf("look.media.pictures"),
+            look = OutputLook(media = MediaLook(pictures = false)),
+        )
         val resolved = proj(master(), follower(), orphan.copy(id = "o"), chained).withLinksResolved()
         assertNull(resolved.p("o").parentId)
         assertTrue(resolved.p("o").overrides.isEmpty())
@@ -173,8 +180,17 @@ class LinkedProfilesTest {
 
     @Test
     fun `revert gives the values under a prefix back to the master`() {
-        val start = proj(master(fontSize = 90), follower(setOf("look.slide.qa",
-                "bibleSettings.translations[kjv.spb].textFontSize"), 50, false))
+        val start = proj(
+            master(fontSize = 90),
+            follower(
+                setOf(
+                    "look.slide.qa",
+                    "bibleSettings.translations[kjv.spb].textFontSize",
+                ),
+                50,
+                false,
+            ),
+        )
             .withLinksResolved()
         assertEquals(50, start.p("youth").bibleSettings.translations[0].textFontSize)
         val reverted = start.revertToMaster("youth", listOf("bibleSettings"))
@@ -187,8 +203,12 @@ class LinkedProfilesTest {
     fun `unlink keeps every value and places the profile after its old master's block`() {
         val other = OutputProfile(id = "other")
         val second = follower().copy(id = "easter", name = "Easter")
-        val start = proj(master(fontSize = 90), follower(setOf("look.slide.qa"), showQa = false), second,
-                other).withLinksResolved()
+        val start = proj(
+            master(fontSize = 90),
+            follower(setOf("look.slide.qa"), showQa = false),
+            second,
+            other,
+        ).withLinksResolved()
         val unlinked = start.unlinkProfile("youth")
         val youth = unlinked.p("youth")
         assertNull(youth.parentId)

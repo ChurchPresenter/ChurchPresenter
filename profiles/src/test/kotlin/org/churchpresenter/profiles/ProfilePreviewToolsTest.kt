@@ -1,7 +1,5 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.presenter.SongStyleElement
-import org.churchpresenter.presenter.SongStyleTarget
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
@@ -11,6 +9,8 @@ import androidx.compose.ui.test.hasTextExactly
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import org.churchpresenter.presenter.SongStyleElement
+import org.churchpresenter.presenter.SongStyleTarget
 import org.churchpresenter.presenter.referenceShiftFor
 import org.churchpresenter.presenter.withReferenceShift
 import org.churchpresenter.settings.AppSettings
@@ -104,11 +104,11 @@ class ProfilePreviewToolsTest {
     @Test
     fun `the large preview carries Reset positions on its sample row`() =
         profilesTab(profileDocument(bible = three)) { _ ->
-        openCustomizePane(CustomizePane.BIBLE)
-        assertEquals(1, countTag(RESET_POSITIONS_TAG))
-        tap(PREVIEW_LARGER_TAG)
-        assertEquals(2, countTag(RESET_POSITIONS_TAG))
-    }
+            openCustomizePane(CustomizePane.BIBLE)
+            assertEquals(1, countTag(RESET_POSITIONS_TAG))
+            tap(PREVIEW_LARGER_TAG)
+            assertEquals(2, countTag(RESET_POSITIONS_TAG))
+        }
 
     @Test
     fun `Checker is offered on the pages with no text sample too`() =

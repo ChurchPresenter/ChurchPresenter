@@ -132,6 +132,6 @@ private fun companionSurfaceSlot(viewModel: CompanionSatelliteViewModel): Compan
             placement = placement,
             viewModel = viewModel,
             modifier = Modifier.fillMaxWidth(),
-            sizeToContent = true
+            sizeToContent = true,
         )
     }

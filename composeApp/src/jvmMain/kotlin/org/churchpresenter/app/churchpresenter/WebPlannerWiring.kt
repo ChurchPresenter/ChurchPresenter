@@ -55,8 +55,10 @@ internal fun MainWindowScope.WebPlannerWiring() {
                 val clientId = pending.clientId
                 val access = remoteAccessDecision(
                     clientId,
-                    remoteClientManager.allowedClients, remoteClientManager.blockedClients,
-                    sessionAllowedClients, sessionBlockedClients,
+                    remoteClientManager.allowedClients,
+                    remoteClientManager.blockedClients,
+                    sessionAllowedClients,
+                    sessionBlockedClients,
                 )
                 val label = remoteClientManager.getLabel(clientId).ifBlank { pending.deviceName }
                 val allow = {
@@ -65,23 +67,27 @@ internal fun MainWindowScope.WebPlannerWiring() {
                     }
                     pending.decision.complete(true)
                 }
-                when (val outcome = remoteApproval(
-                    access,
-                    type = RemoteEventType.PLANNER_CONNECT,
-                    title = "",
-                    clientId = clientId,
-                    clientLabel = label,
-                )) {
+                when (
+                    val outcome = remoteApproval(
+                        access,
+                        type = RemoteEventType.PLANNER_CONNECT,
+                        title = "",
+                        clientId = clientId,
+                        clientLabel = label,
+                    )
+                ) {
                     RemoteApproval.Reject -> pending.decision.complete(false)
                     is RemoteApproval.Approve -> {
                         allow()
                         notifyRemoteActivity(outcome.notification)
                     }
-                    is RemoteApproval.Ask -> remoteEventQueue.add(Triple(
-                        outcome.event,
-                        { allow() },
-                        { pending.decision.complete(false) },
-                    ))
+                    is RemoteApproval.Ask -> remoteEventQueue.add(
+                        Triple(
+                            outcome.event,
+                            { allow() },
+                            { pending.decision.complete(false) },
+                        ),
+                    )
                 }
             }
         }

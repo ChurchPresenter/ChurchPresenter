@@ -1,16 +1,16 @@
 package org.churchpresenter.bibleformats.catalog
 
-import org.churchpresenter.bibleformats.XmlToSpbConverter
 import io.ktor.client.HttpClient
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.churchpresenter.bibleformats.ParsedBible
+import org.churchpresenter.bibleformats.XmlToSpbConverter
 import org.churchpresenter.diagnostics.CrashReporter
+import org.xml.sax.SAXException
 import java.io.File
 import java.io.IOException
-import org.xml.sax.SAXException
 import java.nio.channels.UnresolvedAddressException
-import org.churchpresenter.bibleformats.ParsedBible
 
 /**
  * The Zefania XML archive: a preservation mirror of the SourceForge Zefania project.
@@ -31,15 +31,24 @@ object ZefaniaSource : BibleSource {
         XmlToSpbConverter.parse(xmlFile)
     } catch (e: IOException) {
         BibleInstallSupport.reported(
-            "Zefania module could not be parsed (${module.fileStem})", e, installTags(module), null,
+            "Zefania module could not be parsed (${module.fileStem})",
+            e,
+            installTags(module),
+            null,
         )
     } catch (e: SAXException) {
         BibleInstallSupport.reported(
-            "Zefania module could not be parsed (${module.fileStem})", e, installTags(module), null,
+            "Zefania module could not be parsed (${module.fileStem})",
+            e,
+            installTags(module),
+            null,
         )
     } catch (e: IllegalArgumentException) {
         BibleInstallSupport.reported(
-            "Zefania module could not be parsed (${module.fileStem})", e, installTags(module), null,
+            "Zefania module could not be parsed (${module.fileStem})",
+            e,
+            installTags(module),
+            null,
         )
     }
 
@@ -56,7 +65,7 @@ object ZefaniaSource : BibleSource {
                 val languageNames = BibleLanguageNames.table()
                 BibleCatalogOutcome.Success(
                     outcome.index.modules.map { it.toBibleModule(languageNames) },
-                    outcome.stale
+                    outcome.stale,
                 )
             }
             is ZefaniaRepositoryIndex.IndexOutcome.RateLimited ->
@@ -66,7 +75,7 @@ object ZefaniaSource : BibleSource {
         }
 
     internal fun ZefaniaRepositoryIndex.Module.toBibleModule(
-        languageNames: Map<String, LanguageNaming> = emptyMap()
+        languageNames: Map<String, LanguageNaming> = emptyMap(),
     ) = BibleModule(
         sourceId = BibleSourceId.ZEFANIA,
         downloadKey = path,
@@ -78,7 +87,7 @@ object ZefaniaSource : BibleSource {
         identifier = identifier,
         displayName = displayName,
         releaseDate = releaseDate,
-        fileStem = fileStem
+        fileStem = fileStem,
     )
 
     override suspend fun install(
@@ -148,7 +157,7 @@ object ZefaniaSource : BibleSource {
             if (result.status !in 200..299) {
                 CrashReporter.reportWarning(
                     "Zefania download returned HTTP ${result.status} (${module.fileStem})",
-                    tags = mapOf("subsystem" to "bible_install", "module" to module.fileStem)
+                    tags = mapOf("subsystem" to "bible_install", "module" to module.fileStem),
                 )
                 return@withContext BibleInstallOutcome.HttpError(result.status)
             }
@@ -181,8 +190,8 @@ object ZefaniaSource : BibleSource {
                     InstallProgress(
                         InstallPhase.CONVERTING,
                         BibleInstallSupport.EXTRACT_END +
-                            (BibleInstallSupport.CONVERT_END - BibleInstallSupport.EXTRACT_END) * fraction
-                    )
+                            (BibleInstallSupport.CONVERT_END - BibleInstallSupport.EXTRACT_END) * fraction,
+                    ),
                 )
             }
             if (!BibleInstallSupport.looksLikeModule(spbPart)) return@withContext BibleInstallOutcome.ConversionFailed
@@ -211,7 +220,7 @@ object ZefaniaSource : BibleSource {
                 destination,
                 parsed.name,
                 parsed.books.size,
-                parsed.rights
+                parsed.rights,
             )
         } finally {
             scratch.deleteRecursively()

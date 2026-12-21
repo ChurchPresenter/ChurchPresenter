@@ -77,7 +77,8 @@ class DamagedRowsUiTest {
 
     @Test
     fun `the arrows jump to the next and previous issue without the dialog`() = withEditor(
-        rst = EditorFixture.rstDamaged(), openMatthew17 = false,
+        rst = EditorFixture.rstDamaged(),
+        openMatthew17 = false,
     ) { _, _ ->
         press("Next issue")
         assertTrue(isShowing("Damaged row · id B040C017V11", substring = true))

@@ -31,7 +31,11 @@ class StateCornersTest {
     private fun song(id: String) = ScheduleItem.SongItem(id, 1, "Song $id", "Hymns", "Hymns::1")
 
     private fun planned(id: String, start: String, vararg items: ScheduleItem) = PlannedService(
-        id = id, date = today.toString(), name = "Service $id", startTime = start, items = items.toList(),
+        id = id,
+        date = today.toString(),
+        name = "Service $id",
+        startTime = start,
+        items = items.toList(),
     )
 
     private suspend fun stateWith(vararg services: PlannedService): CalendarState {

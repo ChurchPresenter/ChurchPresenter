@@ -1,45 +1,44 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.theme.AppRadius
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.getValue
-import androidx.compose.foundation.layout.FlowRowScope
-import org.churchpresenter.strings.generated.resources.preview_mode
-import org.churchpresenter.strings.generated.resources.dev_mode_only
-import androidx.compose.material.icons.outlined.Preview
-import org.churchpresenter.controlin.ControlHub
-import org.churchpresenter.strings.generated.resources.tooltip_macros
-import androidx.compose.material.icons.outlined.PlayCircle
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.FlowRowScope
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.PlayCircle
+import androidx.compose.material.icons.outlined.Preview
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.em
-import org.churchpresenter.dialogs.LiveTool
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import org.churchpresenter.hosanna.composables.text.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.controlin.ControlHub
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.dialogs.LiveTool
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.settings.Macro
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.dev_mode_only
+import org.churchpresenter.strings.generated.resources.preview_mode
+import org.churchpresenter.strings.generated.resources.tooltip_macros
+import org.churchpresenter.theme.AppRadius
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * The features that are built but not ready for production, together in one outlined box headed
@@ -71,7 +70,6 @@ internal fun DevModeBox(content: @Composable FlowRowScope.() -> Unit) {
                 stringResource(Res.string.dev_mode_only).uppercase(),
                 fontSize = AppTheme.typography.overline.fontSize,
                 fontWeight = FontWeight.ExtraBold,
-                letterSpacing = 0.11.em,
                 color = AppTheme.colors.onSurfaceVariant,
             )
             CompositionLocalProvider(LocalLiveToolLabels provides wide) {

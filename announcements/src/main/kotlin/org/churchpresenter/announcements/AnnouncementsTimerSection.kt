@@ -1,10 +1,5 @@
 package org.churchpresenter.announcements
 
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.sharedui.composables.tabMovesFocus
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.sharedui.guide.guideTarget
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,7 +9,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Tv
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -23,47 +19,51 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.tooltip_add_to_schedule
-import org.churchpresenter.strings.generated.resources.tooltip_go_live
-import org.churchpresenter.strings.generated.resources.tooltip_send_to_stage_monitor
-import org.churchpresenter.strings.generated.resources.tooltip_hide_from_stage_monitor
-import androidx.compose.material.icons.Icons
-import org.churchpresenter.icons.generated.resources.ic_refresh
+import androidx.compose.ui.text.style.TextAlign
+import org.churchpresenter.core.models.schedule.formatTimer
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_pause
 import org.churchpresenter.icons.generated.resources.ic_play
+import org.churchpresenter.icons.generated.resources.ic_playlist_add
+import org.churchpresenter.icons.generated.resources.ic_refresh
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.DropdownSettingsField
+import org.churchpresenter.sharedui.composables.tabMovesFocus
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.canvas_source_clock
 import org.churchpresenter.strings.generated.resources.timer_am
 import org.churchpresenter.strings.generated.resources.timer_clock_format
-import org.churchpresenter.strings.generated.resources.timer_clock_format_12h_sec
 import org.churchpresenter.strings.generated.resources.timer_clock_format_12h
-import org.churchpresenter.strings.generated.resources.timer_clock_format_24h_sec
+import org.churchpresenter.strings.generated.resources.timer_clock_format_12h_sec
 import org.churchpresenter.strings.generated.resources.timer_clock_format_24h
-import org.churchpresenter.strings.generated.resources.timer_pm
+import org.churchpresenter.strings.generated.resources.timer_clock_format_24h_sec
 import org.churchpresenter.strings.generated.resources.timer_expired_text_hint
 import org.churchpresenter.strings.generated.resources.timer_expired_text_label
-import org.churchpresenter.strings.generated.resources.timer_title
-import org.churchpresenter.strings.generated.resources.timer_mode_duration
 import org.churchpresenter.strings.generated.resources.timer_mode_clock
+import org.churchpresenter.strings.generated.resources.timer_mode_duration
+import org.churchpresenter.strings.generated.resources.timer_pm
 import org.churchpresenter.strings.generated.resources.timer_target_time
-import org.churchpresenter.sharedui.composables.DropdownSettingsField
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.settings.utils.Constants
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.core.models.schedule.formatTimer
+import org.churchpresenter.strings.generated.resources.timer_title
+import org.churchpresenter.strings.generated.resources.tooltip_add_to_schedule
+import org.churchpresenter.strings.generated.resources.tooltip_go_live
+import org.churchpresenter.strings.generated.resources.tooltip_hide_from_stage_monitor
+import org.churchpresenter.strings.generated.resources.tooltip_send_to_stage_monitor
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
-import androidx.compose.material.icons.filled.Tv
-import org.churchpresenter.icons.generated.resources.ic_playlist_add
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.button.IconButton
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /* The Announcements tab's timer: its mode, its display, its steppers, its controls. */
 
@@ -72,7 +72,7 @@ internal fun AnnouncementsTabScope.AnnouncementsTimerSection(viewModel: Announce
     // ── TIMER section ──────────────────────────────────────
     Column(
         modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(spacing12)
+        verticalArrangement = Arrangement.spacedBy(spacing12),
     ) {
         val timerLabel = stringResource(Res.string.timer_title)
         val timerModeDurationLabel = stringResource(Res.string.timer_mode_duration)
@@ -114,10 +114,13 @@ internal fun AnnouncementsTabScope.AnnouncementsTimerSection(viewModel: Announce
                 else -> formatTimer(viewModel.timerDisplayValue)
             },
             style = AppTheme.typography.readout,
-            color = if (viewModel.isTimerExpired) AppTheme.colors.error
-                    else AppTheme.colors.onSurfaceVariant,
+            color = if (viewModel.isTimerExpired) {
+                AppTheme.colors.error
+            } else {
+                AppTheme.colors.onSurfaceVariant
+            },
             modifier = Modifier.fillMaxWidth(),
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
         )
 
         // The target only means something in Specific Time; the other modes give it no space.
@@ -126,12 +129,15 @@ internal fun AnnouncementsTabScope.AnnouncementsTimerSection(viewModel: Announce
             val amPmSuffix = if (use24Hour) "" else " $amPm"
             Text(
                 text = "$timerTargetTimeLabel %02d:%02d:%02d%s".format(
-                    displayHour(viewModel.targetHour), viewModel.targetMinute, viewModel.targetSecond, amPmSuffix
+                    displayHour(viewModel.targetHour),
+                    viewModel.targetMinute,
+                    viewModel.targetSecond,
+                    amPmSuffix,
                 ),
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.primary,
                 modifier = Modifier.fillMaxWidth(),
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
             )
         }
 
@@ -144,7 +150,7 @@ internal fun AnnouncementsTabScope.AnnouncementsTimerSection(viewModel: Announce
                 modifier = Modifier
                     .padding(top = ANNOUNCEMENT_STEP_KEY_HEIGHT + ANNOUNCEMENT_STEP_GAP)
                     .height(ANNOUNCEMENT_WELL_HEIGHT),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Text(":", style = sepStyle, color = sepColor)
             }
@@ -179,32 +185,62 @@ private fun AnnouncementsTabScope.DurationSteppers(viewModel: AnnouncementsViewM
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement =
-            Arrangement.spacedBy(spacing02, Alignment.CenterHorizontally),
-        verticalAlignment = Alignment.Top
+        Arrangement.spacedBy(spacing02, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.Top,
     ) {
-        TimerColumn(hrText, hrLabel,
-            onIncrement = { viewModel.stepTimerHours(1); viewModel.saveToSettings(onSettingsChange) },
-            onDecrement = { viewModel.stepTimerHours(-1); viewModel.saveToSettings(onSettingsChange) },
+        TimerColumn(
+            hrText,
+            hrLabel,
+            onIncrement = {
+                viewModel.stepTimerHours(1)
+                viewModel.saveToSettings(onSettingsChange)
+            },
+            onDecrement = {
+                viewModel.stepTimerHours(-1)
+                viewModel.saveToSettings(onSettingsChange)
+            },
             onValueChange = { v ->
                 val d = v.filter { it.isDigit() }.take(2)
                 hrText = d
-                d.toIntOrNull()?.let { viewModel.timerHours = it; viewModel.saveToSettings(onSettingsChange) }
-            }
+                d.toIntOrNull()?.let {
+                    viewModel.timerHours = it
+                    viewModel.saveToSettings(onSettingsChange)
+                }
+            },
         )
         sepBox()
-        TimerColumn(minText, minLabel,
-            onIncrement = { viewModel.stepTimerMinutes(1); viewModel.saveToSettings(onSettingsChange) },
-            onDecrement = { viewModel.stepTimerMinutes(-1); viewModel.saveToSettings(onSettingsChange) },
+        TimerColumn(
+            minText,
+            minLabel,
+            onIncrement = {
+                viewModel.stepTimerMinutes(1)
+                viewModel.saveToSettings(onSettingsChange)
+            },
+            onDecrement = {
+                viewModel.stepTimerMinutes(-1)
+                viewModel.saveToSettings(onSettingsChange)
+            },
             onValueChange = { v ->
                 val d = v.filter { it.isDigit() }.take(2)
                 minText = d
-                d.toIntOrNull()?.let { viewModel.timerMinutes = it; viewModel.saveToSettings(onSettingsChange) }
-            }
+                d.toIntOrNull()?.let {
+                    viewModel.timerMinutes = it
+                    viewModel.saveToSettings(onSettingsChange)
+                }
+            },
         )
         sepBox()
-        TimerColumn(secText, secLabel,
-            onIncrement = { viewModel.stepTimerSeconds(1); viewModel.saveToSettings(onSettingsChange) },
-            onDecrement = { viewModel.stepTimerSeconds(-1); viewModel.saveToSettings(onSettingsChange) },
+        TimerColumn(
+            secText,
+            secLabel,
+            onIncrement = {
+                viewModel.stepTimerSeconds(1)
+                viewModel.saveToSettings(onSettingsChange)
+            },
+            onDecrement = {
+                viewModel.stepTimerSeconds(-1)
+                viewModel.saveToSettings(onSettingsChange)
+            },
             onValueChange = { v ->
                 val d = v.filter { it.isDigit() }.take(2)
                 secText = d
@@ -212,7 +248,7 @@ private fun AnnouncementsTabScope.DurationSteppers(viewModel: AnnouncementsViewM
                     viewModel.timerSeconds = it.coerceIn(0, ANNOUNCEMENT_MAX_SECOND)
                     viewModel.saveToSettings(onSettingsChange)
                 }
-            }
+            },
         )
     }
 }
@@ -242,12 +278,20 @@ private fun AnnouncementsTabScope.ClockSteppers(
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement =
-            Arrangement.spacedBy(spacing02, Alignment.CenterHorizontally),
-        verticalAlignment = Alignment.Top
+        Arrangement.spacedBy(spacing02, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.Top,
     ) {
-        TimerColumn(tHrText, hrLabel,
-            onIncrement = { viewModel.stepTargetHour(1); viewModel.saveToSettings(onSettingsChange) },
-            onDecrement = { viewModel.stepTargetHour(-1); viewModel.saveToSettings(onSettingsChange) },
+        TimerColumn(
+            tHrText,
+            hrLabel,
+            onIncrement = {
+                viewModel.stepTargetHour(1)
+                viewModel.saveToSettings(onSettingsChange)
+            },
+            onDecrement = {
+                viewModel.stepTargetHour(-1)
+                viewModel.saveToSettings(onSettingsChange)
+            },
             onValueChange = { v ->
                 val d = v.filter { it.isDigit() }.take(2)
                 tHrText = d
@@ -255,22 +299,41 @@ private fun AnnouncementsTabScope.ClockSteppers(
                     viewModel.targetHour = enteredHour24(entered, use24Hour, targetIsPm)
                     viewModel.saveToSettings(onSettingsChange)
                 }
-            }
+            },
         )
         sepBox()
-        TimerColumn(tMinText, minLabel,
-            onIncrement = { viewModel.stepTargetMinute(1); viewModel.saveToSettings(onSettingsChange) },
-            onDecrement = { viewModel.stepTargetMinute(-1); viewModel.saveToSettings(onSettingsChange) },
+        TimerColumn(
+            tMinText,
+            minLabel,
+            onIncrement = {
+                viewModel.stepTargetMinute(1)
+                viewModel.saveToSettings(onSettingsChange)
+            },
+            onDecrement = {
+                viewModel.stepTargetMinute(-1)
+                viewModel.saveToSettings(onSettingsChange)
+            },
             onValueChange = { v ->
                 val d = v.filter { it.isDigit() }.take(2)
                 tMinText = d
-                d.toIntOrNull()?.let { viewModel.targetMinute = it; viewModel.saveToSettings(onSettingsChange) }
-            }
+                d.toIntOrNull()?.let {
+                    viewModel.targetMinute = it
+                    viewModel.saveToSettings(onSettingsChange)
+                }
+            },
         )
         sepBox()
-        TimerColumn(tSecText, secLabel,
-            onIncrement = { viewModel.stepTargetSecond(1); viewModel.saveToSettings(onSettingsChange) },
-            onDecrement = { viewModel.stepTargetSecond(-1); viewModel.saveToSettings(onSettingsChange) },
+        TimerColumn(
+            tSecText,
+            secLabel,
+            onIncrement = {
+                viewModel.stepTargetSecond(1)
+                viewModel.saveToSettings(onSettingsChange)
+            },
+            onDecrement = {
+                viewModel.stepTargetSecond(-1)
+                viewModel.saveToSettings(onSettingsChange)
+            },
             onValueChange = { v ->
                 val d = v.filter { it.isDigit() }.take(2)
                 tSecText = d
@@ -278,7 +341,7 @@ private fun AnnouncementsTabScope.ClockSteppers(
                     viewModel.targetSecond = it.coerceIn(0, ANNOUNCEMENT_MAX_SECOND)
                     viewModel.saveToSettings(onSettingsChange)
                 }
-            }
+            },
         )
         if (!use24Hour) {
             sepBox()
@@ -288,7 +351,7 @@ private fun AnnouncementsTabScope.ClockSteppers(
                     viewModel.targetHour =
                         (viewModel.targetHour + ANNOUNCEMENT_HOURS_PER_HALF_DAY) % ANNOUNCEMENT_HOURS_PER_DAY
                     viewModel.saveToSettings(onSettingsChange)
-                }
+                },
             )
         }
     }
@@ -300,7 +363,7 @@ private fun AnnouncementsTabScope.ClockFormatField(viewModel: AnnouncementsViewM
         "h:mm:ss a" to stringResource(Res.string.timer_clock_format_12h_sec),
         "h:mm a" to stringResource(Res.string.timer_clock_format_12h),
         "HH:mm:ss" to stringResource(Res.string.timer_clock_format_24h_sec),
-        "HH:mm" to stringResource(Res.string.timer_clock_format_24h)
+        "HH:mm" to stringResource(Res.string.timer_clock_format_24h),
     )
     val patternForLabel = clockFormatLabels.entries.associate { (pattern, label) -> label to pattern }
     DropdownSettingsField(
@@ -314,7 +377,7 @@ private fun AnnouncementsTabScope.ClockFormatField(viewModel: AnnouncementsViewM
             }
         },
         label = stringResource(Res.string.timer_clock_format),
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth(),
     )
 }
 
@@ -327,7 +390,7 @@ private fun AnnouncementsTabScope.TimerControls(viewModel: AnnouncementsViewMode
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(spacing06, Alignment.End),
         verticalArrangement = Arrangement.spacedBy(spacing08),
-        itemVerticalAlignment = Alignment.CenterVertically
+        itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         val total = viewModel.timerHours * 3600 + viewModel.timerMinutes * 60 + viewModel.timerSeconds
         // All four modes now have a real play/pause concept — pressing it on one
@@ -372,12 +435,16 @@ private fun AnnouncementsTabScope.TimerControls(viewModel: AnnouncementsViewMode
 private fun AnnouncementsTabScope.TimerStageMonitorButton(viewModel: AnnouncementsViewModel) {
     if (output != null &&
         canSendToStageMonitor &&
-        viewModel.timerMode != Constants.TIMER_MODE_CLOCK_DISPLAY) {
+        viewModel.timerMode != Constants.TIMER_MODE_CLOCK_DISPLAY
+    ) {
         StageMonitorToggle(
             sent = isSentToStageMonitor,
             label = stringResource(
-                if (isSentToStageMonitor) Res.string.tooltip_hide_from_stage_monitor
-                else Res.string.tooltip_send_to_stage_monitor,
+                if (isSentToStageMonitor) {
+                    Res.string.tooltip_hide_from_stage_monitor
+                } else {
+                    Res.string.tooltip_send_to_stage_monitor
+                },
             ),
             modifier = Modifier.guideTarget(GuideTargets.TIMER_TO_STAGE),
             onToggle = {
@@ -417,53 +484,53 @@ private fun AnnouncementsTabScope.TimerScheduleButtons(viewModel: AnnouncementsV
     }
     if (onAddToSchedule != null) {
         Tooltip(text = stringResource(Res.string.tooltip_add_to_schedule)) {
-        IconButton(
-            icon = painterResource(IconRes.drawable.ic_playlist_add),
-            contentDescription = stringResource(Res.string.tooltip_add_to_schedule),
-            onClick = { onAddToSchedule.invoke(viewModel.buildSettings()) },
-            hierarchy = ButtonHierarchy.Primary,
-            intent = ButtonIntent.Neutral,
-            enabled = viewModel.text.isNotBlank() ||
-                viewModel.timerMode != Constants.TIMER_MODE_DURATION ||
-                viewModel.timerHours > 0 ||
-                viewModel.timerMinutes > 0 ||
-                viewModel.timerSeconds > 0,
-        )
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_playlist_add),
+                contentDescription = stringResource(Res.string.tooltip_add_to_schedule),
+                onClick = { onAddToSchedule.invoke(viewModel.buildSettings()) },
+                hierarchy = ButtonHierarchy.Primary,
+                intent = ButtonIntent.Neutral,
+                enabled = viewModel.text.isNotBlank() ||
+                    viewModel.timerMode != Constants.TIMER_MODE_DURATION ||
+                    viewModel.timerHours > 0 ||
+                    viewModel.timerMinutes > 0 ||
+                    viewModel.timerSeconds > 0,
+            )
         }
     }
     if (output != null) {
         Tooltip(text = stringResource(Res.string.tooltip_go_live)) {
-        IconButton(
-            icon = Icons.Default.Tv,
-            contentDescription = stringResource(Res.string.tooltip_go_live),
-            hierarchy = ButtonHierarchy.Primary,
-            modifier = Modifier.guideTarget(GuideTargets.TIMER_GO_LIVE),
-            onClick = {
-                // Also (re)starts Specific Time / Clock Display's ticker if it
-                // wasn't already running via the play/pause button above. Go Live
-                // is one of only two places (with Send to Stage Monitor) allowed
-                // to mark the ticker live — the play/pause button stays preview-only.
-                when (viewModel.timerMode) {
-                    Constants.TIMER_MODE_CLOCK -> output.startAnnouncementSpecificTime(
-                        viewModel.targetHour,
-                        viewModel.targetMinute,
-                        viewModel.targetSecond,
-                    )
-                    Constants.TIMER_MODE_CLOCK_DISPLAY -> output.startAnnouncementClockDisplay(
-                        viewModel.liveClockFormat,
-                    )
-                    else -> {}
-                }
-                output.setAnnouncementTickerLive(true)
-                val liveText = if (viewModel.timerMode == Constants.TIMER_MODE_CLOCK_DISPLAY) {
-                    viewModel.liveClockText
-                } else {
-                    formatTimer(viewModel.timerDisplayValue)
-                }
-                output.setAnnouncementText(liveText)
-                output.setPresentingMode(Presenting.ANNOUNCEMENTS)
-            },
-        )
+            IconButton(
+                icon = Icons.Default.Tv,
+                contentDescription = stringResource(Res.string.tooltip_go_live),
+                hierarchy = ButtonHierarchy.Primary,
+                modifier = Modifier.guideTarget(GuideTargets.TIMER_GO_LIVE),
+                onClick = {
+                    // Also (re)starts Specific Time / Clock Display's ticker if it
+                    // wasn't already running via the play/pause button above. Go Live
+                    // is one of only two places (with Send to Stage Monitor) allowed
+                    // to mark the ticker live — the play/pause button stays preview-only.
+                    when (viewModel.timerMode) {
+                        Constants.TIMER_MODE_CLOCK -> output.startAnnouncementSpecificTime(
+                            viewModel.targetHour,
+                            viewModel.targetMinute,
+                            viewModel.targetSecond,
+                        )
+                        Constants.TIMER_MODE_CLOCK_DISPLAY -> output.startAnnouncementClockDisplay(
+                            viewModel.liveClockFormat,
+                        )
+                        else -> {}
+                    }
+                    output.setAnnouncementTickerLive(true)
+                    val liveText = if (viewModel.timerMode == Constants.TIMER_MODE_CLOCK_DISPLAY) {
+                        viewModel.liveClockText
+                    } else {
+                        formatTimer(viewModel.timerDisplayValue)
+                    }
+                    output.setAnnouncementText(liveText)
+                    output.setPresentingMode(Presenting.ANNOUNCEMENTS)
+                },
+            )
         }
     }
 }

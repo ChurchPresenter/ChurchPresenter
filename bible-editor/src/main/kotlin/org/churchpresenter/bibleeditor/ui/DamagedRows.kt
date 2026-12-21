@@ -21,22 +21,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.bibleeditor.BibleEditorState
 import org.churchpresenter.bibleeditor.ChapterRow
 import org.churchpresenter.bibleeditor.bringBackDamaged
 import org.churchpresenter.bibleeditor.removeDamaged
+import org.churchpresenter.bibleeditor.useDamagedAsVerse
 import org.churchpresenter.bibleeditor.verseTextAt
 import org.churchpresenter.hosanna.composables.text.Text
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing04
-import org.churchpresenter.theme.spacing06
-import org.churchpresenter.theme.spacing08
-import org.churchpresenter.theme.spacing10
-import org.churchpresenter.theme.spacing12
-import org.churchpresenter.theme.DefaultAppShapes
-import org.churchpresenter.bibleeditor.useDamagedAsVerse
 import org.churchpresenter.icons.generated.resources.ic_arrow_left
 import org.churchpresenter.icons.generated.resources.ic_arrow_right
 import org.churchpresenter.strings.generated.resources.Res
@@ -51,6 +42,13 @@ import org.churchpresenter.strings.generated.resources.bible_editor_damaged_remo
 import org.churchpresenter.strings.generated.resources.bible_editor_damaged_replace
 import org.churchpresenter.strings.generated.resources.bible_editor_damaged_title
 import org.churchpresenter.strings.generated.resources.bible_editor_damaged_use
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
@@ -68,18 +66,7 @@ internal fun DamagedRowCard(state: BibleEditorState, row: ChapterRow.Damaged) {
     val colors = editorColors()
     val type = AppTheme.typography
     if (row.dismissed) {
-        Row(Modifier.padding(vertical = spacing02), verticalAlignment = Alignment.CenterVertically) {
-            VerseNumber(row.verse, colors.faint, top = 0)
-            Text(
-                stringResource(Res.string.bible_editor_damaged_removed, row.row.verseId),
-                Modifier.weight(1f), fontSize = type.caption.fontSize, color = colors.faint,
-            )
-            EditorButton(
-                stringResource(Res.string.bible_editor_damaged_bring_back),
-                @DontMemoize { state.bringBackDamaged(row.row) },
-                tone = ButtonTone.QUIET, height = 28.dp, fontSize = type.caption.fontSize,
-            )
-        }
+        DismissedDamagedRow(state, row)
         return
     }
     var target by remember(row.row.lineNumber) { mutableIntStateOf(row.verse) }
@@ -93,28 +80,26 @@ internal fun DamagedRowCard(state: BibleEditorState, row: ChapterRow.Damaged) {
         ) {
             Text(
                 stringResource(Res.string.bible_editor_damaged_title, row.row.verseId),
-                fontSize = type.caption.fontSize, fontWeight = FontWeight.Bold, color = colors.warn,
+                fontSize = type.caption.fontSize,
+                fontWeight = FontWeight.Bold,
+                color = colors.warn,
             )
             Text(
-                stringResource(Res.string.bible_editor_damaged_caption), fontSize = type.captionSmall.fontSize,
-                lineHeight = 16.sp, color = colors.dim,
+                stringResource(Res.string.bible_editor_damaged_caption),
+                fontSize = type.captionSmall.fontSize,
+                color = colors.dim,
             )
             Text(
-                row.row.text, fontFamily = ScriptureFamily, fontSize = type.body.fontSize, lineHeight = 22.sp,
+                row.row.text,
+                fontFamily = ScriptureFamily,
+                fontSize = type.body.fontSize,
                 color = colors.ink,
             )
-            if (present != null) {
-                Column(Modifier.fillMaxWidth().clip(DefaultAppShapes.m).background(colors.well)
-                    .padding(horizontal = spacing10, vertical = spacing08)) {
-                    Caption(stringResource(Res.string.bible_editor_damaged_existing, target),
-                        Modifier.padding(bottom = spacing02), fontSize = type.micro.fontSize)
-                    Text(present, fontFamily = ScriptureFamily, fontSize = type.label.fontSize, lineHeight = 19.sp,
-                        color = colors.dim)
-                }
-            }
+            if (present != null) ExistingVerse(present, target)
             Row(Modifier.heightIn(min = 34.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    stringResource(Res.string.bible_editor_damaged_number), fontSize = type.caption.fontSize,
+                    stringResource(Res.string.bible_editor_damaged_number),
+                    fontSize = type.caption.fontSize,
                     color = colors.dim,
                 )
                 Spacer(Modifier.padding(start = spacing08))
@@ -127,23 +112,30 @@ internal fun DamagedRowCard(state: BibleEditorState, row: ChapterRow.Damaged) {
                         painterResource(IconRes.drawable.ic_arrow_left),
                         stringResource(Res.string.bible_editor_damaged_earlier),
                         onClick = @DontMemoize { target = (target - 1).coerceAtLeast(FIRST_VERSE) },
-                        size = 28.dp, iconSize = 12.dp,
+                        size = 28.dp,
+                        iconSize = 12.dp,
                     )
                     Text(
-                        target.toString(), Modifier.padding(horizontal = spacing06), fontSize = type.label.fontSize,
-                        fontWeight = FontWeight.Bold, color = colors.ink,
+                        target.toString(),
+                        Modifier.padding(horizontal = spacing06),
+                        fontSize = type.label.fontSize,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.ink,
                     )
                     EditorIconButton(
                         painterResource(IconRes.drawable.ic_arrow_right),
                         stringResource(Res.string.bible_editor_damaged_later),
-                        onClick = @DontMemoize { target += 1 }, size = 28.dp, iconSize = 12.dp,
+                        onClick = @DontMemoize { target += 1 },
+                        size = 28.dp,
+                        iconSize = 12.dp,
                     )
                 }
                 Spacer(Modifier.weight(1f))
                 EditorButton(
                     stringResource(Res.string.bible_editor_damaged_remove),
                     @DontMemoize { state.removeDamaged(row.row) },
-                    tone = ButtonTone.QUIET, height = 30.dp,
+                    tone = ButtonTone.QUIET,
+                    height = 30.dp,
                 )
                 Spacer(Modifier.padding(start = spacing08))
                 EditorButton(
@@ -156,9 +148,56 @@ internal fun DamagedRowCard(state: BibleEditorState, row: ChapterRow.Damaged) {
                         target,
                     ),
                     @DontMemoize { state.useDamagedAsVerse(row.row, target) },
-                    tone = ButtonTone.PRIMARY, height = 30.dp,
+                    tone = ButtonTone.PRIMARY,
+                    height = 30.dp,
                 )
             }
         }
+    }
+}
+
+/** A damaged row that was taken out: one line, with the way to bring it back. */
+@Composable
+private fun DismissedDamagedRow(state: BibleEditorState, row: ChapterRow.Damaged) {
+    val colors = editorColors()
+    val type = AppTheme.typography
+    Row(Modifier.padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+        VerseNumber(row.verse, colors.faint, top = 0)
+        Text(
+            stringResource(Res.string.bible_editor_damaged_removed, row.row.verseId),
+            Modifier.weight(1f),
+            fontSize = type.caption.fontSize,
+            color = colors.faint,
+        )
+        EditorButton(
+            stringResource(Res.string.bible_editor_damaged_bring_back),
+            @DontMemoize { state.bringBackDamaged(row.row) },
+            tone = ButtonTone.QUIET,
+            height = 28.dp,
+            fontSize = type.caption.fontSize,
+        )
+    }
+}
+
+/** What the file already has under the number the damaged row would take. */
+@Composable
+private fun ExistingVerse(present: String, target: Int) {
+    val colors = editorColors()
+    val type = AppTheme.typography
+    Column(
+        Modifier.fillMaxWidth().clip(DefaultAppShapes.m).background(colors.well)
+            .padding(horizontal = 10.dp, vertical = 8.dp),
+    ) {
+        Caption(
+            stringResource(Res.string.bible_editor_damaged_existing, target),
+            Modifier.padding(bottom = 3.dp),
+            fontSize = type.micro.fontSize,
+        )
+        Text(
+            present,
+            fontFamily = ScriptureFamily,
+            fontSize = type.label.fontSize,
+            color = colors.dim,
+        )
     }
 }

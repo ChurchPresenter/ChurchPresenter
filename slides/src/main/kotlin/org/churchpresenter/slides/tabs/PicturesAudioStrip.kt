@@ -11,11 +11,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -34,6 +34,9 @@ import org.churchpresenter.icons.generated.resources.ic_graphic_eq
 import org.churchpresenter.icons.generated.resources.ic_music_note
 import org.churchpresenter.icons.generated.resources.ic_pause
 import org.churchpresenter.icons.generated.resources.ic_play
+import org.churchpresenter.sharedui.models.ShortcutAction
+import org.churchpresenter.sharedui.utils.LocalShortcuts
+import org.churchpresenter.sharedui.utils.label
 import org.churchpresenter.slides.SoundtrackStatus
 import org.churchpresenter.slides.viewmodel.PicturesViewModel
 import org.churchpresenter.strings.generated.resources.Res
@@ -47,9 +50,6 @@ import org.churchpresenter.strings.generated.resources.pictures_audio_muted_chip
 import org.churchpresenter.strings.generated.resources.pictures_audio_pause_only
 import org.churchpresenter.strings.generated.resources.pictures_audio_play_only
 import org.churchpresenter.strings.generated.resources.pictures_audio_position
-import org.churchpresenter.sharedui.models.ShortcutAction
-import org.churchpresenter.sharedui.utils.LocalShortcuts
-import org.churchpresenter.sharedui.utils.label
 import org.churchpresenter.strings.generated.resources.pictures_audio_sub_fade
 import org.churchpresenter.strings.generated.resources.pictures_audio_sub_muted
 import org.churchpresenter.strings.generated.resources.pictures_audio_sub_stopping
@@ -123,7 +123,7 @@ private fun AudioSeek(viewModel: PicturesViewModel, soundtrack: PictureSoundtrac
     val lengthMs = status.durationMs.takeIf { it > 0 }
         ?: viewModel.trackSeconds[track]?.let { (it * MILLIS_PER_SECOND).toLong() }
         ?: 0L
-    val timeStyle = AppTheme.typography.captionStrong.tabular()
+    val timeStyle = AppTheme.typography.captionSemiBold.tabular()
     Row(
         modifier = Modifier.widthIn(min = 200.dp, max = 400.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -189,7 +189,7 @@ private fun AudioNowPlaying(viewModel: PicturesViewModel, soundtrack: PictureSou
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = track.name,
-                style = AppTheme.typography.bodyStrong,
+                style = AppTheme.typography.bodySemiBold,
                 color = AppTheme.colors.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -237,7 +237,7 @@ private fun trackSubtitle(
 private fun AudioChip(text: String) {
     Text(
         text = text,
-        style = AppTheme.typography.captionStrong,
+        style = AppTheme.typography.captionSemiBold,
         color = AppTheme.colors.primary,
         modifier = Modifier
             .border(1.dp, AppTheme.colors.primary, AppTheme.shapes.full)

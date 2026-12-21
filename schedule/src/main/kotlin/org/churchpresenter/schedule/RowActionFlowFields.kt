@@ -6,9 +6,9 @@ import org.churchpresenter.sharedui.models.Tabs
 import org.churchpresenter.sharedui.models.labelRes
 import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.action_field_row
 import org.churchpresenter.strings.generated.resources.action_field_macro
 import org.churchpresenter.strings.generated.resources.action_field_note
+import org.churchpresenter.strings.generated.resources.action_field_row
 import org.churchpresenter.strings.generated.resources.action_field_section
 import org.churchpresenter.strings.generated.resources.action_field_when
 import org.churchpresenter.strings.generated.resources.action_if_live_is

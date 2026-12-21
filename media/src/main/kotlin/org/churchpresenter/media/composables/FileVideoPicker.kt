@@ -9,27 +9,26 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Videocam
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.sharedui.filechooser.FileChooser
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.no_video_selected
 import org.churchpresenter.strings.generated.resources.video_files_filter
-import kotlinx.coroutines.launch
-import org.churchpresenter.sharedui.filechooser.FileChooser
-import org.jetbrains.compose.resources.stringResource
-
-import javax.swing.filechooser.FileNameExtensionFilter
-import kotlin.io.path.Path
-import kotlin.io.path.absolutePathString
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
+import org.jetbrains.compose.resources.stringResource
+import javax.swing.filechooser.FileNameExtensionFilter
+import kotlin.io.path.Path
+import kotlin.io.path.absolutePathString
 
 @Composable
 fun FileVideoPicker(
@@ -48,10 +47,10 @@ fun FileVideoPicker(
                     val file = fileChooser.chooseSingle(
                         path = Path(videoPath),
                         filters = listOf(
-                            FileNameExtensionFilter(videoFilesFilterStr, "mp4", "mov", "avi", "mkv", "webm")
+                            FileNameExtensionFilter(videoFilesFilterStr, "mp4", "mov", "avi", "mkv", "webm"),
                         ),
                         title = "",
-                        selectDirectory = false
+                        selectDirectory = false,
                     )
                     if (file != null) {
                         onVideoPathChange(file.absolutePathString())
@@ -60,16 +59,16 @@ fun FileVideoPicker(
             }
             .background(
                 color = AppTheme.colors.surface,
-                shape = AppTheme.shapes.tag
+                shape = AppTheme.shapes.tag,
             )
             .border(
                 width = 1.dp,
                 color = AppTheme.colors.outline,
-                shape = AppTheme.shapes.tag
+                shape = AppTheme.shapes.tag,
             )
             .padding(horizontal = spacing12),
         horizontalArrangement = Arrangement.spacedBy(spacing08),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             text = if (videoPath.isEmpty()) {
@@ -78,18 +77,19 @@ fun FileVideoPicker(
                 videoPath.substringAfterLast('/').substringAfterLast('\\')
             },
             style = AppTheme.typography.caption,
-            color = if (videoPath.isEmpty())
+            color = if (videoPath.isEmpty()) {
                 AppTheme.colors.onSurface.copy(alpha = 0.6f)
-            else
-                AppTheme.colors.onSurface,
+            } else {
+                AppTheme.colors.onSurface
+            },
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         )
         Icon(
             imageVector = Icons.Default.Videocam,
             contentDescription = null,
-            tint = AppTheme.colors.primary
+            tint = AppTheme.colors.primary,
         )
     }
 }

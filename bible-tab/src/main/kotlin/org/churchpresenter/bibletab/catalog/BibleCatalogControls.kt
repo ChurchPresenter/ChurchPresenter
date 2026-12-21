@@ -1,13 +1,10 @@
 package org.churchpresenter.bibletab.catalog
 
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import org.churchpresenter.strings.generated.resources.search_clear
-import org.churchpresenter.hosanna.composables.field.SearchField as HosannaSearchField
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -17,9 +14,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Book
 import androidx.compose.material.icons.filled.Language
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -28,9 +22,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.sharedui.composables.PaneTab
+import org.churchpresenter.sharedui.composables.PaneTabRow
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_catalog_installed_count
 import org.churchpresenter.strings.generated.resources.bible_catalog_language_all
@@ -42,14 +43,12 @@ import org.churchpresenter.strings.generated.resources.bible_catalog_search_plac
 import org.churchpresenter.strings.generated.resources.bible_catalog_stale_notice
 import org.churchpresenter.strings.generated.resources.bible_catalog_subtitle
 import org.churchpresenter.strings.generated.resources.bible_catalog_title
-import org.churchpresenter.sharedui.composables.PaneTab
-import org.churchpresenter.sharedui.composables.PaneTabRow
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.strings.generated.resources.search_clear
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing10
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.field.SearchField as HosannaSearchField
 
 @Composable
 internal fun IconBadge(
@@ -57,13 +56,13 @@ internal fun IconBadge(
     modifier: Modifier = Modifier,
     container: Color = AppTheme.colors.primaryContainer,
     content: Color = AppTheme.colors.onPrimaryContainer,
-    size: Dp = 40.dp
+    size: Dp = 40.dp,
 ) {
     Panel(
         modifier = modifier.size(size),
         shape = AppTheme.shapes.m,
         color = container,
-        contentColor = content
+        contentColor = content,
     ) {
         Box(contentAlignment = Alignment.Center) {
             Icon(icon, contentDescription = null, modifier = Modifier.size(size / 2))
@@ -79,36 +78,34 @@ internal fun Header(installedCount: Int) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = stringResource(Res.string.bible_catalog_title),
-                style = AppTheme.typography.headline,
-                fontWeight = FontWeight.Bold,
-                color = AppTheme.colors.onSurface
+                style = AppTheme.typography.headlineBold,
+                color = AppTheme.colors.onSurface,
             )
             Text(
                 text = stringResource(Res.string.bible_catalog_subtitle),
                 style = AppTheme.typography.body,
-                color = AppTheme.colors.onSurfaceVariant
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
         Spacer(Modifier.width(12.dp))
         Panel(
             shape = AppTheme.shapes.m,
             color = AppTheme.colors.inverseSurface,
-            contentColor = AppTheme.colors.inverseOnSurface
+            contentColor = AppTheme.colors.inverseOnSurface,
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(horizontal = spacing10, vertical = spacing06)
+                modifier = Modifier.padding(horizontal = spacing10, vertical = spacing06),
             ) {
                 Box(
                     modifier = Modifier
                         .size(6.dp)
-                        .background(AppTheme.colors.inverseOnSurface, CircleShape)
+                        .background(AppTheme.colors.inverseOnSurface, CircleShape),
                 )
                 Spacer(Modifier.width(6.dp))
                 Text(
                     text = stringResource(Res.string.bible_catalog_installed_count, installedCount),
-                    style = AppTheme.typography.captionStrong,
-                    fontWeight = FontWeight.Bold
+                    style = AppTheme.typography.captionBold,
                 )
             }
         }
@@ -123,7 +120,7 @@ internal fun Header(installedCount: Int) {
 internal fun SourceSegmentedControl(
     tabLabels: List<String>,
     selectedTab: Int,
-    onSelect: (Int) -> Unit
+    onSelect: (Int) -> Unit,
 ) {
     PaneTabRow {
         tabLabels.forEachIndexed { index, label ->
@@ -170,7 +167,7 @@ internal fun LanguageDropdown(
         leadingIcon = rememberVectorPainter(Icons.Default.Language),
         menuWidth = 340.dp,
         onClear = { onLanguageChange(null) }.takeIf { selectedLanguage != null },
-        modifier = Modifier.width(220.dp)
+        modifier = Modifier.width(220.dp),
     )
 }
 
@@ -199,7 +196,7 @@ internal fun Messages(viewModel: BibleCatalogViewModel, onRetryInstall: () -> Un
         Text(
             text = stringResource(Res.string.bible_catalog_stale_notice),
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.onSurface.copy(alpha = 0.7f)
+            color = AppTheme.colors.onSurface.copy(alpha = 0.7f),
         )
         Spacer(Modifier.height(8.dp))
     }
@@ -207,7 +204,7 @@ internal fun Messages(viewModel: BibleCatalogViewModel, onRetryInstall: () -> Un
         Text(
             text = stringResource(catalogErrorStringRes(error)),
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.error
+            color = AppTheme.colors.error,
         )
         Spacer(Modifier.height(8.dp))
     }
@@ -216,7 +213,7 @@ internal fun Messages(viewModel: BibleCatalogViewModel, onRetryInstall: () -> Un
             Text(
                 text = stringResource(installErrorStringRes(error)),
                 style = AppTheme.typography.caption,
-                color = AppTheme.colors.error
+                color = AppTheme.colors.error,
             )
 
             if (error == BibleDownloadError.DOWNLOAD_STALLED) {

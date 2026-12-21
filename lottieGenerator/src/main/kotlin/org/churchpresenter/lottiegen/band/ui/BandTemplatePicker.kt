@@ -1,6 +1,5 @@
 package org.churchpresenter.lottiegen.band.ui
 
-import org.churchpresenter.hosanna.composables.interaction.rowClick
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -12,8 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.theme.DefaultAppShapes
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -27,11 +24,12 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.alexzhirkevich.compottie.rememberLottiePainter
+import org.churchpresenter.hosanna.composables.interaction.rowClick
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.lottiegen.band.BandStyle
 import org.churchpresenter.lottiegen.band.BibleLottieGenViewModel
 import org.churchpresenter.lottiegen.ui.Strings
@@ -40,6 +38,7 @@ import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.DefaultAppShapes
 
 private val THUMB_WIDTH = 104.dp
 private val THUMB_MIN_HEIGHT = 20.dp
@@ -112,14 +111,16 @@ private fun TemplateRow(
     ) {
         StyleThumbnail(viewModel, style, thumbHeight)
         Text(
-            Strings.bandEnumLabel("style", style.name), fontSize = AppTheme.typography.caption.fontSize,
-                fontWeight = FontWeight.SemiBold,
-            color = if (selected) Tokens.Accent else Tokens.PrimaryText, maxLines = 1,
-            overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
+            Strings.bandEnumLabel("style", style.name),
+            style = AppTheme.typography.captionSemiBold,
+            color = if (selected) Tokens.Accent else Tokens.PrimaryText,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
         )
         Text(
-            Strings.bandTemplateColors(count), fontSize = AppTheme.typography.micro.fontSize,
-                fontWeight = FontWeight.Bold,
+            Strings.bandTemplateColors(count),
+            style = AppTheme.typography.microBold,
             color = Tokens.LabelText,
         )
         SelectedMark(selected)
@@ -129,8 +130,10 @@ private fun TemplateRow(
 @Composable
 private fun CountBadge(text: String) {
     Text(
-        text, fontSize = AppTheme.typography.micro.fontSize, fontWeight = FontWeight.Bold, color = Tokens.Accent,
-            maxLines = 1,
+        text,
+        style = AppTheme.typography.microBold,
+        color = Tokens.Accent,
+        maxLines = 1,
         modifier = Modifier
             .clip(AppTheme.shapes.swatch)
             .background(Tokens.LogoChipBg)

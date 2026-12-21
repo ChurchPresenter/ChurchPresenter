@@ -1,10 +1,6 @@
 package org.churchpresenter.server
 
 import io.ktor.serialization.kotlinx.json.json
-import java.io.File
-import java.io.FileNotFoundException
-import java.io.IOException
-import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
@@ -19,8 +15,12 @@ import org.churchpresenter.presentationengine.PresentationLoader
 import org.churchpresenter.presentationengine.cache.SlideCacheSupersededException
 import org.churchpresenter.presentationengine.cache.SlideDiskCache
 import org.churchpresenter.presentationengine.model.Deck
-import org.churchpresenter.slides.utils.reportDegradedSlide
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.slides.utils.reportDegradedSlide
+import java.io.File
+import java.io.FileNotFoundException
+import java.io.IOException
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Presentations as the companion API serves them: the catalogue, the per-slide JPEG cache and the
@@ -112,7 +112,7 @@ internal class PresentationStore(
         fileName: String,
         fileType: String,
         slideFiles: List<File>,
-        slideNotes: List<String> = emptyList()
+        slideNotes: List<String> = emptyList(),
     ) {
         if (filePath.isNotBlank()) {
             _presentationFilePaths[id] = filePath
@@ -130,10 +130,12 @@ internal class PresentationStore(
                 val catalog = buildPresentationCatalog(id, fileName, fileType, jpegSlides.size)
                 _presentationCatalogs[id] = catalog.presentations.first()
                 _presentationCatalog.value = catalog
-                broadcast(WebSocketMessage(
-                    type = Constants.WS_EVENT_PRESENTATION_UPDATED,
-                    payload = json.encodeToString(PresentationCatalogResponse.serializer(), catalog)
-                ))
+                broadcast(
+                    WebSocketMessage(
+                        type = Constants.WS_EVENT_PRESENTATION_UPDATED,
+                        payload = json.encodeToString(PresentationCatalogResponse.serializer(), catalog),
+                    ),
+                )
             } catch (e: IOException) {
                 e.printStackTrace()
             } catch (e: IllegalArgumentException) {
@@ -170,12 +172,12 @@ internal class PresentationStore(
                     tags = mapOf(
                         "subsystem" to "presentation",
                         "file.type" to file.extension.lowercase(),
-                        "failure.reason" to result.error.name.lowercase()
+                        "failure.reason" to result.error.name.lowercase(),
                     ),
                     extras = mapOf(
                         "detail" to (result.detail ?: "none"),
                         "file.size" to file.length().toString(),
-                    )
+                    ),
                 )
                 return null
             }
@@ -226,7 +228,7 @@ internal class PresentationStore(
                     image = rasterizer.renderFinalFrame(slide.index),
                     note = slide.notes,
                     fidelity = slide.fidelity,
-                    hasTimeline = slide.timeline != null
+                    hasTimeline = slide.timeline != null,
                 ).readBytes()
             }
         }
@@ -249,11 +251,11 @@ internal class PresentationStore(
                 SlideDto(slideIndex = i, thumbnailUrl = "${Constants.ENDPOINT_PRESENTATIONS}/$presentationId/slides/$i")
             }
             _presentationCatalogs[presentationId] = PresentationDto(
-                id         = presentationId,
-                fileName   = file.nameWithoutExtension,
-                fileType   = file.extension.lowercase(),
+                id = presentationId,
+                fileName = file.nameWithoutExtension,
+                fileType = file.extension.lowercase(),
                 slideTotal = jpegSlides.size,
-                slides     = slideDtos
+                slides = slideDtos,
             )
         } catch (oom: OutOfMemoryError) {
             // A background companion-API render must never take down the live app. OOM is an
@@ -266,8 +268,8 @@ internal class PresentationStore(
                 throwable = oom,
                 tags = mapOf(
                     "subsystem" to "presentation",
-                    "file.type" to file.extension.lowercase()
-                )
+                    "file.type" to file.extension.lowercase(),
+                ),
             )
         } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
             // A slide is drawn by POI, PDFBox and AWT, which throw whatever their internals do (NPEs and

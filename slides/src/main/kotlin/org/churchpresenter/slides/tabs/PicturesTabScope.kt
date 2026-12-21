@@ -1,24 +1,24 @@
 package org.churchpresenter.slides.tabs
 
-import org.churchpresenter.settings.BackgroundContent
-import org.churchpresenter.sharedui.composables.BackgroundTarget
-import java.io.File
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.Stable
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.grid.LazyGridState
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.type
-import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.BackgroundContent
+import org.churchpresenter.sharedui.composables.BackgroundTarget
 import org.churchpresenter.sharedui.models.ShortcutAction
-import org.churchpresenter.slides.viewmodel.PicturesViewModel
-import org.churchpresenter.slides.SlidesOutput
 import org.churchpresenter.sharedui.utils.ShortcutMap
-import androidx.compose.foundation.lazy.grid.LazyGridState
-import androidx.compose.ui.input.key.KeyEvent
+import org.churchpresenter.slides.SlidesOutput
+import org.churchpresenter.slides.viewmodel.PicturesViewModel
+import java.io.File
 
 /** Everything the Pictures tab's pieces read, for one composition, and its key handler. */
 @Suppress("LongParameterList")
@@ -71,7 +71,9 @@ internal class PicturesTabScope(
                     }
                     else -> false
                 }
-            } else false
+            } else {
+                false
+            }
         }
         // Before plain Space: Shift+Space is the audio's own play/pause.
         if (handleAudioKey(viewModel, keyEvent)) return true
@@ -95,7 +97,10 @@ internal class PicturesTabScope(
                 if (target < viewModel.images.size) viewModel.selectImage(target)
                 true
             }
-            shortcuts.matches(ShortcutAction.PICTURES_PLAY_PAUSE, keyEvent) -> { viewModel.togglePlayPause(); true }
+            shortcuts.matches(ShortcutAction.PICTURES_PLAY_PAUSE, keyEvent) -> {
+                viewModel.togglePlayPause()
+                true
+            }
             else -> false
         }
     }

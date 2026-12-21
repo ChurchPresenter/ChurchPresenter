@@ -20,11 +20,11 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.churchpresenter.sharedui.utils.MIN_AUTO_FIT_FONT_SIZE
 import org.churchpresenter.settings.TextBox
 import org.churchpresenter.settings.TextBoxOptions
 import org.churchpresenter.settings.TextBoxOverflow
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.utils.MIN_AUTO_FIT_FONT_SIZE
 
 /** The largest size "Fill the box" grows text to, in the same reference points as every font size. */
 private const val FILL_MAX_FONT_SIZE = 400
@@ -169,23 +169,25 @@ fun BoxedItem(
     // Filling the parent first, so the offset is measured from its top-left corner whatever the
     // parent aligns its children to -- a centred or bottom-aligned presenter would otherwise add its
     // own alignment to the box's place.
-    Box(Modifier.fillMaxSize()) { Box(
-        modifier = Modifier
-            .absoluteOffset(rect.left.dp, rect.top.dp)
-            .size(rect.width.dp, rect.height.dp)
-            .then(if (cut) Modifier.clipToBounds() else Modifier)
-            .reportsBlock(PresentedBlock(PresentedBlock.Kind.BOX, key)),
-        contentAlignment = BiasAlignment(horizontalBias(horizontal), box.verticalBias()),
-    ) {
-        if (box.overflow == TextBoxOverflow.SPILL) {
-            Box(
-                Modifier.wrapContentHeight(align = verticalAlignmentOf(box), unbounded = true),
-                content = content,
-            )
-        } else {
-            content()
+    Box(Modifier.fillMaxSize()) {
+        Box(
+            modifier = Modifier
+                .absoluteOffset(rect.left.dp, rect.top.dp)
+                .size(rect.width.dp, rect.height.dp)
+                .then(if (cut) Modifier.clipToBounds() else Modifier)
+                .reportsBlock(PresentedBlock(PresentedBlock.Kind.BOX, key)),
+            contentAlignment = BiasAlignment(horizontalBias(horizontal), box.verticalBias()),
+        ) {
+            if (box.overflow == TextBoxOverflow.SPILL) {
+                Box(
+                    Modifier.wrapContentHeight(align = verticalAlignmentOf(box), unbounded = true),
+                    content = content,
+                )
+            } else {
+                content()
+            }
         }
-    } }
+    }
 }
 
 private fun verticalAlignmentOf(box: TextBox): Alignment.Vertical = when (box.vertical) {

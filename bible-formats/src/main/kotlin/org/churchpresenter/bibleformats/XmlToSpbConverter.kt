@@ -7,17 +7,17 @@ import javax.xml.parsers.DocumentBuilderFactory
 data class BibleBook(
     val number: Int,
     val name: String,
-    val chapters: List<BibleChapter>
+    val chapters: List<BibleChapter>,
 )
 
 data class BibleChapter(
     val number: Int,
-    val verses: List<BibleVerse>
+    val verses: List<BibleVerse>,
 )
 
 data class BibleVerse(
     val number: Int,
-    val text: String
+    val text: String,
 )
 
 data class ParsedBible(
@@ -29,7 +29,7 @@ data class ParsedBible(
     val title: String = "",
     val identifier: String = "",
     val rights: String = "",
-    val source: String = ""
+    val source: String = "",
 ) {
     val hasVerses: Boolean
         get() = books.isNotEmpty() && books.sumOf { b -> b.chapters.sumOf { it.verses.size } } > 0
@@ -55,14 +55,14 @@ object XmlToSpbConverter {
 
     // Languages that use LXX/Septuagint Psalm numbering (Orthodox traditions)
     private val LXX_PSALM_LANGUAGES = setOf(
-        "RUS", "UKR", "BEL",           // East Slavic
-        "SRP", "BUL", "MKD",           // South Slavic
-        "RON", "RUM", "MOL",           // Romanian
-        "KAT", "GEO",                  // Georgian
-        "GRE", "GRC", "ELL",           // Greek
-        "AMH", "ETH",                  // Ethiopian
-        "COP",                         // Coptic
-        "SYR", "ARC"                   // Syriac/Aramaic
+        "RUS", "UKR", "BEL", // East Slavic
+        "SRP", "BUL", "MKD", // South Slavic
+        "RON", "RUM", "MOL", // Romanian
+        "KAT", "GEO", // Georgian
+        "GRE", "GRC", "ELL", // Greek
+        "AMH", "ETH", // Ethiopian
+        "COP", // Coptic
+        "SYR", "ARC", // Syriac/Aramaic
     )
 
     /**
@@ -73,7 +73,12 @@ object XmlToSpbConverter {
      * 147). Each keeps the number of the Hebrew psalm it opens.
      */
     private val LXX_PSALM_EXCEPTIONS = mapOf(
-        9 to 9, 113 to 114, 114 to 116, 115 to 116, 146 to 147, 147 to 147,
+        9 to 9,
+        113 to 114,
+        114 to 116,
+        115 to 116,
+        146 to 147,
+        147 to 147,
     )
 
     /** The runs where the Septuagint is exactly one behind the Hebrew numbering. */
@@ -110,7 +115,7 @@ object XmlToSpbConverter {
             "Давида", "Асафа", "Кореевых", "Соломона", "Моисея", "Ефама", "Емана",
             "Psalm", "Prayer", "Song", "Maskil", "Miktam", "Shiggaion",
             "For the director", "Of David", "Of Asaph", "Of Solomon",
-            "Псалом", "Пісня", "Молитва" // Ukrainian
+            "Псалом", "Пісня", "Молитва", // Ukrainian
         )
         val hasTitle = titlePatterns.any { trimmed.contains(it, ignoreCase = true) }
         // If it contains a title pattern and has no substantial content after removal, it's a superscription
@@ -163,8 +168,14 @@ object XmlToSpbConverter {
         val books = (0 until bookNodes.length).map { readBook(bookNodes.item(it), language) }
 
         return ParsedBible(
-            bibleName, info.description, language, books,
-            info.title, info.identifier, info.rights, info.source,
+            bibleName,
+            info.description,
+            language,
+            books,
+            info.title,
+            info.identifier,
+            info.rights,
+            info.source,
         )
     }
 

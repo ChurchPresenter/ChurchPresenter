@@ -1,27 +1,27 @@
 package org.churchpresenter.songs
 
-import org.churchpresenter.sharedui.utils.sectionLabelOf
-import org.churchpresenter.songchords.SongSectionWordGroup
-import org.churchpresenter.songchords.SongSectionWords
-import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.core.models.songs.LyricSection
-import org.churchpresenter.core.models.songs.SectionTranslation
 import org.churchpresenter.core.models.songs.SONG_BACKGROUND_PREFIX
 import org.churchpresenter.core.models.songs.SONG_LOWER_THIRD_BACKGROUND_PREFIX
+import org.churchpresenter.core.models.songs.SectionTranslation
+import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.core.models.songs.songBackgroundFrom
 import org.churchpresenter.core.models.songs.withAliasOf
 import org.churchpresenter.core.models.songs.withBackgroundsOf
 import org.churchpresenter.core.models.songs.withTextOverridesOf
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.songchords.ChordTransposer
-import org.churchpresenter.songchords.SecondVoice
-import org.churchpresenter.songchords.blockKeyOf
-import org.churchpresenter.songchords.VoiceKey
 import org.churchpresenter.sharedui.utils.isChorusHeader
 import org.churchpresenter.sharedui.utils.isHeaderLine
 import org.churchpresenter.sharedui.utils.isSlideBreak
-import org.churchpresenter.sharedui.utils.songBackgroundDirectiveOf
 import org.churchpresenter.sharedui.utils.isVerseHeader
+import org.churchpresenter.sharedui.utils.sectionLabelOf
+import org.churchpresenter.sharedui.utils.songBackgroundDirectiveOf
+import org.churchpresenter.songchords.ChordTransposer
+import org.churchpresenter.songchords.SecondVoice
+import org.churchpresenter.songchords.SongSectionWordGroup
+import org.churchpresenter.songchords.SongSectionWords
+import org.churchpresenter.songchords.VoiceKey
+import org.churchpresenter.songchords.blockKeyOf
 
 fun SongsViewModel.getLyricSections(): List<LyricSection> {
     val items = filteredSongItemsState.value
@@ -45,8 +45,11 @@ fun SongsViewModel.getLyricSections(song: SongItem): List<LyricSection> {
     // language to an output, so a gap has to stay a gap.
     val extras = song.extraTranslations()
     val extraGroups = extras.map { translation ->
-        if (translation.lyrics.isEmpty()) emptyList()
-        else slideGroupsOf(arrangeSections(lyricSlidesOf(translation.lyrics, translation.title, song.number), plan))
+        if (translation.lyrics.isEmpty()) {
+            emptyList()
+        } else {
+            slideGroupsOf(arrangeSections(lyricSlidesOf(translation.lyrics, translation.title, song.number), plan))
+        }
     }
 
     // Merge the languages by section first and by slide within it, rather than by a single
@@ -125,7 +128,7 @@ internal fun lyricSlidesOf(
                     slideIndex = slideOfSection++,
                     background = songBackgroundFrom(backgroundFields, SONG_BACKGROUND_PREFIX),
                     lowerThirdBackground =
-                        songBackgroundFrom(backgroundFields, SONG_LOWER_THIRD_BACKGROUND_PREFIX),
+                    songBackgroundFrom(backgroundFields, SONG_LOWER_THIRD_BACKGROUND_PREFIX),
                     // Only when the section actually carries chords — otherwise the stage
                     // monitor's chord zone would just repeat the lyrics zone.
                     chordLines = if (currentChordLines.any { ChordTransposer.hasChords(it) }) {
@@ -133,7 +136,7 @@ internal fun lyricSlidesOf(
                     } else {
                         emptyList()
                     },
-                )
+                ),
             )
             currentLines.clear()
             currentChordLines.clear()

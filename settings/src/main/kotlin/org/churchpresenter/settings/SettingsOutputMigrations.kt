@@ -1,16 +1,16 @@
 package org.churchpresenter.settings
 
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.settings.utils.bilingualGrid
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.jsonArray
-import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.intOrNull
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.settings.utils.bilingualGrid
 
 // The raw-JSON steps that built output profiles from the old per-screen assignments (10, 12).
 
@@ -232,8 +232,11 @@ internal fun migrateBibleArrangementAsDrawn(raw: String): String {
 }
 
 private val fullScreenGridLayouts = setOf(
-    Constants.BILINGUAL_GRID_2X2, Constants.BILINGUAL_GRID_1X3, Constants.BILINGUAL_GRID_3X1,
-    Constants.BILINGUAL_GRID_1X4, Constants.BILINGUAL_GRID_4X1,
+    Constants.BILINGUAL_GRID_2X2,
+    Constants.BILINGUAL_GRID_1X3,
+    Constants.BILINGUAL_GRID_3X1,
+    Constants.BILINGUAL_GRID_1X4,
+    Constants.BILINGUAL_GRID_4X1,
 )
 
 /** How many translations the stored Bible stack holds -- the legacy pair counts when the list is empty. */
@@ -328,7 +331,9 @@ internal fun migrateOutputProfiles(raw: String): String {
     }
 
     val migratedScreens = migrateList(
-        (projection["screenAssignments"] as? JsonArray) ?: JsonArray(emptyList()), "Screen", "screenName",
+        (projection["screenAssignments"] as? JsonArray) ?: JsonArray(emptyList()),
+        "Screen",
+        "screenName",
     )
     val migratedBrowser = migrateList(
         (projection["browserSourceOutputs"] as? JsonArray) ?: JsonArray(emptyList()),
@@ -336,7 +341,9 @@ internal fun migrateOutputProfiles(raw: String): String {
         "browserSourceName",
     )
     val migratedNdi = migrateList(
-        (projection["ndiOutputs"] as? JsonArray) ?: JsonArray(emptyList()), "NDI Output", "ndiName",
+        (projection["ndiOutputs"] as? JsonArray) ?: JsonArray(emptyList()),
+        "NDI Output",
+        "ndiName",
     )
 
     return buildJsonObject {

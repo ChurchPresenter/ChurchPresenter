@@ -36,11 +36,14 @@ class BandTemplateRulesTest {
     @Test
     fun `the number shares the title's row only where both sit in the same place`() {
         val together = SongSettings(
-            songNumberPosition = Constants.ABOVE_VERSE, titlePosition = Constants.ABOVE_VERSE,
-            songNumberLowerThirdPosition = Constants.ABOVE_VERSE, titleLowerThirdPosition = Constants.ABOVE_VERSE,
+            songNumberPosition = Constants.ABOVE_VERSE,
+            titlePosition = Constants.ABOVE_VERSE,
+            songNumberLowerThirdPosition = Constants.ABOVE_VERSE,
+            titleLowerThirdPosition = Constants.ABOVE_VERSE,
             songNumberHorizontalAlignment = Constants.CENTER,
             songNumberLowerThirdHorizontalAlignment = Constants.CENTER,
-            songNumberCorner = Constants.NONE, songNumberLowerThirdCorner = Constants.NONE,
+            songNumberCorner = Constants.NONE,
+            songNumberLowerThirdCorner = Constants.NONE,
         )
         assertTrue(together.numberSharesTitlePosition(SongStyleTarget.FULL_SCREEN))
         assertTrue(together.numberSharesTitlePosition(SongStyleTarget.LOWER_THIRD))

@@ -3,8 +3,8 @@ package org.churchpresenter.lottiegen.spec
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.int
 import kotlinx.serialization.json.double
+import kotlinx.serialization.json.int
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -61,13 +61,13 @@ class BannerStyleTest {
 
     private fun specOf(entry: RegistryEntry): StyleSpec = SpecJson.decode(
         javaClass.getResourceAsStream(entry.resource)!!
-            .bufferedReader(Charsets.UTF_8).use { it.readText() }
+            .bufferedReader(Charsets.UTF_8).use { it.readText() },
     )
 
     private fun render(entry: RegistryEntry, align: String = "left"): JsonObject =
         LottieGenerator.generate(
             LottieGenConfig(style = entry.id, align = align),
-            SpecStyleGenerator(specOf(entry))
+            SpecStyleGenerator(specOf(entry)),
         )
 
     private fun values(element: JsonElement): List<Double> = when (element) {
@@ -157,7 +157,7 @@ class BannerStyleTest {
         assertEquals(
             (FIRST_BANNER_ID..LAST_BANNER_ID).map { it.toString() },
             banners.map { it.id },
-            "banner styles $FIRST_BANNER_ID-$LAST_BANNER_ID must all be registered"
+            "banner styles $FIRST_BANNER_ID-$LAST_BANNER_ID must all be registered",
         )
     }
 
@@ -195,8 +195,9 @@ class BannerStyleTest {
                 val where = "style ${entry.id} layer '${layer["nm"]!!.jsonPrimitive.content}'"
                 val opacity = transform(layer, "o")
                 assertEquals(
-                    1, opacity["a"]!!.jsonPrimitive.int,
-                    "$where has a static opacity, so it is visible before the animation starts"
+                    1,
+                    opacity["a"]!!.jsonPrimitive.int,
+                    "$where has a static opacity, so it is visible before the animation starts",
                 )
                 assertEquals(0.0, sample(opacity, 0.0).first(), "$where is visible at frame 0")
                 assertEquals(0.0, sample(opacity, last).first(), "$where is still visible at frame $last")
@@ -212,7 +213,7 @@ class BannerStyleTest {
                 val json = render(entry, align)
                 assertTrue(
                     bandSpans(json).isNotEmpty(),
-                    "style ${entry.id} [$align] has no full-canvas-width band — it is not a banner"
+                    "style ${entry.id} [$align] has no full-canvas-width band — it is not a banner",
                 )
             }
         }
@@ -230,11 +231,11 @@ class BannerStyleTest {
             val bottom = bandSpans(json).maxOf { it.second }
             assertTrue(
                 bottom <= margin + 0.5,
-                "style ${entry.id}: banner bottom $bottom overruns the ${margin}px margin"
+                "style ${entry.id}: banner bottom $bottom overruns the ${margin}px margin",
             )
             assertTrue(
                 bottom >= margin - MAX_MARGIN_SLACK,
-                "style ${entry.id}: banner bottom $bottom floats ${margin - bottom}px above the margin"
+                "style ${entry.id}: banner bottom $bottom floats ${margin - bottom}px above the margin",
             )
         }
     }
@@ -257,16 +258,16 @@ class BannerStyleTest {
 
                 val mass = assertNotNull(
                     bannerMass(bandSpans(json), (inkTop + inkBottom) / 2),
-                    "$where: the text does not sit on any banner band"
+                    "$where: the text does not sit on any banner band",
                 )
                 assertTrue(
                     inkTop - mass.first >= MIN_TEXT_CLEARANCE,
-                    "$where: only ${inkTop - mass.first}px above the name, need $MIN_TEXT_CLEARANCE"
+                    "$where: only ${inkTop - mass.first}px above the name, need $MIN_TEXT_CLEARANCE",
                 )
                 assertTrue(
                     mass.second - inkBottom >= MIN_TEXT_CLEARANCE,
                     "$where: only ${mass.second - inkBottom}px below the info line, " +
-                        "need $MIN_TEXT_CLEARANCE"
+                        "need $MIN_TEXT_CLEARANCE",
                 )
             }
         }
@@ -282,7 +283,7 @@ class BannerStyleTest {
             for ((hideName, hideInfo) in listOf(true to false, false to true)) {
                 val json = LottieGenerator.generate(
                     LottieGenConfig(style = entry.id, hideName = hideName, hideInfo = hideInfo),
-                    SpecStyleGenerator(specOf(entry))
+                    SpecStyleGenerator(specOf(entry)),
                 )
                 val line = if (hideName) "Info" else "Name"
                 val sizePx = if (hideName) INFO_SIZE_PX else NAME_SIZE_PX
@@ -290,15 +291,15 @@ class BannerStyleTest {
                 val where = "style ${entry.id} [only $line]"
                 val mass = assertNotNull(
                     bannerMass(bandSpans(json), anchorY),
-                    "$where: the line does not sit on any banner band"
+                    "$where: the line does not sit on any banner band",
                 )
                 assertTrue(
                     anchorY - sizePx - mass.first >= MIN_TEXT_CLEARANCE,
-                    "$where: only ${anchorY - sizePx - mass.first}px above the line"
+                    "$where: only ${anchorY - sizePx - mass.first}px above the line",
                 )
                 assertTrue(
                     mass.second - anchorY >= MIN_TEXT_CLEARANCE,
-                    "$where: only ${mass.second - anchorY}px below the line"
+                    "$where: only ${mass.second - anchorY}px below the line",
                 )
             }
         }

@@ -29,7 +29,10 @@ class TitleSlideLottieRowTest {
                 setContent {
                     MaterialTheme {
                         TitleSlideLottieRow(
-                            song, lowerThird = true, updateSong = { song = it(song) }, templatesDir = folder,
+                            song,
+                            lowerThird = true,
+                            updateSong = { song = it(song) },
+                            templatesDir = folder,
                         )
                     }
                 }

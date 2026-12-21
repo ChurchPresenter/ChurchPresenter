@@ -114,9 +114,14 @@ class SongsTabStateTest {
     @Test
     fun `an editor request offers sensible defaults`() {
         val request = SongEditorRequest(
-            isVisible = true, song = song, songbooks = listOf("Hymnal"), existingSongs = emptyList(),
-            onChordsVisibleChange = {}, languageNames = emptyList(),
-            onDismiss = {}, onSave = { _, _ -> },
+            isVisible = true,
+            song = song,
+            songbooks = listOf("Hymnal"),
+            existingSongs = emptyList(),
+            onChordsVisibleChange = {},
+            languageNames = emptyList(),
+            onDismiss = {},
+            onSave = { _, _ -> },
         )
         assertFalse(request.isNewSong)
         assertEquals(SongTuning(), request.tuning)

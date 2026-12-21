@@ -2,7 +2,6 @@ package org.churchpresenter.presentationengine
 
 import org.apache.poi.xslf.usermodel.XMLSlideShow
 import org.churchpresenter.presentationengine.Fixtures.ProtoWriter
-import org.churchpresenter.presentationengine.keynote.KnFields as F
 import org.churchpresenter.presentationengine.tools.DumpKeynote
 import org.churchpresenter.presentationengine.tools.DumpTiming
 import org.churchpresenter.presentationengine.tools.MakeSampleDeck
@@ -14,6 +13,7 @@ import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
+import org.churchpresenter.presentationengine.keynote.KnFields as F
 
 class DumpToolsTest {
 
@@ -140,8 +140,20 @@ class DumpToolsTest {
     private fun reference(id: Long) = proto { varintField(F.REFERENCE_IDENTIFIER, id) }
 
     private fun geometry() = proto {
-        bytesField(F.GEOMETRY_POSITION, proto { floatField(F.POINT_X, 10f); floatField(F.POINT_Y, 20f) })
-        bytesField(F.GEOMETRY_SIZE, proto { floatField(F.SIZE_WIDTH, 100f); floatField(F.SIZE_HEIGHT, 50f) })
+        bytesField(
+            F.GEOMETRY_POSITION,
+            proto {
+                floatField(F.POINT_X, 10f)
+                floatField(F.POINT_Y, 20f)
+            },
+        )
+        bytesField(
+            F.GEOMETRY_SIZE,
+            proto {
+                floatField(F.SIZE_WIDTH, 100f)
+                floatField(F.SIZE_HEIGHT, 50f)
+            },
+        )
     }
 
     private fun drawableSuper() = proto { bytesField(F.DRAWABLE_GEOMETRY, geometry()) }
@@ -149,7 +161,13 @@ class DumpToolsTest {
     private fun keynoteDeck(): File {
         val show = proto {
             bytesField(F.SHOW_SLIDE_TREE, proto { bytesField(F.SLIDE_TREE_SLIDES, reference(100L)) })
-            bytesField(F.SHOW_SIZE, proto { floatField(F.SIZE_WIDTH, 1920f); floatField(F.SIZE_HEIGHT, 1080f) })
+            bytesField(
+                F.SHOW_SIZE,
+                proto {
+                    floatField(F.SIZE_WIDTH, 1920f)
+                    floatField(F.SIZE_HEIGHT, 1080f)
+                },
+            )
         }
         val parentNode = proto {
             bytesField(F.SLIDE_NODE_CHILDREN, reference(101L))
@@ -161,13 +179,19 @@ class DumpToolsTest {
             bytesField(F.SLIDE_NODE_CHILDREN, reference(999L))
         }
         val transition = proto {
-            bytesField(F.TRANSITION_ATTRIBUTES, proto {
-                bytesField(F.TRANSITION_ATTRS_ANIMATION, proto {
-                    stringField(F.ANIM_ATTRS_TYPE, "In")
-                    stringField(F.ANIM_ATTRS_EFFECT, "apple:transition:Dissolve")
-                    doubleField(F.ANIM_ATTRS_DURATION, 1.0)
-                })
-            })
+            bytesField(
+                F.TRANSITION_ATTRIBUTES,
+                proto {
+                    bytesField(
+                        F.TRANSITION_ATTRS_ANIMATION,
+                        proto {
+                            stringField(F.ANIM_ATTRS_TYPE, "In")
+                            stringField(F.ANIM_ATTRS_EFFECT, "apple:transition:Dissolve")
+                            doubleField(F.ANIM_ATTRS_DURATION, 1.0)
+                        },
+                    )
+                },
+            )
         }
         val slide = proto {
             bytesField(5, reference(250L))
@@ -195,10 +219,13 @@ class DumpToolsTest {
         val build = proto {
             bytesField(F.BUILD_DRAWABLE, reference(300L))
             stringField(F.BUILD_DELIVERY, "By Paragraph")
-            bytesField(F.BUILD_ATTRIBUTES, proto {
-                val anim = proto { stringField(F.ANIM_ATTRS_EFFECT, "apple:build-effect:Dissolve") }
-                bytesField(F.BUILD_ATTRS_ANIMATION, anim)
-            })
+            bytesField(
+                F.BUILD_ATTRIBUTES,
+                proto {
+                    val anim = proto { stringField(F.ANIM_ATTRS_EFFECT, "apple:build-effect:Dissolve") }
+                    bytesField(F.BUILD_ATTRS_ANIMATION, anim)
+                },
+            )
         }
         val chunk = proto {
             bytesField(F.BUILD_CHUNK_BUILD, reference(500L))

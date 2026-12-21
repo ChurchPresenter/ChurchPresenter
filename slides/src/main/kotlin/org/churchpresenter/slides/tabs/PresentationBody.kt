@@ -1,30 +1,11 @@
 package org.churchpresenter.slides.tabs
 
-import org.churchpresenter.hosanna.composables.model.ChipColor
-import org.churchpresenter.hosanna.composables.chip.InputChip
-import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
-import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
-import org.churchpresenter.sharedui.composables.EmptyStateButton
-import org.churchpresenter.sharedui.composables.EmptyStateContent
-import org.churchpresenter.sharedui.composables.EmptyStatePanel
-import org.churchpresenter.sharedui.composables.FileDrop
-import org.churchpresenter.sharedui.composables.FormatChips
-import org.churchpresenter.strings.generated.resources.presentation_empty_title
-import org.churchpresenter.strings.generated.resources.presentation_empty_open
-import org.churchpresenter.strings.generated.resources.presentation_empty_drag_hint
-import org.churchpresenter.strings.generated.resources.presentation_empty_body
-import org.churchpresenter.strings.generated.resources.presentation_drop_title
-import org.churchpresenter.strings.generated.resources.presentation_drop_body
-import org.churchpresenter.icons.generated.resources.ic_storage_presentation
-import org.churchpresenter.icons.generated.resources.ic_folder
-import org.churchpresenter.slides.viewmodel.PresentationViewModel
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.ui.draw.alpha
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -33,51 +14,70 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.toComposeImageBitmap
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.loading_slides
-import org.churchpresenter.strings.generated.resources.remove
-import org.churchpresenter.strings.generated.resources.presentation_focus_lost
-import org.churchpresenter.strings.generated.resources.media_vlc_install
-import org.churchpresenter.strings.generated.resources.media_vlc_arch_mismatch
-import org.churchpresenter.strings.generated.resources.media_vlc_load_failed
-import org.churchpresenter.strings.generated.resources.presentation_error_password_protected
-import org.churchpresenter.strings.generated.resources.presentation_error_empty_document
-import org.churchpresenter.strings.generated.resources.presentation_error_library_missing
-import org.churchpresenter.strings.generated.resources.presentation_error_render_failed
-import org.churchpresenter.sharedui.composables.FocusLostBanner
-import org.churchpresenter.presentationengine.model.LayerSpec
-import org.churchpresenter.slides.data.RecentPresentationFiles
-import org.churchpresenter.core.models.presentation.PresentationLoadError
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.slides.SlidesOutput
-import org.jetbrains.compose.resources.stringResource
-import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.churchpresenter.core.models.presentation.PresentationLoadError
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.hosanna.composables.chip.InputChip
+import org.churchpresenter.hosanna.composables.model.ChipColor
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_folder
+import org.churchpresenter.icons.generated.resources.ic_storage_presentation
+import org.churchpresenter.presentationengine.model.LayerSpec
+import org.churchpresenter.sharedui.composables.EmptyStateButton
+import org.churchpresenter.sharedui.composables.EmptyStateContent
+import org.churchpresenter.sharedui.composables.EmptyStatePanel
+import org.churchpresenter.sharedui.composables.FileDrop
+import org.churchpresenter.sharedui.composables.FocusLostBanner
+import org.churchpresenter.sharedui.composables.FormatChips
 import org.churchpresenter.sharedui.composables.bibleListCard
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.slides.SlidesOutput
+import org.churchpresenter.slides.data.RecentPresentationFiles
+import org.churchpresenter.slides.viewmodel.PresentationViewModel
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.loading_slides
+import org.churchpresenter.strings.generated.resources.media_vlc_arch_mismatch
+import org.churchpresenter.strings.generated.resources.media_vlc_install
+import org.churchpresenter.strings.generated.resources.media_vlc_load_failed
+import org.churchpresenter.strings.generated.resources.presentation_drop_body
+import org.churchpresenter.strings.generated.resources.presentation_drop_title
+import org.churchpresenter.strings.generated.resources.presentation_empty_body
+import org.churchpresenter.strings.generated.resources.presentation_empty_drag_hint
+import org.churchpresenter.strings.generated.resources.presentation_empty_open
+import org.churchpresenter.strings.generated.resources.presentation_empty_title
+import org.churchpresenter.strings.generated.resources.presentation_error_empty_document
+import org.churchpresenter.strings.generated.resources.presentation_error_library_missing
+import org.churchpresenter.strings.generated.resources.presentation_error_password_protected
+import org.churchpresenter.strings.generated.resources.presentation_error_render_failed
+import org.churchpresenter.strings.generated.resources.presentation_focus_lost
+import org.churchpresenter.strings.generated.resources.remove
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.spacing32
+import org.jetbrains.compose.resources.stringResource
+import java.io.File
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /* The Presentation tab's body: the slide grid, or the loading, error and empty states, and the open files. */
 
@@ -105,7 +105,7 @@ internal fun PresentationTabScope.PresentationBody(viewModel: PresentationViewMo
                         .padding(start = spacing04, end = spacing04, top = spacing04, bottom = spacing04)
                         .bibleListCard()
                         .padding(horizontal = spacing12, vertical = spacing08),
-                    horizontalArrangement = Arrangement.spacedBy(spacing08)
+                    horizontalArrangement = Arrangement.spacedBy(spacing08),
                 ) {
                     viewModel.presentations.forEach { f ->
                         InputChip(
@@ -146,7 +146,7 @@ private fun PresentationTabScope.PresentationSlideGrid(viewModel: PresentationVi
                 vlcLoadFailed -> stringResource(Res.string.media_vlc_load_failed)
                 else -> stringResource(Res.string.media_vlc_install)
             },
-            onDismiss = { vlcBannerDismissed = true }
+            onDismiss = { vlcBannerDismissed = true },
         )
     }
     // Focus-lost rescue: arrow keys and clicker keys only reach this tab's
@@ -168,7 +168,7 @@ private fun PresentationTabScope.PresentationSlideGrid(viewModel: PresentationVi
             .padding(horizontal = spacing16),
         horizontalArrangement = Arrangement.spacedBy(spacing12),
         verticalArrangement = Arrangement.spacedBy(spacing12),
-        contentPadding = PaddingValues(vertical = spacing16)
+        contentPadding = PaddingValues(vertical = spacing16),
     ) {
         itemsIndexed(viewModel.slideFiles) { index, slideFile ->
             PresentationSlideCell(viewModel, index, slideFile)
@@ -210,7 +210,7 @@ private fun PresentationTabScope.PresentationSlideCell(viewModel: PresentationVi
             if (presenterManager != null) {
                 goLiveAtSlide(viewModel, presenterManager, index)
             }
-        }
+        },
     )
 }
 
@@ -259,8 +259,8 @@ private fun PresentationTabScope.goLiveAtSlide(
                 filePath = f.absolutePath,
                 fileName = f.nameWithoutExtension,
                 slideCount = viewModel.slideFiles.size,
-                fileType = f.extension.lowercase()
-            )
+                fileType = f.extension.lowercase(),
+            ),
         )
     }
 }
@@ -281,12 +281,12 @@ private fun PresentationTabScope.PresentationLoadingOrError(viewModel: Presentat
                             PresentationLoadError.EMPTY_DOCUMENT -> Res.string.presentation_error_empty_document
                             PresentationLoadError.LIBRARY_MISSING -> Res.string.presentation_error_library_missing
                             PresentationLoadError.RENDER_FAILED -> Res.string.presentation_error_render_failed
-                        }
+                        },
                     ),
                     style = AppTheme.typography.reading,
                     color = AppTheme.colors.error,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(horizontal = spacing32)
+                    modifier = Modifier.padding(horizontal = spacing32),
                 )
             }
         } else {

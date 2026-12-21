@@ -5,22 +5,6 @@
 
 package org.churchpresenter.media.tabs
 
-import org.churchpresenter.hosanna.composables.selection.Slider
-import org.churchpresenter.strings.generated.resources.canvas_video_volume
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.button.CircularToggleButton
-import org.churchpresenter.hosanna.composables.button.CircularButtonGroup
-import org.churchpresenter.hosanna.composables.button.CircularButton
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.hosanna.composables.field.Menu
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.media.viewmodel.MediaViewModel
-import org.churchpresenter.sharedui.utils.sharedScaleMode
-import org.churchpresenter.sharedui.utils.ScaleButtonContent
-import org.churchpresenter.sharedui.utils.scaleButtonLabel
-import org.churchpresenter.sharedui.utils.withMediaScaleEverywhere
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -40,8 +24,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
+import kotlinx.coroutines.launch
+import org.churchpresenter.hosanna.composables.button.CircularButton
+import org.churchpresenter.hosanna.composables.button.CircularButtonGroup
+import org.churchpresenter.hosanna.composables.button.CircularToggleButton
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.field.Menu
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.selection.Slider
 import org.churchpresenter.icons.generated.resources.ic_fast_forward
 import org.churchpresenter.icons.generated.resources.ic_fast_rewind
 import org.churchpresenter.icons.generated.resources.ic_pause
@@ -51,36 +44,43 @@ import org.churchpresenter.icons.generated.resources.ic_stop
 import org.churchpresenter.icons.generated.resources.ic_subtitles
 import org.churchpresenter.icons.generated.resources.ic_volume_off
 import org.churchpresenter.icons.generated.resources.ic_volume_up
+import org.churchpresenter.media.viewmodel.MediaViewModel
+import org.churchpresenter.settings.OutputScaleMode
+import org.churchpresenter.sharedui.composables.NumberSettingsTextField
+import org.churchpresenter.sharedui.utils.ScaleButtonContent
+import org.churchpresenter.sharedui.utils.icon
+import org.churchpresenter.sharedui.utils.label
+import org.churchpresenter.sharedui.utils.scaleButtonLabel
+import org.churchpresenter.sharedui.utils.sharedScaleMode
+import org.churchpresenter.sharedui.utils.withMediaScaleEverywhere
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.canvas_video_volume
 import org.churchpresenter.strings.generated.resources.loop_off
 import org.churchpresenter.strings.generated.resources.loop_on
 import org.churchpresenter.strings.generated.resources.media_loop_count
 import org.churchpresenter.strings.generated.resources.media_loop_count_tooltip
 import org.churchpresenter.strings.generated.resources.media_mute
+import org.churchpresenter.strings.generated.resources.media_seek_backward
+import org.churchpresenter.strings.generated.resources.media_seek_forward
 import org.churchpresenter.strings.generated.resources.media_subtitles
 import org.churchpresenter.strings.generated.resources.media_subtitles_files
 import org.churchpresenter.strings.generated.resources.media_subtitles_load_file
-import org.churchpresenter.strings.generated.resources.media_seek_backward
-import org.churchpresenter.strings.generated.resources.media_seek_forward
 import org.churchpresenter.strings.generated.resources.media_unmute
 import org.churchpresenter.strings.generated.resources.pause
 import org.churchpresenter.strings.generated.resources.play
 import org.churchpresenter.strings.generated.resources.stop
-import org.churchpresenter.sharedui.composables.NumberSettingsTextField
-import org.churchpresenter.settings.OutputScaleMode
-import org.churchpresenter.sharedui.utils.icon
-import org.churchpresenter.sharedui.utils.label
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
-import javax.swing.filechooser.FileNameExtensionFilter
-import kotlin.io.path.Path
-import kotlin.io.path.absolutePathString
-import kotlinx.coroutines.launch
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import javax.swing.filechooser.FileNameExtensionFilter
+import kotlin.io.path.Path
+import kotlin.io.path.absolutePathString
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /** Transport, loop, scale, subtitles and volume. */
 @Composable
@@ -95,9 +95,9 @@ internal fun MediaTabScope.MediaControlsBar(viewModel: MediaViewModel) {
         horizontalArrangement = Arrangement.spacedBy(spacing12),
         // The centre alignment matters: a bare spacedBy anchors the lines to the top of the
         // heightIn box, so the controls sat high in the bar instead of centred in it.
-        verticalArrangement = Arrangement.spacedBy(spacing04, Alignment.CenterVertically)
+        verticalArrangement = Arrangement.spacedBy(spacing04, Alignment.CenterVertically),
     ) {
-        MediaTransport(viewModel,)
+        MediaTransport(viewModel)
 
         // (Elapsed / total time now flank the seek bar below, so the combined time is
         // no longer shown here.)
@@ -107,17 +107,17 @@ internal fun MediaTabScope.MediaControlsBar(viewModel: MediaViewModel) {
 
         MediaLoopControls(viewModel)
 
-        MediaScaleButton(viewModel,)
+        MediaScaleButton(viewModel)
 
         // Divider
         Box(modifier = Modifier.width(1.dp).height(22.dp).background(AppTheme.colors.outlineVariant))
 
-        MediaSubtitlesButton(viewModel,)
+        MediaSubtitlesButton(viewModel)
 
         // Divider
         Box(modifier = Modifier.width(1.dp).height(22.dp).background(AppTheme.colors.outlineVariant))
 
-        MediaVolume(viewModel,)
+        MediaVolume(viewModel)
     }
 }
 
@@ -175,10 +175,10 @@ private fun MediaTabScope.MediaPlayKey(viewModel: MediaViewModel) {
 @Composable
 private fun MediaTabScope.MediaLoopControls(
     viewModel: MediaViewModel,
-    ) {
+) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing06)
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         val loopLabel = stringResource(if (viewModel.isLooping) Res.string.loop_on else Res.string.loop_off)
         Tooltip(text = loopLabel) {
@@ -203,7 +203,7 @@ private fun MediaTabScope.MediaLoopControls(
                     label = stringResource(Res.string.media_loop_count),
                     initialText = viewModel.loopCount,
                     range = 0..MEDIA_MAX_LOOP_COUNT,
-                    onValueChange = { viewModel.looping.setLoopCount(it) }
+                    onValueChange = { viewModel.looping.setLoopCount(it) },
                 )
             }
         }
@@ -281,10 +281,15 @@ private fun MediaTabScope.MediaSubtitlesButton(
                             title = subtitleFileTitle,
                             filters = listOf(
                                 FileNameExtensionFilter(
-                                    subtitleFilesLabel, "srt", "vtt", "ass", "ssa", "sub",
-                                )
+                                    subtitleFilesLabel,
+                                    "srt",
+                                    "vtt",
+                                    "ass",
+                                    "ssa",
+                                    "sub",
+                                ),
                             ),
-                            selectDirectory = false
+                            selectDirectory = false,
                         )
                         // Added, not substituted: a second file is a second language.
                         if (f != null) viewModel.subtitles.addSubtitleFile(f.absolutePathString())
@@ -297,18 +302,25 @@ private fun MediaTabScope.MediaSubtitlesButton(
 
 /** A mute key with the slider beside it, both always in the bar. */
 @Composable
-private fun MediaTabScope.MediaVolume(viewModel: MediaViewModel,) {
+private fun MediaTabScope.MediaVolume(viewModel: MediaViewModel) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing10)
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
     ) {
         val muteLabel = stringResource(
-            if (viewModel.isMuted) Res.string.media_unmute else Res.string.media_mute
+            if (viewModel.isMuted) Res.string.media_unmute else Res.string.media_mute,
         )
         Tooltip(text = muteLabel) {
             IconButton(
-                icon = painterResource(if (viewModel.isMuted ||
-                        viewModel.volume == 0f) IconRes.drawable.ic_volume_off else IconRes.drawable.ic_volume_up),
+                icon = painterResource(
+                    if (viewModel.isMuted ||
+                        viewModel.volume == 0f
+                    ) {
+                        IconRes.drawable.ic_volume_off
+                    } else {
+                        IconRes.drawable.ic_volume_up
+                    },
+                ),
                 contentDescription = muteLabel,
                 onClick = { viewModel.audio.toggleMute() },
                 hierarchy = ButtonHierarchy.Secondary,

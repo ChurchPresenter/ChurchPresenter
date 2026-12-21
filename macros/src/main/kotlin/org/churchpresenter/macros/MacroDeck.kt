@@ -1,10 +1,5 @@
 package org.churchpresenter.macros
 
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
@@ -21,17 +16,21 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Edit
-import org.churchpresenter.hosanna.composables.surface.LocalContentColor
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.surface.LocalContentColor
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.schedule.actionDetail
 import org.churchpresenter.schedule.kind
 import org.churchpresenter.settings.Macro
@@ -40,6 +39,7 @@ import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.action_unknown
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.macros_deck_ask
+import org.churchpresenter.strings.generated.resources.macros_deck_continue
 import org.churchpresenter.strings.generated.resources.macros_deck_empty
 import org.churchpresenter.strings.generated.resources.macros_deck_hint
 import org.churchpresenter.strings.generated.resources.macros_deck_idle
@@ -50,11 +50,7 @@ import org.churchpresenter.strings.generated.resources.macros_deck_running
 import org.churchpresenter.strings.generated.resources.macros_deck_step
 import org.churchpresenter.strings.generated.resources.macros_deck_stop
 import org.churchpresenter.strings.generated.resources.macros_deck_waiting
-import org.churchpresenter.strings.generated.resources.macros_deck_continue
 import org.churchpresenter.strings.generated.resources.macros_run
-import org.churchpresenter.theme.top
-import org.churchpresenter.theme.elevationPalette
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
@@ -62,6 +58,9 @@ import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.theme.top
+import org.jetbrains.compose.resources.stringResource
 
 /** A macro run going on: which macro, the step it is on (from 0) and how many it has. */
 data class MacroRunStatus(val macroId: String, val step: Int, val steps: Int) {
@@ -135,8 +134,7 @@ fun MacroStrip(state: MacroDeckState, actions: MacroDeckActions, modifier: Modif
                 SmallKey(onClick = actions.onStop, height = 28.dp, fill = elevationPalette().danger) {
                     Text(
                         stringResource(Res.string.macros_deck_stop),
-                        fontSize = AppTheme.typography.captionSmall.fontSize,
-                        fontWeight = FontWeight.SemiBold,
+                        style = AppTheme.typography.captionSmallSemiBold,
                     )
                 }
             }
@@ -190,15 +188,16 @@ private fun StripStatus(state: MacroDeckState, actions: MacroDeckActions) {
         ) {
             Text(
                 stringResource(Res.string.macros_deck_ask, asking.name),
-                fontSize = AppTheme.typography.caption.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.captionBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.widthIn(max = STATUS_MAX_WIDTH),
             )
             SmallKey(onClick = actions.onConfirm, height = 28.dp, fill = elevationPalette().accent) {
-                Text(stringResource(Res.string.macros_run), fontSize = AppTheme.typography.captionSmall.fontSize,
-                    fontWeight = FontWeight.Bold)
+                Text(
+                    stringResource(Res.string.macros_run),
+                    style = AppTheme.typography.captionSmallBold,
+                )
             }
             SmallKey(onClick = actions.onCancelAsk, height = 28.dp) {
                 Text(stringResource(Res.string.cancel), fontSize = AppTheme.typography.captionSmall.fontSize)
@@ -211,15 +210,16 @@ private fun StripStatus(state: MacroDeckState, actions: MacroDeckActions) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             Text(
                 waiting.ifBlank { stringResource(Res.string.macros_deck_waiting) },
-                fontSize = AppTheme.typography.caption.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.captionBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.widthIn(max = STATUS_MAX_WIDTH),
             )
             SmallKey(onClick = actions.onContinue, height = 28.dp, fill = elevationPalette().accent) {
-                Text(stringResource(Res.string.macros_deck_continue),
-                    fontSize = AppTheme.typography.captionSmall.fontSize, fontWeight = FontWeight.Bold)
+                Text(
+                    stringResource(Res.string.macros_deck_continue),
+                    style = AppTheme.typography.captionSmallBold,
+                )
             }
         }
         return
@@ -228,16 +228,17 @@ private fun StripStatus(state: MacroDeckState, actions: MacroDeckActions) {
     val runningMacro = running?.let { r -> state.macros.firstOrNull { it.id == r.macroId } }
     Column(verticalArrangement = Arrangement.spacedBy(spacing02), modifier = Modifier.widthIn(max = STATUS_MAX_WIDTH)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing06)) {
-            Box(Modifier.size(7.dp).clip(CircleShape)
-                .background(if (running != null) AppTheme.colors.success else AppTheme.colors.onSurfaceFaint))
+            Box(
+                Modifier.size(7.dp).clip(CircleShape)
+                    .background(if (running != null) AppTheme.colors.success else AppTheme.colors.onSurfaceFaint),
+            )
             Text(
                 if (runningMacro != null) {
                     stringResource(Res.string.macros_deck_running, runningMacro.name)
                 } else {
                     stringResource(Res.string.macros_deck_idle)
                 },
-                fontSize = AppTheme.typography.captionSmall.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.captionSmallBold,
                 color = if (running != null) AppTheme.colors.success else LocalContentColor.current,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

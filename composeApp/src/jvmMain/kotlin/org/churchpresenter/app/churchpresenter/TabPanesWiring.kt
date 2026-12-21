@@ -1,37 +1,37 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.app.churchpresenter.tabs.AppQATab
-import org.churchpresenter.app.churchpresenter.tabs.AppSTTTab
-import org.churchpresenter.crosswordtab.CrosswordTab
-import org.churchpresenter.companionsurface.CompanionSurfaceTab
-import org.churchpresenter.liveoutput.showLowerThird
-import org.churchpresenter.bibletab.selectVerseByBookId
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import org.churchpresenter.app.churchpresenter.models.announcementPresetItem
-import org.churchpresenter.profiles.PreviewOutputPicker
-import org.churchpresenter.profiles.rememberPreviewOutput
-import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.app.churchpresenter.tabs.AppAnnouncementsTab
-import org.churchpresenter.canvas.CanvasTab
-import org.churchpresenter.dictionary.DictionaryTab
-import org.churchpresenter.signage.tab.SignageTab
 import org.churchpresenter.app.churchpresenter.tabs.AppLowerThirdTab
-import org.churchpresenter.media.tabs.MediaTab
-import org.churchpresenter.slides.tabs.PicturesTab
-import org.churchpresenter.slides.tabs.PresentationTab
+import org.churchpresenter.app.churchpresenter.tabs.AppQATab
+import org.churchpresenter.app.churchpresenter.tabs.AppSTTTab
+import org.churchpresenter.app.churchpresenter.tabs.AppWebTab
+import org.churchpresenter.bibletab.selectVerseByBookId
+import org.churchpresenter.canvas.CanvasTab
+import org.churchpresenter.companionsurface.CompanionSurfaceTab
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.crosswordtab.CrosswordTab
 import org.churchpresenter.dialogs.PresentationRemoteDialog
+import org.churchpresenter.dictionary.DictionaryTab
+import org.churchpresenter.liveoutput.showLowerThird
 import org.churchpresenter.media.composables.isVlcArchMismatch
 import org.churchpresenter.media.composables.isVlcAvailable
 import org.churchpresenter.media.composables.isVlcLoadFailed
+import org.churchpresenter.media.tabs.MediaTab
+import org.churchpresenter.profiles.PreviewOutputPicker
+import org.churchpresenter.profiles.rememberPreviewOutput
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.models.Tabs
 import org.churchpresenter.sharedui.utils.UsageEvent
 import org.churchpresenter.sharedui.utils.UsageEvents
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.signage.tab.SignageTab
+import org.churchpresenter.slides.tabs.PicturesTab
+import org.churchpresenter.slides.tabs.PresentationTab
 import java.util.UUID
-import org.churchpresenter.app.churchpresenter.tabs.AppWebTab
 
 /*
  * The content tabs as the main screen composes them, one pane each, wired to its state, its view
@@ -75,18 +75,18 @@ internal fun MainDesktopScope.TabContentPane(tab: Tabs) {
                 presenterManager = presenterManager,
                 presenting = live.presenting,
                 appSettings = appSettings,
-                onSettingsChange = onSettingsChange
+                onSettingsChange = onSettingsChange,
             )
         }
         Tabs.CROSSWORD -> CrosswordTab(
             modifier = Modifier.fillMaxSize(),
             appSettings = appSettings,
-            onSettingsChange = onSettingsChange
+            onSettingsChange = onSettingsChange,
         )
         Tabs.COMPANION_SURFACE -> CompanionSurfaceTab(
             modifier = Modifier.fillMaxSize(),
             appSettings = appSettings,
-            viewModel = companionSatelliteViewModel
+            viewModel = companionSatelliteViewModel,
         )
         Tabs.DICTIONARY -> DictionaryTabPane()
         Tabs.SIGNAGE -> signage?.let { input ->
@@ -134,7 +134,7 @@ internal fun MainDesktopScope.PicturesTabPane() {
         selectedPictureItemVersion = state.selectedPictureItemVersion,
         presenterManager = presenterManager.slidesOutput,
         onSettingsChange = onSettingsChange,
-        viewModel = picturesViewModel
+        viewModel = picturesViewModel,
     )
 }
 
@@ -213,7 +213,11 @@ internal fun MainDesktopScope.MediaTabPane() {
         onInstanceLinkSendProject = link.sendProject,
         previewOutputPicker = { pickerModifier ->
             PreviewOutputPicker(
-                appSettings, Constants.PREVIEW_TAB_MEDIA, Presenting.MEDIA, onSettingsChange, pickerModifier,
+                appSettings,
+                Constants.PREVIEW_TAB_MEDIA,
+                Presenting.MEDIA,
+                onSettingsChange,
+                pickerModifier,
             )
             rememberPreviewOutput(appSettings, Constants.PREVIEW_TAB_MEDIA, Presenting.MEDIA)
         },
@@ -284,7 +288,7 @@ internal fun MainDesktopScope.AnnouncementsTabPane() {
                 settings.showForSeconds,
             )
         },
-        onSavePreset = { settings -> state.presetToSave = announcementPresetItem(settings) }
+        onSavePreset = { settings -> state.presetToSave = announcementPresetItem(settings) },
     )
 }
 
@@ -302,7 +306,7 @@ internal fun MainDesktopScope.WebTabPane() {
         },
         onUpdateScheduleTitle = { url, title ->
             currentScheduleActions.updateWebsiteTitle(url, title)
-        }
+        },
     )
 }
 
@@ -329,7 +333,7 @@ internal fun MainDesktopScope.CanvasTabPane() {
                 sceneName = sceneName,
             )
         },
-        dialogDismissSignal = dialogDismissSignal
+        dialogDismissSignal = dialogDismissSignal,
     )
 }
 

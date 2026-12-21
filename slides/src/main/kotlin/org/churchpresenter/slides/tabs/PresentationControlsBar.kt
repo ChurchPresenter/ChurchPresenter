@@ -1,26 +1,11 @@
 package org.churchpresenter.slides.tabs
 
-import androidx.compose.foundation.layout.Column
-import org.churchpresenter.strings.generated.resources.slide_transition_short
-import org.churchpresenter.strings.generated.resources.slide_interval_short
-import org.churchpresenter.hosanna.composables.model.NumberRange
-import org.churchpresenter.hosanna.composables.field.NumberField
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.button.CircularToggleButton
-import org.churchpresenter.hosanna.composables.button.CircularButtonGroup
-import org.churchpresenter.hosanna.composables.button.CircularButton
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.model.MenuEntry
-import org.churchpresenter.hosanna.composables.field.Dropdown
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.slides.viewmodel.PresentationViewModel
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.ui.draw.alpha
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -28,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -37,12 +21,35 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.core.models.presentation.AnimationType
+import org.churchpresenter.hosanna.composables.button.CircularButton
+import org.churchpresenter.hosanna.composables.button.CircularButtonGroup
+import org.churchpresenter.hosanna.composables.button.CircularToggleButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.field.NumberField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.model.NumberRange
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_pause
+import org.churchpresenter.icons.generated.resources.ic_play
+import org.churchpresenter.icons.generated.resources.ic_refresh
+import org.churchpresenter.icons.generated.resources.ic_skip_next
+import org.churchpresenter.icons.generated.resources.ic_skip_previous
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.models.ShortcutAction
+import org.churchpresenter.sharedui.utils.label
+import org.churchpresenter.sharedui.utils.pairLabel
+import org.churchpresenter.slides.viewmodel.PresentationViewModel
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.animation_crossfade
 import org.churchpresenter.strings.generated.resources.animation_fade
@@ -50,33 +57,26 @@ import org.churchpresenter.strings.generated.resources.animation_none
 import org.churchpresenter.strings.generated.resources.animation_slide_left
 import org.churchpresenter.strings.generated.resources.animation_slide_right
 import org.churchpresenter.strings.generated.resources.animation_type
-import org.churchpresenter.icons.generated.resources.ic_refresh
-import org.churchpresenter.icons.generated.resources.ic_pause
-import org.churchpresenter.icons.generated.resources.ic_play
-import org.churchpresenter.icons.generated.resources.ic_skip_next
-import org.churchpresenter.icons.generated.resources.ic_skip_previous
 import org.churchpresenter.strings.generated.resources.loop_off
 import org.churchpresenter.strings.generated.resources.loop_on
 import org.churchpresenter.strings.generated.resources.next_image
 import org.churchpresenter.strings.generated.resources.pause
-import org.churchpresenter.strings.generated.resources.presentation_arrow_key_hint
 import org.churchpresenter.strings.generated.resources.play
-import org.churchpresenter.strings.generated.resources.previous_image
+import org.churchpresenter.strings.generated.resources.presentation_arrow_key_hint
 import org.churchpresenter.strings.generated.resources.presentation_builds_counter
+import org.churchpresenter.strings.generated.resources.previous_image
 import org.churchpresenter.strings.generated.resources.slide_counter
 import org.churchpresenter.strings.generated.resources.slide_counter_with_hidden
-import org.churchpresenter.core.models.presentation.AnimationType
-import org.churchpresenter.sharedui.models.ShortcutAction
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.sharedui.utils.label
-import org.churchpresenter.sharedui.utils.pairLabel
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.strings.generated.resources.slide_interval_short
+import org.churchpresenter.strings.generated.resources.slide_transition_short
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /* The Presentation tab's playback controls: transport, counter, loop, timings, animation and the key hint. */
 
@@ -107,7 +107,7 @@ internal fun PresentationTabScope.PresentationControlsBar(viewModel: Presentatio
             .padding(horizontal = spacing16, vertical = spacing04),
         itemVerticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(spacing12),
-        verticalArrangement = Arrangement.spacedBy(spacing04)
+        verticalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         PresentationTransport(viewModel)
         PresentationSlideCounter(viewModel)
@@ -133,7 +133,7 @@ internal fun PresentationTabScope.PresentationControlsBar(viewModel: Presentatio
                 style = hintStyle,
                 softWrap = false,
                 maxLines = 1,
-                constraints = Constraints(maxWidth = hintSlotWidthPx)
+                constraints = Constraints(maxWidth = hintSlotWidthPx),
             ).didOverflowWidth
         }
         LaunchedEffect(fitsInline, hintSlotWidthPx) {
@@ -152,7 +152,7 @@ internal fun PresentationTabScope.PresentationControlsBar(viewModel: Presentatio
             color = hintColor,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.fillMaxWidth().padding(start = spacing16, end = spacing16, bottom = spacing06)
+            modifier = Modifier.fillMaxWidth().padding(start = spacing16, end = spacing16, bottom = spacing06),
         )
     }
 }
@@ -238,9 +238,11 @@ private fun PresentationTabScope.PresentationLoopButton(viewModel: PresentationV
             checked = viewModel.isLooping,
             onCheckedChange = {
                 viewModel.isLooping = !viewModel.isLooping
-                onSettingsChange { s -> s.copy(
-                    presentationSettings = s.presentationSettings.copy(isLooping = viewModel.isLooping),
-                ) }
+                onSettingsChange { s ->
+                    s.copy(
+                        presentationSettings = s.presentationSettings.copy(isLooping = viewModel.isLooping),
+                    )
+                }
             },
             size = IconButtonSize.Small,
         )
@@ -320,13 +322,17 @@ private fun PresentationTabScope.PresentationAnimationDropdown(viewModel: Presen
                 else -> AnimationType.CROSSFADE
             }
             onSettingsChange { s ->
-                s.copy(presentationSettings = s.presentationSettings.copy(animationType = when (selected) {
-                    fadeText -> Constants.ANIMATION_FADE
-                    slideLeftText -> Constants.ANIMATION_SLIDE_LEFT
-                    slideRightText -> Constants.ANIMATION_SLIDE_RIGHT
-                    noneText -> Constants.ANIMATION_NONE
-                    else -> Constants.ANIMATION_CROSSFADE
-                }))
+                s.copy(
+                    presentationSettings = s.presentationSettings.copy(
+                        animationType = when (selected) {
+                            fadeText -> Constants.ANIMATION_FADE
+                            slideLeftText -> Constants.ANIMATION_SLIDE_LEFT
+                            slideRightText -> Constants.ANIMATION_SLIDE_RIGHT
+                            noneText -> Constants.ANIMATION_NONE
+                            else -> Constants.ANIMATION_CROSSFADE
+                        },
+                    ),
+                )
             }
         },
         modifier = Modifier.width(150.dp),

@@ -2,14 +2,14 @@
 
 package org.churchpresenter.slides.tabs
 
+import org.churchpresenter.sharedui.testing.renderedText
+import org.churchpresenter.sharedui.testing.showsExactly
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.testing.renderedText
-import org.churchpresenter.sharedui.testing.showsExactly
 
 /**
  * The recent-folders bar in the Pictures tab: which folders it offers and in what order.
@@ -67,7 +67,7 @@ class PicturesTabRecentFoldersTest {
             waitForIdle()
             assertFalse(
                 showsExactly(BAR_LABEL),
-                "an empty bar would take a strip of height from the thumbnail grid for nothing"
+                "an empty bar would take a strip of height from the thumbnail grid for nothing",
             )
         }
     }
@@ -108,8 +108,9 @@ class PicturesTabRecentFoldersTest {
         picturesTab { _, _ ->
             waitForIdle()
             assertEquals(
-                1, renderedText().count { it == "Every Week" },
-                "the same folder twice in the bar is two chips that do the same thing"
+                1,
+                renderedText().count { it == "Every Week" },
+                "the same folder twice in the bar is two chips that do the same thing",
             )
         }
     }

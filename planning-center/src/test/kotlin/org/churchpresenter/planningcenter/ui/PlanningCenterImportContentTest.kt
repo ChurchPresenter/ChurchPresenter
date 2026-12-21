@@ -264,11 +264,15 @@ class PlanningCenterImportContentTest {
 
     private fun withPlan(items: List<PlanningCenterClient.PlanItem>) {
         coEvery { PlanningCenterClient.listUpcomingPlans(any(), any(), any()) } returns
-            PlanningCenterClient.PlansOutcome.Success(listOf(PlanningCenterClient.Plan(
-                "plan-1",
-                "Sunday Service",
-                "Jul 27",
-            )))
+            PlanningCenterClient.PlansOutcome.Success(
+                listOf(
+                    PlanningCenterClient.Plan(
+                        "plan-1",
+                        "Sunday Service",
+                        "Jul 27",
+                    ),
+                ),
+            )
         coEvery { PlanningCenterClient.getPlanItems(any(), any(), any(), any()) } returns
             PlanningCenterClient.PlanItemsOutcome.Success(items)
         coEvery { PlanningCenterClient.getItemAttachments(any(), any(), any(), any(), any()) } returns
@@ -368,17 +372,17 @@ class PlanningCenterImportContentTest {
     @Test
     fun `importing a generic item with no scripture calls onAddAnnouncement with the item's description`() =
         dialog { vm, _, _, recorder ->
-        withPlan(listOf(planItem("i1", "Sermon Notes", itemType = "item", description = "some notes")))
-        vm.selectServiceType("st-1")
-        awaitVm { vm.planItems.isNotEmpty() }
-        assertTextEventually("Import Selected")
+            withPlan(listOf(planItem("i1", "Sermon Notes", itemType = "item", description = "some notes")))
+            vm.selectServiceType("st-1")
+            awaitVm { vm.planItems.isNotEmpty() }
+            assertTextEventually("Import Selected")
 
-        onNodeWithText("Import Selected", useUnmergedTree = true).performClick()
-        awaitVm { recorder.addAnnouncementCalls == 1 }
+            onNodeWithText("Import Selected", useUnmergedTree = true).performClick()
+            awaitVm { recorder.addAnnouncementCalls == 1 }
 
-        assertEquals(1, recorder.addAnnouncementCalls)
-        assertEquals("some notes", recorder.lastAddAnnouncement)
-    }
+            assertEquals(1, recorder.addAnnouncementCalls)
+            assertEquals("some notes", recorder.lastAddAnnouncement)
+        }
 
     @Test
     fun `importing a generic item with a blank description falls back to its title`() = dialog { vm, _, _, recorder ->
@@ -470,11 +474,15 @@ class PlanningCenterImportContentTest {
             coEvery { PlanningCenterClient.listUpcomingPlans(any(), "st-1", any()) } returns
                 PlanningCenterClient.PlansOutcome.Success(emptyList())
             coEvery { PlanningCenterClient.listUpcomingPlans(any(), "st-2", any()) } returns
-                PlanningCenterClient.PlansOutcome.Success(listOf(PlanningCenterClient.Plan(
-                    "plan-9",
-                    "Wednesday Service",
-                    "Jul 30",
-                )))
+                PlanningCenterClient.PlansOutcome.Success(
+                    listOf(
+                        PlanningCenterClient.Plan(
+                            "plan-9",
+                            "Wednesday Service",
+                            "Jul 30",
+                        ),
+                    ),
+                )
         },
     ) { vm, _, _, _ ->
         assertTextEventually("Sunday Morning")
@@ -550,29 +558,33 @@ class PlanningCenterImportContentTest {
     @Test
     fun `importing a matched song calls onAddSong with the parsed songbook and number`() =
         dialog { vm, _, _, recorder ->
-        withPlan(listOf(planItem("s1", "Amazing Grace", itemType = "song", songTitle = "Amazing Grace")))
-        vm.selectServiceType("st-1")
-        awaitVm { vm.planItems.isNotEmpty() }
+            withPlan(listOf(planItem("s1", "Amazing Grace", itemType = "song", songTitle = "Amazing Grace")))
+            vm.selectServiceType("st-1")
+            awaitVm { vm.planItems.isNotEmpty() }
 
-        vm.markItemResolved("s1", "Hymnal::0042")
-        awaitVm { vm.planItems.single().matchedSongId != null }
-        assertTextEventually("Import Selected")
+            vm.markItemResolved("s1", "Hymnal::0042")
+            awaitVm { vm.planItems.single().matchedSongId != null }
+            assertTextEventually("Import Selected")
 
-        onNodeWithText("Import Selected", useUnmergedTree = true).performClick()
-        awaitVm { recorder.addSongCalls == 1 }
+            onNodeWithText("Import Selected", useUnmergedTree = true).performClick()
+            awaitVm { recorder.addSongCalls == 1 }
 
-        assertEquals(listOf(42, "Amazing Grace", "Hymnal", "Hymnal::0042"), recorder.lastAddSong)
-    }
+            assertEquals(listOf(42, "Amazing Grace", "Hymnal", "Hymnal::0042"), recorder.lastAddSong)
+        }
 
     @Test
     fun `importing a selected item with a supported attachment calls onAddPicture`() = dialog { vm, _, _, recorder ->
         val attachment = PlanningCenterClient.PlanAttachment(id = "att-1", filename = "slide.jpg")
         coEvery { PlanningCenterClient.listUpcomingPlans(any(), any(), any()) } returns
-            PlanningCenterClient.PlansOutcome.Success(listOf(PlanningCenterClient.Plan(
-                "plan-1",
-                "Sunday Service",
-                "Jul 27",
-            )))
+            PlanningCenterClient.PlansOutcome.Success(
+                listOf(
+                    PlanningCenterClient.Plan(
+                        "plan-1",
+                        "Sunday Service",
+                        "Jul 27",
+                    ),
+                ),
+            )
         coEvery { PlanningCenterClient.getPlanItems(any(), any(), any(), any()) } returns
             PlanningCenterClient.PlanItemsOutcome.Success(listOf(planItem("i1", "Sermon Notes", itemType = "item")))
         coEvery { PlanningCenterClient.getItemAttachments(any(), any(), any(), any(), any()) } returns
@@ -699,195 +711,217 @@ class PlanningCenterImportContentTest {
     @Test
     fun `importing a selected item with a supported presentation attachment calls onAddPresentation`() =
         dialog { vm, _, _, recorder ->
-        val attachment = PlanningCenterClient.PlanAttachment(id = "att-1", filename = "slides.pptx")
-        coEvery { PlanningCenterClient.listUpcomingPlans(any(), any(), any()) } returns
-            PlanningCenterClient.PlansOutcome.Success(listOf(PlanningCenterClient.Plan(
-                "plan-1",
-                "Sunday Service",
-                "Jul 27",
-            )))
-        coEvery { PlanningCenterClient.getPlanItems(any(), any(), any(), any()) } returns
-            PlanningCenterClient.PlanItemsOutcome.Success(listOf(planItem("i1", "Sermon Slides", itemType = "item")))
-        coEvery { PlanningCenterClient.getItemAttachments(any(), any(), any(), any(), any()) } returns
-            PlanningCenterClient.AttachmentsOutcome.Success(listOf(attachment))
-        coEvery { PlanningCenterClient.resolveAttachmentDownloadUrl(any(), any()) } returns
-            PlanningCenterClient.AttachmentUrlOutcome.Success("https://example.test/slides.pptx")
-        coEvery { PlanningCenterClient.downloadFile(any(), any()) } answers {
-            PlanningCenterClient.FileDownloadOutcome.Success(secondArg<File>())
+            val attachment = PlanningCenterClient.PlanAttachment(id = "att-1", filename = "slides.pptx")
+            coEvery { PlanningCenterClient.listUpcomingPlans(any(), any(), any()) } returns
+                PlanningCenterClient.PlansOutcome.Success(
+                    listOf(
+                        PlanningCenterClient.Plan(
+                            "plan-1",
+                            "Sunday Service",
+                            "Jul 27",
+                        ),
+                    ),
+                )
+            coEvery { PlanningCenterClient.getPlanItems(any(), any(), any(), any()) } returns
+                PlanningCenterClient.PlanItemsOutcome.Success(
+                    listOf(planItem("i1", "Sermon Slides", itemType = "item")),
+                )
+            coEvery { PlanningCenterClient.getItemAttachments(any(), any(), any(), any(), any()) } returns
+                PlanningCenterClient.AttachmentsOutcome.Success(listOf(attachment))
+            coEvery { PlanningCenterClient.resolveAttachmentDownloadUrl(any(), any()) } returns
+                PlanningCenterClient.AttachmentUrlOutcome.Success("https://example.test/slides.pptx")
+            coEvery { PlanningCenterClient.downloadFile(any(), any()) } answers {
+                PlanningCenterClient.FileDownloadOutcome.Success(secondArg<File>())
+            }
+
+            vm.selectServiceType("st-1")
+            awaitVm { vm.attachmentsByItemId["i1"]?.isNotEmpty() == true }
+            assertTextEventually("Import Selected")
+
+            onNodeWithText("Import Selected", useUnmergedTree = true).performClick()
+            awaitVm { recorder.addPresentationCalls == 1 }
+
+            val recorded = recorder.lastAddPresentation!!
+            assertEquals("Sermon Slides", recorded[1])
+            assertEquals("pptx", recorded[3])
         }
-
-        vm.selectServiceType("st-1")
-        awaitVm { vm.attachmentsByItemId["i1"]?.isNotEmpty() == true }
-        assertTextEventually("Import Selected")
-
-        onNodeWithText("Import Selected", useUnmergedTree = true).performClick()
-        awaitVm { recorder.addPresentationCalls == 1 }
-
-        val recorded = recorder.lastAddPresentation!!
-        assertEquals("Sermon Slides", recorded[1])
-        assertEquals("pptx", recorded[3])
-    }
 
     @Test
     fun `importing a selected item with a supported media attachment calls onAddMedia`() =
         dialog { vm, _, _, recorder ->
-        val attachment = PlanningCenterClient.PlanAttachment(id = "att-1", filename = "clip.mp4")
-        coEvery { PlanningCenterClient.listUpcomingPlans(any(), any(), any()) } returns
-            PlanningCenterClient.PlansOutcome.Success(listOf(PlanningCenterClient.Plan(
-                "plan-1",
-                "Sunday Service",
-                "Jul 27",
-            )))
-        coEvery { PlanningCenterClient.getPlanItems(any(), any(), any(), any()) } returns
-            PlanningCenterClient.PlanItemsOutcome.Success(listOf(planItem("i1", "Intro Clip", itemType = "item")))
-        coEvery { PlanningCenterClient.getItemAttachments(any(), any(), any(), any(), any()) } returns
-            PlanningCenterClient.AttachmentsOutcome.Success(listOf(attachment))
-        coEvery { PlanningCenterClient.resolveAttachmentDownloadUrl(any(), any()) } returns
-            PlanningCenterClient.AttachmentUrlOutcome.Success("https://example.test/clip.mp4")
-        coEvery { PlanningCenterClient.downloadFile(any(), any()) } answers {
-            PlanningCenterClient.FileDownloadOutcome.Success(secondArg<File>())
+            val attachment = PlanningCenterClient.PlanAttachment(id = "att-1", filename = "clip.mp4")
+            coEvery { PlanningCenterClient.listUpcomingPlans(any(), any(), any()) } returns
+                PlanningCenterClient.PlansOutcome.Success(
+                    listOf(
+                        PlanningCenterClient.Plan(
+                            "plan-1",
+                            "Sunday Service",
+                            "Jul 27",
+                        ),
+                    ),
+                )
+            coEvery { PlanningCenterClient.getPlanItems(any(), any(), any(), any()) } returns
+                PlanningCenterClient.PlanItemsOutcome.Success(listOf(planItem("i1", "Intro Clip", itemType = "item")))
+            coEvery { PlanningCenterClient.getItemAttachments(any(), any(), any(), any(), any()) } returns
+                PlanningCenterClient.AttachmentsOutcome.Success(listOf(attachment))
+            coEvery { PlanningCenterClient.resolveAttachmentDownloadUrl(any(), any()) } returns
+                PlanningCenterClient.AttachmentUrlOutcome.Success("https://example.test/clip.mp4")
+            coEvery { PlanningCenterClient.downloadFile(any(), any()) } answers {
+                PlanningCenterClient.FileDownloadOutcome.Success(secondArg<File>())
+            }
+
+            vm.selectServiceType("st-1")
+            awaitVm { vm.attachmentsByItemId["i1"]?.isNotEmpty() == true }
+            assertTextEventually("Import Selected")
+
+            onNodeWithText("Import Selected", useUnmergedTree = true).performClick()
+            awaitVm { recorder.addMediaCalls == 1 }
+
+            val (_, mediaTitle, mediaType) = recorder.lastAddMedia!!
+            assertEquals("Intro Clip", mediaTitle)
+            assertEquals("local", mediaType)
         }
-
-        vm.selectServiceType("st-1")
-        awaitVm { vm.attachmentsByItemId["i1"]?.isNotEmpty() == true }
-        assertTextEventually("Import Selected")
-
-        onNodeWithText("Import Selected", useUnmergedTree = true).performClick()
-        awaitVm { recorder.addMediaCalls == 1 }
-
-        val (_, mediaTitle, mediaType) = recorder.lastAddMedia!!
-        assertEquals("Intro Clip", mediaTitle)
-        assertEquals("local", mediaType)
-    }
 
     // ── Attachment thumbnails ─────────────────────────────────────────────────────
 
     @Test
     fun `an image attachment with a decodable thumbnail replaces the loading spinner with the image`() =
         dialog { vm, _, _, _ ->
-        coEvery { PlanningCenterClient.fetchThumbnailBytes(any(), any()) } returns tinyPngBytes()
-        withPlan(listOf(planItem("i1", "Sermon Notes", itemType = "item")))
-        coEvery { PlanningCenterClient.getItemAttachments(any(), any(), any(), any(), any()) } returns
-            PlanningCenterClient.AttachmentsOutcome.Success(
-                listOf(PlanningCenterClient.PlanAttachment(
-                    id = "att-1",
-                    filename = "photo.jpg",
-                    thumbnailUrl = "https://example.test/thumb.jpg",
-                )),
-            )
+            coEvery { PlanningCenterClient.fetchThumbnailBytes(any(), any()) } returns tinyPngBytes()
+            withPlan(listOf(planItem("i1", "Sermon Notes", itemType = "item")))
+            coEvery { PlanningCenterClient.getItemAttachments(any(), any(), any(), any(), any()) } returns
+                PlanningCenterClient.AttachmentsOutcome.Success(
+                    listOf(
+                        PlanningCenterClient.PlanAttachment(
+                            id = "att-1",
+                            filename = "photo.jpg",
+                            thumbnailUrl = "https://example.test/thumb.jpg",
+                        ),
+                    ),
+                )
 
-        vm.selectServiceType("st-1")
-        awaitVm { vm.attachmentsByItemId["i1"]?.size == 1 }
-        assertTextEventually("Sermon Notes")
+            vm.selectServiceType("st-1")
+            awaitVm { vm.attachmentsByItemId["i1"]?.size == 1 }
+            assertTextEventually("Sermon Notes")
 
-        onNodeWithText("Sermon Notes").performClick()
-        assertTextEventually("photo.jpg")
+            onNodeWithText("Sermon Notes").performClick()
+            assertTextEventually("photo.jpg")
 
-        awaitVm { onAllNodes(progressSpinner).fetchSemanticsNodes(atLeastOneRootRequired = false).isEmpty() }
-    }
+            awaitVm { onAllNodes(progressSpinner).fetchSemanticsNodes(atLeastOneRootRequired = false).isEmpty() }
+        }
 
     @Test
     fun `an image attachment with corrupt thumbnail bytes leaves the loading spinner showing`() =
         dialog { vm, _, _, _ ->
-        coEvery { PlanningCenterClient.fetchThumbnailBytes(any(), any()) } returns "not a real image".toByteArray()
-        withPlan(listOf(planItem("i1", "Sermon Notes", itemType = "item")))
-        coEvery { PlanningCenterClient.getItemAttachments(any(), any(), any(), any(), any()) } returns
-            PlanningCenterClient.AttachmentsOutcome.Success(
-                listOf(PlanningCenterClient.PlanAttachment(
-                    id = "att-1",
-                    filename = "photo.jpg",
-                    thumbnailUrl = "https://example.test/thumb.jpg",
-                )),
-            )
+            coEvery { PlanningCenterClient.fetchThumbnailBytes(any(), any()) } returns "not a real image".toByteArray()
+            withPlan(listOf(planItem("i1", "Sermon Notes", itemType = "item")))
+            coEvery { PlanningCenterClient.getItemAttachments(any(), any(), any(), any(), any()) } returns
+                PlanningCenterClient.AttachmentsOutcome.Success(
+                    listOf(
+                        PlanningCenterClient.PlanAttachment(
+                            id = "att-1",
+                            filename = "photo.jpg",
+                            thumbnailUrl = "https://example.test/thumb.jpg",
+                        ),
+                    ),
+                )
 
-        vm.selectServiceType("st-1")
-        awaitVm { vm.attachmentsByItemId["i1"]?.size == 1 }
-        assertTextEventually("Sermon Notes")
+            vm.selectServiceType("st-1")
+            awaitVm { vm.attachmentsByItemId["i1"]?.size == 1 }
+            assertTextEventually("Sermon Notes")
 
-        onNodeWithText("Sermon Notes").performClick()
-        assertTextEventually("photo.jpg")
-        settle()
-        waitForIdle()
+            onNodeWithText("Sermon Notes").performClick()
+            assertTextEventually("photo.jpg")
+            settle()
+            waitForIdle()
 
-        assertTrue(onAllNodes(progressSpinner).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty())
-    }
+            assertTrue(onAllNodes(progressSpinner).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty())
+        }
 
     @Test
     fun `clicking Add Song with a linked arrangement fetches it before requesting the add-song dialog`() =
         dialog { vm, _, _, recorder ->
-        coEvery { PlanningCenterClient.getArrangementDetail(any(), any(), any(), any()) } returns
-            PlanningCenterClient.ArrangementOutcome.Success(PlanningCenterClient.ArrangementDetail(
-                chordChart = "G C D",
-                lyrics = "la la la",
-            ))
-        withPlan(
-            listOf(planItem(
-                "s1",
-                "Amazing Grace",
-                itemType = "song",
-                songTitle = "Amazing Grace",
-                songId = "song-1",
-                arrangementId = "arr-1",
-            )),
-        )
-        vm.selectServiceType("st-1")
-        awaitVm { vm.planItems.isNotEmpty() }
-        assertTextEventually("Add Song")
+            coEvery { PlanningCenterClient.getArrangementDetail(any(), any(), any(), any()) } returns
+                PlanningCenterClient.ArrangementOutcome.Success(
+                    PlanningCenterClient.ArrangementDetail(
+                        chordChart = "G C D",
+                        lyrics = "la la la",
+                    ),
+                )
+            withPlan(
+                listOf(
+                    planItem(
+                        "s1",
+                        "Amazing Grace",
+                        itemType = "song",
+                        songTitle = "Amazing Grace",
+                        songId = "song-1",
+                        arrangementId = "arr-1",
+                    ),
+                ),
+            )
+            vm.selectServiceType("st-1")
+            awaitVm { vm.planItems.isNotEmpty() }
+            assertTextEventually("Add Song")
 
-        onNodeWithText("Add Song", useUnmergedTree = true).performClick()
-        awaitVm { recorder.addSongRequested != null }
+            onNodeWithText("Add Song", useUnmergedTree = true).performClick()
+            awaitVm { recorder.addSongRequested != null }
 
-        val (pco, prefill) = recorder.addSongRequested!!
-        assertEquals("s1", pco.id)
-        assertTrue(prefill.lyrics.joinToString("\n").contains("la la la"))
-    }
+            val (pco, prefill) = recorder.addSongRequested!!
+            assertEquals("s1", pco.id)
+            assertTrue(prefill.lyrics.joinToString("\n").contains("la la la"))
+        }
 
     @Test
     fun `importing skips a media row and still imports the other selected rows`() =
         dialog { vm, dismissed, _, recorder ->
-        withPlan(
-            listOf(
-                planItem("m1", "Intro Video", itemType = "media"),
-                planItem("h1", "Welcome", itemType = "header"),
-            ),
-        )
-        vm.selectServiceType("st-1")
-        awaitVm { vm.planItems.size == 2 }
-        assertTextEventually("Import Selected")
+            withPlan(
+                listOf(
+                    planItem("m1", "Intro Video", itemType = "media"),
+                    planItem("h1", "Welcome", itemType = "header"),
+                ),
+            )
+            vm.selectServiceType("st-1")
+            awaitVm { vm.planItems.size == 2 }
+            assertTextEventually("Import Selected")
 
-        onNodeWithText("Import Selected", useUnmergedTree = true).performClick()
-        awaitVm { dismissed() == 1 }
+            onNodeWithText("Import Selected", useUnmergedTree = true).performClick()
+            awaitVm { dismissed() == 1 }
 
-        assertEquals(1, recorder.addLabelCalls)
-        assertEquals(0, recorder.addSongCalls)
-    }
+            assertEquals(1, recorder.addLabelCalls)
+            assertEquals(0, recorder.addSongCalls)
+        }
 
     @Test
     fun `a failed attachment download imports nothing for that file but still dismisses`() =
         dialog { vm, dismissed, _, recorder ->
-        val attachment = PlanningCenterClient.PlanAttachment(id = "att-1", filename = "slide.jpg")
-        coEvery { PlanningCenterClient.listUpcomingPlans(any(), any(), any()) } returns
-            PlanningCenterClient.PlansOutcome.Success(listOf(PlanningCenterClient.Plan(
-                "plan-1",
-                "Sunday Service",
-                "Jul 27",
-            )))
-        coEvery { PlanningCenterClient.getPlanItems(any(), any(), any(), any()) } returns
-            PlanningCenterClient.PlanItemsOutcome.Success(listOf(planItem("i1", "Sermon Notes", itemType = "item")))
-        coEvery { PlanningCenterClient.getItemAttachments(any(), any(), any(), any(), any()) } returns
-            PlanningCenterClient.AttachmentsOutcome.Success(listOf(attachment))
-        coEvery { PlanningCenterClient.resolveAttachmentDownloadUrl(any(), any()) } returns
-            PlanningCenterClient.AttachmentUrlOutcome.Failure
+            val attachment = PlanningCenterClient.PlanAttachment(id = "att-1", filename = "slide.jpg")
+            coEvery { PlanningCenterClient.listUpcomingPlans(any(), any(), any()) } returns
+                PlanningCenterClient.PlansOutcome.Success(
+                    listOf(
+                        PlanningCenterClient.Plan(
+                            "plan-1",
+                            "Sunday Service",
+                            "Jul 27",
+                        ),
+                    ),
+                )
+            coEvery { PlanningCenterClient.getPlanItems(any(), any(), any(), any()) } returns
+                PlanningCenterClient.PlanItemsOutcome.Success(listOf(planItem("i1", "Sermon Notes", itemType = "item")))
+            coEvery { PlanningCenterClient.getItemAttachments(any(), any(), any(), any(), any()) } returns
+                PlanningCenterClient.AttachmentsOutcome.Success(listOf(attachment))
+            coEvery { PlanningCenterClient.resolveAttachmentDownloadUrl(any(), any()) } returns
+                PlanningCenterClient.AttachmentUrlOutcome.Failure
 
-        vm.selectServiceType("st-1")
-        awaitVm { vm.attachmentsByItemId["i1"]?.isNotEmpty() == true }
-        assertTextEventually("Import Selected")
+            vm.selectServiceType("st-1")
+            awaitVm { vm.attachmentsByItemId["i1"]?.isNotEmpty() == true }
+            assertTextEventually("Import Selected")
 
-        onNodeWithText("Import Selected", useUnmergedTree = true).performClick()
-        awaitVm { dismissed() == 1 }
+            onNodeWithText("Import Selected", useUnmergedTree = true).performClick()
+            awaitVm { dismissed() == 1 }
 
-        assertEquals(0, recorder.addPictureCalls)
-        assertEquals(0, recorder.addPresentationCalls)
-        assertEquals(0, recorder.addMediaCalls)
-    }
+            assertEquals(0, recorder.addPictureCalls)
+            assertEquals(0, recorder.addPresentationCalls)
+            assertEquals(0, recorder.addMediaCalls)
+        }
 }

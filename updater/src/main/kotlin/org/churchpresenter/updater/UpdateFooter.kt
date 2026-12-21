@@ -9,18 +9,24 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.progress.LinearProgress
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_copy
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.ok
-import org.churchpresenter.strings.generated.resources.update_dialog_unverified
+import org.churchpresenter.strings.generated.resources.tooltip_copy_link
 import org.churchpresenter.strings.generated.resources.update_dialog_dismiss
 import org.churchpresenter.strings.generated.resources.update_dialog_download_install
 import org.churchpresenter.strings.generated.resources.update_dialog_downloading
@@ -29,25 +35,18 @@ import org.churchpresenter.strings.generated.resources.update_dialog_install_now
 import org.churchpresenter.strings.generated.resources.update_dialog_open_page
 import org.churchpresenter.strings.generated.resources.update_dialog_ready_to_install
 import org.churchpresenter.strings.generated.resources.update_dialog_skip
+import org.churchpresenter.strings.generated.resources.update_dialog_unverified
 import org.churchpresenter.strings.generated.resources.update_dialog_view_on_github
-import org.jetbrains.compose.resources.stringResource
-import java.io.File
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.icons.generated.resources.ic_copy
-import org.churchpresenter.strings.generated.resources.tooltip_copy_link
-import org.jetbrains.compose.resources.painterResource
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.progress.LinearProgress
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.spacing28
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import java.io.File
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 private const val PERCENT = 100
 
@@ -177,8 +176,7 @@ private fun ReadyToInstall(modifier: Modifier) {
         )
         Text(
             stringResource(Res.string.update_dialog_ready_to_install),
-            style = AppTheme.typography.body,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.bodySemiBold,
             color = AppTheme.colors.success,
         )
     }

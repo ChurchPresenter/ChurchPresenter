@@ -74,7 +74,14 @@ class InstanceLinkMessageTest {
 
     private fun quote(s: String) = buildString {
         append('"')
-        s.forEach { if (it == '"' || it == '\\') { append('\\'); append(it) } else append(it) }
+        s.forEach {
+            if (it == '"' || it == '\\') {
+                append('\\')
+                append(it)
+            } else {
+                append(it)
+            }
+        }
         append('"')
     }
 
@@ -144,7 +151,8 @@ class InstanceLinkMessageTest {
             onStatusChanged = { },
             onScheduleUpdated = { r.schedules += it },
             onLiveStateUpdated = { r.liveStates += it },
-            onDisplayCleared = { }, onSongSectionSelected = { r.songSections += it },
+            onDisplayCleared = { },
+            onSongSectionSelected = { r.songSections += it },
             onPresentationSlideChanged = { id, _, _, _, _ -> r.slides += id },
             onSongsUpdated = { songs += it },
         )
@@ -163,9 +171,13 @@ class InstanceLinkMessageTest {
     fun `a song catalog update hands the catalog over`() {
         val songs = mutableListOf<Any>()
         val c = InstanceLinkClient(
-            onStatusChanged = { }, onScheduleUpdated = { }, onLiveStateUpdated = { },
-            onDisplayCleared = { }, onSongSectionSelected = { },
-            onPresentationSlideChanged = { _, _, _, _, _ -> }, onSongsUpdated = { songs += it },
+            onStatusChanged = { },
+            onScheduleUpdated = { },
+            onLiveStateUpdated = { },
+            onDisplayCleared = { },
+            onSongSectionSelected = { },
+            onPresentationSlideChanged = { _, _, _, _, _ -> },
+            onSongsUpdated = { songs += it },
         )
         c.handleMessage(envelope(Constants.WS_EVENT_SONGS_UPDATED, """{"song-book":[],"songBooks":0,"total":0}"""))
         assertEquals(1, songs.size)
@@ -282,7 +294,7 @@ class InstanceLinkMessageTest {
 
         // The message ktor actually produces, from a report in the field.
         val redacted = ConnectFailures.redactedConnectFailure(
-            "Connect timeout has expired [url=ws://192.168.1.100:8765/ws, connect_timeout=5000 ms]"
+            "Connect timeout has expired [url=ws://192.168.1.100:8765/ws, connect_timeout=5000 ms]",
         )
 
         assertEquals(
@@ -434,8 +446,8 @@ class InstanceLinkMessageTest {
         assertEquals(
             "timeout",
             ConnectFailures.classifyConnectFailure(
-                ConnectTimeoutException("Connect timeout has expired [url=ws://host:8763/ws]")
-            )
+                ConnectTimeoutException("Connect timeout has expired [url=ws://host:8763/ws]"),
+            ),
         )
     }
 

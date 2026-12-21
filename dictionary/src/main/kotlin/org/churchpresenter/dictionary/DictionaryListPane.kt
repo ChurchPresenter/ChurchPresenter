@@ -1,21 +1,14 @@
 package org.churchpresenter.dictionary
 
-import org.churchpresenter.hosanna.composables.interaction.rowClick
-import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
-import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
-import org.churchpresenter.hosanna.composables.chip.FilterChip
-import org.churchpresenter.hosanna.composables.model.MenuEntry
-import org.churchpresenter.hosanna.composables.field.Dropdown
-import androidx.compose.ui.focus.focusProperties
-import org.churchpresenter.sharedui.utils.UsageEvent
-import org.churchpresenter.sharedui.utils.UsageEvents
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
+import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -25,43 +18,49 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.ui.draw.clip
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.core.models.dictionary.StrongsEntry
+import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.interaction.rowClick
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.sharedui.composables.BibleListRowShape
+import org.churchpresenter.sharedui.composables.SearchFieldFocus
+import org.churchpresenter.sharedui.composables.bibleRowColors
+import org.churchpresenter.sharedui.composables.rememberRowHover
+import org.churchpresenter.sharedui.composables.rowPad
+import org.churchpresenter.sharedui.utils.UsageEvent
+import org.churchpresenter.sharedui.utils.UsageEvents
 import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.dictionary_bible_primary
+import org.churchpresenter.strings.generated.resources.dictionary_bible_select
 import org.churchpresenter.strings.generated.resources.dictionary_entry_count
 import org.churchpresenter.strings.generated.resources.dictionary_filter_all
 import org.churchpresenter.strings.generated.resources.dictionary_filter_greek
 import org.churchpresenter.strings.generated.resources.dictionary_filter_hebrew
-import org.churchpresenter.strings.generated.resources.dictionary_bible_primary
-import org.churchpresenter.strings.generated.resources.dictionary_bible_select
 import org.churchpresenter.strings.generated.resources.dictionary_loading
 import org.churchpresenter.strings.generated.resources.dictionary_no_results
 import org.churchpresenter.strings.generated.resources.dictionary_search_hint
-import org.churchpresenter.core.models.dictionary.StrongsEntry
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.composables.BibleListRowShape
-import org.churchpresenter.sharedui.composables.bibleRowColors
-import org.churchpresenter.sharedui.composables.rememberRowHover
-import org.churchpresenter.sharedui.composables.rowPad
-import org.churchpresenter.sharedui.composables.SearchFieldFocus
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
@@ -70,6 +69,7 @@ import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
+import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -136,10 +136,10 @@ private fun LanguageChips(viewModel: DictionaryViewModel) {
         DictionaryLanguageFilter.entries.forEach { filter ->
             FilterChip(
                 label = when (filter) {
-                            DictionaryLanguageFilter.ALL -> stringResource(Res.string.dictionary_filter_all)
-                            DictionaryLanguageFilter.HEBREW -> stringResource(Res.string.dictionary_filter_hebrew)
-                            DictionaryLanguageFilter.GREEK -> stringResource(Res.string.dictionary_filter_greek)
-                        },
+                    DictionaryLanguageFilter.ALL -> stringResource(Res.string.dictionary_filter_all)
+                    DictionaryLanguageFilter.HEBREW -> stringResource(Res.string.dictionary_filter_hebrew)
+                    DictionaryLanguageFilter.GREEK -> stringResource(Res.string.dictionary_filter_greek)
+                },
                 selected = viewModel.filterLanguage == filter,
                 onSelectedChange = { viewModel.setLanguageFilter(filter) },
             )
@@ -159,7 +159,7 @@ private fun BibleSelector(viewModel: DictionaryViewModel) {
             .padding(horizontal = spacing12)
             .padding(bottom = spacing08),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing08)
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         Dropdown(
             entries = bibleOptions.map { MenuEntry.Item(key = it.first, label = it.second) },
@@ -320,8 +320,7 @@ private fun DictionaryEntryRow(
         ) {
             Text(
                 text = entry.number,
-                style = AppTheme.typography.captionSmall,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.captionSmallBold,
                 color = numberColor,
                 modifier = Modifier.padding(horizontal = spacing06, vertical = spacing02),
                 maxLines = 1,

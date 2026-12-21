@@ -1,18 +1,17 @@
 package org.churchpresenter.serverui
 
-import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
+import org.churchpresenter.hosanna.composables.selection.SwitchControl
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.server.DevicePermission
 import org.churchpresenter.server.DevicePermissions
 import org.churchpresenter.strings.generated.resources.Res
@@ -22,10 +21,10 @@ import org.churchpresenter.strings.generated.resources.device_permission_control
 import org.churchpresenter.strings.generated.resources.device_permission_control_output_desc
 import org.churchpresenter.strings.generated.resources.device_permission_go_live
 import org.churchpresenter.strings.generated.resources.device_permission_go_live_desc
-import org.churchpresenter.strings.generated.resources.device_permission_remove_from_schedule
-import org.churchpresenter.strings.generated.resources.device_permission_remove_from_schedule_desc
 import org.churchpresenter.strings.generated.resources.device_permission_plan_calendar
 import org.churchpresenter.strings.generated.resources.device_permission_plan_calendar_desc
+import org.churchpresenter.strings.generated.resources.device_permission_remove_from_schedule
+import org.churchpresenter.strings.generated.resources.device_permission_remove_from_schedule_desc
 import org.churchpresenter.strings.generated.resources.device_permission_show_toasts
 import org.churchpresenter.strings.generated.resources.device_permission_show_toasts_desc
 import org.churchpresenter.strings.generated.resources.device_permission_upload_files
@@ -34,14 +33,14 @@ import org.churchpresenter.strings.generated.resources.remote_client_no_toasts
 import org.churchpresenter.strings.generated.resources.remote_client_permissions_all
 import org.churchpresenter.strings.generated.resources.remote_client_permissions_count
 import org.churchpresenter.strings.generated.resources.remote_client_permissions_note
-import org.churchpresenter.theme.components.toggleRow
-import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing52
+import org.churchpresenter.theme.components.toggleRow
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
 
 /** The permissions that refuse something when switched off; the toasts are not one of them. */
 private val GATES = DevicePermission.entries - DevicePermission.SHOW_TOASTS
@@ -107,7 +106,7 @@ private fun PermissionSwitch(
         horizontalArrangement = Arrangement.spacedBy(spacing12),
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            Text(title, style = AppTheme.typography.caption, fontWeight = FontWeight.SemiBold)
+            Text(title, style = AppTheme.typography.captionSemiBold)
             DimText(description, small = true)
         }
         SwitchControl(checked = checked, onCheckedChange = null, interactionSource = interaction)

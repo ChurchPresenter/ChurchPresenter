@@ -1,8 +1,8 @@
 package org.churchpresenter.canvas
 
+import kotlinx.coroutines.runBlocking
 import org.churchpresenter.sharedui.utils.CommandResult
 import org.churchpresenter.sharedui.utils.CommandRunner
-import kotlinx.coroutines.runBlocking
 import java.awt.Rectangle
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.test.Test
@@ -72,7 +72,7 @@ class CaptureParsingEdgeCasesTest {
                 listOf("Selected pixel format (yuv420p) is not supported by the input device."),
                 emptyList(),
                 emptySet(),
-            )
+            ),
         )
     }
 
@@ -84,7 +84,7 @@ class CaptureParsingEdgeCasesTest {
                 listOf("Selected framerate (29.970030) is not supported by the device."),
                 emptyList(),
                 emptySet(),
-            )
+            ),
         )
     }
 
@@ -97,7 +97,7 @@ class CaptureParsingEdgeCasesTest {
                 listOf("Supported framerates:", "  60.000000"),
                 listOf(CameraFormat(1920, 1080, 25)),
                 emptySet(),
-            )
+            ),
         )
     }
 
@@ -239,7 +239,10 @@ class CaptureParsingEdgeCasesTest {
     @Test
     fun `open windows on Windows come from the window manager, never from a command`() {
         val asked = mutableListOf<List<String>>()
-        val windows = openWindowsFor("windows 11") { command, _ -> asked += command; CommandResult(0, "") }
+        val windows = openWindowsFor("windows 11") { command, _ ->
+            asked += command
+            CommandResult(0, "")
+        }
 
         assertTrue(asked.isEmpty(), "no xprop, wmctrl or osascript is run")
         assertTrue(windows.all { it.title.isNotBlank() })

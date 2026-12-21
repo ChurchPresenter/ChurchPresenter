@@ -106,41 +106,27 @@ performance:
 
 # detekt-formatting (ktlint), added to every module from the root build. Every rule that is on is
 # clean and auto-correctable: `./gradlew detekt --auto-correct` fixes what it finds.
-#
-# Deliberately OFF -- each would rewrite a large share of the tree (findings measured 2026-10-09):
-#   Indentation 6430 -- most of it the server's route files, whose bodies sit around raw-string
-#     HTML/JS where the indentation is load-bearing; ArgumentListWrapping 5084; Wrapping 3027;
-#   ImportOrdering 1352; MultiLineIfElse 1049; NoMultipleSpaces 1032 (aligned tables and comments);
-#   ParameterListWrapping 141; AnnotationOnSeparateLine 108; TrailingCommaOnCallSite and
-#   TrailingCommaOnDeclarationSite; Filename 4 (each needs a rename);
-#   MaximumLineLength -- detekt's own MaxLineLength (style:) is the one in force.
 formatting:
   active: true
   autoCorrect: true
   Indentation:
-    active: false
+    active: true
   ArgumentListWrapping:
-    active: false
+    active: true
   Wrapping:
-    active: false
+    active: true
   ImportOrdering:
-    active: false
+    active: true
   MultiLineIfElse:
-    active: false
+    active: true
   NoMultipleSpaces:
-    active: false
+    active: true
   ParameterListWrapping:
-    active: false
-  AnnotationOnSeparateLine:
-    active: false
+    active: true
   TrailingCommaOnCallSite:
-    active: false
+    active: true
   TrailingCommaOnDeclarationSite:
-    active: false
-  Filename:
-    active: false
-  MaximumLineLength:
-    active: false
+    active: true
   FinalNewline:
     active: true
   NoTrailingSpaces:

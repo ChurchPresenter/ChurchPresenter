@@ -118,10 +118,12 @@ class TimelineEvaluatorTest {
             Step(
                 listOf(
                     entrance(
-                        "a", EffectSpec.Pulse(EffectSpec.Role.EMPHASIS),
-                        dur = 300, repeat = RepeatSpec.Indefinite,
-                    )
-                )
+                        "a",
+                        EffectSpec.Pulse(EffectSpec.Role.EMPHASIS),
+                        dur = 300,
+                        repeat = RepeatSpec.Indefinite,
+                    ),
+                ),
             ),
             hidden = emptySet(),
         )
@@ -168,7 +170,7 @@ class TimelineEvaluatorTest {
     @Test
     fun `a fly entrance starts offset and arrives at rest`() {
         val e = evaluator(
-            Step(listOf(entrance("a", EffectSpec.Fly(EffectSpec.Role.ENTRANCE, Direction.RIGHT), dur = 500)))
+            Step(listOf(entrance("a", EffectSpec.Fly(EffectSpec.Role.ENTRANCE, Direction.RIGHT), dur = 500))),
         )
         val start = e.evaluate(0, 0).layerStates["a"]!!
         val end = e.evaluate(0, 500).layerStates["a"]!!
@@ -181,7 +183,7 @@ class TimelineEvaluatorTest {
     fun `opposite fly directions displace opposite ways`() {
         fun startX(direction: Direction): Double {
             val e = evaluator(
-                Step(listOf(entrance("a", EffectSpec.Fly(EffectSpec.Role.ENTRANCE, direction), dur = 500)))
+                Step(listOf(entrance("a", EffectSpec.Fly(EffectSpec.Role.ENTRANCE, direction), dur = 500))),
             )
             return e.evaluate(0, 0).layerStates["a"]!!.translateXPt
         }
@@ -191,7 +193,7 @@ class TimelineEvaluatorTest {
     @Test
     fun `a zoom entrance grows to full size`() {
         val e = evaluator(
-            Step(listOf(entrance("a", EffectSpec.Zoom(EffectSpec.Role.ENTRANCE, fromScale = 0.0), dur = 400)))
+            Step(listOf(entrance("a", EffectSpec.Zoom(EffectSpec.Role.ENTRANCE, fromScale = 0.0), dur = 400))),
         )
         assertTrue(e.evaluate(0, 0).layerStates["a"]!!.scaleX < 0.1)
         assertEquals(1.0, e.evaluate(0, 400).layerStates["a"]!!.scaleX, 1e-6)
@@ -210,7 +212,7 @@ class TimelineEvaluatorTest {
     @Test
     fun `a wipe reveals progressively rather than all at once`() {
         val e = evaluator(
-            Step(listOf(entrance("a", EffectSpec.Wipe(EffectSpec.Role.ENTRANCE, Direction.RIGHT), dur = 400)))
+            Step(listOf(entrance("a", EffectSpec.Wipe(EffectSpec.Role.ENTRANCE, Direction.RIGHT), dur = 400))),
         )
         val quarter = e.evaluate(0, 100).layerStates["a"]!!.clip
         val full = e.evaluate(0, 400).layerStates["a"]!!.clip

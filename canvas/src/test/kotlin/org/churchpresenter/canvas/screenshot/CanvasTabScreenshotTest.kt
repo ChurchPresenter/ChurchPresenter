@@ -8,28 +8,28 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.core.models.scene.SceneSource
-import org.churchpresenter.core.models.scene.SourceTransform
 import org.churchpresenter.canvas.CANVAS_DUAL_LAYOUT_TAG
 import org.churchpresenter.canvas.CANVAS_SIZE_BUTTON_TAG
-import org.churchpresenter.canvas.editLayout
 import org.churchpresenter.canvas.CanvasLabel
+import org.churchpresenter.canvas.SceneViewModel
+import org.churchpresenter.canvas.addSource
 import org.churchpresenter.canvas.canvasButton
 import org.churchpresenter.canvas.canvasButtonAt
 import org.churchpresenter.canvas.canvasTab
-import org.churchpresenter.canvas.SceneViewModel
+import org.churchpresenter.canvas.editLayout
+import org.churchpresenter.canvas.selectSource
+import org.churchpresenter.canvas.updateTransform
+import org.churchpresenter.core.models.scene.SceneSource
+import org.churchpresenter.core.models.scene.SourceTransform
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureTo
 import java.awt.Color
 import java.awt.GradientPaint
 import java.awt.image.BufferedImage
 import java.io.File
 import javax.imageio.ImageIO
 import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.sharedui.screenshot.bothThemes
-import org.churchpresenter.canvas.updateTransform
-import org.churchpresenter.canvas.selectSource
-import org.churchpresenter.canvas.addSource
 
 /**
  * Every state of the Canvas tab, in both themes.
@@ -55,7 +55,10 @@ class CanvasTabScreenshotTest {
         // Every state starts from a scene: with none the tab has nothing to draw into and no source
         // panel at all, and a shot of that is the one state `no_scene` already covers.
         canvasTab(
-            seed = { addScene("Sunday Morning"); seed() },
+            seed = {
+                addScene("Sunday Morning")
+                seed()
+            },
             settings = settings,
             width = width,
             themeMode = mode,
@@ -70,7 +73,10 @@ class CanvasTabScreenshotTest {
     private fun selected(name: String, source: SceneSource) = shoot(
         name,
         seed = { addSource(source) },
-        drive = { vm -> vm.selectSource(source.id); waitForIdle() },
+        drive = { vm ->
+            vm.selectSource(source.id)
+            waitForIdle()
+        },
     )
 
     // ── The scene and source lists ──────────────────────────────────────────────────────────────
@@ -133,7 +139,10 @@ class CanvasTabScreenshotTest {
     fun `the canvas size menu, with Landscape and portrait on`() = shoot(
         "canvas_size_menu_dual",
         rootIndex = 1,
-        seed = { stack(); dual() },
+        seed = {
+            stack()
+            dual()
+        },
     ) { _ ->
         onNodeWithTag(CANVAS_SIZE_BUTTON_TAG).performClick()
         waitForIdle()
@@ -180,7 +189,10 @@ class CanvasTabScreenshotTest {
     fun `turning the second layout off asks first`() = shoot(
         "dual_layout_off_confirm",
         rootIndex = 1,
-        seed = { stack(); dual() },
+        seed = {
+            stack()
+            dual()
+        },
     ) { _ ->
         onNodeWithTag(CANVAS_SIZE_BUTTON_TAG).performClick()
         waitForIdle()
@@ -231,6 +243,20 @@ class CanvasTabScreenshotTest {
             id = "qr-1",
             name = "QR Code",
             content = "https://example.church/give",
+            transform = SourceTransform(x = 0.35f, y = 0.3f, width = 0.3f, height = 0.4f),
+        ),
+    )
+
+    /** A Wi-Fi code swaps the content field for the network's name, password and security. */
+    @Test
+    fun `a wifi qr source`() = selected(
+        "source_qr_wifi",
+        SceneSource.QRCodeSource(
+            id = "qr-2",
+            name = "QR Code",
+            contentType = "wifi",
+            wifiSsid = "Church Guest",
+            wifiPassword = "welcome",
             transform = SourceTransform(x = 0.35f, y = 0.3f, width = 0.3f, height = 0.4f),
         ),
     )
@@ -345,7 +371,7 @@ class CanvasTabScreenshotTest {
                 maximizedLayout = it.maximizedLayout.copy(
                     canvasLeftPanelWidthDp = 320,
                     canvasRightPanelWidthDp = 380,
-                )
+                ),
             )
         },
         seed = { addSource(SceneSource.TextSource(id = "s1", name = "Welcome", text = "Welcome")) },
@@ -364,7 +390,7 @@ class CanvasTabScreenshotTest {
                 text = "9:00 and 10:30",
                 transform = SourceTransform(x = 0.1f, y = 0.82f, width = 0.8f, height = 0.12f),
                 fontSize = 32,
-            )
+            ),
         )
     }
 

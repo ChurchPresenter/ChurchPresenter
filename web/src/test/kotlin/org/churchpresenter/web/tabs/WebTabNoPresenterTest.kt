@@ -44,7 +44,8 @@ class WebTabNoPresenterTest {
         webButton(WebLabel.ADD_TO_SCHEDULE).performClick()
 
         assertEquals(
-            listOf("https://example.org" to "https://example.org"), reports.scheduled,
+            listOf("https://example.org" to "https://example.org"),
+            reports.scheduled,
             "the scheme is still prepended, and the URL still stands in for the title the " +
                 "missing presenter would have supplied",
         )

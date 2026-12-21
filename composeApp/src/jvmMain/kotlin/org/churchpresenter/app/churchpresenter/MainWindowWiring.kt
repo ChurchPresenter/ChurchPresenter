@@ -1,49 +1,49 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.settings.operatorSongSettings
-import org.churchpresenter.liveoutput.clearFromOperator
-import org.churchpresenter.liveoutput.toggleProp
-import org.churchpresenter.liveoutput.setPropOn
-import org.churchpresenter.liveoutput.propsOnAir
-import org.churchpresenter.liveoutput.showMessage
-import org.churchpresenter.liveshow.Cue
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
-import org.churchpresenter.settings.withWallCommand
-import org.churchpresenter.liveoutput.clearGroup
-import org.churchpresenter.liveoutput.clearLayer
-import org.churchpresenter.liveoutput.layerForName
-import org.churchpresenter.server.broadcastDisplayCleared
-import org.churchpresenter.server.broadcastSongSectionSelected
-import org.churchpresenter.server.updateBrowserSourceTranspose
-import org.churchpresenter.dialogs.text
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.input.key.type
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.snapshotFlow
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.tooltip_clear_display
+import androidx.compose.ui.input.key.type
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.churchpresenter.server.RemoteActivityNotification
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.lowerthird.LowerThirdSequencer
 import org.churchpresenter.calendar.CalendarFileWatcher
+import org.churchpresenter.calendar.CueRunner
 import org.churchpresenter.calendar.seedCalendarFolder
 import org.churchpresenter.diagnostics.Log
-import java.io.IOException
-import org.churchpresenter.calendar.CueRunner
+import org.churchpresenter.dialogs.text
+import org.churchpresenter.liveoutput.clearFromOperator
+import org.churchpresenter.liveoutput.clearGroup
+import org.churchpresenter.liveoutput.clearLayer
+import org.churchpresenter.liveoutput.layerForName
+import org.churchpresenter.liveoutput.propsOnAir
+import org.churchpresenter.liveoutput.setPropOn
+import org.churchpresenter.liveoutput.showMessage
+import org.churchpresenter.liveoutput.toggleProp
+import org.churchpresenter.liveshow.Cue
+import org.churchpresenter.lowerthird.LowerThirdSequencer
+import org.churchpresenter.server.RemoteActivityNotification
+import org.churchpresenter.server.broadcastDisplayCleared
+import org.churchpresenter.server.broadcastSongSectionSelected
+import org.churchpresenter.server.updateBrowserSourceTranspose
 import org.churchpresenter.settings.calendarFolder
 import org.churchpresenter.settings.macroNamed
+import org.churchpresenter.settings.operatorSongSettings
 import org.churchpresenter.settings.utils.AppDataDir
+import org.churchpresenter.settings.withWallCommand
+import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.utils.UsageEvent
 import org.churchpresenter.sharedui.utils.UsageEvents
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.tooltip_clear_display
 import org.jetbrains.compose.resources.stringResource
+import java.io.IOException
 
 /** The cue engine and the service auto-loader, running for the whole session. */
 @Composable
@@ -130,6 +130,34 @@ internal fun MainWindowScope.CalendarAutomationWiring() {
     }
 }
 
+/** The lower third a sequence puts up, and takes down when it has run. */
+@Composable
+private fun MainWindowScope.LowerThirdSequenceWiring() {
+    with(root) {
+        LaunchedEffect(Unit) {
+            LowerThirdSequencer.onShow.collect { req ->
+                presenterManager.setLottieContent(
+                    req.json,
+                    req.pauseAtFrame,
+                    req.pauseFrame,
+                    req.pauseDurationMs,
+                    req.name,
+                )
+                presenterManager.setPresentingMode(Presenting.LOWER_THIRD)
+                presenterManager.setShowPresenterWindow(true)
+            }
+        }
+        val overlayEndClearsDisplay by rememberUpdatedState(appSettings.projectionSettings.overlayEndClearsDisplay)
+        LaunchedEffect(Unit) {
+            // Only while the lower third is still up: the sequence runs on its own clock, and by the
+            // time it ends the operator may have moved on.
+            LowerThirdSequencer.onClear.collect {
+                presenterManager.overlayFinished(Presenting.LOWER_THIRD, overlayEndClearsDisplay)
+            }
+        }
+    }
+}
+
 /** Commands from the Companion server and the lower-third sequencer, applied to the outputs. */
 @Composable
 internal fun MainWindowScope.ServerCommandWiring() {
@@ -202,23 +230,7 @@ internal fun MainWindowScope.ServerCommandWiring() {
             }
         }
 
-        LaunchedEffect(Unit) {
-            LowerThirdSequencer.onShow.collect { req ->
-                presenterManager.setLottieContent(
-                    req.json, req.pauseAtFrame, req.pauseFrame, req.pauseDurationMs, req.name
-                )
-                presenterManager.setPresentingMode(Presenting.LOWER_THIRD)
-                presenterManager.setShowPresenterWindow(true)
-            }
-        }
-        val overlayEndClearsDisplay by rememberUpdatedState(appSettings.projectionSettings.overlayEndClearsDisplay)
-        LaunchedEffect(Unit) {
-            // Only while the lower third is still up: the sequence runs on its own clock, and by the
-            // time it ends the operator may have moved on.
-            LowerThirdSequencer.onClear.collect {
-                presenterManager.overlayFinished(Presenting.LOWER_THIRD, overlayEndClearsDisplay)
-            }
-        }
+        LowerThirdSequenceWiring()
         LaunchedEffect(Unit) {
             companionServer.onQADisplay.collect { question ->
                 if (question != null) {
@@ -288,7 +300,7 @@ internal fun MainWindowScope.ServerBroadcastWiring() {
         }
 
         val clearDisplayTitle by rememberUpdatedState(
-            stringResource(Res.string.tooltip_clear_display)
+            stringResource(Res.string.tooltip_clear_display),
         )
         LaunchedEffect(Unit) {
             companionServer.onInstantAction.collect { action ->
@@ -299,8 +311,8 @@ internal fun MainWindowScope.ServerBroadcastWiring() {
                         title = remoteActivityTitle(type, clearDisplayTitle, action.title.text()),
                         detail = action.detail.text(),
                         clientId = action.clientId,
-                        clientLabel = remoteClientManager.getLabel(action.clientId)
-                    )
+                        clientLabel = remoteClientManager.getLabel(action.clientId),
+                    ),
                 )
             }
         }

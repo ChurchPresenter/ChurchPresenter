@@ -14,15 +14,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.awt.SwingPanel
 import androidx.compose.ui.graphics.Color
-import org.churchpresenter.sharedui.composables.LocalOutputCursorHidden
-import org.churchpresenter.sharedui.composables.outputCursorScript
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.web.offscreen.OffscreenPage
-import org.churchpresenter.web.offscreen.OffscreenWebControl
-import org.churchpresenter.web.offscreen.OwnOffscreenPage
-import org.churchpresenter.web.offscreen.OffscreenWebView
-import org.churchpresenter.web.offscreen.SentMessagePump
 import androidx.compose.ui.graphics.ImageBitmap
+import kotlinx.coroutines.delay
 import me.friwi.jcefmaven.CefAppBuilder
 import me.friwi.jcefmaven.MavenCefAppHandlerAdapter
 import me.friwi.jcefmaven.impl.progress.ConsoleProgressHandler
@@ -31,15 +24,22 @@ import org.cef.CefClient
 import org.cef.browser.CefBrowser
 import org.cef.browser.CefFrame
 import org.cef.network.CefRequest
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.LocalOutputCursorHidden
+import org.churchpresenter.sharedui.composables.outputCursorScript
+import org.churchpresenter.web.offscreen.OffscreenPage
+import org.churchpresenter.web.offscreen.OffscreenWebControl
+import org.churchpresenter.web.offscreen.OffscreenWebView
+import org.churchpresenter.web.offscreen.OwnOffscreenPage
+import org.churchpresenter.web.offscreen.SentMessagePump
 import java.awt.Component
 import java.awt.Rectangle
 import java.awt.Robot
 import java.awt.image.BufferedImage
 import java.io.File
-import kotlin.system.exitProcess
-import javax.swing.Timer
-import kotlinx.coroutines.delay
 import java.lang.invoke.MethodHandles
+import javax.swing.Timer
+import kotlin.system.exitProcess
 
 /**
  * Free space JCEF needs to unpack, with room to spare — the download is a bundled Chromium and runs
@@ -79,7 +79,7 @@ internal object JcefInstall {
     internal fun rootCandidates(
         osName: String = System.getProperty("os.name", ""),
         programData: String? = System.getenv("ProgramData"),
-        homeDir: String = System.getProperty("user.home")
+        homeDir: String = System.getProperty("user.home"),
     ): List<File> {
         val home = File(homeDir, ".churchpresenter")
         if (!osName.lowercase().contains("win")) return listOf(home)
@@ -124,13 +124,24 @@ internal object JcefInstall {
      * "policy" when [message] is a machine refusing to load the library, or null for a real failure.
      *
      * Matched on the message because it is only knowable after the load has been attempted — unlike
-     * [installBlocker], whose two causes can be asked about beforehand. Matching English wording is
-     * a real limitation and the reason this only ever *suppresses* an event: a localised Windows
+     * [installBlocker], whose two causes can be asked about beforehand. Matching wording is a real
+     * limitation and the reason this only ever *suppresses* an event: Windows' Application Control
+     * message is matched in English and in the app's other main languages, and any other language
      * falls through and is reported as before, which is the safe direction to be wrong in.
      */
     internal fun policyBlock(message: String?): String? {
         val text = message?.lowercase() ?: return null
-        val blocked = listOf("application control policy", "blocked by group policy", "blocked this file")
+        val blocked = listOf(
+            "application control policy",
+            "blocked by group policy",
+            "blocked this file",
+            "control de aplicaciones",
+            "contrôle d'application",
+            "controle de aplicativo",
+            "anwendungssteuerung",
+            "управления приложениями",
+            "керування програмами",
+        )
         return if (blocked.any { it in text }) "policy" else null
     }
 
@@ -333,7 +344,7 @@ object CefManager {
 
     internal fun isUnsupportedMacOS(
         osName: String = System.getProperty("os.name", ""),
-        osVersion: String = System.getProperty("os.version", "")
+        osVersion: String = System.getProperty("os.version", ""),
     ): Boolean {
         if (!osName.lowercase().contains("mac")) return false
         val major = osVersion.substringBefore('.').toIntOrNull() ?: return false
@@ -386,13 +397,15 @@ object CefManager {
             @Suppress("DEPRECATION")
             val trustedLookup = unsafe.getObject(
                 unsafe.staticFieldBase(implLookupField),
-                unsafe.staticFieldOffset(implLookupField)
+                unsafe.staticFieldOffset(implLookupField),
             ) as MethodHandles.Lookup
 
             // IMPL_LOOKUP is fully trusted — findVirtual succeeds on package-private methods
             val mt = java.lang.invoke.MethodType.methodType(Void.TYPE, String::class.java)
             val mh = trustedLookup.findVirtual(
-                Module::class.java, "implAddExportsToAllUnnamed", mt
+                Module::class.java,
+                "implAddExportsToAllUnnamed",
+                mt,
             )
             packages.forEach { pkg -> mh.invokeWithArguments(javaDesktop, pkg) }
         }.onSuccess { return }
@@ -416,7 +429,10 @@ object CefManager {
             legacyDirs.forEach { dir ->
                 runCatching { if (dir.isDirectory) dir.deleteRecursively() }
             }
-        }.apply { isDaemon = true; name = "jcef-legacy-cleanup" }.start()
+        }.apply {
+            isDaemon = true
+            name = "jcef-legacy-cleanup"
+        }.start()
     }
 
     /**
@@ -547,7 +563,7 @@ class WebNavController(browser: CefBrowser? = null) {
     companion object {
         const val MOBILE_USER_AGENT =
             "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) " +
-            "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+                "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
     }
 }
 
@@ -675,7 +691,9 @@ internal fun EmbeddedBrowser(
             Timer(SNAPSHOT_INTERVAL_MS) {
                 captureSnapshot(browser.getUIComponent(), capture)?.let(onSnapshot)
             }.also { it.start() }
-        } else null
+        } else {
+            null
+        }
 
         onDispose {
             timer?.stop()
@@ -762,6 +780,6 @@ fun WebsitePresenter(
         onSnapshot = onSnapshot,
         onBrowserCreated = onBrowserCreated,
         onUrlChanged = onUrlChanged,
-        onTitleChanged = onTitleChanged
+        onTitleChanged = onTitleChanged,
     )
 }

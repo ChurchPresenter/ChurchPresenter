@@ -1,10 +1,8 @@
 package org.churchpresenter.bibletab
 
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.sharedui.utils.UsageEventStore
-import org.churchpresenter.sharedui.utils.UsageEvents
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.State
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import kotlinx.coroutines.CoroutineDispatcher
@@ -17,14 +15,16 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
-import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.bible.Bible
 import org.churchpresenter.bible.BibleLoadError
 import org.churchpresenter.bible.BibleSearch
 import org.churchpresenter.core.models.bible.SelectedVerse
-import androidx.compose.runtime.derivedStateOf
-import java.io.File
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleSyncMode
+import org.churchpresenter.sharedui.utils.UsageEventStore
+import org.churchpresenter.sharedui.utils.UsageEvents
+import java.io.File
 
 private const val MAX_HISTORY_ENTRIES = 50
 internal const val ASCII_LIMIT = 128
@@ -260,7 +260,7 @@ class BibleViewModel(
 
     internal val _textMatchLevel = mutableStateOf(
         runCatching { TextMatchLevel.valueOf(appSettings.bibleEngineSettings.textMatchLevel.uppercase()) }
-            .getOrDefault(TextMatchLevel.OFF)
+            .getOrDefault(TextMatchLevel.OFF),
     )
 
     val textMatchLevel: State<TextMatchLevel> = _textMatchLevel
@@ -274,7 +274,7 @@ class BibleViewModel(
 
     internal val _continuationSpeed = mutableStateOf(
         runCatching { ContinuationSpeed.valueOf(appSettings.bibleEngineSettings.continuationSpeed.uppercase()) }
-            .getOrDefault(ContinuationSpeed.BALANCED)
+            .getOrDefault(ContinuationSpeed.BALANCED),
     )
 
     val continuationSpeed: State<ContinuationSpeed> = _continuationSpeed
@@ -300,7 +300,7 @@ class BibleViewModel(
         val chapter: Int,
         val verseNumber: Int,
         val verseText: String,
-        val verseRange: String = ""
+        val verseRange: String = "",
     ) {
         val displayText: String
             get() = if (verseRange.isNotEmpty()) "$bookName $chapter:$verseRange" else "$bookName $chapter:$verseNumber"
@@ -342,8 +342,11 @@ class BibleViewModel(
         if (numbers.size == 1) return numbers.first().toString()
         val sorted = numbers.sorted()
         val isContiguous = sorted.zipWithNext().all { (a, b) -> b == a + 1 }
-        return if (isContiguous) "${sorted.first()}-${sorted.last()}"
-        else sorted.joinToString(",")
+        return if (isContiguous) {
+            "${sorted.first()}-${sorted.last()}"
+        } else {
+            sorted.joinToString(",")
+        }
     }
 
     companion object {
@@ -366,7 +369,7 @@ class BibleViewModel(
             "matthew", "mark", "luke", "john", "acts", "romans",
             "1 corinthians", "2 corinthians", "galatians", "ephesians", "philippians", "colossians",
             "1 thessalonians", "2 thessalonians", "1 timothy", "2 timothy", "titus", "philemon",
-            "hebrews", "james", "1 peter", "2 peter", "1 john", "2 john", "3 john", "jude", "revelation"
+            "hebrews", "james", "1 peter", "2 peter", "1 john", "2 john", "3 john", "jude", "revelation",
         )
     }
 
@@ -417,7 +420,7 @@ class BibleViewModel(
 
     internal val remoteBibleCacheDir = File(
         System.getProperty("user.home"),
-        ".churchpresenter/instance-link/cache/bibles"
+        ".churchpresenter/instance-link/cache/bibles",
     )
 
     internal val actedDetectionKeys = HashSet<String>()

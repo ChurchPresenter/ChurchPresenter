@@ -1,8 +1,5 @@
 package org.churchpresenter.converter.viewmodel
 
-import org.churchpresenter.converter.ui.ConvertState
-import org.churchpresenter.converter.ui.RenameEntry
-import org.churchpresenter.converter.ui.buildRenamePreview
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -13,6 +10,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.churchpresenter.converter.ui.ConvertState
+import org.churchpresenter.converter.ui.RenameEntry
+import org.churchpresenter.converter.ui.buildRenamePreview
 import java.io.File
 import java.io.IOException
 

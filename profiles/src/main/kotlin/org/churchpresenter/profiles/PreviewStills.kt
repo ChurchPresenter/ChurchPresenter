@@ -7,9 +7,9 @@ import kotlinx.coroutines.withTimeoutOrNull
 import org.churchpresenter.canvas.SharedCameraFrameCache
 import org.churchpresenter.core.models.camera.CameraDeviceRef
 import org.churchpresenter.core.models.camera.asCameraSource
-import java.io.File
-import org.churchpresenter.slides.utils.PictureDecoder
 import org.churchpresenter.media.utils.VideoFirstFrame
+import org.churchpresenter.slides.utils.PictureDecoder
+import java.io.File
 
 /**
  * The still pictures a settings preview draws a background with: a picture decoded at the size it

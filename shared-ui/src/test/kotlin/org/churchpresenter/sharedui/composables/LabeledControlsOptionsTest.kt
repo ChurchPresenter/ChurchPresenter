@@ -21,7 +21,9 @@ class LabeledControlsOptionsTest {
         setContent {
             ChurchPresenterTheme(themeMode = ThemeMode.LIGHT) {
                 LabeledCheckbox(
-                    checked = true, onCheckedChange = { changes += it }, label = "Show reference",
+                    checked = true,
+                    onCheckedChange = { changes += it },
+                    label = "Show reference",
                     supporting = "Under each verse",
                 )
             }
@@ -38,7 +40,10 @@ class LabeledControlsOptionsTest {
         setContent {
             ChurchPresenterTheme(themeMode = ThemeMode.DARK) {
                 LabeledRadioButton(
-                    selected = false, onClick = { clicks++ }, label = "Verse only", supporting = "One per slide",
+                    selected = false,
+                    onClick = { clicks++ },
+                    label = "Verse only",
+                    supporting = "One per slide",
                 )
             }
         }
@@ -54,7 +59,10 @@ class LabeledControlsOptionsTest {
         setContent {
             ChurchPresenterTheme(themeMode = ThemeMode.LIGHT) {
                 LabeledSwitch(
-                    checked = false, onCheckedChange = { changes += it }, label = "Loop", supporting = "Until stopped",
+                    checked = false,
+                    onCheckedChange = { changes += it },
+                    label = "Loop",
+                    supporting = "Until stopped",
                 )
             }
         }

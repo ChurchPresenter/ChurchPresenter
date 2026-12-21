@@ -2,9 +2,11 @@ package org.churchpresenter.calendar.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,54 +15,48 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.Icons
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
-import org.churchpresenter.hosanna.composables.surface.VerticalDivider
+import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.material.icons.filled.QrCode2
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.runtime.rememberCoroutineScope
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import androidx.compose.runtime.collectAsState
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.churchpresenter.calendar.CalendarFileWatcher
 import org.churchpresenter.calendar.CalendarHost
-import org.churchpresenter.calendar.CalendarUsage
-import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.calendar.CalendarSource
 import org.churchpresenter.calendar.CalendarState
 import org.churchpresenter.calendar.CalendarStore
+import org.churchpresenter.calendar.CalendarUsage
 import org.churchpresenter.calendar.CueFeed
 import org.churchpresenter.calendar.PresetStore
 import org.churchpresenter.calendar.fireCue
+import org.churchpresenter.calendar.generated.resources.Res
 import org.churchpresenter.calendar.generated.resources.calendar_all_manual
+import org.churchpresenter.calendar.generated.resources.calendar_all_saved
 import org.churchpresenter.calendar.generated.resources.calendar_auto_start_one
 import org.churchpresenter.calendar.generated.resources.calendar_auto_starts
-import org.churchpresenter.calendar.model.rowsForSchedule
-import org.churchpresenter.calendar.model.timingForSchedule
-import org.churchpresenter.calendar.generated.resources.Res
-import org.churchpresenter.calendar.generated.resources.calendar_all_saved
 import org.churchpresenter.calendar.generated.resources.calendar_close
+import org.churchpresenter.calendar.generated.resources.calendar_cloud_invite
 import org.churchpresenter.calendar.generated.resources.calendar_dismiss
 import org.churchpresenter.calendar.generated.resources.calendar_header_sub_one
 import org.churchpresenter.calendar.generated.resources.calendar_header_sub_other
@@ -69,41 +65,45 @@ import org.churchpresenter.calendar.generated.resources.calendar_lost_body
 import org.churchpresenter.calendar.generated.resources.calendar_lost_title
 import org.churchpresenter.calendar.generated.resources.calendar_recovered_body
 import org.churchpresenter.calendar.generated.resources.calendar_recovered_title
+import org.churchpresenter.calendar.generated.resources.calendar_settings_open
 import org.churchpresenter.calendar.generated.resources.calendar_title
 import org.churchpresenter.calendar.generated.resources.calendar_today
-import androidx.compose.material.icons.filled.QrCode2
-import androidx.compose.material.icons.filled.Settings
-import org.churchpresenter.calendar.generated.resources.calendar_cloud_invite
-import org.churchpresenter.calendar.generated.resources.calendar_settings_open
-import org.churchpresenter.calendar.model.exportRunOfShowPdf
-import org.churchpresenter.calendar.model.safeFileName
 import org.churchpresenter.calendar.model.PdfAudience
 import org.churchpresenter.calendar.model.PlannedService
-import org.churchpresenter.calendar.model.countImages
-import org.churchpresenter.calendar.model.relocatedTo
-import org.churchpresenter.calendar.model.missingTrack
 import org.churchpresenter.calendar.model.PreflightProblem
-import org.churchpresenter.calendar.model.trackRelocated
-import org.churchpresenter.calendar.model.pointedPath
-import org.churchpresenter.calendar.model.fix
 import org.churchpresenter.calendar.model.ProblemFix
+import org.churchpresenter.calendar.model.countImages
+import org.churchpresenter.calendar.model.exportRunOfShowPdf
+import org.churchpresenter.calendar.model.fix
+import org.churchpresenter.calendar.model.missingTrack
 import org.churchpresenter.calendar.model.monthHeading
-import org.jetbrains.compose.resources.stringResource
-import java.io.File
-import java.time.LocalDate
-import java.time.LocalTime
+import org.churchpresenter.calendar.model.pointedPath
+import org.churchpresenter.calendar.model.relocatedTo
+import org.churchpresenter.calendar.model.rowsForSchedule
+import org.churchpresenter.calendar.model.safeFileName
+import org.churchpresenter.calendar.model.timingForSchedule
+import org.churchpresenter.calendar.model.trackRelocated
+import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.surface.VerticalDivider
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_playlist_add
-import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import java.io.File
+import java.time.LocalDate
+import java.time.LocalTime
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /**
  * The Calendar Manager.
@@ -409,7 +409,11 @@ private fun ColumnScope.OpenServicePane(
             // Only ask when replacing would actually discard something.
             if (host.currentSchedule().isEmpty()) {
                 host.loadIntoSchedule(
-                    service.rowsForSchedule(), service.timingForSchedule(), true, service.armed, service.startTime,
+                    service.rowsForSchedule(),
+                    service.timingForSchedule(),
+                    true,
+                    service.armed,
+                    service.startTime,
                 )
                 // The run of show is in the Schedule tab now, which is where the next thing
                 // happens -- so get out of the way.
@@ -688,10 +692,9 @@ private fun RecoveryBanner(source: CalendarSource, onDismiss: () -> Unit) {
                         Res.string.calendar_recovered_title
                     } else {
                         Res.string.calendar_lost_title
-                    }
+                    },
                 ),
-                style = AppTheme.typography.body,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.bodySemiBold,
                 color = scheme.onErrorContainer,
             )
             Text(
@@ -700,7 +703,7 @@ private fun RecoveryBanner(source: CalendarSource, onDismiss: () -> Unit) {
                         Res.string.calendar_recovered_body
                     } else {
                         Res.string.calendar_lost_body
-                    }
+                    },
                 ),
                 style = AppTheme.typography.caption,
                 color = scheme.onErrorContainer,

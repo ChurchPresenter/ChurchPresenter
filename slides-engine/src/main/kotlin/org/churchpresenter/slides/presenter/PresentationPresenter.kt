@@ -1,7 +1,7 @@
 package org.churchpresenter.slides.presenter
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -41,7 +41,7 @@ fun PresentationPresenter(
     animationType: AnimationType = AnimationType.FADE,
     outputRole: String = Constants.OUTPUT_ROLE_NORMAL,
     frozen: Boolean = false,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     if (frame == null || frozen) {
         SlidePresenter(
@@ -51,7 +51,7 @@ fun PresentationPresenter(
             transitionAlpha = transitionAlpha,
             slideOffset = slideOffset,
             animationType = animationType,
-            outputRole = outputRole
+            outputRole = outputRole,
         )
         return
     }
@@ -150,7 +150,7 @@ private fun DrawScope.drawTransition(frame: PresentationFrame, transition: Trans
 private fun DrawScope.drawLayerGroup(
     frame: PresentationFrame,
     layers: List<PlacedLayer>,
-    alphaMultiplier: Float = 1f
+    alphaMultiplier: Float = 1f,
 ) {
     for (layer in layers) {
         drawLayer(frame, layer, alphaMultiplier)
@@ -171,8 +171,9 @@ private fun DrawScope.drawLayer(frame: PresentationFrame, layer: PlacedLayer, al
         // Transforms compose about the layer's center (in its translated position).
         rotate(state.rotationDeg.toFloat(), pivot = Offset(bitmapW / 2f, bitmapH / 2f)) {
             scale(
-                state.scaleX.toFloat(), state.scaleY.toFloat(),
-                pivot = Offset(bitmapW / 2f, bitmapH / 2f)
+                state.scaleX.toFloat(),
+                state.scaleY.toFloat(),
+                pivot = Offset(bitmapW / 2f, bitmapH / 2f),
             ) {
                 val clip = state.clip
                 if (clip != null) {
@@ -180,7 +181,7 @@ private fun DrawScope.drawLayer(frame: PresentationFrame, layer: PlacedLayer, al
                         left = (clip.left * bitmapW).toFloat(),
                         top = (clip.top * bitmapH).toFloat(),
                         right = (clip.right * bitmapW).toFloat(),
-                        bottom = (clip.bottom * bitmapH).toFloat()
+                        bottom = (clip.bottom * bitmapH).toFloat(),
                     ) {
                         drawImage(image = layer.bitmap, alpha = alpha)
                     }

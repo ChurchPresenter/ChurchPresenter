@@ -2,9 +2,6 @@
 
 package org.churchpresenter.app.churchpresenter.composables
 
-import org.churchpresenter.profiles.QUICK_BACKGROUND_SLOTS
-import org.churchpresenter.profiles.quickBackgroundActionFor
-import org.churchpresenter.profiles.quickBackgroundLabel
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -20,13 +17,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.strings.generated.resources.quick_backgrounds
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Refresh
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -37,24 +30,30 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.quick_background_hint
-import org.churchpresenter.strings.generated.resources.quick_background_reset
-import org.churchpresenter.strings.generated.resources.background_scope_title
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.profiles.QUICK_BACKGROUND_SLOTS
 import org.churchpresenter.profiles.SongBackgroundFill
 import org.churchpresenter.profiles.SongBackgroundVideoBadge
+import org.churchpresenter.profiles.quickBackgroundActionFor
+import org.churchpresenter.profiles.quickBackgroundLabel
+import org.churchpresenter.settings.QuickBackground
+import org.churchpresenter.sharedui.composables.ConditionalTooltipArea
 import org.churchpresenter.sharedui.utils.LocalShortcuts
 import org.churchpresenter.sharedui.utils.label
-import org.churchpresenter.settings.QuickBackground
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.composables.ConditionalTooltipArea
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.background_scope_title
+import org.churchpresenter.strings.generated.resources.quick_background_hint
+import org.churchpresenter.strings.generated.resources.quick_background_reset
+import org.churchpresenter.strings.generated.resources.quick_backgrounds
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
+import org.jetbrains.compose.resources.stringResource
 
 internal const val QUICK_BACKGROUND_TRAY_TAG = "quick_background_tray"
 internal const val QUICK_BACKGROUND_HEADER_TAG = "quick_background_header"
@@ -146,9 +145,7 @@ private fun TrayHeader(
             )
             Text(
                 text = stringResource(Res.string.quick_backgrounds).uppercase(),
-                fontSize = AppTheme.typography.micro.fontSize,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 0.9.sp,
+                style = AppTheme.typography.microBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 color = AppTheme.colors.onSurfaceVariant,
@@ -263,8 +260,11 @@ private fun QuickBackgroundTile(
                     .clickable(onClick = onPick)
                     .border(
                         width = 2.dp,
-                        color = if (active) AppTheme.colors.primary
-                        else AppTheme.colors.outlineVariant,
+                        color = if (active) {
+                            AppTheme.colors.primary
+                        } else {
+                            AppTheme.colors.outlineVariant
+                        },
                         shape = AppTheme.shapes.tile,
                     ),
             ) {
@@ -278,8 +278,11 @@ private fun QuickBackgroundTile(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal,
-                color = if (active) AppTheme.colors.onSurface
-                else AppTheme.colors.onSurfaceVariant,
+                color = if (active) {
+                    AppTheme.colors.onSurface
+                } else {
+                    AppTheme.colors.onSurfaceVariant
+                },
             )
         }
     }
@@ -322,8 +325,7 @@ private fun SlotBadge(slot: Int, modifier: Modifier = Modifier) {
     ) {
         Text(
             text = slot.toString(),
-            fontSize = AppTheme.typography.micro.fontSize,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.microBold,
             color = AppTheme.colors.shine.copy(alpha = SLOT_INK_ALPHA),
         )
     }
@@ -334,8 +336,11 @@ private fun SlotBadge(slot: Int, modifier: Modifier = Modifier) {
 private fun slotTooltip(entry: QuickBackground, slot: Int): String {
     val name = quickBackgroundLabel(entry)
     val chord = quickBackgroundActionFor(slot)?.let { LocalShortcuts.current.chordsFor(it).firstOrNull() }
-    return if (chord == null) name
-    else stringResource(Res.string.background_scope_title, name, chord.label())
+    return if (chord == null) {
+        name
+    } else {
+        stringResource(Res.string.background_scope_title, name, chord.label())
+    }
 }
 
 @Composable

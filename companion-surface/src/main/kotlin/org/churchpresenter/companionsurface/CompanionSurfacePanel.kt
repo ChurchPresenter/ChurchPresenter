@@ -16,35 +16,35 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.LazyGridScope
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.companion_satellite_no_host
-import org.churchpresenter.strings.generated.resources.companion_satellite_status_connecting
-import org.churchpresenter.strings.generated.resources.companion_satellite_status_disconnected
-import org.churchpresenter.strings.generated.resources.atem_status_error
-import org.churchpresenter.sharedui.utils.Utils
 import org.churchpresenter.companionsatellite.CompanionConnectionStatus
 import org.churchpresenter.core.models.companion.CompanionSurfacePlacement
 import org.churchpresenter.core.models.companion.CompanionSurfaceSlot
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.settings.CompanionSatelliteSettings
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.sharedui.utils.Utils
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.atem_status_error
+import org.churchpresenter.strings.generated.resources.companion_satellite_no_host
+import org.churchpresenter.strings.generated.resources.companion_satellite_status_connecting
+import org.churchpresenter.strings.generated.resources.companion_satellite_status_disconnected
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * Renders one Companion Satellite connection's live button grid at a given [placement] — status
@@ -63,7 +63,7 @@ fun CompanionSurfacePanel(
      * whatever's left via its own `weight(1f)`, rather than the two being forced into a fixed
      * 50/50 split regardless of how few rows this grid actually needs. False (the Tab placement,
      * which has the whole tab to itself) keeps the panel filling all available space. */
-    sizeToContent: Boolean = false
+    sizeToContent: Boolean = false,
 ) {
     val slot = CompanionSurfaceSlot(connection.id, placement)
     val state = viewModel.connectionStates[slot] ?: CompanionConnectionUiState(slot)
@@ -76,7 +76,7 @@ fun CompanionSurfacePanel(
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(spacing12)
+                horizontalArrangement = Arrangement.spacedBy(spacing12),
             ) {
                 val (statusText, statusColor) = when (state.status) {
                     CompanionConnectionStatus.CONNECTING ->
@@ -98,13 +98,13 @@ fun CompanionSurfacePanel(
         if (!hasHost) {
             Box(
                 modifier = if (sizeToContent) Modifier.fillMaxWidth().height(80.dp) else Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Text(
                     stringResource(Res.string.companion_satellite_no_host),
                     style = AppTheme.typography.reading,
                     color = AppTheme.colors.onSurface.copy(alpha = 0.6f),
-                    textAlign = TextAlign.Center
+                    textAlign = TextAlign.Center,
                 )
             }
             return
@@ -124,7 +124,7 @@ fun CompanionSurfacePanel(
                     button = button,
                     dimAlpha = dimAlpha,
                     enabled = state.status == CompanionConnectionStatus.CONNECTED,
-                    onClick = { viewModel.pressButton(slot, button.index) }
+                    onClick = { viewModel.pressButton(slot, button.index) },
                 )
             }
         }
@@ -146,7 +146,7 @@ fun CompanionSurfacePanel(
                         verticalArrangement = Arrangement.spacedBy(gridSpacing),
                         contentPadding = PaddingValues(vertical = verticalContentPadding),
                         userScrollEnabled = false,
-                        content = buttonCells
+                        content = buttonCells,
                     )
                 }
             }
@@ -163,7 +163,7 @@ fun CompanionSurfacePanel(
                     horizontalArrangement = Arrangement.spacedBy(gridSpacing),
                     verticalArrangement = Arrangement.spacedBy(gridSpacing),
                     contentPadding = PaddingValues(vertical = verticalContentPadding),
-                    content = buttonCells
+                    content = buttonCells,
                 )
             }
         }
@@ -175,7 +175,7 @@ private fun CompanionButtonCell(
     button: CompanionButtonState,
     dimAlpha: Float,
     enabled: Boolean,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
     val backgroundColor = button.color?.let { Utils.parseHexColor(it) }
         ?: AppTheme.colors.surfaceVariant
@@ -185,14 +185,14 @@ private fun CompanionButtonCell(
             .clip(AppTheme.shapes.chip)
             .background(backgroundColor)
             .clickable(enabled = enabled, onClick = onClick),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         val bitmap = button.bitmap
         if (bitmap != null) {
             Image(
                 bitmap = bitmap,
                 contentDescription = button.text,
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier.fillMaxSize(),
             )
         } else if (button.text.isNotBlank()) {
             val textColor = button.textColor?.let { Utils.parseHexColor(it) }
@@ -202,14 +202,14 @@ private fun CompanionButtonCell(
                 style = AppTheme.typography.caption,
                 color = textColor,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.padding(spacing04)
+                modifier = Modifier.padding(spacing04),
             )
         }
         if (dimAlpha > 0f) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(AppTheme.colors.scrim.copy(alpha = dimAlpha))
+                    .background(AppTheme.colors.scrim.copy(alpha = dimAlpha)),
             )
         }
     }

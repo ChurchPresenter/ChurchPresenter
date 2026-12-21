@@ -1,29 +1,29 @@
 package org.churchpresenter.liveoutput.preview
 
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.animateColorAsState
-import org.churchpresenter.strings.generated.resources.full_screen
-import org.churchpresenter.strings.generated.resources.display_lower_third
-import org.churchpresenter.strings.generated.resources.display_stage_monitor
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.BLANK_OUTPUT_PROFILE_ID
+import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.getBrowserSourceOutput
 import org.churchpresenter.settings.getNdiOutput
 import org.churchpresenter.settings.getOmtOutput
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.settings.withBrowserSourceOutput
 import org.churchpresenter.settings.withNdiOutput
 import org.churchpresenter.settings.withOmtOutput
-import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.utils.OutputKind
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.display_lower_third
+import org.churchpresenter.strings.generated.resources.display_stage_monitor
+import org.churchpresenter.strings.generated.resources.full_screen
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 /** The settings change that points output [screenIndex] of [outputKind] at profile [pickedId]. */
 internal fun withPreviewProfile(
@@ -34,16 +34,20 @@ internal fun withPreviewProfile(
     val proj = s.projectionSettings
     val updatedProj = when (outputKind) {
         OutputKind.SCREEN -> proj.withAssignment(
-            screenIndex, proj.getAssignment(screenIndex).copy(activeProfileId = pickedId),
+            screenIndex,
+            proj.getAssignment(screenIndex).copy(activeProfileId = pickedId),
         )
         OutputKind.BROWSER_SOURCE -> proj.withBrowserSourceOutput(
-            screenIndex, proj.getBrowserSourceOutput(screenIndex).copy(activeProfileId = pickedId),
+            screenIndex,
+            proj.getBrowserSourceOutput(screenIndex).copy(activeProfileId = pickedId),
         )
         OutputKind.NDI -> proj.withNdiOutput(
-            screenIndex, proj.getNdiOutput(screenIndex).copy(activeProfileId = pickedId),
+            screenIndex,
+            proj.getNdiOutput(screenIndex).copy(activeProfileId = pickedId),
         )
         OutputKind.OMT -> proj.withOmtOutput(
-            screenIndex, proj.getOmtOutput(screenIndex).copy(activeProfileId = pickedId),
+            screenIndex,
+            proj.getOmtOutput(screenIndex).copy(activeProfileId = pickedId),
         )
     }
     s.copy(projectionSettings = updatedProj)
@@ -59,7 +63,8 @@ internal fun displayModeLabel(displayMode: String): String {
         // single "Lower Third" entry -- so naming it here invented a distinction the rest of the UI
         // does not have.
         Constants.DISPLAY_MODE_LOWER_THIRD_HORIZONTAL,
-        Constants.DISPLAY_MODE_LOWER_THIRD_VERTICAL -> stringResource(Res.string.display_lower_third)
+        Constants.DISPLAY_MODE_LOWER_THIRD_VERTICAL,
+        -> stringResource(Res.string.display_lower_third)
         // Full screen is the remaining mode, and it used to be the one with no chip at all -- so a
         // stack of previews named the two special outputs and left the ordinary ones to be guessed
         // at. It is also the row that has to be there for the header below to be clickable.
@@ -79,7 +84,7 @@ internal fun previewCrossfadeMs(outputSettings: AppSettings): Int {
     if (!bible.crossfade && !songs.crossfade) return 0
     return maxOf(
         if (bible.crossfade) bible.transitionDuration.toInt() else 0,
-        if (songs.crossfade) songs.transitionDuration.toInt() else 0
+        if (songs.crossfade) songs.transitionDuration.toInt() else 0,
     ).coerceAtLeast(MIN_PREVIEW_CROSSFADE_MS)
 }
 
@@ -106,7 +111,7 @@ internal fun previewBorderColor(isLive: Boolean, role: BusRole? = null): Color {
             else -> AppTheme.colors.outlineVariant
         },
         animationSpec = tween(300),
-        label = "border_color"
+        label = "border_color",
     )
     return borderColor
 }

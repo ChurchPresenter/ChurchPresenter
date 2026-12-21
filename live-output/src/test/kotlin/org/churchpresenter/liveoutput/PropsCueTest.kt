@@ -2,6 +2,7 @@
 
 package org.churchpresenter.liveoutput
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -17,7 +18,6 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.layout.Box
 import org.churchpresenter.liveshow.Cue
 import org.churchpresenter.settings.AnnouncementsSettings
 import org.churchpresenter.settings.AppSettings
@@ -121,7 +121,11 @@ class PropsCueTest {
         val file = Files.createTempFile("cp-prop", ".png")
         try {
             val red = BufferedImage(40, 40, BufferedImage.TYPE_INT_RGB).apply {
-                createGraphics().apply { color = java.awt.Color.RED; fillRect(0, 0, 40, 40); dispose() }
+                createGraphics().apply {
+                    color = java.awt.Color.RED
+                    fillRect(0, 0, 40, 40)
+                    dispose()
+                }
             }
             ImageIO.write(red, "png", file.toFile())
             val logo =

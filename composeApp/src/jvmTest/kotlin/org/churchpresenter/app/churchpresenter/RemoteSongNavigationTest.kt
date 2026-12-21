@@ -38,7 +38,11 @@ class RemoteSongNavigationTest {
     }
 
     private val row = ScheduleItem.SongItem(
-        id = "row-1", songNumber = 42, title = "Amazing Grace", songbook = "Hymnal", songId = "Hymnal::42",
+        id = "row-1",
+        songNumber = 42,
+        title = "Amazing Grace",
+        songbook = "Hymnal",
+        songId = "Hymnal::42",
     )
 
     init {

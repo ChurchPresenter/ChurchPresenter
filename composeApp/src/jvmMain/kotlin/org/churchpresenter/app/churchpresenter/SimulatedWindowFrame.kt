@@ -2,9 +2,9 @@ package org.churchpresenter.app.churchpresenter
 
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.window.WindowPosition
-import kotlin.math.roundToInt
 import org.churchpresenter.settings.DisplayRect
 import org.churchpresenter.settings.ScreenAssignment
+import kotlin.math.roundToInt
 
 /** Where a simulated output's window was left, as [ScreenAssignment] keeps it — in dp. */
 internal data class SimulatedWindowFrame(val x: Int, val y: Int, val width: Int, val height: Int)
@@ -54,7 +54,9 @@ internal fun simulatedWindowFrame(position: WindowPosition, size: DpSize): Simul
         null
     } else {
         SimulatedWindowFrame(
-            position.x.value.roundToInt(), position.y.value.roundToInt(),
-            size.width.value.roundToInt(), size.height.value.roundToInt(),
+            position.x.value.roundToInt(),
+            position.y.value.roundToInt(),
+            size.width.value.roundToInt(),
+            size.height.value.roundToInt(),
         )
     }

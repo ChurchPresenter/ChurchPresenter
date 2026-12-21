@@ -7,6 +7,11 @@ import org.apache.poi.xslf.usermodel.XSLFShape
 import org.apache.poi.xslf.usermodel.XSLFSlide
 import org.apache.poi.xslf.usermodel.XSLFTextShape
 import org.apache.xmlbeans.XmlObject
+import org.churchpresenter.presentationengine.DeckRasterizer
+import org.churchpresenter.presentationengine.fonts.SlideFontRegistry
+import org.churchpresenter.presentationengine.model.LayerSpec
+import org.churchpresenter.presentationengine.model.RasterLayer
+import org.churchpresenter.presentationengine.model.RectPt
 import org.openxmlformats.schemas.drawingml.x2006.main.CTColor
 import org.openxmlformats.schemas.drawingml.x2006.main.CTEffectList
 import org.openxmlformats.schemas.drawingml.x2006.main.CTLineProperties
@@ -16,10 +21,6 @@ import org.openxmlformats.schemas.drawingml.x2006.main.CTTextCharacterProperties
 import org.openxmlformats.schemas.drawingml.x2006.main.CTTextField
 import org.openxmlformats.schemas.drawingml.x2006.main.CTTextLineBreak
 import org.openxmlformats.schemas.drawingml.x2006.main.CTTextParagraphProperties
-import org.churchpresenter.presentationengine.fonts.SlideFontRegistry
-import org.churchpresenter.presentationengine.model.LayerSpec
-import org.churchpresenter.presentationengine.model.RasterLayer
-import org.churchpresenter.presentationengine.model.RectPt
 import java.awt.Graphics2D
 import java.awt.RenderingHints
 import java.awt.geom.AffineTransform
@@ -27,7 +28,6 @@ import java.awt.image.BufferedImage
 import java.io.File
 import kotlin.math.ceil
 import kotlin.math.floor
-import org.churchpresenter.presentationengine.DeckRasterizer
 
 /**
  * Renders the [PptxLayerPlanner]'s layer decomposition into transparent ARGB bitmaps.
@@ -50,14 +50,14 @@ internal object PptxSlideRasterizer {
         slide: XSLFSlide,
         spec: LayerSpec,
         scale: Double,
-        extractedTempFiles: MutableMap<String, File?> = mutableMapOf()
+        extractedTempFiles: MutableMap<String, File?> = mutableMapOf(),
     ): RasterLayer {
         return when (spec) {
             is LayerSpec.Background -> RasterLayer(
                 spec = spec,
                 image = renderBand(slide, spec, scale),
                 offsetXPx = 0,
-                offsetYPx = 0
+                offsetYPx = 0,
             )
             is LayerSpec.Shape -> renderCropped(slide, spec, spec.boundsPt, scale) { graphics ->
                 drawShape(graphics, slide.shapes[spec.shapeIndex])
@@ -93,7 +93,7 @@ internal object PptxSlideRasterizer {
     private fun extractVideoFile(
         slide: XSLFSlide,
         shape: XSLFPictureShape,
-        cache: MutableMap<String, File?>
+        cache: MutableMap<String, File?>,
     ): File? {
         if (!shape.isVideoFile) return null
         val relId = shape.videoFileLink ?: return null
@@ -150,7 +150,7 @@ internal object PptxSlideRasterizer {
         spec: LayerSpec,
         boundsPt: RectPt,
         scale: Double,
-        draw: (Graphics2D) -> Unit
+        draw: (Graphics2D) -> Unit,
     ): RasterLayer {
         val offsetX = floor(boundsPt.x * scale).toInt()
         val offsetY = floor(boundsPt.y * scale).toInt()

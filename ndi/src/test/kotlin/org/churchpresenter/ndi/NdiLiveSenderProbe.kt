@@ -51,7 +51,7 @@ class NdiLiveSenderProbe {
         val argb = IntArray(w * h) { i ->
             val y = i / w
             val alpha = when (y * 4 / h) {
-                0 -> 0xFF   // opaque white — the control; must look white in every case
+                0 -> 0xFF // opaque white — the control; must look white in every case
                 1 -> 0xAA
                 2 -> 0x55
                 else -> 0x00 // fully transparent white — black if alpha honoured, WHITE if dropped

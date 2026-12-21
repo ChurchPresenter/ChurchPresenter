@@ -1,19 +1,13 @@
 package org.churchpresenter.media.tabs
 
-import org.churchpresenter.hosanna.composables.interaction.buttonClick
-import org.churchpresenter.hosanna.composables.field.MenuDivider
-import org.churchpresenter.hosanna.composables.field.MenuHeader
-import org.churchpresenter.hosanna.composables.field.MenuItem
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -24,21 +18,27 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.hosanna.composables.field.MenuDivider
+import org.churchpresenter.hosanna.composables.field.MenuHeader
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.buttonClick
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_check
+import org.churchpresenter.media.viewmodel.SidecarSubtitle
+import org.churchpresenter.media.viewmodel.SubtitleTrack
+import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.media_subtitles_all_outputs
 import org.churchpresenter.strings.generated.resources.media_subtitles_embedded
 import org.churchpresenter.strings.generated.resources.media_subtitles_off
 import org.churchpresenter.strings.generated.resources.media_subtitles_output_count
 import org.churchpresenter.strings.generated.resources.media_subtitles_show_on
-import org.churchpresenter.media.viewmodel.SidecarSubtitle
-import org.churchpresenter.media.viewmodel.SubtitleTrack
-import org.churchpresenter.settings.OutputProfile
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 private val CHECK_SIZE = 14.dp
 private val ROUTE_INDENT = 18.dp

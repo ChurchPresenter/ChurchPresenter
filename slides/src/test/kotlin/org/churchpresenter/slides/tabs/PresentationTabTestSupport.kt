@@ -13,17 +13,17 @@ import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.Dp
-import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.slides.SlidesOutput
+import org.churchpresenter.slides.viewmodel.PresentationViewModel
 import org.churchpresenter.theme.ChurchPresenterTheme
 import org.churchpresenter.theme.ThemeMode
-import org.churchpresenter.slides.viewmodel.PresentationViewModel
-import org.churchpresenter.slides.SlidesOutput
 import java.awt.image.BufferedImage
 import java.io.File
 import java.nio.file.Files
 import javax.imageio.ImageIO
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
 
 /**
  * Harness and fixtures for the `PresentationTab` test classes.
@@ -108,7 +108,7 @@ internal fun presentationTab(
                             viewModel = vm,
                             presenterManager = presenterManager,
                             onAddToSchedule =
-                                { path, name, count, type -> reports.scheduled += "$path:$name:$count:$type" },
+                            { path, name, count, type -> reports.scheduled += "$path:$name:$count:$type" },
                             onSettingsChange = { transform ->
                                 reports.settingsChanges++
                                 reports.settingsAfterChange = transform(reports.settingsAfterChange ?: appSettings)
@@ -136,8 +136,11 @@ internal fun presentationTab(
 
 @Composable
 private fun ThemedForTest(themeMode: ThemeMode?, content: @Composable () -> Unit) {
-    if (themeMode == null) MaterialTheme(content = content)
-    else ChurchPresenterTheme(themeMode = themeMode, content = content)
+    if (themeMode == null) {
+        MaterialTheme(content = content)
+    } else {
+        ChurchPresenterTheme(themeMode = themeMode, content = content)
+    }
 }
 
 // ── Labels, as the tab renders them ─────────────────────────────────────────────────────────────

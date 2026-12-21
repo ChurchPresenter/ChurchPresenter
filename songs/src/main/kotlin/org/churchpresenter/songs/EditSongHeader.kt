@@ -1,24 +1,6 @@
 package org.churchpresenter.songs
 
-import org.churchpresenter.strings.generated.resources.timer_step_decrease
-import org.churchpresenter.strings.generated.resources.timer_step_increase
-import org.churchpresenter.hosanna.composables.model.NumberFieldActions
-import org.churchpresenter.hosanna.composables.model.NumberRange
-import org.churchpresenter.hosanna.composables.field.NumberField
-import org.churchpresenter.hosanna.composables.model.MenuEntry
-import org.churchpresenter.hosanna.composables.field.Dropdown
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing08
-import org.churchpresenter.theme.spacing10
-import org.churchpresenter.theme.spacing12
-import org.churchpresenter.theme.spacing16
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.background
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.sharedui.guide.guideTarget
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -28,34 +10,51 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
-import org.churchpresenter.strings.generated.resources.Res
-import androidx.compose.ui.platform.testTag
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.field.NumberField
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.model.NumberFieldActions
+import org.churchpresenter.hosanna.composables.model.NumberRange
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.sharedui.composables.tabMovesFocus
-import org.churchpresenter.strings.generated.resources.song_comments
-import org.churchpresenter.strings.generated.resources.song_comments_placeholder
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
+import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.author
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.ccli_number
 import org.churchpresenter.strings.generated.resources.composer
 import org.churchpresenter.strings.generated.resources.duplicate_song_error
+import org.churchpresenter.strings.generated.resources.song_alias
 import org.churchpresenter.strings.generated.resources.song_book
 import org.churchpresenter.strings.generated.resources.song_book_new
 import org.churchpresenter.strings.generated.resources.song_book_none
 import org.churchpresenter.strings.generated.resources.song_capo
-import org.churchpresenter.strings.generated.resources.song_alias
+import org.churchpresenter.strings.generated.resources.song_comments
+import org.churchpresenter.strings.generated.resources.song_comments_placeholder
 import org.churchpresenter.strings.generated.resources.song_number
 import org.churchpresenter.strings.generated.resources.song_tempo
+import org.churchpresenter.strings.generated.resources.timer_step_decrease
+import org.churchpresenter.strings.generated.resources.timer_step_increase
 import org.churchpresenter.strings.generated.resources.tune
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.stringResource
 
@@ -79,7 +78,7 @@ internal fun EditSongMetadata(
             .fillMaxWidth()
             .background(AppTheme.colors.surfaceContainerLow)
             .padding(horizontal = spacing16, vertical = spacing12),
-        verticalArrangement = Arrangement.spacedBy(spacing08)
+        verticalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         EditSongTitleRow(state, names, songbooks, isVisible)
         EditSongDetailsRow(state, tuning)
@@ -216,7 +215,6 @@ internal fun fieldValueStyle(emphasis: Boolean = false): TextStyle = AppTheme.ty
     // book -- five cards where there used to be three, and the largest text in the narrowest space.
     fontSize = AppTheme.typography.body.fontSize,
     fontWeight = if (emphasis) FontWeight.SemiBold else FontWeight.Normal,
-    lineHeight = 19.sp,
 )
 
 /** The tiny uppercase caption that names a metadata card. */
@@ -224,9 +222,7 @@ internal fun fieldValueStyle(emphasis: Boolean = false): TextStyle = AppTheme.ty
 internal fun CardLabel(text: String) {
     Text(
         text = text.uppercase(),
-        fontSize = AppTheme.typography.micro.fontSize,
-        fontWeight = FontWeight.Bold,
-        letterSpacing = 1.0.sp,
+        style = AppTheme.typography.microBold,
         color = AppTheme.colors.onSurfaceVariant,
         maxLines = 1,
     )
@@ -247,7 +243,7 @@ internal fun RowScope.FieldCard(
         onValueChange = onValueChange,
         modifier = modifier.weight(weight),
         label = label,
-        textStyle = if (emphasis) AppTheme.typography.bodyStrong else null,
+        textStyle = if (emphasis) AppTheme.typography.bodySemiBold else null,
     )
 }
 
@@ -307,7 +303,10 @@ internal fun RowScope.SongbookCard(
                 IconButton(
                     icon = Icons.Default.Close,
                     contentDescription = stringResource(Res.string.cancel),
-                    onClick = { onSongbookChange(originalSongbook); isAddingNew = false },
+                    onClick = {
+                        onSongbookChange(originalSongbook)
+                        isAddingNew = false
+                    },
                     size = IconButtonSize.Compact,
                     hierarchy = ButtonHierarchy.Tertiary,
                 )

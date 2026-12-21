@@ -1,7 +1,5 @@
 package org.churchpresenter.liveoutput.preview
 
-import org.churchpresenter.hosanna.composables.field.MenuItem
-import org.churchpresenter.hosanna.composables.field.Menu
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -9,8 +7,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -19,7 +17,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -37,6 +34,20 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.Menu
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.PreviewArea
+import org.churchpresenter.settings.SPLIT_ACROSS
+import org.churchpresenter.settings.SPLIT_DOWN
+import org.churchpresenter.settings.removedAt
+import org.churchpresenter.settings.splitAt
+import org.churchpresenter.settings.updatedAt
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.settings.withDividerAt
+import org.churchpresenter.settings.without
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bottom
 import org.churchpresenter.strings.generated.resources.middle
@@ -45,23 +56,12 @@ import org.churchpresenter.strings.generated.resources.preview_layout_remove
 import org.churchpresenter.strings.generated.resources.preview_layout_split_across
 import org.churchpresenter.strings.generated.resources.preview_layout_split_down
 import org.churchpresenter.strings.generated.resources.top
-import org.churchpresenter.settings.PreviewArea
-import org.churchpresenter.settings.SPLIT_ACROSS
-import org.churchpresenter.settings.SPLIT_DOWN
-import org.churchpresenter.settings.removedAt
-import org.churchpresenter.settings.splitAt
-import org.churchpresenter.settings.updatedAt
-import org.churchpresenter.settings.withDividerAt
-import org.churchpresenter.settings.without
-import org.churchpresenter.settings.utils.Constants
-import org.jetbrains.compose.resources.stringResource
-import java.awt.Cursor
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing00
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.jetbrains.compose.resources.stringResource
+import java.awt.Cursor
 
 private val DIVIDER = 6.dp
 private val AREA_GAP = spacing04
@@ -228,13 +228,13 @@ private fun AreaControls(
                 Constants.MIDDLE to Res.string.middle,
                 Constants.BOTTOM to Res.string.bottom,
             ).forEach { (place, label) ->
-                    StandardButton(
-                        text = stringResource(label),
-                        onClick = { edits.onRoot(root.updatedAt(path) { it.copy(place = place) }) },
-                        hierarchy = ButtonHierarchy.Tertiary,
-                        enabled = area.place != place,
-                    )
-                }
+                StandardButton(
+                    text = stringResource(label),
+                    onClick = { edits.onRoot(root.updatedAt(path) { it.copy(place = place) }) },
+                    hierarchy = ButtonHierarchy.Tertiary,
+                    enabled = area.place != place,
+                )
+            }
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(spacing02)) {
             StandardButton(

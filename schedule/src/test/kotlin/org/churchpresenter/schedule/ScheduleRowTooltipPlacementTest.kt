@@ -34,14 +34,14 @@ class ScheduleRowTooltipPlacementTest {
 
     @Test
     fun `the legacy line's Remove tooltip opens below the button, clear of it`() =
-        scheduleTab(legacyRowActions = true, seed = { seedService() }) { _, _ ->
+        scheduleTab(rowButtons = ScheduleRowButtons.UNDER_TITLE, seed = { seedService() }) { _, _ ->
             val (button, tooltip) = hoverForTooltip(ScheduleLabel.REMOVE, 0)
             assertTrue(tooltip.top >= button.bottom, "tooltip $tooltip starts under button $button")
         }
 
     @Test
     fun `the legacy line's Remove still removes while its tooltip shows`() =
-        scheduleTab(legacyRowActions = true, seed = { seedService() }) { vm, _ ->
+        scheduleTab(rowButtons = ScheduleRowButtons.UNDER_TITLE, seed = { seedService() }) { vm, _ ->
             val before = vm.scheduleItems.map { it.id }
             hoverForTooltip(ScheduleLabel.REMOVE, 0)
             buttonAt(ScheduleLabel.REMOVE, 0).performClick()

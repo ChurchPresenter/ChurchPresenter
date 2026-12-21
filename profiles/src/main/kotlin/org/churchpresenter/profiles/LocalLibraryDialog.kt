@@ -1,8 +1,5 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
-import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
-import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
@@ -26,10 +23,6 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Movie
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -45,32 +38,39 @@ import androidx.compose.ui.graphics.toComposeImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.media.data.StockMediaClient
+import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import org.churchpresenter.sharedui.utils.OwnedDialogWindow
-import org.churchpresenter.profiles.generated.resources.Res as BundledRes
+import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.stock_library_empty
 import org.churchpresenter.strings.generated.resources.stock_library_search_placeholder
 import org.churchpresenter.strings.generated.resources.stock_library_title_photos
 import org.churchpresenter.strings.generated.resources.stock_library_title_videos
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import kotlin.coroutines.CoroutineContext
-import org.churchpresenter.sharedui.utils.LocalMainWindowState
-import org.churchpresenter.theme.ProvideUiScale
-import org.churchpresenter.media.data.StockMediaClient
-import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.skia.Image as SkiaImage
-import java.io.File
-import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing20
+import org.churchpresenter.theme.ProvideUiScale
+import org.jetbrains.compose.resources.stringResource
+import java.io.File
+import kotlin.coroutines.CoroutineContext
+import org.churchpresenter.profiles.generated.resources.Res as BundledRes
+import org.jetbrains.skia.Image as SkiaImage
 
 private const val THUMB_ASPECT_W = 4f
 private const val THUMB_ASPECT_H = 3f
@@ -173,7 +173,7 @@ internal suspend fun materializeBundledEntry(fileName: String): File = withConte
 fun LocalLibraryDialog(
     mediaType: StockMediaClient.StockMediaType,
     onDismiss: () -> Unit,
-    onMediaSelected: (filePath: String) -> Unit
+    onMediaSelected: (filePath: String) -> Unit,
 ) {
     val titleRes = if (mediaType == StockMediaClient.StockMediaType.PHOTO) {
         Res.string.stock_library_title_photos
@@ -194,7 +194,7 @@ fun LocalLibraryDialog(
         onCloseRequest = onDismiss,
         state = dialogState,
         title = stringResource(titleRes),
-        resizable = true
+        resizable = true,
     ) {
         ProvideUiScale {
             LocalLibraryDialogContent(
@@ -214,7 +214,7 @@ internal fun LocalLibraryDialogContent(
     downloadedFiles: List<File>,
     bundledFileNames: List<String>,
     onDismiss: () -> Unit,
-    onMediaSelected: (filePath: String) -> Unit
+    onMediaSelected: (filePath: String) -> Unit,
 ) {
     val titleRes = if (mediaType == StockMediaClient.StockMediaType.PHOTO) {
         Res.string.stock_library_title_photos
@@ -234,7 +234,7 @@ internal fun LocalLibraryDialogContent(
             Text(
                 text = stringResource(titleRes),
                 style = AppTheme.typography.headline,
-                color = AppTheme.colors.onSurface
+                color = AppTheme.colors.onSurface,
             )
             Spacer(Modifier.height(12.dp))
             HorizontalDivider()
@@ -253,7 +253,7 @@ internal fun LocalLibraryDialogContent(
                     Text(
                         text = stringResource(Res.string.stock_library_empty),
                         modifier = Modifier.align(Alignment.Center),
-                        color = AppTheme.colors.onSurface.copy(alpha = 0.6f)
+                        color = AppTheme.colors.onSurface.copy(alpha = 0.6f),
                     )
                 } else {
                     LazyVerticalGrid(
@@ -261,7 +261,7 @@ internal fun LocalLibraryDialogContent(
                         columns = GridCells.Adaptive(160.dp),
                         horizontalArrangement = Arrangement.spacedBy(spacing08),
                         verticalArrangement = Arrangement.spacedBy(spacing08),
-                        modifier = Modifier.fillMaxSize().padding(end = spacing12)
+                        modifier = Modifier.fillMaxSize().padding(end = spacing12),
                     ) {
                         items(entries, key = { it.key }) { entry ->
                             LibraryThumbnail(
@@ -279,13 +279,13 @@ internal fun LocalLibraryDialogContent(
                                             onDismiss()
                                         }
                                     }
-                                }
+                                },
                             )
                         }
                     }
                     VerticalScrollbar(
                         modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-                        adapter = rememberScrollbarAdapter(scrollState = gridState)
+                        adapter = rememberScrollbarAdapter(scrollState = gridState),
                     )
                 }
             }
@@ -319,7 +319,7 @@ internal suspend fun loadThumbnailBitmap(entry: LibraryEntry): ImageBitmap? = tr
 private fun LibraryThumbnail(
     entry: LibraryEntry,
     isVideo: Boolean,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
     var bitmap by remember(entry.key) { mutableStateOf<ImageBitmap?>(null) }
     LaunchedEffect(entry.key) {
@@ -333,26 +333,26 @@ private fun LibraryThumbnail(
             .aspectRatio(THUMB_ASPECT_W / THUMB_ASPECT_H)
             .clip(AppTheme.shapes.chip)
             .background(AppTheme.colors.surfaceVariant)
-            .clickable(onClick = onClick)
+            .clickable(onClick = onClick),
     ) {
         when {
             isVideo -> {
                 Column(
                     modifier = Modifier.align(Alignment.Center),
-                    horizontalAlignment = Alignment.CenterHorizontally
+                    horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Icon(
                         imageVector = Icons.Default.Movie,
                         contentDescription = null,
                         modifier = Modifier.size(32.dp),
-                        tint = AppTheme.colors.onSurfaceVariant
+                        tint = AppTheme.colors.onSurfaceVariant,
                     )
                     Text(
                         text = entry.name,
                         style = AppTheme.typography.captionSmall,
                         color = AppTheme.colors.onSurfaceVariant,
                         maxLines = 1,
-                        modifier = Modifier.padding(horizontal = spacing04)
+                        modifier = Modifier.padding(horizontal = spacing04),
                     )
                 }
             }
@@ -361,7 +361,7 @@ private fun LibraryThumbnail(
                     bitmap = bitmap!!,
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize().testTag(LIBRARY_THUMBNAIL_IMAGE_TAG)
+                    modifier = Modifier.fillMaxSize().testTag(LIBRARY_THUMBNAIL_IMAGE_TAG),
                 )
             }
             else -> {

@@ -12,8 +12,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsActions
-import androidx.compose.ui.test.click
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollAction
@@ -21,12 +21,12 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isPopup
 import androidx.compose.ui.test.isToggleable
-import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
-import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.app.churchpresenter.screenshot.LIBRARY
 import org.churchpresenter.core.models.songs.SongFileParser
@@ -325,7 +325,13 @@ private const val TIP_H = 30f
 private const val LIBRARY_H = 880f
 
 private val TYPICAL = mapOf(
-    "12" to 262, "78" to 241, "103" to 318, "320" to 274, "455" to 296, "45" to 205, "367" to 287,
+    "12" to 262,
+    "78" to 241,
+    "103" to 318,
+    "320" to 274,
+    "455" to 296,
+    "45" to 205,
+    "367" to 287,
 )
 
 private val BILINGUAL = """

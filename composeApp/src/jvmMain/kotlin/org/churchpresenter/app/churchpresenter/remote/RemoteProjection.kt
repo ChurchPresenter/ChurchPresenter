@@ -1,13 +1,13 @@
 package org.churchpresenter.app.churchpresenter.remote
 
-import org.churchpresenter.core.models.dictionary.StrongsEntry
 import org.churchpresenter.app.churchpresenter.ScheduleActions
-import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.core.models.bible.SelectedVerse
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.core.models.dictionary.StrongsEntry
+import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.server.ScheduleSongDto
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.models.Presenting
 /**
  * Executes a project request — adds to schedule and sets presenter state.
  * Fixes the original bug where SongItem projection never selected the song in the Songs tab.
@@ -32,7 +32,7 @@ internal fun executeProjectItem(
         is ScheduleItem.PictureItem -> {
             // Deliberately does NOT call setSelectedImagePath(item.folderPath) — that setter expects
             // a single image FILE path, not a folder, and a folder path can never render. The actual
-            // image push happens via remoteSelectPictureFlow in main.kt (MainDesktop loads the folder
+            // image push happens via remoteSelectPictureFlow in Main.kt (MainDesktop loads the folder
             // into PicturesViewModel, whose own reactive effect pushes the current image once loaded).
             schedule.addPicture(item.folderPath, item.folderName, item.imageCount, item.soundtrack)
             presenterManager.setPresentingMode(Presenting.PICTURES)
@@ -62,8 +62,8 @@ internal fun executeProjectItem(
                     word = item.word,
                     transliteration = item.transliteration,
                     pronunciation = "",
-                    definition = item.definition
-                )
+                    definition = item.definition,
+                ),
             )
             presenterManager.setPresentingMode(Presenting.DICTIONARY)
             presenterManager.setShowPresenterWindow(true)
@@ -134,7 +134,7 @@ private fun projectBibleVerse(
         item.verseNumber,
         item.verseText,
         item.verseRange,
-        item.bookId
+        item.bookId,
     )
     presenterManager.setSelectedVerses(
         listOf(
@@ -143,9 +143,9 @@ private fun projectBibleVerse(
                 chapter = item.chapter,
                 verseNumber = item.verseNumber,
                 verseText = item.verseText,
-                verseRange = item.verseRange
-            )
-        )
+                verseRange = item.verseRange,
+            ),
+        ),
     )
     presenterManager.setPresentingMode(Presenting.BIBLE)
     presenterManager.setShowPresenterWindow(true)
@@ -160,10 +160,10 @@ private fun projectAnnouncement(item: ScheduleItem.AnnouncementItem, presenterMa
             Constants.TIMER_MODE_CLOCK -> presenterManager.startAnnouncementSpecificTime(
                 item.targetHour,
                 item.targetMinute,
-                item.targetSecond
+                item.targetSecond,
             )
             Constants.TIMER_MODE_CLOCK_DISPLAY -> presenterManager.startAnnouncementClockDisplay(
-                item.liveClockFormat
+                item.liveClockFormat,
             )
             else -> presenterManager.startAnnouncementCountdown(total, item.timerExpiredText)
         }

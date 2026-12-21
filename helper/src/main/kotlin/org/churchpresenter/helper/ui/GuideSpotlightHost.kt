@@ -1,10 +1,5 @@
 package org.churchpresenter.helper.ui
 
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.foundation.layout.padding
-import androidx.compose.ui.Alignment
-import org.churchpresenter.sharedui.guide.LocalWickCorner
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -18,15 +13,19 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -53,8 +52,10 @@ import org.churchpresenter.sharedui.guide.GuideTargetRegistry
 import org.churchpresenter.sharedui.guide.LocalGuideRingColor
 import org.churchpresenter.sharedui.guide.LocalGuideSession
 import org.churchpresenter.sharedui.guide.LocalGuideTargetRegistry
-import kotlin.math.max
+import org.churchpresenter.sharedui.guide.LocalWickCorner
+import org.churchpresenter.theme.AppRadius
 import org.churchpresenter.theme.AppTheme
+import kotlin.math.max
 
 private val SPARK_DIM = Color(0x26FFECBA)
 private val SPARK = Color(0xFFFFF8E0)
@@ -76,7 +77,7 @@ private const val FULL_TURN = 360f
 private val LAND_EASING = CubicBezierEasing(0.2f, 0.9f, 0.3f, 1.25f)
 
 internal val SPOTLIGHT_OUTSET = 6.dp
-private val RING_CORNER = 12.dp
+private val RING_CORNER = AppRadius.L
 private val RING_WIDTH = 2.dp
 
 /** How far a dialog's lamp sits above its corner: clear of its Cancel / OK row. */

@@ -14,19 +14,19 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.core.models.bible.SelectedVerse
+import org.churchpresenter.core.models.dictionary.StrongsEntry
+import org.churchpresenter.core.models.qa.Question
+import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.SongSettings
-import org.churchpresenter.settings.BibleSettings
-import org.churchpresenter.core.models.dictionary.StrongsEntry
-import org.churchpresenter.core.models.songs.LyricSection
-import org.churchpresenter.core.models.qa.Question
-import org.churchpresenter.core.models.bible.SelectedVerse
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.models.Presenting
 import kotlin.test.Test
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.models.Presenting
 
 /**
  * What a Browser Source output actually draws.
@@ -126,7 +126,7 @@ class OffscreenOutputContentRenderTest {
                         kind = kind,
                         qaDisplayUrlState = qaDisplayUrl?.let { mutableStateOf(it) },
                         serverUrlState = serverUrl?.let { mutableStateOf(it) },
-                    )
+                    ),
                 )
             }
         }
@@ -312,7 +312,7 @@ class OffscreenOutputContentRenderTest {
         mode = Presenting.QA,
         seed = {
             setDisplayedQuestion(
-                Question(id = "q1", text = "How do we know the canon is settled?", timestamp = 0L)
+                Question(id = "q1", text = "How do we know the canon is settled?", timestamp = 0L),
             )
         },
     ) {
@@ -401,7 +401,7 @@ class OffscreenOutputContentRenderTest {
                     pronunciation = "el-o-heem'",
                     definition = "gods in the ordinary sense; the supreme God",
                     kjvUsage = "God (2346x)",
-                )
+                ),
             )
         },
     ) {
@@ -520,8 +520,12 @@ class OffscreenOutputContentRenderTest {
     @Test
     fun `every other kind of content composes on an off-screen output with nothing live`() {
         listOf(
-            Presenting.PICTURES, Presenting.PRESENTATION, Presenting.MEDIA, Presenting.CANVAS,
-            Presenting.STT, Presenting.DICTIONARY,
+            Presenting.PICTURES,
+            Presenting.PRESENTATION,
+            Presenting.MEDIA,
+            Presenting.CANVAS,
+            Presenting.STT,
+            Presenting.DICTIONARY,
         ).forEach { mode ->
             render(mode = mode) {
                 waitForIdle()

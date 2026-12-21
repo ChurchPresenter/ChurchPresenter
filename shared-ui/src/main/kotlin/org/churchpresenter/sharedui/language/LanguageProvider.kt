@@ -21,11 +21,11 @@ fun layoutDirectionFor(language: Language): LayoutDirection =
 @Composable
 fun LanguageProvider(
     language: Language,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     CompositionLocalProvider(
         LocalLanguage provides language,
-        LocalLayoutDirection provides layoutDirectionFor(language)
+        LocalLayoutDirection provides layoutDirectionFor(language),
     ) {
         content()
     }

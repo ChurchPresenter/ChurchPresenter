@@ -608,7 +608,11 @@
     <string name="schedule_density_normal">Parasts</string>
     <string name="schedule_density_detailed">Detalizēts</string>
     <string name="tooltip_schedule_options">Programmas opcijas</string>
-    <string name="schedule_show_buttons_under_title">Rādīt pogas zem nosaukuma</string>
+    <string name="schedule_row_buttons">Rindas pogas</string>
+    <string name="schedule_row_buttons_over_title">Uz nosaukuma</string>
+    <string name="schedule_row_buttons_play_menu">Izvēlne</string>
+    <string name="schedule_row_buttons_under_title">Zem nosaukuma</string>
+    <string name="schedule_row_more">Citas opcijas</string>
     <string name="schedule_option_item_count">Vienību skaits</string>
     <string name="schedule_option_zoom">Tālummaiņas vadīklas</string>
     <string name="schedule_option_icon_size">Rīkjoslas ikonu izmērs</string>

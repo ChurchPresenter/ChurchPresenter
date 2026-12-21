@@ -25,7 +25,11 @@ class CompanionSatelliteWiringEditTest {
         val viewModel = CompanionSatelliteViewModel()
         val reconciled = mutableMapOf<String, CompanionSatelliteSettings>()
         val original = CompanionSatelliteSettings(
-            id = "sat-1", host = "127.0.0.1", port = 0, autoConnect = false, showInTab = true,
+            id = "sat-1",
+            host = "127.0.0.1",
+            port = 0,
+            autoConnect = false,
+            showInTab = true,
         )
         var settings by mutableStateOf(AppSettings(companionSatelliteConnections = listOf(original)))
         try {

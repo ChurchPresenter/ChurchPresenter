@@ -2,8 +2,8 @@ package org.churchpresenter.sharedui.utils
 
 import org.churchpresenter.songchords.ChordTransposer
 import org.churchpresenter.songchords.SecondVoice
-import org.churchpresenter.songchords.blockKeyOf
 import org.churchpresenter.songchords.VoiceKey
+import org.churchpresenter.songchords.blockKeyOf
 import java.util.Locale
 
 /**
@@ -97,9 +97,15 @@ fun presentableSongLines(lines: List<String>): List<String> {
     return lines.mapNotNull { line ->
         val switched = blockKeyOf(line)
         when {
-            switched != null -> { voice = switched; null }
+            switched != null -> {
+                voice = switched
+                null
+            }
             ChordTransposer.isBackgroundDirective(line) -> null
-            isHeaderLine(line) -> { voice = VoiceKey.MAIN; line }
+            isHeaderLine(line) -> {
+                voice = VoiceKey.MAIN
+                line
+            }
             voice != VoiceKey.MAIN && line.isNotBlank() -> SecondVoice.asVoiceLine(line, voice)
             else -> line
         }

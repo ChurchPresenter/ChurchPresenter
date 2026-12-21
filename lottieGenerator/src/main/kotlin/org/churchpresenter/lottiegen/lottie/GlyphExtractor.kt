@@ -83,9 +83,12 @@ object GlyphExtractor {
             put("size", JsonPrimitive(GLYPH_EM_SIZE))
             put("style", JsonPrimitive(style))
             put("w", JsonPrimitive(round2(advance)))
-            put("data", buildJsonObject {
-                put("shapes", charShapes(contours, ch))
-            })
+            put(
+                "data",
+                buildJsonObject {
+                    put("shapes", charShapes(contours, ch))
+                },
+            )
         }
     }
 
@@ -112,49 +115,66 @@ object GlyphExtractor {
 
     /** Mirrors bodymovin's char data: one group of "sh" paths closed by a merge-paths. */
     private fun charShapes(contours: List<Contour>, ch: Char): JsonArray = buildJsonArray {
-        add(buildJsonObject {
-            put("ty", JsonPrimitive("gr"))
-            put("it", buildJsonArray {
-                contours.forEachIndexed { index, contour ->
-                    add(buildJsonObject {
-                        put("ind", JsonPrimitive(index))
-                        put("ty", JsonPrimitive("sh"))
-                        put("ix", JsonPrimitive(index + 1))
-                        put("ks", buildJsonObject {
-                            put("a", JsonPrimitive(0))
-                            put("k", buildJsonObject {
-                                put("i", pointArray(contour.inTan))
-                                put("o", pointArray(contour.outTan))
-                                put("v", pointArray(contour.v))
-                                put("c", JsonPrimitive(true))
-                            })
-                        })
-                        put("nm", JsonPrimitive(ch.toString()))
-                        put("hd", JsonPrimitive(false))
-                    })
-                }
-                if (contours.size > 1) {
-                    add(buildJsonObject {
-                        put("ty", JsonPrimitive("mm"))
-                        put("mm", JsonPrimitive(1))
-                        put("nm", JsonPrimitive("Merge Paths 1"))
-                        put("hd", JsonPrimitive(false))
-                    })
-                }
-            })
-            put("nm", JsonPrimitive(ch.toString()))
-            put("np", JsonPrimitive(contours.size + 1))
-            put("ix", JsonPrimitive(1))
-            put("hd", JsonPrimitive(false))
-        })
+        add(
+            buildJsonObject {
+                put("ty", JsonPrimitive("gr"))
+                put(
+                    "it",
+                    buildJsonArray {
+                        contours.forEachIndexed { index, contour ->
+                            add(
+                                buildJsonObject {
+                                    put("ind", JsonPrimitive(index))
+                                    put("ty", JsonPrimitive("sh"))
+                                    put("ix", JsonPrimitive(index + 1))
+                                    put(
+                                        "ks",
+                                        buildJsonObject {
+                                            put("a", JsonPrimitive(0))
+                                            put(
+                                                "k",
+                                                buildJsonObject {
+                                                    put("i", pointArray(contour.inTan))
+                                                    put("o", pointArray(contour.outTan))
+                                                    put("v", pointArray(contour.v))
+                                                    put("c", JsonPrimitive(true))
+                                                },
+                                            )
+                                        },
+                                    )
+                                    put("nm", JsonPrimitive(ch.toString()))
+                                    put("hd", JsonPrimitive(false))
+                                },
+                            )
+                        }
+                        if (contours.size > 1) {
+                            add(
+                                buildJsonObject {
+                                    put("ty", JsonPrimitive("mm"))
+                                    put("mm", JsonPrimitive(1))
+                                    put("nm", JsonPrimitive("Merge Paths 1"))
+                                    put("hd", JsonPrimitive(false))
+                                },
+                            )
+                        }
+                    },
+                )
+                put("nm", JsonPrimitive(ch.toString()))
+                put("np", JsonPrimitive(contours.size + 1))
+                put("ix", JsonPrimitive(1))
+                put("hd", JsonPrimitive(false))
+            },
+        )
     }
 
     private fun pointArray(points: List<DoubleArray>): JsonArray = buildJsonArray {
         for (p in points) {
-            add(buildJsonArray {
-                add(JsonPrimitive(round2(p[0])))
-                add(JsonPrimitive(round2(p[1])))
-            })
+            add(
+                buildJsonArray {
+                    add(JsonPrimitive(round2(p[0])))
+                    add(JsonPrimitive(round2(p[1])))
+                },
+            )
         }
     }
 

@@ -108,7 +108,7 @@ class GpuInfoTest {
                 device(display = "\\\\.\\DISPLAY1"),
                 device(display = "\\\\.\\DISPLAY2"),
                 device(display = "\\\\.\\DISPLAY3", active = false),
-            )
+            ),
         )
         assertEquals("NVIDIA GeForce GTX 1660 Ti (NVIDIA)", GpuInfo.summarise(found))
     }
@@ -119,7 +119,7 @@ class GpuInfoTest {
             listOf(
                 device(adapter = "Intel UHD Graphics 630", id = "PCI\\VEN_8086&DEV_3E9B"),
                 device(display = "\\\\.\\DISPLAY2"),
-            )
+            ),
         )
         assertEquals(
             "Intel UHD Graphics 630 (Intel) + NVIDIA GeForce GTX 1660 Ti (NVIDIA)",
@@ -160,8 +160,8 @@ class GpuInfoTest {
                 listOf(
                     device(adapter = "Intel UHD Graphics 630", id = "PCI\\VEN_8086&DEV_3E9B"),
                     device(display = "\\\\.\\DISPLAY2"),
-                )
-            )
+                ),
+            ),
         )
         assertEquals("Intel+NVIDIA", tags["gpu.vendor"])
         assertEquals("2", tags["gpu.count"])

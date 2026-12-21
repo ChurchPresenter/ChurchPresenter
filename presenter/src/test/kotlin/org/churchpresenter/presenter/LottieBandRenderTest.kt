@@ -3,8 +3,8 @@ package org.churchpresenter.presenter
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -30,10 +30,10 @@ import org.churchpresenter.settings.BibleTranslationSettings
 import org.churchpresenter.settings.utils.Constants
 import java.io.File
 import java.nio.file.Files
+import kotlin.math.abs
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertTrue
-import kotlin.math.abs
 
 @OptIn(ExperimentalTestApi::class)
 class LottieBandRenderTest {
@@ -49,8 +49,12 @@ class LottieBandRenderTest {
         LottieBandTestSupport.writeTemplate(
             dir,
             cfg = BibleLottieGenConfig(
-                canvasW = 1920, canvasH = 194, layout = SlotLayout.SIDE_BY_SIDE,
-                textAnimation = TextAnimation.FADE, textAlign = align, referenceAlign = align,
+                canvasW = 1920,
+                canvasH = 194,
+                layout = SlotLayout.SIDE_BY_SIDE,
+                textAnimation = TextAnimation.FADE,
+                textAlign = align,
+                referenceAlign = align,
             ),
         )
 
@@ -153,8 +157,11 @@ class LottieBandRenderTest {
         val file = LottieBandTestSupport.writeTemplate(
             dir,
             cfg = BibleLottieGenConfig(
-                canvasW = 1920, canvasH = 194, textAnimation = TextAnimation.FADE,
-                textAlign = BandTextAlign.CENTER, referenceAlign = BandTextAlign.CENTER,
+                canvasW = 1920,
+                canvasH = 194,
+                textAnimation = TextAnimation.FADE,
+                textAlign = BandTextAlign.CENTER,
+                referenceAlign = BandTextAlign.CENTER,
             ),
         )
         val settings = AppSettings(

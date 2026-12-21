@@ -2,7 +2,6 @@
 
 package org.churchpresenter.presenter
 
-import org.churchpresenter.core.models.songs.SectionTranslation
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
@@ -15,11 +14,12 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.core.models.songs.SectionTranslation
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.SongCreditStyle
 import org.churchpresenter.settings.SongSettings
-import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.settings.TextBox
+import org.churchpresenter.settings.utils.Constants
 import kotlin.test.Test
 import kotlin.test.assertTrue
 
@@ -216,7 +216,9 @@ class SongPresenterTitleSlideRenderTest {
         var title = 0f
         var lyric = 0f
         val song = SongSettings(
-            titleFontSize = 20, lyricsFontSize = 70, lyricsFontSizeAutoFit = false,
+            titleFontSize = 20,
+            lyricsFontSize = 70,
+            lyricsFontSizeAutoFit = false,
             titleSlideShowSongNumber = false,
         )
         present(settings(song)) {

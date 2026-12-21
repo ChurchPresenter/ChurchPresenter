@@ -59,7 +59,10 @@ internal fun satelliteTab(
             var state by remember { mutableStateOf(current) }
             CompanionSatelliteSettingsTab(
                 settings = state,
-                onSettingsChange = { transform -> state = transform(state); current = state },
+                onSettingsChange = { transform ->
+                    state = transform(state)
+                    current = state
+                },
                 viewModel = viewModel,
             )
         }

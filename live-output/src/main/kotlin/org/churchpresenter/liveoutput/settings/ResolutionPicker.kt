@@ -1,18 +1,13 @@
 package org.churchpresenter.liveoutput.settings
 
-import org.churchpresenter.hosanna.composables.field.MenuDivider
-import org.churchpresenter.hosanna.composables.field.MenuItem
-import org.churchpresenter.hosanna.composables.field.Menu
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.surface.AlertDialog
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -23,6 +18,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.Menu
+import org.churchpresenter.hosanna.composables.field.MenuDivider
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.sharedui.composables.NumberSettingsTextField
+import org.churchpresenter.sharedui.utils.OUTPUT_RESOLUTIONS
+import org.churchpresenter.sharedui.utils.formatAspectRatio
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.ok
@@ -30,16 +36,10 @@ import org.churchpresenter.strings.generated.resources.output_resolution_custom
 import org.churchpresenter.strings.generated.resources.output_resolution_custom_title
 import org.churchpresenter.strings.generated.resources.output_resolution_height
 import org.churchpresenter.strings.generated.resources.output_resolution_width
-import org.churchpresenter.sharedui.utils.OUTPUT_RESOLUTIONS
-import org.churchpresenter.sharedui.utils.formatAspectRatio
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.composables.NumberSettingsTextField
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing12
+import org.jetbrains.compose.resources.stringResource
 
 private val MENU_MAX_HEIGHT = 560.dp
 
@@ -98,13 +98,19 @@ fun ResolutionPicker(
                     // ultrawide until it says 21:9 next to it.
                     label = "${formatResolution(size.width, size.height)}" +
                         "  ${formatAspectRatio(size.width, size.height)}",
-                    onClick = { expanded = false; onChange(size.width, size.height) },
+                    onClick = {
+                        expanded = false
+                        onChange(size.width, size.height)
+                    },
                 )
             }
             MenuDivider()
             MenuItem(
                 label = stringResource(Res.string.output_resolution_custom),
-                onClick = { expanded = false; customOpen = true },
+                onClick = {
+                    expanded = false
+                    customOpen = true
+                },
             )
         }
     }
@@ -114,7 +120,10 @@ fun ResolutionPicker(
             width = width,
             height = height,
             onDismiss = { customOpen = false },
-            onConfirm = { w, h -> customOpen = false; onChange(w, h) },
+            onConfirm = { w, h ->
+                customOpen = false
+                onChange(w, h)
+            },
         )
     }
 }

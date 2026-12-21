@@ -75,7 +75,7 @@ class SceneViewModel(private val writes: LatestWriteQueue = LatestWriteQueue.sha
         val scene = Scene(
             name = name,
             canvasWidth = if (bounds.width > 0) bounds.width else 1920,
-            canvasHeight = if (bounds.height > 0) bounds.height else 1080
+            canvasHeight = if (bounds.height > 0) bounds.height else 1080,
         )
         _scenes.add(scene)
         _currentSceneId.value = scene.id
@@ -139,7 +139,7 @@ class SceneViewModel(private val writes: LatestWriteQueue = LatestWriteQueue.sha
             alternate = original.alternate?.let { layout ->
                 val remapped = layout.transforms.mapNotNull { (id, t) -> newIds[id]?.let { it to t } }
                 layout.copy(transforms = remapped.toMap())
-            }
+            },
         )
         _scenes.add(duplicate)
         _currentSceneId.value = duplicate.id

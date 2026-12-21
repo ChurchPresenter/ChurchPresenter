@@ -3,13 +3,13 @@ package org.churchpresenter.server
 import org.churchpresenter.bible.Bible
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.core.models.songs.sectionKeysOf
-import org.churchpresenter.songs.songPlayOrder
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.utils.isChorusHeader
 import org.churchpresenter.sharedui.utils.isHeaderLine
 import org.churchpresenter.sharedui.utils.isLyricDirective
 import org.churchpresenter.sharedui.utils.plainLyricLine
 import org.churchpresenter.sharedui.utils.sectionLabelOf
+import org.churchpresenter.songs.songPlayOrder
 
 /**
  * Builders that turn the desktop's own song/Bible/presentation models into the wire catalogues the
@@ -53,18 +53,18 @@ internal fun buildSongDetail(
         )
     }
     return SongDetailDto(
-        number       = song.number,
-        title        = song.title,
-        songbook     = song.songbook,
-        tune         = song.tune,
-        author       = song.author,
-        composer     = song.composer,
+        number = song.number,
+        title = song.title,
+        songbook = song.songbook,
+        tune = song.tune,
+        author = song.author,
+        composer = song.composer,
         sectionTotal = sections.size,
-        sections     = sections,
-        order        = song.sectionOrder,
-        notes        = song.notes,
-        cues         = song.sectionNotes,
-        playOrder    = songPlayOrder(song, repeatChorus),
+        sections = sections,
+        order = song.sectionOrder,
+        notes = song.notes,
+        cues = song.sectionNotes,
+        playOrder = songPlayOrder(song, repeatChorus),
     )
 }
 
@@ -94,7 +94,7 @@ internal fun buildCatalog(songs: List<SongItem>): SongCatalogResponse {
                         secondaryTitle = s.secondaryTitle,
                         order = s.sectionOrder,
                     )
-                }
+                },
             )
         }
     return SongCatalogResponse(songBook = entries, songBooks = entries.size, total = songs.size)
@@ -112,20 +112,41 @@ internal fun buildBibleCatalog(bible: Bible, translation: String): BibleCatalogR
             totalVerses += verseCount
             BibleChapterDto(chapter = chapterNum, verseTotal = verseCount)
         }
-        bookDtos.add(BibleBookDto(bookId = bookId, bookName = bookName,
-            chapterTotal = chapterCount, chapters = chapterDtos))
+        bookDtos.add(
+            BibleBookDto(
+                bookId = bookId,
+                bookName = bookName,
+                chapterTotal = chapterCount,
+                chapters = chapterDtos,
+            ),
+        )
     }
-    return BibleCatalogResponse(translation = translation, books = bookDtos,
-        bookTotal = bookDtos.size, verseTotal = totalVerses)
+    return BibleCatalogResponse(
+        translation = translation,
+        books = bookDtos,
+        bookTotal = bookDtos.size,
+        verseTotal = totalVerses,
+    )
 }
 
-internal fun buildPresentationCatalog(id: String, fileName: String, fileType: String,
-                                     slideCount: Int): PresentationCatalogResponse {
+internal fun buildPresentationCatalog(
+    id: String,
+    fileName: String,
+    fileType: String,
+    slideCount: Int,
+): PresentationCatalogResponse {
     val slides = (0 until slideCount).map { index ->
-        SlideDto(slideIndex = index,
-            thumbnailUrl = "${Constants.ENDPOINT_PRESENTATIONS}/$id/slides/$index")
+        SlideDto(
+            slideIndex = index,
+            thumbnailUrl = "${Constants.ENDPOINT_PRESENTATIONS}/$id/slides/$index",
+        )
     }
-    val dto = PresentationDto(id = id, fileName = fileName, fileType = fileType,
-        slideTotal = slideCount, slides = slides)
+    val dto = PresentationDto(
+        id = id,
+        fileName = fileName,
+        fileType = fileType,
+        slideTotal = slideCount,
+        slides = slides,
+    )
     return PresentationCatalogResponse(presentations = listOf(dto), total = 1)
 }

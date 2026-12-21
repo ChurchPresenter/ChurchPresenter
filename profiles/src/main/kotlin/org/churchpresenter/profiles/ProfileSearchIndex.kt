@@ -2,27 +2,30 @@ package org.churchpresenter.profiles
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.background_above_band_caption
+import org.churchpresenter.strings.generated.resources.bible
 import org.churchpresenter.strings.generated.resources.bible_letter_spacing
+import org.churchpresenter.strings.generated.resources.bible_split_long_verses
 import org.churchpresenter.strings.generated.resources.bible_word_spacing
 import org.churchpresenter.strings.generated.resources.content_announcements
-import org.churchpresenter.strings.generated.resources.media
 import org.churchpresenter.strings.generated.resources.content_pictures
-import org.churchpresenter.strings.generated.resources.display_lower_third
 import org.churchpresenter.strings.generated.resources.customize_background_opacity
 import org.churchpresenter.strings.generated.resources.customize_background_type
-import org.churchpresenter.strings.generated.resources.bible
 import org.churchpresenter.strings.generated.resources.customize_show_abbreviation
-import org.churchpresenter.strings.generated.resources.songs
+import org.churchpresenter.strings.generated.resources.display_lower_third
 import org.churchpresenter.strings.generated.resources.identify_screen
+import org.churchpresenter.strings.generated.resources.media
 import org.churchpresenter.strings.generated.resources.media_subtitles
 import org.churchpresenter.strings.generated.resources.output_profile_delete
 import org.churchpresenter.strings.generated.resources.output_profile_duplicate
@@ -35,16 +38,15 @@ import org.churchpresenter.strings.generated.resources.profile_caption_dim
 import org.churchpresenter.strings.generated.resources.profile_caption_line_breaks
 import org.churchpresenter.strings.generated.resources.profile_caption_max_chars
 import org.churchpresenter.strings.generated.resources.profile_caption_reading_speed
-import org.churchpresenter.strings.generated.resources.profile_caption_whole_words
 import org.churchpresenter.strings.generated.resources.profile_caption_roll_up
 import org.churchpresenter.strings.generated.resources.profile_caption_shape_band
 import org.churchpresenter.strings.generated.resources.profile_caption_style
 import org.churchpresenter.strings.generated.resources.profile_caption_style_pop_on
 import org.churchpresenter.strings.generated.resources.profile_caption_style_ticker
 import org.churchpresenter.strings.generated.resources.profile_caption_translation_size
+import org.churchpresenter.strings.generated.resources.profile_caption_whole_words
 import org.churchpresenter.strings.generated.resources.profile_content_align
 import org.churchpresenter.strings.generated.resources.profile_content_width
-import org.churchpresenter.strings.generated.resources.profile_nav_general
 import org.churchpresenter.strings.generated.resources.profile_context_standalone
 import org.churchpresenter.strings.generated.resources.profile_crossfade
 import org.churchpresenter.strings.generated.resources.profile_display_mode
@@ -58,6 +60,7 @@ import org.churchpresenter.strings.generated.resources.profile_group_reading
 import org.churchpresenter.strings.generated.resources.profile_layout
 import org.churchpresenter.strings.generated.resources.profile_margins
 import org.churchpresenter.strings.generated.resources.profile_name
+import org.churchpresenter.strings.generated.resources.profile_nav_general
 import org.churchpresenter.strings.generated.resources.profile_nav_live_captions
 import org.churchpresenter.strings.generated.resources.profile_outputs_group
 import org.churchpresenter.strings.generated.resources.profile_place_freely
@@ -67,7 +70,6 @@ import org.churchpresenter.strings.generated.resources.profile_section_label
 import org.churchpresenter.strings.generated.resources.profile_source_bible
 import org.churchpresenter.strings.generated.resources.profile_source_songs
 import org.churchpresenter.strings.generated.resources.profile_space_between_translations
-import org.churchpresenter.strings.generated.resources.bible_split_long_verses
 import org.churchpresenter.strings.generated.resources.profile_text_alignment
 import org.churchpresenter.strings.generated.resources.profile_text_autofit
 import org.churchpresenter.strings.generated.resources.profile_text_color
@@ -88,18 +90,16 @@ import org.churchpresenter.strings.generated.resources.profile_y_offset
 import org.churchpresenter.strings.generated.resources.projection_content_web
 import org.churchpresenter.strings.generated.resources.song_background_blur
 import org.churchpresenter.strings.generated.resources.song_background_dim
+import org.churchpresenter.strings.generated.resources.songs
 import org.churchpresenter.strings.generated.resources.tab_canvas
 import org.churchpresenter.strings.generated.resources.tab_dictionary
 import org.churchpresenter.strings.generated.resources.tab_qa
-import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import java.util.Locale
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing08
 
 /** The rows every text page has. */
 private val TEXT_ROWS = listOf(
@@ -127,8 +127,10 @@ private val PLACE_ROWS = listOf(
  */
 private fun ProfilePage.searchTerms(): List<StringResource> = when (this) {
     ProfilePage.General -> listOf(
-        Res.string.profile_name, Res.string.profile_display_mode,
-        Res.string.output_profile_duplicate, Res.string.output_profile_delete,
+        Res.string.profile_name,
+        Res.string.profile_display_mode,
+        Res.string.output_profile_duplicate,
+        Res.string.output_profile_delete,
     )
     ProfilePage.Outputs -> listOf(Res.string.profile_outputs_group, Res.string.identify_screen)
     ProfilePage.Content -> listOf(
@@ -151,8 +153,11 @@ private fun ProfilePage.searchTerms(): List<StringResource> = when (this) {
             Res.string.profile_repeat_chorus, Res.string.profile_end_marker, Res.string.profile_section_label,
         )
         CustomizePane.BACKGROUND -> listOf(
-            Res.string.profile_bg_row, Res.string.customize_background_type, Res.string.song_background_dim,
-            Res.string.customize_background_opacity, Res.string.song_background_blur,
+            Res.string.profile_bg_row,
+            Res.string.customize_background_type,
+            Res.string.song_background_dim,
+            Res.string.customize_background_opacity,
+            Res.string.song_background_blur,
             Res.string.background_above_band_caption,
         )
         CustomizePane.CAPTIONS -> listOf(

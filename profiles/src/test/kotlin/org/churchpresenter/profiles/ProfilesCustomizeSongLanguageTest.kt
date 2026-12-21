@@ -2,9 +2,6 @@
 
 package org.churchpresenter.profiles
 
-import org.churchpresenter.presenter.SongStyleElement
-import org.churchpresenter.presenter.SongStyleTarget
-import org.churchpresenter.presenter.elementStyle
 import androidx.compose.ui.test.SkikoComposeUiTest
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -13,16 +10,19 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import org.churchpresenter.presenter.SongStyleElement
+import org.churchpresenter.presenter.SongStyleTarget
+import org.churchpresenter.presenter.elementStyle
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.SongLayoutExtras
 import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.settings.SongTextStyle
 import org.churchpresenter.settings.SongTranslationSettings
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.testing.assertNumberFieldShows
+import org.churchpresenter.sharedui.testing.retypeNumberField
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import org.churchpresenter.sharedui.testing.retypeNumberField
-import org.churchpresenter.sharedui.testing.assertNumberFieldShows
 
 /**
  * The second-language switch inside the Song pane.

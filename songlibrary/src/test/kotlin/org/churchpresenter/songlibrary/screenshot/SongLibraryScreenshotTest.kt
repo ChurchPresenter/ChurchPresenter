@@ -21,20 +21,20 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runComposeUiTest
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.core.models.songs.SongLibrary
 import org.churchpresenter.core.models.songs.SongTranslation
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.Dispatchers
-import org.churchpresenter.theme.ChurchPresenterTheme
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.sharedui.screenshot.RENDER_TIMEOUT_MS
+import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureTo
 import org.churchpresenter.songlibrary.ui.SongLibraryApp
+import org.churchpresenter.theme.ChurchPresenterTheme
 import java.nio.file.Files
 import kotlin.coroutines.CoroutineContext
 import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.RENDER_TIMEOUT_MS
-import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.sharedui.screenshot.bothThemes
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
 
 /**
  * The Song Library Manager window, in every state it can be in, in both themes.
@@ -222,7 +222,13 @@ class SongLibraryScreenshotTest {
             0 -> song.copy(
                 lyrics = listOf("[Verse 1]", "a", "{Chorus}", "b", "[Verse 2]", "c", "[Bridge]", "d"),
                 sectionOrder = listOf(
-                    "[Verse 1]", "{Chorus}", "[Verse 2]", "{Chorus}", "[Bridge]", "{Chorus}", "{Chorus}",
+                    "[Verse 1]",
+                    "{Chorus}",
+                    "[Verse 2]",
+                    "{Chorus}",
+                    "[Bridge]",
+                    "{Chorus}",
+                    "{Chorus}",
                 ),
             )
             1 -> song.copy(
@@ -341,23 +347,39 @@ class SongLibraryScreenshotTest {
 
         val STOCK = listOf(
             song(
-                "001", "Amazing Grace", "Hymnal",
-                author = "John Newton", composer = "Excell", tune = "NEW BRITAIN", ccli = "22025",
+                "001",
+                "Amazing Grace",
+                "Hymnal",
+                author = "John Newton",
+                composer = "Excell",
+                tune = "NEW BRITAIN",
+                ccli = "22025",
             ),
             song("002", "Be Thou My Vision", "Hymnal", author = "Dallán Forgaill", tune = "SLANE"),
             song(
-                "010", "Holy, Holy, Holy", "Hymnal",
-                author = "Reginald Heber", composer = "John Dykes", tune = "NICAEA",
+                "010",
+                "Holy, Holy, Holy",
+                "Hymnal",
+                author = "Reginald Heber",
+                composer = "John Dykes",
+                tune = "NICAEA",
             ),
             song("011", "It Is Well With My Soul", "Hymnal", author = "Horatio Spafford"),
             song("001", "Here I Am to Worship", "Chorus Book", author = "Tim Hughes", ccli = "3266032"),
             song(
-                "002", "10,000 Reasons", "Chorus Book",
-                author = "Matt Redman", composer = "Jonas Myrin", ccli = "6016351",
+                "002",
+                "10,000 Reasons",
+                "Chorus Book",
+                author = "Matt Redman",
+                composer = "Jonas Myrin",
+                ccli = "6016351",
             ),
             song(
-                "001", "Silent Night", "Christmas/Carols",
-                author = "Joseph Mohr", composer = "Franz Gruber",
+                "001",
+                "Silent Night",
+                "Christmas/Carols",
+                author = "Joseph Mohr",
+                composer = "Franz Gruber",
             ),
             song("002", "O Come All Ye Faithful", "Christmas/Carols", author = "John Wade"),
             song("", "Doxology", ""),

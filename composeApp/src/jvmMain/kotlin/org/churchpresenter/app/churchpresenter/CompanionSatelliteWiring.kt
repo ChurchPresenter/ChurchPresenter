@@ -3,16 +3,16 @@ package org.churchpresenter.app.churchpresenter
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import org.churchpresenter.companionsurface.CompanionSatelliteViewModel
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.CompanionSatelliteSettings
-import org.churchpresenter.companionsurface.CompanionSatelliteViewModel
 
 /**
  * Reconciles the configured Companion Satellite connections with the ones actually running, so an
  * edited or removed connection is applied without a restart.
  *
  * Lifted out of `main()`: an ordinary effect with no window attached, so unlike the rest of
- * main.kt it can be composed — and tested — on its own.
+ * Main.kt it can be composed — and tested — on its own.
  */
 @Composable
 internal fun CompanionSatelliteWiring(

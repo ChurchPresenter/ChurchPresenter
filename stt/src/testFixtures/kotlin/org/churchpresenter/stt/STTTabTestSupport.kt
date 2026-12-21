@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -15,11 +17,9 @@ import androidx.compose.ui.unit.Dp
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.STTSettings
 import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
 import org.churchpresenter.theme.ChurchPresenterTheme
 import org.churchpresenter.theme.ThemeMode
-import androidx.compose.runtime.MutableState
-import androidx.compose.runtime.mutableStateOf
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
 
 /**
  * Harness and fixtures shared by the `STTTab` test classes.
@@ -83,18 +83,18 @@ fun sttTab(
                         // `colorScheme.background`, and without that the capture is transparent
                         // everywhere the tab does not draw.
                         Surface(color = MaterialTheme.colorScheme.background) {
-                        Box(modifier = width?.let { Modifier.width(it) } ?: Modifier) {
-                        STTTab(
-                            sttManager = stt,
-                            captionsLive = captionsLive,
-                            presenting = { reports.presenting += it },
-                            appSettings = appSettings,
-                            onSettingsChange = { transform ->
-                                reports.settingsChanges++
-                                reports.settingsAfterChange = transform(appSettings)
-                            },
-                        )
-                        }
+                            Box(modifier = width?.let { Modifier.width(it) } ?: Modifier) {
+                                STTTab(
+                                    sttManager = stt,
+                                    captionsLive = captionsLive,
+                                    presenting = { reports.presenting += it },
+                                    appSettings = appSettings,
+                                    onSettingsChange = { transform ->
+                                        reports.settingsChanges++
+                                        reports.settingsAfterChange = transform(appSettings)
+                                    },
+                                )
+                            }
                         }
                     }
                 }
@@ -108,8 +108,11 @@ fun sttTab(
 
 @Composable
 private fun ThemedForTest(themeMode: ThemeMode?, content: @Composable () -> Unit) {
-    if (themeMode == null) MaterialTheme(content = content)
-    else ChurchPresenterTheme(themeMode = themeMode, content = content)
+    if (themeMode == null) {
+        MaterialTheme(content = content)
+    } else {
+        ChurchPresenterTheme(themeMode = themeMode, content = content)
+    }
 }
 
 // ── Labels, as the tab renders them ─────────────────────────────────────────────────────────────

@@ -92,7 +92,12 @@ internal class DemoCompanion : AutoCloseable {
 
     private fun send(sock: Socket, line: String) {
         runCatching {
-            synchronized(sock) { sock.getOutputStream().apply { write((line + "\n").toByteArray()); flush() } }
+            synchronized(sock) {
+                sock.getOutputStream().apply {
+                    write((line + "\n").toByteArray())
+                    flush()
+                }
+            }
         }
     }
 

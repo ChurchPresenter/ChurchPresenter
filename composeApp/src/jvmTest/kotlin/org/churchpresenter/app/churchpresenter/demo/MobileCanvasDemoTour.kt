@@ -28,12 +28,12 @@ import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.dialogs.RemoteEventDialogContent
 import org.churchpresenter.dialogs.resolveRemoteEventPresentation
-import org.churchpresenter.serverui.ConnectionQrDialogContent
-import org.churchpresenter.serverui.RemoteClientManager
-import org.churchpresenter.serverui.ServerSettingsTab
 import org.churchpresenter.server.CompanionServer
 import org.churchpresenter.server.RemoteEvent
 import org.churchpresenter.server.RemoteEventType
+import org.churchpresenter.serverui.ConnectionQrDialogContent
+import org.churchpresenter.serverui.RemoteClientManager
+import org.churchpresenter.serverui.ServerSettingsTab
 import org.junit.Assume.assumeTrue
 import java.awt.BasicStroke
 import java.awt.RenderingHints
@@ -416,22 +416,34 @@ private const val OPTIONS_RIGHT = 0.278f
 
 private val TOOL_OPTIONS = listOf(
     ToolStop(
-        "pen-options", "options-pen", "Pen options", "Pen type, smoothing, pressure",
+        "pen-options",
+        "options-pen",
+        "Pen options",
+        "Pen type, smoothing, pressure",
         box(OPTIONS_LEFT, 0.37f, OPTIONS_RIGHT, 0.9f),
     ),
     ToolStop("highlighter", "options-highlighter", "Highlighter", "Marks without hiding", tool(HIGHLIGHTER)),
     ToolStop(
-        "eraser", "options-eraser", "Eraser", "Stroke, pixel or area",
+        "eraser",
+        "options-eraser",
+        "Eraser",
+        "Stroke, pixel or area",
         box(OPTIONS_LEFT, 0.465f, OPTIONS_RIGHT, 0.8f),
     ),
     ToolStop("shapes", "options-shapes", "Shapes", "Fill and border", tool(SHAPES)),
     ToolStop(
-        "line", "options-line", "Line & arrow", "Straight, curve or elbow",
+        "line",
+        "options-line",
+        "Line & arrow",
+        "Straight, curve or elbow",
         box(OPTIONS_LEFT, 0.44f, OPTIONS_RIGHT, 0.975f),
     ),
     ToolStop("text", "editing-text", "Text", "Headings and references", tool(TEXT)),
     ToolStop(
-        "sticky", "options-sticky", "Sticky note", "A question or a reminder",
+        "sticky",
+        "options-sticky",
+        "Sticky note",
+        "A question or a reminder",
         box(OPTIONS_LEFT, 0.62f, OPTIONS_RIGHT, 0.975f),
     ),
     ToolStop("image", "insert-image", "Image", "Photos or files", box(0.745f, 0.135f, 0.977f, 0.4f)),

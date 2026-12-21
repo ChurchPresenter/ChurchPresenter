@@ -1,6 +1,5 @@
 package org.churchpresenter.server
 
-import org.churchpresenter.core.models.songs.SongItem
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.cio.CIO
 import io.ktor.client.request.get
@@ -13,8 +12,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -25,6 +24,7 @@ import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.settings.utils.Constants
 import org.junit.AfterClass
 import org.junit.BeforeClass
@@ -123,7 +123,7 @@ class CompanionServerScheduleMappingTest {
     @Test
     fun `a song carries what a phone lists it by`() {
         val dto = push(
-            ScheduleItem.SongItem(id = "s1", songNumber = 42, title = "Amazing Grace", songbook = "Hymnal")
+            ScheduleItem.SongItem(id = "s1", songNumber = 42, title = "Amazing Grace", songbook = "Hymnal"),
         )
 
         assertEquals("song", dto.str("type"))
@@ -138,9 +138,12 @@ class CompanionServerScheduleMappingTest {
     fun `a single verse is sent without a range, a passage with one`() {
         val single = push(
             ScheduleItem.BibleVerseItem(
-                id = "b1", bookName = "John", chapter = 3, verseNumber = 16,
+                id = "b1",
+                bookName = "John",
+                chapter = 3,
+                verseNumber = 16,
                 verseText = "For God so loved the world.",
-            )
+            ),
         )
         assertEquals("bible", single.str("type"))
         assertEquals("John", single.str("bookName"))
@@ -153,9 +156,13 @@ class CompanionServerScheduleMappingTest {
 
         val passage = push(
             ScheduleItem.BibleVerseItem(
-                id = "b2", bookName = "Psalms", chapter = 23, verseNumber = 1,
-                verseText = "The LORD is my shepherd.", verseRange = "1-3",
-            )
+                id = "b2",
+                bookName = "Psalms",
+                chapter = 23,
+                verseNumber = 1,
+                verseText = "The LORD is my shepherd.",
+                verseRange = "1-3",
+            ),
         )
         assertEquals("1-3", passage.str("verseRange"))
         assertEquals("Psalms 23:1-3", passage.str("displayText"))
@@ -165,8 +172,11 @@ class CompanionServerScheduleMappingTest {
     fun `a label carries its colours, because it is drawn rather than read`() {
         val dto = push(
             ScheduleItem.LabelItem(
-                id = "l1", text = "Welcome", textColor = "#FFFFFF", backgroundColor = "#203040",
-            )
+                id = "l1",
+                text = "Welcome",
+                textColor = "#FFFFFF",
+                backgroundColor = "#203040",
+            ),
         )
 
         assertEquals("label", dto.str("type"))
@@ -179,9 +189,11 @@ class CompanionServerScheduleMappingTest {
     fun `a media item carries the url a client would play`() {
         val dto = push(
             ScheduleItem.MediaItem(
-                id = "m1", mediaUrl = "https://example.org/clip.mp4",
-                mediaTitle = "Bumper", mediaType = "youtube",
-            )
+                id = "m1",
+                mediaUrl = "https://example.org/clip.mp4",
+                mediaTitle = "Bumper",
+                mediaType = "youtube",
+            ),
         )
 
         assertEquals("media", dto.str("type"))
@@ -194,9 +206,12 @@ class CompanionServerScheduleMappingTest {
     fun `a lower third carries the preset, not the animation`() {
         val dto = push(
             ScheduleItem.LowerThirdItem(
-                id = "lt1", presetId = "preset-7", presetLabel = "Speaker Name",
-                pauseAtFrame = true, pauseDurationMs = 2000,
-            )
+                id = "lt1",
+                presetId = "preset-7",
+                presetLabel = "Speaker Name",
+                pauseAtFrame = true,
+                pauseDurationMs = 2000,
+            ),
         )
 
         assertEquals("lower_third", dto.str("type"))
@@ -208,10 +223,14 @@ class CompanionServerScheduleMappingTest {
     fun `an announcement carries its styling and animation`() {
         val dto = push(
             ScheduleItem.AnnouncementItem(
-                id = "a1", text = "Service starts soon", textColor = "#EEEEEE",
-                backgroundColor = "#111111", fontSize = 64,
-                animationType = "slide", animationDuration = 500,
-            )
+                id = "a1",
+                text = "Service starts soon",
+                textColor = "#EEEEEE",
+                backgroundColor = "#111111",
+                fontSize = 64,
+                animationType = "slide",
+                animationDuration = 500,
+            ),
         )
 
         assertEquals("announcement", dto.str("type"))
@@ -228,11 +247,15 @@ class CompanionServerScheduleMappingTest {
         // these have to survive: without them it would show a static, wrong number.
         val dto = push(
             ScheduleItem.AnnouncementItem(
-                id = "a2", text = "", isTimer = true,
+                id = "a2",
+                text = "",
+                isTimer = true,
                 timerMode = Constants.TIMER_MODE_DURATION,
-                timerHours = 0, timerMinutes = 5, timerSeconds = 30,
+                timerHours = 0,
+                timerMinutes = 5,
+                timerSeconds = 30,
                 timerExpiredText = "Starting now",
-            )
+            ),
         )
 
         assertEquals("true", dto.str("isTimer"))
@@ -256,9 +279,12 @@ class CompanionServerScheduleMappingTest {
         // A dictionary entry has no dedicated fields — it is flattened into one readable line.
         val dictionary = push(
             ScheduleItem.DictionaryItem(
-                id = "d1", number = "G26", word = "ἀγάπη",
-                transliteration = "agape", definition = "love",
-            )
+                id = "d1",
+                number = "G26",
+                word = "ἀγάπη",
+                transliteration = "agape",
+                definition = "love",
+            ),
         )
         assertEquals("dictionary", dictionary.str("type"))
         assertEquals("ἀγάπη (agape): love", dictionary.str("text"))
@@ -276,8 +302,11 @@ class CompanionServerScheduleMappingTest {
 
             val dto = push(
                 ScheduleItem.PictureItem(
-                    id = "p1", folderPath = folder.absolutePath, folderName = "Slides", imageCount = 2,
-                )
+                    id = "p1",
+                    folderPath = folder.absolutePath,
+                    folderName = "Slides",
+                    imageCount = 2,
+                ),
             )
 
             assertEquals("picture", dto.str("type"))
@@ -293,7 +322,8 @@ class CompanionServerScheduleMappingTest {
                         if (response.status == HttpStatusCode.OK) return@withTimeoutOrNull true
                         kotlinx.coroutines.delay(20)
                     }
-                    @Suppress("UNREACHABLE_CODE") false
+                    @Suppress("UNREACHABLE_CODE")
+                    false
                 }
             }
             assertTrue(served == true, "the folder's first image should become fetchable")
@@ -309,7 +339,7 @@ class CompanionServerScheduleMappingTest {
                 ScheduleItem.LabelItem(id = "1", text = "Welcome", textColor = "#FFF", backgroundColor = "#000"),
                 ScheduleItem.SongItem(id = "2", songNumber = 1, title = "Opening", songbook = "Hymnal"),
                 ScheduleItem.WebsiteItem(id = "3", url = "https://example.org"),
-            )
+            ),
         )
 
         assertEquals(listOf("1", "2", "3"), servedSchedule().map { it.str("id") })
@@ -373,7 +403,7 @@ class CompanionServerScheduleMappingTest {
     @Test
     fun `a song posted in the companion format arrives as a song`() {
         val (status, item) = addAndApprove(
-            """{"item":{"type":"song","songNumber":42,"title":"Amazing Grace","songbook":"Hymnal"}}"""
+            """{"item":{"type":"song","songNumber":42,"title":"Amazing Grace","songbook":"Hymnal"}}""",
         )
 
         assertEquals(HttpStatusCode.OK, status)
@@ -387,7 +417,7 @@ class CompanionServerScheduleMappingTest {
     @Suppress("MaxLineLength")
     fun `a verse posted in the companion format arrives as a verse`() {
         val (status, item) = addAndApprove(
-            """{"item":{"type":"bible","bookName":"John","chapter":3,"verseNumber":16,"verseText":"For God so loved the world."}}"""
+            """{"item":{"type":"bible","bookName":"John","chapter":3,"verseNumber":16,"verseText":"For God so loved the world."}}""",
         )
 
         assertEquals(HttpStatusCode.OK, status)
@@ -429,8 +459,11 @@ class CompanionServerScheduleMappingTest {
             val deck = java.io.File(dir, "Sermon.pptx").apply { writeBytes(byteArrayOf(1)) }
             val slides = (0..2).map { java.io.File(dir, "slide$it.jpg").apply { writeBytes(byteArrayOf(it.toByte())) } }
             server.updatePresentation(
-                id = "deck-1", filePath = deck.absolutePath,
-                fileName = "Sermon", fileType = "pptx", slideFiles = slides
+                id = "deck-1",
+                filePath = deck.absolutePath,
+                fileName = "Sermon",
+                fileType = "pptx",
+                slideFiles = slides,
             )
             awaitCatalog("deck-1")
 
@@ -455,8 +488,11 @@ class CompanionServerScheduleMappingTest {
             val deck = java.io.File(dir, "Notices.pdf").apply { writeBytes(byteArrayOf(1)) }
             val slides = listOf(java.io.File(dir, "slide0.jpg").apply { writeBytes(byteArrayOf(7)) })
             server.updatePresentation(
-                id = "deck-2", filePath = deck.absolutePath,
-                fileName = "Notices", fileType = "pdf", slideFiles = slides
+                id = "deck-2",
+                filePath = deck.absolutePath,
+                fileName = "Notices",
+                fileType = "pdf",
+                slideFiles = slides,
             )
             awaitCatalog("deck-2")
 
@@ -478,14 +514,18 @@ class CompanionServerScheduleMappingTest {
         // what a phone does when it adds a deck straight from the service list.
         val path = java.io.File(
             java.nio.file.Files.createTempDirectory("cp-remote-presentation-scan").toFile(),
-            "Unopened.pptx"
+            "Unopened.pptx",
         ).absolutePath
         server.updateSchedule(
             listOf(
                 ScheduleItem.PresentationItem(
-                    id = "sched-9", filePath = path, fileName = "Unopened", slideCount = 12, fileType = "pptx"
-                )
-            )
+                    id = "sched-9",
+                    filePath = path,
+                    fileName = "Unopened",
+                    slideCount = 12,
+                    fileType = "pptx",
+                ),
+            ),
         )
 
         val (status, item) = addAndApprove("""{"item":{"type":"presentation","id":"sched-9","title":"Unopened"}}""")
@@ -520,7 +560,7 @@ class CompanionServerScheduleMappingTest {
     @Test
     fun `an announcement's timer colour falls back to its text colour`() {
         val (_, item) = addAndApprove(
-            """{"item":{"type":"announcement","announcementText":"Starting soon","textColor":"#FF0000"}}"""
+            """{"item":{"type":"announcement","announcementText":"Starting soon","textColor":"#FF0000"}}""",
         )
 
         val announcement = assertNotNull(item as? ScheduleItem.AnnouncementItem, "got $item")
@@ -540,7 +580,7 @@ class CompanionServerScheduleMappingTest {
     @Suppress("MaxLineLength")
     fun `a timer posted with its own values keeps them`() {
         val (_, item) = addAndApprove(
-            """{"item":{"type":"announcement","announcementText":"Countdown","isTimer":true,"timerHours":1,"timerMinutes":2,"timerSeconds":3,"timerExpiredText":"Time","liveClockFormat":"HH:mm"}}"""
+            """{"item":{"type":"announcement","announcementText":"Countdown","isTimer":true,"timerHours":1,"timerMinutes":2,"timerSeconds":3,"timerExpiredText":"Time","liveClockFormat":"HH:mm"}}""",
         )
 
         val announcement = assertNotNull(item as? ScheduleItem.AnnouncementItem, "got $item")
@@ -574,7 +614,7 @@ class CompanionServerScheduleMappingTest {
             // route answered 400 — a malformed request, not the mapping this test is about.
             val sentPath = elsewhere.absolutePath.replace("\\", "\\\\")
             val (status, item) = addAndApprove(
-                """{"item":{"type":"picture","folder-id":"folder-77","folderPath":"$sentPath","folderName":"Sent","imageCount":4}}"""
+                """{"item":{"type":"picture","folder-id":"folder-77","folderPath":"$sentPath","folderName":"Sent","imageCount":4}}""",
             )
 
             assertEquals(HttpStatusCode.OK, status)
@@ -618,7 +658,7 @@ class CompanionServerScheduleMappingTest {
     fun `a body in the legacy sealed-class format is still accepted`() {
         // Older clients send the discriminated form; they must keep working.
         val (status, item) = addAndApprove(
-            """{"item":{"type":"org.churchpresenter.app.churchpresenter.models.ScheduleItem.LabelItem","id":"legacy-1","text":"Offering","textColor":"#FFFFFF","backgroundColor":"#000000"}}"""
+            """{"item":{"type":"org.churchpresenter.app.churchpresenter.models.ScheduleItem.LabelItem","id":"legacy-1","text":"Offering","textColor":"#FFFFFF","backgroundColor":"#000000"}}""",
         )
 
         assertEquals(HttpStatusCode.OK, status)

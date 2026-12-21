@@ -11,8 +11,8 @@ import io.kotest.property.arbitrary.orNull
 import io.kotest.property.checkAll
 import kotlinx.coroutines.runBlocking
 import java.nio.file.Files
-import kotlin.io.path.deleteRecursively
 import kotlin.io.path.ExperimentalPathApi
+import kotlin.io.path.deleteRecursively
 import kotlin.io.path.readText
 import kotlin.test.AfterTest
 import kotlin.test.Test
@@ -63,7 +63,12 @@ class SongFileRoundTripPropertyTest {
     }.orNull()
 
     private val song = Arb.bind(
-        title, lyrics, credit, credit, credit, translation,
+        title,
+        lyrics,
+        credit,
+        credit,
+        credit,
+        translation,
     ) { t, l, author, composer, ccli, second ->
         SongItem(
             number = "",

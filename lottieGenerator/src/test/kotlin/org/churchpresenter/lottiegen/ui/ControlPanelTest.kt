@@ -2,15 +2,14 @@
 
 package org.churchpresenter.lottiegen.ui
 
-import java.util.Locale
-import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.clickable
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.unit.dp
@@ -24,6 +23,7 @@ import org.churchpresenter.lottiegen.model.TIMING_PRESETS
 import org.churchpresenter.lottiegen.ui.components.FakePickers
 import org.churchpresenter.lottiegen.ui.components.LocalLottieGenPickers
 import java.io.File
+import java.util.Locale
 import javax.swing.SwingUtilities
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -37,8 +37,12 @@ class ControlPanelTest {
 
     private fun openAll(test: ComposeUiTest) = with(test) {
         listOf(
-            Strings.sectionCanvas, Strings.sectionTextStyle, Strings.sectionShape,
-            Strings.sectionLogo, Strings.sectionTiming, Strings.sectionPosition,
+            Strings.sectionCanvas,
+            Strings.sectionTextStyle,
+            Strings.sectionShape,
+            Strings.sectionLogo,
+            Strings.sectionTiming,
+            Strings.sectionPosition,
         ).forEach { click(it) }
     }
 
@@ -48,7 +52,10 @@ class ControlPanelTest {
     @Test
     fun `canvas, timing and text fields write the config`() = runDesktopComposeUiTest(1400, 2600) {
         val state = FakeLottieGenState()
-        showDark { val tick = rebindTick(); ControlPanel(state, 600.dp, controlTag = remember(tick) { { Modifier } }) }
+        showDark {
+            val tick = rebindTick()
+            ControlPanel(state, 600.dp, controlTag = remember(tick) { { Modifier } })
+        }
         openAll(this)
         click(CANVAS_PRESETS[4].label)
         assertEquals(1080 to 1080, state.config.canvasW to state.config.canvasH)
@@ -123,8 +130,10 @@ class ControlPanelTest {
         choose(Strings.nameTransform, Strings.none)
         choose(Strings.infoTransform, Strings.uppercase)
         choose(Strings.detailTransform, Strings.uppercase)
-        assertEquals(listOf("none", "uppercase", "uppercase"),
-            listOf(state.config.nameTransform, state.config.infoTransform, state.config.detailTransform))
+        assertEquals(
+            listOf("none", "uppercase", "uppercase"),
+            listOf(state.config.nameTransform, state.config.infoTransform, state.config.detailTransform),
+        )
         choose(Strings.nameTransform, Strings.uppercase)
         choose(Strings.infoTransform, Strings.none)
         choose(Strings.detailTransform, Strings.none)
@@ -154,11 +163,21 @@ class ControlPanelTest {
     @Test
     fun `sliders under their labels move their values`() = runDesktopComposeUiTest(1400, 2600) {
         val state = FakeLottieGenState()
-        showDark { val tick = rebindTick(); ControlPanel(state, 600.dp, controlTag = remember(tick) { { Modifier } }) }
+        showDark {
+            val tick = rebindTick()
+            ControlPanel(state, 600.dp, controlTag = remember(tick) { { Modifier } })
+        }
         openAll(this)
         val before = state.config
-        listOf(Strings.scale, Strings.corners, Strings.borderThickness, Strings.logoSize,
-            Strings.marginH, Strings.marginV, Strings.lineSpacing).forEach { tapBelow(it, 17.dp, 0.9f) }
+        listOf(
+            Strings.scale,
+            Strings.corners,
+            Strings.borderThickness,
+            Strings.logoSize,
+            Strings.marginH,
+            Strings.marginV,
+            Strings.lineSpacing,
+        ).forEach { tapBelow(it, 17.dp, 0.9f) }
         val after = state.config
         assertTrue(after.scaleFactor > before.scaleFactor)
         assertTrue(after.corners > before.corners)
@@ -171,10 +190,15 @@ class ControlPanelTest {
     @Test
     fun `library and colour themes route to the state`() = runDesktopComposeUiTest(1400, 2600) {
         val state = FakeLottieGenState(
-            hasOutputDir = true, colorThemes = listOf(theme), presets = listOf(preset),
+            hasOutputDir = true,
+            colorThemes = listOf(theme),
+            presets = listOf(preset),
             styleThumbnails = mapOf("1" to ImageBitmap(4, 2)),
         )
-        showDark { val tick = rebindTick(); ControlPanel(state, 600.dp, controlTag = remember(tick) { { Modifier } }) }
+        showDark {
+            val tick = rebindTick()
+            ControlPanel(state, 600.dp, controlTag = remember(tick) { { Modifier } })
+        }
         click(Strings.saveColors)
         click("Mine")
         clickDescription("Delete")
@@ -186,7 +210,12 @@ class ControlPanelTest {
         assertTrue(thumbnails.fetchSemanticsNodes().isNotEmpty())
         assertEquals(
             listOf(
-                "saveTheme", "loadTheme 0", "deleteTheme 0", "loadPreset 0", "applyAll", "batchDownload null",
+                "saveTheme",
+                "loadTheme 0",
+                "deleteTheme 0",
+                "loadPreset 0",
+                "applyAll",
+                "batchDownload null",
                 "saveLowerThird",
             ),
             state.calls.filterNot { it == "thumbnails" },
@@ -196,15 +225,18 @@ class ControlPanelTest {
     @Test
     fun `without an output folder the library offers the library save and no presets line`() =
         runDesktopComposeUiTest(1400, 2600) {
-        val state = FakeLottieGenState(
-            initial = LottieGenConfig(hideName = true, hideInfo = true, hideDetail = true, detailText = "x"),
-        )
-        showDark { val tick = rebindTick(); ControlPanel(state, 600.dp, controlTag = remember(tick) { { Modifier } }) }
-        assertTrue(hasNode(Strings.noPresets))
-        assertFalse(hasNode(Strings.saveLowerThird))
-        click(Strings.saveToLibrary)
-        assertEquals(listOf("savePreset"), state.calls.filterNot { it == "thumbnails" })
-    }
+            val state = FakeLottieGenState(
+                initial = LottieGenConfig(hideName = true, hideInfo = true, hideDetail = true, detailText = "x"),
+            )
+            showDark {
+                val tick = rebindTick()
+                ControlPanel(state, 600.dp, controlTag = remember(tick) { { Modifier } })
+            }
+            assertTrue(hasNode(Strings.noPresets))
+            assertFalse(hasNode(Strings.saveLowerThird))
+            click(Strings.saveToLibrary)
+            assertEquals(listOf("savePreset"), state.calls.filterNot { it == "thumbnails" })
+        }
 
     @Test
     fun `the choosers feed the logo import, the download and the batch save, and a cancel does nothing`() =
@@ -239,7 +271,10 @@ class ControlPanelTest {
     @Test
     fun `batch import reads the pasted text and reports the count`() = runDesktopComposeUiTest(1400, 2600) {
         val state = FakeLottieGenState()
-        showDark { val tick = rebindTick(); ControlPanel(state, 600.dp, controlTag = remember(tick) { { Modifier } }) }
+        showDark {
+            val tick = rebindTick()
+            ControlPanel(state, 600.dp, controlTag = remember(tick) { { Modifier } })
+        }
         click(Strings.batchImport)
         assertTrue(hasNode(Strings.batchImportTitle))
         typeLast("", "Ann | Elder")
@@ -256,7 +291,8 @@ class ControlPanelTest {
         val state = FakeLottieGenState()
         showDark {
             ControlPanel(
-                state, 600.dp,
+                state,
+                600.dp,
                 fontPicker = { family, onPick, _ -> Text("host:$family", Modifier.clickable { onPick("Lora") }) },
             )
         }

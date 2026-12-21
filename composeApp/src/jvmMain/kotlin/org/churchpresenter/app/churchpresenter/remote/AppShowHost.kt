@@ -1,9 +1,20 @@
 package org.churchpresenter.app.churchpresenter.remote
 
-import org.churchpresenter.showcontrol.currentChainDepth
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.churchpresenter.app.churchpresenter.readLottiePreset
+import org.churchpresenter.atem.AtemClient
+import org.churchpresenter.atem.AtemKey
+import org.churchpresenter.bibletab.BibleStep
+import org.churchpresenter.calendar.model.isContentRow
+import org.churchpresenter.calendar.model.nextContentRow
+import org.churchpresenter.calendar.model.previousContentRow
+import org.churchpresenter.controlin.OutMessage
+import org.churchpresenter.controlin.TriggerKinds
+import org.churchpresenter.core.models.presentation.AnimationType
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.schedule.TimerModes
+import org.churchpresenter.core.models.songs.MAX_SONG_TRANSLATIONS
 import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.liveoutput.ScreenHold
 import org.churchpresenter.liveoutput.clearGroup
@@ -15,38 +26,27 @@ import org.churchpresenter.liveoutput.setPropOn
 import org.churchpresenter.liveoutput.showLowerThird
 import org.churchpresenter.liveoutput.showMessage
 import org.churchpresenter.liveoutput.toggleProp
-import org.churchpresenter.atem.AtemClient
-import org.churchpresenter.atem.AtemKey
-import org.churchpresenter.bibletab.BibleStep
-import org.churchpresenter.controlin.OutMessage
-import org.churchpresenter.controlin.TriggerKinds
-import org.churchpresenter.calendar.model.isContentRow
-import org.churchpresenter.calendar.model.nextContentRow
-import org.churchpresenter.calendar.model.previousContentRow
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.core.models.schedule.TimerModes
 import org.churchpresenter.liveshow.Cue
 import org.churchpresenter.liveshow.Layer
 import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.OutputScaleMode
 import org.churchpresenter.settings.cycleBibleTranslations
+import org.churchpresenter.settings.fillMessage
+import org.churchpresenter.settings.languageDisplayOrder
 import org.churchpresenter.settings.orderBibleTranslations
 import org.churchpresenter.settings.swapBibleTranslations
-import org.churchpresenter.settings.languageDisplayOrder
-import org.churchpresenter.core.models.songs.MAX_SONG_TRANSLATIONS
-import org.churchpresenter.songs.SongCommand
-import org.churchpresenter.settings.fillMessage
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.models.Tabs
+import org.churchpresenter.sharedui.utils.withMediaScaleEverywhere
 import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.showcontrol.MediaCommand
 import org.churchpresenter.showcontrol.ShowHost
+import org.churchpresenter.showcontrol.currentChainDepth
 import org.churchpresenter.showcontrol.parseTimeOfDay
+import org.churchpresenter.songs.SongCommand
 import java.io.File
 import java.util.UUID
-import org.churchpresenter.settings.OutputScaleMode
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.sharedui.utils.withMediaScaleEverywhere
-import org.churchpresenter.core.models.presentation.AnimationType
 
 /**
  * What the show host reaches beyond the live output: the root's schedule, media and devices. Lambdas,
@@ -162,9 +162,13 @@ internal class AppShowHost(
             else -> throw IllegalArgumentException("No hold mode called ${action.mode}")
         }
         val all = action.screen.trim().equals("all", ignoreCase = true)
-        val index = if (all) 0 else requireNotNull(action.screen.trim().toIntOrNull()) {
-            "No screen called ${action.screen}"
-        } - 1
+        val index = if (all) {
+            0
+        } else {
+            requireNotNull(action.screen.trim().toIntOrNull()) {
+                "No screen called ${action.screen}"
+            } - 1
+        }
         val holds = presenterManager.screenHolds.value
         // Absent toggles: release what is held, otherwise hold. "all" releases only when every screen is held.
         val on = action.on ?: if (all) holds.size < presenterManager.screenCount else index !in holds

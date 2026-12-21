@@ -10,7 +10,7 @@ data class RemoteEvent(
     /** The value of the X-Device-Id header sent by the remote client. Empty if none provided. */
     val clientId: String = "",
     /** Human-readable label saved for this device. Empty if none has been set. */
-    val clientLabel: String = ""
+    val clientLabel: String = "",
 )
 
 enum class RemoteEventType {
@@ -21,9 +21,9 @@ enum class RemoteEventType {
 
     /** A phone asking to plan the calendar through the relay. */
     CALENDAR_ENROLL,
-    PRESENT,    // instant: select_song_section / select_picture / select_slide / select_bible_verse
-    UPLOAD,     // instant: presentation or picture upload
-    CLEAR,      // instant: POST /api/clear
+    PRESENT, // instant: select_song_section / select_picture / select_slide / select_bible_verse
+    UPLOAD, // instant: presentation or picture upload
+    CLEAR, // instant: POST /api/clear
     QA_ADD,
     QA_EDIT,
     QA_DELETE,

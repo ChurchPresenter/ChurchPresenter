@@ -1,8 +1,8 @@
 package org.churchpresenter.app.churchpresenter.viewmodel
 
+import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.server.SongCatalogResponse
 import org.churchpresenter.server.SongDetailDto
-import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.settings.utils.Constants
 
 /** The primary's catalog as the follower's song list: metadata only, lyrics fetched per song. */
@@ -13,7 +13,7 @@ internal fun SongCatalogResponse.toSongItems(): List<SongItem> = songBook.flatMa
             title = dto.title,
             songbook = entry.bookName,
             tune = dto.tune,
-            author = dto.author
+            author = dto.author,
         )
     }
 }

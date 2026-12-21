@@ -1,8 +1,8 @@
 package org.churchpresenter.macros
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Church
 import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Church
 import androidx.compose.ui.graphics.vector.ImageVector
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap

@@ -8,14 +8,14 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasScrollAction
-import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.hasSetTextAction
-import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.v2.runComposeUiTest
 import org.churchpresenter.sharedui.language.Language
 import org.churchpresenter.theme.ThemeMode
@@ -551,7 +551,9 @@ class SetupWizardContentTest {
         }
         onNodeWithText(Label.step(3)).assertExists()
         for ((card, step) in listOf(
-            "Scripture on screen" to 4, "Your song library" to 5, "Every screen covered" to 6,
+            "Scripture on screen" to 4,
+            "Your song library" to 5,
+            "Every screen covered" to 6,
         )) {
             onNodeWithText(card).performScrollTo().performClick()
             waitForIdle()

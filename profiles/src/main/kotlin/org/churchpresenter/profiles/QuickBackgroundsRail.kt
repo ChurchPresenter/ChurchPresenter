@@ -1,6 +1,5 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.interaction.iconClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -22,8 +21,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -37,12 +34,20 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import androidx.compose.ui.zIndex
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.iconClick
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.QuickBackground
+import org.churchpresenter.sharedui.utils.previewOutputSize
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.ok
@@ -51,14 +56,6 @@ import org.churchpresenter.strings.generated.resources.quick_backgrounds
 import org.churchpresenter.strings.generated.resources.quick_backgrounds_help
 import org.churchpresenter.strings.generated.resources.remove
 import org.churchpresenter.strings.generated.resources.song_background_sample_line
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.QuickBackground
-import org.jetbrains.compose.resources.stringResource
-import kotlin.math.roundToInt
-import org.churchpresenter.sharedui.utils.previewOutputSize
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
@@ -67,6 +64,8 @@ import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
+import org.jetbrains.compose.resources.stringResource
+import kotlin.math.roundToInt
 
 /**
  * The backgrounds the preview panel's quick tray keeps one click away, under the preview because
@@ -80,7 +79,7 @@ import org.churchpresenter.theme.spacing12
 @Composable
 internal fun QuickBackgroundsRail(
     settings: AppSettings,
-    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit
+    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
 ) {
     val entries = settings.quickBackgrounds
     // A quick background is a full-screen background, so its tile is a picture of the output. It
@@ -98,22 +97,21 @@ internal fun QuickBackgroundsRail(
             .fillMaxWidth()
             .background(AppTheme.colors.surfaceContainer)
             .padding(horizontal = spacing12, vertical = spacing10),
-        verticalArrangement = Arrangement.spacedBy(spacing08)
+        verticalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(spacing08)
+            horizontalArrangement = Arrangement.spacedBy(spacing08),
         ) {
             PanelCaption(stringResource(Res.string.quick_backgrounds))
             Text(
                 text = "${entries.size} / $QUICK_BACKGROUND_SLOTS",
-                fontSize = AppTheme.typography.overline.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.overlineBold,
                 color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier
                     .clip(AppTheme.shapes.swatch)
                     .background(AppTheme.colors.surfaceContainerHigh)
-                    .padding(horizontal = spacing06, vertical = spacing01)
+                    .padding(horizontal = spacing06, vertical = spacing01),
             )
         }
         Text(
@@ -121,7 +119,7 @@ internal fun QuickBackgroundsRail(
             fontSize = AppTheme.typography.overline.fontSize,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
-            color = AppTheme.colors.onSurfaceVariant
+            color = AppTheme.colors.onSurfaceVariant,
         )
         QuickBackgroundStrip(
             entries = entries,
@@ -144,7 +142,7 @@ internal fun QuickBackgroundsRail(
             },
             onReorder = { from, to ->
                 onSettingsChange { s -> s.copy(quickBackgrounds = s.quickBackgrounds.moved(from, to)) }
-            }
+            },
         )
     }
 }
@@ -164,7 +162,7 @@ private fun QuickBackgroundStrip(
     onAdd: () -> Unit,
     onChange: (QuickBackground) -> Unit,
     onRemove: (String) -> Unit,
-    onReorder: (Int, Int) -> Unit
+    onReorder: (Int, Int) -> Unit,
 ) {
     val stridePx = with(LocalDensity.current) { (QUICK_STRIP_TILE_WIDTH + QUICK_STRIP_GAP).toPx() }
     var draggedIndex by remember { mutableStateOf(-1) }
@@ -174,7 +172,7 @@ private fun QuickBackgroundStrip(
     Row(
         modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
         horizontalArrangement = Arrangement.spacedBy(QUICK_STRIP_GAP),
-        verticalAlignment = Alignment.Top
+        verticalAlignment = Alignment.Top,
     ) {
         entries.forEachIndexed { index, entry ->
             QuickBackgroundStripTile(
@@ -210,9 +208,9 @@ private fun QuickBackgroundStrip(
                             onDragCancel = {
                                 draggedIndex = -1
                                 dragOffset = 0f
-                            }
+                            },
                         )
-                    }
+                    },
             )
         }
         if (entries.size < QUICK_BACKGROUND_SLOTS) {
@@ -232,7 +230,7 @@ private fun QuickBackgroundStripTile(
     onOpenChange: (Boolean) -> Unit,
     onChange: (QuickBackground) -> Unit,
     onRemove: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     // What the panel is editing, kept aside until OK. A tile is a saved thing, so abandoning an
     // edit has to put it back exactly — which the tab's own buffer cannot do on its own, since it
@@ -243,7 +241,7 @@ private fun QuickBackgroundStripTile(
     Box(modifier = modifier) {
         Column(
             modifier = Modifier.width(QUICK_STRIP_TILE_WIDTH),
-            verticalArrangement = Arrangement.spacedBy(spacing04)
+            verticalArrangement = Arrangement.spacedBy(spacing04),
         ) {
             Box(
                 modifier = Modifier
@@ -258,8 +256,8 @@ private fun QuickBackgroundStripTile(
                             dragging -> AppTheme.colors.outline
                             else -> AppTheme.colors.outlineVariant
                         },
-                        shape = AppTheme.shapes.tile
-                    )
+                        shape = AppTheme.shapes.tile,
+                    ),
             ) {
                 SongBackgroundFill(shown.background, Modifier.fillMaxSize(), stills = true)
                 SlotChip(slot, Modifier.align(Alignment.TopStart).padding(spacing02))
@@ -272,13 +270,13 @@ private fun QuickBackgroundStripTile(
                         .clip(CircleShape)
                         .background(AppTheme.colors.projector.copy(alpha = QUICK_SCRIM_ALPHA))
                         .iconClick(onClick = onRemove),
-                    contentAlignment = Alignment.Center
+                    contentAlignment = Alignment.Center,
                 ) {
                     Icon(
                         imageVector = Icons.Default.Close,
                         contentDescription = stringResource(Res.string.remove),
                         modifier = Modifier.size(9.dp),
-                        tint = AppTheme.colors.shine
+                        tint = AppTheme.colors.shine,
                     )
                 }
             }
@@ -287,8 +285,11 @@ private fun QuickBackgroundStripTile(
                 style = AppTheme.typography.captionSmall,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                color = if (open) AppTheme.colors.onSurface
-                        else AppTheme.colors.onSurfaceVariant
+                color = if (open) {
+                    AppTheme.colors.onSurface
+                } else {
+                    AppTheme.colors.onSurfaceVariant
+                },
             )
         }
         if (open) {
@@ -296,7 +297,7 @@ private fun QuickBackgroundStripTile(
                 popupPositionProvider = remember { SongBackgroundPanelPosition },
                 // Dismissing by any route other than OK is a cancel: the draft is dropped.
                 onDismissRequest = { onOpenChange(false) },
-                properties = PopupProperties(focusable = true)
+                properties = PopupProperties(focusable = true),
             ) {
                 val panelHeight = songBackgroundPanelHeight(SONG_BACKGROUND_PANEL_HEIGHT)
                 Box(Modifier.size(SONG_BACKGROUND_PANEL_WIDTH, panelHeight)) {
@@ -318,9 +319,9 @@ private fun QuickBackgroundStripTile(
                                 onConfirm = {
                                     onChange(draft)
                                     onOpenChange(false)
-                                }
+                                },
                             )
-                        }
+                        },
                     )
                 }
             }
@@ -334,7 +335,7 @@ private fun QuickBackgroundPanelFooter(onCancel: () -> Unit, onConfirm: () -> Un
     Row(
         modifier = Modifier.fillMaxWidth().padding(horizontal = spacing12, vertical = spacing08),
         horizontalArrangement = Arrangement.End,
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         StandardButton(
             text = stringResource(Res.string.cancel),
@@ -352,7 +353,7 @@ private fun QuickBackgroundPanelFooter(onCancel: () -> Unit, onConfirm: () -> Un
 private fun QuickBackgroundAddTile(tileAspect: Float, onClick: () -> Unit) {
     Column(
         modifier = Modifier.width(QUICK_STRIP_TILE_WIDTH),
-        verticalArrangement = Arrangement.spacedBy(spacing04)
+        verticalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         Box(
             modifier = Modifier
@@ -363,13 +364,13 @@ private fun QuickBackgroundAddTile(tileAspect: Float, onClick: () -> Unit) {
                 .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.tile)
                 .clickable(onClick = onClick)
                 .testTag(QUICK_BACKGROUND_ADD_TAG),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             Icon(
                 imageVector = Icons.Default.Add,
                 contentDescription = stringResource(Res.string.quick_background_add),
                 modifier = Modifier.size(18.dp),
-                tint = AppTheme.colors.onSurfaceVariant
+                tint = AppTheme.colors.onSurfaceVariant,
             )
         }
         Text(
@@ -377,7 +378,7 @@ private fun QuickBackgroundAddTile(tileAspect: Float, onClick: () -> Unit) {
             style = AppTheme.typography.captionSmall,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            color = AppTheme.colors.onSurfaceVariant
+            color = AppTheme.colors.onSurfaceVariant,
         )
     }
 }
@@ -389,10 +390,13 @@ private fun SlotChip(slot: Int, modifier: Modifier = Modifier) {
         modifier = modifier
             .clip(AppTheme.shapes.badge)
             .background(AppTheme.colors.projector.copy(alpha = QUICK_SCRIM_ALPHA))
-            .padding(horizontal = spacing04, vertical = spacing01)
+            .padding(horizontal = spacing04, vertical = spacing01),
     ) {
-        Text(text = slot.toString(), fontSize = AppTheme.typography.micro.fontSize, fontWeight = FontWeight.Bold,
-            color = AppTheme.colors.shine)
+        Text(
+            text = slot.toString(),
+            style = AppTheme.typography.microBold,
+            color = AppTheme.colors.shine,
+        )
     }
 }
 

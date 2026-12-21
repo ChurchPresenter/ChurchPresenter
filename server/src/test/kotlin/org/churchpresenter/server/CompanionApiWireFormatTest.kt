@@ -1,9 +1,9 @@
 package org.churchpresenter.server
 
-import org.churchpresenter.core.models.songs.SongItem
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
+import org.churchpresenter.core.models.songs.SongItem
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -116,10 +116,13 @@ class CompanionApiWireFormatTest {
             songbook = "Hymns",
             lyrics = listOf(
                 "before any header",
-                "[Verse 1]", "verse line",
+                "[Verse 1]",
+                "verse line",
                 "[Empty]",
-                "{Chorus}", "chorus line",
-                "{Chorus}", "chorus again",
+                "{Chorus}",
+                "chorus line",
+                "{Chorus}",
+                "chorus again",
             ),
             sectionOrder = listOf("[Verse 1]", "{Chorus}", "{Chorus}#2"),
             notes = "Capo 2",

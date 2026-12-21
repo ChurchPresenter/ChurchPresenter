@@ -5,6 +5,7 @@ package org.churchpresenter.liveoutput.settings
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -17,7 +18,6 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.ProjectionSettings
-import androidx.compose.runtime.CompositionLocalProvider
 import java.nio.file.Files
 import java.nio.file.Path
 import kotlin.test.Test
@@ -62,17 +62,20 @@ class ProjectionFfmpegCardTest {
                 Box(Modifier.fillMaxSize()) {
                     var state by remember { mutableStateOf(initial) }
                     CompositionLocalProvider(LocalPathChooser provides chooser) {
-                    FfmpegCard(
-                        settings = state,
-                        onSettingsChange = { transform ->
-                            state = transform(state)
-                            current = state
-                        },
-                        onProbe = { status },
-                        onApply = { applied += it; status },
-                        openUrl = openUrl,
-                        copyText = copyText,
-                    )
+                        FfmpegCard(
+                            settings = state,
+                            onSettingsChange = { transform ->
+                                state = transform(state)
+                                current = state
+                            },
+                            onProbe = { status },
+                            onApply = {
+                                applied += it
+                                status
+                            },
+                            openUrl = openUrl,
+                            copyText = copyText,
+                        )
                     }
                 }
             }
@@ -130,10 +133,13 @@ class ProjectionFfmpegCardTest {
         val applied = mutableListOf<String>()
         var answer: Path? = null
         try {
-            card(applied = applied, chooser = PathChooser { _, title, directory ->
-                asked += title to directory
-                answer
-            }) { read ->
+            card(
+                applied = applied,
+                chooser = PathChooser { _, title, directory ->
+                    asked += title to directory
+                    answer
+                },
+            ) { read ->
                 onNodeWithText("Choose ffmpeg").performClick()
                 waitUntil { asked.size == 1 }
                 waitForIdle()

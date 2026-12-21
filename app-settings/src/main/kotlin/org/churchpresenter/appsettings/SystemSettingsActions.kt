@@ -6,12 +6,15 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
-import org.churchpresenter.sharedui.filechooser.FileChooser
 import org.churchpresenter.server.CompanionServer
 import org.churchpresenter.server.requestStop
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.CalendarSyncSettings
 import org.churchpresenter.settings.SettingsManager
+import org.churchpresenter.settings.hasSecrets
+import org.churchpresenter.settings.importedSettings
+import org.churchpresenter.settings.withoutSecrets
+import org.churchpresenter.sharedui.filechooser.FileChooser
 import java.awt.Window
 import java.io.File
 import java.nio.file.Path
@@ -22,9 +25,6 @@ import kotlin.io.path.extension
 import kotlin.io.path.nameWithoutExtension
 import kotlin.io.path.readText
 import kotlin.io.path.writeText
-import org.churchpresenter.settings.hasSecrets
-import org.churchpresenter.settings.importedSettings
-import org.churchpresenter.settings.withoutSecrets
 
 private val exportJsonFormat = Json {
     encodeDefaults = true
@@ -80,7 +80,7 @@ internal object SwingSettingsActionUi : SettingsActionUi {
             location = null,
             suggestedName = suggestedName,
             title = title,
-            filters = listOf(FileNameExtensionFilter("JSON (*.json)", "json"))
+            filters = listOf(FileNameExtensionFilter("JSON (*.json)", "json")),
         )
 
     override suspend fun chooseOpenPath(title: String): Path? =
@@ -88,7 +88,7 @@ internal object SwingSettingsActionUi : SettingsActionUi {
             path = null,
             filters = listOf(FileNameExtensionFilter("JSON (*.json)", "json")),
             title = title,
-            selectDirectory = false
+            selectDirectory = false,
         )
 
     override fun showMessage(message: String, title: String, kind: SettingsMessageKind) {
@@ -105,14 +105,20 @@ internal object SwingSettingsActionUi : SettingsActionUi {
             SettingsQuestionKind.QUESTION -> JOptionPane.QUESTION_MESSAGE
         }
         return JOptionPane.showConfirmDialog(
-            activeWindow(), message, title, JOptionPane.YES_NO_OPTION, type
+            activeWindow(), message, title, JOptionPane.YES_NO_OPTION, type,
         ) == JOptionPane.YES_OPTION
     }
 
     override fun pickOption(question: String, title: String, options: Array<String>): Int =
         JOptionPane.showOptionDialog(
-            activeWindow(), question, title, JOptionPane.YES_NO_CANCEL_OPTION,
-            JOptionPane.QUESTION_MESSAGE, null, options, options[0],
+            activeWindow(),
+            question,
+            title,
+            JOptionPane.YES_NO_CANCEL_OPTION,
+            JOptionPane.QUESTION_MESSAGE,
+            null,
+            options,
+            options[0],
         )
 
     override fun onUiThread(block: () -> Unit) = SwingUtilities.invokeLater(block)
@@ -144,8 +150,11 @@ internal object SwingSettingsActionUi : SettingsActionUi {
 
 /** Runs [relaunch] once [companionServer] has stopped, off the caller's thread, or at once with no server. */
 internal fun stopThenRelaunch(companionServer: CompanionServer?, relaunch: () -> Unit) {
-    if (companionServer == null) relaunch()
-    else companionServer.requestStop().invokeOnCompletion { relaunch() }
+    if (companionServer == null) {
+        relaunch()
+    } else {
+        companionServer.requestStop().invokeOnCompletion { relaunch() }
+    }
 }
 
 /**

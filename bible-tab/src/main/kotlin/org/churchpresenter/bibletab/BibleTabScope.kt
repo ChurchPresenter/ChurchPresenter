@@ -1,8 +1,9 @@
 package org.churchpresenter.bibletab
 
-import org.churchpresenter.bible.BibleSearch
-import org.churchpresenter.bible.BibleLoadError
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -14,24 +15,23 @@ import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.WindowPlacement
+import kotlinx.coroutines.CoroutineScope
+import org.churchpresenter.bible.BibleLoadError
+import org.churchpresenter.bible.BibleSearch
+import org.churchpresenter.core.models.bible.SelectedVerse
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.sharedui.composables.SearchFieldFocus
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.models.ShortcutAction
+import org.churchpresenter.sharedui.utils.LocalMainWindowState
+import org.churchpresenter.sharedui.utils.ShortcutMap
 import org.churchpresenter.strings.generated.resources.book
 import org.churchpresenter.strings.generated.resources.chapter
 import org.churchpresenter.strings.generated.resources.verse
-import org.churchpresenter.sharedui.utils.LocalMainWindowState
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.core.models.bible.SelectedVerse
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.stt.STTManager
-import androidx.compose.runtime.MutableState
-import org.churchpresenter.sharedui.composables.SearchFieldFocus
-import androidx.compose.runtime.Stable
-import androidx.compose.runtime.State
-import androidx.compose.ui.unit.Density
-import kotlinx.coroutines.CoroutineScope
-import org.churchpresenter.sharedui.utils.ShortcutMap
 
 /**
  * Everything the Bible tab's pieces read, for one composition: its parameters, the view model's
@@ -44,22 +44,26 @@ internal class BibleTabScope(
     val onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
     val onOpenBibleSettings: () -> Unit,
     val onFixDamagedVerses: ((path: String) -> Unit)? = null,
-    val onAddToSchedule: ((
-        bookName: String,
-        chapter: Int,
-        verseNumber: Int,
-        verseText: String,
-        verseRange: String,
-        bookId: Int,
-    ) -> Unit)?,
+    val onAddToSchedule: (
+        (
+            bookName: String,
+            chapter: Int,
+            verseNumber: Int,
+            verseText: String,
+            verseRange: String,
+            bookId: Int,
+        ) -> Unit
+    )?,
     val onVerseSelected: (List<SelectedVerse>) -> Unit,
-    val onInstanceLinkSendVerse: ((
-        bookName: String,
-        chapter: Int,
-        verseNumber: Int,
-        verseText: String,
-        verseRange: String,
-    ) -> Unit)?,
+    val onInstanceLinkSendVerse: (
+        (
+            bookName: String,
+            chapter: Int,
+            verseNumber: Int,
+            verseText: String,
+            verseRange: String,
+        ) -> Unit
+    )?,
     val onInstanceLinkSendBibleHold: ((hold: Boolean) -> Unit)?,
     val onPresenting: (Presenting) -> Unit,
     val bibleOutput: BibleOutput?,
@@ -228,20 +232,24 @@ internal class BibleTabScope(
         }
         if (primaryVerse != null) {
             val (verseStart, verseEnd) = verseSpan(primaryVerse.verseRange, primaryVerse.verseNumber)
-            viewModel.logLiveReference(LiveReference(
-                displayBookIndex = viewModel.selectedBookIndex.value,
-                chapter    = primaryVerse.chapter,
-                verseStart = verseStart,
-                verseEnd   = verseEnd,
-                source     = source,
-                autoFollow = viewModel.autoFollowEnabled.value,
-                matchType  = matchType,
-            ))
+            viewModel.logLiveReference(
+                LiveReference(
+                    displayBookIndex = viewModel.selectedBookIndex.value,
+                    chapter = primaryVerse.chapter,
+                    verseStart = verseStart,
+                    verseEnd = verseEnd,
+                    source = source,
+                    autoFollow = viewModel.autoFollowEnabled.value,
+                    matchType = matchType,
+                ),
+            )
 
             viewModel.logGoLiveCorrection(viewModel.selectedBookIndex.value, primaryVerse.chapter, verseStart)
 
             viewModel.canonicalRefForDisplay(
-                viewModel.selectedBookIndex.value, primaryVerse.chapter, verseStart,
+                viewModel.selectedBookIndex.value,
+                primaryVerse.chapter,
+                verseStart,
             )?.let { (book, chapter, verse) ->
                 if (verse != null) {
                     verseSequenceLog?.recordGoLive(book, chapter, verse)
@@ -253,10 +261,12 @@ internal class BibleTabScope(
         if (viewModel.multiVerseEnabled.value) {
             viewModel.clearMultiVerseSelection()
         }
-        bibleOutput?.let { if (it.bibleHold.value) {
-            it.setBibleHold(false)
-            onInstanceLinkSendBibleHold?.invoke(false)
-        } }
+        bibleOutput?.let {
+            if (it.bibleHold.value) {
+                it.setBibleHold(false)
+                onInstanceLinkSendBibleHold?.invoke(false)
+            }
+        }
         ui.heldForSearch = false
         onPresenting(Presenting.BIBLE)
     }
@@ -299,9 +309,12 @@ internal class BibleTabScope(
         val movingDown = step == BibleStep.NEXT_VERSE
 
         val movingThroughVerses = movingUp || movingDown
-                if (splitBrowseMode && liveChapterVerses.isNotEmpty() && movingThroughVerses) {
-            val refVerse = if (liveNavTargetVerse > 0) liveNavTargetVerse
-                           else liveVerseNumbers.minOrNull() ?: 1
+        if (splitBrowseMode && liveChapterVerses.isNotEmpty() && movingThroughVerses) {
+            val refVerse = if (liveNavTargetVerse > 0) {
+                liveNavTargetVerse
+            } else {
+                liveVerseNumbers.minOrNull() ?: 1
+            }
             fun liveVerseText(verseNumber: Int) = liveChapterVerses
                 .firstOrNull { verseNumberOf(it) == verseNumber }
                 ?.let { verseTextOf(it) }
@@ -314,7 +327,9 @@ internal class BibleTabScope(
                 return true
             }
             val nextVerseNum = nextLiveVerseNumber(
-                liveChapterVerses, refVerse, moveUp = movingUp,
+                liveChapterVerses,
+                refVerse,
+                moveUp = movingUp,
             )
             if (nextVerseNum != null) {
                 viewModel.publishLandingPage(liveVerseText(nextVerseNum), fromBehind = movingUp)
@@ -343,11 +358,11 @@ internal class BibleLiveNavState {
     var liveVerseNumbers by mutableStateOf<Set<Int>>(emptySet())
 
     var liveNavTargetVerse by mutableStateOf(0)
-    var liveNavToken       by mutableStateOf(0)
+    var liveNavToken by mutableStateOf(0)
 
     // Set when the step was to another page of a split verse rather than to another verse, so the
     // same verse is not counted twice in the statistics it is already recorded in.
-    var liveNavPageStep    by mutableStateOf(false)
+    var liveNavPageStep by mutableStateOf(false)
 }
 
 /** The history panel, detection list and search field state the tab remembers. */

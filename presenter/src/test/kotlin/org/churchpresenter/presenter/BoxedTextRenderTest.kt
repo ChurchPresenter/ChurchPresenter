@@ -40,11 +40,18 @@ class BoxedTextRenderTest {
     @Test
     fun `boxed song lyrics and title draw in their boxes in bold, italic and shadowed faces`() = runComposeUiTest {
         val song = SongSettings(
-            lyricsBold = true, lyricsItalic = true, lyricsShadow = true, titleBold = true, titleItalic = true,
+            lyricsBold = true,
+            lyricsItalic = true,
+            lyricsShadow = true,
+            titleBold = true,
+            titleItalic = true,
             layoutExtras = SongLayoutExtras(textBoxes = mapOf("LYRICS#0" to on, "TITLE" to on.copy(yPercent = 60f))),
         )
         val section = LyricSection(
-            header = "[Verse 1]", title = "Amazing Grace", songNumber = 42, type = Constants.SECTION_TYPE_VERSE,
+            header = "[Verse 1]",
+            title = "Amazing Grace",
+            songNumber = 42,
+            type = Constants.SECTION_TYPE_VERSE,
             lines = listOf("Amazing grace how sweet the sound"),
         )
         setContent {
@@ -59,15 +66,24 @@ class BoxedTextRenderTest {
     fun `boxed verse text and reference draw in bold, italic and shadowed faces`() = runComposeUiTest {
         val kjv = BibleTranslationSettings(
             fileName = "kjv.spb",
-            textBold = true, textItalic = true, textShadow = true,
-            referenceBold = true, referenceItalic = true, referenceShadow = true,
+            textBold = true,
+            textItalic = true,
+            textShadow = true,
+            referenceBold = true,
+            referenceItalic = true,
+            referenceShadow = true,
         )
         val bible = BibleSettings(
             textBoxes = mapOf("TEXT#kjv.spb" to on, "REFERENCE#kjv.spb" to on.copy(yPercent = 60f)),
         ).withTranslations(listOf(kjv))
         val verse = SelectedVerse(
-            translationFileName = "kjv.spb", bibleAbbreviation = "KJV", bibleName = "KJV",
-            bookName = "John", chapter = 3, verseNumber = 16, verseText = "For God so loved the world",
+            translationFileName = "kjv.spb",
+            bibleAbbreviation = "KJV",
+            bibleName = "KJV",
+            bookName = "John",
+            chapter = 3,
+            verseNumber = 16,
+            verseText = "For God so loved the world",
         )
         setContent {
             Box(Modifier.size(960.dp, 540.dp)) {
@@ -81,7 +97,9 @@ class BoxedTextRenderTest {
     fun `a gradient quick background resolves to its two colours`() {
         val settings = BackgroundSettings(
             quickBackground = SongBackground(
-                type = SongBackgroundType.GRADIENT, color = "#ff0000", colorEnd = "#0000ff",
+                type = SongBackgroundType.GRADIENT,
+                color = "#ff0000",
+                colorEnd = "#0000ff",
             ),
         )
         lateinit var resolved: ResolvedBackground

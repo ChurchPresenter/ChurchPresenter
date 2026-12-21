@@ -43,8 +43,11 @@ fun BibleTranslationSettings.movedOn(lowerThird: Boolean): Boolean {
 /** [this] with its block and its reference back where the layout puts them on [lowerThird]'s output. */
 fun BibleTranslationSettings.withMovesCleared(lowerThird: Boolean): BibleTranslationSettings {
     val unmoved = withReferenceShift(lowerThird, 0, 0)
-    return if (lowerThird) unmoved.copy(lowerThirdShiftX = 0, lowerThirdShiftY = 0)
-    else unmoved.copy(shiftX = 0, shiftY = 0)
+    return if (lowerThird) {
+        unmoved.copy(lowerThirdShiftX = 0, lowerThirdShiftY = 0)
+    } else {
+        unmoved.copy(shiftX = 0, shiftY = 0)
+    }
 }
 
 /** The reference's own move on [lowerThird]'s output, x to y. */
@@ -57,5 +60,8 @@ fun BibleTranslationSettings.withReferenceShift(
     x: Int,
     y: Int,
 ): BibleTranslationSettings =
-    if (lowerThird) copy(lowerThirdReferenceShiftX = x, lowerThirdReferenceShiftY = y)
-    else copy(referenceShiftX = x, referenceShiftY = y)
+    if (lowerThird) {
+        copy(lowerThirdReferenceShiftX = x, lowerThirdReferenceShiftY = y)
+    } else {
+        copy(referenceShiftX = x, referenceShiftY = y)
+    }

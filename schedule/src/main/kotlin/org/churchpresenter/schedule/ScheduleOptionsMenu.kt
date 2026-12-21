@@ -1,12 +1,5 @@
 package org.churchpresenter.schedule
 
-import org.churchpresenter.hosanna.composables.model.IconTone
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.button.FlatIconButton
-import org.churchpresenter.hosanna.composables.interaction.toggleRow
-import org.churchpresenter.hosanna.composables.selection.SwitchControl
-import org.churchpresenter.strings.generated.resources.add_label
-import org.churchpresenter.strings.generated.resources.menu_clear_schedule
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,10 +14,9 @@ import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.CloudDownload
 import androidx.compose.material.icons.filled.RestartAlt
 import androidx.compose.material.icons.filled.Tune
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -33,9 +25,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.hosanna.composables.button.FlatIconButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.interaction.toggleRow
+import org.churchpresenter.hosanna.composables.model.IconTone
+import org.churchpresenter.hosanna.composables.selection.SwitchControl
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_add
 import org.churchpresenter.icons.generated.resources.ic_delete
 import org.churchpresenter.icons.generated.resources.ic_folder
@@ -44,48 +41,60 @@ import org.churchpresenter.icons.generated.resources.ic_redo
 import org.churchpresenter.icons.generated.resources.ic_save
 import org.churchpresenter.icons.generated.resources.ic_undo
 import org.churchpresenter.icons.generated.resources.ic_zoom_in
-import org.churchpresenter.strings.generated.resources.open_calendar_manager
-import org.churchpresenter.strings.generated.resources.planning_center_import_title
-import org.churchpresenter.strings.generated.resources.schedule_icon_size_large
-import org.churchpresenter.strings.generated.resources.schedule_icon_size_medium
-import org.churchpresenter.strings.generated.resources.schedule_icon_size_small
-import org.churchpresenter.strings.generated.resources.schedule_option_icon_size
-import org.churchpresenter.strings.generated.resources.schedule_option_item_count
-import org.churchpresenter.strings.generated.resources.schedule_option_zoom
-import org.churchpresenter.strings.generated.resources.schedule_show_buttons_under_title
-import org.churchpresenter.strings.generated.resources.schedule_show_thumbnails
-import org.churchpresenter.strings.generated.resources.schedule_highlight_live
-import org.churchpresenter.strings.generated.resources.tooltip_schedule_options
-import org.churchpresenter.strings.generated.resources.tooltip_redo_unbound
-import org.churchpresenter.strings.generated.resources.tooltip_undo_unbound
-import org.churchpresenter.strings.generated.resources.tooltip_new_schedule
-import org.churchpresenter.strings.generated.resources.tooltip_open_schedule
-import org.churchpresenter.strings.generated.resources.tooltip_save_schedule
-import androidx.compose.ui.semantics.Role
 import org.churchpresenter.sharedui.composables.ContextMenu
 import org.churchpresenter.sharedui.composables.ContextMenuDivider
 import org.churchpresenter.sharedui.composables.ContextMenuItem
-import org.churchpresenter.strings.generated.resources.schedule_reset_progress
 import org.churchpresenter.sharedui.composables.SegmentedButton
 import org.churchpresenter.sharedui.composables.SegmentedButtonItem
 import org.churchpresenter.sharedui.composables.ToggleMenuHeader
 import org.churchpresenter.sharedui.composables.ToggleMenuItem
 import org.churchpresenter.sharedui.composables.ToggleMenuSectionLabel
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.add_label
+import org.churchpresenter.strings.generated.resources.menu_clear_schedule
+import org.churchpresenter.strings.generated.resources.open_calendar_manager
+import org.churchpresenter.strings.generated.resources.planning_center_import_title
+import org.churchpresenter.strings.generated.resources.schedule_highlight_live
+import org.churchpresenter.strings.generated.resources.schedule_icon_size_large
+import org.churchpresenter.strings.generated.resources.schedule_icon_size_medium
+import org.churchpresenter.strings.generated.resources.schedule_icon_size_small
 import org.churchpresenter.strings.generated.resources.schedule_option_buttons
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.strings.generated.resources.schedule_option_icon_size
+import org.churchpresenter.strings.generated.resources.schedule_option_item_count
+import org.churchpresenter.strings.generated.resources.schedule_option_zoom
+import org.churchpresenter.strings.generated.resources.schedule_reset_progress
+import org.churchpresenter.strings.generated.resources.schedule_row_buttons
+import org.churchpresenter.strings.generated.resources.schedule_row_buttons_over_title
+import org.churchpresenter.strings.generated.resources.schedule_row_buttons_play_menu
+import org.churchpresenter.strings.generated.resources.schedule_row_buttons_under_title
+import org.churchpresenter.strings.generated.resources.schedule_show_thumbnails
+import org.churchpresenter.strings.generated.resources.tooltip_new_schedule
+import org.churchpresenter.strings.generated.resources.tooltip_open_schedule
+import org.churchpresenter.strings.generated.resources.tooltip_redo_unbound
+import org.churchpresenter.strings.generated.resources.tooltip_save_schedule
+import org.churchpresenter.strings.generated.resources.tooltip_schedule_options
+import org.churchpresenter.strings.generated.resources.tooltip_undo_unbound
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 private val OPTIONS_MENU_WIDTH = 300.dp
 
+/** Taller than the menu's whole list, so it scrolls only in a window too short for it. */
+private val OPTIONS_MENU_MAX_HEIGHT = 900.dp
+
 /** Three segments across the menu's inner width. */
-private val ICON_SIZE_SEGMENT_WIDTH = 90.dp
+private val OPTION_SEGMENT_WIDTH = 90.dp
 
 /** The last button of each toolbar group: view, file, history, extras. */
 private val OPTIONS_GROUP_ENDS = setOf(
-    ScheduleToolbarButton.ZOOM, ScheduleToolbarButton.CLEAR, ScheduleToolbarButton.REDO,
+    ScheduleToolbarButton.ZOOM,
+    ScheduleToolbarButton.CLEAR,
+    ScheduleToolbarButton.REDO,
 )
 
 /**
@@ -96,8 +105,8 @@ private val OPTIONS_GROUP_ENDS = setOf(
  */
 @Composable
 internal fun ScheduleOptionsButton(
-    legacyRowActions: Boolean,
-    onLegacyRowActionsChange: (Boolean) -> Unit,
+    rowButtons: ScheduleRowButtons,
+    onRowButtonsChange: (ScheduleRowButtons) -> Unit,
     showThumbnails: Boolean,
     onShowThumbnailsChange: (Boolean) -> Unit,
     highlightLive: Boolean,
@@ -128,14 +137,10 @@ internal fun ScheduleOptionsButton(
             expanded = expanded,
             onDismissRequest = { expanded = false },
             width = OPTIONS_MENU_WIDTH,
+            maxHeight = OPTIONS_MENU_MAX_HEIGHT,
         ) {
             ScheduleIconSizeSection(toolbarIconSize, onToolbarIconSizeChange) {
-                ScheduleOptionSwitch(
-                    label = stringResource(Res.string.schedule_show_buttons_under_title),
-                    checked = legacyRowActions,
-                    onCheckedChange = onLegacyRowActionsChange,
-                    testTag = ScheduleToolbarTags.OPTIONS_LEGACY_ACTIONS,
-                )
+                ScheduleRowButtonsChoice(rowButtons, onRowButtonsChange)
                 ScheduleOptionSwitch(
                     label = stringResource(Res.string.schedule_show_thumbnails),
                     checked = showThumbnails,
@@ -204,13 +209,37 @@ private fun ScheduleIconSizeSection(
             },
             selectedValue = toolbarIconSize,
             onValueChange = onToolbarIconSizeChange,
-            buttonWidth = ICON_SIZE_SEGMENT_WIDTH,
+            buttonWidth = OPTION_SEGMENT_WIDTH,
             buttonHeight = 34.dp,
             fontSize = AppTheme.typography.caption.fontSize,
         )
         switches()
     }
 }
+
+/** Where the rows' buttons go, as one segmented control like the icon size above it. */
+@Composable
+private fun ScheduleRowButtonsChoice(selected: ScheduleRowButtons, onSelect: (ScheduleRowButtons) -> Unit) {
+    ToggleMenuSectionLabel(stringResource(Res.string.schedule_row_buttons))
+    SegmentedButton(
+        items = ScheduleRowButtons.entries.map { choice ->
+            SegmentedButtonItem(choice, stringResource(choice.label()), testTag = choice.menuTag)
+        },
+        selectedValue = selected,
+        onValueChange = onSelect,
+        buttonWidth = OPTION_SEGMENT_WIDTH,
+        buttonHeight = 34.dp,
+        fontSize = AppTheme.typography.caption.fontSize,
+    )
+}
+
+private fun ScheduleRowButtons.label(): StringResource = when (this) {
+    ScheduleRowButtons.OVER_TITLE -> Res.string.schedule_row_buttons_over_title
+    ScheduleRowButtons.PLAY_AND_MENU -> Res.string.schedule_row_buttons_play_menu
+    ScheduleRowButtons.UNDER_TITLE -> Res.string.schedule_row_buttons_under_title
+}
+
+internal val ScheduleRowButtons.menuTag: String get() = "schedule_row_buttons_$name"
 
 /** One of the menu's on/off row choices: its [label], with the switch at the end. */
 @Composable

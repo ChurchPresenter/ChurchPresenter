@@ -1,20 +1,12 @@
 package org.churchpresenter.bibletab
 
-import org.churchpresenter.hosanna.composables.interaction.rowClick
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.IconButton
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.hoverable
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -29,13 +21,13 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -48,42 +40,47 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
-import org.churchpresenter.sharedui.composables.SearchFieldFocus
-import org.churchpresenter.sharedui.composables.rememberSearchFieldValue
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.bible.BibleLoadError
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.rowClick
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_close
+import org.churchpresenter.icons.generated.resources.ic_search
+import org.churchpresenter.icons.generated.resources.ic_warning
+import org.churchpresenter.sharedui.composables.BibleListRowShape
+import org.churchpresenter.sharedui.composables.BibleVerseRowShape
+import org.churchpresenter.sharedui.composables.SearchFieldFocus
+import org.churchpresenter.sharedui.composables.bibleListCard
+import org.churchpresenter.sharedui.composables.bibleLiveTint
+import org.churchpresenter.sharedui.composables.bibleRowColors
+import org.churchpresenter.sharedui.composables.rememberRowHover
+import org.churchpresenter.sharedui.composables.rememberSearchFieldValue
+import org.churchpresenter.sharedui.composables.rowPad
+import org.churchpresenter.sharedui.composables.rowSpan
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_load_failed_detail
 import org.churchpresenter.strings.generated.resources.bible_load_failed_partial_hint
 import org.churchpresenter.strings.generated.resources.bible_load_failed_partial_title
 import org.churchpresenter.strings.generated.resources.bible_load_failed_report_hint
 import org.churchpresenter.strings.generated.resources.bible_load_failed_title
-import org.churchpresenter.icons.generated.resources.ic_close
-import org.churchpresenter.icons.generated.resources.ic_search
-import org.churchpresenter.icons.generated.resources.ic_warning
 import org.churchpresenter.strings.generated.resources.search_clear
-import org.churchpresenter.bible.BibleLoadError
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.composables.BibleListRowShape
-import org.churchpresenter.sharedui.composables.BibleVerseRowShape
-import org.churchpresenter.sharedui.composables.bibleListCard
-import org.churchpresenter.sharedui.composables.bibleLiveTint
-import org.churchpresenter.sharedui.composables.bibleRowColors
-import org.churchpresenter.sharedui.composables.rememberRowHover
-import org.churchpresenter.sharedui.composables.rowPad
-import org.churchpresenter.sharedui.composables.rowSpan
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
@@ -91,6 +88,9 @@ import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 @Composable
 internal fun BibleLoadErrorBanner(errors: List<BibleLoadError>, modifier: Modifier = Modifier) {
@@ -113,11 +113,13 @@ internal fun BibleLoadErrorBanner(errors: List<BibleLoadError>, modifier: Modifi
                 val anyPartial = errors.any { it.partial }
                 Text(
                     text = stringResource(
-                        if (anyPartial) Res.string.bible_load_failed_partial_title
-                        else Res.string.bible_load_failed_title
+                        if (anyPartial) {
+                            Res.string.bible_load_failed_partial_title
+                        } else {
+                            Res.string.bible_load_failed_title
+                        },
                     ),
-                    style = AppTheme.typography.body,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.bodyBold,
                 )
                 errors.forEach { error ->
                     Text(
@@ -171,7 +173,7 @@ internal fun LiveChapterPanel(
     verses: List<String>,
     liveVerseNumbers: Set<Int>,
     onVerseClicked: ((verseNumber: Int) -> Unit)? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val listState = rememberLazyListState()
 
@@ -213,25 +215,25 @@ internal fun LiveChapterPanel(
                                 isLive -> bibleLiveTint()
                                 hovered -> bibleRowColors(selected = false, hovered = true).background
                                 else -> Color.Transparent
-                            }
+                            },
                         )
                         .hoverable(hover)
                         .then(
-                            if (onVerseClicked != null && verseNum != null)
+                            if (onVerseClicked != null && verseNum != null) {
                                 Modifier.rowClick(interactionSource = hover, wash = false) {
                                     onVerseClicked(verseNum)
                                 }
-                            else Modifier
+                            } else {
+                                Modifier
+                            },
                         )
-                        .padding(start = rowPad(
-                            spacing12,
-                        ), top = rowPad(spacing08), end = rowPad(spacing10), bottom = rowPad(spacing08))
+                        .padding(start = rowPad(12.dp), top = rowPad(8.dp), end = rowPad(10.dp), bottom = rowPad(8.dp)),
                 )
             }
         }
         VerticalScrollbar(
             modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-            adapter = rememberScrollbarAdapter(listState)
+            adapter = rememberScrollbarAdapter(listState),
         )
     }
 }
@@ -264,8 +266,11 @@ internal fun BibleSearchField(
             .onFocusChanged { onFocusChanged(it.hasFocus) }
             .onPreviewKeyEvent { e ->
                 if (e.type == KeyEventType.KeyDown && e.key == Key.Enter) {
-                    onSubmit(); true
-                } else false
+                    onSubmit()
+                    true
+                } else {
+                    false
+                }
             },
         leadingIcon = painterResource(IconRes.drawable.ic_search),
         placeholder = placeholder,
@@ -300,7 +305,7 @@ internal fun BibleBrowserColumn(
     singleLine: Boolean = false,
     centerText: Boolean = false,
     rowHeight: Dp = 32.dp,
-    onItemSelected: (Int) -> Unit
+    onItemSelected: (Int) -> Unit,
 ) {
     val listState = rememberLazyListState()
     // The row the operator just clicked is where they are already looking, so a click never scrolls
@@ -336,7 +341,7 @@ internal fun BibleBrowserColumn(
                             onItemSelected(index)
                         }
                         .padding(horizontal = rowPad(spacing10)),
-                    contentAlignment = if (centerText) Alignment.Center else Alignment.CenterStart
+                    contentAlignment = if (centerText) Alignment.Center else Alignment.CenterStart,
                 ) {
                     Text(
                         text = item,
@@ -345,14 +350,14 @@ internal fun BibleBrowserColumn(
                         color = colors.ink,
                         maxLines = if (singleLine) 1 else Int.MAX_VALUE,
                         overflow = TextOverflow.Ellipsis,
-                        textAlign = if (centerText) TextAlign.Center else TextAlign.Start
+                        textAlign = if (centerText) TextAlign.Center else TextAlign.Start,
                     )
                 }
             }
         }
         VerticalScrollbar(
             modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-            adapter = rememberScrollbarAdapter(listState)
+            adapter = rememberScrollbarAdapter(listState),
         )
     }
 }
@@ -441,7 +446,7 @@ internal fun BibleVerseColumn(
         }
         VerticalScrollbar(
             modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-            adapter = rememberScrollbarAdapter(listState)
+            adapter = rememberScrollbarAdapter(listState),
         )
     }
 }
@@ -496,9 +501,7 @@ private fun VerseRow(
                 modifier = Modifier
                     .fillMaxWidth()
                     .verseRowGestures(dragRow, AppTheme.colors.primary) { currentOnPointerAction(it) }
-                    .padding(start = rowPad(
-                        spacing12,
-                    ), top = rowPad(spacing08), end = rowPad(spacing10), bottom = rowPad(spacing08))
+                    .padding(start = rowPad(12.dp), top = rowPad(8.dp), end = rowPad(10.dp), bottom = rowPad(8.dp)),
             )
         }
         if (refCount > 0) {

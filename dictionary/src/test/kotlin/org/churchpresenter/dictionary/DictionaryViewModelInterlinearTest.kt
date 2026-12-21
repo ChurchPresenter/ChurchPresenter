@@ -44,11 +44,13 @@ class DictionaryViewModelInterlinearTest {
         every { anyConstructed<InterlinearRepository>().getBooksWithHebrewData() } returns emptyList()
         every { anyConstructed<InterlinearRepository>().getChaptersForBook(any()) } returns emptyList()
         every { anyConstructed<InterlinearRepository>().getVersesInChapter(any(), any()) } returns emptyList()
-        every { anyConstructed<InterlinearRepository>().getStrongsForBookChapter(
-            any(),
-            any(),
-            any(),
-        ) } returns emptySet()
+        every {
+            anyConstructed<InterlinearRepository>().getStrongsForBookChapter(
+                any(),
+                any(),
+                any(),
+            )
+        } returns emptySet()
     }
 
     @AfterTest
@@ -94,7 +96,7 @@ class DictionaryViewModelInterlinearTest {
         assertEquals(
             listOf("43:3:16", "40:5:3", "43:3:17", "40:22:39"),
             d.interlinearVerses.refs(),
-            "verses arrive in repository order; the view model does not re-sort them"
+            "verses arrive in repository order; the view model does not re-sort them",
         )
     }
 
@@ -217,7 +219,7 @@ class DictionaryViewModelInterlinearTest {
         assertEquals(
             listOf("40:5:3", "40:22:39", "43:3:16", "43:3:17"),
             d.sortedInterlinearVerses.refs(),
-            "the verses the operator filtered to should be the ones they see first"
+            "the verses the operator filtered to should be the ones they see first",
         )
     }
 
@@ -248,7 +250,7 @@ class DictionaryViewModelInterlinearTest {
         assertEquals(
             d.interlinearVerses.refs().sorted(),
             d.sortedInterlinearVerses.refs().sorted(),
-            "the passage filter reorders the pane; hiding is the card filter's job"
+            "the passage filter reorders the pane; hiding is the card filter's job",
         )
     }
 
@@ -265,7 +267,7 @@ class DictionaryViewModelInterlinearTest {
         val d = vm()
         d.selectAgape()
         d.filterEntryListByBook(40) // float Matthew
-        d.filterCardsByBook(43)     // but show only John
+        d.filterCardsByBook(43) // but show only John
         assertEquals(listOf("43:3:16", "43:3:17"), d.filteredSortedInterlinearVerses.refs())
     }
 
@@ -300,11 +302,13 @@ class DictionaryViewModelInterlinearTest {
     @Test
     fun `a number lookup outside the current passage filter drops the filter`() {
         val d = loaded()
-        every { anyConstructed<InterlinearRepository>().getStrongsForBookChapter(
-            43,
-            null,
-            null,
-        ) } returns setOf("G5485")
+        every {
+            anyConstructed<InterlinearRepository>().getStrongsForBookChapter(
+                43,
+                null,
+                null,
+            )
+        } returns setOf("G5485")
         d.filterEntryListByBook(43)
 
         d.selectByNumber("G26") // not used in the filtered passage
@@ -316,11 +320,13 @@ class DictionaryViewModelInterlinearTest {
     @Test
     fun `a number lookup inside the current passage filter keeps the filter`() {
         val d = loaded()
-        every { anyConstructed<InterlinearRepository>().getStrongsForBookChapter(
-            43,
-            null,
-            null,
-        ) } returns setOf("G26", "G5485")
+        every {
+            anyConstructed<InterlinearRepository>().getStrongsForBookChapter(
+                43,
+                null,
+                null,
+            )
+        } returns setOf("G26", "G5485")
         d.filterEntryListByBook(43)
 
         d.selectByNumber("G26")

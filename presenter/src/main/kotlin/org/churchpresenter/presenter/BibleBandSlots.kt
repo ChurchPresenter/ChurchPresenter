@@ -6,10 +6,10 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import org.churchpresenter.sharedui.utils.Utils.parseHexColor
-import org.churchpresenter.sharedui.utils.applyTextTransform
 import org.churchpresenter.core.models.bible.SelectedVerse
 import org.churchpresenter.settings.BibleTranslationSettings
+import org.churchpresenter.sharedui.utils.Utils.parseHexColor
+import org.churchpresenter.sharedui.utils.applyTextTransform
 
 /** The verse's lower-third typography as a band slot draws it. */
 internal fun BibleTranslationSettings.textSlotStyle(isKey: Boolean) = BandSlotStyle(

@@ -1,5 +1,9 @@
 package org.churchpresenter.statistics
 
+import org.apache.poi.hssf.usermodel.HSSFWorkbook
+import org.apache.poi.ss.usermodel.FillPatternType
+import org.apache.poi.ss.usermodel.IndexedColors
+import org.apache.poi.ss.usermodel.Row
 import org.churchpresenter.core.models.songs.SongFileParser
 import org.churchpresenter.settings.SettingsManager
 import java.io.File
@@ -10,10 +14,6 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Date
 import java.util.Locale
-import org.apache.poi.hssf.usermodel.HSSFWorkbook
-import org.apache.poi.ss.usermodel.FillPatternType
-import org.apache.poi.ss.usermodel.IndexedColors
-import org.apache.poi.ss.usermodel.Row
 
 // ── All-time aggregate queries ─────────────────────────────────────────────
 //
@@ -64,7 +64,7 @@ fun StatisticsManager.getActivityByPeriod(fromMs: Long, toMs: Long): List<Activi
                 ActivityPoint(
                     label = labelFmt.format(Date(wStart)),
                     songCount = songEvents.count { it.timestamp in wStart until wEnd },
-                    verseCount = verseEvents.count { it.timestamp in wStart until wEnd }
+                    verseCount = verseEvents.count { it.timestamp in wStart until wEnd },
                 )
             }
         }
@@ -80,11 +80,13 @@ fun StatisticsManager.getActivityByPeriod(fromMs: Long, toMs: Long): List<Activi
             while (!cur.isAfter(end)) {
                 val mStart = cur.atStartOfDay(zone).toInstant().toEpochMilli()
                 val mEnd = cur.plusMonths(1).atStartOfDay(zone).toInstant().toEpochMilli()
-                points.add(ActivityPoint(
-                    label = cur.format(labelFmt),
-                    songCount = songEvents.count { it.timestamp in mStart until mEnd },
-                    verseCount = verseEvents.count { it.timestamp in mStart until mEnd }
-                ))
+                points.add(
+                    ActivityPoint(
+                        label = cur.format(labelFmt),
+                        songCount = songEvents.count { it.timestamp in mStart until mEnd },
+                        verseCount = verseEvents.count { it.timestamp in mStart until mEnd },
+                    ),
+                )
                 cur = cur.plusMonths(1)
             }
             points
@@ -100,7 +102,7 @@ fun StatisticsManager.getActivityByPeriod(fromMs: Long, toMs: Long): List<Activi
                 ActivityPoint(
                     label = "$year",
                     songCount = songEvents.count { it.timestamp in yStart until yEnd },
-                    verseCount = verseEvents.count { it.timestamp in yStart until yEnd }
+                    verseCount = verseEvents.count { it.timestamp in yStart until yEnd },
                 )
             }
         }
@@ -118,7 +120,7 @@ fun StatisticsManager.getActivityByPeriod(fromMs: Long, toMs: Long): List<Activi
  */
 internal class CcliLookup(
     private val byNumber: Map<String, String>,
-    private val byTitle: Map<String, String>
+    private val byTitle: Map<String, String>,
 ) {
     fun resolve(songbook: String, songNumber: Int, title: String): String {
         if (songNumber != 0) byNumber["$songbook::$songNumber"]?.let { return it }
@@ -155,7 +157,7 @@ fun StatisticsManager.exportCcliCsv(file: File, fromMs: Long, toMs: Long): Boole
         sb.appendLine(
             "${esc(song.title)},${esc(song.author)},${esc(song.songbook)},${song.songNumber}," +
                 "${esc(song.ccliNumber)},${song.count}," +
-                "${dateFmt.format(Date(song.firstUsed))},${dateFmt.format(Date(song.lastUsed))}"
+                "${dateFmt.format(Date(song.firstUsed))},${dateFmt.format(Date(song.lastUsed))}",
         )
     }
     file.writeText(sb.toString())
@@ -176,14 +178,17 @@ fun StatisticsManager.exportFilteredXls(file: File, fromMs: Long, toMs: Long): B
     val sHeader = songsSheet.createRow(rowIndex++)
     listOf("Rank", "Title", "Author", "Songbook", "Song #", "CCLI #", "Times Used", "First Used", "Last Used")
         .forEachIndexed { col, label ->
-            sHeader.createCell(col).also { it.setCellValue(label); it.cellStyle = headerStyle }
+            sHeader.createCell(col).also {
+                it.setCellValue(label)
+                it.cellStyle = headerStyle
+            }
         }
     getAllSongsInRange(fromMs, toMs).forEachIndexed { rank, song ->
         val row = songsSheet.createRow(rowIndex++)
         row.writeCells(
             (rank + 1).toDouble(), song.title, song.author, song.songbook,
             song.songNumber.toDouble(), song.ccliNumber, song.count.toDouble(),
-            dateFmt.format(Date(song.firstUsed)), dateFmt.format(Date(song.lastUsed))
+            dateFmt.format(Date(song.firstUsed)), dateFmt.format(Date(song.lastUsed)),
         )
     }
     for (column in 0..8) songsSheet.autoSizeColumn(column)
@@ -193,14 +198,22 @@ fun StatisticsManager.exportFilteredXls(file: File, fromMs: Long, toMs: Long): B
     val vHeader = versesSheet.createRow(rowIndex++)
     listOf("Rank", "Bible", "Book", "Chapter", "Verse", "Times Used", "First Used", "Last Used")
         .forEachIndexed { col, label ->
-            vHeader.createCell(col).also { it.setCellValue(label); it.cellStyle = headerStyle }
+            vHeader.createCell(col).also {
+                it.setCellValue(label)
+                it.cellStyle = headerStyle
+            }
         }
     getAllVersesInRange(fromMs, toMs).forEachIndexed { rank, verse ->
         val row = versesSheet.createRow(rowIndex++)
         row.writeCells(
-            (rank + 1).toDouble(), verse.bibleName, verse.bookName, verse.chapter.toDouble(),
-            verse.verseNumber.toDouble(), verse.count.toDouble(),
-            dateFmt.format(Date(verse.firstUsed)), dateFmt.format(Date(verse.lastUsed))
+            (rank + 1).toDouble(),
+            verse.bibleName,
+            verse.bookName,
+            verse.chapter.toDouble(),
+            verse.verseNumber.toDouble(),
+            verse.count.toDouble(),
+            dateFmt.format(Date(verse.firstUsed)),
+            dateFmt.format(Date(verse.lastUsed)),
         )
     }
     for (column in 0..7) versesSheet.autoSizeColumn(column)
@@ -210,13 +223,18 @@ fun StatisticsManager.exportFilteredXls(file: File, fromMs: Long, toMs: Long): B
     val aHeader = actSheet.createRow(rowIndex++)
     listOf("Period", "Song Presentations", "Bible Verse Presentations", "Total")
         .forEachIndexed { col, label ->
-            aHeader.createCell(col).also { it.setCellValue(label); it.cellStyle = headerStyle }
+            aHeader.createCell(col).also {
+                it.setCellValue(label)
+                it.cellStyle = headerStyle
+            }
         }
     getActivityByPeriod(fromMs, toMs).forEach { pt ->
         val row = actSheet.createRow(rowIndex++)
         row.writeCells(
-            pt.label, pt.songCount.toDouble(), pt.verseCount.toDouble(),
-            (pt.songCount + pt.verseCount).toDouble()
+            pt.label,
+            pt.songCount.toDouble(),
+            pt.verseCount.toDouble(),
+            (pt.songCount + pt.verseCount).toDouble(),
         )
     }
     for (column in 0..3) actSheet.autoSizeColumn(column)

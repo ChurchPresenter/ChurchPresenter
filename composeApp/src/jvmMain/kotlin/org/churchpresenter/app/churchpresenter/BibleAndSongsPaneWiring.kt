@@ -1,21 +1,21 @@
 package org.churchpresenter.app.churchpresenter
 
-import java.io.File
-import org.churchpresenter.bibletab.BibleTab
-import org.churchpresenter.bibletab.BibleVerseStatistics
-import org.churchpresenter.app.churchpresenter.tabs.recordBibleWentLive
-import org.churchpresenter.app.churchpresenter.data.sharedCrossReferences
-import org.churchpresenter.songs.SongsTab
-import org.churchpresenter.app.churchpresenter.tabs.recordSongWentLive
-import org.churchpresenter.statistics.asDurationRow
-import org.churchpresenter.presenter.titleSlideSection
-import org.churchpresenter.app.churchpresenter.tabs.AppSongEditor
-import org.churchpresenter.songs.SongPlayCounts
-import androidx.compose.runtime.remember
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import org.churchpresenter.app.churchpresenter.data.sharedCrossReferences
+import org.churchpresenter.app.churchpresenter.tabs.AppSongEditor
+import org.churchpresenter.app.churchpresenter.tabs.recordBibleWentLive
+import org.churchpresenter.app.churchpresenter.tabs.recordSongWentLive
+import org.churchpresenter.bibletab.BibleTab
+import org.churchpresenter.bibletab.BibleVerseStatistics
+import org.churchpresenter.presenter.titleSlideSection
 import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.songs.SongPlayCounts
+import org.churchpresenter.songs.SongsTab
+import org.churchpresenter.statistics.asDurationRow
+import java.io.File
 
 /*
  * The Bible and Songs tabs as the main screen composes them — the two whose panes carry the most of

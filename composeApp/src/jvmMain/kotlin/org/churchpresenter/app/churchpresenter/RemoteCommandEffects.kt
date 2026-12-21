@@ -1,9 +1,5 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.app.churchpresenter.remote.RemoteSongSelection
-import org.churchpresenter.bibletab.getVersesForDisplay
-import org.churchpresenter.bibletab.resolveBookIndex
-import org.churchpresenter.bibletab.LiveReference
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -11,20 +7,23 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import kotlinx.coroutines.flow.Flow
-
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.statistics.StatisticsManager
-import org.churchpresenter.slides.data.RecentPresentationFiles
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.server.SelectBibleVerseRequest
-import org.churchpresenter.sharedui.models.Tabs
+import org.churchpresenter.app.churchpresenter.remote.RemoteSongSelection
 import org.churchpresenter.bibletab.BibleViewModel
+import org.churchpresenter.bibletab.LiveReference
+import org.churchpresenter.bibletab.getVersesForDisplay
+import org.churchpresenter.bibletab.logLiveReference
+import org.churchpresenter.bibletab.resolveBookIndex
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.liveoutput.PresenterManager
+import org.churchpresenter.server.SelectBibleVerseRequest
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.models.Tabs
+import org.churchpresenter.slides.data.RecentPresentationFiles
 import org.churchpresenter.slides.viewmodel.PicturesViewModel
 import org.churchpresenter.slides.viewmodel.PresentationViewModel
-import org.churchpresenter.liveoutput.PresenterManager
+import org.churchpresenter.statistics.StatisticsManager
 import java.io.File
-import org.churchpresenter.bibletab.logLiveReference
 
 /**
  * Everything the app does because a *remote* asked it to — a Companion button, a phone, a linked
@@ -285,14 +284,16 @@ private fun RemoteBibleEffects(
                 // Capture the full span the client asked for: parse req.verseRange ("1-3", "2,4,5")
                 // and take its max as the end, rather than hardcoding null (which dropped the range).
                 val verseEnd = parseVerseRangeEnd(req.verseRange, req.verseNumber)
-                bibleViewModel.logLiveReference(LiveReference(
-                    displayBookIndex = bookIndex,
-                    chapter    = req.chapter,
-                    verseStart = req.verseNumber,
-                    verseEnd   = verseEnd,
-                    source     = "remote",
-                    autoFollow = bibleViewModel.autoFollowEnabled.value,
-                ))
+                bibleViewModel.logLiveReference(
+                    LiveReference(
+                        displayBookIndex = bookIndex,
+                        chapter = req.chapter,
+                        verseStart = req.verseNumber,
+                        verseEnd = verseEnd,
+                        source = "remote",
+                        autoFollow = bibleViewModel.autoFollowEnabled.value,
+                    ),
+                )
             }
         }
     }

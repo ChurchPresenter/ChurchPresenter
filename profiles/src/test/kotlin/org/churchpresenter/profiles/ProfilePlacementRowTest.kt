@@ -2,7 +2,6 @@
 
 package org.churchpresenter.profiles
 
-import org.churchpresenter.settings.withLook
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -14,6 +13,7 @@ import org.churchpresenter.settings.OutputLook
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.PlaceableContent
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.settings.withLook
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

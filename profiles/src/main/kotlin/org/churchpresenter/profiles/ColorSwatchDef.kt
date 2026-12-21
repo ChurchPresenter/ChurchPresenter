@@ -4,6 +4,8 @@
  */
 package org.churchpresenter.profiles
 
+import org.churchpresenter.core.models.songs.SongBackground
+import org.churchpresenter.core.models.songs.SongBackgroundType
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.song_background_color_black
 import org.churchpresenter.strings.generated.resources.song_background_color_dusk
@@ -14,8 +16,6 @@ import org.churchpresenter.strings.generated.resources.song_background_color_plu
 import org.churchpresenter.strings.generated.resources.song_background_color_slate
 import org.churchpresenter.strings.generated.resources.song_background_color_teal
 import org.churchpresenter.strings.generated.resources.song_background_custom_color
-import org.churchpresenter.core.models.songs.SongBackground
-import org.churchpresenter.core.models.songs.SongBackgroundType
 import org.jetbrains.compose.resources.StringResource
 
 /**
@@ -58,9 +58,10 @@ internal data class ColorSwatchDef(
     /** Whether [background] is currently sitting on this tile. */
     fun selects(background: SongBackground, customColors: Set<String>): Boolean = when {
         own -> background.type == SongBackgroundType.COLOR && background.color.lowercase() !in customColors
-        gradient -> background.type == SongBackgroundType.GRADIENT &&
-            background.color.equals(color, ignoreCase = true) &&
-            background.colorEnd.equals(colorEnd, ignoreCase = true)
+        gradient ->
+            background.type == SongBackgroundType.GRADIENT &&
+                background.color.equals(color, ignoreCase = true) &&
+                background.colorEnd.equals(colorEnd, ignoreCase = true)
         else -> background.type == SongBackgroundType.COLOR && background.color.equals(color, ignoreCase = true)
     }
 }

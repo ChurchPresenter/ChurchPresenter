@@ -1,14 +1,9 @@
 package org.churchpresenter.sharedui.composables
 
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.drag
@@ -26,8 +21,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -46,18 +41,23 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.dialog_choose_color
 import org.churchpresenter.strings.generated.resources.label_hex
 import org.churchpresenter.strings.generated.resources.ok
 import org.churchpresenter.strings.generated.resources.recent
-import org.jetbrains.compose.resources.stringResource
-import kotlin.math.abs
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing20
+import org.jetbrains.compose.resources.stringResource
+import kotlin.math.abs
 
 private const val HUE_DEGREES = 360f
 private const val HUE_SECTOR_DEGREES = 60f
@@ -136,56 +136,60 @@ fun ColorPickerDialog(
                     modifier = Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(spacing12),
                 ) {
-                // ── Saturation / Brightness square ──────────────────────────
-                SvPanel(
-                    hue = hue,
-                    saturation = saturation,
-                    brightness = brightness,
-                    onChanged = { s, v ->
+                    // ── Saturation / Brightness square ──────────────────────────
+                    SvPanel(
+                        hue = hue,
+                        saturation = saturation,
+                        brightness = brightness,
+                        onChanged = { s, v ->
+                            saturation = s
+                            brightness = v
+                            syncHex()
+                        },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .aspectRatio(1f)
+                            .clip(AppTheme.shapes.control)
+                            .testTag("colorPickerSvPanel"),
+                    )
+
+                    // ── Hue rainbow bar ─────────────────────────────────────────
+                    HueBar(
+                        hue = hue,
+                        onHueChange = { h ->
+                            hue = h
+                            syncHex()
+                        },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(24.dp)
+                            .clip(AppTheme.shapes.panel)
+                            .testTag("colorPickerHueBar"),
+                    )
+
+                    // ── Preview swatch + hex text field ─────────────────────────
+                    HexRow(currentColor, hexText, hexError) { text ->
+                        hexText = text
+                        val parsed = cpTryParseHex(text)
+                        if (parsed != null) {
+                            val (h, s, v) = cpColorToHsv(parsed)
+                            hue = h
+                            saturation = s
+                            brightness = v
+                            hexError = false
+                        } else {
+                            hexError = text.isNotEmpty() && text != "#"
+                        }
+                    }
+
+                    // ── Recent colors ─────────────────────────────────────────
+                    RecentColorSwatches { recentColor ->
+                        val (h, s, v) = cpColorToHsv(recentColor)
+                        hue = h
                         saturation = s
                         brightness = v
                         syncHex()
-                    },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .aspectRatio(1f)
-                        .clip(AppTheme.shapes.control)
-                        .testTag("colorPickerSvPanel"),
-                )
-
-                // ── Hue rainbow bar ─────────────────────────────────────────
-                HueBar(
-                    hue = hue,
-                    onHueChange = { h ->
-                        hue = h
-                        syncHex()
-                    },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(24.dp)
-                        .clip(AppTheme.shapes.panel)
-                        .testTag("colorPickerHueBar"),
-                )
-
-                // ── Preview swatch + hex text field ─────────────────────────
-                HexRow(currentColor, hexText, hexError) { text ->
-                    hexText = text
-                    val parsed = cpTryParseHex(text)
-                    if (parsed != null) {
-                        val (h, s, v) = cpColorToHsv(parsed)
-                        hue = h; saturation = s; brightness = v
-                        hexError = false
-                    } else {
-                        hexError = text.isNotEmpty() && text != "#"
                     }
-                }
-
-                // ── Recent colors ─────────────────────────────────────────
-                RecentColorSwatches { recentColor ->
-                    val (h, s, v) = cpColorToHsv(recentColor)
-                    hue = h; saturation = s; brightness = v
-                    syncHex()
-                }
                 }
 
                 // ── Buttons ─────────────────────────────────────────────────
@@ -276,7 +280,7 @@ private fun RecentColorSwatches(onPick: (Color) -> Unit) {
                         .background(recentColor, AppTheme.shapes.tag)
                         .border(1.dp, AppTheme.colors.outline.copy(alpha = 0.4f), AppTheme.shapes.tag)
                         .testTag("recentColor_$recentHex")
-                        .clickable { onPick(recentColor) }
+                        .clickable { onPick(recentColor) },
                 )
             }
         }
@@ -331,7 +335,7 @@ internal fun SvPanel(
                 Color.Black.copy(alpha = 0.4f),
                 radius = 9.dp.toPx(),
                 center = Offset(cx, cy),
-                style = Stroke(1.dp.toPx())
+                style = Stroke(1.dp.toPx()),
             )
         }
     }
@@ -349,9 +353,14 @@ internal fun HueBar(
     val rainbowBrush = remember {
         Brush.horizontalGradient(
             listOf(
-                Color(0xFFFF0000), Color(0xFFFFFF00), Color(0xFF00FF00),
-                Color(0xFF00FFFF), Color(0xFF0000FF), Color(0xFFFF00FF), Color(0xFFFF0000),
-            )
+                Color(0xFFFF0000),
+                Color(0xFFFFFF00),
+                Color(0xFF00FF00),
+                Color(0xFF00FFFF),
+                Color(0xFF0000FF),
+                Color(0xFFFF00FF),
+                Color(0xFFFF0000),
+            ),
         )
     }
 
@@ -379,7 +388,7 @@ internal fun HueBar(
                 Color.Black.copy(alpha = 0.35f),
                 Offset(x - 1.dp.toPx(), 0f),
                 Offset(x - 1.dp.toPx(), size.height),
-                strokeWidth = 1.dp.toPx()
+                strokeWidth = 1.dp.toPx(),
             )
         }
     }
@@ -407,7 +416,9 @@ internal fun cpHsvToColor(h: Float, s: Float, v: Float): Color {
 }
 
 internal fun cpColorToHsv(color: Color): Triple<Float, Float, Float> {
-    val r = color.red; val g = color.green; val b = color.blue
+    val r = color.red
+    val g = color.green
+    val b = color.blue
     val max = maxOf(r, g, b)
     val min = minOf(r, g, b)
     val delta = max - min
@@ -442,7 +453,7 @@ fun cpTryParseHex(hex: String): Color? = try {
         HEX_RGB_LENGTH -> Color(
             clean.substring(0, 2).toInt(HEX_RADIX),
             clean.substring(HEX_PAIR, HEX_PAIR * 2).toInt(HEX_RADIX),
-            clean.substring(HEX_PAIR * 2, HEX_RGB_LENGTH).toInt(HEX_RADIX)
+            clean.substring(HEX_PAIR * 2, HEX_RGB_LENGTH).toInt(HEX_RADIX),
         )
         else -> null
     }

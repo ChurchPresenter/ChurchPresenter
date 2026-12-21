@@ -1,8 +1,5 @@
 package org.churchpresenter.media.dialogs.tabs
 
-import org.churchpresenter.hosanna.composables.selection.CheckboxControl
-import org.churchpresenter.hosanna.composables.model.MenuEntry
-import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -19,12 +16,19 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.core.models.presentation.AnimationType
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.selection.CheckboxControl
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.SlimSlider
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.animation_crossfade
 import org.churchpresenter.strings.generated.resources.animation_fade
@@ -35,45 +39,41 @@ import org.churchpresenter.strings.generated.resources.animation_type
 import org.churchpresenter.strings.generated.resources.auto_scroll_interval
 import org.churchpresenter.strings.generated.resources.loop
 import org.churchpresenter.strings.generated.resources.presentation_animate_keynote
-import org.churchpresenter.strings.generated.resources.unit_ms
 import org.churchpresenter.strings.generated.resources.seconds_suffix
 import org.churchpresenter.strings.generated.resources.slideshow_settings
 import org.churchpresenter.strings.generated.resources.transition_duration
 import org.churchpresenter.strings.generated.resources.transition_settings
-import org.churchpresenter.sharedui.composables.SlimSlider
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.core.models.presentation.AnimationType
-import org.churchpresenter.settings.utils.Constants
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.strings.generated.resources.unit_ms
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun MediaSettingsTab(
     settings: AppSettings,
-    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit
+    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
 ) {
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(AppTheme.colors.surfaceVariant)
-            .padding(spacing08)
+            .padding(spacing08),
     ) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .background(AppTheme.colors.surface, AppTheme.shapes.card)
-            .border(1.dp, AppTheme.colors.outline.copy(alpha = 0.3f), AppTheme.shapes.card)
-            .padding(horizontal = spacing16, vertical = spacing16),
-        verticalArrangement = Arrangement.spacedBy(spacing12)
-    ) {
-        SlideshowSection(settings, onSettingsChange)
-        TransitionSection(settings, onSettingsChange)
-    }
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .background(AppTheme.colors.surface, AppTheme.shapes.card)
+                .border(1.dp, AppTheme.colors.outline.copy(alpha = 0.3f), AppTheme.shapes.card)
+                .padding(horizontal = spacing16, vertical = spacing16),
+            verticalArrangement = Arrangement.spacedBy(spacing12),
+        ) {
+            SlideshowSection(settings, onSettingsChange)
+            TransitionSection(settings, onSettingsChange)
+        }
     }
 }
 
@@ -89,13 +89,13 @@ private fun ColumnScope.SlideshowSection(
     // Auto-scroll interval with Loop checkbox
     Row(
         modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             text = stringResource(Res.string.auto_scroll_interval),
             style = AppTheme.typography.body,
             color = AppTheme.colors.onSurface,
-            modifier = Modifier.width(140.dp)
+            modifier = Modifier.width(140.dp),
         )
         SlimSlider(
             value = settings.pictureSettings.autoScrollInterval,
@@ -107,7 +107,7 @@ private fun ColumnScope.SlideshowSection(
             valueRange = 1f..30f,
             modifier = Modifier.weight(1f),
             trailingLabel = "${settings.pictureSettings.autoScrollInterval.toInt()}" +
-                stringResource(Res.string.seconds_suffix)
+                stringResource(Res.string.seconds_suffix),
         )
     }
 
@@ -120,7 +120,7 @@ private fun ColumnScope.SlideshowSection(
                     s.copy(pictureSettings = s.pictureSettings.copy(isLooping = value))
                 }
             },
-            modifier = Modifier.size(24.dp)
+            modifier = Modifier.size(24.dp),
         )
     }
 
@@ -134,7 +134,7 @@ private fun ColumnScope.SlideshowSection(
                     s.copy(presentationSettings = s.presentationSettings.copy(animateKeynote = value))
                 }
             },
-            modifier = Modifier.size(24.dp)
+            modifier = Modifier.size(24.dp),
         )
     }
 }
@@ -153,13 +153,13 @@ private fun ColumnScope.TransitionSection(
     // Transition duration slider with 50ms snap
     Row(
         modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             text = stringResource(Res.string.transition_duration),
             style = AppTheme.typography.body,
             color = AppTheme.colors.onSurface,
-            modifier = Modifier.width(140.dp)
+            modifier = Modifier.width(140.dp),
         )
         SlimSlider(
             value = settings.pictureSettings.transitionDuration,
@@ -173,7 +173,7 @@ private fun ColumnScope.TransitionSection(
             valueRange = 100f..2000f,
             modifier = Modifier.weight(1f),
             trailingLabel = settings.pictureSettings.transitionDuration.toInt().toString() +
-                stringResource(Res.string.unit_ms)
+                stringResource(Res.string.unit_ms),
         )
     }
 
@@ -202,7 +202,7 @@ private fun ColumnScope.TransitionSection(
                 fadeText,
                 slideLeftText,
                 slideRightText,
-                noneText
+                noneText,
             ).map { MenuEntry.Item(key = it, label = it) },
             selectedKey = when (animationType) {
                 AnimationType.CROSSFADE -> crossfadeText
@@ -233,13 +233,13 @@ private fun SectionHeader(text: String) {
     Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(spacing08)
+            horizontalArrangement = Arrangement.spacedBy(spacing08),
         ) {
             Box(
                 modifier = Modifier
                     .width(3.dp)
                     .height(18.dp)
-                    .background(AppTheme.colors.primary, AppTheme.shapes.mark)
+                    .background(AppTheme.colors.primary, AppTheme.shapes.mark),
             )
             Text(
                 text = text,
@@ -250,7 +250,7 @@ private fun SectionHeader(text: String) {
         HorizontalDivider(
             color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f),
             thickness = 1.dp,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         )
     }
 }
@@ -258,18 +258,18 @@ private fun SectionHeader(text: String) {
 @Composable
 private fun SettingRow(
     label: String,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             text = label,
             style = AppTheme.typography.body,
             color = AppTheme.colors.onSurfaceVariant,
-            modifier = Modifier.width(140.dp)
+            modifier = Modifier.width(140.dp),
         )
         content()
     }

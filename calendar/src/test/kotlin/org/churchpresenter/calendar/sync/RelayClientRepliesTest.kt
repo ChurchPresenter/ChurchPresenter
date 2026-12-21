@@ -31,7 +31,10 @@ class RelayClientRepliesTest {
     @Test
     fun `an interrupted call is unreachable, and the interrupt is kept`() {
         val interrupted = RelayClient(
-            "https://relay.example", "inst", "i", { _, _, _, _ -> throw InterruptedException() },
+            "https://relay.example",
+            "inst",
+            "i",
+            { _, _, _, _ -> throw InterruptedException() },
         )
         try {
             assertFailsWith<RelayFailure.Unreachable> { interrupted.register() }

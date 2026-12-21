@@ -1,35 +1,35 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.liveoutput.withPreviewMode
-import org.churchpresenter.server.broadcastFreezeChange
-import org.churchpresenter.server.clearPresentationState
-import org.churchpresenter.server.updateAutoScrollInterval
-import org.churchpresenter.server.updateLoopingState
-import org.churchpresenter.server.updatePresentationRemoteSettings
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.setValue
 import androidx.compose.foundation.Image
-import androidx.compose.ui.graphics.toComposeImageBitmap
-import org.jetbrains.skia.Image
-import androidx.compose.ui.input.key.type
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.toComposeImageBitmap
+import androidx.compose.ui.input.key.type
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.withContext
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.statistics.asDurationRow
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.server.InstanceLinkLogSide
-import org.churchpresenter.server.InstanceLinkLogger
 import org.churchpresenter.app.churchpresenter.remote.applyRemoteLiveState
 import org.churchpresenter.app.churchpresenter.remote.downloadMirroredBackgroundSettings
 import org.churchpresenter.app.churchpresenter.remote.instanceLinkBackgroundCacheDir
 import org.churchpresenter.app.churchpresenter.remote.shouldMirrorRemoteBackgrounds
 import org.churchpresenter.app.churchpresenter.remote.shouldMirrorRemoteOutput
+import org.churchpresenter.liveoutput.withPreviewMode
+import org.churchpresenter.server.InstanceLinkLogSide
+import org.churchpresenter.server.InstanceLinkLogger
 import org.churchpresenter.server.TunnelStatus
+import org.churchpresenter.server.broadcastFreezeChange
+import org.churchpresenter.server.clearPresentationState
+import org.churchpresenter.server.updateAutoScrollInterval
+import org.churchpresenter.server.updateLoopingState
+import org.churchpresenter.server.updatePresentationRemoteSettings
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.statistics.asDurationRow
+import org.jetbrains.skia.Image
 
 /** Effects driven straight off the settings: the ATEM render, the STT dev mode and Companion Satellite. */
 @Composable
@@ -48,11 +48,13 @@ internal fun AppRootState.SettingsDrivenEffects() {
                     appSettings = appSettings.copy(
                         companionSatelliteConnections = withGeneratedDeviceId(
                             appSettings.companionSatelliteConnections, connection.id, generated,
-                        )
+                        ),
                     )
                     settingsManager.saveSettings(appSettings)
                     connection.copy(deviceId = generated)
-                } else connection
+                } else {
+                    connection
+                }
                 companionSatelliteViewModel.connectAll(effective)
             }
         }
@@ -72,13 +74,16 @@ internal fun AppRootState.InstanceLinkFollowerWiring() {
         appSettings.instanceLink.primaryHost,
         appSettings.instanceLink.primaryPort,
         appSettings.instanceLink.apiKey,
-        appSettings.instanceLink.reconnectDelayMs
+        appSettings.instanceLink.reconnectDelayMs,
     ) {
         val link = appSettings.instanceLink
         if (shouldAutoConnectInstanceLink(link)) {
             instanceLinkViewModel.connect(
-                link.primaryHost, link.primaryPort, link.apiKey, link.deviceId,
-                link.reconnectDelayMs.toLong()
+                link.primaryHost,
+                link.primaryPort,
+                link.apiKey,
+                link.deviceId,
+                link.reconnectDelayMs.toLong(),
             )
         } else if (shouldDisconnectInstanceLink(link)) {
             instanceLinkViewModel.disconnect()
@@ -89,7 +94,9 @@ internal fun AppRootState.InstanceLinkFollowerWiring() {
         instanceLinkViewModel.remoteLiveState.collectLatest { state ->
             if (state == null) return@collectLatest
             applyRemoteLiveState(
-                state, presenterManager, instanceLinkViewModel,
+                state,
+                presenterManager,
+                instanceLinkViewModel,
                 bibleSyncMode = appSettings.instanceLink.bibleSyncMode,
                 localPrimaryBible = primaryBibleForInstanceLink,
                 localScenes = scenesForInstanceLink,
@@ -109,8 +116,9 @@ internal fun AppRootState.InstanceLinkFollowerWiring() {
             val bytes = instanceLinkViewModel.fetchPresentationSlideBytes(slide.id, slide.index)
             if (bytes == null) {
                 InstanceLinkLogger.log(
-                    InstanceLinkLogSide.FOLLOWER, "apply_live_state",
-                    mapOf("contentType" to "PRESENTATION", "resolved" to false, "reason" to "fetch_failed")
+                    InstanceLinkLogSide.FOLLOWER,
+                    "apply_live_state",
+                    mapOf("contentType" to "PRESENTATION", "resolved" to false, "reason" to "fetch_failed"),
                 )
                 return@collectLatest
             }
@@ -120,8 +128,9 @@ internal fun AppRootState.InstanceLinkFollowerWiring() {
             }
             if (bitmap == null) {
                 InstanceLinkLogger.log(
-                    InstanceLinkLogSide.FOLLOWER, "apply_live_state",
-                    mapOf("contentType" to "PRESENTATION", "resolved" to false, "reason" to "decode_failed")
+                    InstanceLinkLogSide.FOLLOWER,
+                    "apply_live_state",
+                    mapOf("contentType" to "PRESENTATION", "resolved" to false, "reason" to "decode_failed"),
                 )
                 return@collectLatest
             }
@@ -131,8 +140,9 @@ internal fun AppRootState.InstanceLinkFollowerWiring() {
                 presenterManager.setShowPresenterWindow(true)
             }
             InstanceLinkLogger.log(
-                InstanceLinkLogSide.FOLLOWER, "apply_live_state",
-                mapOf("contentType" to "PRESENTATION", "resolved" to true, "isLive" to slide.isLive)
+                InstanceLinkLogSide.FOLLOWER,
+                "apply_live_state",
+                mapOf("contentType" to "PRESENTATION", "resolved" to true, "isLive" to slide.isLive),
             )
         }
     }
@@ -157,12 +167,12 @@ internal fun AppRootState.MirroredBackgroundsWiring() {
         instanceLinkConnectionStatusForBackgrounds,
         appSettings.instanceLink.mirrorBackgrounds,
         appSettings.instanceLink.role,
-        instanceLinkBackgroundsSignal
+        instanceLinkBackgroundsSignal,
     ) {
         if (!shouldMirrorRemoteBackgrounds(
                 status = instanceLinkConnectionStatusForBackgrounds,
                 role = appSettings.instanceLink.role,
-                mirrorBackgrounds = appSettings.instanceLink.mirrorBackgrounds
+                mirrorBackgrounds = appSettings.instanceLink.mirrorBackgrounds,
             )
         ) {
             mirroredBackgroundSettings = null
@@ -173,8 +183,9 @@ internal fun AppRootState.MirroredBackgroundsWiring() {
                 instanceLinkBackgroundCacheDir.listFiles()?.forEach { it.delete() }
             }
             InstanceLinkLogger.log(
-                InstanceLinkLogSide.FOLLOWER, "cache_invalidated",
-                mapOf("kind" to "backgrounds", "trigger" to "backgrounds_updated")
+                InstanceLinkLogSide.FOLLOWER,
+                "cache_invalidated",
+                mapOf("kind" to "backgrounds", "trigger" to "backgrounds_updated"),
             )
         }
         val remote = instanceLinkViewModel.fetchBackgroundSettings() ?: return@LaunchedEffect
@@ -243,7 +254,7 @@ internal fun AppRootState.CompanionServerWiring(tunnelStatus: TunnelStatus) {
     LaunchedEffect(
         appSettings.presentationRemoteSettings.remoteControlEnabled,
         appSettings.serverSettings.apiKeyEnabled,
-        appSettings.serverSettings.apiKey
+        appSettings.serverSettings.apiKey,
     ) {
         val activeApiKey = activeApiKey(appSettings.serverSettings)
         companionServer.updatePresentationRemoteSettings(appSettings.presentationRemoteSettings, activeApiKey)

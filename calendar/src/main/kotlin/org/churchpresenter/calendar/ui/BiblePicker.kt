@@ -4,11 +4,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -21,24 +21,24 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.calendar.CalendarBibleBook
 import org.churchpresenter.calendar.generated.resources.Res
 import org.churchpresenter.calendar.generated.resources.calendar_pick_all_bible_books
-import org.churchpresenter.calendar.generated.resources.calendar_pick_verse_hint
 import org.churchpresenter.calendar.generated.resources.calendar_pick_chapters
 import org.churchpresenter.calendar.generated.resources.calendar_pick_choose_chapter
 import org.churchpresenter.calendar.generated.resources.calendar_pick_no_bible
 import org.churchpresenter.calendar.generated.resources.calendar_pick_reference
+import org.churchpresenter.calendar.generated.resources.calendar_pick_verse_hint
 import org.churchpresenter.calendar.generated.resources.calendar_pick_whole_chapter
 import org.churchpresenter.calendar.model.parseReference
 import org.churchpresenter.calendar.model.toScheduleItem
 import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.list.ListRow
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.list.ListRow
-import androidx.compose.foundation.layout.fillMaxWidth
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.jetbrains.compose.resources.stringResource
 
 /** The trail back out of a book and a chapter, as the design draws it. */
 @Composable

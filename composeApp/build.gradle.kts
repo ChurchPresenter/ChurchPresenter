@@ -133,97 +133,97 @@ kotlin {
         jvmMain.dependencies {
             // The converter: a real module rather than a mounted source directory, opened in its
             // own window from the Help menu (AboutDialog) and used for Bible/song file conversion.
-            implementation(projects.converter)
+            implementation(project(":converter"))
             // The shared models: the song, the `.song` format and the library it lives in.
-            implementation(projects.coreModels)
+            implementation(project(":core-models"))
             // Everything the app persists: the settings data classes, SettingsManager and the
             // Constants their defaults are spelled with.
-            implementation(projects.settings)
+            implementation(project(":settings"))
             // Crash reporting: the crash log on disk and the Sentry forwarding behind it. It
             // exposes SentryLevel through CrashReporter.breadcrumb, hence `api` on its side.
-            implementation(projects.diagnostics)
+            implementation(project(":diagnostics"))
             // The Planning Center client: OAuth, the Services REST calls and the loopback
             // listener for the consent redirect, wrapped by PlanningCenterImportViewModel.
-            implementation(projects.planningCenter)
+            implementation(project(":planning-center"))
             // Bible module formats and the download catalogues behind the in-app browser.
-            implementation(projects.bibleFormats)
+            implementation(project(":bible-formats"))
             // The Bible itself: the loaded translation, its books, verses and search.
-            implementation(projects.bible)
+            implementation(project(":bible"))
             // The Bible editor: restore missing verses and fix typos, opened from the Developer menu.
-            implementation(projects.bibleEditor)
+            implementation(project(":bible-editor"))
             // The song library: the grid of every song in the library, opened from the Help menu.
-            implementation(projects.songlibrary)
+            implementation(project(":songlibrary"))
             // The Calendar Manager: the planner window, opened from the Help menu beside it. Holds
             // its own calendar.json; a planned run of show is a List<ScheduleItem> the Schedule tab
             // loads as-is.
-            implementation(projects.calendar)
-            implementation(projects.strings)
-            implementation(projects.icons)
-            implementation(projects.sharedUi)
-            implementation(projects.slides)
-            implementation(projects.media)
-            implementation(projects.web)
-            implementation(projects.crosswordTab)
-            implementation(projects.qa)
-            implementation(projects.dictionary)
-            implementation(projects.stt)
-            implementation(projects.announcements)
-            implementation(projects.helper)
-            implementation(projects.songs)
-            implementation(projects.bibleTab)
-            implementation(projects.server)
-            implementation(projects.schedule)
-            implementation(projects.canvas)
-            implementation(projects.presenter)
-            implementation(projects.profiles)
-            implementation(projects.lowerThird)
-            implementation(projects.songChords)
+            implementation(project(":calendar"))
+            implementation(project(":strings"))
+            implementation(project(":icons"))
+            implementation(project(":shared-ui"))
+            implementation(project(":slides"))
+            implementation(project(":media"))
+            implementation(project(":web"))
+            implementation(project(":crossword-tab"))
+            implementation(project(":qa"))
+            implementation(project(":dictionary"))
+            implementation(project(":stt"))
+            implementation(project(":announcements"))
+            implementation(project(":helper"))
+            implementation(project(":songs"))
+            implementation(project(":bible-tab"))
+            implementation(project(":server"))
+            implementation(project(":schedule"))
+            implementation(project(":canvas"))
+            implementation(project(":presenter"))
+            implementation(project(":profiles"))
+            implementation(project(":lower-third"))
+            implementation(project(":song-chords"))
             // The Companion Satellite protocol client: a real module rather than a mounted source
             // directory, wrapped by CompanionSatelliteViewModel.
-            implementation(projects.companionSatellite)
-            implementation(projects.companionSurface)
-            implementation(projects.signage)
-            implementation(projects.signageCore)
+            implementation(project(":companion-satellite"))
+            implementation(project(":companion-surface"))
+            implementation(project(":signage"))
+            implementation(project(":signage-core"))
             // The OBS Studio integration: client, scene mapping and settings page.
-            implementation(projects.obs)
+            implementation(project(":obs"))
             // The layer model: layers, cues, program and preview.
-            implementation(projects.liveShow)
-            implementation(projects.showControl)
+            implementation(project(":live-show"))
+            implementation(project(":show-control"))
             // The live output: PresenterManager, the output windows and the off-screen outputs.
-            implementation(projects.liveOutput)
-            implementation(projects.outputGuard)
+            implementation(project(":live-output"))
+            implementation(project(":output-guard"))
             // Statistics: the counters, the play log and the CCLI report window over them.
-            implementation(projects.statistics)
+            implementation(project(":statistics"))
             // The updater: the release check, the installer download and the update window.
-            implementation(projects.updater)
+            implementation(project(":updater"))
             // The live-map ping, usage counts, contact form and device report.
-            implementation(projects.telemetry)
+            implementation(project(":telemetry"))
             // The System settings page and the setup wizard.
-            implementation(projects.appSettings)
+            implementation(project(":app-settings"))
             // The Server settings page, calendar sync and Instance Link's windows.
-            implementation(projects.serverUi)
+            implementation(project(":server-ui"))
             // The dialogs and small windows: About, Contact Us, keyboard shortcuts, remote, show control.
-            implementation(projects.dialogs)
-            implementation(projects.macros)
+            implementation(project(":dialogs"))
+            implementation(project(":macros"))
             // The ATEM protocol client: the UDP conversation with the switcher — connect, state
             // dump, key control and media-pool upload. AtemBridge is the app-side wiring.
-            implementation(projects.atem)
+            implementation(project(":atem"))
             // The NDI send client: the runtime discovery and the six native calls behind one
             // interface. NdiVideoRenderer is the app-side wiring. Ships no NDI binaries — the
             // runtime is installed separately, exactly as VLC is.
-            implementation(projects.ndi)
+            implementation(project(":ndi"))
             // The OMT client, both directions, over the libomt/libvmx the app bundles (both MIT —
             // unlike NDI they ship inside the installer; see fetchBundledOmt). OmtVideoRenderer and
             // OmtFrameCache are the app-side wiring.
-            implementation(projects.omt)
-            implementation(projects.theme)
-            implementation(projects.composables)
-            implementation(projects.coreModels)
-            implementation(projects.lottieGenerator)
-            implementation(projects.bibleEngine)
+            implementation(project(":omt"))
+            implementation(project(":theme"))
+            implementation(project(":composables"))
+            implementation(project(":core-models"))
+            implementation(project(":lottieGenerator"))
+            implementation(project(":bible-engine"))
             // The presentation engine: a real module rather than a mounted source directory —
             // PresentationViewModel, PresentationPlayer and CompanionServer drive it.
-            implementation(projects.presentationEngine)
+            implementation(project(":presentation-engine"))
             implementation(libs.kotlinx.coroutines.swing)
             // Sentry crash reporting
             implementation(libs.sentry)
@@ -307,35 +307,35 @@ val macSigningProps = signingProps("macos")
 // jvmTest configuration directly. Gives the app's keyboard tests the shared keyDown() builder that
 // now lives in :core-models.
 dependencies {
-    add("jvmTestImplementation", testFixtures(projects.coreModels))
-    add("jvmTestImplementation", testFixtures(projects.sharedUi))
-    add("jvmTestImplementation", testFixtures(projects.qa))
-    add("jvmTestImplementation", testFixtures(projects.dictionary))
-    add("jvmTestImplementation", testFixtures(projects.stt))
-    add("jvmTestImplementation", testFixtures(projects.announcements))
-    add("jvmTestImplementation", testFixtures(projects.songs))
-    add("jvmTestImplementation", testFixtures(projects.bibleTab))
-    add("jvmTestImplementation", testFixtures(projects.schedule))
-    add("jvmTestImplementation", testFixtures(projects.lowerThird))
-    add("jvmTestImplementation", testFixtures(projects.presenter))
-    add("jvmTestImplementation", testFixtures(projects.profiles))
-    add("jvmTestImplementation", testFixtures(projects.statistics))
+    add("jvmTestImplementation", testFixtures(project(":core-models")))
+    add("jvmTestImplementation", testFixtures(project(":shared-ui")))
+    add("jvmTestImplementation", testFixtures(project(":qa")))
+    add("jvmTestImplementation", testFixtures(project(":dictionary")))
+    add("jvmTestImplementation", testFixtures(project(":stt")))
+    add("jvmTestImplementation", testFixtures(project(":announcements")))
+    add("jvmTestImplementation", testFixtures(project(":songs")))
+    add("jvmTestImplementation", testFixtures(project(":bible-tab")))
+    add("jvmTestImplementation", testFixtures(project(":schedule")))
+    add("jvmTestImplementation", testFixtures(project(":lower-third")))
+    add("jvmTestImplementation", testFixtures(project(":presenter")))
+    add("jvmTestImplementation", testFixtures(project(":profiles")))
+    add("jvmTestImplementation", testFixtures(project(":statistics")))
     // CrashReportSweep: the Bible tab and view-model failure tests exercise paths that really
     // write a crash report. It lives with :diagnostics because it exists for CrashReporter's own
     // design -- the report directory is resolved once per JVM and cannot be redirected after.
-    add("jvmTestImplementation", testFixtures(projects.diagnostics))
+    add("jvmTestImplementation", testFixtures(project(":diagnostics")))
     // SpbFixture: the .spb writer the Bible tab, view-model and server suites build fixtures with.
     // It stays with the module that owns the format.
-    add("jvmTestImplementation", testFixtures(projects.bible))
+    add("jvmTestImplementation", testFixtures(project(":bible")))
     // pdfDeck(): Deck's constructor is internal to :presentation-engine, so tests that need a
     // synthetic deck build it through the module's own fixtures.
-    add("jvmTestImplementation", testFixtures(projects.presentationEngine))
+    add("jvmTestImplementation", testFixtures(project(":presentation-engine")))
     // FakeAtemSwitcher: the loopback switcher the ATEM suites drive. It stays with the client it
     // was captured against, and the app's own ATEM tests (bridge, upload routes, lower third) borrow
     // it from there rather than keeping a second copy.
-    add("jvmTestImplementation", testFixtures(projects.atem))
-    add("jvmTestImplementation", testFixtures(projects.ndi))
-    add("jvmTestImplementation", testFixtures(projects.omt))
+    add("jvmTestImplementation", testFixtures(project(":atem")))
+    add("jvmTestImplementation", testFixtures(project(":ndi")))
+    add("jvmTestImplementation", testFixtures(project(":omt")))
 }
 
 compose.desktop {
@@ -774,7 +774,7 @@ tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
 // client it drives. Nothing was lost by that: a module's `test` task forks once by default, so that
 // suite is already alone in its JVM there, and CI runs `:atem:test` as its own step after
 // `:composeApp:jvmTest` rather than beside it. The suites below still reach FakeAtemSwitcher --
-// through `testFixtures(projects.atem)` -- so they still belong here.
+// through `testFixtures(project(":atem"))` -- so they still belong here.
 //
 // Named individually rather than by a `*Atem*` glob so that adding a suite to this list is a
 // deliberate act with a reason, not something a class name does by accident.

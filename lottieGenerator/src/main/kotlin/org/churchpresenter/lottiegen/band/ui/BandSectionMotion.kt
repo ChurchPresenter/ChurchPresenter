@@ -8,15 +8,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.lottiegen.band.BandEntrance
 import org.churchpresenter.lottiegen.band.BandTimeline
 import org.churchpresenter.lottiegen.band.BibleLottieGenConfig
@@ -94,11 +93,16 @@ internal fun MotionSection(viewModel: BibleLottieGenViewModel) {
     val cfg = viewModel.config
     Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
         EnumDropdown(
-            Strings.bandEntrance, cfg.entrance, BandEntrance.entries, { Strings.bandEnumLabel("entrance", it.name) },
+            Strings.bandEntrance,
+            cfg.entrance,
+            BandEntrance.entries,
+            { Strings.bandEnumLabel("entrance", it.name) },
             modifier = Modifier.weight(1f),
         ) { v -> viewModel.updateConfig { it.copy(entrance = v) } }
         EnumDropdown(
-            Strings.bandTextAnimation, cfg.textAnimation, TextAnimation.entries,
+            Strings.bandTextAnimation,
+            cfg.textAnimation,
+            TextAnimation.entries,
             { Strings.bandEnumLabel("text", it.name) },
             modifier = Modifier.weight(1f),
         ) { v -> viewModel.updateConfig { it.copy(textAnimation = v) } }
@@ -118,7 +122,8 @@ internal fun MotionSection(viewModel: BibleLottieGenViewModel) {
         Caption(Strings.bandTiming, Modifier.weight(1f))
         Text(
             "%.1f".format(viewModel.timeline.totalSeconds) + Strings.bandUnitSeconds,
-            fontSize = AppTheme.typography.captionSmall.fontSize, fontWeight = FontWeight.Bold, color = Tokens.Accent,
+            style = AppTheme.typography.captionSmallBold,
+            color = Tokens.Accent,
         )
     }
     PhaseBar(cfg)
@@ -168,8 +173,9 @@ internal fun PhaseBar(cfg: BibleLottieGenConfig, modifier: Modifier = Modifier) 
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    "%.1f".format(seconds), fontSize = AppTheme.typography.micro.fontSize,
-                        fontWeight = FontWeight.Bold, maxLines = 1,
+                    "%.1f".format(seconds),
+                    style = AppTheme.typography.microBold,
+                    maxLines = 1,
                     overflow = TextOverflow.Clip,
                     color = if (phase == BandPhase.HOLD) Color.White else Tokens.OnAccent,
                 )

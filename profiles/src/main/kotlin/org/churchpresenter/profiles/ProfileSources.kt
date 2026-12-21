@@ -1,19 +1,18 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.field.DropdownTrigger
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.field.DropdownTrigger
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.bibleTranslationPositions
 import org.churchpresenter.settings.utils.Constants
@@ -89,7 +88,10 @@ internal fun withSongPositions(profile: OutputProfile, positions: List<Int>, slo
 /** [list] with the entries at [from] and [to] swapped, or unchanged when either is out of range. */
 internal fun <T> swapped(list: List<T>, from: Int, to: Int): List<T> {
     if (from !in list.indices || to !in list.indices) return list
-    return list.toMutableList().also { it[from] = list[to]; it[to] = list[from] }
+    return list.toMutableList().also {
+        it[from] = list[to]
+        it[to] = list[from]
+    }
 }
 
 /**
@@ -117,14 +119,13 @@ internal fun SourceField(
         ) {
             Text(
                 text = label,
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.onSurfaceVariant,
             )
             Column(modifier = Modifier.weight(1f).alpha(if (dimmed) OFF_ALPHA else 1f)) {
                 Text(
                     text = value,
-                    style = AppTheme.typography.body,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.bodySemiBold,
                     color = AppTheme.colors.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

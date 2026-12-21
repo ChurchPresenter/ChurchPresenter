@@ -1,7 +1,5 @@
 package org.churchpresenter.qa
 
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.TooltipPlacement
@@ -20,47 +18,45 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Edit
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.qa.Question
 import org.churchpresenter.core.models.qa.QuestionStatus
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.sharedui.composables.BibleListRowShape
-import org.churchpresenter.sharedui.composables.tabMovesFocus
 import org.churchpresenter.sharedui.composables.bibleRowColors
 import org.churchpresenter.sharedui.composables.rememberRowHover
 import org.churchpresenter.sharedui.composables.rowPad
+import org.churchpresenter.sharedui.composables.tabMovesFocus
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.qa_denied
 import org.churchpresenter.strings.generated.resources.qa_done
 import org.churchpresenter.strings.generated.resources.qa_edit_question_hint
-import org.churchpresenter.strings.generated.resources.qa_submitter_device
-import org.churchpresenter.strings.generated.resources.save
 import org.churchpresenter.strings.generated.resources.qa_show_less
 import org.churchpresenter.strings.generated.resources.qa_show_more
+import org.churchpresenter.strings.generated.resources.qa_submitter_device
+import org.churchpresenter.strings.generated.resources.save
 import org.churchpresenter.strings.generated.resources.tooltip_edit
-import org.jetbrains.compose.resources.stringResource
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
@@ -68,6 +64,10 @@ import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
+import org.jetbrains.compose.resources.stringResource
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 private const val DISPLAYED_ROW_ALPHA = 0.35f
 private const val QUESTION_MAX_LINES = 3
@@ -105,8 +105,11 @@ internal fun QuestionRow(
     onDelete: () -> Unit,
 ) {
     val (hover, hovered) = rememberRowHover()
-    val bgColor = if (isDisplayed) AppTheme.colors.successContainer.copy(alpha = DISPLAYED_ROW_ALPHA)
-    else bibleRowColors(selected = false, hovered = hovered).background
+    val bgColor = if (isDisplayed) {
+        AppTheme.colors.successContainer.copy(alpha = DISPLAYED_ROW_ALPHA)
+    } else {
+        bibleRowColors(selected = false, hovered = hovered).background
+    }
     val statusColor = when (question.status) {
         QuestionStatus.PENDING -> AppTheme.colors.tertiary
         QuestionStatus.APPROVED -> AppTheme.colors.inverseSurface
@@ -125,7 +128,7 @@ internal fun QuestionRow(
             .hoverable(hover)
             // The end stops 6dp short of the list's own 6dp, so the last action button's edge lines up
             // with the History button above it, 12dp from the panel's edge.
-            .padding(start = rowPad(spacing12), end = spacing06, top = rowPad(spacing08), bottom = rowPad(spacing08))
+            .padding(start = rowPad(spacing12), end = spacing06, top = rowPad(spacing08), bottom = rowPad(spacing08)),
     ) {
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Box(modifier = Modifier.size(8.dp).clip(AppTheme.shapes.tag).background(statusColor))
@@ -136,7 +139,7 @@ internal fun QuestionRow(
                 Text(
                     text = timeFormat.format(Date(question.timestamp)),
                     style = AppTheme.typography.caption,
-                    color = AppTheme.colors.onSurfaceVariant
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
                 if (question.submitterName.isNotBlank()) {
                     Text(
@@ -144,7 +147,7 @@ internal fun QuestionRow(
                         style = AppTheme.typography.captionSmall,
                         color = AppTheme.colors.onSurfaceVariant,
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
                     )
                 }
             }
@@ -180,7 +183,7 @@ private fun VoteBadges(question: Question) {
                     text = "▲ ${question.upvotes}",
                     style = AppTheme.typography.captionSmall,
                     color = AppTheme.colors.onSecondaryContainer,
-                    modifier = Modifier.padding(horizontal = spacing04, vertical = spacing01)
+                    modifier = Modifier.padding(horizontal = spacing04, vertical = spacing01),
                 )
             }
         }
@@ -190,7 +193,7 @@ private fun VoteBadges(question: Question) {
                     text = "▼ ${question.downvotes}",
                     style = AppTheme.typography.captionSmall,
                     color = AppTheme.colors.onErrorContainer,
-                    modifier = Modifier.padding(horizontal = spacing04, vertical = spacing01)
+                    modifier = Modifier.padding(horizontal = spacing04, vertical = spacing01),
                 )
             }
         }
@@ -209,7 +212,7 @@ private fun StatusLabel(status: QuestionStatus, color: Color) {
         text = label,
         style = AppTheme.typography.captionSmall,
         color = color,
-        modifier = Modifier.padding(end = spacing08)
+        modifier = Modifier.padding(end = spacing08),
     )
 }
 
@@ -221,9 +224,9 @@ private fun SubmitterText(question: Question, modifier: Modifier) {
         tooltip = { SubmitterTooltip(question) },
         tooltipPlacement = TooltipPlacement.ComponentRect(
             anchor = Alignment.BottomStart,
-            offset = DpOffset(0.dp, 4.dp)
+            offset = DpOffset(0.dp, 4.dp),
         ),
-        modifier = modifier
+        modifier = modifier,
     ) {
         ExpandableQuestionText(question, Modifier.fillMaxWidth().padding(horizontal = spacing04))
     }
@@ -246,7 +249,7 @@ private fun ExpandableQuestionText(question: Question, modifier: Modifier) {
             overflow = TextOverflow.Ellipsis,
             onTextLayout = { layout ->
                 overflows = if (expanded) layout.lineCount > QUESTION_MAX_LINES else layout.hasVisualOverflow
-            }
+            },
         )
         if (overflows) {
             StandardButton(
@@ -267,21 +270,21 @@ private fun SubmitterTooltip(question: Question) {
     Panel(
         color = AppTheme.colors.inverseSurface,
         shape = AppTheme.shapes.xs,
-        tonalElevation = 4.dp
+        tonalElevation = 4.dp,
     ) {
         Column(modifier = Modifier.padding(horizontal = spacing08, vertical = spacing04)) {
             if (question.submitterName.isNotBlank()) {
                 Text(
                     text = question.submitterName,
                     color = AppTheme.colors.inverseOnSurface,
-                    style = AppTheme.typography.caption
+                    style = AppTheme.typography.caption,
                 )
             }
             if (question.submitterDeviceId.isNotBlank()) {
                 Text(
                     text = stringResource(Res.string.qa_submitter_device, question.submitterDeviceId),
                     color = AppTheme.colors.inverseOnSurface,
-                    style = AppTheme.typography.caption
+                    style = AppTheme.typography.caption,
                 )
             }
         }
@@ -312,7 +315,10 @@ private fun EditButtons(question: Question, state: QuestionRowState, onEdit: (St
         QAIconButton(
             tooltip = strCancel,
             icon = Icons.Default.Close,
-            onClick = { editText = question.text; editing = false },
+            onClick = {
+                editText = question.text
+                editing = false
+            },
         )
     }
 }

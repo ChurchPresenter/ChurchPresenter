@@ -8,11 +8,11 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
@@ -22,6 +22,8 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 import org.churchpresenter.diagnostics.CrashReporter
+import org.churchpresenter.diagnostics.Log
+import org.churchpresenter.sharedui.utils.addGuardedShutdownHook
 import java.io.IOException
 import java.net.URI
 import java.net.http.HttpClient
@@ -29,11 +31,9 @@ import java.net.http.WebSocket
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.CompletionStage
 import java.util.concurrent.ConcurrentHashMap
-import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.ExecutionException
 import java.util.concurrent.TimeoutException
-import org.churchpresenter.sharedui.utils.addGuardedShutdownHook
-import org.churchpresenter.diagnostics.Log
+import java.util.concurrent.atomic.AtomicInteger
 
 private const val MILLIS_PER_SECOND = 1000L
 private const val MIN_FPS = 1
@@ -77,13 +77,13 @@ object SharedBrowserFrameCache {
         var cdpConnection: CdpConnection? = null,
         var debugPort: Int = 0,
         var userDataDir: java.io.File? = null,
-        @Volatile var captureIntervalMs: Long = 33
+        @Volatile var captureIntervalMs: Long = 33,
     )
 
     data class BrowserFlows(
         val frame: StateFlow<ImageBitmap?>,
         val error: StateFlow<String?>,
-        val currentUrl: StateFlow<String>
+        val currentUrl: StateFlow<String>,
     )
 
     fun acquire(
@@ -132,27 +132,42 @@ object SharedBrowserFrameCache {
         scope.launch {
             try {
                 if (transparent) {
-                    cdp.sendAsync("Emulation.setDefaultBackgroundColorOverride", buildJsonObject {
-                        put("color", buildJsonObject {
-                            put("r", 0); put("g", 0); put("b", 0); put("a", 0)
-                        })
-                    })
-                    cdp.sendAsync("Runtime.evaluate", buildJsonObject {
-                        put(
-                            "expression",
-                            "document.documentElement.style.background='transparent';" +
-                                "document.body.style.background='transparent';"
-                        )
-                    })
+                    cdp.sendAsync(
+                        "Emulation.setDefaultBackgroundColorOverride",
+                        buildJsonObject {
+                            put(
+                                "color",
+                                buildJsonObject {
+                                    put("r", 0)
+                                    put("g", 0)
+                                    put("b", 0)
+                                    put("a", 0)
+                                },
+                            )
+                        },
+                    )
+                    cdp.sendAsync(
+                        "Runtime.evaluate",
+                        buildJsonObject {
+                            put(
+                                "expression",
+                                "document.documentElement.style.background='transparent';" +
+                                    "document.body.style.background='transparent';",
+                            )
+                        },
+                    )
                 } else {
                     // Reset to default (opaque white) background
                     cdp.sendAsync("Emulation.setDefaultBackgroundColorOverride", buildJsonObject {})
-                    cdp.sendAsync("Runtime.evaluate", buildJsonObject {
-                        put(
-                            "expression",
-                            "document.documentElement.style.background='';document.body.style.background='';"
-                        )
-                    })
+                    cdp.sendAsync(
+                        "Runtime.evaluate",
+                        buildJsonObject {
+                            put(
+                                "expression",
+                                "document.documentElement.style.background='';document.body.style.background='';",
+                            )
+                        },
+                    )
                 }
             } catch (_: Exception) {}
         }
@@ -163,7 +178,7 @@ object SharedBrowserFrameCache {
         val entry = synchronized(this) { entries[sourceId] } ?: return
         entry.captureIntervalMs = (
             MILLIS_PER_SECOND / fps.coerceIn(MIN_FPS, MAX_FPS)
-        ).coerceAtLeast(MIN_CAPTURE_INTERVAL_MS)
+            ).coerceAtLeast(MIN_CAPTURE_INTERVAL_MS)
     }
 
     /** Get the current URL flow for a source (for properties panel display). */
@@ -183,22 +198,29 @@ object SharedBrowserFrameCache {
                 cdp.sendAsync("Page.navigate", buildJsonObject { put("url", url) })
                 delay(NAVIGATE_SETTLE_MS) // wait for page load
                 if (forceTransparent) {
-                    cdp.sendAsync("Runtime.evaluate", buildJsonObject {
-                        put(
-                            "expression",
-                            "document.documentElement.style.background='transparent';" +
-                                "document.body.style.background='transparent';"
-                        )
-                    })
+                    cdp.sendAsync(
+                        "Runtime.evaluate",
+                        buildJsonObject {
+                            put(
+                                "expression",
+                                "document.documentElement.style.background='transparent';" +
+                                    "document.body.style.background='transparent';",
+                            )
+                        },
+                    )
                 }
                 if (customCss.isNotBlank()) {
-                    cdp.sendAsync("Runtime.evaluate", buildJsonObject {
-                        put(
-                            "expression",
-                            "var s=document.createElement('style');" +
-                                "s.textContent='${escapeForJsStringLiteral(customCss)}';document.head.appendChild(s);"
-                        )
-                    })
+                    cdp.sendAsync(
+                        "Runtime.evaluate",
+                        buildJsonObject {
+                            put(
+                                "expression",
+                                "var s=document.createElement('style');" +
+                                    "s.textContent='${escapeForJsStringLiteral(customCss)}';" +
+                                    "document.head.appendChild(s);",
+                            )
+                        },
+                    )
                 }
             } catch (_: Exception) {}
         }
@@ -237,7 +259,7 @@ object SharedBrowserFrameCache {
             Log.warn("BrowserSource", "No Chrome or Edge browser found on system")
             CrashReporter.reportWarning(
                 "BrowserSource: No Chrome or Edge browser found on system",
-                tags = mapOf("subsystem" to "browser-source")
+                tags = mapOf("subsystem" to "browser-source"),
             )
             entry.error.value = "Chrome or Edge not found. Install a Chromium browser to use Browser sources."
             return
@@ -257,11 +279,15 @@ object SharedBrowserFrameCache {
 
         Log.info(
             "BrowserSource",
-            "Launching headless browser: $browserPath on port $port (userData=$userDataDir)"
+            "Launching headless browser: $browserPath on port $port (userData=$userDataDir)",
         )
 
         val command = buildBrowserLaunchCommand(
-            browserPath, port, userDataDir.absolutePath, page.renderWidth, page.renderHeight,
+            browserPath,
+            port,
+            userDataDir.absolutePath,
+            page.renderWidth,
+            page.renderHeight,
         )
 
         val process = withContext(Dispatchers.IO) {
@@ -296,7 +322,7 @@ object SharedBrowserFrameCache {
     internal suspend fun runCaptureLoop(entry: CacheEntry, cdp: CdpConnection, fps: Int) {
         entry.captureIntervalMs = (
             MILLIS_PER_SECOND / fps.coerceIn(MIN_FPS, MAX_FPS)
-        ).coerceAtLeast(MIN_STARTUP_CAPTURE_INTERVAL_MS)
+            ).coerceAtLeast(MIN_STARTUP_CAPTURE_INTERVAL_MS)
         Log.info("BrowserSource", "Starting capture loop at ${fps}fps")
 
         var frameCount = 0
@@ -375,7 +401,7 @@ object SharedBrowserFrameCache {
                     override fun onError(webSocket: WebSocket, error: Throwable) {
                         Log.warn(
                             "BrowserSource",
-                            "WebSocket error: ${error::class.simpleName}: ${error.message}"
+                            "WebSocket error: ${error::class.simpleName}: ${error.message}",
                         )
                         pending.values.forEach { it.complete(null) }
                     }
@@ -570,7 +596,7 @@ internal fun buildBrowserLaunchCommand(
     "--mute-audio",
     "--window-size=$renderWidth,$renderHeight",
     "--window-position=-32000,-32000",
-    "about:blank"
+    "about:blank",
 )
 
 /** Escapes text for safe interpolation into a single-quoted JS string literal injected via CDP. */

@@ -1,8 +1,5 @@
 package org.churchpresenter.appsettings
 
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.getValue
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -16,44 +13,57 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.use_default_directory
-import org.churchpresenter.icons.generated.resources.ic_storage_calendar
-import org.churchpresenter.icons.generated.resources.ic_storage_signage
-import org.churchpresenter.icons.generated.resources.ic_storage_schedule
-import org.churchpresenter.strings.generated.resources.calendar_storage_status_default
-import org.churchpresenter.strings.generated.resources.calendar_storage
-import org.churchpresenter.strings.generated.resources.signage_storage
-import org.churchpresenter.strings.generated.resources.schedule_storage
-import org.churchpresenter.strings.generated.resources.bible
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_storage_bible
+import org.churchpresenter.icons.generated.resources.ic_storage_calendar
 import org.churchpresenter.icons.generated.resources.ic_storage_lower_third
 import org.churchpresenter.icons.generated.resources.ic_storage_media
 import org.churchpresenter.icons.generated.resources.ic_storage_pictures
 import org.churchpresenter.icons.generated.resources.ic_storage_presentation
+import org.churchpresenter.icons.generated.resources.ic_storage_schedule
+import org.churchpresenter.icons.generated.resources.ic_storage_signage
 import org.churchpresenter.icons.generated.resources.ic_storage_songs
+import org.churchpresenter.profiles.FileManager
+import org.churchpresenter.profiles.SettingsCard
+import org.churchpresenter.profiles.SettingsCardBadge
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.SIGNAGE_DIR
+import org.churchpresenter.settings.calendarFolderShown
+import org.churchpresenter.settings.signageFolderShown
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.bible
+import org.churchpresenter.strings.generated.resources.calendar_storage
+import org.churchpresenter.strings.generated.resources.calendar_storage_status_default
 import org.churchpresenter.strings.generated.resources.display_lower_third
 import org.churchpresenter.strings.generated.resources.media
 import org.churchpresenter.strings.generated.resources.no_directory_selected
 import org.churchpresenter.strings.generated.resources.pictures
 import org.churchpresenter.strings.generated.resources.presentation
+import org.churchpresenter.strings.generated.resources.schedule_storage
+import org.churchpresenter.strings.generated.resources.shortcut_unbound
+import org.churchpresenter.strings.generated.resources.signage_storage
 import org.churchpresenter.strings.generated.resources.songs
 import org.churchpresenter.strings.generated.resources.system_storage
 import org.churchpresenter.strings.generated.resources.system_storage_linked_count
@@ -62,33 +72,22 @@ import org.churchpresenter.strings.generated.resources.system_storage_status_fil
 import org.churchpresenter.strings.generated.resources.system_storage_status_linked
 import org.churchpresenter.strings.generated.resources.system_storage_status_needs_converting
 import org.churchpresenter.strings.generated.resources.system_storage_status_not_found
-import org.churchpresenter.strings.generated.resources.shortcut_unbound
 import org.churchpresenter.strings.generated.resources.system_storage_status_read_only
 import org.churchpresenter.strings.generated.resources.system_storage_subtitle
 import org.churchpresenter.strings.generated.resources.tooltip_directory_not_found
 import org.churchpresenter.strings.generated.resources.tooltip_directory_not_writable
 import org.churchpresenter.strings.generated.resources.tooltip_directory_writable
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import org.churchpresenter.profiles.FileManager
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.calendarFolderShown
-import org.churchpresenter.settings.SIGNAGE_DIR
-import org.churchpresenter.settings.signageFolderShown
-import org.jetbrains.compose.resources.DrawableResource
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
-import java.io.File
-import org.churchpresenter.profiles.SettingsCardBadge
-import org.churchpresenter.profiles.SettingsCard
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.strings.generated.resources.use_default_directory
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
+import org.jetbrains.compose.resources.DrawableResource
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import java.io.File
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /** What a chosen folder turned out to be, once the check on it has run. */
 internal enum class DirStatus { NOT_SET, CHECKING, WRITABLE, READ_ONLY, NOT_FOUND, INVALID }
@@ -228,11 +227,15 @@ private fun storageFolders(
     onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
 ): List<StorageFolder> = listOf(
     StorageFolder(
-        stringResource(Res.string.bible), IconRes.drawable.ic_storage_bible, AppTheme.colors.bible,
+        stringResource(Res.string.bible),
+        IconRes.drawable.ic_storage_bible,
+        AppTheme.colors.bible,
         settings.bibleSettings.storageDirectory,
     ) { dir -> onSettingsChange { s -> s.copy(bibleSettings = s.bibleSettings.copy(storageDirectory = dir)) } },
     StorageFolder(
-        stringResource(Res.string.songs), IconRes.drawable.ic_storage_songs, AppTheme.colors.song,
+        stringResource(Res.string.songs),
+        IconRes.drawable.ic_storage_songs,
+        AppTheme.colors.song,
         settings.songSettings.storageDirectory,
     ) { dir -> onSettingsChange { s -> s.copy(songSettings = s.songSettings.copy(storageDirectory = dir)) } },
     StorageFolder(
@@ -242,23 +245,32 @@ private fun storageFolders(
         settings.pictureSettings.storageDirectory,
     ) { dir -> onSettingsChange { s -> s.copy(pictureSettings = s.pictureSettings.copy(storageDirectory = dir)) } },
     StorageFolder(
-        stringResource(Res.string.display_lower_third), IconRes.drawable.ic_storage_lower_third,
-        AppTheme.colors.lowerThird, settings.streamingSettings.lowerThirdFolder,
+        stringResource(Res.string.display_lower_third),
+        IconRes.drawable.ic_storage_lower_third,
+        AppTheme.colors.lowerThird,
+        settings.streamingSettings.lowerThirdFolder,
     ) { dir -> onSettingsChange { s -> s.copy(streamingSettings = s.streamingSettings.copy(lowerThirdFolder = dir)) } },
     StorageFolder(
-        stringResource(Res.string.presentation), IconRes.drawable.ic_storage_presentation,
-        AppTheme.colors.presentation, settings.presentationStorageDirectory,
+        stringResource(Res.string.presentation),
+        IconRes.drawable.ic_storage_presentation,
+        AppTheme.colors.presentation,
+        settings.presentationStorageDirectory,
     ) { dir -> onSettingsChange { s -> s.copy(presentationStorageDirectory = dir) } },
     StorageFolder(
-        stringResource(Res.string.media), IconRes.drawable.ic_storage_media, AppTheme.colors.media,
+        stringResource(Res.string.media),
+        IconRes.drawable.ic_storage_media,
+        AppTheme.colors.media,
         settings.mediaStorageDirectory,
     ) { dir -> onSettingsChange { s -> s.copy(mediaStorageDirectory = dir) } },
     StorageFolder(
-        stringResource(Res.string.schedule_storage), IconRes.drawable.ic_storage_schedule,
-        AppTheme.colors.schedule, settings.scheduleStorageDirectory,
+        stringResource(Res.string.schedule_storage),
+        IconRes.drawable.ic_storage_schedule,
+        AppTheme.colors.schedule,
+        settings.scheduleStorageDirectory,
     ) { dir -> onSettingsChange { s -> s.copy(scheduleStorageDirectory = dir) } },
     StorageFolder(
-        stringResource(Res.string.calendar_storage), IconRes.drawable.ic_storage_calendar,
+        stringResource(Res.string.calendar_storage),
+        IconRes.drawable.ic_storage_calendar,
         AppTheme.colors.calendar,
         // The chosen folder, or the machine's app data folder — which the picture prints, so a test
         // can pin the fallback through [LocalDefaultCalendarFolder]. Null, which is what the app
@@ -273,7 +285,8 @@ private fun storageFolders(
         onUseDefault = { onSettingsChange { s -> s.copy(calendarStorageDirectory = "") } },
     ) { dir -> onSettingsChange { s -> s.copy(calendarStorageDirectory = dir) } },
     StorageFolder(
-        stringResource(Res.string.signage_storage), IconRes.drawable.ic_storage_signage,
+        stringResource(Res.string.signage_storage),
+        IconRes.drawable.ic_storage_signage,
         AppTheme.colors.media,
         // As the calendar's: the app data folder's own `signage` folder, pinned under test.
         LocalDefaultCalendarFolder.current.let { pinned ->
@@ -446,8 +459,7 @@ private fun StorageRow(
             Column {
                 Text(
                     text = folder.name,
-                    style = AppTheme.typography.body,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.bodySemiBold,
                     color = AppTheme.colors.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -524,7 +536,7 @@ private fun StorageStatusDot(status: DirStatus) {
         Box(
             modifier = Modifier
                 .size(7.dp)
-                .background(AppTheme.colors.outline, CircleShape)
+                .background(AppTheme.colors.outline, CircleShape),
         )
         return
     }
@@ -548,7 +560,7 @@ private fun StorageStatusDot(status: DirStatus) {
                         DirStatus.NOT_FOUND, DirStatus.INVALID -> AppTheme.colors.error
                     },
                     shape = CircleShape,
-                )
+                ),
         )
     }
 }

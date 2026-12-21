@@ -3,8 +3,8 @@
 package org.churchpresenter.app.churchpresenter.screenshot
 
 import org.churchpresenter.settings.AnnouncementsSettings
-import org.churchpresenter.sharedui.models.Tabs
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.models.Tabs
 import kotlin.test.Test
 
 class AppPreviewTimersScreenshotTest {

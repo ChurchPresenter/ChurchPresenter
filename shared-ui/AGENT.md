@@ -9,7 +9,7 @@ buttons, the color and font pickers, the text outline and backdrop controls, too
 screen bounds, keyboard-shortcut labels, the tabs' list and top-bar card styling, the native file
 chooser, the dialog-placement and link-opening helpers, the presenters' shared text-box layout and
 scale, and the ffmpeg/HEIC helpers. A real Gradle module of this build — `include(":shared-ui")`,
-`implementation(projects.sharedUi)`. `:composeApp`, `:slides` and `:media` consume it.
+`implementation(project(":shared-ui"))`. `:composeApp`, `:slides` and `:media` consume it.
 
 It takes `:strings` and `:icons` (as `api`, so a caller sees the same `Res`), `:core-models`,
 `:settings`, `:theme`, `:song-chords`, `:bible` and `:diagnostics`, plus FileKit and dbus-java for the
@@ -31,7 +31,7 @@ enums every layer names — `Tabs` and `Presenting` (the live-content enum).
 ## Test fixtures
 
 `src/testFixtures` is shared test code for every module above this one
-(`testImplementation(testFixtures(projects.sharedUi))`): the screenshot harness
+(`testImplementation(testFixtures(project(":shared-ui")))`): the screenshot harness
 (`.screenshot.ScreenshotSupport`) and `.testing` — reading back what a tab rendered
 (`renderedText`, `showsExactly`, `button`), `RecentFilesSwap`, `FakeCommandRunner`,
 `OutputScaleFixture` and `assertColorAt`. A helper two modules' tests need goes here, never into a second copy.

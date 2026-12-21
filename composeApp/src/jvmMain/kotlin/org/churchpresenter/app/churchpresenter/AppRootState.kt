@@ -1,77 +1,72 @@
 package org.churchpresenter.app.churchpresenter
 
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.window.ApplicationScope
+import androidx.compose.ui.window.application
 import kotlinx.coroutines.CompletableDeferred
-
-import org.churchpresenter.app.churchpresenter.remote.SlideCommand
-import org.churchpresenter.bibletab.BibleStep
-
-import org.churchpresenter.songs.SongCommand
-
-import kotlinx.coroutines.flow.receiveAsFlow
-
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.channels.Channel
-
-import org.churchpresenter.settings.Macro
-import org.churchpresenter.macros.MacroRunStatus
-import org.churchpresenter.telemetry.LibraryTally
-import org.churchpresenter.signage.tab.SignageController
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.launch
+import org.churchpresenter.app.churchpresenter.remote.RemoteSongSelection
+import org.churchpresenter.app.churchpresenter.remote.SlideCommand
+import org.churchpresenter.bible.Bible
+import org.churchpresenter.bibletab.BibleStep
+import org.churchpresenter.bibletab.VerseSequenceLog
+import org.churchpresenter.canvas.DeckLinkManager
+import org.churchpresenter.companionsurface.CompanionSatelliteViewModel
+import org.churchpresenter.controlin.ControlHub
+import org.churchpresenter.converter.ui.ConverterTab
+import org.churchpresenter.core.models.scene.Scene
+import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.helper.HelperState
+import org.churchpresenter.liveoutput.PresenterManager
+import org.churchpresenter.macros.MacroRunStatus
+import org.churchpresenter.media.viewmodel.MediaViewModel
+import org.churchpresenter.obs.OBSWebSocketManager
+import org.churchpresenter.qa.QAManager
+import org.churchpresenter.server.CompanionServer
+import org.churchpresenter.server.InstanceLinkCommandFailure
+import org.churchpresenter.server.InstanceLinkViewModel
+import org.churchpresenter.settings.BackgroundSettings
+import org.churchpresenter.settings.CompanionSatelliteSettings
+import org.churchpresenter.settings.Macro
+import org.churchpresenter.settings.QuickBackground
+import org.churchpresenter.settings.ResolvedDisplay
+import org.churchpresenter.settings.SettingsManager
+import org.churchpresenter.settings.reconcileScreenAssignments
+import org.churchpresenter.settings.utils.AppDataDir
+import org.churchpresenter.sharedui.models.Tabs
 import org.churchpresenter.sharedui.utils.DevFlags
 import org.churchpresenter.sharedui.utils.UsageEvent
 import org.churchpresenter.sharedui.utils.UsageEvents
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.SupervisorJob
-import org.churchpresenter.controlin.ControlHub
 import org.churchpresenter.showcontrol.ActionRunner
-import org.churchpresenter.app.churchpresenter.remote.RemoteSongSelection
-import org.churchpresenter.server.InstanceLinkCommandFailure
-import androidx.compose.ui.window.ApplicationScope
-import androidx.compose.ui.window.application
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.size
-import org.churchpresenter.canvas.DeckLinkManager
-import org.churchpresenter.settings.QuickBackground
-import org.churchpresenter.settings.BackgroundSettings
-import org.churchpresenter.settings.CompanionSatelliteSettings
-import org.churchpresenter.settings.ResolvedDisplay
-import org.churchpresenter.settings.reconcileScreenAssignments
+import org.churchpresenter.signage.tab.SignageController
+import org.churchpresenter.songs.SongCommand
 import org.churchpresenter.statistics.LiveDurationLog
-import org.churchpresenter.settings.SettingsManager
 import org.churchpresenter.statistics.StatisticsManager
-import org.churchpresenter.bibletab.VerseSequenceLog
-import org.churchpresenter.converter.ui.ConverterTab
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.core.models.scene.Scene
-import org.churchpresenter.theme.themeFromSettings
-import org.churchpresenter.media.viewmodel.MediaViewModel
-import org.churchpresenter.liveoutput.PresenterManager
-import org.churchpresenter.bible.Bible
-import org.churchpresenter.server.CompanionServer
-import org.churchpresenter.qa.QAManager
-import org.churchpresenter.obs.OBSWebSocketManager
-import org.churchpresenter.companionsurface.CompanionSatelliteViewModel
-import org.churchpresenter.server.InstanceLinkViewModel
 import org.churchpresenter.stt.STTManager
-import org.churchpresenter.settings.utils.AppDataDir
+import org.churchpresenter.telemetry.LibraryTally
 import org.churchpresenter.telemetry.LiveMapReporter
+import org.churchpresenter.theme.themeFromSettings
 import org.churchpresenter.updater.UpdateCheckResult
 import java.awt.GraphicsEnvironment
+import java.awt.Rectangle
 import java.io.File
 import java.util.Locale
-import androidx.compose.runtime.Stable
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import org.churchpresenter.helper.HelperState
-import org.churchpresenter.sharedui.models.Tabs
-import java.awt.Rectangle
 
 /**
  * The desktop app's own state and services: the settings it edits, the managers and ViewModels
@@ -102,9 +97,11 @@ internal class AppRootState(
 
     val statisticsManager = StatisticsManager()
     val verseSequenceLog = VerseSequenceLog()
-    var appSettings by mutableStateOf(settingsManager.loadSettings().let {
-        it.copy(presentationRemoteSettings = it.presentationRemoteSettings.copy(remoteControlEnabled = false))
-    })
+    var appSettings by mutableStateOf(
+        settingsManager.loadSettings().let {
+            it.copy(presentationRemoteSettings = it.presentationRemoteSettings.copy(remoteControlEnabled = false))
+        },
+    )
 
     init {
         applyLogRetention(appSettings.logRetentionDays)
@@ -133,7 +130,7 @@ internal class AppRootState(
     var eulaAccepted by mutableStateOf(isEulaAccepted(appSettings.eulaAcceptedVersion, CURRENT_EULA_VERSION))
     var showSetupWizard by mutableStateOf(shouldShowSetupWizard(appSettings))
     var currentLanguage by mutableStateOf(
-        resolveStartupLanguage(appSettings.language).also { Locale.setDefault(Locale.forLanguageTag(it.code)) }
+        resolveStartupLanguage(appSettings.language).also { Locale.setDefault(Locale.forLanguageTag(it.code)) },
     )
 
     var scheduleActions by mutableStateOf(ScheduleActions())
@@ -383,11 +380,15 @@ internal class AppRootState(
 
         val proj = appSettings.projectionSettings
         val assignments = reconcileScreenAssignments(
-            proj.screenAssignments, nonPrimaryDisplays, deckLinkCount, proj.fallbackProfileId, proj.unusedScreens,
+            proj.screenAssignments,
+            nonPrimaryDisplays,
+            deckLinkCount,
+            proj.fallbackProfileId,
+            proj.unusedScreens,
         )
         if (assignments != null) {
             appSettings = appSettings.copy(
-                projectionSettings = proj.copy(screenAssignments = assignments)
+                projectionSettings = proj.copy(screenAssignments = assignments),
             )
             settingsManager.saveSettings(appSettings)
         }
@@ -404,7 +405,10 @@ private fun nonPrimaryDisplays(): List<ResolvedDisplay> {
         val bounds = device.defaultConfiguration.bounds
         ResolvedDisplay(
             deviceIndex = screenDevicesAll.indexOf(device),
-            x = bounds.x, y = bounds.y, width = bounds.width, height = bounds.height,
+            x = bounds.x,
+            y = bounds.y,
+            width = bounds.width,
+            height = bounds.height,
         )
     }
 }

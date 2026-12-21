@@ -608,7 +608,11 @@
     <string name="schedule_density_normal">標準</string>
     <string name="schedule_density_detailed">詳細</string>
     <string name="tooltip_schedule_options">進行表のオプション</string>
-    <string name="schedule_show_buttons_under_title">タイトルの下にボタンを表示</string>
+    <string name="schedule_row_buttons">行のボタン</string>
+    <string name="schedule_row_buttons_over_title">タイトル上</string>
+    <string name="schedule_row_buttons_play_menu">メニュー</string>
+    <string name="schedule_row_buttons_under_title">タイトル下</string>
+    <string name="schedule_row_more">その他のオプション</string>
     <string name="schedule_option_item_count">項目数</string>
     <string name="schedule_option_zoom">ズーム操作</string>
     <string name="schedule_option_icon_size">ツールバーのアイコンサイズ</string>

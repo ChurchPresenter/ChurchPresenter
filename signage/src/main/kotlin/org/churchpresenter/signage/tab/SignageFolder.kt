@@ -50,7 +50,9 @@ internal fun FolderPlaylist.summary() = PlaylistSummary(
  */
 internal fun FilePlaylist.currentFile(signage: Path): FolderFile? = try {
     val file = SignageMedia.resolve(signage, path)
-    if (file == null || !file.isRegularFile()) null else {
+    if (file == null || !file.isRegularFile()) {
+        null
+    } else {
         FolderFile(file, kind, Files.size(file), Files.getLastModifiedTime(file).toMillis())
     }
 } catch (_: IOException) {
@@ -92,10 +94,17 @@ internal fun HashedPlaylist.addedSummary(): PlaylistSummary = when (val source =
     is FolderPlaylist -> source.summary()
     // Listed as it stands until its first read.
     is PickedFolderPlaylist -> PlaylistSummary(
-        source.id, source.name, detail = source.path, seconds = source.pictureSeconds,
+        source.id,
+        source.name,
+        detail = source.path,
+        seconds = source.pictureSeconds,
     )
     is SmugMugPlaylist -> PlaylistSummary(
-        source.id, source.name, kind = SourceKind.SMUGMUG, detail = source.site, seconds = source.pictureSeconds,
+        source.id,
+        source.name,
+        kind = SourceKind.SMUGMUG,
+        detail = source.site,
+        seconds = source.pictureSeconds,
     )
 }
 
@@ -111,8 +120,12 @@ object SignageFolder {
     fun read(picked: FolderBacked, signage: Path): FolderPlaylist {
         val dir = SignageMedia.resolve(signage, picked.path)?.takeIf { it.isDirectory() }
         return FolderPlaylist(
-            picked.id, picked.name, dir?.let(::filesIn).orEmpty(), picked.path,
-            missing = dir == null, pictureSeconds = picked.pictureSeconds,
+            picked.id,
+            picked.name,
+            dir?.let(::filesIn).orEmpty(),
+            picked.path,
+            missing = dir == null,
+            pictureSeconds = picked.pictureSeconds,
         )
     }
 

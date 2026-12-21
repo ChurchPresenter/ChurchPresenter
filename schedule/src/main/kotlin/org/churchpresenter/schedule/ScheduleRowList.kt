@@ -1,6 +1,5 @@
 package org.churchpresenter.schedule
 
-import org.churchpresenter.diagnostics.Log
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
@@ -8,13 +7,14 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.draganddrop.dragAndDropTarget
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -23,20 +23,17 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.sharedui.guide.guideTarget
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
@@ -44,35 +41,32 @@ import androidx.compose.ui.input.pointer.AwaitPointerEventScope
 import androidx.compose.ui.input.pointer.PointerEvent
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventType
-import androidx.compose.ui.input.pointer.isShiftPressed
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import org.churchpresenter.calendar.model.PlanDrift
 import org.churchpresenter.calendar.model.RowClock
 import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.schedule_drop_hint
+import org.churchpresenter.diagnostics.Log
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_delete
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.schedule_drop_hint
 import org.churchpresenter.strings.generated.resources.schedule_drop_to_remove
 import org.churchpresenter.strings.generated.resources.schedule_drop_unsupported
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
-import kotlin.math.abs
-import androidx.compose.runtime.SideEffect
-import androidx.compose.runtime.State
-import androidx.compose.foundation.layout.offset
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.positionInRoot
-import androidx.compose.ui.unit.IntOffset
-import kotlin.math.roundToInt
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
@@ -80,11 +74,16 @@ import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing20
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import kotlin.math.abs
+import kotlin.math.roundToInt
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /** How every row is drawn: its density and layout, when it is due, and the live row's drift. */
 internal class ScheduleRowLook(
     val density: ScheduleDensity,
-    val legacyRowActions: Boolean,
+    val rowButtons: ScheduleRowButtons,
     val rowClocks: Map<String, RowClock>,
     val drift: PlanDrift?,
     /** Each row's picture in place of its type chip, where there is one (#1050). */
@@ -113,7 +112,7 @@ internal fun ScheduleRowList(
             // window by hand instead, which is not reliably the one holding this composable and
             // never received an event; the Compose target is attached to the node, so it cannot
             // be aimed at the wrong window.
-            .dragAndDropTarget(shouldStartDragAndDrop = fileDrop::accepts, target = fileDrop)
+            .dragAndDropTarget(shouldStartDragAndDrop = fileDrop::accepts, target = fileDrop),
     ) {
         val listState = rememberLazyListState()
         val drag = remember { ScheduleDragState() }
@@ -143,7 +142,7 @@ internal fun ScheduleRowList(
             state = listState,
             modifier = Modifier.fillMaxSize()
                 .padding(start = spacing04, top = LIST_TOP_PADDING, bottom = spacing10)
-                .onGloballyPositioned { viewportOrigin.value = it.positionInRoot() }
+                .onGloballyPositioned { viewportOrigin.value = it.positionInRoot() },
         ) {
             itemsIndexed(rows, key = { index, _ -> rowKeys[index] }) { index, item ->
                 val isDraggingThis = drag.isActive && drag.fromIndex == index
@@ -155,7 +154,7 @@ internal fun ScheduleRowList(
                         .alpha(if (isDraggingThis) DRAGGED_ITEM_ALPHA else 1f)
                         .reorderGesture(index, requireShift = true, drag, geometry)
                         // The first row is the one the helper's schedule tours point at.
-                        .then(if (index == 0) Modifier.guideTarget(GuideTargets.SCHEDULE_FIRST_ROW) else Modifier)
+                        .then(if (index == 0) Modifier.guideTarget(GuideTargets.SCHEDULE_FIRST_ROW) else Modifier),
                 ) {
                     val drift = look.drift.takeIf { item.id == viewModel.liveRowId }
                     CompositionLocalProvider(LocalLiveDrift provides drift) {
@@ -166,7 +165,7 @@ internal fun ScheduleRowList(
                             dragHandleModifier = Modifier
                                 .reorderGesture(index, requireShift = false, drag, geometry),
                             density = look.density,
-                            legacyRowActions = look.legacyRowActions,
+                            rowButtons = look.rowButtons,
                             showThumbnail = look.showThumbnails,
                             isLive = look.liveMark?.takeIf { it.onAir }?.rowId == item.id,
                             isSelected = item.id == selectedItemId,
@@ -174,7 +173,7 @@ internal fun ScheduleRowList(
                             onMarkNotDone = { viewModel.markNotDone(item.id) },
                             note = viewModel.getNote(item.id),
                             onSelect = { if (!drag.isActive) onRowClick(item) },
-                            onMoveUp   = { viewModel.moveItemUp(item.id) },
+                            onMoveUp = { viewModel.moveItemUp(item.id) },
                             onMoveDown = { viewModel.moveItemDown(item.id) },
                             onRemove = {
                                 viewModel.removeItem(item.id)
@@ -195,7 +194,7 @@ internal fun ScheduleRowList(
 
         VerticalScrollbar(
             modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-            adapter = rememberScrollbarAdapter(scrollState = listState)
+            adapter = rememberScrollbarAdapter(scrollState = listState),
         )
 
         if (drag.isActive) ScheduleDeleteZone(drag.overDeleteZone)
@@ -288,9 +287,7 @@ internal fun Modifier.reorderGesture(
     awaitPointerEventScope {
         while (true) {
             val pressEvent = awaitPointerEvent(PointerEventPass.Initial)
-            if (pressEvent.type != PointerEventType.Press ||
-                (requireShift && !pressEvent.keyboardModifiers.isShiftPressed)
-            ) continue
+            if (!startsRowDrag(pressEvent, requireShift)) continue
             if (requireShift) pressEvent.changes.forEach { it.consume() }
             val travelled = if (requireShift) geometry.thresholdPx else 0f
             trackRowDrag(index, pressEvent.changes.first().position, travelled, drag, geometry)
@@ -364,21 +361,21 @@ private fun BoxScope.ScheduleDeleteZone(isOverDeleteZone: Boolean) {
             .zIndex(DRAG_TARGET_Z_INDEX)
             .background(
                 AppTheme.colors.error.copy(alpha = if (isOverDeleteZone) 0.9f else 0.25f),
-                AppTheme.shapes.tag
+                AppTheme.shapes.tag,
             ),
         horizontalArrangement = Arrangement.spacedBy(spacing08, Alignment.CenterHorizontally),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
             painter = painterResource(IconRes.drawable.ic_delete),
             contentDescription = null,
-            tint = AppTheme.colors.onError
+            tint = AppTheme.colors.onError,
         )
         Text(
             text = stringResource(Res.string.schedule_drop_to_remove),
             style = AppTheme.typography.body,
             fontWeight = FontWeight.Medium,
-            color = AppTheme.colors.onError
+            color = AppTheme.colors.onError,
         )
     }
 }
@@ -398,21 +395,23 @@ private fun BoxScope.ScheduleFileDropOverlay(showCallout: Boolean) {
     ) {
         // A solid callout rather than text straight onto the scrim: translucent text on a
         // translucent wash is unreadable.
-        if (showCallout) Panel(
-            color = AppTheme.colors.primaryContainer,
-            contentColor = AppTheme.colors.onPrimaryContainer,
-            shape = CARD_SHAPE,
-            shadowElevation = FILE_DROP_CALLOUT_ELEVATION,
-        ) {
-            Text(
-                text = stringResource(Res.string.schedule_drop_hint),
-                style = AppTheme.typography.subtitle,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(
-                    horizontal = FILE_DROP_CALLOUT_PADDING_H,
-                    vertical = FILE_DROP_CALLOUT_PADDING_V,
-                ),
-            )
+        if (showCallout) {
+            Panel(
+                color = AppTheme.colors.primaryContainer,
+                contentColor = AppTheme.colors.onPrimaryContainer,
+                shape = CARD_SHAPE,
+                shadowElevation = FILE_DROP_CALLOUT_ELEVATION,
+            ) {
+                Text(
+                    text = stringResource(Res.string.schedule_drop_hint),
+                    style = AppTheme.typography.subtitle,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(
+                        horizontal = FILE_DROP_CALLOUT_PADDING_H,
+                        vertical = FILE_DROP_CALLOUT_PADDING_V,
+                    ),
+                )
+            }
         }
     }
 }
@@ -445,7 +444,7 @@ private fun ScheduleDropMark(lineY: Float) {
             .fillMaxWidth()
             .height(DROP_MARK_HEIGHT)
             .background(AppTheme.colors.primary, AppTheme.shapes.hairline)
-            .testTag(SCHEDULE_DROP_MARK_TAG)
+            .testTag(SCHEDULE_DROP_MARK_TAG),
     )
 }
 
@@ -492,20 +491,20 @@ private fun ScheduleDragGhost(item: ScheduleItem, drag: ScheduleDragState) {
             .background(AppTheme.colors.surfaceContainerHigh, CARD_SHAPE)
             .padding(horizontal = spacing12, vertical = spacing08),
         horizontalArrangement = Arrangement.spacedBy(spacing08),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
             imageVector = scheduleItemIcon(item),
             contentDescription = null,
             tint = AppTheme.colors.primary,
-            modifier = Modifier.size(20.dp)
+            modifier = Modifier.size(20.dp),
         )
         Text(
             text = item.displayText,
             style = AppTheme.typography.body,
             fontWeight = FontWeight.Medium,
             color = AppTheme.colors.onSurfaceVariant,
-            maxLines = 1
+            maxLines = 1,
         )
     }
 }

@@ -4,8 +4,8 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.cio.CIO
-import io.ktor.client.plugins.websocket.WebSockets
 import io.ktor.client.plugins.websocket.DefaultClientWebSocketSession
+import io.ktor.client.plugins.websocket.WebSockets
 import io.ktor.client.plugins.websocket.webSocket
 import io.ktor.websocket.Frame
 import io.ktor.websocket.readText
@@ -15,25 +15,25 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.channels.ClosedReceiveChannelException
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.channels.ClosedReceiveChannelException
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
-import kotlinx.serialization.json.contentOrNull
-import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.int
-import kotlinx.serialization.json.put
+import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.put
 import org.churchpresenter.diagnostics.CrashReporter
+import java.io.IOException
 import java.security.MessageDigest
 import java.util.Base64
 import java.util.UUID
-import java.io.IOException
 
 private const val OP_REQUEST = 6
 private const val OP_EVENT = 5
@@ -153,7 +153,8 @@ class OBSWebSocketManager {
                 activeSession = null
                 withContext(Dispatchers.Main) {
                     if (_status.value == ConnectionStatus.CONNECTED ||
-                        _status.value == ConnectionStatus.CONNECTING) {
+                        _status.value == ConnectionStatus.CONNECTING
+                    ) {
                         _status.value = ConnectionStatus.DISCONNECTED
                     }
                 }
@@ -210,14 +211,19 @@ class OBSWebSocketManager {
         val sess = activeSession ?: return
         scope.launch {
             try {
-                sess.send(buildJsonObject {
-                    put("op", OP_REQUEST)
-                    put("d", buildJsonObject {
-                        put("requestType", type)
-                        put("requestId", UUID.randomUUID().toString())
-                        data?.let { put("requestData", it) }
-                    })
-                }.toString())
+                sess.send(
+                    buildJsonObject {
+                        put("op", OP_REQUEST)
+                        put(
+                            "d",
+                            buildJsonObject {
+                                put("requestType", type)
+                                put("requestId", UUID.randomUUID().toString())
+                                data?.let { put("requestData", it) }
+                            },
+                        )
+                    }.toString(),
+                )
             } catch (_: Exception) { }
         }
     }
@@ -225,28 +231,34 @@ class OBSWebSocketManager {
     private fun buildIdentify(helloData: JsonObject, password: String): String {
         return buildJsonObject {
             put("op", 1)
-            put("d", buildJsonObject {
-                put("rpcVersion", 1)
-                if (helloData["authentication"] != null && password.isNotEmpty()) {
-                    val auth = helloData["authentication"]!!.jsonObject
-                    put("authentication", computeAuth(
-                        password,
-                        auth["salt"]!!.jsonPrimitive.content,
-                        auth["challenge"]!!.jsonPrimitive.content
-                    ))
-                }
-            })
+            put(
+                "d",
+                buildJsonObject {
+                    put("rpcVersion", 1)
+                    if (helloData["authentication"] != null && password.isNotEmpty()) {
+                        val auth = helloData["authentication"]!!.jsonObject
+                        put(
+                            "authentication",
+                            computeAuth(
+                                password,
+                                auth["salt"]!!.jsonPrimitive.content,
+                                auth["challenge"]!!.jsonPrimitive.content,
+                            ),
+                        )
+                    }
+                },
+            )
         }.toString()
     }
 
     private fun computeAuth(password: String, salt: String, challenge: String): String {
         val sha256 = MessageDigest.getInstance("SHA-256")
         val secret = Base64.getEncoder().encodeToString(
-            sha256.digest((password + salt).toByteArray(Charsets.UTF_8))
+            sha256.digest((password + salt).toByteArray(Charsets.UTF_8)),
         )
         sha256.reset()
         return Base64.getEncoder().encodeToString(
-            sha256.digest((secret + challenge).toByteArray(Charsets.UTF_8))
+            sha256.digest((secret + challenge).toByteArray(Charsets.UTF_8)),
         )
     }
 }

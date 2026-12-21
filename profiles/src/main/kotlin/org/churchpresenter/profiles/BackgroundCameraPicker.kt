@@ -7,12 +7,9 @@
  */
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.model.MenuEntry
-import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -21,32 +18,25 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.background_camera_auto
-import org.churchpresenter.strings.generated.resources.background_camera_connection
-import org.churchpresenter.strings.generated.resources.background_camera_device
-import org.churchpresenter.strings.generated.resources.background_camera_format
-import org.churchpresenter.strings.generated.resources.canvas_camera_is_screen_capture
-import org.churchpresenter.strings.generated.resources.canvas_decklink_device
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.withContext
-import org.churchpresenter.canvas.cameraFailureStringRes
-import org.churchpresenter.canvas.cameraHintStringRes
 import org.churchpresenter.canvas.CameraDevice
 import org.churchpresenter.canvas.CameraDeviceCatalog
-import org.churchpresenter.canvas.CameraFailure
-import org.churchpresenter.canvas.CameraFormat
 import org.churchpresenter.canvas.CameraEnumerationFacts
 import org.churchpresenter.canvas.CameraEnumerator
+import org.churchpresenter.canvas.CameraFailure
+import org.churchpresenter.canvas.CameraFormat
 import org.churchpresenter.canvas.CameraHost
 import org.churchpresenter.canvas.CameraPrivacyHint
 import org.churchpresenter.canvas.DeckLinkManager
+import org.churchpresenter.canvas.SharedCameraFrameCache
+import org.churchpresenter.canvas.cameraFailureStringRes
+import org.churchpresenter.canvas.cameraHintStringRes
 import org.churchpresenter.canvas.isFfmpegAvailable
 import org.churchpresenter.canvas.isScreenCaptureDevice
 import org.churchpresenter.canvas.listCameraFormats
-import org.churchpresenter.canvas.SharedCameraFrameCache
 import org.churchpresenter.canvas.selectableCameras
 import org.churchpresenter.canvas.selectedConnectionName
 import org.churchpresenter.canvas.selectedFormatName
@@ -54,10 +44,20 @@ import org.churchpresenter.canvas.selectedModeName
 import org.churchpresenter.core.models.camera.CameraDeviceRef
 import org.churchpresenter.core.models.camera.asCameraSource
 import org.churchpresenter.core.models.scene.SceneSource
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.settings.BackgroundConfig
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.background_camera_auto
+import org.churchpresenter.strings.generated.resources.background_camera_connection
+import org.churchpresenter.strings.generated.resources.background_camera_device
+import org.churchpresenter.strings.generated.resources.background_camera_format
+import org.churchpresenter.strings.generated.resources.canvas_camera_is_screen_capture
+import org.churchpresenter.strings.generated.resources.canvas_decklink_device
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing06
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * The device this background draws, and the format it is asked for.

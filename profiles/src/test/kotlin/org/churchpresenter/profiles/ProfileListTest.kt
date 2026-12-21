@@ -1,7 +1,5 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.settings.OutputLook
-import org.churchpresenter.settings.SlideLook
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -19,11 +17,13 @@ import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.rightClick
 import androidx.compose.ui.test.withKeyDown
 import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.OutputLook
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.ProjectionSettings
 import org.churchpresenter.settings.ScreenAssignment
-import org.churchpresenter.settings.withLinksResolved
+import org.churchpresenter.settings.SlideLook
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.settings.withLinksResolved
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -40,8 +40,13 @@ class ProfileListTest {
         projectionSettings = ProjectionSettings(
             outputProfiles = listOf(
                 OutputProfile(id = "main", name = "Sanctuary"),
-                OutputProfile(id = "youth", name = "Youth night", parentId = "main",
-                        overrides = setOf("look.slide.qa"), look = OutputLook(slide = SlideLook(qa = false))),
+                OutputProfile(
+                    id = "youth",
+                    name = "Youth night",
+                    parentId = "main",
+                    overrides = setOf("look.slide.qa"),
+                    look = OutputLook(slide = SlideLook(qa = false)),
+                ),
                 OutputProfile(id = "stream", name = "Livestream"),
                 OutputProfile(id = "spare", name = "Spare"),
             ),

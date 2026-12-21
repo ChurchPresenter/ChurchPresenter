@@ -1,5 +1,6 @@
 package org.churchpresenter.lottiegen.editor
 
+import org.churchpresenter.lottiegen.spec.ImageElement
 import java.awt.RenderingHints
 import java.awt.image.BufferedImage
 import java.io.ByteArrayOutputStream
@@ -7,7 +8,6 @@ import java.io.File
 import java.io.IOException
 import java.util.Base64
 import javax.imageio.ImageIO
-import org.churchpresenter.lottiegen.spec.ImageElement
 
 /** An image prepared for embedding in a spec (see [ImageElement]). */
 data class ImportedImage(val dataUri: String, val width: Int, val height: Int, val encodedBytes: Int)
@@ -40,7 +40,8 @@ object ImageImport {
             BufferedImage(w, h, targetType).also { scaled ->
                 val g = scaled.createGraphics()
                 g.setRenderingHint(
-                    RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR
+                    RenderingHints.KEY_INTERPOLATION,
+                    RenderingHints.VALUE_INTERPOLATION_BILINEAR,
                 )
                 g.drawImage(source, 0, 0, w, h, null)
                 g.dispose()
@@ -56,7 +57,7 @@ object ImageImport {
             dataUri = "data:$mime;base64,${Base64.getEncoder().encodeToString(bytes)}",
             width = image.width,
             height = image.height,
-            encodedBytes = bytes.size
+            encodedBytes = bytes.size,
         )
     }
 }

@@ -1,23 +1,18 @@
 package org.churchpresenter.statistics
 
-import java.io.File
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.text.Text
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.Stable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -26,54 +21,59 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.sharedui.filechooser.FileChooser
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.ccli_from
+import org.churchpresenter.strings.generated.resources.ccli_month_apr
+import org.churchpresenter.strings.generated.resources.ccli_month_april
+import org.churchpresenter.strings.generated.resources.ccli_month_aug
+import org.churchpresenter.strings.generated.resources.ccli_month_august
+import org.churchpresenter.strings.generated.resources.ccli_month_dec
+import org.churchpresenter.strings.generated.resources.ccli_month_december
+import org.churchpresenter.strings.generated.resources.ccli_month_feb
+import org.churchpresenter.strings.generated.resources.ccli_month_february
+import org.churchpresenter.strings.generated.resources.ccli_month_jan
+import org.churchpresenter.strings.generated.resources.ccli_month_january
+import org.churchpresenter.strings.generated.resources.ccli_month_jul
+import org.churchpresenter.strings.generated.resources.ccli_month_july
+import org.churchpresenter.strings.generated.resources.ccli_month_jun
+import org.churchpresenter.strings.generated.resources.ccli_month_june
+import org.churchpresenter.strings.generated.resources.ccli_month_mar
+import org.churchpresenter.strings.generated.resources.ccli_month_march
+import org.churchpresenter.strings.generated.resources.ccli_month_may
+import org.churchpresenter.strings.generated.resources.ccli_month_may_short
+import org.churchpresenter.strings.generated.resources.ccli_month_nov
+import org.churchpresenter.strings.generated.resources.ccli_month_november
+import org.churchpresenter.strings.generated.resources.ccli_month_oct
+import org.churchpresenter.strings.generated.resources.ccli_month_october
+import org.churchpresenter.strings.generated.resources.ccli_month_sep
+import org.churchpresenter.strings.generated.resources.ccli_month_september
+import org.churchpresenter.strings.generated.resources.ccli_to
 import org.churchpresenter.strings.generated.resources.em_dash
 import org.churchpresenter.strings.generated.resources.stats_filter_all_bibles
 import org.churchpresenter.strings.generated.resources.stats_filter_all_songbooks
 import org.churchpresenter.strings.generated.resources.stats_period_all_time
 import org.churchpresenter.strings.generated.resources.stats_period_year
-import org.churchpresenter.strings.generated.resources.ccli_to
-import org.churchpresenter.strings.generated.resources.ccli_month_january
-import org.churchpresenter.strings.generated.resources.ccli_month_february
-import org.churchpresenter.strings.generated.resources.ccli_month_march
-import org.churchpresenter.strings.generated.resources.ccli_month_april
-import org.churchpresenter.strings.generated.resources.ccli_month_may
-import org.churchpresenter.strings.generated.resources.ccli_month_june
-import org.churchpresenter.strings.generated.resources.ccli_month_july
-import org.churchpresenter.strings.generated.resources.ccli_month_august
-import org.churchpresenter.strings.generated.resources.ccli_month_september
-import org.churchpresenter.strings.generated.resources.ccli_month_october
-import org.churchpresenter.strings.generated.resources.ccli_month_november
-import org.churchpresenter.strings.generated.resources.ccli_month_december
-import org.churchpresenter.strings.generated.resources.ccli_month_jan
-import org.churchpresenter.strings.generated.resources.ccli_month_feb
-import org.churchpresenter.strings.generated.resources.ccli_month_mar
-import org.churchpresenter.strings.generated.resources.ccli_month_apr
-import org.churchpresenter.strings.generated.resources.ccli_month_may_short
-import org.churchpresenter.strings.generated.resources.ccli_month_jun
-import org.churchpresenter.strings.generated.resources.ccli_month_jul
-import org.churchpresenter.strings.generated.resources.ccli_month_aug
-import org.churchpresenter.strings.generated.resources.ccli_month_sep
-import org.churchpresenter.strings.generated.resources.ccli_month_oct
-import org.churchpresenter.strings.generated.resources.ccli_month_nov
-import org.churchpresenter.strings.generated.resources.ccli_month_dec
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import org.jetbrains.compose.resources.stringResource
-import java.time.LocalDate
-import java.time.ZoneId
-import javax.swing.filechooser.FileNameExtensionFilter
-import org.churchpresenter.sharedui.filechooser.FileChooser
-import org.churchpresenter.hosanna.composables.field.Dropdown
-import org.churchpresenter.hosanna.composables.model.MenuEntry
-import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing16
+import org.jetbrains.compose.resources.stringResource
+import java.io.File
+import java.time.LocalDate
+import java.time.ZoneId
+import javax.swing.filechooser.FileNameExtensionFilter
 
 /** The report's date range as the From and To pickers show it, and the quick period that set it. */
 @Stable
@@ -100,16 +100,26 @@ internal class ReportRange(today: LocalDate, private val zone: ZoneId) {
     fun apply(period: StatisticsPeriod, today: LocalDate, earliestEvent: Long?) {
         val (from, to) = period.resolveDates(today, earliestEvent)
         activePeriod = period
-        fromYear = from.year; fromMonth = from.monthValue; fromDay = from.dayOfMonth
-        toYear = to.year; toMonth = to.monthValue; toDay = to.dayOfMonth
+        fromYear = from.year
+        fromMonth = from.monthValue
+        fromDay = from.dayOfMonth
+        toYear = to.year
+        toMonth = to.monthValue
+        toDay = to.dayOfMonth
     }
 
     fun setFrom(year: Int, month: Int, day: Int) {
-        activePeriod = null; fromYear = year; fromMonth = month; fromDay = day
+        activePeriod = null
+        fromYear = year
+        fromMonth = month
+        fromDay = day
     }
 
     fun setTo(year: Int, month: Int, day: Int) {
-        activePeriod = null; toYear = year; toMonth = month; toDay = day
+        activePeriod = null
+        toYear = year
+        toMonth = month
+        toDay = day
     }
 }
 
@@ -140,11 +150,11 @@ internal fun ExportButton(
                     location = null,
                     suggestedName = file.suggestedName,
                     filters = listOf(FileNameExtensionFilter(file.filterDesc, file.extension)),
-                    title = file.title
+                    title = file.title,
                 )
                 if (path != null) onExported(withContext(Dispatchers.IO) { export(path.toFile()) })
             }
-        }
+        },
     )
 }
 
@@ -164,12 +174,12 @@ internal fun ReportRangeHeader(
             .fillMaxWidth()
             .background(AppTheme.colors.surfaceVariant.copy(alpha = 0.5f))
             .padding(horizontal = spacing16, vertical = spacing10),
-        verticalArrangement = Arrangement.spacedBy(spacing08)
+        verticalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         // Preset buttons
         Row(
             horizontalArrangement = Arrangement.spacedBy(spacing06),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             ROLLING_MONTHS.forEachIndexed { index, months ->
                 val period = StatisticsPeriod.LastMonths(months)
@@ -186,34 +196,38 @@ internal fun ReportRangeHeader(
                 selected = selectedYear?.toString().orEmpty(),
                 options = years.map { it.toString() },
                 modifier = Modifier.width(YEAR_PICKER_WIDTH).testTag(REPORT_YEAR_TAG),
-                onSelected = { idx -> onPeriod(StatisticsPeriod.Year(years[idx])) }
+                onSelected = { idx -> onPeriod(StatisticsPeriod.Year(years[idx])) },
             )
         }
         // Date pickers
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(spacing08)
+            horizontalArrangement = Arrangement.spacedBy(spacing08),
         ) {
             Text(
                 stringResource(Res.string.ccli_from),
-                style = AppTheme.typography.captionStrong,
-                color = AppTheme.colors.onSurfaceVariant
+                style = AppTheme.typography.captionSemiBold,
+                color = AppTheme.colors.onSurfaceVariant,
             )
             DatePicker(
-                year = range.fromYear, month = range.fromMonth, day = range.fromDay,
+                year = range.fromYear,
+                month = range.fromMonth,
+                day = range.fromDay,
                 yearRange = yearRange,
-                onChanged = range::setFrom
+                onChanged = range::setFrom,
             )
             Spacer(Modifier.width(16.dp))
             Text(
                 stringResource(Res.string.ccli_to),
-                style = AppTheme.typography.captionStrong,
-                color = AppTheme.colors.onSurfaceVariant
+                style = AppTheme.typography.captionSemiBold,
+                color = AppTheme.colors.onSurfaceVariant,
             )
             DatePicker(
-                year = range.toYear, month = range.toMonth, day = range.toDay,
+                year = range.toYear,
+                month = range.toMonth,
+                day = range.toDay,
                 yearRange = yearRange,
-                onChanged = range::setTo
+                onChanged = range::setTo,
             )
             filter()
         }
@@ -235,8 +249,11 @@ internal fun RowScope.ReportLibraryFilter(
         stringResource(Res.string.stats_filter_all_bibles)
     }
     val groups = remember(data.songs, data.verses, songbooks) {
-        if (songbooks) data.songs.map { it.songbook }.distinct().sorted()
-        else data.verses.map { it.bibleName }.distinct().sorted()
+        if (songbooks) {
+            data.songs.map { it.songbook }.distinct().sorted()
+        } else {
+            data.verses.map { it.bibleName }.distinct().sorted()
+        }
     }
     val dash = stringResource(Res.string.em_dash)
     LibraryPicker(
@@ -269,7 +286,7 @@ private fun LibraryPicker(
         selected = label,
         options = listOf(allLabel) + groups.map { it.ifBlank { blankLabel } },
         modifier = Modifier.width(LIBRARY_PICKER_WIDTH).testTag(testTag),
-        onSelected = { index -> onSelected(if (index == 0) null else groups[index - 1]) }
+        onSelected = { index -> onSelected(if (index == 0) null else groups[index - 1]) },
     )
 }
 
@@ -279,7 +296,7 @@ private fun DatePicker(
     month: Int,
     day: Int,
     yearRange: IntRange,
-    onChanged: (Int, Int, Int) -> Unit
+    onChanged: (Int, Int, Int) -> Unit,
 ) {
     val daysInMonth = remember(year, month) { LocalDate.of(year, month, 1).lengthOfMonth() }
     val safeDay = day.coerceAtMost(daysInMonth)
@@ -297,7 +314,7 @@ private fun DatePicker(
         stringResource(Res.string.ccli_month_september),
         stringResource(Res.string.ccli_month_october),
         stringResource(Res.string.ccli_month_november),
-        stringResource(Res.string.ccli_month_december)
+        stringResource(Res.string.ccli_month_december),
     )
     val monthsShort = listOf(
         stringResource(Res.string.ccli_month_jan),
@@ -311,7 +328,7 @@ private fun DatePicker(
         stringResource(Res.string.ccli_month_sep),
         stringResource(Res.string.ccli_month_oct),
         stringResource(Res.string.ccli_month_nov),
-        stringResource(Res.string.ccli_month_dec)
+        stringResource(Res.string.ccli_month_dec),
     )
 
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing06)) {
@@ -320,21 +337,21 @@ private fun DatePicker(
             selected = year.toString(),
             options = years,
             modifier = Modifier.width(YEAR_PICKER_WIDTH),
-            onSelected = { idx -> onChanged(yearRange.first + idx, month, safeDay) }
+            onSelected = { idx -> onChanged(yearRange.first + idx, month, safeDay) },
         )
         DropdownPicker(
             buttonLabel = monthsShort[month - 1],
             options = months,
             modifier = Modifier.width(MONTH_PICKER_WIDTH),
             selected = months[month - 1],
-            onSelected = { idx -> onChanged(year, idx + 1, safeDay) }
+            onSelected = { idx -> onChanged(year, idx + 1, safeDay) },
         )
         DropdownPicker(
             buttonLabel = safeDay.toString(),
             selected = safeDay.toString(),
             options = days,
             modifier = Modifier.width(DAY_PICKER_WIDTH),
-            onSelected = { idx -> onChanged(year, month, idx + 1) }
+            onSelected = { idx -> onChanged(year, month, idx + 1) },
         )
     }
 }
@@ -346,7 +363,7 @@ private fun DropdownPicker(
     modifier: Modifier,
     // Keyed by the option itself: a label that is none of them (the "Year" prompt) shows as the placeholder.
     selected: String,
-    onSelected: (Int) -> Unit
+    onSelected: (Int) -> Unit,
 ) {
     Dropdown(
         entries = options.map { MenuEntry.Item(it, it) },

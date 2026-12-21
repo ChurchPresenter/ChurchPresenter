@@ -8,9 +8,9 @@ plugins {
 }
 
 dependencies {
-    implementation(projects.sharedUi)
-    implementation(projects.settings)
-    implementation(projects.diagnostics)
+    implementation(project(":shared-ui"))
+    implementation(project(":settings"))
+    implementation(project(":diagnostics"))
 
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.coroutines.swing)
@@ -30,7 +30,7 @@ dependencies {
     testFixturesImplementation(libs.mockk)
     testFixturesImplementation(libs.compose.runtime)
     testImplementation(kotlin("test"))
-    testImplementation(testFixtures(projects.sharedUi))
+    testImplementation(testFixtures(project(":shared-ui")))
     testImplementation(libs.compose.uiTestJunit4)
     testImplementation(libs.compose.uiTest)
     testImplementation(libs.kotlinx.coroutines.test)

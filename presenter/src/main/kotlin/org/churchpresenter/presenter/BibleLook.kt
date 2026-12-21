@@ -1,6 +1,5 @@
 package org.churchpresenter.presenter
 
-import org.churchpresenter.core.models.bible.TextSpan
 import androidx.compose.foundation.layout.offset
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -12,22 +11,23 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import org.churchpresenter.sharedui.utils.spacingEm
-import org.churchpresenter.sharedui.utils.combinedTextDecoration
-import org.churchpresenter.sharedui.utils.styledDisplayText
 import androidx.compose.ui.unit.em
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.sharedui.composables.rememberTextBackdropPainter
-import org.churchpresenter.settings.BibleTranslationSettings
 import org.churchpresenter.core.models.bible.SelectedVerse
+import org.churchpresenter.core.models.bible.TextSpan
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.BibleTranslationSettings
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.TextBackdropPainter
+import org.churchpresenter.sharedui.composables.rememberTextBackdropPainter
 import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
-import androidx.compose.ui.text.font.FontFamily
-import org.churchpresenter.sharedui.composables.TextBackdropPainter
+import org.churchpresenter.sharedui.utils.combinedTextDecoration
+import org.churchpresenter.sharedui.utils.spacingEm
+import org.churchpresenter.sharedui.utils.styledDisplayText
 
 /**
  * Which verses one output draws and the translation styles it draws them in, resolved before
@@ -111,8 +111,11 @@ internal class BibleLook(
     val t1 = slotStyle(1)
     val t2 = slotStyle(2)
     val t3 = slotStyle(3)
-    val bgConfig = if (isLowerThird) appSettings.backgroundSettings.bibleLowerThirdBackground
-    else appSettings.backgroundSettings.bibleBackground
+    val bgConfig = if (isLowerThird) {
+        appSettings.backgroundSettings.bibleLowerThirdBackground
+    } else {
+        appSettings.backgroundSettings.bibleBackground
+    }
 }
 
 /**
@@ -236,29 +239,29 @@ internal class BibleStyle(
         return Shadow(
             color = base.copy(alpha = alpha * alphaScale),
             offset = Offset(2f * mul, 2f * mul),
-            blurRadius = 4f * mul
+            blurRadius = 4f * mul,
         )
     }
 
     val pBibleShadowVal = makeShadow(
         if (isLowerThird) t0.lowerThirdTextShadowColor else t0.textShadowColor,
         if (isLowerThird) t0.lowerThirdTextShadowSize else t0.textShadowSize,
-        if (isLowerThird) t0.lowerThirdTextShadowOpacity else t0.textShadowOpacity
+        if (isLowerThird) t0.lowerThirdTextShadowOpacity else t0.textShadowOpacity,
     )
     val pRefShadowVal = makeShadow(
         if (isLowerThird) t0.lowerThirdReferenceShadowColor else t0.referenceShadowColor,
         if (isLowerThird) t0.lowerThirdReferenceShadowSize else t0.referenceShadowSize,
-        if (isLowerThird) t0.lowerThirdReferenceShadowOpacity else t0.referenceShadowOpacity
+        if (isLowerThird) t0.lowerThirdReferenceShadowOpacity else t0.referenceShadowOpacity,
     )
     val sBibleShadowVal = makeShadow(
         if (isLowerThird) t1.lowerThirdTextShadowColor else t1.textShadowColor,
         if (isLowerThird) t1.lowerThirdTextShadowSize else t1.textShadowSize,
-        if (isLowerThird) t1.lowerThirdTextShadowOpacity else t1.textShadowOpacity
+        if (isLowerThird) t1.lowerThirdTextShadowOpacity else t1.textShadowOpacity,
     )
     val sRefShadowVal = makeShadow(
         if (isLowerThird) t1.lowerThirdReferenceShadowColor else t1.referenceShadowColor,
         if (isLowerThird) t1.lowerThirdReferenceShadowSize else t1.referenceShadowSize,
-        if (isLowerThird) t1.lowerThirdReferenceShadowOpacity else t1.referenceShadowOpacity
+        if (isLowerThird) t1.lowerThirdReferenceShadowOpacity else t1.referenceShadowOpacity,
     )
 
     // One painter per profile: each holds the last layout its Text reported, which is what lets the
@@ -270,33 +273,36 @@ internal class BibleStyle(
         fontStyle = if (pItalic) FontStyle.Italic else FontStyle.Normal,
         textDecoration = combinedTextDecoration(pUnderline, pStrike),
         letterSpacing = pLsEm.em,
-        shadow = if (pShadow) pBibleShadowVal else null
+        shadow = if (pShadow) pBibleShadowVal else null,
     )
     val primaryReferenceTextStyle = TextStyle(
         fontWeight = if (prBold) FontWeight.Bold else FontWeight.Normal,
         fontStyle = if (prItalic) FontStyle.Italic else FontStyle.Normal,
         textDecoration = combinedTextDecoration(prUnderline, prStrike),
         letterSpacing = prLsEm.em,
-        shadow = if (prShadow) pRefShadowVal else null
+        shadow = if (prShadow) pRefShadowVal else null,
     )
     val secondaryBibleTextStyle = TextStyle(
         fontWeight = if (sBold) FontWeight.Bold else FontWeight.Normal,
         fontStyle = if (sItalic) FontStyle.Italic else FontStyle.Normal,
         textDecoration = combinedTextDecoration(sUnderline, sStrike),
         letterSpacing = sLsEm.em,
-        shadow = if (sShadow) sBibleShadowVal else null
+        shadow = if (sShadow) sBibleShadowVal else null,
     )
     val secondaryReferenceTextStyle = TextStyle(
         fontWeight = if (srBold) FontWeight.Bold else FontWeight.Normal,
         fontStyle = if (srItalic) FontStyle.Italic else FontStyle.Normal,
         textDecoration = combinedTextDecoration(srUnderline, srStrike),
         letterSpacing = srLsEm.em,
-        shadow = if (srShadow) sRefShadowVal else null
+        shadow = if (srShadow) sRefShadowVal else null,
     )
 
     val primaryBibleHorizontalAlignment = when (
-        if (isLowerThird) t0.lowerThirdTextHorizontalAlignment
-        else t0.textHorizontalAlignment
+        if (isLowerThird) {
+            t0.lowerThirdTextHorizontalAlignment
+        } else {
+            t0.textHorizontalAlignment
+        }
     ) {
         Constants.LEFT -> TextAlign.Start
         Constants.RIGHT -> TextAlign.End
@@ -304,8 +310,11 @@ internal class BibleStyle(
     }
 
     val primaryBibleReferenceHorizontalAlignment = when (
-        if (isLowerThird) t0.lowerThirdReferenceHorizontalAlignment
-        else t0.referenceHorizontalAlignment
+        if (isLowerThird) {
+            t0.lowerThirdReferenceHorizontalAlignment
+        } else {
+            t0.referenceHorizontalAlignment
+        }
     ) {
         Constants.LEFT -> TextAlign.Start
         Constants.RIGHT -> TextAlign.End
@@ -313,8 +322,11 @@ internal class BibleStyle(
     }
 
     val secondaryBibleHorizontalAlignment = when (
-        if (isLowerThird) t1.lowerThirdTextHorizontalAlignment
-        else t1.textHorizontalAlignment
+        if (isLowerThird) {
+            t1.lowerThirdTextHorizontalAlignment
+        } else {
+            t1.textHorizontalAlignment
+        }
     ) {
         Constants.LEFT -> TextAlign.Start
         Constants.RIGHT -> TextAlign.End
@@ -322,8 +334,11 @@ internal class BibleStyle(
     }
 
     val secondaryBibleReferenceHorizontalAlignment = when (
-        if (isLowerThird) t1.lowerThirdReferenceHorizontalAlignment
-        else t1.referenceHorizontalAlignment
+        if (isLowerThird) {
+            t1.lowerThirdReferenceHorizontalAlignment
+        } else {
+            t1.referenceHorizontalAlignment
+        }
     ) {
         Constants.LEFT -> TextAlign.Start
         Constants.RIGHT -> TextAlign.End
@@ -337,7 +352,7 @@ internal class BibleStyle(
     val contentAlignment = when (appSettings.bibleSettings.verticalAlignment) {
         Constants.TOP -> Alignment.TopCenter
         Constants.BOTTOM -> Alignment.BottomCenter
-        else -> Alignment.Center  // MIDDLE or default
+        else -> Alignment.Center // MIDDLE or default
     }
 }
 
@@ -368,22 +383,22 @@ internal class BiblePainters(
 @Composable
 internal fun BibleLook.rememberBibleFonts(): BibleFonts {
     val primaryBibleFontStyle = remember(
-        if (isLowerThird) t0.lowerThirdTextFontType else t0.textFontType
+        if (isLowerThird) t0.lowerThirdTextFontType else t0.textFontType,
     ) {
         systemFontFamilyOrDefault(if (isLowerThird) t0.lowerThirdTextFontType else t0.textFontType)
     }
     val primaryBibleReferenceFontStyle = remember(
-        if (isLowerThird) t0.lowerThirdReferenceFontType else t0.referenceFontType
+        if (isLowerThird) t0.lowerThirdReferenceFontType else t0.referenceFontType,
     ) {
         systemFontFamilyOrDefault(if (isLowerThird) t0.lowerThirdReferenceFontType else t0.referenceFontType)
     }
     val secondaryBibleFontStyle = remember(
-        if (isLowerThird) t1.lowerThirdTextFontType else t1.textFontType
+        if (isLowerThird) t1.lowerThirdTextFontType else t1.textFontType,
     ) {
         systemFontFamilyOrDefault(if (isLowerThird) t1.lowerThirdTextFontType else t1.textFontType)
     }
     val secondaryBibleReferenceFontStyle = remember(
-        if (isLowerThird) t1.lowerThirdReferenceFontType else t1.referenceFontType
+        if (isLowerThird) t1.lowerThirdReferenceFontType else t1.referenceFontType,
     ) {
         systemFontFamilyOrDefault(if (isLowerThird) t1.lowerThirdReferenceFontType else t1.referenceFontType)
     }
@@ -399,28 +414,44 @@ internal fun BibleLook.rememberBibleFonts(): BibleFonts {
 internal fun BibleLook.rememberBibleColors(isKey: Boolean): BibleColors {
     // Resolve colors — key mode forces white for a proper key signal
     val primaryBibleTextColor = remember(
-        if (isLowerThird) t0.lowerThirdTextColor else t0.textColor, isKey
+        if (isLowerThird) t0.lowerThirdTextColor else t0.textColor,
+        isKey,
     ) {
-        if (isKey) Color.White
-        else parseHexColor(if (isLowerThird) t0.lowerThirdTextColor else t0.textColor)
+        if (isKey) {
+            Color.White
+        } else {
+            parseHexColor(if (isLowerThird) t0.lowerThirdTextColor else t0.textColor)
+        }
     }
     val primaryBibleReferenceTextColor = remember(
-        if (isLowerThird) t0.lowerThirdReferenceColor else t0.referenceColor, isKey
+        if (isLowerThird) t0.lowerThirdReferenceColor else t0.referenceColor,
+        isKey,
     ) {
-        if (isKey) Color.White
-        else parseHexColor(if (isLowerThird) t0.lowerThirdReferenceColor else t0.referenceColor)
+        if (isKey) {
+            Color.White
+        } else {
+            parseHexColor(if (isLowerThird) t0.lowerThirdReferenceColor else t0.referenceColor)
+        }
     }
     val secondaryBibleTextColor = remember(
-        if (isLowerThird) t1.lowerThirdTextColor else t1.textColor, isKey
+        if (isLowerThird) t1.lowerThirdTextColor else t1.textColor,
+        isKey,
     ) {
-        if (isKey) Color.White
-        else parseHexColor(if (isLowerThird) t1.lowerThirdTextColor else t1.textColor)
+        if (isKey) {
+            Color.White
+        } else {
+            parseHexColor(if (isLowerThird) t1.lowerThirdTextColor else t1.textColor)
+        }
     }
     val secondaryBibleReferenceTextColor = remember(
-        if (isLowerThird) t1.lowerThirdReferenceColor else t1.referenceColor, isKey
+        if (isLowerThird) t1.lowerThirdReferenceColor else t1.referenceColor,
+        isKey,
     ) {
-        if (isKey) Color.White
-        else parseHexColor(if (isLowerThird) t1.lowerThirdReferenceColor else t1.referenceColor)
+        if (isKey) {
+            Color.White
+        } else {
+            parseHexColor(if (isLowerThird) t1.lowerThirdReferenceColor else t1.referenceColor)
+        }
     }
     return BibleColors(
         primaryBibleTextColor,

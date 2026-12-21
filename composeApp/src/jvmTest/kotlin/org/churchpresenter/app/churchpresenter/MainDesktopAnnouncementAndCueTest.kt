@@ -6,17 +6,17 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import org.churchpresenter.announcements.annButton
-import org.churchpresenter.schedule.SCHEDULE_ROW_CARD_TAG
 import org.churchpresenter.companionsurface.CompanionSatelliteViewModel
-import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.liveoutput.PresenterManager
+import org.churchpresenter.schedule.SCHEDULE_ROW_CARD_TAG
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.settings.utils.Constants
@@ -48,8 +48,11 @@ class MainDesktopAnnouncementAndCueTest {
     private fun settings(only: Tabs? = null): AppSettings {
         val base = AppSettings(songSettings = SongSettings(storageDirectory = dir.absolutePath))
         val withText = base.copy(announcementsSettings = base.announcementsSettings.copy(text = "Welcome"))
-        return if (only == null) withText
-        else withText.copy(hiddenTabs = Tabs.entries.filter { it != only }.map { it.name }.toSet())
+        return if (only == null) {
+            withText
+        } else {
+            withText.copy(hiddenTabs = Tabs.entries.filter { it != only }.map { it.name }.toSet())
+        }
     }
 
     private class Seen {
@@ -151,28 +154,39 @@ class MainDesktopAnnouncementAndCueTest {
     fun `a slideshow cue starts each kind of player and ignores the rest`() {
         val presenter = PresenterManager()
         root(settings(), presenter) { seen ->
-        val folder = File(dir, "Pictures").apply { mkdirs() }
-        seen.actions.playSlideshow(
-            ScheduleItem.MediaItem(id = "m", mediaUrl = "file:///nowhere.mp4", mediaTitle = "t", mediaType = "local"),
-            1,
-        )
-        seen.actions.playSlideshow(
-            ScheduleItem.PictureItem(
-                id = "p", folderPath = folder.absolutePath, folderName = "Pictures", imageCount = 0,
-            ),
-            0,
-        )
-        seen.actions.playSlideshow(
-            ScheduleItem.PresentationItem(
-                id = "d", filePath = File(dir, "deck.pdf").absolutePath, fileName = "deck.pdf",
-                slideCount = 0, fileType = "pdf",
-            ),
-            2,
-        )
-        seen.actions.playSlideshow(ScheduleItem.SongItem(id = "s", songNumber = 1, title = "A", songbook = "B"), 1)
-        waitForIdle()
+            val folder = File(dir, "Pictures").apply { mkdirs() }
+            seen.actions.playSlideshow(
+                ScheduleItem.MediaItem(
+                    id = "m",
+                    mediaUrl = "file:///nowhere.mp4",
+                    mediaTitle = "t",
+                    mediaType = "local",
+                ),
+                1,
+            )
+            seen.actions.playSlideshow(
+                ScheduleItem.PictureItem(
+                    id = "p",
+                    folderPath = folder.absolutePath,
+                    folderName = "Pictures",
+                    imageCount = 0,
+                ),
+                0,
+            )
+            seen.actions.playSlideshow(
+                ScheduleItem.PresentationItem(
+                    id = "d",
+                    filePath = File(dir, "deck.pdf").absolutePath,
+                    fileName = "deck.pdf",
+                    slideCount = 0,
+                    fileType = "pdf",
+                ),
+                2,
+            )
+            seen.actions.playSlideshow(ScheduleItem.SongItem(id = "s", songNumber = 1, title = "A", songbook = "B"), 1)
+            waitForIdle()
 
-        assertEquals(Presenting.NONE, presenter.slideContent.value, "a cue starts a player; it does not go live")
+            assertEquals(Presenting.NONE, presenter.slideContent.value, "a cue starts a player; it does not go live")
         }
     }
 

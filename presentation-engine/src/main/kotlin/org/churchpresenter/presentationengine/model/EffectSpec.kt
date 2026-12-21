@@ -19,36 +19,36 @@ sealed interface EffectSpec {
     /** Flies from/to outside the slide bounds in [direction]. */
     data class Fly(
         override val role: Role,
-        val direction: Direction
+        val direction: Direction,
     ) : EffectSpec
 
     /** Reveal wipe toward [direction]. */
     data class Wipe(
         override val role: Role,
-        val direction: Direction
+        val direction: Direction,
     ) : EffectSpec
 
     /** Reveal from/to the middle, vertically or horizontally. */
     data class Split(
         override val role: Role,
         val horizontal: Boolean,
-        val outward: Boolean
+        val outward: Boolean,
     ) : EffectSpec
 
     data class Zoom(
         override val role: Role,
-        val fromScale: Double
+        val fromScale: Double,
     ) : EffectSpec
 
     data class Spin(
         override val role: Role = Role.EMPHASIS,
-        val degrees: Double = 360.0
+        val degrees: Double = 360.0,
     ) : EffectSpec
 
     data class GrowShrink(
         override val role: Role = Role.EMPHASIS,
         val toScaleX: Double,
-        val toScaleY: Double
+        val toScaleY: Double,
     ) : EffectSpec
 
     data class Pulse(override val role: Role = Role.EMPHASIS) : EffectSpec
@@ -56,7 +56,7 @@ sealed interface EffectSpec {
     /** Instant visibility flip (PowerPoint `<p:set>` on style.visibility). */
     data class SetVisibility(
         override val role: Role,
-        val visible: Boolean
+        val visible: Boolean,
     ) : EffectSpec
 
     /** Motion along a path in normalized slide coordinates (PowerPoint `animMotion`). */
@@ -64,7 +64,7 @@ sealed interface EffectSpec {
         override val role: Role,
         /** SVG-like path string in PowerPoint's normalized 0..1 slide space. */
         val path: String,
-        val relative: Boolean
+        val relative: Boolean,
     ) : EffectSpec
 
     /**
@@ -73,7 +73,7 @@ sealed interface EffectSpec {
      */
     data class Custom(
         override val role: Role,
-        val curves: List<PropertyCurve>
+        val curves: List<PropertyCurve>,
     ) : EffectSpec
 }
 
@@ -81,7 +81,7 @@ sealed interface EffectSpec {
 data class PropertyCurve(
     val property: LayerProperty,
     /** (normalizedTime 0..1, value) keyframes, sorted by time. */
-    val keyframes: List<Pair<Double, Double>>
+    val keyframes: List<Pair<Double, Double>>,
 )
 
 enum class LayerProperty { ALPHA, TRANSLATE_X, TRANSLATE_Y, SCALE_X, SCALE_Y, ROTATION }
@@ -99,7 +99,7 @@ data class LayerState(
     val scaleX: Double = 1.0,
     val scaleY: Double = 1.0,
     val rotationDeg: Double = 0.0,
-    val clip: RevealClip? = null
+    val clip: RevealClip? = null,
 ) {
     companion object {
         val VISIBLE = LayerState()
@@ -115,5 +115,5 @@ data class RevealClip(
     val left: Double,
     val top: Double,
     val right: Double,
-    val bottom: Double
+    val bottom: Double,
 )

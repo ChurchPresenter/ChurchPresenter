@@ -1,21 +1,21 @@
 package org.churchpresenter.lottiegen.band.ui
 
-import org.churchpresenter.hosanna.composables.model.ChipSize
-import org.churchpresenter.theme.spacing08
-import org.churchpresenter.hosanna.composables.chip.FilterChip
-import org.churchpresenter.hosanna.composables.model.MenuEntry
-import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.model.ChipSize
+import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.lottiegen.band.BandTextAlign
 import org.churchpresenter.lottiegen.band.BibleLottieGenViewModel
 import org.churchpresenter.lottiegen.band.ReferencePlacement
 import org.churchpresenter.lottiegen.band.SlotLayout
 import org.churchpresenter.lottiegen.ui.Strings
+import org.churchpresenter.theme.spacing08
 
 private const val PERCENT = 100
 private const val MIN_REFERENCE_FRACTION = 0.1f
@@ -27,28 +27,42 @@ internal fun LayoutSection(viewModel: BibleLottieGenViewModel) {
     val cfg = viewModel.config
     val kind = cfg.kind.name.lowercase()
     val alignLabel: (BandTextAlign) -> String = {
-        if (it == BandTextAlign.FOLLOW_SETTINGS) Strings.bandLabel("align_follow_settings", kind)
-        else Strings.bandEnumLabel("align", it.name)
+        if (it == BandTextAlign.FOLLOW_SETTINGS) {
+            Strings.bandLabel("align_follow_settings", kind)
+        } else {
+            Strings.bandEnumLabel("align", it.name)
+        }
     }
     Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
         Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             EnumDropdown(
-                Strings.bandLayout, cfg.layout, SlotLayout.entries, { Strings.bandEnumLabel("layout", it.name) },
+                Strings.bandLayout,
+                cfg.layout,
+                SlotLayout.entries,
+                { Strings.bandEnumLabel("layout", it.name) },
                 modifier = Modifier.weight(1f),
             ) { v -> viewModel.updateConfig { it.copy(layout = v) } }
             EnumDropdown(
-                Strings.bandLabel("reference", kind), cfg.referencePlacement, ReferencePlacement.entries,
+                Strings.bandLabel("reference", kind),
+                cfg.referencePlacement,
+                ReferencePlacement.entries,
                 { Strings.bandLabel("reference_${it.name.lowercase()}", kind) },
                 modifier = Modifier.weight(1f),
             ) { v -> viewModel.updateConfig { it.copy(referencePlacement = v) } }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             EnumDropdown(
-                Strings.bandLabel("text_align", kind), cfg.textAlign, BandTextAlign.entries, alignLabel,
+                Strings.bandLabel("text_align", kind),
+                cfg.textAlign,
+                BandTextAlign.entries,
+                alignLabel,
                 modifier = Modifier.weight(1f),
             ) { v -> viewModel.updateConfig { it.copy(textAlign = v) } }
             EnumDropdown(
-                Strings.bandLabel("reference_align", kind), cfg.referenceAlign, BandTextAlign.entries, alignLabel,
+                Strings.bandLabel("reference_align", kind),
+                cfg.referenceAlign,
+                BandTextAlign.entries,
+                alignLabel,
                 modifier = Modifier.weight(1f),
             ) { v -> viewModel.updateConfig { it.copy(referenceAlign = v) } }
         }

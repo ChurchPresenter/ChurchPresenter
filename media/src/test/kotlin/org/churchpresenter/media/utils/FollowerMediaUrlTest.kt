@@ -29,8 +29,8 @@ class FollowerMediaUrlTest {
             followerMediaUrl(
                 mediaType = Constants.MEDIA_TYPE_LOCAL,
                 localUrl = local.absolutePath,
-                remoteStreamUrl = "http://primary:8080/media/abc"
-            )
+                remoteStreamUrl = "http://primary:8080/media/abc",
+            ),
         )
     }
 
@@ -43,8 +43,8 @@ class FollowerMediaUrlTest {
             followerMediaUrl(
                 mediaType = Constants.MEDIA_TYPE_LOCAL,
                 localUrl = missing.absolutePath,
-                remoteStreamUrl = "http://primary:8080/media/abc"
-            )
+                remoteStreamUrl = "http://primary:8080/media/abc",
+            ),
         )
     }
 
@@ -58,8 +58,8 @@ class FollowerMediaUrlTest {
             followerMediaUrl(
                 mediaType = Constants.MEDIA_TYPE_LOCAL,
                 localUrl = missing.absolutePath,
-                remoteStreamUrl = null
-            )
+                remoteStreamUrl = null,
+            ),
         )
     }
 
@@ -73,8 +73,8 @@ class FollowerMediaUrlTest {
             followerMediaUrl(
                 mediaType = Constants.MEDIA_TYPE_URL,
                 localUrl = url,
-                remoteStreamUrl = "http://primary:8080/media/abc"
-            )
+                remoteStreamUrl = "http://primary:8080/media/abc",
+            ),
         )
     }
 }

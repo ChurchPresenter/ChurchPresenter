@@ -17,19 +17,28 @@ class UnusedScreensTest {
 
     private fun onFoyer(profile: String = "main") = ScreenAssignment(
         targetDisplay = 1,
-        targetBoundsX = 1920, targetBoundsY = 0, targetBoundsW = 1280, targetBoundsH = 720,
+        targetBoundsX = 1920,
+        targetBoundsY = 0,
+        targetBoundsW = 1280,
+        targetBoundsH = 720,
         activeProfileId = profile,
     )
 
     private fun onBalcony(profile: String = "main") = ScreenAssignment(
         targetDisplay = 2,
-        targetBoundsX = 3200, targetBoundsY = 0, targetBoundsW = 3840, targetBoundsH = 2160,
+        targetBoundsX = 3200,
+        targetBoundsY = 0,
+        targetBoundsW = 3840,
+        targetBoundsH = 2160,
         activeProfileId = profile,
     )
 
     private fun keyOnFoyer(base: ScreenAssignment) = base.copy(
         keyTargetDisplay = 1,
-        keyTargetBoundsX = 1920, keyTargetBoundsY = 0, keyTargetBoundsW = 1280, keyTargetBoundsH = 720,
+        keyTargetBoundsX = 1920,
+        keyTargetBoundsY = 0,
+        keyTargetBoundsW = 1280,
+        keyTargetBoundsH = 720,
     )
 
     // ── Reading the mark ────────────────────────────────────────────────────────────────────────
@@ -204,7 +213,10 @@ class UnusedScreensTest {
 
     @Test
     fun `the unused monitors survive a settings round trip`() {
-        val json = Json { encodeDefaults = true; ignoreUnknownKeys = true }
+        val json = Json {
+            encodeDefaults = true
+            ignoreUnknownKeys = true
+        }
         val settings = AppSettings(
             projectionSettings = ProjectionSettings(unusedScreens = listOf(foyerKey, balconyKey)),
         )

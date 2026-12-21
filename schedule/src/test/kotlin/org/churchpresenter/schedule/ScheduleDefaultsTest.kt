@@ -49,7 +49,7 @@ class ScheduleDefaultsTest {
                             canZoomOut = false, canZoomIn = false, onNewSchedule = {}, onOpenSchedule = {},
                             onSaveSchedule = {}, canUndo = false, canRedo = false, onUndo = {}, onRedo = {},
                             onAddLabel = {}, onImportPlanningCenter = {}, onOpenCalendar = {}, onClearSchedule = {},
-                            canClear = false, legacyRowActions = true, onLegacyRowActionsChange = {},
+                            canClear = false, rowButtons = ScheduleRowButtons.UNDER_TITLE, onRowButtonsChange = {},
                             showThumbnails = true, onShowThumbnailsChange = {}, highlightLive = true,
                             onHighlightLiveChange = {}, hiddenButtons = allHidden, onToggleButton = {},
                             toolbarIconSize = ScheduleToolbarIconSize.LARGE, onToolbarIconSizeChange = {},
@@ -59,7 +59,10 @@ class ScheduleDefaultsTest {
                         SchedulePlanningButtons(allHidden, ScheduleToolbarIconSize.SMALL, {}, {}, {})
                         ScheduleRowActionButton(rememberVectorPainter(Icons.Filled.Add), "Plain", {})
                         ScheduleRowActionButton(
-                            rememberVectorPainter(Icons.Filled.Add), "Below", {}, tooltipBelow = true,
+                            rememberVectorPainter(Icons.Filled.Add),
+                            "Below",
+                            {},
+                            tooltipBelow = true,
                         )
                         ScheduleAddFilesButton(onClick = {})
                         listOf(song, label).forEach { item ->
@@ -69,7 +72,10 @@ class ScheduleDefaultsTest {
                                 onRemove = {}, onPresent = {},
                             )
                             ScheduleItemContent(
-                                item = item, density = ScheduleDensity.NORMAL, isSelected = true, isLive = true,
+                                item = item,
+                                density = ScheduleDensity.NORMAL,
+                                isSelected = true,
+                                isLive = true,
                             )
                         }
                         ScheduleAutoLoadNotice(UpcomingLoad("svc", "Sunday", LocalDateTime.now().plusMinutes(5)), {})
@@ -95,7 +101,10 @@ class ScheduleDefaultsTest {
     @Test
     fun `a picture row names its own image before its folder`() {
         val folderOnly = ScheduleItem.PictureItem(
-            id = "p", folderPath = "/pics/Easter", folderName = "Easter", imageCount = 3,
+            id = "p",
+            folderPath = "/pics/Easter",
+            folderName = "Easter",
+            imageCount = 3,
         )
         assertEquals("/pics/Easter", scheduleItemDetailText(folderOnly))
         assertEquals("/pics/Easter/a.png", scheduleItemDetailText(folderOnly.copy(imagePath = "/pics/Easter/a.png")))

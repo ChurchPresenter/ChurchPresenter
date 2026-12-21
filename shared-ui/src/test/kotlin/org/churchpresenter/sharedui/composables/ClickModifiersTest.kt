@@ -4,9 +4,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -117,7 +117,7 @@ class ClickModifiersTest {
                     Modifier.testTag("box").size(50.dp).initialPassCombinedClickable(
                         onClick = { clickCount++ },
                         onDoubleClick = { doubleCount++ },
-                    )
+                    ),
                 )
             }
         }
@@ -137,7 +137,7 @@ class ClickModifiersTest {
                         Modifier.testTag("box").size(50.dp).initialPassCombinedClickable(
                             onClick = { clickCount++ },
                             onDoubleClick = { doubleCount++ },
-                        )
+                        ),
                     )
                 }
             }
@@ -157,7 +157,7 @@ class ClickModifiersTest {
                     Modifier.testTag("box").size(50.dp).initialPassCombinedClickable(
                         onClick = { clickCount++ },
                         onDoubleClick = { doubleCount++ },
-                    )
+                    ),
                 )
             }
         }
@@ -179,7 +179,7 @@ class ClickModifiersTest {
                         Modifier.testTag("box").size(50.dp).initialPassCombinedClickable(
                             onClick = { clickCount++ },
                             onDoubleClick = { doubleCount++ },
-                        )
+                        ),
                     )
                 }
             }
@@ -194,7 +194,7 @@ class ClickModifiersTest {
         setContent {
             MaterialTheme {
                 Box(
-                    Modifier.testTag("box").size(50.dp).initialPassCombinedClickable(onClick = { clickCount++ })
+                    Modifier.testTag("box").size(50.dp).initialPassCombinedClickable(onClick = { clickCount++ }),
                 )
             }
         }
@@ -216,7 +216,7 @@ class ClickModifiersTest {
                 ) {
                     Box(
                         Modifier.testTag("inner").size(20.dp)
-                            .initialPassCombinedClickable(onClick = { innerClicked = true })
+                            .initialPassCombinedClickable(onClick = { innerClicked = true }),
                     )
                 }
             }
@@ -271,7 +271,7 @@ class ClickModifiersTest {
                     Modifier.testTag("box").size(50.dp).finalPassCombinedClickable(
                         onClick = { clickCount++ },
                         onDoubleClick = { doubleCount++ },
-                    )
+                    ),
                 )
             }
         }
@@ -287,7 +287,7 @@ class ClickModifiersTest {
         setContent {
             MaterialTheme {
                 Box(
-                    Modifier.testTag("box").size(50.dp).finalPassCombinedClickable(onClick = { clickCount++ })
+                    Modifier.testTag("box").size(50.dp).finalPassCombinedClickable(onClick = { clickCount++ }),
                 )
             }
         }
@@ -314,7 +314,7 @@ class ClickModifiersTest {
                     Modifier.testTag("box").size(50.dp).finalPassCombinedClickable(
                         onClick = { clicks = seen + 1 },
                         onDoubleClick = { doubleCount++ },
-                    )
+                    ),
                 )
             }
         }
@@ -336,7 +336,7 @@ class ClickModifiersTest {
                     Modifier.testTag("box").size(50.dp).initialPassCombinedClickable(
                         onClick = { clicks = seen + 1 },
                         onDoubleClick = { doubleCount++ },
-                    )
+                    ),
                 )
             }
         }

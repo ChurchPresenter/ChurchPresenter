@@ -148,12 +148,19 @@ object VersionCorpusLoader {
             // A module too thin on the sample (a New-Testament-only edition against an OT-heavy
             // sample) can't be judged either way — keep it rather than collapse on no evidence.
             val print = fingerprints[i]
-            if (print.size < MIN_FINGERPRINT_TOKENS) { keep.add(indexes[i]); keptPrints.add(print); continue }
+            if (print.size < MIN_FINGERPRINT_TOKENS) {
+                keep.add(indexes[i])
+                keptPrints.add(print)
+                continue
+            }
             val dup = keptPrints.indices.any { j ->
                 keptPrints[j].size >= MIN_FINGERPRINT_TOKENS &&
                     jaccard(print, keptPrints[j]) >= Config.versionDuplicateJaccard
             }
-            if (!dup) { keep.add(indexes[i]); keptPrints.add(print) }
+            if (!dup) {
+                keep.add(indexes[i])
+                keptPrints.add(print)
+            }
         }
         return keep
     }

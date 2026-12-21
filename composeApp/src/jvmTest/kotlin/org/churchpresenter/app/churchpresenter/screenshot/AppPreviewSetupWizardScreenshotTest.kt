@@ -12,14 +12,14 @@ import androidx.compose.ui.test.v2.runSkikoComposeUiTest
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.app.churchpresenter.TestSingletons
-import org.churchpresenter.sharedui.language.Language
 import org.churchpresenter.appsettings.SetupWizardContent
-import java.io.File
-import kotlin.test.Test
+import org.churchpresenter.sharedui.language.Language
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
 import org.churchpresenter.sharedui.screenshot.SCREENSHOT_ROOT
 import org.churchpresenter.sharedui.screenshot.THEMES
 import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import java.io.File
+import kotlin.test.Test
 
 class AppPreviewSetupWizardScreenshotTest {
 
@@ -57,7 +57,14 @@ class AppPreviewSetupWizardScreenshotTest {
 
     private companion object {
         val STEPS = listOf(
-            "language", "theme", "welcome", "bible", "songs", "projection", "vlc", "ready",
+            "language",
+            "theme",
+            "welcome",
+            "bible",
+            "songs",
+            "projection",
+            "vlc",
+            "ready",
         )
     }
 }

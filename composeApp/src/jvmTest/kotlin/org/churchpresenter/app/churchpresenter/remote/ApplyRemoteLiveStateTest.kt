@@ -1,16 +1,16 @@
 package org.churchpresenter.app.churchpresenter.remote
 
-import org.churchpresenter.server.LiveStateDto
 import kotlinx.coroutines.runBlocking
 import org.churchpresenter.app.churchpresenter.TestSingletons
+import org.churchpresenter.app.churchpresenter.testPort
 import org.churchpresenter.core.models.scene.Scene
 import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.core.models.scene.SourceTransform
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.server.InstanceLinkViewModel
 import org.churchpresenter.liveoutput.PresenterManager
+import org.churchpresenter.server.InstanceLinkViewModel
+import org.churchpresenter.server.LiveStateDto
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.app.churchpresenter.testPort
+import org.churchpresenter.sharedui.models.Presenting
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -25,7 +25,7 @@ import kotlin.test.assertTrue
  * An overflow room, a second campus or a foyer screen runs this on every push from the primary. If a
  * branch picks the wrong renderer or drops its payload, that room shows the wrong thing, or last
  * week's thing, while the main auditorium looks fine — the failure is invisible from where anyone is
- * watching. Nothing exercised any of it until this suite: it lived in `main.kt`, excluded from the
+ * watching. Nothing exercised any of it until this suite: it lived in `Main.kt`, excluded from the
  * coverage gate as app-entry wiring and sitting at 0%.
  *
  * Two rules run through every branch, and both are asserted repeatedly:
@@ -98,7 +98,7 @@ class ApplyRemoteLiveStateTest {
                 lines = listOf("Amazing grace how sweet the sound"),
                 songSectionIndex = 2,
                 songLineIndex = 1,
-            )
+            ),
         )
 
         val section = presenter.lyricSection.value
@@ -142,7 +142,10 @@ class ApplyRemoteLiveStateTest {
     fun `a section's label becomes its header`() {
         val labelled = apply(
             LiveStateDto(
-                contentType = "LYRICS", songTitle = "Amazing Grace", sectionType = "verse", sectionLabel = "2",
+                contentType = "LYRICS",
+                songTitle = "Amazing Grace",
+                sectionType = "verse",
+                sectionLabel = "2",
             ),
         )
         val bare = apply(LiveStateDto(contentType = "LYRICS", songTitle = "Amazing Grace"))
@@ -193,7 +196,7 @@ class ApplyRemoteLiveStateTest {
     @Test
     fun `a website's url and title both reach the follower`() {
         val presenter = apply(
-            LiveStateDto(contentType = "WEBSITE", websiteUrl = "https://example.org/notices", websiteTitle = "Notices")
+            LiveStateDto(contentType = "WEBSITE", websiteUrl = "https://example.org/notices", websiteTitle = "Notices"),
         )
 
         assertEquals("https://example.org/notices", presenter.websiteUrl.value)
@@ -216,12 +219,20 @@ class ApplyRemoteLiveStateTest {
     @Test
     fun `a scene the follower also has is activated`() {
         val scene = Scene(
-            id = "scene-1", name = "Opening", canvasWidth = 1920, canvasHeight = 1080,
+            id = "scene-1",
+            name = "Opening",
+            canvasWidth = 1920,
+            canvasHeight = 1080,
             sources = listOf(
                 SceneSource.ShapeSource(
-                    id = "s", name = "s", transform = SourceTransform(),
-                    shapeType = "rectangle", strokeColor = "#FFF", fillColor = "#000", strokeWidth = 1f,
-                )
+                    id = "s",
+                    name = "s",
+                    transform = SourceTransform(),
+                    shapeType = "rectangle",
+                    strokeColor = "#FFF",
+                    fillColor = "#000",
+                    strokeWidth = 1f,
+                ),
             ),
         )
 
@@ -265,7 +276,7 @@ class ApplyRemoteLiveStateTest {
     @Test
     fun `a displayed question reaches the follower`() {
         val presenter = apply(
-            LiveStateDto(contentType = "QA", questionId = "q1", questionText = "How do I join a group?")
+            LiveStateDto(contentType = "QA", questionId = "q1", questionText = "How do I join a group?"),
         )
 
         assertEquals("q1", presenter.displayedQuestion.value?.id)
@@ -285,8 +296,11 @@ class ApplyRemoteLiveStateTest {
     @Test
     fun `a full dictionary entry is shown as sent`() {
         val entry = org.churchpresenter.core.models.dictionary.StrongsEntry(
-            number = "G5485", word = "χάρις", transliteration = "charis",
-            pronunciation = "khar'-ece", definition = "grace",
+            number = "G5485",
+            word = "χάρις",
+            transliteration = "charis",
+            pronunciation = "khar'-ece",
+            definition = "grace",
         )
 
         val presenter = apply(LiveStateDto(contentType = "DICTIONARY", dictionaryEntry = entry))
@@ -376,7 +390,7 @@ class ApplyRemoteLiveStateTest {
                 verseNumber = 16,
                 verseText = "For God so loved the world.",
                 verseRange = "16-17",
-            )
+            ),
         )
 
         val verse = presenter.selectedVerses.value.single()

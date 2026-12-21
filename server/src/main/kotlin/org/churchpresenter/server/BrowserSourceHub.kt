@@ -6,15 +6,15 @@ import io.ktor.server.response.respond
 import io.ktor.server.websocket.DefaultWebSocketServerSession
 import io.ktor.websocket.CloseReason
 import io.ktor.websocket.close
-import java.security.MessageDigest
-import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.launch
+import org.churchpresenter.core.models.output.BrowserSourceFrame
 import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.core.models.output.BrowserSourceFrame
+import java.security.MessageDigest
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * The OBS/vMix Browser Source outputs: which outputs exist, the frame stream each renderer
@@ -43,7 +43,7 @@ internal class BrowserSourceHub(
         InstanceLinkLogger.log(
             InstanceLinkLogSide.PRIMARY,
             "state_updated",
-            mapOf("type" to "browser_source_outputs", "count" to outputs.size)
+            mapOf("type" to "browser_source_outputs", "count" to outputs.size),
         )
     }
 
@@ -53,7 +53,7 @@ internal class BrowserSourceHub(
     // Every page carries them hidden; only an output whose profile turns them on ever shows them,
     // or is sent anything below. An OBS/vMix output on an ordinary profile never learns of them.
 
-    /** Semitones each output's chords are moved by, fed from PresenterManager by main.kt. */
+    /** Semitones each output's chords are moved by, fed from PresenterManager by Main.kt. */
     internal val transposes = MutableStateFlow<Map<Int, Int>>(emptyMap())
 
     /** The outputs whose profile offers the transpose buttons (`OutputProfile.offersTranspose`). */

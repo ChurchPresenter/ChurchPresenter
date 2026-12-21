@@ -58,7 +58,10 @@ class TextStyleButtonsBackdropTest {
                     bold = false, italic = false, underline = false, shadow = false,
                     onBoldChange = {}, onItalicChange = {}, onUnderlineChange = {}, onShadowChange = {},
                     backdrop = state,
-                    onBackdropChange = { state = it; current = it },
+                    onBackdropChange = {
+                        state = it
+                        current = it
+                    },
                 )
             }
         }
@@ -82,8 +85,14 @@ class TextStyleButtonsBackdropTest {
         setContent {
             MaterialTheme {
                 TextStyleButtons(
-                    bold = false, italic = false, underline = false, shadow = false,
-                    onBoldChange = {}, onItalicChange = {}, onUnderlineChange = {}, onShadowChange = {},
+                    bold = false,
+                    italic = false,
+                    underline = false,
+                    shadow = false,
+                    onBoldChange = {},
+                    onItalicChange = {},
+                    onUnderlineChange = {},
+                    onShadowChange = {},
                 )
             }
         }

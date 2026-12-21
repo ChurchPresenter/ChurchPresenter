@@ -43,7 +43,10 @@ class OffscreenPageTest {
 
     private fun open(os: String = "Mac OS X", start: (CefBrowserHeadless) -> Unit = {}): OffscreenPage? =
         OffscreenPage.openWith(
-            client, "https://example.org/", {}, {},
+            client,
+            "https://example.org/",
+            {},
+            {},
             OffscreenPage.Options(os, reports = true, mobileMode = { false }, start = start, send = { sent += it }),
         )?.also { opened += it }
 
@@ -146,10 +149,18 @@ class OffscreenPageTest {
         var now = 0L
         val page = assertNotNull(
             OffscreenPage.openWith(
-                client, "https://example.org/", {}, {},
+                client,
+                "https://example.org/",
+                {},
+                {},
                 OffscreenPage.Options(
-                    "Mac OS X", reports = true, mobileMode = { false }, start = {}, send = { sent += it },
-                    clock = { now }, sessionsSent = AtomicInteger(),
+                    "Mac OS X",
+                    reports = true,
+                    mobileMode = { false },
+                    start = {},
+                    send = { sent += it },
+                    clock = { now },
+                    sessionsSent = AtomicInteger(),
                 ),
             )?.also { opened += it },
         )

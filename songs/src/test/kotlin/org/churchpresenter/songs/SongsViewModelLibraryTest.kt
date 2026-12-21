@@ -33,19 +33,29 @@ class SongsViewModelLibraryTest {
     fun createLibrary() {
         dir = Files.createTempDirectory("cp-songs-library-test").toFile()
         writeSong(
-            songbook = "Hymnal", number = "0001", title = "Amazing Grace",
+            songbook = "Hymnal",
+            number = "0001",
+            title = "Amazing Grace",
             lyrics = listOf(
-                "[Verse 1]", "Amazing grace how sweet the sound", "That saved a wretch like me",
-                "{Chorus}", "How sweet the sound",
-                "[Verse 2]", "Twas grace that taught my heart to fear",
+                "[Verse 1]",
+                "Amazing grace how sweet the sound",
+                "That saved a wretch like me",
+                "{Chorus}",
+                "How sweet the sound",
+                "[Verse 2]",
+                "Twas grace that taught my heart to fear",
             ),
         )
         writeSong(
-            songbook = "Hymnal", number = "0002", title = "How Great Thou Art",
+            songbook = "Hymnal",
+            number = "0002",
+            title = "How Great Thou Art",
             lyrics = listOf("[Verse 1]", "O Lord my God"),
         )
         writeSong(
-            songbook = "Worship", number = "0005", title = "Blessed Be Your Name",
+            songbook = "Worship",
+            number = "0005",
+            title = "Blessed Be Your Name",
             lyrics = listOf("[Verse 1]", "Blessed be your name"),
         )
     }
@@ -296,7 +306,9 @@ class SongsViewModelLibraryTest {
     fun `a new song is written to its songbook folder and reloaded`() {
         val vm = viewModel()
         val created = SongItem(
-            number = "0009", title = "New Song", songbook = "Hymnal",
+            number = "0009",
+            title = "New Song",
+            songbook = "Hymnal",
             lyrics = listOf("[Verse 1]", "A brand new line"),
         )
         assertTrue(vm.createSong(created))
@@ -320,12 +332,16 @@ class SongsViewModelLibraryTest {
     @Test
     fun `a song with no number is filed under its title alone`() {
         val vm = viewModel()
-        assertTrue(vm.createSong(SongItem(
-            number = "",
-            title = "Untitled Hymn",
-            songbook = "Hymnal",
-            lyrics = listOf("l"),
-        )))
+        assertTrue(
+            vm.createSong(
+                SongItem(
+                    number = "",
+                    title = "Untitled Hymn",
+                    songbook = "Hymnal",
+                    lyrics = listOf("l"),
+                ),
+            ),
+        )
         assertTrue(File(File(dir, "Hymnal"), "Untitled Hymn.song").exists())
     }
 
@@ -344,12 +360,16 @@ class SongsViewModelLibraryTest {
             ioDispatcher = Dispatchers.Unconfined,
             enableFolderWatcher = false,
         ).also { created.add(it) }
-        assertFalse(unconfigured.createSong(SongItem(
-            number = "1",
-            title = "T",
-            songbook = "Hymnal",
-            lyrics = listOf("l"),
-        )))
+        assertFalse(
+            unconfigured.createSong(
+                SongItem(
+                    number = "1",
+                    title = "T",
+                    songbook = "Hymnal",
+                    lyrics = listOf("l"),
+                ),
+            ),
+        )
     }
 
     // ── Editing ─────────────────────────────────────────────────────────────────

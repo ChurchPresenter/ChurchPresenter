@@ -1,24 +1,23 @@
 package org.churchpresenter.app.churchpresenter.tabs
 
-import org.churchpresenter.hosanna.composables.navigation.ScrollableTabStrip
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.Apps
-import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material.icons.filled.Book
 import androidx.compose.material.icons.filled.Campaign
 import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.GridOn
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Language
-import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.QuestionAnswer
 import androidx.compose.material.icons.filled.Slideshow
 import androidx.compose.material.icons.filled.Subtitles
+import androidx.compose.material.icons.filled.Tv
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -28,14 +27,15 @@ import androidx.compose.ui.text.font.FontWeight
 import org.churchpresenter.app.churchpresenter.composables.LabeledTab
 import org.churchpresenter.app.churchpresenter.composables.TabStripBackArrow
 import org.churchpresenter.app.churchpresenter.composables.TabStripForwardArrow
+import org.churchpresenter.hosanna.composables.navigation.ScrollableTabStrip
 import org.churchpresenter.settings.TabLabelMargin
 import org.churchpresenter.settings.TabLabelStyle
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.sharedui.models.Tabs
 import org.churchpresenter.sharedui.models.labelRes
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun TabSection(
@@ -66,12 +66,13 @@ fun TabSection(
                     onClick = { onTabSelected.invoke(index) },
                     modifier = Modifier.guideTarget(GuideTargets.mainTab(tab)),
                     textStyle = AppTheme.typography.subtitle.copy(
-                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal
+                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
                     ),
-                    color = if (selected)
+                    color = if (selected) {
                         AppTheme.colors.onSurface
-                    else
-                        AppTheme.colors.onSurface.copy(alpha = 0.52f),
+                    } else {
+                        AppTheme.colors.onSurface.copy(alpha = 0.52f)
+                    },
                 )
             }
         }

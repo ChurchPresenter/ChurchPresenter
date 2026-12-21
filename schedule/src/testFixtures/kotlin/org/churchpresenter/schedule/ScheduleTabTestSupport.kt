@@ -2,17 +2,14 @@
 
 package org.churchpresenter.schedule
 
-import androidx.compose.runtime.CompositionLocalProvider
-import org.churchpresenter.core.models.songs.SongItem
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import org.churchpresenter.theme.ChurchPresenterTheme
-import org.churchpresenter.theme.ThemeMode
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.Dp
 import kotlinx.serialization.builtins.ListSerializer
@@ -20,11 +17,14 @@ import kotlinx.serialization.json.Json
 import org.churchpresenter.calendar.ScheduleServiceLink
 import org.churchpresenter.calendar.model.UpcomingLoad
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.theme.ChurchPresenterTheme
+import org.churchpresenter.theme.ThemeMode
 import java.io.File
 import java.nio.file.Files
 import java.time.LocalTime
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
 
 /** Writes schedule items the way the app does, defaults included. */
 private val itemsJsonFormat = Json { encodeDefaults = true }
@@ -54,7 +54,7 @@ internal class ScheduleReports {
     var addLabelRequests = 0
     var addWebsiteRequests = 0
     val zoomChanges = mutableListOf<Int>()
-    val legacyRowActionChanges = mutableListOf<Boolean>()
+    val rowButtonsChanges = mutableListOf<ScheduleRowButtons>()
     val thumbnailChanges = mutableListOf<Boolean>()
     val highlightLiveChanges = mutableListOf<Boolean>()
     val toolbarButtonToggles = mutableListOf<ScheduleToolbarButton>()
@@ -84,7 +84,7 @@ internal class ScheduleReports {
 internal fun scheduleTab(
     itemZoomPercent: Int = 100,
     /** The legacy card layout — buttons on their own line under the title, always visible. */
-    legacyRowActions: Boolean = false,
+    rowButtons: ScheduleRowButtons = ScheduleRowButtons.OVER_TITLE,
     /** Toolbar buttons turned off from the panel's options menu, by [ScheduleToolbarButton] name. */
     hiddenToolbarButtons: Set<String> = emptySet(),
     /** How large the toolbar's icons are drawn, as chosen from the options menu. */
@@ -130,43 +130,43 @@ internal fun scheduleTab(
                             LocalShowControlEnabled provides showControl,
                             LocalScheduleThumbnails provides thumbnails,
                         ) {
-                        Box(modifier = if (width != null) Modifier.width(width) else Modifier) {
-                        ScheduleTab(
-                            scheduleViewModel = vm,
-                            itemZoomPercent = itemZoomPercent,
-                            onItemZoomChange = { reports.zoomChanges += it },
-                            legacyRowActions = legacyRowActions,
-                            onLegacyRowActionsChange = { reports.legacyRowActionChanges += it },
-                            showThumbnails = showThumbnails,
-                            onShowThumbnailsChange = { reports.thumbnailChanges += it },
-                            isOnAir = isOnAir,
-                            highlightLive = highlightLive,
-                            onHighlightLiveChange = { reports.highlightLiveChanges += it },
-                            hiddenToolbarButtons = hiddenToolbarButtons,
-                            onToggleToolbarButton = { reports.toolbarButtonToggles += it },
-                            toolbarIconSize = toolbarIconSize,
-                            onToolbarIconSizeChange = { reports.toolbarIconSizeChanges += it },
-                            onPresenting = { reports.presenting += it },
-                            onItemClick = { reports.clicked += it },
-                            onEditLabel = { reports.editedLabels += it },
-                            onSelectedItemChanged = { reports.selectionChanges += it },
-                            onActionsReady = { reports.actions = it },
-                            onAddLabel = { reports.addLabelRequests++ },
-                            onPresentSong = { reports.presented += it },
-                            onPresentBible = { reports.presented += it },
-                            onPresentWebsite = { reports.presented += it },
-                            onPresentAnnouncement = { reports.presented += it },
-                            onPresentMedia = { reports.presented += it },
-                            onPresentLowerThird = { reports.presented += it },
-                            onPresentDictionary = { reports.presented += it },
-                            upcomingServiceLoad = upcomingServiceLoad,
-                            onLoadServiceNow = { reports.loadNowChoices += it },
-                            scheduleService = scheduleService,
-                            onSaveScheduleToCalendar = { reports.saveToCalendarRequests++ },
-                            onAddScheduleToCalendar =
-                                if (offerAddToCalendar) ({ reports.addToCalendarRequests += 1 }) else null,
-                        )
-                        }
+                            Box(modifier = if (width != null) Modifier.width(width) else Modifier) {
+                                ScheduleTab(
+                                    scheduleViewModel = vm,
+                                    itemZoomPercent = itemZoomPercent,
+                                    onItemZoomChange = { reports.zoomChanges += it },
+                                    rowButtons = rowButtons,
+                                    onRowButtonsChange = { reports.rowButtonsChanges += it },
+                                    showThumbnails = showThumbnails,
+                                    onShowThumbnailsChange = { reports.thumbnailChanges += it },
+                                    isOnAir = isOnAir,
+                                    highlightLive = highlightLive,
+                                    onHighlightLiveChange = { reports.highlightLiveChanges += it },
+                                    hiddenToolbarButtons = hiddenToolbarButtons,
+                                    onToggleToolbarButton = { reports.toolbarButtonToggles += it },
+                                    toolbarIconSize = toolbarIconSize,
+                                    onToolbarIconSizeChange = { reports.toolbarIconSizeChanges += it },
+                                    onPresenting = { reports.presenting += it },
+                                    onItemClick = { reports.clicked += it },
+                                    onEditLabel = { reports.editedLabels += it },
+                                    onSelectedItemChanged = { reports.selectionChanges += it },
+                                    onActionsReady = { reports.actions = it },
+                                    onAddLabel = { reports.addLabelRequests++ },
+                                    onPresentSong = { reports.presented += it },
+                                    onPresentBible = { reports.presented += it },
+                                    onPresentWebsite = { reports.presented += it },
+                                    onPresentAnnouncement = { reports.presented += it },
+                                    onPresentMedia = { reports.presented += it },
+                                    onPresentLowerThird = { reports.presented += it },
+                                    onPresentDictionary = { reports.presented += it },
+                                    upcomingServiceLoad = upcomingServiceLoad,
+                                    onLoadServiceNow = { reports.loadNowChoices += it },
+                                    scheduleService = scheduleService,
+                                    onSaveScheduleToCalendar = { reports.saveToCalendarRequests++ },
+                                    onAddScheduleToCalendar =
+                                    if (offerAddToCalendar) ({ reports.addToCalendarRequests += 1 }) else null,
+                                )
+                            }
                         }
                     }
                 }
@@ -226,7 +226,9 @@ internal fun ScheduleViewModel.seedService() {
     addLabel("Welcome", "#FFFFFF", "#203040")
     addSong(songNumber = 42, title = "Amazing Grace", songbook = "Hymnal")
     addBibleVerse(
-        bookName = "John", chapter = 3, verseNumber = 16,
+        bookName = "John",
+        chapter = 3,
+        verseNumber = 16,
         verseText = "For God so loved the world.",
     )
     addWebsite(url = "https://example.org", title = "Notices")
@@ -259,8 +261,11 @@ internal object ScheduleLabel {
 
 @Composable
 private fun ThemedForTest(themeMode: ThemeMode?, content: @Composable () -> Unit) {
-    if (themeMode == null) MaterialTheme(content = content)
-    else ChurchPresenterTheme(themeMode = themeMode, content = content)
+    if (themeMode == null) {
+        MaterialTheme(content = content)
+    } else {
+        ChurchPresenterTheme(themeMode = themeMode, content = content)
+    }
 }
 
 /**

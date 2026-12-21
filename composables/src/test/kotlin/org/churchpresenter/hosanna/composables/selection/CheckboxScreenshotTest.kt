@@ -28,13 +28,18 @@ class CheckboxScreenshotTest {
                 ToggleableState.Indeterminate to "Mixed",
             ).forEach { (value, label) ->
                 TriStateCheckbox(
-                    value, {}, label,
+                    value,
+                    {},
+                    label,
                     interactionSource = remember { frozenSource(state) },
-                    error = error, enabled = state != ButtonState.Disabled,
+                    error = error,
+                    enabled = state != ButtonState.Disabled,
                 )
             }
             Checkbox(
-                true, {}, "Show verse numbers",
+                true,
+                {},
+                "Show verse numbers",
                 interactionSource = remember { frozenSource(state) },
                 description = "Small numbers before each verse",
                 enabled = state != ButtonState.Disabled,

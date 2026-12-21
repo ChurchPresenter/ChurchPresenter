@@ -1,7 +1,7 @@
 package org.churchpresenter.lottiegen.spec
 
-import java.io.IOException
 import kotlinx.serialization.Serializable
+import java.io.IOException
 
 /**
  * The bundled spec-style registry (`/styles/registry.json`): maps style ids to spec
@@ -44,5 +44,5 @@ data class RegistryEntry(
     /** Display name; the picker label falls back to "Style <id> — <name>". */
     val name: String,
     /** Classpath resource of the spec ("/styles/style13_ribbon.json"). */
-    val resource: String
+    val resource: String,
 )

@@ -1,35 +1,36 @@
 package org.churchpresenter.signage.tab
 
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.HelpOutline
-import org.churchpresenter.hosanna.composables.surface.AlertDialog
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.padding
-import androidx.compose.ui.text.font.FontWeight
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.signage_help_got_it
 import org.churchpresenter.strings.generated.resources.signage_help
 import org.churchpresenter.strings.generated.resources.signage_help_copies
 import org.churchpresenter.strings.generated.resources.signage_help_copies_title
 import org.churchpresenter.strings.generated.resources.signage_help_files
 import org.churchpresenter.strings.generated.resources.signage_help_files_title
+import org.churchpresenter.strings.generated.resources.signage_help_got_it
 import org.churchpresenter.strings.generated.resources.signage_help_linked
 import org.churchpresenter.strings.generated.resources.signage_help_linked_title
 import org.churchpresenter.strings.generated.resources.signage_help_shared
@@ -37,15 +38,13 @@ import org.churchpresenter.strings.generated.resources.signage_help_shared_title
 import org.churchpresenter.strings.generated.resources.signage_help_title
 import org.churchpresenter.strings.generated.resources.signage_help_updates
 import org.churchpresenter.strings.generated.resources.signage_help_updates_title
-import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing00
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
 
 /** The Help button beside Add, and the dialog it opens: how playlists, folders and sharing work. */
 @Composable
@@ -96,7 +95,7 @@ private fun HelpSection(kind: TileKind, title: StringResource, body: StringResou
     Row(modifier = Modifier.padding(vertical = spacing10), horizontalArrangement = Arrangement.spacedBy(spacing12)) {
         KindTile(kind, size = 30.dp)
         Column(verticalArrangement = Arrangement.spacedBy(spacing02)) {
-            Text(stringResource(title), style = AppTheme.typography.body, fontWeight = FontWeight.SemiBold)
+            Text(stringResource(title), style = AppTheme.typography.bodySemiBold)
             Text(
                 stringResource(body),
                 style = AppTheme.typography.caption,

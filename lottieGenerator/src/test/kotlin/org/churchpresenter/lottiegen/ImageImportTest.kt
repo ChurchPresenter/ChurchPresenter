@@ -85,15 +85,15 @@ class ImageImportTest {
     @Test
     fun `transparency survives the round trip`() {
         val src = BufferedImage(20, 20, BufferedImage.TYPE_INT_ARGB)
-        src.setRGB(0, 0, 0x00000000)          // fully transparent
+        src.setRGB(0, 0, 0x00000000) // fully transparent
         src.setRGB(19, 19, 0xFFFF0000.toInt()) // opaque red
         val file = File(temp, "alpha.png").also { ImageIO.write(src, "png", it) }
 
         val result = ImageImport.import(file)!!
         val decoded = ImageIO.read(
             java.io.ByteArrayInputStream(
-                java.util.Base64.getDecoder().decode(result.dataUri.substringAfter("base64,"))
-            )
+                java.util.Base64.getDecoder().decode(result.dataUri.substringAfter("base64,")),
+            ),
         )
         assertEquals(0, decoded.getRGB(0, 0) ushr 24, "the transparent pixel is still transparent")
         assertEquals(255, decoded.getRGB(19, 19) ushr 24, "and the opaque one still opaque")

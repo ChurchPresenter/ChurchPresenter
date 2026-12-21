@@ -1,11 +1,10 @@
 package org.churchpresenter.serverui
 
-import org.churchpresenter.strings.generated.resources.instance_link_layer_props
 import androidx.compose.foundation.layout.fillMaxWidth
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.settings.LinkLayers
 import org.churchpresenter.sharedui.composables.LabeledCheckbox
 import org.churchpresenter.strings.generated.resources.Res
@@ -15,10 +14,11 @@ import org.churchpresenter.strings.generated.resources.instance_link_layer_capti
 import org.churchpresenter.strings.generated.resources.instance_link_layer_lower_thirds
 import org.churchpresenter.strings.generated.resources.instance_link_layer_media
 import org.churchpresenter.strings.generated.resources.instance_link_layer_messages
+import org.churchpresenter.strings.generated.resources.instance_link_layer_props
 import org.churchpresenter.strings.generated.resources.instance_link_layer_slides
+import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.AppTheme
 
 /** Which layers of the primary's output this follower mirrors; the rest stay its own. */
 @Composable
@@ -26,7 +26,7 @@ internal fun FollowedLayers(followed: List<String>, onFollow: (String, Boolean) 
     Text(
         stringResource(Res.string.instance_link_follow_layers),
         style = AppTheme.typography.label,
-        color = AppTheme.colors.onSurfaceVariant
+        color = AppTheme.colors.onSurfaceVariant,
     )
     LinkLayers.ALL.forEach { layer ->
         LabeledCheckbox(

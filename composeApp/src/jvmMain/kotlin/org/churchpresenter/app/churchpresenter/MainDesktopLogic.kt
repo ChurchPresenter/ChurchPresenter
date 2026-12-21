@@ -2,10 +2,10 @@ package org.churchpresenter.app.churchpresenter
 
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.input.key.Key
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.schedule.ScheduleToolbarButton
+import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.sharedui.models.Tabs
 
 /**
@@ -26,9 +26,11 @@ internal fun computeVisibleTabs(
     showCrosswordTab: Boolean,
     hasCompanionTabConnections: Boolean,
 ): List<Tabs> =
-    (MENU_TABS.filter { tab ->
-        tab.name !in hiddenTabs && (tab != Tabs.COMPANION_SURFACE || hasCompanionTabConnections)
-    } + listOfNotNull(Tabs.CROSSWORD.takeIf { showCrosswordTab }))
+    (
+        MENU_TABS.filter { tab ->
+            tab.name !in hiddenTabs && (tab != Tabs.COMPANION_SURFACE || hasCompanionTabConnections)
+        } + listOfNotNull(Tabs.CROSSWORD.takeIf { showCrosswordTab })
+        )
         .ifEmpty { listOf(Tabs.BIBLE) }
 
 internal fun clampedTabIndex(selectedTabIndex: Int, visibleTabs: List<Tabs>): Int =
@@ -45,8 +47,11 @@ internal fun advanceKeySequence(pressedKey: Key, sequence: List<Key>, currentPro
     val expected = sequence.getOrNull(currentProgress)
     if (pressedKey == expected) {
         val next = currentProgress + 1
-        return if (next == sequence.size) SequenceStep(progress = 0, completed = true)
-        else SequenceStep(progress = next, completed = false)
+        return if (next == sequence.size) {
+            SequenceStep(progress = 0, completed = true)
+        } else {
+            SequenceStep(progress = next, completed = false)
+        }
     }
     return SequenceStep(progress = if (pressedKey == sequence[0]) 1 else 0, completed = false)
 }
@@ -93,35 +98,35 @@ internal fun tabForScheduleItem(item: ScheduleItem): Tabs? = when (item) {
 internal fun withAnnouncementFrom(settings: AppSettings, item: ScheduleItem.AnnouncementItem): AppSettings =
     settings.copy(
         announcementsSettings = settings.announcementsSettings.copy(
-            text                = item.text,
-            textColor           = item.textColor,
-            backgroundColor     = item.backgroundColor,
-            fontSize            = item.fontSize,
-            fontType            = item.fontType,
-            bold                = item.bold,
-            italic              = item.italic,
-            underline           = item.underline,
-            shadow              = item.shadow,
-            shadowColor         = item.shadowColor,
-            shadowSize          = item.shadowSize,
-            shadowOpacity       = item.shadowOpacity,
+            text = item.text,
+            textColor = item.textColor,
+            backgroundColor = item.backgroundColor,
+            fontSize = item.fontSize,
+            fontType = item.fontType,
+            bold = item.bold,
+            italic = item.italic,
+            underline = item.underline,
+            shadow = item.shadow,
+            shadowColor = item.shadowColor,
+            shadowSize = item.shadowSize,
+            shadowOpacity = item.shadowOpacity,
             horizontalAlignment = item.horizontalAlignment,
-            position            = item.position,
-            animationType       = item.animationType,
-            animationDuration   = item.animationDuration,
-            loopCount           = item.loopCount,
-            timerHours          = item.timerHours,
-            timerMinutes        = item.timerMinutes,
-            timerSeconds        = item.timerSeconds,
-            timerTextColor      = item.timerTextColor,
-            timerExpiredText    = item.timerExpiredText,
-            timerMode           = item.timerMode,
-            targetHour          = item.targetHour,
-            targetMinute        = item.targetMinute,
-            targetSecond        = item.targetSecond,
-            liveClockFormat     = item.liveClockFormat,
-            backdrop            = item.backdrop,
-            outline             = item.outline,
-            showForSeconds      = item.showForSeconds,
-        )
+            position = item.position,
+            animationType = item.animationType,
+            animationDuration = item.animationDuration,
+            loopCount = item.loopCount,
+            timerHours = item.timerHours,
+            timerMinutes = item.timerMinutes,
+            timerSeconds = item.timerSeconds,
+            timerTextColor = item.timerTextColor,
+            timerExpiredText = item.timerExpiredText,
+            timerMode = item.timerMode,
+            targetHour = item.targetHour,
+            targetMinute = item.targetMinute,
+            targetSecond = item.targetSecond,
+            liveClockFormat = item.liveClockFormat,
+            backdrop = item.backdrop,
+            outline = item.outline,
+            showForSeconds = item.showForSeconds,
+        ),
     )

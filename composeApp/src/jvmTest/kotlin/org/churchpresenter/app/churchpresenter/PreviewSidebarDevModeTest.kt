@@ -2,28 +2,28 @@
 
 package org.churchpresenter.app.churchpresenter
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
+import androidx.compose.ui.unit.dp
 import org.churchpresenter.controlin.ControlHub
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.width
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.test.assertIsSelected
-import androidx.compose.ui.test.assertIsNotSelected
-import androidx.compose.ui.test.onNodeWithContentDescription
 
 /** The dev-mode box, the preview-mode toggle and the sidebar's macro button, drawn closed. */
 class PreviewSidebarDevModeTest {
@@ -100,7 +100,14 @@ class PreviewSidebarDevModeTest {
     @Test
     fun `the preview toggle says whether it is on`() = runComposeUiTest {
         var on by mutableStateOf(false)
-        setContent { MaterialTheme { LiveToolStrip { LiveToolDivider(); PreviewModeToggle(on) {} } } }
+        setContent {
+            MaterialTheme {
+                LiveToolStrip {
+                    LiveToolDivider()
+                    PreviewModeToggle(on) {}
+                }
+            }
+        }
         onNodeWithTag(PREVIEW_MODE_TOGGLE_TAG).assertIsNotSelected()
         on = true
         waitForIdle()

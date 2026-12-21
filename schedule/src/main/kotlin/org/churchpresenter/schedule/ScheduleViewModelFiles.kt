@@ -1,21 +1,9 @@
 package org.churchpresenter.schedule
 
-import kotlinx.serialization.EncodeDefault
-import org.churchpresenter.showcontrol.Action
-import java.io.File
-import java.io.IOException
-import java.time.LocalDate
-import javax.swing.filechooser.FileNameExtensionFilter
-import java.nio.file.Path
-import kotlin.io.path.Path
-import kotlin.io.path.absolutePathString
-import kotlin.io.path.exists
-import kotlin.io.path.isDirectory
-import kotlin.io.path.readText
-import kotlin.io.path.writeText
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.withContext
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 import org.churchpresenter.core.models.schedule.RowTiming
@@ -24,11 +12,23 @@ import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.filechooser.FileChooser
+import org.churchpresenter.showcontrol.Action
+import java.io.File
+import java.io.IOException
+import java.nio.file.Path
+import java.time.LocalDate
+import javax.swing.filechooser.FileNameExtensionFilter
+import kotlin.io.path.Path
+import kotlin.io.path.absolutePathString
+import kotlin.io.path.exists
+import kotlin.io.path.isDirectory
+import kotlin.io.path.readText
+import kotlin.io.path.writeText
 
 /** Saves to the current file if known, otherwise prompts like Save As. */
 suspend fun ScheduleViewModel.saveSchedule(
     dialogTitle: String = "Save Schedule As",
-    fileFilterDescription: String = "Church Presenter Schedule (*.cps)"
+    fileFilterDescription: String = "Church Presenter Schedule (*.cps)",
 ) {
     val existing = currentFilePath
     if (existing != null) {
@@ -65,14 +65,14 @@ internal fun ScheduleViewModel.scheduleDialogStart(): Path? =
 /** Always opens a save-file dialog and serializes the schedule to a .cps file. */
 suspend fun ScheduleViewModel.saveScheduleAs(
     dialogTitle: String = "Save Schedule As",
-    fileFilterDescription: String = "Church Presenter Schedule (*.cps)"
+    fileFilterDescription: String = "Church Presenter Schedule (*.cps)",
 ) {
     val start = withContext(Dispatchers.IO) { scheduleDialogStart() }
     val file = FileChooser.platformInstance.save(
         location = start,
         suggestedName = suggestedScheduleFileName(),
         filters = listOf(FileNameExtensionFilter(fileFilterDescription, Constants.EXTENSION_CPS)),
-        title = dialogTitle
+        title = dialogTitle,
     )
     if (file != null) {
         copyMediaIntoLibrary()
@@ -89,7 +89,7 @@ suspend fun ScheduleViewModel.saveScheduleAs(
 /** Opens an open-file dialog and loads a schedule from a .cps file. */
 suspend fun ScheduleViewModel.loadSchedule(
     dialogTitle: String = "Open Schedule",
-    fileFilterDescription: String = "Church Presenter Schedule (*.cps)"
+    fileFilterDescription: String = "Church Presenter Schedule (*.cps)",
 ) {
     if (_isFollowingRemote.value) return
     val start = withContext(Dispatchers.IO) { scheduleDialogStart() }
@@ -97,7 +97,7 @@ suspend fun ScheduleViewModel.loadSchedule(
         path = start,
         filters = listOf(FileNameExtensionFilter(fileFilterDescription, Constants.EXTENSION_CPS)),
         title = dialogTitle,
-        selectDirectory = false
+        selectDirectory = false,
     )
     if (file == null || !file.exists()) return
     openScheduleFile(file)
@@ -115,7 +115,8 @@ suspend fun ScheduleViewModel.openScheduleFile(file: Path): Boolean {
         val decoded = decodeSchedule(jsonText)
         replaceSchedule(decoded, filePath = file.absolutePathString())
         CrashReporter.breadcrumb(
-            "Schedule opened (${file.fileName}, ${decoded.items.size} items)", category = "schedule"
+            "Schedule opened (${file.fileName}, ${decoded.items.size} items)",
+            category = "schedule",
         )
         true
     } catch (e: CancellationException) {

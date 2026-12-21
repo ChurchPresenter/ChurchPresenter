@@ -143,9 +143,9 @@ private fun SkeletonBar(barWidth: Dp, sweep: SkeletonSweep, xOffset: Dp) {
                         ),
                         start = Offset(head, 0f),
                         end = Offset(head + band, 0f),
-                    )
+                    ),
                 )
-            }
+            },
     )
 }
 

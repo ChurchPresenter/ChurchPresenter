@@ -195,7 +195,7 @@ class EngineServerTest {
     fun `a ping is answered with a pong`() {
         val started = startEngine()
         val pong = connected(started.boundPort) {
-            next()                       // the replayed status
+            next() // the replayed status
             send("""{"type":"ping"}""")
             next()
         }
@@ -206,7 +206,7 @@ class EngineServerTest {
     fun `a transcript naming a reference produces a detection`() {
         val started = startEngine()
         val event = connected(started.boundPort) {
-            next()                       // status
+            next() // status
             send("""{"type":"transcription_update","text":"let us read John chapter 3 verse 16","id":"u1"}""")
             next()
         }

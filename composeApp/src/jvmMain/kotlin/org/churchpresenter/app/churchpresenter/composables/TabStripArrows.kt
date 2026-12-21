@@ -1,24 +1,24 @@
 package org.churchpresenter.app.churchpresenter.composables
 
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.ScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.icons.generated.resources.ic_arrow_left
-import org.churchpresenter.icons.generated.resources.ic_arrow_right
-import org.churchpresenter.strings.generated.resources.tab_strip_scroll_back
-import org.churchpresenter.strings.generated.resources.tab_strip_scroll_forward
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.icons.generated.resources.ic_arrow_left
+import org.churchpresenter.icons.generated.resources.ic_arrow_right
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.tab_strip_scroll_back
+import org.churchpresenter.strings.generated.resources.tab_strip_scroll_forward
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 internal const val TAB_STRIP_ARROW_BACK_TAG = "tabStripArrowBack"
 internal const val TAB_STRIP_ARROW_FORWARD_TAG = "tabStripArrowForward"
@@ -52,7 +52,7 @@ fun TabStripBackArrow(scrollState: ScrollState) {
             Res.string.tab_strip_scroll_back,
             TAB_STRIP_ARROW_BACK_TAG,
             coroutineScope,
-            scrollState
+            scrollState,
         ) {
             (scrollState.value - TAB_SCROLL_STEP).coerceAtLeast(0)
         }
@@ -69,7 +69,7 @@ fun TabStripForwardArrow(scrollState: ScrollState) {
             Res.string.tab_strip_scroll_forward,
             TAB_STRIP_ARROW_FORWARD_TAG,
             coroutineScope,
-            scrollState
+            scrollState,
         ) {
             (scrollState.value + TAB_SCROLL_STEP).coerceAtMost(scrollState.maxValue)
         }

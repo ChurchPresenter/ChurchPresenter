@@ -5,14 +5,14 @@ import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
 import org.churchpresenter.converter.ui.App
-import org.churchpresenter.theme.ConverterTheme
 import org.churchpresenter.converter.ui.Strings
+import org.churchpresenter.theme.ConverterTheme
 
 fun main() = application {
     Window(
         onCloseRequest = ::exitApplication,
         title = Strings.windowTitle,
-        state = rememberWindowState(width = 1100.dp, height = 800.dp)
+        state = rememberWindowState(width = 1100.dp, height = 800.dp),
     ) {
         ConverterTheme { App() }
     }

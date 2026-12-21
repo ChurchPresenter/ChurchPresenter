@@ -1,12 +1,7 @@
 package org.churchpresenter.dialogs
 
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.Image
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.sharedui.guide.guideTarget
-import org.churchpresenter.helper.ui.GuideSpotlightHost
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -18,43 +13,62 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Refresh
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.helper.ui.GuideSpotlightHost
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.NumberField
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.model.NumberFieldActions
+import org.churchpresenter.hosanna.composables.model.NumberRange
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.server.TunnelStatus
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.QASettings
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
+import org.churchpresenter.sharedui.utils.LocalMainWindowState
+import org.churchpresenter.sharedui.utils.SystemClipboard
+import org.churchpresenter.sharedui.utils.generateQRCodeBitmap
+import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.close
 import org.churchpresenter.strings.generated.resources.qa_admin_panel
 import org.churchpresenter.strings.generated.resources.qa_admin_password_hint
 import org.churchpresenter.strings.generated.resources.qa_admin_password_label
-import org.churchpresenter.strings.generated.resources.qa_hide_password
-import org.churchpresenter.strings.generated.resources.qa_show_password
-import org.churchpresenter.strings.generated.resources.qa_copy_url
 import org.churchpresenter.strings.generated.resources.qa_cooldown_label
-import org.churchpresenter.strings.generated.resources.timer_step_decrease
-import org.churchpresenter.strings.generated.resources.timer_step_increase
-import org.churchpresenter.hosanna.composables.field.NumberField
-import org.churchpresenter.hosanna.composables.model.NumberFieldActions
-import org.churchpresenter.hosanna.composables.model.NumberRange
-import kotlin.math.roundToInt
+import org.churchpresenter.strings.generated.resources.qa_copy_url
 import org.churchpresenter.strings.generated.resources.qa_disable_public_access
 import org.churchpresenter.strings.generated.resources.qa_downloading_tunnel
 import org.churchpresenter.strings.generated.resources.qa_enable_public_access
+import org.churchpresenter.strings.generated.resources.qa_hide_password
 import org.churchpresenter.strings.generated.resources.qa_local
 import org.churchpresenter.strings.generated.resources.qa_public
 import org.churchpresenter.strings.generated.resources.qa_public_access
@@ -67,33 +81,18 @@ import org.churchpresenter.strings.generated.resources.qa_remote_dialog_descript
 import org.churchpresenter.strings.generated.resources.qa_remote_dialog_title
 import org.churchpresenter.strings.generated.resources.qa_retry
 import org.churchpresenter.strings.generated.resources.qa_server_hint
+import org.churchpresenter.strings.generated.resources.qa_show_password
 import org.churchpresenter.strings.generated.resources.qa_starting_tunnel
 import org.churchpresenter.strings.generated.resources.qa_submit_questions
-import org.churchpresenter.sharedui.utils.LocalMainWindowState
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.QASettings
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
-import org.churchpresenter.sharedui.utils.generateQRCodeBitmap
-import org.churchpresenter.server.TunnelStatus
-import org.churchpresenter.theme.ProvideUiScale
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.utils.SystemClipboard
-import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.strings.generated.resources.timer_step_decrease
+import org.churchpresenter.strings.generated.resources.timer_step_increase
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.ProvideUiScale
+import org.jetbrains.compose.resources.stringResource
+import kotlin.math.roundToInt
 
 @Composable
 fun QARemoteDialog(
@@ -161,7 +160,7 @@ fun QARemoteDialog(
                     copyText = { text ->
                         SystemClipboard.copy(text)
                     },
-                    onDismiss = onDismiss
+                    onDismiss = onDismiss,
                 )
             }
         }
@@ -196,26 +195,26 @@ internal fun QARemoteContent(
     onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
     scrollState: ScrollState = rememberScrollState(),
     copyText: (String) -> Unit = {},
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
 ) {
     val (submissionUrl, adminUrl) = qaRemoteUrls(serverUrl, qaDisplayUrl, tunnelUrl)
 
     Panel(
         modifier = Modifier.fillMaxSize(),
-        color = AppTheme.colors.background
+        color = AppTheme.colors.background,
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(scrollState)
                 .padding(spacing16),
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
                 text = stringResource(Res.string.qa_remote_dialog_description),
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurfaceVariant,
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
             )
 
             if (submissionUrl.isNotEmpty()) {
@@ -223,7 +222,7 @@ internal fun QARemoteContent(
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(spacing16)
+                    horizontalArrangement = Arrangement.spacedBy(spacing16),
                 ) {
                     // ── Left: Submission QR ──────────────────────────
                     QaQrColumn(
@@ -239,23 +238,27 @@ internal fun QARemoteContent(
                     Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(
                             stringResource(Res.string.qa_public_access),
-                            style = AppTheme.typography.subtitle,
-                            fontWeight = FontWeight.Bold,
-                            color = AppTheme.colors.onSurface
+                            style = AppTheme.typography.subtitleBold,
+                            color = AppTheme.colors.onSurface,
                         )
                         Spacer(Modifier.height(4.dp))
                         Text(
                             stringResource(Res.string.qa_public_access_description),
                             style = AppTheme.typography.caption,
                             color = AppTheme.colors.onSurfaceVariant,
-                            textAlign = TextAlign.Center
+                            textAlign = TextAlign.Center,
                         )
                         Spacer(Modifier.height(8.dp))
 
                         TunnelUnprotectedWarning(apiKeyEnabled, apiKey)
                         QaTunnelControls(
-                            tunnelStatus, tunnelUrl, serverUrl, qaDisplayUrl,
-                            onQaDisplayUrlChanged, onStartTunnel, onStopTunnel,
+                            tunnelStatus,
+                            tunnelUrl,
+                            serverUrl,
+                            qaDisplayUrl,
+                            onQaDisplayUrlChanged,
+                            onStartTunnel,
+                            onStopTunnel,
                         )
 
                         Spacer(Modifier.height(16.dp))
@@ -288,7 +291,7 @@ internal fun QARemoteContent(
                     stringResource(Res.string.qa_server_hint),
                     style = AppTheme.typography.caption,
                     color = AppTheme.colors.onSurfaceVariant,
-                    textAlign = TextAlign.Center
+                    textAlign = TextAlign.Center,
                 )
             }
 
@@ -341,7 +344,11 @@ private fun QaTunnelControls(
             TunnelBusyRow(stringResource(Res.string.qa_starting_tunnel))
         }
         is TunnelStatus.Connected -> QaPublicToggle(
-            tunnelUrl, serverUrl, qaDisplayUrl, onQaDisplayUrlChanged, onStopTunnel,
+            tunnelUrl,
+            serverUrl,
+            qaDisplayUrl,
+            onQaDisplayUrlChanged,
+            onStopTunnel,
         )
         is TunnelStatus.Error -> {
             Text(
@@ -349,7 +356,7 @@ private fun QaTunnelControls(
                 color = AppTheme.colors.error,
                 style = AppTheme.typography.caption,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.padding(bottom = spacing04)
+                modifier = Modifier.padding(bottom = spacing04),
             )
             StandardButton(
                 text = stringResource(Res.string.qa_retry),
@@ -373,9 +380,8 @@ private fun QaQrColumn(
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
             title,
-            style = AppTheme.typography.subtitle,
-            fontWeight = FontWeight.Bold,
-            color = AppTheme.colors.onSurface
+            style = AppTheme.typography.subtitleBold,
+            color = AppTheme.colors.onSurface,
         )
         if (description != null) {
             Spacer(Modifier.height(4.dp))
@@ -383,7 +389,7 @@ private fun QaQrColumn(
                 description,
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurfaceVariant,
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
             )
         }
         Spacer(Modifier.height(8.dp))
@@ -397,7 +403,7 @@ private fun QaQrColumn(
                 shownUrl,
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.primary,
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
             )
         }
         Spacer(Modifier.height(8.dp))
@@ -417,34 +423,34 @@ private fun QrMessageField(
     onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-Column(modifier = modifier) {
-    Text(
-        stringResource(Res.string.qa_qr_message_label),
-        style = AppTheme.typography.captionSmall,
-        color = AppTheme.colors.onSurface
-    )
-    Spacer(Modifier.height(4.dp))
-    TextField(
-        value = qaSettings.qrCodeMessage,
-        onValueChange = {
-            onSettingsChange { s -> s.copy(qaSettings = s.qaSettings.copy(qrCodeMessage = it)) }
-        },
-        modifier = Modifier.fillMaxWidth(),
-        placeholder = stringResource(Res.string.qa_qr_message_default),
-        trailing = {
-            IconButton(
-                icon = Icons.Default.Refresh,
-                contentDescription = stringResource(Res.string.qa_qr_message_reset),
-                onClick = {
-                    onSettingsChange { s -> s.copy(qaSettings = s.qaSettings.copy(qrCodeMessage = "")) }
-                },
-                size = IconButtonSize.Compact,
-                hierarchy = ButtonHierarchy.Tertiary,
-            )
-        },
-    )
-    Spacer(Modifier.height(8.dp))
-}
+    Column(modifier = modifier) {
+        Text(
+            stringResource(Res.string.qa_qr_message_label),
+            style = AppTheme.typography.captionSmall,
+            color = AppTheme.colors.onSurface,
+        )
+        Spacer(Modifier.height(4.dp))
+        TextField(
+            value = qaSettings.qrCodeMessage,
+            onValueChange = {
+                onSettingsChange { s -> s.copy(qaSettings = s.qaSettings.copy(qrCodeMessage = it)) }
+            },
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = stringResource(Res.string.qa_qr_message_default),
+            trailing = {
+                IconButton(
+                    icon = Icons.Default.Refresh,
+                    contentDescription = stringResource(Res.string.qa_qr_message_reset),
+                    onClick = {
+                        onSettingsChange { s -> s.copy(qaSettings = s.qaSettings.copy(qrCodeMessage = "")) }
+                    },
+                    size = IconButtonSize.Compact,
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
+            },
+        )
+        Spacer(Modifier.height(8.dp))
+    }
 }
 
 /** With the tunnel up: which address the QR code shows, and stopping the tunnel. */
@@ -456,44 +462,44 @@ private fun QaPublicToggle(
     onQaDisplayUrlChanged: (String) -> Unit,
     onStopTunnel: () -> Unit,
 ) {
-Text(
-    stringResource(Res.string.qa_qr_code_shows),
-    style = AppTheme.typography.captionSmall,
-    color = AppTheme.colors.onSurfaceVariant
-)
-Spacer(Modifier.height(4.dp))
-
-Row(
-    horizontalArrangement = Arrangement.spacedBy(spacing06),
-    modifier = Modifier.fillMaxWidth()
-) {
-    val isLocal = qaDisplayUrl.isEmpty() || qaDisplayUrl == serverUrl
-    StandardButton(
-        text = stringResource(Res.string.qa_local),
-        onClick = { onQaDisplayUrlChanged(serverUrl) },
-        modifier = Modifier.weight(1f),
-        hierarchy = if (isLocal) ButtonHierarchy.Primary else ButtonHierarchy.Secondary,
-        intent = if (isLocal) ButtonIntent.Default else ButtonIntent.Neutral,
+    Text(
+        stringResource(Res.string.qa_qr_code_shows),
+        style = AppTheme.typography.captionSmall,
+        color = AppTheme.colors.onSurfaceVariant,
     )
-    StandardButton(
-        text = stringResource(Res.string.qa_public),
-        onClick = { onQaDisplayUrlChanged(tunnelUrl) },
-        modifier = Modifier.weight(1f),
-        hierarchy = if (!isLocal) ButtonHierarchy.Primary else ButtonHierarchy.Secondary,
-        intent = if (!isLocal) ButtonIntent.Default else ButtonIntent.Neutral,
-    )
-}
+    Spacer(Modifier.height(4.dp))
 
-Spacer(Modifier.height(8.dp))
-StandardButton(
-    text = stringResource(Res.string.qa_disable_public_access),
-    onClick = {
-        onStopTunnel()
-        onQaDisplayUrlChanged(serverUrl)
-    },
-    modifier = Modifier.fillMaxWidth(),
-    intent = ButtonIntent.Critical,
-)
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        val isLocal = qaDisplayUrl.isEmpty() || qaDisplayUrl == serverUrl
+        StandardButton(
+            text = stringResource(Res.string.qa_local),
+            onClick = { onQaDisplayUrlChanged(serverUrl) },
+            modifier = Modifier.weight(1f),
+            hierarchy = if (isLocal) ButtonHierarchy.Primary else ButtonHierarchy.Secondary,
+            intent = if (isLocal) ButtonIntent.Default else ButtonIntent.Neutral,
+        )
+        StandardButton(
+            text = stringResource(Res.string.qa_public),
+            onClick = { onQaDisplayUrlChanged(tunnelUrl) },
+            modifier = Modifier.weight(1f),
+            hierarchy = if (!isLocal) ButtonHierarchy.Primary else ButtonHierarchy.Secondary,
+            intent = if (!isLocal) ButtonIntent.Default else ButtonIntent.Neutral,
+        )
+    }
+
+    Spacer(Modifier.height(8.dp))
+    StandardButton(
+        text = stringResource(Res.string.qa_disable_public_access),
+        onClick = {
+            onStopTunnel()
+            onQaDisplayUrlChanged(serverUrl)
+        },
+        modifier = Modifier.fillMaxWidth(),
+        intent = ButtonIntent.Critical,
+    )
 }
 
 /**
@@ -529,7 +535,7 @@ private fun QaAdminPasswordField(
         Text(
             stringResource(Res.string.qa_admin_password_label),
             style = AppTheme.typography.captionSmall,
-            color = AppTheme.colors.onSurface
+            color = AppTheme.colors.onSurface,
         )
         Spacer(Modifier.height(4.dp))
         TextField(
@@ -544,7 +550,7 @@ private fun QaAdminPasswordField(
                 IconButton(
                     icon = if (shown) Icons.Default.VisibilityOff else Icons.Default.Visibility,
                     contentDescription = stringResource(
-                        if (shown) Res.string.qa_hide_password else Res.string.qa_show_password
+                        if (shown) Res.string.qa_hide_password else Res.string.qa_show_password,
                     ),
                     onClick = { shown = !shown },
                     size = IconButtonSize.Compact,
@@ -556,7 +562,7 @@ private fun QaAdminPasswordField(
         Text(
             stringResource(Res.string.qa_admin_password_hint),
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.onSurfaceVariant
+            color = AppTheme.colors.onSurfaceVariant,
         )
     }
 }

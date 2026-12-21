@@ -17,10 +17,10 @@ import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.longOrNull
-import java.io.File
-import java.io.IOException
 import org.churchpresenter.lottiegen.lottie.LottieTextShaping
 import org.churchpresenter.lottiegen.lottie.TextShaping
+import java.io.File
+import java.io.IOException
 
 /** A named span of a template's timeline, in frames. */
 data class LottieSegment(val startFrame: Float, val durationFrames: Float) {
@@ -281,14 +281,20 @@ private fun readSegments(markers: JsonArray?, totalFrames: Float): Map<String, L
         name to LottieSegment(tm, dr)
     }.toMap()
     val required = listOf(
-        BibleLottieTemplate.SEGMENT_BG_IN, BibleLottieTemplate.SEGMENT_TEXT_IN, BibleLottieTemplate.SEGMENT_HOLD,
-        BibleLottieTemplate.SEGMENT_TEXT_OUT, BibleLottieTemplate.SEGMENT_BG_OUT,
+        BibleLottieTemplate.SEGMENT_BG_IN,
+        BibleLottieTemplate.SEGMENT_TEXT_IN,
+        BibleLottieTemplate.SEGMENT_HOLD,
+        BibleLottieTemplate.SEGMENT_TEXT_OUT,
+        BibleLottieTemplate.SEGMENT_BG_OUT,
     )
     if (required.all { it in named }) return named
     val fifth = totalFrames * FALLBACK_SEGMENT_FRACTION
     val order = listOf(
-        BibleLottieTemplate.SEGMENT_BG_IN, BibleLottieTemplate.SEGMENT_TEXT_IN, BibleLottieTemplate.SEGMENT_HOLD,
-        BibleLottieTemplate.SEGMENT_TEXT_OUT, BibleLottieTemplate.SEGMENT_BG_OUT,
+        BibleLottieTemplate.SEGMENT_BG_IN,
+        BibleLottieTemplate.SEGMENT_TEXT_IN,
+        BibleLottieTemplate.SEGMENT_HOLD,
+        BibleLottieTemplate.SEGMENT_TEXT_OUT,
+        BibleLottieTemplate.SEGMENT_BG_OUT,
     )
     return order.mapIndexed { i, name -> name to LottieSegment(fifth * i, fifth) }.toMap()
 }

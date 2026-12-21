@@ -1,11 +1,12 @@
 package org.churchpresenter.slides.viewmodel
 
-import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.slides.FakeSlidesOutput
 import java.awt.image.BufferedImage
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -18,7 +19,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.churchpresenter.slides.FakeSlidesOutput
 
 /**
  * A picture folder mirrored from an Instance Link primary, plus the thumbnail downscale that every
@@ -102,7 +102,10 @@ class PicturesViewModelRemoteTest {
             folderId = "folder-a",
             folderPath = "/Volumes/primary-only/Sunday",
             imageCount = 3,
-        ) { index -> asked.add(index); pngBytes() }
+        ) { index ->
+            asked.add(index)
+            pngBytes()
+        }
 
         awaitUntil("three mirrored images") { vm.images.size == 3 }
         assertEquals(listOf("image_0000.jpg", "image_0001.jpg", "image_0002.jpg"), vm.names)
@@ -110,11 +113,11 @@ class PicturesViewModelRemoteTest {
         assertEquals(
             "/Volumes/primary-only/Sunday",
             vm.selectedFolderDisplayPath,
-            "the folder shown is the primary's path, even though the bytes live in the local cache"
+            "the folder shown is the primary's path, even though the bytes live in the local cache",
         )
         assertTrue(
             vm.images.all { it.parentFile == cacheDir("folder-a") },
-            "downloaded images must land in the cache directory keyed by folder id"
+            "downloaded images must land in the cache directory keyed by folder id",
         )
         awaitUntil("thumbnails for every mirrored image") { vm.thumbnails.size == 3 }
     }
@@ -159,7 +162,10 @@ class PicturesViewModelRemoteTest {
         val slot = File(cacheDir("folder-blocked"), "image_0000.jpg")
 
         vm.loadPictureFromRemote(folderId = "folder-blocked", folderPath = "/elsewhere/Blocked", imageCount = 1) {
-            File(slot, "occupant").apply { parentFile.mkdirs(); writeText("x") }
+            File(slot, "occupant").apply {
+                parentFile.mkdirs()
+                writeText("x")
+            }
             pngBytes()
         }
 
@@ -237,11 +243,11 @@ class PicturesViewModelRemoteTest {
         assertEquals(listOf("image_0000.jpg", "image_0002.jpg"), vm.names)
         assertFalse(
             File(cacheDir("folder-gap"), "image_0001.jpg").exists(),
-            "a failed fetch must not leave a file behind for the next run to trust"
+            "a failed fetch must not leave a file behind for the next run to trust",
         )
         assertTrue(
             cacheDir("folder-gap").listFiles().orEmpty().none { it.name.endsWith(".tmp") },
-            "the download temp file must not survive"
+            "the download temp file must not survive",
         )
     }
 
@@ -254,7 +260,10 @@ class PicturesViewModelRemoteTest {
             folderId = "folder-cached",
             folderPath = "/Volumes/primary-only/Cached",
             imageCount = 2,
-        ) { fetches++; pngBytes() }
+        ) {
+            fetches++
+            pngBytes()
+        }
         awaitUntil("the first download") { first.images.size == 2 }
         assertEquals(2, fetches)
 
@@ -263,7 +272,10 @@ class PicturesViewModelRemoteTest {
             folderId = "folder-cached",
             folderPath = "/Volumes/primary-only/Cached",
             imageCount = 2,
-        ) { fetches++; pngBytes() }
+        ) {
+            fetches++
+            pngBytes()
+        }
         awaitUntil("the cached folder to reappear") { second.images.size == 2 }
 
         assertEquals(2, fetches, "a folder mirrored once must come off disk the next time")
@@ -387,7 +399,7 @@ class PicturesViewModelRemoteTest {
         awaitUntil("the mirrored image") { vm.images.size == 1 }
         assertNull(
             pm.selectedImagePath.value,
-            "downloading a folder in the background must not take over what is on screen"
+            "downloading a folder in the background must not take over what is on screen",
         )
     }
 
@@ -400,7 +412,10 @@ class PicturesViewModelRemoteTest {
             folderId = "folder-empty",
             folderPath = "/Volumes/primary-only/Empty",
             imageCount = 0,
-        ) { fetches++; pngBytes() }
+        ) {
+            fetches++
+            pngBytes()
+        }
 
         awaitUntil("the cache directory to be created") { cacheDir("folder-empty").isDirectory }
         assertEquals(0, fetches)

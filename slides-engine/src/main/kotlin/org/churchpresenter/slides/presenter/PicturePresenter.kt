@@ -17,12 +17,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.toComposeImageBitmap
-import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalWindowInfo
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.churchpresenter.core.models.presentation.AnimationType
+import org.churchpresenter.diagnostics.CrashReporter
+import org.churchpresenter.diagnostics.Log
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.slides.utils.PictureDecoder
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.failed_to_load_image
 import org.churchpresenter.strings.generated.resources.no_images
@@ -30,14 +37,8 @@ import org.churchpresenter.strings.generated.resources.presented_image
 import org.churchpresenter.strings.generated.resources.presented_slide
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.skia.Image
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
-import org.churchpresenter.core.models.presentation.AnimationType
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.slides.utils.PictureDecoder
-import org.churchpresenter.diagnostics.CrashReporter
 
 /** The white key-output's alpha for [PicturePresenter]/[SlidePresenter] — a slide's own translation
  *  carries the transition, not a fade, so slides always key fully opaque. */
@@ -66,7 +67,7 @@ fun PicturePresenter(
             Box(
                 modifier = modifier.fillMaxSize()
                     .background(Color.White)
-                    .alpha(pictureKeyAlpha(animationType, transitionAlpha))
+                    .alpha(pictureKeyAlpha(animationType, transitionAlpha)),
             )
         }
 
@@ -74,7 +75,7 @@ fun PicturePresenter(
         animationType == AnimationType.CROSSFADE && previousImagePath != null -> {
             Box(
                 modifier = modifier.fillMaxSize().background(Color.Black).clipToBounds(),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Box(modifier = Modifier.fillMaxSize().graphicsLayer { alpha = 1f - transitionAlpha }) {
                     ImageContent(previousImagePath, contentScale)
@@ -89,14 +90,14 @@ fun PicturePresenter(
         animationType == AnimationType.SLIDE_LEFT && previousImagePath != null -> {
             Box(
                 modifier = modifier.fillMaxSize().background(Color.Black).clipToBounds(),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Box(modifier = Modifier.fillMaxSize().graphicsLayer { translationX = -slideOffset * screenWidthPx }) {
                     ImageContent(previousImagePath, contentScale)
                 }
                 Box(
                     modifier = Modifier.fillMaxSize()
-                        .graphicsLayer { translationX = (1f - slideOffset) * screenWidthPx }
+                        .graphicsLayer { translationX = (1f - slideOffset) * screenWidthPx },
                 ) {
                     ImageContent(imagePath, contentScale)
                 }
@@ -107,14 +108,14 @@ fun PicturePresenter(
         animationType == AnimationType.SLIDE_RIGHT && previousImagePath != null -> {
             Box(
                 modifier = modifier.fillMaxSize().background(Color.Black).clipToBounds(),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Box(modifier = Modifier.fillMaxSize().graphicsLayer { translationX = slideOffset * screenWidthPx }) {
                     ImageContent(previousImagePath, contentScale)
                 }
                 Box(
                     modifier = Modifier.fillMaxSize()
-                        .graphicsLayer { translationX = -(1f - slideOffset) * screenWidthPx }
+                        .graphicsLayer { translationX = -(1f - slideOffset) * screenWidthPx },
                 ) {
                     ImageContent(imagePath, contentScale)
                 }
@@ -128,7 +129,7 @@ fun PicturePresenter(
                     .fillMaxSize()
                     .background(Color.Black)
                     .alpha(transitionAlpha),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 ImageContent(imagePath, contentScale)
             }
@@ -156,19 +157,19 @@ private fun ImageContent(currentImagePath: String?, contentScale: ContentScale) 
                 contentDescription = stringResource(Res.string.presented_image),
                 modifier = Modifier.fillMaxSize(),
                 contentScale = contentScale,
-                colorFilter = null
+                colorFilter = null,
             )
             LoadedPicture.Failed -> Text(
                 text = stringResource(Res.string.failed_to_load_image),
                 style = MaterialTheme.typography.headlineMedium,
-                color = Color.White
+                color = Color.White,
             )
         }
     } else {
         Text(
             text = stringResource(Res.string.no_images),
             style = MaterialTheme.typography.headlineMedium,
-            color = Color.White
+            color = Color.White,
         )
     }
 }
@@ -235,8 +236,14 @@ internal fun loadAndDownscaleImage(
     return try {
         PictureDecoder.decodeScaled(file, maxWidth, maxHeight, cover).toComposeImageBitmap()
     } catch (e: IOException) {
-        // The decoder wraps every way a picture fails to read in one.
-        CrashReporter.reportException(e, "Decoding picture for presenter")
+        // A picture nothing could decode carries Skia's refusal as its cause and is reported. One
+        // whose bytes could not be read at all -- a cloud folder that timed out, a share that went
+        // away -- is the file's trouble, not the decoder's.
+        if (e.cause is IllegalArgumentException) {
+            CrashReporter.reportException(e, "Decoding picture for presenter")
+        } else {
+            Log.warn("PicturePresenter", "Could not read picture ${file.name}: ${e.message}")
+        }
         null
     } catch (e: IllegalArgumentException) {
         // Skia refusing the pixels it was handed.
@@ -264,14 +271,14 @@ fun SlidePresenter(
             Box(
                 modifier = modifier.fillMaxSize()
                     .background(Color.White)
-                    .alpha(pictureKeyAlpha(animationType, transitionAlpha))
+                    .alpha(pictureKeyAlpha(animationType, transitionAlpha)),
             )
         }
 
         animationType == AnimationType.CROSSFADE && previousSlide != null -> {
             Box(
                 modifier = modifier.fillMaxSize().background(Color.Black).clipToBounds(),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Box(modifier = Modifier.fillMaxSize().graphicsLayer { alpha = 1f - transitionAlpha }) {
                     SlideBitmapContent(previousSlide)
@@ -285,14 +292,14 @@ fun SlidePresenter(
         animationType == AnimationType.SLIDE_LEFT && previousSlide != null -> {
             Box(
                 modifier = modifier.fillMaxSize().background(Color.Black).clipToBounds(),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Box(modifier = Modifier.fillMaxSize().graphicsLayer { translationX = -slideOffset * screenWidthPx }) {
                     SlideBitmapContent(previousSlide)
                 }
                 Box(
                     modifier = Modifier.fillMaxSize()
-                        .graphicsLayer { translationX = (1f - slideOffset) * screenWidthPx }
+                        .graphicsLayer { translationX = (1f - slideOffset) * screenWidthPx },
                 ) {
                     SlideBitmapContent(slide)
                 }
@@ -302,14 +309,14 @@ fun SlidePresenter(
         animationType == AnimationType.SLIDE_RIGHT && previousSlide != null -> {
             Box(
                 modifier = modifier.fillMaxSize().background(Color.Black).clipToBounds(),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Box(modifier = Modifier.fillMaxSize().graphicsLayer { translationX = slideOffset * screenWidthPx }) {
                     SlideBitmapContent(previousSlide)
                 }
                 Box(
                     modifier = Modifier.fillMaxSize()
-                        .graphicsLayer { translationX = -(1f - slideOffset) * screenWidthPx }
+                        .graphicsLayer { translationX = -(1f - slideOffset) * screenWidthPx },
                 ) {
                     SlideBitmapContent(slide)
                 }
@@ -322,7 +329,7 @@ fun SlidePresenter(
                     .fillMaxSize()
                     .background(Color.Black)
                     .alpha(transitionAlpha),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 SlideBitmapContent(slide)
             }
@@ -341,7 +348,7 @@ private fun SlideBitmapContent(slide: ImageBitmap?) {
             contentDescription = stringResource(Res.string.presented_slide),
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Fit,
-            filterQuality = FilterQuality.High
+            filterQuality = FilterQuality.High,
         )
     } else {
         Box(modifier = Modifier.fillMaxSize().background(Color.Black))

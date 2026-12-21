@@ -6,11 +6,11 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.cancel
 import org.churchpresenter.app.churchpresenter.utils.appTelemetryIdentity
-import org.churchpresenter.telemetry.ContactReporter
 import org.churchpresenter.helper.report.ChatSendResult
 import org.churchpresenter.settings.HelperSettings
 import org.churchpresenter.settings.isWickAvailable
 import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.telemetry.ContactReporter
 import org.churchpresenter.updater.UpdateCheckResult
 import java.util.concurrent.Executor
 import kotlin.test.AfterTest

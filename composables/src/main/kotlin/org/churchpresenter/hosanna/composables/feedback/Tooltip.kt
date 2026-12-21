@@ -38,11 +38,11 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.window.Popup
 import kotlinx.coroutines.delay
-import org.churchpresenter.theme.StateAlpha
-import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.defaults.TooltipDefaults
 import org.churchpresenter.hosanna.composables.model.TooltipPositionProvider
 import org.churchpresenter.hosanna.composables.model.TooltipWarmth
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.StateAlpha
 
 /**
  * Shows a short label beside [content] on hover or keyboard focus, such as an icon button's name. It works on
@@ -147,7 +147,7 @@ private fun TooltipPopup(text: String, shortcut: String?, shown: MutableTransiti
 @Composable
 internal fun TooltipLabel(text: String, shortcut: String?) {
     val colors = AppTheme.colors
-    val style = AppTheme.typography.captionStrong
+    val style = AppTheme.typography.captionSemiBold
     Row(
         modifier = Modifier
             .widthIn(max = TooltipDefaults.MaxWidth)

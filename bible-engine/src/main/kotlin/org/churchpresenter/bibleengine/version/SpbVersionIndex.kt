@@ -1,11 +1,11 @@
 package org.churchpresenter.bibleengine.version
 
+import org.churchpresenter.bibleengine.bible.EngineTranslation
 import org.churchpresenter.bibleengine.bible.Script
 import org.churchpresenter.bibleengine.bible.SpbLoader
 import org.churchpresenter.bibleengine.engine.AgreementScorer
 import java.io.File
 import java.io.RandomAccessFile
-import org.churchpresenter.bibleengine.bible.EngineTranslation
 
 /** `BbbbCcccVvvv`: the length of a verse code, and where its book, chapter and verse fields sit. */
 private const val CODE_LENGTH = 12
@@ -141,8 +141,9 @@ class SpbVersionIndex private constructor(
                 // Byte-level script sniff: ASCII letters vs the UTF-8 lead bytes of the Cyrillic block
                 // (0xD0/0xD1). Mask to unsigned — a Kotlin Byte is signed, so 0xD0 reads back as -48.
                 val ch = bytes[q].toInt() and UNSIGNED_BYTE_MASK
-                if ((ch in 'A'.code..'Z'.code) || (ch in 'a'.code..'z'.code)) latin++
-                else if (ch == CYRILLIC_LEAD_LOW || ch == CYRILLIC_LEAD_HIGH) cyrillic++
+                if ((ch in 'A'.code..'Z'.code) || (ch in 'a'.code..'z'.code)) {
+                    latin++
+                } else if (ch == CYRILLIC_LEAD_LOW || ch == CYRILLIC_LEAD_HIGH) cyrillic++
             }
         }
     }

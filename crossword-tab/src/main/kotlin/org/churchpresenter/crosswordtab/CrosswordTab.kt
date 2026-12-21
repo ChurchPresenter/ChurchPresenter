@@ -13,16 +13,13 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -34,26 +31,28 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.key.utf16CodePoint
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.churchpresenter.crosswordtab.data.CrosswordCell
+import org.churchpresenter.crosswordtab.data.CrosswordDecoder
+import org.churchpresenter.crosswordtab.data.CrosswordLayoutEngine
+import org.churchpresenter.crosswordtab.data.RenderedCrossword
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.crossword_all_done
 import org.churchpresenter.strings.generated.resources.crossword_ask_more
 import org.churchpresenter.strings.generated.resources.crossword_correct
 import org.churchpresenter.strings.generated.resources.crossword_wrong
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.crosswordtab.data.CrosswordCell
-import org.churchpresenter.crosswordtab.data.CrosswordDecoder
-import org.churchpresenter.crosswordtab.data.CrosswordLayoutEngine
-import org.churchpresenter.crosswordtab.data.RenderedCrossword
-import org.jetbrains.compose.resources.stringResource
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing16
+import org.jetbrains.compose.resources.stringResource
 
 private const val SETTLE_MS = 500L
 
@@ -76,7 +75,7 @@ private fun deserializeInput(s: String): Map<Pair<Int, Int>, Char> {
         if (parts.size != 2) return@mapNotNull null
         val row = parts[0].toIntOrNull() ?: return@mapNotNull null
         val col = parts[1].toIntOrNull() ?: return@mapNotNull null
-        val ch  = entry.getOrNull(colon + 1) ?: return@mapNotNull null
+        val ch = entry.getOrNull(colon + 1) ?: return@mapNotNull null
         (row to col) to ch
     }.toMap()
 }
@@ -85,7 +84,7 @@ private fun deserializeInput(s: String): Map<Pair<Int, Int>, Char> {
 fun CrosswordTab(
     modifier: Modifier = Modifier,
     appSettings: AppSettings,
-    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit
+    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
 ) {
     val msgCorrect = stringResource(Res.string.crossword_correct)
     val msgWrong = stringResource(Res.string.crossword_wrong)
@@ -147,7 +146,7 @@ fun CrosswordTab(
                 val allCompleted = unlockedLevel >= puzzles.size
 
                 // Header: level label + prev/next navigation
-                val canGoBack    = currentLevelIdx > 0
+                val canGoBack = currentLevelIdx > 0
                 val canGoForward = currentLevelIdx < maxAccessibleIdx
                 LevelHeader(
                     level = puzzle.level,
@@ -226,7 +225,7 @@ internal fun CrosswordCellBox(
         Box(
             modifier = modifier
                 .size(CELL_SIZE)
-                .background(AppTheme.colors.onPaper)
+                .background(AppTheme.colors.onPaper),
         )
         return
     }
@@ -239,7 +238,7 @@ internal fun CrosswordCellBox(
             .size(CELL_SIZE)
             .border(
                 width = if (isFocused) 2.dp else 1.dp,
-                color = if (isFocused) AppTheme.colors.paperMarker else AppTheme.colors.paperLine
+                color = if (isFocused) AppTheme.colors.paperMarker else AppTheme.colors.paperLine,
             )
             .background(if (isFocused) AppTheme.colors.paperMarkerContainer else AppTheme.colors.paper)
             .focusRequester(focusRequester)
@@ -249,17 +248,19 @@ internal fun CrosswordCellBox(
                 if (event.type != KeyEventType.KeyDown) return@onKeyEvent false
                 when {
                     event.key == Key.Backspace || event.key == Key.Delete -> {
-                        onClear(); true
+                        onClear()
+                        true
                     }
                     event.utf16CodePoint in 'A'.code..'Z'.code ||
-                    event.utf16CodePoint in 'a'.code..'z'.code -> {
-                        onCharInput(event.utf16CodePoint.toChar().uppercaseChar()); true
+                        event.utf16CodePoint in 'a'.code..'z'.code -> {
+                        onCharInput(event.utf16CodePoint.toChar().uppercaseChar())
+                        true
                     }
                     else -> false
                 }
             }
             .focusable(),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         if (cell.clueNumber != null) {
             Text(
@@ -268,13 +269,13 @@ internal fun CrosswordCellBox(
                 color = AppTheme.colors.onPaper,
                 modifier = Modifier
                     .align(Alignment.TopStart)
-                    .padding(spacing01)
+                    .padding(spacing01),
             )
         }
         Text(
             text = inputChar?.toString() ?: "",
-            style = AppTheme.typography.body.copy(fontWeight = FontWeight.Bold),
-            color = AppTheme.colors.onPaper
+            style = AppTheme.typography.bodyBold,
+            color = AppTheme.colors.onPaper,
         )
     }
 }

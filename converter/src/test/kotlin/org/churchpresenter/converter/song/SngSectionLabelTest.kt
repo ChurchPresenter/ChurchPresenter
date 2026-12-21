@@ -85,7 +85,7 @@ class SngSectionLabelTest {
             ---
             Chorus
             Chorus line
-            """.trimIndent()
+            """.trimIndent(),
         )
         assertEquals(listOf("Chorus", "Verse 1"), sectionsOf(text), "the declared order wins over file order")
     }
@@ -106,7 +106,7 @@ class SngSectionLabelTest {
             ---
             Verse 2
             Second verse line
-            """.trimIndent()
+            """.trimIndent(),
         )
         assertEquals(
             listOf("Verse 1", "Chorus", "Verse 2"),
@@ -128,7 +128,7 @@ class SngSectionLabelTest {
             ---
             Verse 2
             Second
-            """.trimIndent()
+            """.trimIndent(),
         )
         assertEquals(listOf("Verse 1", "Verse 2"), sectionsOf(text))
     }
@@ -147,7 +147,7 @@ class SngSectionLabelTest {
             ---
             Verse 2
             Second
-            """.trimIndent()
+            """.trimIndent(),
         )
         assertEquals(listOf("Verse 1", "Chorus", "Verse 2"), sectionsOf(text))
     }
@@ -181,7 +181,7 @@ class SngSectionLabelTest {
             ---
             Verse 2
             Second
-            """.trimIndent()
+            """.trimIndent(),
         )
         assertEquals(listOf("Verse 2", "Verse 1"), sectionsOf(text))
     }

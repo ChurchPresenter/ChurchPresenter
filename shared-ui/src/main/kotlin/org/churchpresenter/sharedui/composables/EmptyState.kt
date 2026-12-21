@@ -1,11 +1,5 @@
 package org.churchpresenter.sharedui.composables
 
-import org.churchpresenter.theme.AppRadius
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.icons.generated.resources.ic_download
 import androidx.compose.foundation.background
 import androidx.compose.foundation.draganddrop.dragAndDropTarget
 import androidx.compose.foundation.layout.Arrangement
@@ -18,8 +12,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
@@ -43,11 +35,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.jetbrains.compose.resources.DrawableResource
-import org.jetbrains.compose.resources.painterResource
-import java.awt.datatransfer.DataFlavor
-import java.awt.datatransfer.Transferable
-import java.io.File
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_download
+import org.churchpresenter.theme.AppRadius
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
@@ -55,6 +49,12 @@ import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.spacing24
+import org.jetbrains.compose.resources.DrawableResource
+import org.jetbrains.compose.resources.painterResource
+import java.awt.datatransfer.DataFlavor
+import java.awt.datatransfer.Transferable
+import java.io.File
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 private val TILE_SIZE = 56.dp
 private val TILE_ICON_SIZE = 26.dp
@@ -207,7 +207,7 @@ fun EmptyStateSecondaryButton(label: String, icon: DrawableResource, onClick: ()
     StandardButton(
         text = label,
         onClick = onClick,
-            hierarchy = ButtonHierarchy.Secondary,
+        hierarchy = ButtonHierarchy.Secondary,
         intent = ButtonIntent.Neutral,
         icon = painterResource(icon),
     )
@@ -247,7 +247,10 @@ private fun DrawScope.drawDropOutline(primary: Color) {
     val radius = CornerRadius(AppRadius.L.toPx())
     drawRoundRect(primary.copy(alpha = DROP_FILL_ALPHA), Offset(inset, inset), size, radius)
     drawRoundRect(
-        primary.copy(alpha = DROP_BORDER_ALPHA), Offset(inset, inset), size, radius,
+        primary.copy(alpha = DROP_BORDER_ALPHA),
+        Offset(inset, inset),
+        size,
+        radius,
         style = Stroke(
             width = DROP_STROKE.toPx(),
             pathEffect = PathEffect.dashPathEffect(floatArrayOf(DROP_DASH.dp.toPx(), DROP_GAP.dp.toPx())),

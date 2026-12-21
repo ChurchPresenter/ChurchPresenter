@@ -160,7 +160,7 @@ class AnnouncementsViewModelTest {
         vm.timerMode = Constants.TIMER_MODE_DURATION
         vm.timerMinutes = 1
         vm.timerHours = 5
-        vm.timerHours = 0   // a large negative delta
+        vm.timerHours = 0 // a large negative delta
         vm.timerMinutes = 0
         assertTrue(vm.timerRemaining >= 0, "remaining was ${vm.timerRemaining}")
     }

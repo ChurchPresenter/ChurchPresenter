@@ -1,30 +1,30 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.app.churchpresenter.remote.RemoteSongSelection
-import org.churchpresenter.core.models.songs.SongItem
+import androidx.compose.runtime.State
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.runBlocking
-import androidx.compose.runtime.State
-import androidx.compose.runtime.mutableStateOf
+import org.churchpresenter.app.churchpresenter.remote.RemoteSongSelection
+import org.churchpresenter.bible.SpbFixture
+import org.churchpresenter.bibletab.BibleViewModel
+import org.churchpresenter.bibletab.bibleFixture
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.liveoutput.PresenterManager
+import org.churchpresenter.server.SelectBibleVerseRequest
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.BibleTranslationSettings
-import org.churchpresenter.statistics.StatisticsManager
-import org.churchpresenter.statistics.withStatsHome
-import org.churchpresenter.bible.SpbFixture
-import org.churchpresenter.bibletab.bibleFixture
-import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.server.SelectBibleVerseRequest
 import org.churchpresenter.sharedui.models.Tabs
-import org.churchpresenter.bibletab.BibleViewModel
 import org.churchpresenter.slides.viewmodel.PicturesViewModel
 import org.churchpresenter.slides.viewmodel.PresentationViewModel
-import org.churchpresenter.liveoutput.PresenterManager
+import org.churchpresenter.statistics.StatisticsManager
+import org.churchpresenter.statistics.withStatsHome
 import java.awt.image.BufferedImage
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -35,8 +35,8 @@ import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
-import kotlin.test.assertNull
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 @OptIn(ExperimentalTestApi::class)
@@ -432,7 +432,9 @@ class RemoteCommandEffectsTest {
         emit(
             flows.selectVerse,
             SelectBibleVerseRequest(
-                bookName = "John", chapter = 3, verseNumber = 16,
+                bookName = "John",
+                chapter = 3,
+                verseNumber = 16,
                 verseText = "For God so loved the world",
             ),
         )
@@ -450,8 +452,11 @@ class RemoteCommandEffectsTest {
         emit(
             flows.selectVerse,
             SelectBibleVerseRequest(
-                bookName = "John", chapter = 3, verseNumber = 16,
-                verseText = "…", verseRange = "16-18",
+                bookName = "John",
+                chapter = 3,
+                verseNumber = 16,
+                verseText = "…",
+                verseRange = "16-18",
             ),
         )
 
@@ -493,7 +498,11 @@ class RemoteCommandEffectsTest {
         val flows = Flows()
         effects(flows)
         val item = ScheduleItem.PresentationItem(
-            id = "1", filePath = "/decks/sermon.pptx", fileName = "sermon.pptx", slideCount = 3, fileType = "pptx",
+            id = "1",
+            filePath = "/decks/sermon.pptx",
+            fileName = "sermon.pptx",
+            slideCount = 3,
+            fileType = "pptx",
         )
 
         emit(flows.selectPresentation, item)
@@ -513,7 +522,10 @@ class RemoteCommandEffectsTest {
         val flows = Flows()
         effects(flows)
         val item = ScheduleItem.MediaItem(
-            id = "1", mediaUrl = "/clips/welcome.mp4", mediaTitle = "welcome", mediaType = "local",
+            id = "1",
+            mediaUrl = "/clips/welcome.mp4",
+            mediaTitle = "welcome",
+            mediaType = "local",
         )
 
         emit(flows.selectMedia, item)

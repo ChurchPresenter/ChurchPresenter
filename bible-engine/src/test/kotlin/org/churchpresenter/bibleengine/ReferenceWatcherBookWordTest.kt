@@ -15,7 +15,11 @@ class ReferenceWatcherBookWordTest {
     }
 
     private fun sticky(book: Int? = null, chapter: Int? = null, expiresAt: Long = 0L) =
-        TestSticky().also { it.watchBook = book; it.watchChapter = chapter; it.watchExpiresAt = expiresAt }
+        TestSticky().also {
+            it.watchBook = book
+            it.watchChapter = chapter
+            it.watchExpiresAt = expiresAt
+        }
 
     private fun feed(s: TestSticky, utterance: String) = ReferenceWatcher.process(utterance, s, 1_000L)
 

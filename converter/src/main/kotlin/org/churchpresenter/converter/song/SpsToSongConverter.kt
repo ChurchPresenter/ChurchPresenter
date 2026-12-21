@@ -1,7 +1,6 @@
 package org.churchpresenter.converter.song
 
 import org.churchpresenter.converter.library.TextUtils
-
 import java.io.File
 import java.nio.charset.StandardCharsets
 import java.nio.file.Files
@@ -15,18 +14,18 @@ data class SpsSong(
     val tune: String = "",
     val author: String = "",
     val composer: String = "",
-    val lyrics: List<String> = emptyList()
+    val lyrics: List<String> = emptyList(),
 )
 
 data class SpsParseResult(
     val songbookName: String,
-    val songs: List<SpsSong>
+    val songs: List<SpsSong>,
 )
 
 data class SpsConversionResult(
     val songsConverted: Int,
     val songbookFolder: String,
-    val errors: List<String>
+    val errors: List<String>,
 )
 
 object SpsToSongConverter {
@@ -139,8 +138,8 @@ object SpsToSongConverter {
                             tune = parts[TEXT_COLUMN_TUNE],
                             author = parts[TEXT_COLUMN_AUTHOR],
                             composer = parts[TEXT_COLUMN_COMPOSER],
-                            lyrics = lyrics
-                        )
+                            lyrics = lyrics,
+                        ),
                     )
                 }
             }
@@ -170,7 +169,7 @@ object SpsToSongConverter {
 
             val stmt = c.createStatement()
             val rs = stmt.executeQuery(
-                "SELECT number, title, category, tune, words, music, song_text FROM Songs ORDER BY number"
+                "SELECT number, title, category, tune, words, music, song_text FROM Songs ORDER BY number",
             )
             while (rs.next()) {
                 val songText = rs.getString(COLUMN_SONG_TEXT) ?: ""
@@ -183,8 +182,8 @@ object SpsToSongConverter {
                         tune = (rs.getString(COLUMN_TUNE) ?: "").trim(),
                         author = (rs.getString(COLUMN_AUTHOR) ?: "").trim(),
                         composer = (rs.getString(COLUMN_COMPOSER) ?: "").trim(),
-                        lyrics = lyrics
-                    )
+                        lyrics = lyrics,
+                    ),
                 )
             }
             rs.close()
@@ -294,10 +293,10 @@ object SpsToSongConverter {
 
     private fun sanitizeName(name: String): String {
         return name
-            .replace(Regex("""[/\\:*?"<>|]"""), " ")   // Windows-illegal chars
-            .replace(Regex("""[\x00-\x1F\x7F]"""), "")  // control characters
+            .replace(Regex("""[/\\:*?"<>|]"""), " ") // Windows-illegal chars
+            .replace(Regex("""[\x00-\x1F\x7F]"""), "") // control characters
             .replace(Regex("""[^\p{Print}\p{L}\p{M}\p{N}\p{P}\p{Z}]"""), " ") // non-printable
-            .replace(Regex("""\s+"""), " ")              // collapse whitespace
+            .replace(Regex("""\s+"""), " ") // collapse whitespace
             .trim()
     }
 
@@ -307,6 +306,6 @@ object SpsToSongConverter {
 
     private data class LyricSection(
         val type: String,
-        val lines: List<String>
+        val lines: List<String>,
     )
 }

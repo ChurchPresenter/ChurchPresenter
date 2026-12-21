@@ -1,7 +1,7 @@
 package org.churchpresenter.presentationengine.keynote
 
-import org.churchpresenter.presentationengine.keynote.KnFields as F
 import java.awt.Color
+import org.churchpresenter.presentationengine.keynote.KnFields as F
 
 /** Shape and character styles, fills and colours, resolved through the TSS parent chain. */
 internal object KeynoteStyleResolver {
@@ -16,7 +16,7 @@ internal object KeynoteStyleResolver {
         val fill: KnFill?,
         val strokeColor: Color?,
         val strokeWidthPt: Double,
-        val opacity: Double
+        val opacity: Double,
     )
 
     class CharProps(
@@ -24,7 +24,7 @@ internal object KeynoteStyleResolver {
         val fontSize: Double?,
         val bold: Boolean?,
         val italic: Boolean?,
-        val color: Color?
+        val color: Color?,
     )
 
     /** Whether [fileName]'s extension is one the renderer can draw. */

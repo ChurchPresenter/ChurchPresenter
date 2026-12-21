@@ -3,9 +3,9 @@ package org.churchpresenter.liveoutput
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.core.models.bible.SelectedVerse
+import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.sharedui.models.Presenting
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -15,7 +15,10 @@ import kotlin.test.assertTrue
 class PresenterTransitionEffectsTest {
 
     private val verse = SelectedVerse(
-        bookName = "John", chapter = 3, verseNumber = 16, verseText = "For God so loved the world"
+        bookName = "John",
+        chapter = 3,
+        verseNumber = 16,
+        verseText = "For God so loved the world",
     )
     private val section = LyricSection(type = "verse", lines = listOf("Amazing grace"))
 

@@ -62,7 +62,10 @@ object ContactReporter {
     const val WEB_CONTACT_URL = "https://www.churchpresenter.org/contact"
     private const val ENDPOINT = "https://www.churchpresenter.org/api/contact-app"
 
-    private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+        encodeDefaults = true
+    }
 
     private val http by lazy {
         HttpClient(CIO) {

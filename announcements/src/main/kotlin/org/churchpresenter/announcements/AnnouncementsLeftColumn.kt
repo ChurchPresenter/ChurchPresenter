@@ -1,22 +1,9 @@
 package org.churchpresenter.announcements
 
-import org.churchpresenter.sharedui.composables.HexColorField
-import org.churchpresenter.theme.spacing04
-import org.churchpresenter.theme.spacing06
-import org.churchpresenter.theme.spacing08
-import org.churchpresenter.theme.spacing10
-import org.churchpresenter.theme.spacing12
-import org.churchpresenter.theme.spacing16
-
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.sharedui.composables.tabMovesFocus
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.sharedui.guide.guideTarget
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.gestures.Orientation
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -28,54 +15,65 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Tv
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.unit.dp
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.shadow_opacity
-import org.churchpresenter.strings.generated.resources.shadow_size
-import org.churchpresenter.strings.generated.resources.color
-import org.churchpresenter.strings.generated.resources.tooltip_shadow
-import org.churchpresenter.strings.generated.resources.tooltip_underline
-import org.churchpresenter.strings.generated.resources.tooltip_italic
-import org.churchpresenter.strings.generated.resources.tooltip_bold
-import org.churchpresenter.strings.generated.resources.align_right
-import org.churchpresenter.strings.generated.resources.align_center
-import org.churchpresenter.strings.generated.resources.align_left
-import org.churchpresenter.strings.generated.resources.tooltip_add_to_schedule
-import org.churchpresenter.strings.generated.resources.tooltip_go_live
-import org.churchpresenter.strings.generated.resources.tooltip_send_to_stage_monitor
-import org.churchpresenter.strings.generated.resources.tooltip_hide_from_stage_monitor
-import org.churchpresenter.strings.generated.resources.announcement_text_hint
-import org.churchpresenter.strings.generated.resources.font_size
-import org.churchpresenter.strings.generated.resources.font_type
-import androidx.compose.material.icons.Icons
-import org.churchpresenter.strings.generated.resources.text_color
-import org.churchpresenter.sharedui.composables.FontSettingsDropdown
-import org.churchpresenter.sharedui.composables.NumberSettingsTextField
-import org.churchpresenter.hosanna.composables.button.TextAlignmentButtons
-import org.churchpresenter.hosanna.composables.model.TextAlignment
-import org.churchpresenter.hosanna.composables.button.TextStyleToggles
-import org.churchpresenter.hosanna.composables.model.TextStyleToggle
 import androidx.compose.ui.state.ToggleableState
+import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.TextAlignmentButtons
+import org.churchpresenter.hosanna.composables.button.TextStyleToggles
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.TextAlignment
+import org.churchpresenter.hosanna.composables.model.TextStyleToggle
+import org.churchpresenter.icons.generated.resources.ic_playlist_add
 import org.churchpresenter.settings.utils.Constants
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.sharedui.composables.DragHandle
+import org.churchpresenter.sharedui.composables.FontSettingsDropdown
+import org.churchpresenter.sharedui.composables.HexColorField
+import org.churchpresenter.sharedui.composables.NumberSettingsTextField
 import org.churchpresenter.sharedui.composables.SettingsScrollbar
 import org.churchpresenter.sharedui.composables.SettingsScrollbarGutter
-import org.churchpresenter.sharedui.composables.DragHandle
 import org.churchpresenter.sharedui.composables.bibleListCard
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.sharedui.composables.tabMovesFocus
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.align_center
+import org.churchpresenter.strings.generated.resources.align_left
+import org.churchpresenter.strings.generated.resources.align_right
+import org.churchpresenter.strings.generated.resources.announcement_text_hint
+import org.churchpresenter.strings.generated.resources.color
+import org.churchpresenter.strings.generated.resources.font_size
+import org.churchpresenter.strings.generated.resources.font_type
+import org.churchpresenter.strings.generated.resources.shadow_opacity
+import org.churchpresenter.strings.generated.resources.shadow_size
+import org.churchpresenter.strings.generated.resources.text_color
+import org.churchpresenter.strings.generated.resources.tooltip_add_to_schedule
+import org.churchpresenter.strings.generated.resources.tooltip_bold
+import org.churchpresenter.strings.generated.resources.tooltip_go_live
+import org.churchpresenter.strings.generated.resources.tooltip_hide_from_stage_monitor
+import org.churchpresenter.strings.generated.resources.tooltip_italic
+import org.churchpresenter.strings.generated.resources.tooltip_send_to_stage_monitor
+import org.churchpresenter.strings.generated.resources.tooltip_shadow
+import org.churchpresenter.strings.generated.resources.tooltip_underline
 import org.jetbrains.compose.resources.painterResource
-import androidx.compose.material.icons.filled.Tv
-import org.churchpresenter.icons.generated.resources.ic_playlist_add
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.button.IconButton
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 /*
  * The Announcements tab's left column: the text card, with its actions, input and formatting, and
@@ -128,7 +126,7 @@ private fun AnnouncementsTabScope.AnnouncementsTextCard(viewModel: Announcements
             .fillMaxWidth()
             .padding(top = spacing04)
             .bibleListCard()
-            .onSizeChanged { textCardHeightPx = it.height }
+            .onSizeChanged { textCardHeightPx = it.height },
     ) {
         AnnouncementsTextActions(viewModel)
         AnnouncementsTextInput(viewModel)
@@ -193,15 +191,18 @@ private fun AnnouncementsTabScope.AnnouncementsTextActions(viewModel: Announceme
             .fillMaxWidth()
             .padding(start = spacing16, end = spacing16, top = spacing12, bottom = spacing08),
         horizontalArrangement = Arrangement.spacedBy(spacing06, Alignment.End),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         if (output != null) {
             if (canSendToStageMonitor) {
                 StageMonitorToggle(
                     sent = isSentToStageMonitor,
                     label = stringResource(
-                        if (isSentToStageMonitor) Res.string.tooltip_hide_from_stage_monitor
-                        else Res.string.tooltip_send_to_stage_monitor,
+                        if (isSentToStageMonitor) {
+                            Res.string.tooltip_hide_from_stage_monitor
+                        } else {
+                            Res.string.tooltip_send_to_stage_monitor
+                        },
                     ),
                     onToggle = { toggleStageMonitor(viewModel, viewModel.text, stopTicker = true) },
                     modifier = Modifier.guideTarget(GuideTargets.ANNOUNCEMENT_TO_STAGE),
@@ -222,7 +223,7 @@ private fun AnnouncementsTabScope.AnnouncementsTextActions(viewModel: Announceme
                             timerTextColor = "#FFFFFF",
                             timerExpiredText = "",
                             timerMode = Constants.TIMER_MODE_DURATION,
-                        )
+                        ),
                     )
                 },
                 enabled = viewModel.text.isNotBlank(),
@@ -231,22 +232,26 @@ private fun AnnouncementsTabScope.AnnouncementsTextActions(viewModel: Announceme
         if (onAddToSchedule != null) {
             val addLabel = stringResource(Res.string.tooltip_add_to_schedule)
             Tooltip(text = addLabel) {
-            IconButton(
-                icon = painterResource(IconRes.drawable.ic_playlist_add),
-                contentDescription = stringResource(Res.string.tooltip_add_to_schedule),
-                onClick = { onAddToSchedule.invoke(viewModel.buildSettings().copy(
-                    timerHours = 0,
-                    timerMinutes = 0,
-                    timerSeconds = 0,
-                    timerTextColor = "#FFFFFF",
-                    timerExpiredText = "",
-                    timerMode = Constants.TIMER_MODE_DURATION,
-                )) },
-                enabled = viewModel.text.isNotBlank(),
-                modifier = Modifier.guideTarget(GuideTargets.ANNOUNCEMENT_ADD_TO_SCHEDULE),
-                hierarchy = ButtonHierarchy.Primary,
-                intent = ButtonIntent.Neutral,
-            )
+                IconButton(
+                    icon = painterResource(IconRes.drawable.ic_playlist_add),
+                    contentDescription = stringResource(Res.string.tooltip_add_to_schedule),
+                    onClick = {
+                        onAddToSchedule.invoke(
+                            viewModel.buildSettings().copy(
+                                timerHours = 0,
+                                timerMinutes = 0,
+                                timerSeconds = 0,
+                                timerTextColor = "#FFFFFF",
+                                timerExpiredText = "",
+                                timerMode = Constants.TIMER_MODE_DURATION,
+                            ),
+                        )
+                    },
+                    enabled = viewModel.text.isNotBlank(),
+                    modifier = Modifier.guideTarget(GuideTargets.ANNOUNCEMENT_ADD_TO_SCHEDULE),
+                    hierarchy = ButtonHierarchy.Primary,
+                    intent = ButtonIntent.Neutral,
+                )
             }
         }
         if (output != null) {
@@ -269,7 +274,10 @@ private fun AnnouncementsTabScope.AnnouncementsTextInput(viewModel: Announcement
     // ── Text input ────────────────────────────────────────────────
     TextField(
         value = viewModel.text,
-        onValueChange = { viewModel.text = it; viewModel.saveToSettings(onSettingsChange) },
+        onValueChange = {
+            viewModel.text = it
+            viewModel.saveToSettings(onSettingsChange)
+        },
         modifier = Modifier
             .fillMaxWidth()
             .padding(start = spacing16, end = spacing16, bottom = spacing08)
@@ -277,8 +285,11 @@ private fun AnnouncementsTabScope.AnnouncementsTextInput(viewModel: Announcement
             .testTag(ANNOUNCEMENTS_TEXT_BOX_TAG)
             .guideTarget(GuideTargets.ANNOUNCEMENT_TEXT)
             .then(
-                if (shownTextHeightPx > 0f) Modifier.height(with(density) { shownTextHeightPx.toDp() })
-                else Modifier
+                if (shownTextHeightPx > 0f) {
+                    Modifier.height(with(density) { shownTextHeightPx.toDp() })
+                } else {
+                    Modifier
+                },
             )
             .tabMovesFocus(),
         placeholder = stringResource(Res.string.announcement_text_hint),
@@ -297,12 +308,15 @@ private fun AnnouncementsTabScope.AnnouncementsFormattingBar(viewModel: Announce
             .padding(start = spacing16, end = spacing16, bottom = spacing12),
         horizontalArrangement = Arrangement.spacedBy(spacing04),
         verticalArrangement = Arrangement.spacedBy(spacing06),
-        itemVerticalAlignment = Alignment.CenterVertically
+        itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         HexColorField(
             label = stringResource(Res.string.text_color),
             color = viewModel.textColor,
-            onColorChange = { viewModel.textColor = it; viewModel.saveToSettings(onSettingsChange) },
+            onColorChange = {
+                viewModel.textColor = it
+                viewModel.saveToSettings(onSettingsChange)
+            },
         )
         val styleNames = mapOf(
             TextStyleToggle.Bold to stringResource(Res.string.tooltip_bold),
@@ -364,13 +378,19 @@ private fun AnnouncementsTabScope.AnnouncementsFormattingBar(viewModel: Announce
             label = stringResource(Res.string.font_type),
             value = viewModel.fontType,
             fonts = availableFonts,
-            onValueChange = { viewModel.fontType = it; viewModel.saveToSettings(onSettingsChange) },
+            onValueChange = {
+                viewModel.fontType = it
+                viewModel.saveToSettings(onSettingsChange)
+            },
         )
         NumberSettingsTextField(
             label = stringResource(Res.string.font_size),
             initialText = viewModel.fontSize,
             range = 8..200,
-            onValueChange = { viewModel.fontSize = it; viewModel.saveToSettings(onSettingsChange) },
+            onValueChange = {
+                viewModel.fontSize = it
+                viewModel.saveToSettings(onSettingsChange)
+            },
         )
     }
 }
@@ -383,10 +403,8 @@ private fun AnnouncementsTabScope.AnnouncementsSettingsCard(viewModel: Announcem
             modifier = Modifier
                 .fillMaxWidth()
                 .verticalScroll(settingsScroll)
-                .padding(
-                    start = spacing16, top = spacing16, bottom = spacing16, end = spacing16 + SettingsScrollbarGutter,
-                ),
-            verticalArrangement = Arrangement.spacedBy(spacing10)
+                .padding(start = 16.dp, top = 16.dp, bottom = 16.dp, end = 16.dp + SettingsScrollbarGutter),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             AnnouncementsTimerSection(viewModel)
         } // end settings column
@@ -407,5 +425,8 @@ private val SHADOW_OPACITY_RANGE = 10..100
 
 /** The styles an announcement's text can switch: no strikethrough. */
 private val ANNOUNCEMENT_TEXT_STYLES = setOf(
-    TextStyleToggle.Bold, TextStyleToggle.Italic, TextStyleToggle.Underline, TextStyleToggle.Shadow,
+    TextStyleToggle.Bold,
+    TextStyleToggle.Italic,
+    TextStyleToggle.Underline,
+    TextStyleToggle.Shadow,
 )

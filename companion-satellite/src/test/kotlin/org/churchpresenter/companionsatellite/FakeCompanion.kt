@@ -116,7 +116,7 @@ internal class FakeCompanion(
         send(
             "KEY-STATE DEVICEID=\"$deviceId\" CONTROLID=\"$controlId\" PRESSED=${if (pressed) 1 else 0} " +
                 "TYPE=\"BUTTON\" BITMAP=\"$bitmap\" COLOR=\"$color\" TEXTCOLOR=\"$textColor\" " +
-                "TEXT=\"$encodedText\" LOCATION=\"$page/$row/$column\" "
+                "TEXT=\"$encodedText\" LOCATION=\"$page/$row/$column\" ",
         )
     }
 
@@ -136,7 +136,10 @@ internal class FakeCompanion(
     private fun send(line: String) {
         val sock = out.get() ?: return
         runCatching {
-            sock.getOutputStream().apply { write((line + "\n").toByteArray(Charsets.UTF_8)); flush() }
+            sock.getOutputStream().apply {
+                write((line + "\n").toByteArray(Charsets.UTF_8))
+                flush()
+            }
         }.onFailure { if (it !is IOException) throw it }
     }
 

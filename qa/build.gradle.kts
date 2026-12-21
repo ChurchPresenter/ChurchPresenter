@@ -11,15 +11,15 @@ plugins {
 
 dependencies {
     // The port to the live output this tab declares against.
-    api(projects.outputApi)
-    implementation(projects.sharedUi)
-    implementation(projects.strings)
-    implementation(projects.icons)
-    implementation(projects.coreModels)
-    implementation(projects.settings)
-    implementation(projects.theme)
-    implementation(projects.composables)
-    implementation(projects.diagnostics)
+    api(project(":output-api"))
+    implementation(project(":shared-ui"))
+    implementation(project(":strings"))
+    implementation(project(":icons"))
+    implementation(project(":core-models"))
+    implementation(project(":settings"))
+    implementation(project(":theme"))
+    implementation(project(":composables"))
+    implementation(project(":diagnostics"))
 
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.coroutines.swing)
@@ -31,19 +31,19 @@ dependencies {
     implementation(libs.compose.material.icons.extended)
 
     // The tab-driving helpers and FakeQAOutput, shared with :composeApp's QA screenshot suite.
-    testFixturesImplementation(projects.coreModels)
-    testFixturesImplementation(projects.settings)
-    testFixturesImplementation(projects.theme)
-    testFixturesImplementation(projects.sharedUi)
+    testFixturesImplementation(project(":core-models"))
+    testFixturesImplementation(project(":settings"))
+    testFixturesImplementation(project(":theme"))
+    testFixturesImplementation(project(":shared-ui"))
     // PinnedFonts, which every screenshot of the tab is taken inside.
-    testFixturesImplementation(testFixtures(projects.sharedUi))
+    testFixturesImplementation(testFixtures(project(":shared-ui")))
     testFixturesImplementation(compose.desktop.currentOs)
     testFixturesImplementation(libs.compose.material3)
     testFixturesImplementation(libs.compose.uiTest)
 
     testImplementation(kotlin("test"))
-    testImplementation(testFixtures(projects.coreModels))
-    testImplementation(testFixtures(projects.sharedUi))
+    testImplementation(testFixtures(project(":core-models")))
+    testImplementation(testFixtures(project(":shared-ui")))
     testImplementation(libs.compose.uiTestJunit4)
     testImplementation(libs.compose.uiTest)
     testImplementation(libs.kotlinx.coroutines.test)

@@ -22,10 +22,12 @@ class BibleSttStatusTest {
         sttReconnecting: Boolean = false,
         sttConnectError: Boolean = false,
         sttConnecting: Boolean = false,
-    ) = bibleSttStatus(BibleSttSignals(
-        engineStartFailed, noBibleSelected, sttConnected, engineConnected, engineSttDown,
-        sttReceiving, hasDetectedReferences, sttReconnecting, sttConnectError, sttConnecting,
-    ))
+    ) = bibleSttStatus(
+        BibleSttSignals(
+            engineStartFailed, noBibleSelected, sttConnected, engineConnected, engineSttDown,
+            sttReceiving, hasDetectedReferences, sttReconnecting, sttConnectError, sttConnecting,
+        ),
+    )
 
     // ── each case in isolation ─────────────────────────────────────────────────
 

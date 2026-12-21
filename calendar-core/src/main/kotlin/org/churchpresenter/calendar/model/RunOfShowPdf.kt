@@ -312,13 +312,20 @@ private fun PDPageContentStream.fillOutline(shape: Shape, x: Float, baseline: Fl
             PathIterator.SEG_MOVETO -> moveTo(points[0].x, points[0].y)
             PathIterator.SEG_LINETO -> lineTo(points[0].x, points[0].y)
             PathIterator.SEG_QUADTO -> curveTo(
-                last.x + QUAD_TO_CUBIC * (points[0].x - last.x), last.y + QUAD_TO_CUBIC * (points[0].y - last.y),
+                last.x + QUAD_TO_CUBIC * (points[0].x - last.x),
+                last.y + QUAD_TO_CUBIC * (points[0].y - last.y),
                 points[1].x + QUAD_TO_CUBIC * (points[0].x - points[1].x),
                 points[1].y + QUAD_TO_CUBIC * (points[0].y - points[1].y),
-                points[1].x, points[1].y,
+                points[1].x,
+                points[1].y,
             )
             PathIterator.SEG_CUBICTO -> curveTo(
-                points[0].x, points[0].y, points[1].x, points[1].y, points[2].x, points[2].y,
+                points[0].x,
+                points[0].y,
+                points[1].x,
+                points[1].y,
+                points[2].x,
+                points[2].y,
             )
             PathIterator.SEG_CLOSE -> closePath()
         }

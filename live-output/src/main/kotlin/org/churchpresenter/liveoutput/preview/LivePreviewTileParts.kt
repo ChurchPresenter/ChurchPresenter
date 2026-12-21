@@ -1,31 +1,19 @@
 package org.churchpresenter.liveoutput.preview
 
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.web.offscreen.OffscreenWebView
-import org.churchpresenter.presenter.LocalBandOutgoing
-import org.churchpresenter.presenter.LocalBandSongLineIndex
-import org.churchpresenter.presenter.LocalLottieBandClock
-import org.churchpresenter.presenter.LocalTitleSlideClock
-import org.churchpresenter.presenter.LowerThirdLayout
-import org.churchpresenter.presenter.showsContentFor
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
-import androidx.compose.runtime.CompositionLocalProvider
-import org.churchpresenter.liveoutput.OverlayModes
-import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.LockOpen
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -35,6 +23,34 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.liveoutput.OutputLayers
+import org.churchpresenter.liveoutput.OutputSurface
+import org.churchpresenter.liveoutput.OutputSurfaceKind
+import org.churchpresenter.liveoutput.OverlayModes
+import org.churchpresenter.liveoutput.PresenterManager
+import org.churchpresenter.liveoutput.ScreenHold
+import org.churchpresenter.liveoutput.StageMonitorScreen
+import org.churchpresenter.liveoutput.drawsOverContent
+import org.churchpresenter.liveoutput.unlockedModeFor
+import org.churchpresenter.media.viewmodel.LocalMediaViewModel
+import org.churchpresenter.presenter.LocalBandOutgoing
+import org.churchpresenter.presenter.LocalBandSongLineIndex
+import org.churchpresenter.presenter.LocalLottieBandClock
+import org.churchpresenter.presenter.LocalTitleSlideClock
+import org.churchpresenter.presenter.LowerThirdLayout
+import org.churchpresenter.presenter.showsContentFor
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.ScreenAssignment
+import org.churchpresenter.settings.offersTranspose
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.mode
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.utils.OutputSize
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.fill_badge
 import org.churchpresenter.strings.generated.resources.live_preview_nothing
@@ -42,32 +58,16 @@ import org.churchpresenter.strings.generated.resources.lock_screen_to_tab
 import org.churchpresenter.strings.generated.resources.screen_blank_badge
 import org.churchpresenter.strings.generated.resources.screen_held_badge
 import org.churchpresenter.strings.generated.resources.screen_locked_badge
-import org.churchpresenter.liveoutput.ScreenHold
 import org.churchpresenter.strings.generated.resources.unlock_screen
-import org.churchpresenter.liveoutput.StageMonitorScreen
-import org.churchpresenter.settings.offersTranspose
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.settings.ScreenAssignment
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.sharedui.utils.OutputSize
-import org.churchpresenter.media.viewmodel.LocalMediaViewModel
-import org.churchpresenter.liveoutput.OutputLayers
-import org.churchpresenter.liveoutput.OutputSurface
-import org.churchpresenter.liveoutput.OutputSurfaceKind
-import org.churchpresenter.liveoutput.PresenterManager
-import org.churchpresenter.liveoutput.drawsOverContent
-import org.churchpresenter.liveoutput.unlockedModeFor
 import org.churchpresenter.stt.STTManager
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.composables.mode
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing24
+import org.churchpresenter.web.offscreen.OffscreenWebView
+import org.jetbrains.compose.resources.stringResource
 
 /** A stage monitor output's preview: its confidence layout, scaled into the tile. */
 @Composable
@@ -113,7 +113,7 @@ internal fun PreviewStageMonitor(
             qaSettings = outputSettings.qaSettings,
             displayedDictionaryEntry = displayedDictionaryEntry,
             dictionarySettings = outputSettings.dictionarySettings,
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier.fillMaxSize(),
         )
     }
 }
@@ -164,19 +164,22 @@ internal fun PreviewWebsiteMirror(presenterManager: PresenterManager, profile: O
             bitmap = snapshot,
             contentDescription = null,
             modifier = Modifier.fillMaxSize(),
-            contentScale = ContentScale.FillBounds
+            contentScale = ContentScale.FillBounds,
         )
     } else {
         Box(
             modifier = Modifier.fillMaxSize().background(Color(PREVIEW_BACKGROUND)),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             Text(
-                text = if (presenterManager.websiteUrl.value.isBlank()) stringResource(Res.string.live_preview_nothing)
-                       else presenterManager.websiteUrl.value,
+                text = if (presenterManager.websiteUrl.value.isBlank()) {
+                    stringResource(Res.string.live_preview_nothing)
+                } else {
+                    presenterManager.websiteUrl.value
+                },
                 color = AppTheme.colors.shine.copy(alpha = 0.5f),
                 fontSize = AppTheme.typography.captionSmall.fontSize,
-                maxLines = 2
+                maxLines = 2,
             )
         }
     }
@@ -206,10 +209,10 @@ private fun BoxScope.LockControl(
     IconButton(
         icon = if (lockedMode != null) Icons.Filled.Lock else Icons.Filled.LockOpen,
         contentDescription = if (lockedMode != null) {
-                stringResource(Res.string.unlock_screen)
-            } else {
-                stringResource(Res.string.lock_screen_to_tab)
-            },
+            stringResource(Res.string.unlock_screen)
+        } else {
+            stringResource(Res.string.lock_screen_to_tab)
+        },
         onClick = { onToggleLock(if (lockedMode != null) null else effectiveMode) },
         modifier = Modifier
             .align(Alignment.BottomEnd)
@@ -252,7 +255,7 @@ internal fun BoxScope.PreviewBadges(
                 .align(Alignment.BottomStart)
                 .padding(start = spacing04, end = spacing04, top = spacing04, bottom = spacing04 + bottomInset)
                 .background(Color(LIVE_BADGE_COLOR), AppTheme.shapes.badge)
-                .padding(horizontal = spacing04, vertical = spacing02)
+                .padding(horizontal = spacing04, vertical = spacing02),
         )
     }
 
@@ -277,7 +280,7 @@ internal fun BoxScope.PreviewBadges(
                         bottom = bottomInset + if (rawAssignment.hasKeyOutput) spacing24 else spacing04,
                     )
                     .background(Color(LOCK_BADGE_COLOR), AppTheme.shapes.badge)
-                    .padding(horizontal = spacing04, vertical = spacing02)
+                    .padding(horizontal = spacing04, vertical = spacing02),
             )
         }
 
@@ -306,7 +309,7 @@ internal fun BoxScope.PreviewBadges(
                 .align(Alignment.TopEnd)
                 .padding(spacing04)
                 .background(AppTheme.colors.projector.copy(alpha = 0.5f), AppTheme.shapes.badge)
-                .padding(horizontal = spacing04, vertical = spacing02)
+                .padding(horizontal = spacing04, vertical = spacing02),
         )
     }
 
@@ -317,7 +320,7 @@ internal fun BoxScope.PreviewBadges(
                 .align(Alignment.BottomCenter)
                 .padding(bottom = spacing06)
                 .background(AppTheme.colors.projector.copy(alpha = 0.6f), AppTheme.shapes.tag)
-                .padding(horizontal = spacing08, vertical = spacing04)
+                .padding(horizontal = spacing08, vertical = spacing04),
         ) {
             AnimatedEqualizer()
         }
@@ -331,11 +334,17 @@ internal fun previewShowsSomething(
     profile: OutputProfile,
 ): Boolean =
     (effectiveMode != Presenting.NONE && showsContentFor(effectiveMode, profile)) ||
-        (effectiveMode == presenterManager.unlockedModeFor(profile) &&
-            (presenterManager.overlays.value.any { profile.drawsOverContent(it) && showsContentFor(it, profile) } ||
-                listOf(Presenting.MESSAGE, Presenting.PROPS).any {
-                    presenterManager.isLive(it) && showsContentFor(it, profile)
-                }))
+        (
+            effectiveMode == presenterManager.unlockedModeFor(profile) &&
+                (
+                    presenterManager.overlays.value.any {
+                        profile.drawsOverContent(it) && showsContentFor(it, profile)
+                    } ||
+                        listOf(Presenting.MESSAGE, Presenting.PROPS).any {
+                            presenterManager.isLive(it) && showsContentFor(it, profile)
+                        }
+                    )
+            )
 
 /**
  * The tile's slide crossfading between modes, and the overlays up over it, each inside the output's
@@ -367,7 +376,14 @@ internal fun PreviewModeLayers(
         ) {
             LowerThirdLayout(mode, profile, outputSettings, showsBackground) {
                 PreviewMode(
-                    mode, presenterManager, profile, outputSettings, showsBackground, primaryRole, qaUrl, sttManager,
+                    mode,
+                    presenterManager,
+                    profile,
+                    outputSettings,
+                    showsBackground,
+                    primaryRole,
+                    qaUrl,
+                    sttManager,
                 )
             }
         }

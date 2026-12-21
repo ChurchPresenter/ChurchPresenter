@@ -2,7 +2,6 @@
 
 package org.churchpresenter.presenter.screenshot
 
-import org.churchpresenter.core.models.songs.SectionTranslation
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -17,32 +16,33 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.unit.dp
 import io.github.takahirom.roborazzi.captureRoboImage
+import org.churchpresenter.core.models.bible.SelectedVerse
+import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.core.models.songs.SectionTranslation
+import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.core.models.songs.SongTuning
 import org.churchpresenter.core.models.text.TextBackdrop
 import org.churchpresenter.core.models.text.TextOutline
+import org.churchpresenter.presenter.BiblePresenter
+import org.churchpresenter.presenter.SongPresenter
+import org.churchpresenter.presenter.titleSlideSection
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BackgroundConfig
 import org.churchpresenter.settings.BackgroundSettings
 import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.BibleTranslationSettings
-import org.churchpresenter.presenter.titleSlideSection
-import org.churchpresenter.core.models.songs.SongItem
-import org.churchpresenter.core.models.songs.SongTuning
 import org.churchpresenter.settings.SongCreditStyle
 import org.churchpresenter.settings.SongSettings
-import org.churchpresenter.core.models.songs.LyricSection
-import org.churchpresenter.core.models.bible.SelectedVerse
-import org.churchpresenter.presenter.BiblePresenter
-import org.churchpresenter.presenter.SongPresenter
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.sharedui.screenshot.SCREENSHOT_ROOT
+import org.jetbrains.compose.resources.decodeToImageBitmap
 import java.awt.Color
 import java.awt.GradientPaint
 import java.awt.image.BufferedImage
 import java.io.File
 import javax.imageio.ImageIO
 import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.SCREENSHOT_ROOT
-import org.jetbrains.compose.resources.decodeToImageBitmap
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
 
 /**
  * The portrait/mobile-aspect counterpart of [PresenterLowerThirdScreenshotTest] -- every one of its
@@ -176,7 +176,7 @@ class PresenterPortraitLowerThirdScreenshotTest {
                 gradientTopOpacity = 0f,
                 gradientBottomColor = "#1B2A5B",
                 gradientBottomOpacity = 0.95f,
-            )
+            ),
         ),
     )
 
@@ -193,7 +193,7 @@ class PresenterPortraitLowerThirdScreenshotTest {
         "song_background_image",
         song(),
         songBackground(
-            BackgroundConfig(backgroundType = Constants.BACKGROUND_IMAGE, backgroundImage = photo().absolutePath)
+            BackgroundConfig(backgroundType = Constants.BACKGROUND_IMAGE, backgroundImage = photo().absolutePath),
         ),
     )
 
@@ -391,7 +391,7 @@ class PresenterPortraitLowerThirdScreenshotTest {
         "bible_background_image",
         listOf(verse()),
         bibleBackground(
-            BackgroundConfig(backgroundType = Constants.BACKGROUND_IMAGE, backgroundImage = photo().absolutePath)
+            BackgroundConfig(backgroundType = Constants.BACKGROUND_IMAGE, backgroundImage = photo().absolutePath),
         ),
     )
 

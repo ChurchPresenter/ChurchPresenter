@@ -23,9 +23,9 @@ class BibleAdjustModelTest {
     private fun bible(): BibleSettings {
         val base = BibleSettings(
             translations = listOf(
-            BibleTranslationSettings(fileName = "kjv.spb"),
-            BibleTranslationSettings(fileName = "rst.spb"),
-        ),
+                BibleTranslationSettings(fileName = "kjv.spb"),
+                BibleTranslationSettings(fileName = "rst.spb"),
+            ),
         )
         return base.copy(
             textBoxes = mapOf(

@@ -31,7 +31,10 @@ class ProjectionSettingsTabDontUseTest {
 
     private fun row(index: Int, x: Int, w: Int, h: Int, profile: String = "p0") = ScreenAssignment(
         targetDisplay = index,
-        targetBoundsX = x, targetBoundsY = 0, targetBoundsW = w, targetBoundsH = h,
+        targetBoundsX = x,
+        targetBoundsY = 0,
+        targetBoundsW = w,
+        targetBoundsH = h,
         activeProfileId = profile,
     )
 

@@ -2,7 +2,6 @@
 
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.app.churchpresenter.remote.RemoteSongSelection
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -26,22 +25,12 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runComposeUiTest
-import java.io.File
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 import kotlinx.coroutines.runBlocking
+import org.churchpresenter.app.churchpresenter.remote.RemoteSongSelection
 import org.churchpresenter.calendar.PresetStore
 import org.churchpresenter.companionsurface.CompanionSatelliteViewModel
-import org.churchpresenter.core.models.songs.SongItem
-import org.churchpresenter.settings.CompanionSatelliteSettings
-import org.churchpresenter.settings.WindowLayoutSettings
-import org.churchpresenter.settings.InstanceLinkRole
-import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.settings.ScreenAssignment
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.statistics.StatisticsManager
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.qa.QAManager
 import org.churchpresenter.schedule.SCHEDULE_ROW_CARD_TAG
@@ -50,11 +39,22 @@ import org.churchpresenter.schedule.ScheduleToolbarIconSize
 import org.churchpresenter.server.InstanceLinkStatus
 import org.churchpresenter.server.ScheduleItemDto
 import org.churchpresenter.server.SelectBibleVerseRequest
+import org.churchpresenter.settings.CompanionSatelliteSettings
+import org.churchpresenter.settings.InstanceLinkRole
+import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.QuickBackground
+import org.churchpresenter.settings.ScreenAssignment
+import org.churchpresenter.settings.WindowLayoutSettings
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.models.Tabs
+import org.churchpresenter.statistics.StatisticsManager
 import org.churchpresenter.stt.STTManager
 import org.churchpresenter.theme.ThemeMode
+import java.io.File
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 /**
  * The root composable, actually composed.
@@ -122,7 +122,7 @@ class MainDesktopComposeTest : MainDesktopComposeHarness() {
         settings().copy(
             maximizedLayout = WindowLayoutSettings(schedulePanelCollapsed = true, previewPanelCollapsed = true),
             windowedLayout = WindowLayoutSettings(schedulePanelCollapsed = true, previewPanelCollapsed = true),
-        )
+        ),
     )
 
     @Test
@@ -130,7 +130,7 @@ class MainDesktopComposeTest : MainDesktopComposeHarness() {
         settings().copy(
             maximizedLayout = WindowLayoutSettings(schedulePanelCollapsed = true),
             windowedLayout = WindowLayoutSettings(schedulePanelCollapsed = true),
-        )
+        ),
     )
 
     @Test
@@ -138,7 +138,7 @@ class MainDesktopComposeTest : MainDesktopComposeHarness() {
         settings().copy(
             maximizedLayout = WindowLayoutSettings(previewPanelCollapsed = true),
             windowedLayout = WindowLayoutSettings(previewPanelCollapsed = true),
-        )
+        ),
     )
 
     // ── Optional wiring the root only builds when it is configured ──────────────
@@ -149,8 +149,8 @@ class MainDesktopComposeTest : MainDesktopComposeHarness() {
             companionSatelliteConnections = listOf(
                 CompanionSatelliteSettings(host = "10.0.0.2", showInLeftSidebar = true),
                 CompanionSatelliteSettings(host = "10.0.0.3", showInRightSidebar = true),
-            )
-        )
+            ),
+        ),
     )
 
     @Test
@@ -161,8 +161,8 @@ class MainDesktopComposeTest : MainDesktopComposeHarness() {
                 CompanionSatelliteSettings(host = "10.0.0.4", showInLeftSidebar = true),
                 CompanionSatelliteSettings(host = "10.0.0.3", showInRightSidebar = true),
                 CompanionSatelliteSettings(host = "10.0.0.5", showInRightSidebar = true),
-            )
-        )
+            ),
+        ),
     )
 
     // ── The remote commands the root listens for ───────────────────────────────
@@ -451,7 +451,7 @@ class MainDesktopComposeTest : MainDesktopComposeHarness() {
                     ScreenAssignment(activeProfileId = "stage"),
                 ),
             ),
-        )
+        ),
     )
 
     // ── With pictures actually on disk ─────────────────────────────────────────
@@ -1001,8 +1001,10 @@ class MainDesktopComposeTest : MainDesktopComposeHarness() {
             choose(ScheduleToolbarIconSize.SMALL.menuTag)
             val sized = wiring.settingsChanges.last()(base)
             assertEquals(ScheduleToolbarIconSize.SMALL.name, sized.scheduleToolbarIconSize)
-            choose("schedule_options_legacy_actions")
-            assertEquals(!base.scheduleLegacyRowActions, wiring.settingsChanges.last()(base).scheduleLegacyRowActions)
+            choose("schedule_row_buttons_UNDER_TITLE")
+            val rowed = wiring.settingsChanges.last()(base)
+            assertEquals("UNDER_TITLE", rowed.scheduleRowButtons)
+            assertTrue(rowed.scheduleLegacyRowActions)
             choose(ScheduleToolbarButton.ZOOM.menuTag)
             assertTrue(ScheduleToolbarButton.ZOOM.name in wiring.settingsChanges.last()(base).hiddenScheduleButtons)
         }

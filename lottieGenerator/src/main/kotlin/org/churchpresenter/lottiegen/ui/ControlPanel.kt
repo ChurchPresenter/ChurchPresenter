@@ -1,31 +1,24 @@
 package org.churchpresenter.lottiegen.ui
 
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.VerticalScrollbar
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import androidx.compose.foundation.layout.RowScope
-import org.churchpresenter.lottiegen.ControlTag
-import org.churchpresenter.lottiegen.NoControlTag
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.surface.AlertDialog
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -34,11 +27,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.lottiegen.ControlTag
 import org.churchpresenter.lottiegen.LottieGenState
+import org.churchpresenter.lottiegen.NoControlTag
 import org.churchpresenter.lottiegen.band.BandFontPicker
 import org.churchpresenter.lottiegen.ui.components.LottieTextField
 import org.churchpresenter.theme.AppTheme
@@ -46,7 +44,6 @@ import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing10
-import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
 
 /** The ranges every numeric field in this panel is clamped to. */
@@ -68,7 +65,7 @@ internal const val MAX_NUDGE_EM = 1f
 internal fun FieldRow(content: @Composable RowScope.() -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(spacing06)
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         content()
     }
@@ -83,39 +80,37 @@ private fun PanelHeader() {
             .height(Tokens.HeaderHeight)
             .padding(horizontal = spacing16),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing10)
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
     ) {
         Box(
             modifier = Modifier
                 .size(26.dp)
                 .clip(AppTheme.shapes.tile)
                 .background(Tokens.LogoChipBg),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             // A lower third in miniature: a frame with a caption bar across its lower edge.
             Box(
                 modifier = Modifier
                     .size(width = 14.dp, height = 11.dp)
                     .border(1.3.dp, Tokens.LogoIcon, AppTheme.shapes.mark),
-                contentAlignment = Alignment.BottomStart
+                contentAlignment = Alignment.BottomStart,
             ) {
                 Box(
                     modifier = Modifier
                         .padding(start = spacing02, bottom = spacing01)
                         .size(width = 8.dp, height = 2.6.dp)
                         .clip(AppTheme.shapes.hairline)
-                        .background(Tokens.LogoIcon)
+                        .background(Tokens.LogoIcon),
                 )
             }
         }
         Text(
             Strings.appTitle,
             modifier = Modifier.weight(1f),
-            fontSize = AppTheme.typography.subtitle.fontSize,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = (-0.21).sp,
+            style = AppTheme.typography.subtitleBold,
             color = Tokens.TitleText,
-            maxLines = 1
+            maxLines = 1,
         )
     }
 }
@@ -135,7 +130,7 @@ fun ControlPanel(
         modifier = Modifier
             .fillMaxHeight()
             .width(panelWidth)
-            .background(Tokens.PanelBg)
+            .background(Tokens.PanelBg),
     ) {
         PanelHeader()
         Box(Modifier.fillMaxWidth().height(1.dp).background(Tokens.CardBorder))
@@ -145,13 +140,8 @@ fun ControlPanel(
                 modifier = Modifier
                     .fillMaxSize()
                     .verticalScroll(scrollState)
-                    .padding(
-                        start = spacing12,
-                        end = spacing12 + PANEL_SCROLLBAR_GUTTER,
-                        top = spacing10,
-                        bottom = spacing16,
-                    ),
-                verticalArrangement = Arrangement.spacedBy(spacing06)
+                    .padding(start = 13.dp, end = 13.dp + PANEL_SCROLLBAR_GUTTER, top = 10.dp, bottom = 18.dp),
+                verticalArrangement = Arrangement.spacedBy(7.dp),
             ) {
                 CanvasSection(viewModel)
                 StyleLayoutSection(viewModel)
@@ -174,24 +164,31 @@ fun ControlPanel(
 
     if (showBatchImport) {
         AlertDialog(
-            onDismissRequest = { showBatchImport = false; batchImportText = "" },
-            title = { Text(
-                Strings.batchImportTitle,
-                fontSize = AppTheme.typography.title.fontSize,
-                fontWeight = FontWeight.Bold,
-                color = Tokens.TitleText,
-            ) },
+            onDismissRequest = {
+                showBatchImport = false
+                batchImportText = ""
+            },
+            title = {
+                Text(
+                    Strings.batchImportTitle,
+                    style = AppTheme.typography.titleBold,
+                    color = Tokens.TitleText,
+                )
+            },
             text = {
                 Column {
-                    Text(Strings.batchImportHint, fontSize = AppTheme.typography.caption.fontSize,
-                        color = Tokens.LabelText)
+                    Text(
+                        Strings.batchImportHint,
+                        fontSize = AppTheme.typography.caption.fontSize,
+                        color = Tokens.LabelText,
+                    )
                     Spacer(Modifier.height(8.dp))
                     LottieTextField(
                         value = batchImportText,
                         onValueChange = { batchImportText = it },
                         modifier = Modifier.fillMaxWidth().height(200.dp),
                         singleLine = false,
-                        placeholder = Strings.batchImportPlaceholder
+                        placeholder = Strings.batchImportPlaceholder,
                     )
                 }
             },
@@ -206,11 +203,14 @@ fun ControlPanel(
             dismissButton = {
                 StandardButton(
                     Strings.cancelBtn,
-                    { showBatchImport = false; batchImportText = "" },
+                    {
+                        showBatchImport = false
+                        batchImportText = ""
+                    },
                     hierarchy = ButtonHierarchy.Secondary,
                     intent = ButtonIntent.Neutral,
                 )
-            }
+            },
         )
     }
 }

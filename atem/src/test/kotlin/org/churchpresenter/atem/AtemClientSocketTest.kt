@@ -154,7 +154,7 @@ class AtemClientSocketTest {
         // The captured 307 KB frame took 221 chunks across two grants; this reproduces that
         // shape in miniature — 10 chunks per grant against a payload needing more than 10.
         FakeAtemSwitcher(grantChunkSize = 400, chunksPerGrant = 10).use { fake ->
-            val payload = frame(9_000)   // 23 chunks of 400 ⇒ 3 grants
+            val payload = frame(9_000) // 23 chunks of 400 ⇒ 3 grants
             fake.expectedTransferBytes = payload.data.size
             val client = connected(fake)
             try {
@@ -259,8 +259,11 @@ class AtemClientSocketTest {
             val commit = fake.commandsNamed("SMPC").single()
             val frameCount = ((commit[commit.size - 2].toInt() and 0xFF) shl 8) or
                 (commit[commit.size - 1].toInt() and 0xFF)
-            assertEquals(3, frameCount,
-                "the commit carries the frame count")
+            assertEquals(
+                3,
+                frameCount,
+                "the commit carries the frame count",
+            )
         }
     }
 
@@ -411,7 +414,10 @@ class AtemClientSocketTest {
         FakeAtemSwitcher().use { fake ->
             runBlocking {
                 AtemClient.cutKey(
-                    "127.0.0.1", fake.port, AtemKey(useDsk = false, mixEffect = 0, keyer = 0), onAir = true,
+                    "127.0.0.1",
+                    fake.port,
+                    AtemKey(useDsk = false, mixEffect = 0, keyer = 0),
+                    onAir = true,
                 )
             }
             assertTrue(fake.commandsNamed("CKOn").isNotEmpty(), "the keyer command reached the switcher")
@@ -589,7 +595,10 @@ class AtemClientSocketTest {
             try {
                 runBlocking {
                     client.uploadClipEncoded(
-                        slot = 1, frameCount = 1, name = "stateless", nextFrame = { payload },
+                        slot = 1,
+                        frameCount = 1,
+                        name = "stateless",
+                        nextFrame = { payload },
                     )
                 }
             } finally {
@@ -632,7 +641,7 @@ class AtemClientSocketTest {
                 runBlocking { client.uploadStillEncoded(0, payload, "ack") }
                 assertTrue(
                     client.inFlightCount() <= 1,
-                    "only the unawaited unlock may remain, got ${client.inFlightCount()}"
+                    "only the unawaited unlock may remain, got ${client.inFlightCount()}",
                 )
             } finally {
                 client.disconnect()
@@ -661,7 +670,7 @@ class AtemClientSocketTest {
             assertTrue(error.message!!.contains("closed"), "names the real cause, was: ${error.message}")
             assertTrue(
                 elapsed < 1_000,
-                "fails immediately rather than waiting out the 8s command timeout, took ${elapsed}ms"
+                "fails immediately rather than waiting out the 8s command timeout, took ${elapsed}ms",
             )
             assertTrue(fake.commandsNamed("CKOn").isEmpty(), "nothing reached the switcher")
         }
@@ -688,7 +697,7 @@ class AtemClientSocketTest {
                 assertContentEquals(
                     byteArrayOf(0x12, 0x34),
                     fake.lastCommandSessionId(),
-                    "commands go out with the assigned session id"
+                    "commands go out with the assigned session id",
                 )
             } finally {
                 client.disconnect()

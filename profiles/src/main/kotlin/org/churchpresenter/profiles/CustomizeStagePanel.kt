@@ -1,7 +1,5 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.presenter.BibleStyleTarget
-import org.churchpresenter.presenter.SongStyleTarget
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -17,6 +15,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.presenter.BibleLottieStillFrame
+import org.churchpresenter.presenter.BibleStyleTarget
+import org.churchpresenter.presenter.SongStyleTarget
 import org.churchpresenter.presenter.resolveAboveBand
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleTranslationSettings
@@ -221,7 +221,7 @@ private fun BackgroundStage(
                     Modifier
                         .fillMaxWidth()
                         .weight(1f - band)
-                        .then(if (above != null && !checker) Modifier.background(above) else Modifier)
+                        .then(if (above != null && !checker) Modifier.background(above) else Modifier),
                 ) {
                     if (checker) PreviewCheckerboard(Modifier.fillMaxSize())
                 }

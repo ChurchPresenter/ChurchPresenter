@@ -5,19 +5,19 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertHeightIsEqualTo
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
-import androidx.compose.ui.test.assertHeightIsEqualTo
-import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -303,7 +303,9 @@ class DropdownSelectorTest {
         setContent {
             MaterialTheme {
                 DropdownSelector(
-                    label = "Fruit", items = listOf("Pear", "Plum"), selected = selected,
+                    label = "Fruit",
+                    items = listOf("Pear", "Plum"),
+                    selected = selected,
                     onSelectedChange = { selected = it },
                 )
             }

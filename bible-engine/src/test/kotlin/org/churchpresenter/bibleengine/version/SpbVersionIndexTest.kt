@@ -82,7 +82,8 @@ class SpbVersionIndexTest {
 
     @Test fun `section header rows are not indexed as verses`() {
         val file = writeSpb(
-            "ENG_HDR.spb", "HDR",
+            "ENG_HDR.spb",
+            "HDR",
             listOf(Triple("B040C018V000", 0, "A section heading")) + cyrillicVerses,
         )
         val index = assertNotNull(SpbVersionIndex.build(file, mutableMapOf()))
@@ -118,7 +119,8 @@ class SpbVersionIndexTest {
         val a = writeSpb("ENG_AAA.spb", "AAA", rich)
         val b = writeSpb("ENG_BBB.spb", "BBB", rich.map { it.copy(third = it.third.replace(".", ",")) })
         val c = writeSpb(
-            "ENG_CCC.spb", "CCC",
+            "ENG_CCC.spb",
+            "CCC",
             rich.mapIndexed { i, v ->
                 v.copy(third = "текст$i совсем другими незнакомыми выражениями оборотами лексикой перевода")
             },
@@ -136,7 +138,8 @@ class SpbVersionIndexTest {
         // label would be incoherent to report anyway.
         writeSpb("RUS_A.spb", "RST", cyrillicVerses)
         writeSpb(
-            "RUS_B.spb", "RST",
+            "RUS_B.spb",
+            "RST",
             cyrillicVerses.map { it.copy(third = "(22:1) «${it.third}» иными словами совсем") },
         )
         Config.bibleRoot = dir.absolutePath
@@ -146,7 +149,8 @@ class SpbVersionIndexTest {
     @Test fun `the selected bibles are indexed even when the cap would exclude them`() {
         repeat(3) { i ->
             writeSpb(
-                "ENG_A$i.spb", "A$i",
+                "ENG_A$i.spb",
+                "A$i",
                 cyrillicVerses.map { it.copy(third = "вариант $i уникальный текст стиха здесь") },
             )
         }
@@ -217,11 +221,13 @@ class SpbVersionIndexTest {
 
     @Test fun `a corpus that loads cleanly reports no skips at all`() {
         writeSpb(
-            "ENG_AAA.spb", "AAA",
+            "ENG_AAA.spb",
+            "AAA",
             cyrillicVerses.map { it.copy(third = "первый перевод уникальными словами здесь") },
         )
         writeSpb(
-            "ENG_BBB.spb", "BBB",
+            "ENG_BBB.spb",
+            "BBB",
             cyrillicVerses.map { it.copy(third = "второй совсем другой лексикой оборотами") },
         )
         Config.bibleRoot = dir.absolutePath

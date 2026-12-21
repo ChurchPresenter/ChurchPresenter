@@ -2,20 +2,20 @@
 
 package org.churchpresenter.lowerthird
 
-import kotlin.test.assertTrue
-import kotlin.test.assertFalse
-import androidx.compose.ui.test.onAllNodesWithContentDescription
-import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.test.onNodeWithText
-import kotlin.test.assertNotNull
-import kotlin.test.assertEquals
-import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
 import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
+import kotlin.test.assertTrue
 
 /**
  * What the Lower Third tab makes of the folder it is pointed at.
@@ -124,7 +124,10 @@ class LowerThirdFolderTest {
         var openedOn: String? = null
         var onSaved: (() -> Unit)? = null
 
-        lowerThirdTab(folder = dir, onOpenLottieGen = { folder, saved -> openedOn = folder; onSaved = saved }) { _ ->
+        lowerThirdTab(folder = dir, onOpenLottieGen = { folder, saved ->
+            openedOn = folder
+            onSaved = saved
+        }) { _ ->
             onNodeWithText("Generate").performClick()
             waitForIdle()
             assertEquals(dir.absolutePath, openedOn, "the generator saves where this tab reads")
@@ -162,8 +165,10 @@ class LowerThirdFolderTest {
             assertEquals(1, reports.removeAsked, "it asked first")
             assertFalse(File(folder, "Welcome.json").exists())
             assertTrue(File(folder, "Notices.json").exists(), "the other preset is left alone")
-            assertTrue(onAllNodesWithText(LowerThirdLabel.SELECT_PRESET).fetchSemanticsNodes().isNotEmpty(),
-                "the open preset was the one removed, so nothing is open now")
+            assertTrue(
+                onAllNodesWithText(LowerThirdLabel.SELECT_PRESET).fetchSemanticsNodes().isNotEmpty(),
+                "the open preset was the one removed, so nothing is open now",
+            )
         }
     }
 

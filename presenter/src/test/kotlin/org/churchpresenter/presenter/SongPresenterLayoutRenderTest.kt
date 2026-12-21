@@ -11,10 +11,10 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.core.models.songs.SectionTranslation
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.settings.utils.Constants
 import kotlin.test.Test
 import kotlin.test.assertTrue
@@ -82,8 +82,11 @@ class SongPresenterLayoutRenderTest {
     fun `the title slide is drawn in the title's size, not the lyrics'`() {
         val settings = AppSettings(
             songSettings = SongSettings(
-                titleFontSize = 20, lyricsFontSize = 70, lyricsFontSizeAutoFit = false,
-                titleDisplay = Constants.NONE, showNumber = Constants.NONE,
+                titleFontSize = 20,
+                lyricsFontSize = 70,
+                lyricsFontSizeAutoFit = false,
+                titleDisplay = Constants.NONE,
+                showNumber = Constants.NONE,
                 // Off, so the line measured is the title alone: the number would share it at
                 // its own size.
                 titleSlideShowSongNumber = false,
@@ -112,9 +115,12 @@ class SongPresenterLayoutRenderTest {
     fun `title and number in the same row when aligned the same way`() {
         val settings = AppSettings(
             songSettings = SongSettings(
-                titlePosition = Constants.ABOVE_VERSE, titleDisplay = Constants.EVERY_PAGE,
-                songNumberPosition = Constants.ABOVE_VERSE, showNumber = Constants.EVERY_PAGE,
-                titleHorizontalAlignment = Constants.LEFT, songNumberHorizontalAlignment = Constants.LEFT,
+                titlePosition = Constants.ABOVE_VERSE,
+                titleDisplay = Constants.EVERY_PAGE,
+                songNumberPosition = Constants.ABOVE_VERSE,
+                showNumber = Constants.EVERY_PAGE,
+                titleHorizontalAlignment = Constants.LEFT,
+                songNumberHorizontalAlignment = Constants.LEFT,
                 songNumberBeforeTitle = true,
             ),
         )
@@ -128,9 +134,12 @@ class SongPresenterLayoutRenderTest {
     fun `the title follows the number when number-before-title is turned off`() {
         val settings = AppSettings(
             songSettings = SongSettings(
-                titlePosition = Constants.ABOVE_VERSE, titleDisplay = Constants.EVERY_PAGE,
-                songNumberPosition = Constants.ABOVE_VERSE, showNumber = Constants.EVERY_PAGE,
-                titleHorizontalAlignment = Constants.CENTER, songNumberHorizontalAlignment = Constants.CENTER,
+                titlePosition = Constants.ABOVE_VERSE,
+                titleDisplay = Constants.EVERY_PAGE,
+                songNumberPosition = Constants.ABOVE_VERSE,
+                showNumber = Constants.EVERY_PAGE,
+                titleHorizontalAlignment = Constants.CENTER,
+                songNumberHorizontalAlignment = Constants.CENTER,
                 songNumberBeforeTitle = false,
             ),
         )
@@ -144,9 +153,12 @@ class SongPresenterLayoutRenderTest {
     fun `title and number right aligned still share the row`() {
         val settings = AppSettings(
             songSettings = SongSettings(
-                titlePosition = Constants.ABOVE_VERSE, titleDisplay = Constants.EVERY_PAGE,
-                songNumberPosition = Constants.ABOVE_VERSE, showNumber = Constants.EVERY_PAGE,
-                titleHorizontalAlignment = Constants.RIGHT, songNumberHorizontalAlignment = Constants.RIGHT,
+                titlePosition = Constants.ABOVE_VERSE,
+                titleDisplay = Constants.EVERY_PAGE,
+                songNumberPosition = Constants.ABOVE_VERSE,
+                showNumber = Constants.EVERY_PAGE,
+                titleHorizontalAlignment = Constants.RIGHT,
+                songNumberHorizontalAlignment = Constants.RIGHT,
                 songNumberBeforeTitle = true,
             ),
         )
@@ -160,9 +172,12 @@ class SongPresenterLayoutRenderTest {
     fun `title and number stack when their alignments differ`() {
         val settings = AppSettings(
             songSettings = SongSettings(
-                titlePosition = Constants.ABOVE_VERSE, titleDisplay = Constants.EVERY_PAGE,
-                songNumberPosition = Constants.ABOVE_VERSE, showNumber = Constants.EVERY_PAGE,
-                titleHorizontalAlignment = Constants.LEFT, songNumberHorizontalAlignment = Constants.RIGHT,
+                titlePosition = Constants.ABOVE_VERSE,
+                titleDisplay = Constants.EVERY_PAGE,
+                songNumberPosition = Constants.ABOVE_VERSE,
+                showNumber = Constants.EVERY_PAGE,
+                titleHorizontalAlignment = Constants.LEFT,
+                songNumberHorizontalAlignment = Constants.RIGHT,
             ),
         )
         present(settings) {
@@ -175,8 +190,10 @@ class SongPresenterLayoutRenderTest {
     fun `an unnumbered song still shows a title configured alongside a number`() {
         val settings = AppSettings(
             songSettings = SongSettings(
-                titlePosition = Constants.ABOVE_VERSE, titleDisplay = Constants.EVERY_PAGE,
-                songNumberPosition = Constants.ABOVE_VERSE, showNumber = Constants.EVERY_PAGE,
+                titlePosition = Constants.ABOVE_VERSE,
+                titleDisplay = Constants.EVERY_PAGE,
+                songNumberPosition = Constants.ABOVE_VERSE,
+                showNumber = Constants.EVERY_PAGE,
             ),
         )
         present(settings, lyricSection = section(number = 0)) {
@@ -191,8 +208,10 @@ class SongPresenterLayoutRenderTest {
     fun `auto-fit reserves height for a title and number placed above the verse`() {
         val settings = AppSettings(
             songSettings = SongSettings(
-                titlePosition = Constants.ABOVE_VERSE, titleDisplay = Constants.EVERY_PAGE,
-                songNumberPosition = Constants.ABOVE_VERSE, showNumber = Constants.EVERY_PAGE,
+                titlePosition = Constants.ABOVE_VERSE,
+                titleDisplay = Constants.EVERY_PAGE,
+                songNumberPosition = Constants.ABOVE_VERSE,
+                showNumber = Constants.EVERY_PAGE,
             ),
         )
         val first = section(title = "Amazing Grace", number = 42)
@@ -282,7 +301,8 @@ class SongPresenterLayoutRenderTest {
     fun `a title above the verse with no number configured still reserves its height`() {
         val settings = AppSettings(
             songSettings = SongSettings(
-                titlePosition = Constants.ABOVE_VERSE, titleDisplay = Constants.EVERY_PAGE,
+                titlePosition = Constants.ABOVE_VERSE,
+                titleDisplay = Constants.EVERY_PAGE,
                 showNumber = Constants.NONE,
             ),
         )
@@ -304,7 +324,8 @@ class SongPresenterLayoutRenderTest {
     fun `a number above the verse with no title configured still reserves its height`() {
         val settings = AppSettings(
             songSettings = SongSettings(
-                songNumberPosition = Constants.ABOVE_VERSE, showNumber = Constants.EVERY_PAGE,
+                songNumberPosition = Constants.ABOVE_VERSE,
+                showNumber = Constants.EVERY_PAGE,
                 titleDisplay = Constants.NONE,
             ),
         )
@@ -325,7 +346,8 @@ class SongPresenterLayoutRenderTest {
     fun `sections numbered zero reserve no number height above the verse`() {
         val settings = AppSettings(
             songSettings = SongSettings(
-                songNumberPosition = Constants.ABOVE_VERSE, showNumber = Constants.EVERY_PAGE,
+                songNumberPosition = Constants.ABOVE_VERSE,
+                showNumber = Constants.EVERY_PAGE,
             ),
         )
         val first = section(number = 0)
@@ -340,7 +362,8 @@ class SongPresenterLayoutRenderTest {
     fun `a title below the verse is drawn under it`() {
         val settings = AppSettings(
             songSettings = SongSettings(
-                titlePosition = Constants.BELOW_VERSE, titleDisplay = Constants.EVERY_PAGE,
+                titlePosition = Constants.BELOW_VERSE,
+                titleDisplay = Constants.EVERY_PAGE,
             ),
         )
 

@@ -1,21 +1,21 @@
 package org.churchpresenter.bibleformats.catalog
 
-import org.churchpresenter.bibleformats.BibleCatalogNaming
-import org.churchpresenter.bibleformats.UsfxToSpbConverter
-import org.churchpresenter.bibleformats.XmlToSpbConverter
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get
 import io.ktor.client.request.header
-import kotlinx.coroutines.currentCoroutineContext
-import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
+import org.churchpresenter.bibleformats.BibleCatalogNaming
+import org.churchpresenter.bibleformats.UsfxToSpbConverter
+import org.churchpresenter.bibleformats.XmlToSpbConverter
 import org.churchpresenter.diagnostics.CrashReporter
+import org.xml.sax.SAXException
 import java.io.File
 import java.io.IOException
-import org.xml.sax.SAXException
 import java.nio.channels.UnresolvedAddressException
 import java.security.GeneralSecurityException
 
@@ -117,7 +117,7 @@ object EBibleSource : BibleSource {
             if (response.status.value !in 200..299) {
                 CrashReporter.reportWarning(
                     "eBible catalogue returned HTTP ${response.status.value}",
-                    tags = mapOf("subsystem" to "ebible_catalog")
+                    tags = mapOf("subsystem" to "ebible_catalog"),
                 )
                 return@withContext cached?.let { BibleCatalogOutcome.Success(it, stale = true) }
                     ?: BibleCatalogOutcome.Failure
@@ -127,7 +127,7 @@ object EBibleSource : BibleSource {
             if (modules.isEmpty()) {
                 CrashReporter.reportWarning(
                     "eBible catalogue parsed to nothing",
-                    tags = mapOf("subsystem" to "ebible_catalog")
+                    tags = mapOf("subsystem" to "ebible_catalog"),
                 )
                 return@withContext cached?.let { BibleCatalogOutcome.Success(it, stale = true) }
                     ?: BibleCatalogOutcome.Failure
@@ -227,7 +227,7 @@ object EBibleSource : BibleSource {
                     // read it off the title.
                     otBookCount = cell(otBooksIndex).toIntOrNull() ?: 0,
                     ntBookCount = cell(ntBooksIndex).toIntOrNull() ?: 0,
-                    fileStem = BibleCatalogNaming.fileStem(language, translationId)
+                    fileStem = BibleCatalogNaming.fileStem(language, translationId),
                 )
             }
             // Deduplicated in catalogue order, so every machine derives the same installed names.
@@ -317,7 +317,7 @@ object EBibleSource : BibleSource {
             if (result.status !in 200..299) {
                 CrashReporter.reportWarning(
                     "eBible download returned HTTP ${result.status} (${module.fileStem})",
-                    tags = mapOf("subsystem" to "bible_install", "module" to module.fileStem)
+                    tags = mapOf("subsystem" to "bible_install", "module" to module.fileStem),
                 )
                 return@withContext BibleInstallOutcome.HttpError(result.status)
             }
@@ -339,7 +339,7 @@ object EBibleSource : BibleSource {
                     name = module.displayName,
                     language = module.language,
                     rights = module.copyright,
-                    source = downloadUrlFor(module.downloadKey)
+                    source = downloadUrlFor(module.downloadKey),
                 )
             } catch (e: IOException) {
                 return@withContext BibleInstallSupport.reported(
@@ -372,8 +372,8 @@ object EBibleSource : BibleSource {
                     InstallProgress(
                         InstallPhase.CONVERTING,
                         BibleInstallSupport.EXTRACT_END +
-                            (BibleInstallSupport.CONVERT_END - BibleInstallSupport.EXTRACT_END) * fraction
-                    )
+                            (BibleInstallSupport.CONVERT_END - BibleInstallSupport.EXTRACT_END) * fraction,
+                    ),
                 )
             }
             if (!BibleInstallSupport.looksLikeModule(spbPart)) return@withContext BibleInstallOutcome.ConversionFailed
@@ -422,16 +422,20 @@ internal object Csv {
             val char = body[index]
             when {
                 quoted && char == '"' && body.getOrNull(index + 1) == '"' -> {
-                    field.append('"'); index++
+                    field.append('"')
+                    index++
                 }
                 char == '"' -> quoted = !quoted
                 !quoted && char == ',' -> {
-                    row.add(field.toString()); field.setLength(0)
+                    row.add(field.toString())
+                    field.setLength(0)
                 }
                 !quoted && (char == '\n' || char == '\r') -> {
                     if (field.isNotEmpty() || row.isNotEmpty()) {
-                        row.add(field.toString()); field.setLength(0)
-                        rows.add(row.toList()); row.clear()
+                        row.add(field.toString())
+                        field.setLength(0)
+                        rows.add(row.toList())
+                        row.clear()
                     }
                     if (char == '\r' && body.getOrNull(index + 1) == '\n') index++
                 }

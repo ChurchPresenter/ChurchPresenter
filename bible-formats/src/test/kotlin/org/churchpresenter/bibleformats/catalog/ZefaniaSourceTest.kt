@@ -12,6 +12,7 @@ import kotlinx.coroutines.runBlocking
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.nio.file.Files
+import java.security.cert.CertificateException
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 import kotlin.test.AfterTest
@@ -20,7 +21,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertTrue
-import java.security.cert.CertificateException
 
 /**
  * Installing a translation from the Zefania archive — the counterpart to [EBibleSourceTest].
@@ -63,12 +63,14 @@ class ZefaniaSourceTest {
         <CHAPTER cnumber="1"><VERS vnumber="1">In the beginning God created the heavens and the earth.</VERS>
         <VERS vnumber="2">Now the earth was formless and void.</VERS></CHAPTER>
         </BIBLEBOOK>
-        </XMLBIBLE>""".trimIndent()
+        </XMLBIBLE>
+    """.trimIndent()
 
     private fun emptyXmlBible() = """<?xml version="1.0" encoding="utf-8"?>
         <XMLBIBLE biblename="Empty">
         <INFORMATION><title>Empty</title><language>ENG</language></INFORMATION>
-        </XMLBIBLE>""".trimIndent()
+        </XMLBIBLE>
+    """.trimIndent()
 
     private fun zipOf(vararg entries: Pair<String, String>): ByteArray {
         val out = ByteArrayOutputStream()
@@ -189,7 +191,7 @@ class ZefaniaSourceTest {
             install(
                 httpStallingThenServing(bytes),
                 module(checksum = blobShaOf(bytes), sizeBytes = bytes.size.toLong()),
-            )
+            ),
         )
 
         // The hash and the size are checked against the tree listing, so a spliced or short file
@@ -274,7 +276,8 @@ class ZefaniaSourceTest {
             <XMLBIBLE biblename="Hollow">
             <INFORMATION><title>Hollow</title><language>ENG</language></INFORMATION>
             <BIBLEBOOK bnumber="1" bname="Genesis"></BIBLEBOOK>
-            </XMLBIBLE>""".trimIndent()
+            </XMLBIBLE>
+        """.trimIndent()
         val bytes = zipOf("module.xml" to xml)
 
         assertEquals(BibleInstallOutcome.ConversionFailed, install(httpServingBytes(bytes)))
@@ -424,13 +427,15 @@ class ZefaniaSourceTest {
         val tree = """{"truncated":false,"tree":[{"path":"$prefix""" +
             """ENG/A Conservative Version/SF_2009-01-20_ENG_ACV_(A CONSERVATIVE VERSION).zip",""" +
             """"type":"blob","sha":"abc123","size":4242}]}"""
-        val http = HttpClient(MockEngine {
-            respond(
-                content = tree,
-                status = HttpStatusCode.OK,
-                headers = headersOf(HttpHeaders.ContentType, "application/json"),
-            )
-        })
+        val http = HttpClient(
+            MockEngine {
+                respond(
+                    content = tree,
+                    status = HttpStatusCode.OK,
+                    headers = headersOf(HttpHeaders.ContentType, "application/json"),
+                )
+            },
+        )
 
         // ZefaniaSource.catalog() always asks ZefaniaRepositoryIndex for the real archive at its
         // default URL, so it cannot be pointed at this MockEngine directly. Populating the index's

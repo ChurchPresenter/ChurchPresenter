@@ -1,8 +1,5 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.interaction.rowClick
-import org.churchpresenter.hosanna.composables.interaction.linkClick
-import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -10,7 +7,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.LinkOff
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -22,6 +18,21 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.booleanOrNull
+import kotlinx.serialization.json.intOrNull
+import org.churchpresenter.hosanna.composables.interaction.linkClick
+import org.churchpresenter.hosanna.composables.interaction.rowClick
+import org.churchpresenter.hosanna.composables.selection.SwitchControl
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.changesFrom
+import org.churchpresenter.settings.defaultBaseline
+import org.churchpresenter.settings.defaultChanges
+import org.churchpresenter.settings.valueAt
+import org.churchpresenter.settings.withDefaultAt
+import org.churchpresenter.settings.withValueAt
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.content_bible_translations_all
 import org.churchpresenter.strings.generated.resources.profile_default_value
@@ -34,22 +45,11 @@ import org.churchpresenter.strings.generated.resources.profile_show_more
 import org.churchpresenter.strings.generated.resources.profile_unlink
 import org.churchpresenter.strings.generated.resources.profile_value_off
 import org.churchpresenter.strings.generated.resources.profile_value_on
-import kotlinx.serialization.json.JsonElement
-import kotlinx.serialization.json.JsonPrimitive
-import kotlinx.serialization.json.booleanOrNull
-import kotlinx.serialization.json.intOrNull
-import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.settings.defaultBaseline
-import org.churchpresenter.settings.defaultChanges
-import org.churchpresenter.settings.changesFrom
-import org.churchpresenter.settings.valueAt
-import org.churchpresenter.settings.withDefaultAt
-import org.churchpresenter.settings.withValueAt
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
+import org.jetbrains.compose.resources.stringResource
 
 /** How many of a linked profile's changes the card lists before "Show N more". */
 private const val SHOWN_CHANGES = 6
@@ -242,8 +242,11 @@ private fun DifferencesCard(
 @Composable
 private fun CardTitle(text: String, count: Int) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
-        Text(text, fontSize = AppTheme.typography.label.fontSize, fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.weight(1f, fill = false))
+        Text(
+            text,
+            style = AppTheme.typography.labelSemiBold,
+            modifier = Modifier.weight(1f, fill = false),
+        )
         if (count > 0) ChangesChip(count, short = true)
     }
 }

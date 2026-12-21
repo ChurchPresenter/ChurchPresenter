@@ -1,13 +1,5 @@
 package org.churchpresenter.lottiegen.ui
 
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.hosanna.composables.button.CircularButton
-import org.churchpresenter.lottiegen.render.rememberTextGrouping
-import org.churchpresenter.lottiegen.render.rememberShapedLottiePainter
-import org.churchpresenter.lottiegen.lottie.PERCENT_SCALE
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -28,10 +20,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -43,14 +34,21 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import io.github.alexzhirkevich.compottie.LottieCompositionSpec
 import io.github.alexzhirkevich.compottie.animateLottieCompositionAsState
 import io.github.alexzhirkevich.compottie.rememberLottieComposition
+import org.churchpresenter.hosanna.composables.button.CircularButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.lottiegen.lottie.PERCENT_SCALE
+import org.churchpresenter.lottiegen.render.rememberShapedLottiePainter
+import org.churchpresenter.lottiegen.render.rememberTextGrouping
 import org.churchpresenter.lottiegen.ui.components.LottieSlider
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
@@ -106,13 +104,15 @@ private fun CheckerBoard(modifier: Modifier = Modifier) {
                         topLeft = Offset(x, y),
                         size = Size(
                             minOf(cell, size.width - x),
-                            minOf(cell, size.height - y)
-                        )
+                            minOf(cell, size.height - y),
+                        ),
                     )
                 }
-                x += cell; col++
+                x += cell
+                col++
             }
-            y += cell; row++
+            y += cell
+            row++
         }
     }
 }
@@ -167,7 +167,7 @@ fun PreviewPanel(
                 fontSize = AppTheme.typography.captionSmall.fontSize,
                 color = Tokens.DimText,
                 textAlign = TextAlign.Center,
-                maxLines = 2
+                maxLines = 2,
             )
         }
         Divider()
@@ -175,7 +175,10 @@ fun PreviewPanel(
             isPlaying = isPlaying,
             seekValue = seekValue,
             onPlayPause = { isPlaying = !isPlaying },
-            onSeek = { seekValue = it; isPlaying = false },
+            onSeek = {
+                seekValue = it
+                isPlaying = false
+            },
         )
     }
 }
@@ -194,18 +197,20 @@ private fun PreviewHeader(canvasW: Int, canvasH: Int, durationSeconds: Float, se
             .height(Tokens.HeaderHeight)
             .padding(horizontal = spacing16),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing10)
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
     ) {
         Text(
             Strings.previewLabel,
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 0.99.sp,
-            color = Tokens.HintText
+            style = AppTheme.typography.captionSmallBold,
+            color = Tokens.HintText,
         )
         if (canvasW > 0 && canvasH > 0) {
-            Text("$canvasW × $canvasH", fontSize = AppTheme.typography.captionSmall.fontSize, color = Tokens.DimText,
-                maxLines = 1)
+            Text(
+                "$canvasW × $canvasH",
+                fontSize = AppTheme.typography.captionSmall.fontSize,
+                color = Tokens.DimText,
+                maxLines = 1,
+            )
         }
         Spacer(Modifier.weight(1f))
         if (durationSeconds > 0f) {
@@ -216,14 +221,14 @@ private fun PreviewHeader(canvasW: Int, canvasH: Int, durationSeconds: Float, se
                     .border(1.dp, Tokens.BadgeBorder, Tokens.ChipShape)
                     .padding(horizontal = spacing08, vertical = spacing04),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(spacing06)
+                horizontalArrangement = Arrangement.spacedBy(spacing06),
             ) {
                 Box(Modifier.size(6.dp).clip(CircleShape).background(Tokens.LiveDot))
                 Text(
                     "%.1fs / %.1fs".format(seekValue * durationSeconds, durationSeconds),
                     fontSize = AppTheme.typography.captionSmall.fontSize,
                     color = Tokens.ValueText,
-                    maxLines = 1
+                    maxLines = 1,
                 )
             }
         }
@@ -249,7 +254,7 @@ private fun PreviewCanvas(
                 .fillMaxSize()
                 .clip(AppTheme.shapes.panel)
                 .border(1.dp, Tokens.CardBorder, AppTheme.shapes.panel),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             CheckerBoard(Modifier.fillMaxSize())
             if (jsonString == null) {
@@ -262,7 +267,7 @@ private fun PreviewCanvas(
             val progress by animateLottieCompositionAsState(
                 composition = composition,
                 isPlaying = isPlaying,
-                iterations = Int.MAX_VALUE
+                iterations = Int.MAX_VALUE,
             )
             LaunchedEffect(progress) {
                 if (isPlaying) onProgress(progress)
@@ -280,7 +285,7 @@ private fun PreviewCanvas(
                     ),
                     contentDescription = null,
                     contentScale = ContentScale.Fit,
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier.fillMaxSize(),
                 )
             }
             // The box is the canvas's own aspect, so a fraction of it is a fraction of the canvas.
@@ -303,7 +308,7 @@ private fun TransportBar(
             .fillMaxWidth()
             .padding(start = spacing16, end = spacing16, top = spacing12, bottom = spacing16),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing12)
+        horizontalArrangement = Arrangement.spacedBy(spacing12),
     ) {
         PlayButton(isPlaying, onPlayPause)
         LottieSlider(

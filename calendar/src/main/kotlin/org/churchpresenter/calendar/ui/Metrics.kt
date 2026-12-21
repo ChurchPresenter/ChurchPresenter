@@ -1,6 +1,5 @@
 package org.churchpresenter.calendar.ui
 
-import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.text.TextStyle
@@ -8,6 +7,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
 
 /**
  * The window's metrics and type, taken from the design it was drawn from.
@@ -43,7 +43,6 @@ object CalendarMetrics {
 
     val dayCellRadius = DefaultAppShapes.tile
     val rowRadius = DefaultAppShapes.row
-    val chipRadius = 9.dp
     val smallRadius = DefaultAppShapes.swatch
     val buttonRadius = DefaultAppShapes.control
 
@@ -92,7 +91,6 @@ fun weekdayStyle(): TextStyle =
     AppTheme.typography.captionSmall.copy(
         fontSize = AppTheme.typography.micro.fontSize,
         fontWeight = FontWeight.ExtraBold,
-        letterSpacing = 0.45.sp,
     )
 
 private const val OVERLINE_TRACKING = 0.1f

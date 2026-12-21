@@ -1,9 +1,9 @@
 package org.churchpresenter.sharedui.composables
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -66,7 +66,10 @@ class ContextMenuTest {
                             accent = Color.Blue,
                             shortcut = contextMenuShortcut(ShortcutAction.GO_LIVE),
                             emphasized = true,
-                            onClick = { picks.labels += "Go Live"; open = false },
+                            onClick = {
+                                picks.labels += "Go Live"
+                                open = false
+                            },
                         )
                         ContextMenuItem(
                             label = "Take",
@@ -81,7 +84,10 @@ class ContextMenuTest {
                             icon = icon,
                             accent = Color.Red,
                             danger = true,
-                            onClick = { picks.labels += "Delete"; open = false },
+                            onClick = {
+                                picks.labels += "Delete"
+                                open = false
+                            },
                         )
                     }
                 }

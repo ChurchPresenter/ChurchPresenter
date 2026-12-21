@@ -128,7 +128,10 @@ class CanvasTabSceneRenameTest {
 
     @Test
     fun `renaming one scene leaves the others alone`() =
-        canvasTab(seed = { addScene("First"); addScene("Second") }) { vm, _ ->
+        canvasTab(seed = {
+            addScene("First")
+            addScene("Second")
+        }) { vm, _ ->
             waitForIdle()
 
             // Two rows, so two pencils; the second belongs to "Second".

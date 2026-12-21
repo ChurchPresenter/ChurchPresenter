@@ -2,9 +2,9 @@ package org.churchpresenter.hosanna.composables.foundation
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
-import org.churchpresenter.theme.themeColorsFor
-import org.churchpresenter.theme.ThemeMode
 import org.churchpresenter.theme.StateAlpha
+import org.churchpresenter.theme.ThemeMode
+import org.churchpresenter.theme.themeColorsFor
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull

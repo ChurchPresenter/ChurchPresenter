@@ -14,7 +14,7 @@ internal class KeynoteScene(
     val file: File,
     val slideWidthPt: Double,
     val slideHeightPt: Double,
-    val slides: List<KnSlide>
+    val slides: List<KnSlide>,
 )
 
 internal class KnSlide(
@@ -32,13 +32,13 @@ internal class KnSlide(
     val paragraphBuiltDrawableIds: Set<Long> = emptySet(),
     val transition: SlideTransitionSpec? = null,
     /** Non-null → this slide is beyond the whitelist and must render from the static fallback. */
-    val gateReason: String? = null
+    val gateReason: String? = null,
 )
 
 internal data class KnPlacedDrawable(
     /** Archive identifier — build targets reference this. */
     val id: Long,
-    val drawable: KnDrawable
+    val drawable: KnDrawable,
 )
 
 internal data class KnGeometry(
@@ -49,7 +49,7 @@ internal data class KnGeometry(
     /** Radians, counter-clockwise positive (AWT rotate handles sign at render). */
     val angle: Double,
     val hFlip: Boolean,
-    val vFlip: Boolean
+    val vFlip: Boolean,
 ) {
     companion object {
         val ZERO = KnGeometry(0.0, 0.0, 0.0, 0.0, 0.0, hFlip = false, vFlip = false)
@@ -59,7 +59,7 @@ internal data class KnGeometry(
 internal data class KnFill(
     val color: Color? = null,
     /** File name under Data/ for image fills. */
-    val imageFile: String? = null
+    val imageFile: String? = null,
 )
 
 internal sealed interface KnDrawable {
@@ -68,7 +68,7 @@ internal sealed interface KnDrawable {
     data class Image(
         override val geometry: KnGeometry,
         /** File name under Data/. */
-        val dataFile: String
+        val dataFile: String,
     ) : KnDrawable
 
     data class Shape(
@@ -78,7 +78,7 @@ internal sealed interface KnDrawable {
         val fill: KnFill?,
         val strokeColor: Color?,
         val strokeWidthPt: Double,
-        val opacity: Double
+        val opacity: Double,
     ) : KnDrawable
 
     data class Text(
@@ -91,13 +91,13 @@ internal sealed interface KnDrawable {
         /** 0=top, 1=middle, 2=bottom (3, justify, is drawn as top). */
         val verticalAlignment: Int = 0,
         /** The inset between the box's edges and its text. */
-        val padding: KnPadding = KnPadding.NONE
+        val padding: KnPadding = KnPadding.NONE,
     ) : KnDrawable
 
     data class Group(
         override val geometry: KnGeometry,
         /** Children with positions relative to the group's origin. */
-        val children: List<KnPlacedDrawable>
+        val children: List<KnPlacedDrawable>,
     ) : KnDrawable
 
     data class Movie(
@@ -105,7 +105,7 @@ internal sealed interface KnDrawable {
         /** File name under Data/ for the movie asset. */
         val videoFile: String,
         /** File name under Data/ for the poster frame; null = no static fallback available. */
-        val posterFile: String?
+        val posterFile: String?,
     ) : KnDrawable
 }
 
@@ -123,5 +123,5 @@ internal data class KnParagraph(
     val italic: Boolean,
     val color: Color,
     /** 0=left, 1=right, 2=center, 3=justified (rendered as left). */
-    val alignment: Int
+    val alignment: Int,
 )

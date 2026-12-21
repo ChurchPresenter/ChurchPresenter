@@ -1,11 +1,8 @@
 package org.churchpresenter.dictionary
 
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.theme.spacing06
-import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -13,6 +10,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.dictionary.StrongsEntry
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.icons.generated.resources.ic_storage_bible
 import org.churchpresenter.sharedui.composables.EmptyStateContent
 import org.churchpresenter.strings.generated.resources.Res
@@ -20,6 +19,7 @@ import org.churchpresenter.strings.generated.resources.dictionary_empty_body
 import org.churchpresenter.strings.generated.resources.dictionary_empty_title
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.theme.spacing06
 
 /** The examples' row, so a finder for the entry list can tell a chip from a list row. */
 const val EXAMPLE_ENTRIES_TAG = "dictionaryExampleEntries"

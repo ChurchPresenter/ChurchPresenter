@@ -106,7 +106,7 @@ class ElevationTest {
             MaterialTheme {
                 Box(
                     Modifier.size(40.dp).testTag("well")
-                        .sunken(RoundedCornerShape(0.dp), elevationPalette(), fill = Color.Blue, rim = Color.Red)
+                        .sunken(RoundedCornerShape(0.dp), elevationPalette(), fill = Color.Blue, rim = Color.Red),
                 )
             }
         }

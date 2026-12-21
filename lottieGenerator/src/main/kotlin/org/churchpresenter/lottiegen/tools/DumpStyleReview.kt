@@ -59,7 +59,10 @@ object DumpStyleReview {
             val requested = stylesArg.split(",").map { it.trim() }.filter { it.isNotEmpty() }
             requested.mapNotNull { id ->
                 StyleCatalog.entries.firstOrNull { it.id == id }
-                    ?: run { System.err.println("Skipping unknown style id '$id'"); null }
+                    ?: run {
+                        System.err.println("Skipping unknown style id '$id'")
+                        null
+                    }
             }
         }
 
@@ -97,8 +100,8 @@ object DumpStyleReview {
             renderStill(
                 toJsonString(
                     LottieGenerator.generate(
-                        base.copy(align = align, hideDetail = false, detailText = SAMPLE_DETAIL_TEXT)
-                    )
+                        base.copy(align = align, hideDetail = false, detailText = SAMPLE_DETAIL_TEXT),
+                    ),
                 ),
                 canvasW,
                 canvasH,

@@ -1,21 +1,21 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.settings.effectiveAdminPassword
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.snapshotFlow
-import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.liveoutput.PresenterManager
+import org.churchpresenter.obs.OBSWebSocketManager
 import org.churchpresenter.obs.obsSceneFor
 import org.churchpresenter.server.CompanionServer
-import org.churchpresenter.obs.OBSWebSocketManager
-import org.churchpresenter.liveoutput.PresenterManager
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.effectiveAdminPassword
 /**
  * Keeps OBS in step with what is live: connects when the settings say so, and switches scenes as
  * the presented content changes.
  *
  * Lifted out of `main()`: an ordinary effect with no window attached, so unlike the rest of
- * main.kt it can be composed — and tested — on its own.
+ * Main.kt it can be composed — and tested — on its own.
  */
 @Composable
 internal fun ObsSceneWiring(
@@ -28,13 +28,13 @@ internal fun ObsSceneWiring(
         appSettings.obsSettings.enabled,
         appSettings.obsSettings.host,
         appSettings.obsSettings.port,
-        appSettings.obsSettings.password
+        appSettings.obsSettings.password,
     ) {
         if (shouldConnectObs(appSettings.obsSettings)) {
             obsManager.connect(
                 appSettings.obsSettings.host,
                 appSettings.obsSettings.port,
-                appSettings.obsSettings.password
+                appSettings.obsSettings.password,
             )
         } else {
             obsManager.disconnect()
@@ -54,7 +54,7 @@ internal fun ObsSceneWiring(
         appSettings.serverSettings.apiKey,
         appSettings.qaSettings.adminPassword,
         appSettings.qaSettings.rateLimitCooldownSeconds,
-        appSettings.qaSettings.votingEnabled
+        appSettings.qaSettings.votingEnabled,
     ) {
         companionServer.qaAdminPassword = appSettings.qaSettings.effectiveAdminPassword(appSettings.serverSettings)
         companionServer.qaAdminPasswordTrusted = appSettings.qaSettings.adminPassword.isNotEmpty()

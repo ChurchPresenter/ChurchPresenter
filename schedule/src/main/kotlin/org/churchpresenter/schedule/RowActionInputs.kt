@@ -6,7 +6,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
-import java.util.Locale
 import org.churchpresenter.hosanna.composables.field.NumberField
 import org.churchpresenter.hosanna.composables.field.TimeField
 import org.churchpresenter.hosanna.composables.model.NumberFieldActions
@@ -26,6 +25,7 @@ import org.churchpresenter.strings.generated.resources.timer_pm
 import org.churchpresenter.strings.generated.resources.value_dialog_decrease
 import org.churchpresenter.strings.generated.resources.value_dialog_increase
 import org.jetbrains.compose.resources.stringResource
+import java.util.Locale
 
 /** A number within [range], stepped with its arrows or typed. */
 @Composable

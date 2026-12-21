@@ -9,8 +9,8 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.churchpresenter.lowerthird.render.LottieRenderCache
 import org.churchpresenter.diagnostics.CrashReporter
+import org.churchpresenter.lowerthird.render.LottieRenderCache
 import org.jetbrains.skia.Bitmap
 import java.io.File
 import java.io.IOException
@@ -28,14 +28,14 @@ private const val MIN_VISIBLE_ALPHA = 8
 class LottieFrame(
     val imageBitmap: ImageBitmap,
     val index: Int,
-    internal val skiaBitmap: Bitmap
+    internal val skiaBitmap: Bitmap,
 )
 
 /**
  * Streams decoded lower-third frames out of a [LottieRenderCache] file during playback.
  *
  * One instance per play, owned by PresenterManager. A single-threaded worker observes the
- * frame index requested by main.kt's vsync playback clock, decodes that frame from the cache
+ * frame index requested by Main.kt's vsync playback clock, decodes that frame from the cache
  * file off the UI thread, uploads it into a native bitmap once, and publishes the resulting
  * [LottieFrame] for every output window to draw — replacing the old design where each window
  * re-did an ~8 MB pixel install on the composition thread for every frame. Peak memory is a
@@ -49,7 +49,7 @@ class LottieFrame(
 class LottieFrameStream(
     private val file: File,
     private val scope: CoroutineScope,
-    private val onFrame: (LottieFrame?) -> Unit
+    private val onFrame: (LottieFrame?) -> Unit,
 ) {
     private companion object {
         const val RETAIN_FRAMES = 3

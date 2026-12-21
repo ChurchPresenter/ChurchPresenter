@@ -1,8 +1,8 @@
 package org.churchpresenter.lottiegen.model
 
-import org.churchpresenter.lottiegen.ui.EditorStrings
 import org.churchpresenter.lottiegen.spec.RegistryEntry
 import org.churchpresenter.lottiegen.spec.StyleRegistry
+import org.churchpresenter.lottiegen.ui.EditorStrings
 import org.churchpresenter.lottiegen.ui.Strings
 import java.util.MissingResourceException
 
@@ -11,7 +11,7 @@ data class StyleInfo(
     val id: String,
     val label: String,
     /** Spec resource when the style comes from the registry; null for compiled styles. */
-    val specResource: String?
+    val specResource: String?,
 )
 
 /**

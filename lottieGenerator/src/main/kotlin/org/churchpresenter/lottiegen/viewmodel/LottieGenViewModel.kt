@@ -1,11 +1,10 @@
 package org.churchpresenter.lottiegen.viewmodel
 
-import org.churchpresenter.lottiegen.model.startingCanvas
-import kotlinx.coroutines.CancellationException
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.ImageBitmap
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -20,6 +19,7 @@ import org.churchpresenter.lottiegen.model.ColorTheme
 import org.churchpresenter.lottiegen.model.ColorThemeColors
 import org.churchpresenter.lottiegen.model.LottieGenConfig
 import org.churchpresenter.lottiegen.model.Preset
+import org.churchpresenter.lottiegen.model.startingCanvas
 import org.churchpresenter.lottiegen.persistence.ColorThemeStorage
 import org.churchpresenter.lottiegen.persistence.LogoStorage
 import org.churchpresenter.lottiegen.persistence.PresetStorage
@@ -193,7 +193,7 @@ class LottieGenViewModel(
         config = preset.config.copy(
             logoData = config.logoData,
             logoW = config.logoW,
-            logoH = config.logoH
+            logoH = config.logoH,
         )
         scheduleGenerate(TYPING_DEBOUNCE_MS)
     }
@@ -209,7 +209,7 @@ class LottieGenViewModel(
         presets = presets.map { preset ->
             preset.copy(
                 savedAt = now,
-                config = styleConfig.copy(nameText = preset.config.nameText, infoText = preset.config.infoText)
+                config = styleConfig.copy(nameText = preset.config.nameText, infoText = preset.config.infoText),
             )
         }
         PresetStorage.save(presets)
@@ -217,7 +217,8 @@ class LottieGenViewModel(
     }
 
     override fun batchDownloadAll(dir: File?) {
-        @Suppress("NAME_SHADOWING") val dir = dir ?: outputDir
+        @Suppress("NAME_SHADOWING")
+        val dir = dir ?: outputDir
         val targetDir = dir ?: return
         if (!targetDir.isDirectory) return
         scope.launch {
@@ -239,7 +240,10 @@ class LottieGenViewModel(
                     }.ifEmpty { "lower-third" }
                     var num = 1
                     var file: File
-                    do { file = File(targetDir, "$baseName - %02d.json".format(num)); num++ } while (file.exists())
+                    do {
+                        file = File(targetDir, "$baseName - %02d.json".format(num))
+                        num++
+                    } while (file.exists())
                     file.writeText(jsonString)
                     count++
                 } catch (_: Exception) {}
@@ -255,14 +259,15 @@ class LottieGenViewModel(
         val baseName = "Custom"
         val name = uniqueName(baseName, colorThemes.map { it.name }.toSet())
         val theme = ColorTheme(
-            name, ColorThemeColors(
+            name,
+            ColorThemeColors(
                 nameColor = config.nameColor, infoColor = config.infoColor,
                 accentColor = config.accentColor, bgColor = config.bgColor,
                 borderColor = config.borderColor,
                 nameColorAlpha = config.nameColorAlpha, infoColorAlpha = config.infoColorAlpha,
                 accentColorAlpha = config.accentColorAlpha, bgColorAlpha = config.bgColorAlpha,
-                borderColorAlpha = config.borderColorAlpha
-            )
+                borderColorAlpha = config.borderColorAlpha,
+            ),
         )
         colorThemes = colorThemes + theme
         ColorThemeStorage.save(colorThemes)
@@ -276,7 +281,7 @@ class LottieGenViewModel(
             borderColor = theme.colors.borderColor,
             nameColorAlpha = theme.colors.nameColorAlpha, infoColorAlpha = theme.colors.infoColorAlpha,
             accentColorAlpha = theme.colors.accentColorAlpha, bgColorAlpha = theme.colors.bgColorAlpha,
-            borderColorAlpha = theme.colors.borderColorAlpha
+            borderColorAlpha = theme.colors.borderColorAlpha,
         )
         scheduleGenerate(TYPING_DEBOUNCE_MS)
     }
@@ -295,7 +300,7 @@ class LottieGenViewModel(
             logoData = data.dataUrl,
             logoW = data.width,
             logoH = data.height,
-            logoSelect = file.name
+            logoSelect = file.name,
         )
         scheduleGenerate(TYPING_DEBOUNCE_MS)
     }

@@ -59,7 +59,10 @@ class RotatedShapeLayerTest {
             val built = if (pictureBuilds) {
                 picture.shapeId
             } else {
-                slide.createTextBox().apply { anchor = Rectangle(20, 340, 200, 40); text = "Words" }.shapeId
+                slide.createTextBox().apply {
+                    anchor = Rectangle(20, 340, 200, 40)
+                    text = "Words"
+                }.shapeId
             }
             Fixtures.addTiming(slide, listOf(Fixtures.TimingTarget(built.toLong())))
             file.outputStream().use { ppt.write(it) }
@@ -77,10 +80,16 @@ class RotatedShapeLayerTest {
     }
 
     private fun assertTurns(expected: List<Color>, turn: (XSLFPictureShape) -> Unit) {
-        assertEquals(expected, cornersOnLayer(deck(pictureBuilds = true, turn)) { it is LayerSpec.Shape },
-            "on a layer of its own")
-        assertEquals(expected, cornersOnLayer(deck(pictureBuilds = false, turn)) { it is LayerSpec.Background },
-            "and in the band of shapes that stand still")
+        assertEquals(
+            expected,
+            cornersOnLayer(deck(pictureBuilds = true, turn)) { it is LayerSpec.Shape },
+            "on a layer of its own",
+        )
+        assertEquals(
+            expected,
+            cornersOnLayer(deck(pictureBuilds = false, turn)) { it is LayerSpec.Background },
+            "and in the band of shapes that stand still",
+        )
     }
 
     @Test

@@ -608,7 +608,11 @@
     <string name="schedule_density_normal">Normal</string>
     <string name="schedule_density_detailed">Detalyado</string>
     <string name="tooltip_schedule_options">Mga Opsyon ng Schedule</string>
-    <string name="schedule_show_buttons_under_title">Ipakita ang mga button sa ilalim ng pamagat</string>
+    <string name="schedule_row_buttons">Mga button ng hanay</string>
+    <string name="schedule_row_buttons_over_title">Sa pamagat</string>
+    <string name="schedule_row_buttons_play_menu">Menu</string>
+    <string name="schedule_row_buttons_under_title">Sa ilalim</string>
+    <string name="schedule_row_more">Higit pang opsyon</string>
     <string name="schedule_option_item_count">Bilang ng Item</string>
     <string name="schedule_option_zoom">Mga Zoom Control</string>
     <string name="schedule_option_icon_size">Laki ng icon sa toolbar</string>

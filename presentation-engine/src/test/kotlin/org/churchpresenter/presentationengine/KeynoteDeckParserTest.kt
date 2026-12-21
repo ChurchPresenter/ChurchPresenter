@@ -1,6 +1,7 @@
 package org.churchpresenter.presentationengine
 
 import org.churchpresenter.presentationengine.keynote.KeynoteDeckParser
+import org.churchpresenter.presentationengine.keynote.KeynoteSceneRasterizer
 import java.awt.Color
 import java.io.File
 import java.nio.file.Files
@@ -10,7 +11,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.churchpresenter.presentationengine.keynote.KeynoteSceneRasterizer
 
 /**
  * Walking a Keynote IWA object graph into a renderable scene:
@@ -54,9 +54,15 @@ class KeynoteDeckParserTest {
      * field 3 = KN.SlideTreeArchive whose field 2 is a repeated reference to slide nodes.
      */
     private fun show(width: Float, height: Float, nodeIds: List<Long>): ByteArray {
-        val size = Fixtures.ProtoWriter().apply { floatField(1, width); floatField(2, height) }.toByteArray()
+        val size = Fixtures.ProtoWriter().apply {
+            floatField(1, width)
+            floatField(2, height)
+        }.toByteArray()
         val tree = Fixtures.ProtoWriter().apply { nodeIds.forEach { bytesField(2, reference(it)) } }.toByteArray()
-        return Fixtures.ProtoWriter().apply { bytesField(3, tree); bytesField(4, size) }.toByteArray()
+        return Fixtures.ProtoWriter().apply {
+            bytesField(3, tree)
+            bytesField(4, size)
+        }.toByteArray()
     }
 
     /** KN.SlideNodeArchive: field 1 = children, field 2 = slide, field 4 = isSkipped. */
@@ -79,9 +85,18 @@ class KeynoteDeckParserTest {
 
     /** TSD.GeometryArchive: field 1 = TSP.Point, field 2 = TSP.Size. */
     private fun geometry(x: Float, y: Float, w: Float, h: Float): ByteArray {
-        val point = Fixtures.ProtoWriter().apply { floatField(1, x); floatField(2, y) }.toByteArray()
-        val size = Fixtures.ProtoWriter().apply { floatField(1, w); floatField(2, h) }.toByteArray()
-        return Fixtures.ProtoWriter().apply { bytesField(1, point); bytesField(2, size) }.toByteArray()
+        val point = Fixtures.ProtoWriter().apply {
+            floatField(1, x)
+            floatField(2, y)
+        }.toByteArray()
+        val size = Fixtures.ProtoWriter().apply {
+            floatField(1, w)
+            floatField(2, h)
+        }.toByteArray()
+        return Fixtures.ProtoWriter().apply {
+            bytesField(1, point)
+            bytesField(2, size)
+        }.toByteArray()
     }
 
     /**
@@ -217,7 +232,7 @@ class KeynoteDeckParserTest {
         val file = deck(
             Triple(1L, 1, document(2L)),
             Triple(2L, 2, show(1920f, 1080f, listOf(100L))),
-            Triple(100L, 4, slideNode(999L)),   // no object 999
+            Triple(100L, 4, slideNode(999L)), // no object 999
         )
         val scene = assertNotNull(KeynoteDeckParser.parse(file))
         assertEquals(1, scene.slides.size)
@@ -248,8 +263,8 @@ class KeynoteDeckParserTest {
                     Triple(2L, 2, showNoSize),
                     Triple(100L, 4, slideNode(200L)),
                     Triple(200L, 5, slide()),
-                )
-            )
+                ),
+            ),
         )
     }
 
@@ -263,8 +278,8 @@ class KeynoteDeckParserTest {
                     Triple(2L, 2, show(0f, 1080f, listOf(100L))),
                     Triple(100L, 4, slideNode(200L)),
                     Triple(200L, 5, slide()),
-                )
-            )
+                ),
+            ),
         )
     }
 
@@ -272,8 +287,8 @@ class KeynoteDeckParserTest {
     fun `a deck with no slides at all yields nothing`() {
         assertNull(
             KeynoteDeckParser.parse(
-                deck(Triple(1L, 1, document(2L)), Triple(2L, 2, show(1920f, 1080f, emptyList())))
-            )
+                deck(Triple(1L, 1, document(2L)), Triple(2L, 2, show(1920f, 1080f, emptyList()))),
+            ),
         )
     }
 
@@ -286,8 +301,8 @@ class KeynoteDeckParserTest {
                     Triple(2L, 2, show(1920f, 1080f, listOf(100L))),
                     Triple(100L, 4, slideNode(200L, skipped = true)),
                     Triple(200L, 5, slide()),
-                )
-            )
+                ),
+            ),
         )
     }
 
@@ -398,7 +413,7 @@ class KeynoteDeckParserTest {
             Triple(1L, 1, document(2L)),
             Triple(2L, 2, show(1920f, 1080f, listOf(100L))),
             Triple(100L, 4, slideNode(200L)),
-            Triple(200L, 5, slideWithDrawables(listOf(999L))),   // no object 999
+            Triple(200L, 5, slideWithDrawables(listOf(999L))), // no object 999
         )
         val slide = assertNotNull(KeynoteDeckParser.parse(file)).slides.single()
         assertNotNull(slide.gateReason)
@@ -415,7 +430,10 @@ class KeynoteDeckParserTest {
         assertNull(KeynoteDeckParser.parse(deck(Triple(1L, 1, document(2L)), *slideObjects)))
         val widthOnly = Fixtures.ProtoWriter().apply { floatField(1, 1920f) }.toByteArray()
         val heightOnly = Fixtures.ProtoWriter().apply { floatField(2, 1080f) }.toByteArray()
-        val zeroHeight = Fixtures.ProtoWriter().apply { floatField(1, 1920f); floatField(2, 0f) }.toByteArray()
+        val zeroHeight = Fixtures.ProtoWriter().apply {
+            floatField(1, 1920f)
+            floatField(2, 0f)
+        }.toByteArray()
         for (size in listOf(widthOnly, heightOnly, zeroHeight)) {
             val file = deck(Triple(1L, 1, document(2L)), Triple(2L, 2, sizedShow(size)), *slideObjects)
             assertNull(KeynoteDeckParser.parse(file))
@@ -424,7 +442,10 @@ class KeynoteDeckParserTest {
 
     @Test
     fun `a show with no slide tree yields nothing`() {
-        val size = Fixtures.ProtoWriter().apply { floatField(1, 1920f); floatField(2, 1080f) }.toByteArray()
+        val size = Fixtures.ProtoWriter().apply {
+            floatField(1, 1920f)
+            floatField(2, 1080f)
+        }.toByteArray()
         val noTree = Fixtures.ProtoWriter().apply { bytesField(4, size) }.toByteArray()
         assertNull(KeynoteDeckParser.parse(deck(Triple(1L, 1, document(2L)), Triple(2L, 2, noTree))))
     }
@@ -440,8 +461,8 @@ class KeynoteDeckParserTest {
                     Triple(100L, 4, slidelessParent),
                     Triple(101L, 4, slideNode(200L)),
                     Triple(200L, 5, slide()),
-                )
-            )
+                ),
+            ),
         )
         assertEquals(1, scene.slides.size)
     }
@@ -449,7 +470,11 @@ class KeynoteDeckParserTest {
     @Test
     fun `master content draws below the slide's own and master placeholders are skipped`() {
         val red = Fixtures.ProtoWriter().apply {
-            varintField(1, 1); floatField(3, 1f); floatField(4, 0f); floatField(5, 0f); floatField(6, 1f)
+            varintField(1, 1)
+            floatField(3, 1f)
+            floatField(4, 0f)
+            floatField(5, 0f)
+            floatField(6, 1f)
         }.toByteArray()
         val styleWithFill = Fixtures.ProtoWriter().apply {
             val fill = Fixtures.ProtoWriter().apply { bytesField(1, red) }.toByteArray()
@@ -458,7 +483,9 @@ class KeynoteDeckParserTest {
         val styleWithoutProps = Fixtures.ProtoWriter().apply { varintField(9, 1) }.toByteArray()
         val master = Fixtures.ProtoWriter().apply {
             bytesField(1, reference(280L))
-            bytesField(7, reference(260L)); bytesField(7, reference(265L)); bytesField(7, reference(270L))
+            bytesField(7, reference(260L))
+            bytesField(7, reference(265L))
+            bytesField(7, reference(270L))
         }.toByteArray()
         fun slideOn(styleId: Long) = Fixtures.ProtoWriter().apply {
             bytesField(1, reference(styleId))
@@ -481,8 +508,8 @@ class KeynoteDeckParserTest {
                     Triple(280L, 9, styleWithFill),
                     Triple(290L, 9, styleWithoutProps),
                     Triple(300L, 2011, textShape(10f, 10f, 200f, 50f, null)),
-                )
-            )
+                ),
+            ),
         )
         for (slide in scene.slides) {
             assertEquals(listOf(270L, 300L), slide.drawables.map { it.id })

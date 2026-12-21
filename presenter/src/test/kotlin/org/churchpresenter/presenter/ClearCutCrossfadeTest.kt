@@ -74,29 +74,41 @@ class ClearCutCrossfadeTest {
 
     @Test
     fun `a verse change crossfades from the old verse`() = runComposeUiTest {
-        assertEquals(true, oldStaysAfterChange("For God so loved", cutToo = false) { changed, cut ->
-            Bible(changed, cut)
-        })
+        assertEquals(
+            true,
+            oldStaysAfterChange("For God so loved", cutToo = false) { changed, cut ->
+                Bible(changed, cut)
+            },
+        )
     }
 
     @Test
     fun `a cut draws the new verse without the old one`() = runComposeUiTest {
-        assertEquals(false, oldStaysAfterChange("For God so loved", cutToo = true) { changed, cut ->
-            Bible(changed, cut)
-        })
+        assertEquals(
+            false,
+            oldStaysAfterChange("For God so loved", cutToo = true) { changed, cut ->
+                Bible(changed, cut)
+            },
+        )
     }
 
     @Test
     fun `a section change crossfades from the old section`() = runComposeUiTest {
-        assertEquals(true, oldStaysAfterChange("Amazing grace", cutToo = false) { changed, cut ->
-            Song(changed, cut)
-        })
+        assertEquals(
+            true,
+            oldStaysAfterChange("Amazing grace", cutToo = false) { changed, cut ->
+                Song(changed, cut)
+            },
+        )
     }
 
     @Test
     fun `a cut draws the new section without the old one`() = runComposeUiTest {
-        assertEquals(false, oldStaysAfterChange("Amazing grace", cutToo = true) { changed, cut ->
-            Song(changed, cut)
-        })
+        assertEquals(
+            false,
+            oldStaysAfterChange("Amazing grace", cutToo = true) { changed, cut ->
+                Song(changed, cut)
+            },
+        )
     }
 }

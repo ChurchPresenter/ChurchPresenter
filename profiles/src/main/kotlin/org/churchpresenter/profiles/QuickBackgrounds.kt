@@ -2,13 +2,13 @@ package org.churchpresenter.profiles
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.input.key.KeyEvent
-import org.churchpresenter.sharedui.models.ShortcutAction
-import org.churchpresenter.sharedui.utils.ShortcutMap
 import org.churchpresenter.core.models.songs.SongBackground
 import org.churchpresenter.core.models.songs.SongBackgroundType
 import org.churchpresenter.settings.QuickBackground
-import java.util.UUID
 import org.churchpresenter.sharedui.composables.matches
+import org.churchpresenter.sharedui.models.ShortcutAction
+import org.churchpresenter.sharedui.utils.ShortcutMap
+import java.util.UUID
 
 /** How many backgrounds the tray will hold. The last of them has no key by default — see below. */
 const val QUICK_BACKGROUND_SLOTS = 10

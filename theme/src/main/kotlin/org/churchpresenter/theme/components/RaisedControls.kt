@@ -1,11 +1,12 @@
 package org.churchpresenter.theme.components
 
 import androidx.compose.animation.core.animateDpAsState
-import org.churchpresenter.theme.spacing02
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -20,7 +21,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.LocalContentColor
@@ -38,18 +38,18 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.ElevationPalette
 import org.churchpresenter.theme.RaisedFill
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.flatDisabled
 import org.churchpresenter.theme.raised
 import org.churchpresenter.theme.sunken
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.hoverable
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.lerp
+import org.churchpresenter.theme.spacing02
 
 /**
  * `Button` in the elevated look: a raised key in its container color, top-lit, with a drop shadow
@@ -162,7 +162,7 @@ fun GhostButton(
                     // A faint wash under the pointer -- no outline, which read as a stray border.
                     hovered -> Modifier.background(ink.copy(alpha = GHOST_HOVER_ALPHA))
                     else -> Modifier
-                }
+                },
             )
             .then(if (border != null) Modifier.border(border, shape) else Modifier)
             .clickable(
@@ -215,7 +215,7 @@ private fun RaisedButtonSurface(
                     Modifier.raised(shape, fill, palette, pressed, hovered)
                 } else {
                     Modifier.flatDisabled(shape, palette)
-                }
+                },
             )
             .then(if (border != null) Modifier.border(border, shape) else Modifier)
             .clickable(
@@ -266,7 +266,7 @@ fun RaisedSwitch(
             pressed -> KNOB_PRESS_SCALE
             hovered -> KNOB_HOVER_SCALE
             else -> 1f
-        }
+        },
     )
     // A switch inside a toggle row has no handler of its own but shares the row's hover.
     val lit = if (hovered && enabled) TRACK_HOVER_BRIGHTEN else 0f
@@ -303,8 +303,8 @@ fun RaisedSwitch(
                                     listOf(
                                         lerp(palette.accent.bottom, Color.White, lit),
                                         lerp(palette.accent.top, Color.White, lit),
-                                    )
-                                )
+                                    ),
+                                ),
                             )
                             .border(1.dp, palette.wellBorder, trackShape)
                     } else {
@@ -313,7 +313,7 @@ fun RaisedSwitch(
                             palette,
                             fill = if (lit > 0f) lerp(palette.wellBottom, Color.White, lit) else Color.Unspecified,
                         )
-                    }
+                    },
                 ),
             contentAlignment = Alignment.CenterStart,
         ) {
@@ -325,7 +325,7 @@ fun RaisedSwitch(
                         scaleX = knobScale
                         scaleY = knobScale
                     }
-                    .raised(CircleShape, knobFill(palette, checked), palette, lift = 2.dp)
+                    .raised(CircleShape, knobFill(palette, checked), palette, lift = 2.dp),
             )
         }
     }

@@ -2,31 +2,31 @@
 
 package org.churchpresenter.media.tabs
 
-import org.churchpresenter.settings.BackgroundContent
-import org.churchpresenter.sharedui.composables.BackgroundTarget
-import java.io.File
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.v2.runComposeUiTest
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
-import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.theme.ChurchPresenterTheme
-import org.churchpresenter.theme.ThemeMode
+import org.churchpresenter.media.MediaOutput
 import org.churchpresenter.media.viewmodel.LocalMediaViewModel
 import org.churchpresenter.media.viewmodel.MediaViewModel
-import org.churchpresenter.media.MediaOutput
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.BackgroundContent
+import org.churchpresenter.sharedui.composables.BackgroundTarget
 import org.churchpresenter.sharedui.filechooser.FileChooser
-import org.churchpresenter.sharedui.testing.FakeFileChooser
 import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.sharedui.testing.FakeFileChooser
+import org.churchpresenter.theme.ChurchPresenterTheme
+import org.churchpresenter.theme.ThemeMode
+import java.io.File
 
 /**
  * Harness and fixtures for the `MediaTab` test classes.
@@ -95,30 +95,35 @@ internal fun mediaTab(
                     // No real VLC behind the preview: where it is installed, its error for the made-up
                     // URLs these tests load would pause the view model mid-test (see LocalMediaVlcPlayers).
                     CompositionLocalProvider(LocalMediaViewModel provides vm, LocalMediaVlcPlayers provides false) {
-                    Box(modifier = width?.let { Modifier.width(it) } ?: Modifier) {
-                    MediaTab(
-                        appSettings = appSettings,
-                        selectedMediaItem = selectedMediaItem,
-                        presenterManager = presenterManager,
-                        onAddToSchedule = { url, title, type, subtitle ->
-                            reports.scheduled += Triple(url, title, type)
-                            reports.scheduledSubtitles += subtitle
-                        },
-                        vlcAvailable = vlcAvailable,
-                        vlcArchMismatch = vlcArchMismatch,
-                        vlcLoadFailed = vlcLoadFailed,
-                        instanceLinkMediaStreamUrl = instanceLinkMediaStreamUrl,
-                        onInstanceLinkSendProject = onInstanceLinkSendProject,
-                        onSettingsChange = { transform -> reports.settingsAfterChange = transform(appSettings) },
-                        fileChooser = fileChooser,
-                        onSavePreset = onSavePreset,
-                        backgroundTargets = backgroundTargets.orEmpty(),
-                        onSetAsBackground = backgroundTargets?.let {
-                            { file, id, content -> reports.backgrounds += Triple(file, id, content) }
-                        },
-                        isBackground = isBackground,
-                    )
-                    }
+                        Box(modifier = width?.let { Modifier.width(it) } ?: Modifier) {
+                            MediaTab(
+                                appSettings = appSettings,
+                                selectedMediaItem = selectedMediaItem,
+                                presenterManager = presenterManager,
+                                onAddToSchedule = { url, title, type, subtitle ->
+                                    reports.scheduled += Triple(url, title, type)
+                                    reports.scheduledSubtitles += subtitle
+                                },
+                                vlcAvailable = vlcAvailable,
+                                vlcArchMismatch = vlcArchMismatch,
+                                vlcLoadFailed = vlcLoadFailed,
+                                instanceLinkMediaStreamUrl = instanceLinkMediaStreamUrl,
+                                onInstanceLinkSendProject = onInstanceLinkSendProject,
+                                onSettingsChange = { transform ->
+                                    reports.settingsAfterChange = transform(appSettings)
+                                },
+                                fileChooser = fileChooser,
+                                onSavePreset = onSavePreset,
+                                backgroundTargets = backgroundTargets.orEmpty(),
+                                onSetAsBackground = backgroundTargets?.let {
+                                    {
+                                            file, id, content ->
+                                        reports.backgrounds += Triple(file, id, content)
+                                    }
+                                },
+                                isBackground = isBackground,
+                            )
+                        }
                     }
                 }
             }
@@ -173,6 +178,9 @@ internal fun ComposeUiTest.hasMediaButton(label: String): Boolean =
 
 @Composable
 private fun ThemedForTest(themeMode: ThemeMode?, content: @Composable () -> Unit) {
-    if (themeMode == null) MaterialTheme(content = content)
-    else ChurchPresenterTheme(themeMode = themeMode, content = content)
+    if (themeMode == null) {
+        MaterialTheme(content = content)
+    } else {
+        ChurchPresenterTheme(themeMode = themeMode, content = content)
+    }
 }

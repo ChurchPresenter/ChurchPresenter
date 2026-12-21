@@ -1,9 +1,9 @@
 package org.churchpresenter.app.churchpresenter
 
-import java.util.Locale
 import org.churchpresenter.app.churchpresenter.utils.appTelemetryIdentity
-import org.churchpresenter.telemetry.ContactReporter
 import org.churchpresenter.helper.report.ChatSendResult
+import org.churchpresenter.telemetry.ContactReporter
+import java.util.Locale
 
 /** The contact type the website files a Wick chat under. */
 internal const val WICK_CHAT_TYPE = "wickChat"

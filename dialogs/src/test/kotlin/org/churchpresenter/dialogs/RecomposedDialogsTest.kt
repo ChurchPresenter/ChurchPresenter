@@ -2,7 +2,6 @@
 
 package org.churchpresenter.dialogs
 
-import org.churchpresenter.liveoutput.CLEARABLE_LAYERS
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
@@ -17,6 +16,7 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.WindowState
 import org.churchpresenter.controlin.ControlSettings
+import org.churchpresenter.liveoutput.CLEARABLE_LAYERS
 import org.churchpresenter.server.RemoteEvent
 import org.churchpresenter.server.RemoteEventType
 import org.churchpresenter.server.TunnelStatus
@@ -78,8 +78,12 @@ class RecomposedDialogsTest {
     @Test
     fun `the control dialog`() = recomposes("MIDI & OSC") { changed, _ ->
         ControlDialog(
-            true, ControlSettings(oscInPort = if (changed) 9000 else 0), ControlPanelData(), ControlPanelActions(),
-            {}, inPlace,
+            true,
+            ControlSettings(oscInPort = if (changed) 9000 else 0),
+            ControlPanelData(),
+            ControlPanelActions(),
+            {},
+            inPlace,
         )
     }
 
@@ -106,7 +110,12 @@ class RecomposedDialogsTest {
     @Test
     fun `the customize theme dialog`() = recomposes("Customize Theme") { changed, _ ->
         CustomizeThemeDialog(
-            true, if (changed) ThemeMode.DARK else ThemeMode.LIGHT, defaultChoice(false), {}, {}, inPlace,
+            true,
+            if (changed) ThemeMode.DARK else ThemeMode.LIGHT,
+            defaultChoice(false),
+            {},
+            {},
+            inPlace,
         )
     }
 
@@ -149,7 +158,11 @@ class RecomposedDialogsTest {
     @Test
     fun `the contact dialog`() = recomposes("Contact Us") { changed, _ ->
         ContactUsDialog(
-            true, {}, initialTypeKey = if (changed) "bugReport" else null, identity = TEST_IDENTITY, frame = inPlace,
+            true,
+            {},
+            initialTypeKey = if (changed) "bugReport" else null,
+            identity = TEST_IDENTITY,
+            frame = inPlace,
             submit = { _, _, _, _, _ -> SendStatus.Idle },
         )
     }

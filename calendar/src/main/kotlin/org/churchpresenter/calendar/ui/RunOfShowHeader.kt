@@ -1,6 +1,7 @@
 package org.churchpresenter.calendar.ui
 
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.PointerMatcher
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -17,25 +18,24 @@ import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Timeline
 import androidx.compose.material.icons.filled.Warning
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.input.pointer.PointerButton
-import androidx.compose.foundation.PointerMatcher
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.calendar.generated.resources.Res
 import org.churchpresenter.calendar.generated.resources.calendar_all_manual
 import org.churchpresenter.calendar.generated.resources.calendar_arm_tip
-import org.churchpresenter.calendar.generated.resources.calendar_auto_start_one
-import org.churchpresenter.calendar.generated.resources.calendar_auto_starts
 import org.churchpresenter.calendar.generated.resources.calendar_armed
 import org.churchpresenter.calendar.generated.resources.calendar_armed_off
+import org.churchpresenter.calendar.generated.resources.calendar_auto_start_one
+import org.churchpresenter.calendar.generated.resources.calendar_auto_starts
 import org.churchpresenter.calendar.generated.resources.calendar_copy_service_tip
 import org.churchpresenter.calendar.generated.resources.calendar_lay_out_times_tip
 import org.churchpresenter.calendar.generated.resources.calendar_needs_attention
@@ -50,28 +50,28 @@ import org.churchpresenter.calendar.generated.resources.calendar_save_template_t
 import org.churchpresenter.calendar.model.PlannedService
 import org.churchpresenter.calendar.model.clockText
 import org.churchpresenter.calendar.model.parseStoredTime
-import org.jetbrains.compose.resources.stringResource
-import java.time.LocalTime
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.chip.ActionChip
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.ChipSize
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.model.SwitchLayout
 import org.churchpresenter.hosanna.composables.selection.Switch
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_close
-import org.jetbrains.compose.resources.painterResource
-import androidx.compose.ui.semantics.semantics
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.elevationPalette
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import java.time.LocalTime
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /**
  * The pane's header, as the design has it: the service's span (`10:00 – 11:09 AM · 69 min`), then

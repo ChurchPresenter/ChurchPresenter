@@ -3,13 +3,13 @@ package org.churchpresenter.canvas
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import org.churchpresenter.core.models.scene.SceneSource
+import org.churchpresenter.sharedui.composables.mode
 import java.awt.image.BufferedImage
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertSame
-import org.churchpresenter.sharedui.composables.mode
 
 private const val WAIT_MS = 2_000L
 private const val POLL_MS = 5L
@@ -62,7 +62,10 @@ class ScreenCaptureCacheTest {
     @Test
     fun `two layers of one configuration share a single grab loop`() {
         val opened = AtomicInteger()
-        val cache = ScreenCaptureCache { opened.incrementAndGet(); image() }
+        val cache = ScreenCaptureCache {
+            opened.incrementAndGet()
+            image()
+        }
 
         val editor = cache.acquire(source(id = "editor"))
         val output = cache.acquire(source(id = "output"))

@@ -3,12 +3,12 @@ package org.churchpresenter.app.churchpresenter
 import kotlinx.coroutines.runBlocking
 import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.diagnostics.EXIT_CODE_FATAL_CRASH
+import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.system_fonts_failed_body
 import org.churchpresenter.strings.generated.resources.system_fonts_failed_old_windows_fix
 import org.churchpresenter.strings.generated.resources.system_fonts_failed_old_windows_reason
 import org.churchpresenter.strings.generated.resources.system_fonts_failed_title
-import org.churchpresenter.diagnostics.Log
 import org.jetbrains.compose.resources.DensityQualifier
 import org.jetbrains.compose.resources.InternalResourceApi
 import org.jetbrains.compose.resources.LanguageQualifier

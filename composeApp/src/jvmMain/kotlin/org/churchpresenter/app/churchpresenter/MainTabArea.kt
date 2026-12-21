@@ -1,25 +1,20 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.settings.TabLabelMargin
-import org.churchpresenter.settings.TabLabelStyle
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.sharedui.guide.guideTarget
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Wallpaper
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -30,34 +25,39 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.background
-import org.churchpresenter.icons.generated.resources.ic_settings
-import org.churchpresenter.strings.generated.resources.tab_visibility
-import org.churchpresenter.strings.generated.resources.tab_visibility_tabs
-import org.churchpresenter.strings.generated.resources.tooltip_settings
-import org.churchpresenter.sharedui.composables.ContextMenu
-import org.churchpresenter.sharedui.composables.ToggleMenuHeader
-import org.churchpresenter.sharedui.composables.ToggleMenuItem
+import org.churchpresenter.app.churchpresenter.tabs.TabSection
+import org.churchpresenter.app.churchpresenter.tabs.getStringName
 import org.churchpresenter.hosanna.composables.button.FlatIconButton
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.model.IconTone
-import org.churchpresenter.app.churchpresenter.tabs.TabSection
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.icons.generated.resources.ic_settings
+import org.churchpresenter.settings.TabLabelMargin
+import org.churchpresenter.settings.TabLabelStyle
+import org.churchpresenter.sharedui.composables.ContextMenu
+import org.churchpresenter.sharedui.composables.ToggleMenuHeader
+import org.churchpresenter.sharedui.composables.ToggleMenuItem
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.sharedui.models.Tabs
-import org.churchpresenter.app.churchpresenter.tabs.getStringName
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.background
+import org.churchpresenter.strings.generated.resources.tab_visibility
+import org.churchpresenter.strings.generated.resources.tab_visibility_tabs
+import org.churchpresenter.strings.generated.resources.tooltip_settings
+import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.bottom
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 private const val CONTENT_CROSSFADE_MS = 120
 private val TOOLBAR_KEY_SIZE = 40.dp
 private val TAB_MENU_WIDTH = 220.dp
 
 /** The tab bar's bottom corners, matching the cards below it; the divider under it stops where they start. */
-private val TAB_BAR_CORNER_RADIUS = 14.dp
+private val TAB_DIVIDER_INSET = 14.dp
 private val TAB_BAR_SHAPE = DefaultAppShapes.feature.bottom()
 
 /** What the tab bar shows: the tabs, which one is showing, how they are labelled and which are hidden. */
@@ -95,7 +95,7 @@ internal fun MainTabArea(
     Column(modifier = modifier) {
         TabBar(tabBar, actions)
         HorizontalDivider(
-            modifier = Modifier.padding(horizontal = TAB_BAR_CORNER_RADIUS),
+            modifier = Modifier.padding(horizontal = TAB_DIVIDER_INSET),
             color = AppTheme.colors.outlineVariant,
             thickness = 1.dp,
         )
@@ -105,7 +105,7 @@ internal fun MainTabArea(
                 fadeIn(tween(CONTENT_CROSSFADE_MS)) togetherWith fadeOut(tween(CONTENT_CROSSFADE_MS))
             },
             modifier = Modifier.fillMaxWidth().weight(1f),
-            label = "tab_content"
+            label = "tab_content",
         ) { tab ->
             tabContent(tab)
         }
@@ -119,7 +119,7 @@ private fun TabBar(tabBar: TabBarState, actions: TabBarActions) {
         modifier = Modifier.fillMaxWidth()
             .clip(TAB_BAR_SHAPE)
             .background(AppTheme.colors.surface),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         TabSection(
             modifier = Modifier.weight(1f),
@@ -127,7 +127,7 @@ private fun TabBar(tabBar: TabBarState, actions: TabBarActions) {
             selectedTabIndex = tabBar.selectedTabIndex,
             labelStyle = tabBar.labelStyle,
             labelMargin = tabBar.labelMargin,
-            onTabSelected = actions.onTabSelected
+            onTabSelected = actions.onTabSelected,
         )
         TabVisibilityMenu(tabBar.hiddenTabs, actions.onToggleTabHidden)
         Tooltip(text = stringResource(Res.string.background)) {

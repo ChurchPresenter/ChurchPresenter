@@ -2,7 +2,6 @@
 
 package org.churchpresenter.songs
 
-import org.churchpresenter.presenter.ChordChart
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.ComposeUiTest
@@ -12,6 +11,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.sp
+import org.churchpresenter.presenter.ChordChart
 import org.churchpresenter.songchords.ChordTransposer
 import kotlin.test.Test
 import kotlin.test.assertEquals

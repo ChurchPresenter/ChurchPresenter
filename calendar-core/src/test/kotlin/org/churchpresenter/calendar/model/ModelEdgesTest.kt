@@ -36,8 +36,13 @@ class ModelEdgesTest {
         planned: Map<String, Int> = emptyMap(),
         timing: Map<String, RowTiming> = emptyMap(),
     ) = PlannedService(
-        id = "s", date = "2026-09-20", name = "Sunday", startTime = start,
-        items = items, plannedSeconds = planned, timing = timing,
+        id = "s",
+        date = "2026-09-20",
+        name = "Sunday",
+        startTime = start,
+        items = items,
+        plannedSeconds = planned,
+        timing = timing,
     )
 
     // ── References ──────────────────────────────────────────────────────────────
@@ -129,7 +134,10 @@ class ModelEdgesTest {
     @Test
     fun `a template's old cues become rows on the way in`() {
         val template = SavedTemplate(
-            id = "t", name = "Standard", startTime = "10:00", items = listOf(song("a")),
+            id = "t",
+            name = "Standard",
+            startTime = "10:00",
+            items = listOf(song("a")),
             cues = listOf(ServiceCue(id = "c", offsetMinutes = -5)),
         )
 
@@ -192,7 +200,10 @@ class ModelEdgesTest {
     fun `a cue in the schedule fires only when pinned, on time and within grace`() {
         val now = LocalDateTime.of(2026, 9, 20, 10, 0, 30)
         val rows = listOf(
-            cue("early", at = "09:00"), cue("late", at = "10:05"), cue("loose", offset = -5), cue("due", at = "10:00"),
+            cue("early", at = "09:00"),
+            cue("late", at = "10:05"),
+            cue("loose", offset = -5),
+            cue("due", at = "10:00"),
         )
 
         val due = dueCues(rows, armed = true, now = now, fired = emptySet())
@@ -206,7 +217,9 @@ class ModelEdgesTest {
     fun `a row whose start does not parse is never due`() {
         val now = LocalDateTime.of(2026, 9, 20, 10, 0, 30)
         val timing = mapOf(
-            "a" to RowTiming(startAt = "ten"), "b" to RowTiming(startAt = "09:00"), "c" to RowTiming(startAt = "10:00"),
+            "a" to RowTiming(startAt = "ten"),
+            "b" to RowTiming(startAt = "09:00"),
+            "c" to RowTiming(startAt = "10:00"),
         )
 
         val due = dueRows(listOf(song("a"), song("b"), song("c")), timing, armed = true, now = now, fired = emptySet())
@@ -331,8 +344,8 @@ class ModelEdgesTest {
                     items = listOf(song("a"), song("a")),
                     planned = mapOf("a" to 300),
                     timing = mapOf("a" to RowTiming(startAt = "10:00")),
-                )
-            )
+                ),
+            ),
         ).withUniqueRowIds()
 
         val fixed = document.services.single()
@@ -402,10 +415,12 @@ class ModelEdgesTest {
     @Test
     fun `a pinned row waiting on nothing is not reported, and a cued first row is`() {
         val pinned = service(
-            items = listOf(song("a")), timing = mapOf("a" to RowTiming(startAt = "10:00", followsPrevious = true)),
+            items = listOf(song("a")),
+            timing = mapOf("a" to RowTiming(startAt = "10:00", followsPrevious = true)),
         )
         val waiting = service(
-            items = listOf(heading("h"), song("a")), timing = mapOf("a" to RowTiming(followsPrevious = true)),
+            items = listOf(heading("h"), song("a")),
+            timing = mapOf("a" to RowTiming(followsPrevious = true)),
         )
 
         assertTrue(pinned.followsWithoutHandoff().isEmpty())

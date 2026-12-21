@@ -28,11 +28,13 @@ object X11WindowCapture {
     private const val ZPixmap = 2
     private const val CompositeRedirectAutomatic = 1
 
-    @Structure.FieldOrder("width", "height", "xoffset", "format", "data",
+    @Structure.FieldOrder(
+        "width", "height", "xoffset", "format", "data",
         "byte_order", "bitmap_unit", "bitmap_bit_order", "bitmap_pad",
         "depth", "bytes_per_line", "bits_per_pixel",
         "red_mask", "green_mask", "blue_mask",
-        "obdata", "f")
+        "obdata", "f",
+    )
     open class XImage : Structure() {
         @JvmField var width: Int = 0
 
@@ -69,11 +71,13 @@ object X11WindowCapture {
         @JvmField var f: Pointer? = null
     }
 
-    @Structure.FieldOrder("x", "y", "width", "height", "border_width", "depth", "visual",
+    @Structure.FieldOrder(
+        "x", "y", "width", "height", "border_width", "depth", "visual",
         "root", "clazz", "bit_gravity", "win_gravity", "backing_store",
         "backing_planes", "backing_pixel", "save_under", "colormap",
         "map_installed", "map_state", "all_event_masks", "your_event_mask",
-        "do_not_propagate_mask", "override_redirect", "screen")
+        "do_not_propagate_mask", "override_redirect", "screen",
+    )
     open class XWindowAttributes : Structure() {
         @JvmField var x: Int = 0
 
@@ -138,8 +142,16 @@ object X11WindowCapture {
 
         // A JNA binding: the parameters are Xlib's own, and cannot be grouped.
         @Suppress("LongParameterList")
-        fun XGetImage(display: Pointer, drawable: NativeLong, x: Int, y: Int,
-                      width: Int, height: Int, planeMask: NativeLong, format: Int): Pointer?
+        fun XGetImage(
+            display: Pointer,
+            drawable: NativeLong,
+            x: Int,
+            y: Int,
+            width: Int,
+            height: Int,
+            planeMask: NativeLong,
+            format: Int,
+        ): Pointer?
         fun XDestroyImage(image: Pointer): Int
         fun XGetPixel(image: Pointer, x: Int, y: Int): NativeLong
         fun XCompositeRedirectWindow(display: Pointer, window: NativeLong, update: Int)

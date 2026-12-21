@@ -25,7 +25,7 @@ internal object IwaChunkReader {
     data class IwaObject(
         val identifier: Long,
         val type: Int,
-        val payload: ByteArray
+        val payload: ByteArray,
     )
 
     private const val ARCHIVE_INFO_IDENTIFIER = 1
@@ -52,8 +52,11 @@ internal object IwaChunkReader {
     private fun readArchive(data: ByteArray, start: Int): Pair<IwaObject?, Int>? {
         val (infoLength, afterLen) = IwaMessage.readVarint(data, start) ?: return null
         val infoEnd = afterLen + infoLength.toInt()
-        val info = if (infoLength <= 0 || infoEnd > data.size) null
-            else IwaMessage.parse(data, afterLen, infoLength.toInt())
+        val info = if (infoLength <= 0 || infoEnd > data.size) {
+            null
+        } else {
+            IwaMessage.parse(data, afterLen, infoLength.toInt())
+        }
         if (info == null) return null
         val identifier = info.varint(ARCHIVE_INFO_IDENTIFIER) ?: 0L
         var pos = infoEnd

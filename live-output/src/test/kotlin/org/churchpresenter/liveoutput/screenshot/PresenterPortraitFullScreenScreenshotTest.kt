@@ -2,59 +2,61 @@
 
 package org.churchpresenter.liveoutput.screenshot
 
-import org.churchpresenter.core.models.songs.SectionTranslation
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.test.captureToImage
-import androidx.compose.ui.test.onRoot
-import androidx.compose.ui.graphics.toPixelMap
-import androidx.compose.ui.test.v2.runDesktopComposeUiTest
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.asComposeImageBitmap
-import androidx.compose.ui.graphics.Color as ComposeColor
+import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import androidx.compose.ui.unit.dp
 import io.github.alexzhirkevich.compottie.LottieComposition
+import org.churchpresenter.announcements.presenter.AnnouncementsPresenter
+import org.churchpresenter.canvas.ScenePresenter
+import org.churchpresenter.core.models.bible.SelectedVerse
 import org.churchpresenter.core.models.dictionary.StrongsEntry
-import org.churchpresenter.core.models.stt.STTSegment
-import org.churchpresenter.settings.AnnouncementsSettings
-import org.churchpresenter.core.models.text.TextBackdrop
-import org.churchpresenter.core.models.text.TextOutline
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.DictionarySettings
-import org.churchpresenter.settings.QASettings
-import org.churchpresenter.settings.STTSettings
-import org.churchpresenter.settings.BackgroundConfig
-import org.churchpresenter.settings.BackgroundSettings
-import org.churchpresenter.settings.BibleSettings
-import org.churchpresenter.settings.BibleTranslationSettings
-import org.churchpresenter.settings.SongSettings
-import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.core.models.presentation.AnimationType
 import org.churchpresenter.core.models.qa.Question
 import org.churchpresenter.core.models.qa.QuestionStatus
 import org.churchpresenter.core.models.scene.Scene
 import org.churchpresenter.core.models.scene.SceneSource
-import org.churchpresenter.core.models.bible.SelectedVerse
 import org.churchpresenter.core.models.scene.SourceTransform
-import org.churchpresenter.announcements.presenter.AnnouncementsPresenter
+import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.core.models.songs.SectionTranslation
+import org.churchpresenter.core.models.stt.STTSegment
+import org.churchpresenter.core.models.text.TextBackdrop
+import org.churchpresenter.core.models.text.TextOutline
 import org.churchpresenter.dictionary.presenter.DictionaryPresenter
 import org.churchpresenter.liveoutput.LottieFrame
 import org.churchpresenter.lowerthird.presenter.LowerThirdPresenter
-import org.churchpresenter.slides.presenter.PicturePresenter
-import org.churchpresenter.slides.presenter.PresentationPresenter
-import org.churchpresenter.qa.presenter.QAPresenter
-import org.churchpresenter.qa.presenter.QAQRCodePresenter
-import org.churchpresenter.stt.presenter.STTPresenter
-import org.churchpresenter.canvas.ScenePresenter
 import org.churchpresenter.presenter.BiblePresenter
 import org.churchpresenter.presenter.SongPresenter
+import org.churchpresenter.qa.presenter.QAPresenter
+import org.churchpresenter.qa.presenter.QAQRCodePresenter
+import org.churchpresenter.settings.AnnouncementsSettings
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.BackgroundConfig
+import org.churchpresenter.settings.BackgroundSettings
+import org.churchpresenter.settings.BibleSettings
+import org.churchpresenter.settings.BibleTranslationSettings
+import org.churchpresenter.settings.DictionarySettings
+import org.churchpresenter.settings.QASettings
+import org.churchpresenter.settings.STTSettings
+import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.sharedui.screenshot.SCREENSHOT_ROOT
+import org.churchpresenter.sharedui.screenshot.captureTo
+import org.churchpresenter.slides.presenter.PicturePresenter
+import org.churchpresenter.slides.presenter.PresentationPresenter
+import org.churchpresenter.stt.presenter.STTPresenter
 import org.jetbrains.skia.Bitmap
 import java.awt.Color
 import java.awt.GradientPaint
@@ -64,9 +66,7 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import javax.imageio.ImageIO
 import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.SCREENSHOT_ROOT
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
-import org.churchpresenter.sharedui.screenshot.captureTo
+import androidx.compose.ui.graphics.Color as ComposeColor
 
 /**
  * The portrait/mobile-aspect counterpart of [PresenterFullScreenScreenshotTest] -- every one of its
@@ -356,10 +356,12 @@ class PresenterPortraitFullScreenScreenshotTest {
 
     @Test
     fun `underlined lyrics`() =
-        shoot("song_underlined") { SongPresenter(
-            lyricSection = song(),
-            appSettings = songSettings(lyricsUnderline = true),
-        ) }
+        shoot("song_underlined") {
+            SongPresenter(
+                lyricSection = song(),
+                appSettings = songSettings(lyricsUnderline = true),
+            )
+        }
 
     @Test
     fun `aligned left`() = shoot("song_align_left") {
@@ -589,7 +591,7 @@ class PresenterPortraitFullScreenScreenshotTest {
                     gradientTopOpacity = 0.8f,
                     gradientBottomColor = "#000000",
                     gradientBottomOpacity = 0.9f,
-                )
+                ),
             ),
         )
     }
@@ -599,7 +601,7 @@ class PresenterPortraitFullScreenScreenshotTest {
         SongPresenter(
             lyricSection = song(),
             appSettings = songBackground(
-                BackgroundConfig(backgroundType = Constants.BACKGROUND_IMAGE, backgroundImage = photo().absolutePath)
+                BackgroundConfig(backgroundType = Constants.BACKGROUND_IMAGE, backgroundImage = photo().absolutePath),
             ),
         )
     }
@@ -803,10 +805,12 @@ class PresenterPortraitFullScreenScreenshotTest {
 
     @Test
     fun `a long passage`() =
-        shoot("bible_long") { BiblePresenter(
-            selectedVerses = listOf(verse(text = LONG_PASSAGE)),
-            appSettings = bibleSettings(),
-        ) }
+        shoot("bible_long") {
+            BiblePresenter(
+                selectedVerses = listOf(verse(text = LONG_PASSAGE)),
+                appSettings = bibleSettings(),
+            )
+        }
 
     @Test
     fun `two translations`() = shoot("bible_two_translations") {
@@ -935,7 +939,7 @@ class PresenterPortraitFullScreenScreenshotTest {
                     gradientTopOpacity = 0.9f,
                     gradientBottomColor = "#000000",
                     gradientBottomOpacity = 0.9f,
-                )
+                ),
             ),
         )
     }
@@ -945,7 +949,7 @@ class PresenterPortraitFullScreenScreenshotTest {
         BiblePresenter(
             selectedVerses = listOf(verse()),
             appSettings = bibleBackground(
-                BackgroundConfig(backgroundType = Constants.BACKGROUND_IMAGE, backgroundImage = photo().absolutePath)
+                BackgroundConfig(backgroundType = Constants.BACKGROUND_IMAGE, backgroundImage = photo().absolutePath),
             ),
         )
     }
@@ -1409,7 +1413,7 @@ class PresenterPortraitFullScreenScreenshotTest {
         STTSegment(id = 1, timestamp = "", text = text, start = 0.0, end = 1.0, completed = true)
 
     private fun lottieComposition() = LottieComposition.Companion.parse(
-        """{"v":"5.5.2","fr":30,"ip":0,"op":30,"w":100,"h":100,"nm":"test","ddd":0,"assets":[],"layers":[]}"""
+        """{"v":"5.5.2","fr":30,"ip":0,"op":30,"w":100,"h":100,"nm":"test","ddd":0,"assets":[],"layers":[]}""",
     )
 
     /** A small solid-colour Lottie frame, since no real animation asset is loaded in this suite. */

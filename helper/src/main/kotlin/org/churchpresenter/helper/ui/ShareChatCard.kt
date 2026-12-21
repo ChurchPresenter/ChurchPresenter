@@ -1,6 +1,5 @@
 package org.churchpresenter.helper.ui
 
-import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -10,7 +9,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -33,6 +31,8 @@ import org.churchpresenter.helper.report.redactChat
 import org.churchpresenter.helper.report.transcriptOf
 import org.churchpresenter.helper.resolve
 import org.churchpresenter.helper.summary
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.helper_cancel
 import org.churchpresenter.strings.generated.resources.helper_ok
@@ -45,11 +45,11 @@ import org.churchpresenter.strings.generated.resources.helper_send_chat_rate_lim
 import org.churchpresenter.strings.generated.resources.helper_send_chat_sending
 import org.churchpresenter.strings.generated.resources.helper_send_chat_sent
 import org.churchpresenter.strings.generated.resources.helper_send_chat_title
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * "Send this chat": the conversation exactly as it will be sent, already masked, an optional note on

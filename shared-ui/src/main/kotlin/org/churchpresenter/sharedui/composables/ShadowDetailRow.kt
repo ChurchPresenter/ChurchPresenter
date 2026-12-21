@@ -1,7 +1,6 @@
 package org.churchpresenter.sharedui.composables
 
 import androidx.compose.foundation.layout.Arrangement
-import org.churchpresenter.theme.spacing06
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,9 +11,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.color
-import org.churchpresenter.strings.generated.resources.shadow_size
 import org.churchpresenter.strings.generated.resources.shadow_opacity
+import org.churchpresenter.strings.generated.resources.shadow_size
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.spacing06
 
 /**
  * Shadow detail controls: color, size, and opacity — labels inside each field.
@@ -34,31 +34,31 @@ fun ShadowDetailRow(
     onColorChange: (String) -> Unit,
     onSizeChange: (Int) -> Unit,
     onOpacityChange: (Int) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     FlowRow(
         modifier = modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(spacing06),
         verticalArrangement = Arrangement.spacedBy(spacing06),
-        itemVerticalAlignment = Alignment.CenterVertically
+        itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         ColorPickerField(
             color = shadowColor,
             onColorChange = onColorChange,
             label = stringResource(Res.string.color).removeSuffix(":"),
-            modifier = Modifier.widthIn(max = 150.dp)
+            modifier = Modifier.widthIn(max = 150.dp),
         )
         NumberSettingsTextField(
             label = stringResource(Res.string.shadow_size),
             initialText = shadowSize,
             onValueChange = onSizeChange,
-            range = 10..500
+            range = 10..500,
         )
         NumberSettingsTextField(
             label = stringResource(Res.string.shadow_opacity),
             initialText = shadowOpacity,
             onValueChange = onOpacityChange,
-            range = 10..100
+            range = 10..100,
         )
     }
 }

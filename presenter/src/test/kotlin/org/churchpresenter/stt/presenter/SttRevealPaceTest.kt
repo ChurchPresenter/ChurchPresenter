@@ -2,9 +2,9 @@ package org.churchpresenter.stt.presenter
 
 import org.churchpresenter.core.models.stt.STTSegment
 import org.churchpresenter.settings.CAPTION_STYLE_POP_ON
+import org.churchpresenter.settings.CAPTION_STYLE_ROLL_UP
 import org.churchpresenter.settings.CAPTION_STYLE_RSVP
 import org.churchpresenter.settings.CAPTION_STYLE_TICKER
-import org.churchpresenter.settings.CAPTION_STYLE_ROLL_UP
 import org.churchpresenter.settings.CaptionReading
 import org.churchpresenter.settings.DRIP_UNIT_WPM
 import org.churchpresenter.settings.READING_UNIT_WPM
@@ -57,9 +57,9 @@ class SttRevealPaceTest {
     @Test
     fun `only the newest speech counts, so the pace follows a speaker who changes speed`() {
         val slowThenFast = listOf(
-            said("a".repeat(10), 0.0, 10.0),        // very slow, long ago
+            said("a".repeat(10), 0.0, 10.0), // very slow, long ago
             said("b".repeat(100), 10.0, 15.0),
-            said("c".repeat(100), 15.0, 20.0),     // two fast segments fill the window
+            said("c".repeat(100), 15.0, 20.0), // two fast segments fill the window
         )
         assertEquals(50L, speakerMsPerChar(slowThenFast))
     }
@@ -198,7 +198,11 @@ class SttRevealPaceTest {
     fun `phrases end at punctuation and never on a short word`() {
         assertEquals(
             listOf(
-                "Blessed are the peacemakers,", "for they shall", "be called the children", "of God,", "and the meek",
+                "Blessed are the peacemakers,",
+                "for they shall",
+                "be called the children",
+                "of God,",
+                "and the meek",
             ),
             phrases("Blessed are the peacemakers, for they shall be called the children of God, and the meek"),
         )

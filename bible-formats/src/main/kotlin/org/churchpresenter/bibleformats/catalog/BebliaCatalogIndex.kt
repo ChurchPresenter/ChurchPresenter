@@ -1,23 +1,23 @@
 package org.churchpresenter.bibleformats.catalog
 
-import org.churchpresenter.bibleformats.BibleCatalogNaming
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
-import io.ktor.client.statement.HttpResponse
 import io.ktor.client.engine.cio.CIO
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.request.get
 import io.ktor.client.request.header
+import io.ktor.client.statement.HttpResponse
 import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import org.churchpresenter.bibleformats.BibleCatalogNaming
 import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.settings.utils.Constants
 import java.io.File
-import java.net.URLEncoder
 import java.io.IOException
+import java.net.URLEncoder
 import java.nio.channels.UnresolvedAddressException
 import java.security.GeneralSecurityException
 
@@ -85,7 +85,7 @@ object BebliaCatalogIndex {
         val sourceUrl: String,
         val otBookCount: Int,
         val ntBookCount: Int,
-        val fileStem: String
+        val fileStem: String,
     ) {
         val fileName: String get() = "$fileStem.${Constants.EXTENSION_SPB}"
     }
@@ -121,7 +121,7 @@ object BebliaCatalogIndex {
         val rights: String = "",
         val url: String = "",
         val ot: Int = 0,
-        val nt: Int = 0
+        val nt: Int = 0,
     )
 
     /**
@@ -133,7 +133,7 @@ object BebliaCatalogIndex {
     internal data class CatalogFile(
         val schemaVersion: Int = 1,
         val commit: String = "",
-        val bibles: List<Entry> = emptyList()
+        val bibles: List<Entry> = emptyList(),
     )
 
     private val json = Json { ignoreUnknownKeys = true }
@@ -230,7 +230,7 @@ object BebliaCatalogIndex {
         if (response.status.value !in 200..299) {
             CrashReporter.reportWarning(
                 "Holy Bible XML catalogue fetch returned HTTP ${response.status.value}",
-                tags = mapOf("subsystem" to "beblia_catalog")
+                tags = mapOf("subsystem" to "beblia_catalog"),
             )
             return cached?.let { IndexOutcome.Success(it, stale = true) } ?: IndexOutcome.Failure
         }
@@ -270,7 +270,7 @@ object BebliaCatalogIndex {
             entries.isEmpty() -> {
                 CrashReporter.reportWarning(
                     "Holy Bible XML catalogue listed no translations",
-                    tags = mapOf("subsystem" to "beblia_catalog")
+                    tags = mapOf("subsystem" to "beblia_catalog"),
                 )
                 IndexOutcome.Failure
             }
@@ -279,7 +279,7 @@ object BebliaCatalogIndex {
             catalog.commit.isBlank() -> {
                 CrashReporter.reportWarning(
                     "Holy Bible XML catalogue named no commit",
-                    tags = mapOf("subsystem" to "beblia_catalog")
+                    tags = mapOf("subsystem" to "beblia_catalog"),
                 )
                 IndexOutcome.Failure
             }
@@ -300,7 +300,7 @@ object BebliaCatalogIndex {
             val language = entry.lang.trim().uppercase().ifBlank { BibleCatalogNaming.UNKNOWN_LANGUAGE }
             val stem = BibleCatalogNaming.deduplicate(
                 BibleCatalogNaming.fileStem(language, entry.id),
-                taken
+                taken,
             )
             taken.add(stem)
             Module(
@@ -316,7 +316,7 @@ object BebliaCatalogIndex {
                 sourceUrl = entry.url,
                 otBookCount = entry.ot,
                 ntBookCount = entry.nt,
-                fileStem = stem
+                fileStem = stem,
             )
         }
     }

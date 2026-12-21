@@ -26,13 +26,9 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import org.churchpresenter.theme.AppRadius
 import org.churchpresenter.hosanna.composables.defaults.IconButtonDefaults
 import org.churchpresenter.hosanna.composables.defaults.IconButtonMetrics
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
@@ -40,6 +36,10 @@ import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.testing.HosannaSurface
 import org.churchpresenter.hosanna.composables.testing.settle
 import org.churchpresenter.hosanna.composables.testing.testIcon
+import org.churchpresenter.theme.AppRadius
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 class IconButtonTest {
 

@@ -107,8 +107,14 @@ class BibleViewModelReplicaSyncTest {
         vm.setInstanceLinkSource(
             active = true,
             mode = BibleSyncMode.FULL_REPLICA,
-            fetchBibleFile = { fetches++; null },
-            fetchSecondaryBibleFile = { fetches++; null },
+            fetchBibleFile = {
+                fetches++
+                null
+            },
+            fetchSecondaryBibleFile = {
+                fetches++
+                null
+            },
         )
         awaitUntil("the sync result") { syncResults().isNotEmpty() }
 

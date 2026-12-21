@@ -1,5 +1,6 @@
 package org.churchpresenter.statistics
 
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.hoverable
@@ -9,6 +10,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -21,10 +23,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import androidx.compose.animation.core.animateFloatAsState
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.text.Text
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -34,18 +32,23 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_delete
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.ccli_bible_books_chart
 import org.churchpresenter.strings.generated.resources.ccli_bible_summary
 import org.churchpresenter.strings.generated.resources.ccli_col_author
-import org.churchpresenter.strings.generated.resources.obs_mode_bible
 import org.churchpresenter.strings.generated.resources.ccli_col_ccli
 import org.churchpresenter.strings.generated.resources.ccli_col_first
 import org.churchpresenter.strings.generated.resources.ccli_col_last
@@ -55,20 +58,10 @@ import org.churchpresenter.strings.generated.resources.ccli_col_title
 import org.churchpresenter.strings.generated.resources.ccli_col_used
 import org.churchpresenter.strings.generated.resources.ccli_col_verse
 import org.churchpresenter.strings.generated.resources.ccli_no_data
-import org.churchpresenter.icons.generated.resources.ic_delete
-import org.churchpresenter.strings.generated.resources.stats_clear_item
 import org.churchpresenter.strings.generated.resources.ccli_songs_chart
 import org.churchpresenter.strings.generated.resources.ccli_songs_summary
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.strings.generated.resources.obs_mode_bible
+import org.churchpresenter.strings.generated.resources.stats_clear_item
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
@@ -77,6 +70,12 @@ import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.spacing20
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 @Composable
 internal fun SongsReportContent(songs: List<SongSummary>, onClear: (SongSummary) -> Unit) {
@@ -94,16 +93,16 @@ internal fun SongsReportContent(songs: List<SongSummary>, onClear: (SongSummary)
             modifier = Modifier
                 .width(300.dp)
                 .fillMaxHeight()
-                .padding(start = spacing16, end = spacing08, top = spacing12, bottom = spacing08)
+                .padding(start = spacing16, end = spacing08, top = spacing12, bottom = spacing08),
         ) {
             ChartPanelHeader(
                 title = stringResource(Res.string.ccli_songs_chart),
-                subtitle = stringResource(Res.string.ccli_songs_summary, songs.size, totalPlays)
+                subtitle = stringResource(Res.string.ccli_songs_summary, songs.size, totalPlays),
             )
             TopItemsChart(
                 data = songs.take(TOP_CHART_ENTRIES).map { it.title to it.count },
                 accent = primary,
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier.fillMaxSize(),
             )
         }
 
@@ -137,16 +136,16 @@ internal fun BibleReportContent(verses: List<VerseSummary>, onClear: (VerseSumma
             modifier = Modifier
                 .width(300.dp)
                 .fillMaxHeight()
-                .padding(start = spacing16, end = spacing08, top = spacing12, bottom = spacing08)
+                .padding(start = spacing16, end = spacing08, top = spacing12, bottom = spacing08),
         ) {
             ChartPanelHeader(
                 title = stringResource(Res.string.ccli_bible_books_chart),
-                subtitle = stringResource(Res.string.ccli_bible_summary, verses.size, totalPlays)
+                subtitle = stringResource(Res.string.ccli_bible_summary, verses.size, totalPlays),
             )
             TopItemsChart(
                 data = byBook.take(TOP_CHART_ENTRIES),
                 accent = secondary,
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier.fillMaxSize(),
             )
         }
 
@@ -169,7 +168,7 @@ private fun SongTable(songs: List<SongSummary>, onClear: (SongSummary) -> Unit, 
             modifier = Modifier.fillMaxWidth()
                 .background(AppTheme.colors.surfaceVariant)
                 .padding(horizontal = spacing12, vertical = spacing06),
-            horizontalArrangement = Arrangement.spacedBy(spacing04)
+            horizontalArrangement = Arrangement.spacedBy(spacing04),
         ) {
             TableHeader(stringResource(Res.string.ccli_col_rank), 28.dp.value)
             TableHeader(stringResource(Res.string.ccli_col_title), null, weight = 2f)
@@ -198,11 +197,11 @@ private fun SongTable(songs: List<SongSummary>, onClear: (SongSummary) -> Unit, 
                                     Color.Transparent
                                 } else {
                                     AppTheme.colors.surfaceVariant.copy(alpha = 0.3f)
-                                }
+                                },
                             )
                             .padding(start = spacing12, end = spacing20, top = spacing04, bottom = spacing04),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(spacing04)
+                        horizontalArrangement = Arrangement.spacedBy(spacing04),
                     ) {
                         TableCell("${index + 1}", fixedWidth = 28.dp.value, align = TextAlign.End)
                         TableCell(song.title, weight = 2f)
@@ -211,7 +210,7 @@ private fun SongTable(songs: List<SongSummary>, onClear: (SongSummary) -> Unit, 
                         TableCell(
                             song.ccliNumber.ifBlank { "—" },
                             fixedWidth = 66.dp.value,
-                            muted = song.ccliNumber.isBlank()
+                            muted = song.ccliNumber.isBlank(),
                         )
                         UsageBadgeCell(song.count, maxCount, accent, fixedWidth = 52.dp.value)
                         TableCell(dateFmt.format(Date(song.firstUsed)), fixedWidth = 90.dp.value)
@@ -223,7 +222,7 @@ private fun SongTable(songs: List<SongSummary>, onClear: (SongSummary) -> Unit, 
             }
             VerticalScrollbar(
                 modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-                adapter = rememberScrollbarAdapter(listState)
+                adapter = rememberScrollbarAdapter(listState),
             )
         }
     }
@@ -239,7 +238,7 @@ private fun VerseTable(verses: List<VerseSummary>, onClear: (VerseSummary) -> Un
             modifier = Modifier.fillMaxWidth()
                 .background(AppTheme.colors.surfaceVariant)
                 .padding(horizontal = spacing12, vertical = spacing06),
-            horizontalArrangement = Arrangement.spacedBy(spacing04)
+            horizontalArrangement = Arrangement.spacedBy(spacing04),
         ) {
             TableHeader(stringResource(Res.string.ccli_col_rank), 28.dp.value)
             TableHeader(stringResource(Res.string.ccli_col_verse), null, weight = 2f)
@@ -266,11 +265,11 @@ private fun VerseTable(verses: List<VerseSummary>, onClear: (VerseSummary) -> Un
                                     Color.Transparent
                                 } else {
                                     AppTheme.colors.surfaceVariant.copy(alpha = 0.3f)
-                                }
+                                },
                             )
                             .padding(start = spacing12, end = spacing20, top = spacing04, bottom = spacing04),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(spacing04)
+                        horizontalArrangement = Arrangement.spacedBy(spacing04),
                     ) {
                         TableCell("${index + 1}", fixedWidth = 28.dp.value, align = TextAlign.End)
                         TableCell("${verse.bookName} ${verse.chapter}:${verse.verseNumber}", weight = 2f)
@@ -288,7 +287,7 @@ private fun VerseTable(verses: List<VerseSummary>, onClear: (VerseSummary) -> Un
             }
             VerticalScrollbar(
                 modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-                adapter = rememberScrollbarAdapter(listState)
+                adapter = rememberScrollbarAdapter(listState),
             )
         }
     }
@@ -325,15 +324,16 @@ internal fun EmptyState(text: String) {
 private fun RowScope.TableHeader(
     text: String,
     fixedWidth: Float? = null,
-    weight: Float = 1f
+    weight: Float = 1f,
 ) {
     val mod = if (fixedWidth != null) Modifier.width(fixedWidth.dp) else Modifier.weight(weight)
     Text(
         text.uppercase(),
-        style = AppTheme.typography.captionSmall.copy(letterSpacing = 0.6.sp),
+        style = AppTheme.typography.captionSmall,
         fontWeight = FontWeight.SemiBold,
         color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
-        modifier = mod, maxLines = 1
+        modifier = mod,
+        maxLines = 1,
     )
 }
 
@@ -346,7 +346,7 @@ private fun RowScope.UsageBadgeCell(
     count: Int,
     maxCount: Int,
     accent: Color,
-    fixedWidth: Float
+    fixedWidth: Float,
 ) {
     val ratio = if (maxCount > 0) count.toFloat() / maxCount else 0f
     val bg = accent.copy(alpha = (0.18f + 0.72f * ratio).coerceIn(0.18f, 0.9f))
@@ -358,12 +358,12 @@ private fun RowScope.UsageBadgeCell(
                 .clip(AppTheme.shapes.swatch)
                 .background(bg)
                 .padding(horizontal = spacing06, vertical = spacing02),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             Text(
                 "$count",
-                style = AppTheme.typography.captionSmall.copy(fontWeight = FontWeight.Bold),
-                color = fg
+                style = AppTheme.typography.captionSmallBold,
+                color = fg,
             )
         }
     }
@@ -377,15 +377,18 @@ private fun RowScope.TableCell(
     align: TextAlign = TextAlign.Start,
     bold: Boolean = false,
     color: Color? = null,
-    muted: Boolean = false
+    muted: Boolean = false,
 ) {
     val textColor = when {
         color != null -> color
         muted -> AppTheme.colors.onSurface.copy(alpha = 0.45f)
         else -> AppTheme.colors.onSurface
     }
-    val style = if (bold) AppTheme.typography.caption.copy(fontWeight = FontWeight.Bold)
-    else AppTheme.typography.caption
+    val style = if (bold) {
+        AppTheme.typography.captionBold
+    } else {
+        AppTheme.typography.caption
+    }
     val mod = if (fixedWidth != null) Modifier.width(fixedWidth.dp) else Modifier.weight(weight)
     Text(
         text,
@@ -394,7 +397,7 @@ private fun RowScope.TableCell(
         modifier = mod,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
-        textAlign = align
+        textAlign = align,
     )
 }
 

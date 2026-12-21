@@ -7,9 +7,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertCountEquals
-import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.onAllNodesWithContentDescription
@@ -28,12 +28,12 @@ import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.ProjectionSettings
 import org.churchpresenter.settings.bibleSettingsFor
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.SCANNING_ROW_TAG
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import org.churchpresenter.sharedui.composables.SCANNING_ROW_TAG
 
 /**
  * The Bible settings tab, content only: which Bibles are in the translation stack and in what
@@ -187,8 +187,11 @@ class BibleSettingsTabTest {
         val before = harness.current.bibleSettings
 
         val after = toggle(Box.SPLIT_BROWSE, harness)
-        if (after.splitBrowseMode) onAllNodes(isToggleable())[Box.SPLIT_BROWSE].assertIsOn()
-        else onAllNodes(isToggleable())[Box.SPLIT_BROWSE].assertIsOff()
+        if (after.splitBrowseMode) {
+            onAllNodes(isToggleable())[Box.SPLIT_BROWSE].assertIsOn()
+        } else {
+            onAllNodes(isToggleable())[Box.SPLIT_BROWSE].assertIsOff()
+        }
 
         assertEquals(true, after.splitBrowseMode, "split browse starts off and turns on")
         assertEquals(before.copy(splitBrowseMode = true), after)
@@ -200,8 +203,11 @@ class BibleSettingsTabTest {
         val before = harness.current.bibleSettings
 
         val after = toggle(Box.CROSS_REFERENCES, harness)
-        if (after.crossReferencesEnabled) onAllNodes(isToggleable())[Box.CROSS_REFERENCES].assertIsOn()
-        else onAllNodes(isToggleable())[Box.CROSS_REFERENCES].assertIsOff()
+        if (after.crossReferencesEnabled) {
+            onAllNodes(isToggleable())[Box.CROSS_REFERENCES].assertIsOn()
+        } else {
+            onAllNodes(isToggleable())[Box.CROSS_REFERENCES].assertIsOff()
+        }
 
         assertEquals(false, after.crossReferencesEnabled, "cross references start on and turn off")
         assertEquals(before.copy(crossReferencesEnabled = false), after)
@@ -319,15 +325,18 @@ class BibleSettingsTabTest {
         waitForIdle()
 
         assertEquals(
-            unusedBefore + 1, shown("New International"),
+            unusedBefore + 1,
+            shown("New International"),
             "the menu must offer the bible no slot holds yet",
         )
         assertEquals(
-            synodalBefore, shown("Synodal"),
+            synodalBefore,
+            shown("Synodal"),
             "slot 2 already holds Synodal, so slot 1 must not be offered it too",
         )
         assertEquals(
-            2, harness.current.bibleSettings.translationList().size,
+            2,
+            harness.current.bibleSettings.translationList().size,
             "and nothing was changed by looking",
         )
     }
@@ -417,7 +426,9 @@ class BibleSettingsTabTest {
         assertEquals(3, lefts.size, "one delete button per translation")
         lefts.forEach { left ->
             assertEquals(
-                lefts.first(), left, 0.5f,
+                lefts.first(),
+                left,
+                0.5f,
                 "every delete button must share one left edge, got $lefts",
             )
         }

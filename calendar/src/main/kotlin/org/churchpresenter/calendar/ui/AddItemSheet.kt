@@ -13,56 +13,56 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.runtime.rememberCoroutineScope
-import kotlinx.coroutines.launch
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import kotlinx.coroutines.launch
 import org.churchpresenter.calendar.CalendarBibleBook
 import org.churchpresenter.calendar.generated.resources.Res
 import org.churchpresenter.calendar.generated.resources.calendar_add_item
 import org.churchpresenter.calendar.generated.resources.calendar_bible_hint_short
-import org.churchpresenter.calendar.generated.resources.calendar_section_hint
-import org.churchpresenter.calendar.generated.resources.calendar_pick_adds_to
+import org.churchpresenter.calendar.generated.resources.calendar_cue_filter_presets
+import org.churchpresenter.calendar.generated.resources.calendar_editing_row
+import org.churchpresenter.calendar.generated.resources.calendar_ministry_no_timing
 import org.churchpresenter.calendar.generated.resources.calendar_pick_add_range
-import org.churchpresenter.calendar.generated.resources.calendar_pick_replace_with
+import org.churchpresenter.calendar.generated.resources.calendar_pick_adds_to
 import org.churchpresenter.calendar.generated.resources.calendar_pick_bible
 import org.churchpresenter.calendar.generated.resources.calendar_pick_ministry
 import org.churchpresenter.calendar.generated.resources.calendar_pick_presets
-import org.churchpresenter.calendar.generated.resources.calendar_cue_filter_presets
+import org.churchpresenter.calendar.generated.resources.calendar_pick_replace_with
 import org.churchpresenter.calendar.generated.resources.calendar_pick_search
 import org.churchpresenter.calendar.generated.resources.calendar_pick_section
 import org.churchpresenter.calendar.generated.resources.calendar_pick_songs
+import org.churchpresenter.calendar.generated.resources.calendar_saved_as_you_change
+import org.churchpresenter.calendar.generated.resources.calendar_section_hint
+import org.churchpresenter.calendar.generated.resources.calendar_section_no_timing
+import org.churchpresenter.calendar.generated.resources.calendar_settings_done
 import org.churchpresenter.calendar.model.ItemPreset
 import org.churchpresenter.calendar.model.SectionStyle
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.calendar.generated.resources.calendar_settings_done
-import org.churchpresenter.calendar.generated.resources.calendar_saved_as_you_change
-import org.churchpresenter.calendar.generated.resources.calendar_ministry_no_timing
-import org.churchpresenter.calendar.generated.resources.calendar_section_no_timing
-import org.churchpresenter.calendar.generated.resources.calendar_editing_row
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.core.models.schedule.RowTiming
+import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.core.models.songs.SongItem
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_search
-import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /**
  * Wide enough for the timing panel's longest row to stay on one line.
@@ -264,13 +264,15 @@ private fun PickerHead(
         modifier = Modifier.fillMaxWidth().padding(horizontal = spacing12, vertical = spacing10),
     ) {
         // The ministry tab has nothing to search: its fields are the item, and live in the body.
-        if (picker.kind != PickKind.MINISTRY) TextField(
-            value = picker.query,
-            onValueChange = { picker.query = it },
-            modifier = Modifier.fillMaxWidth(),
-            placeholder = searchPlaceholder(picker.kind),
-            leadingIcon = painterResource(IconRes.drawable.ic_search),
-        )
+        if (picker.kind != PickKind.MINISTRY) {
+            TextField(
+                value = picker.query,
+                onValueChange = { picker.query = it },
+                modifier = Modifier.fillMaxWidth(),
+                placeholder = searchPlaceholder(picker.kind),
+                leadingIcon = painterResource(IconRes.drawable.ic_search),
+            )
+        }
         Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
             PickKind.entries.forEach { entry ->
                 PickChip(label = pickKindLabel(entry), selected = picker.kind == entry) { picker.showKind(entry) }
@@ -359,7 +361,7 @@ private fun SongEditorHost(
             allSongs = songs,
             onSave = onSave,
             onDismiss = onDismiss,
-        )
+        ),
     )
 }
 
@@ -381,5 +383,5 @@ private fun pickKindLabel(kind: PickKind): String = stringResource(
         PickKind.SECTION -> Res.string.calendar_pick_section
         PickKind.MINISTRY -> Res.string.calendar_pick_ministry
         PickKind.PRESETS -> Res.string.calendar_pick_presets
-    }
+    },
 )

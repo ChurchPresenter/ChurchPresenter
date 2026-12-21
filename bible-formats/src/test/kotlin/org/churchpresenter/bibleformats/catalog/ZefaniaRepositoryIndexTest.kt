@@ -10,6 +10,7 @@ import io.ktor.http.headersOf
 import kotlinx.coroutines.runBlocking
 import java.io.File
 import java.nio.file.Files
+import java.security.cert.CertificateException
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -17,7 +18,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertTrue
-import java.security.cert.CertificateException
 
 /**
  * Listing the Bible modules available in the Zefania archive.
@@ -99,10 +99,12 @@ class ZefaniaRepositoryIndexTest {
     ) = HttpClient(
         MockEngine { request ->
             requests.add(request)
-            val built = headersOf(*buildList {
-                add(HttpHeaders.ContentType to listOf("application/json"))
-                headers.forEach { (k, v) -> add(k to listOf(v)) }
-            }.toTypedArray())
+            val built = headersOf(
+                *buildList {
+                    add(HttpHeaders.ContentType to listOf("application/json"))
+                    headers.forEach { (k, v) -> add(k to listOf(v)) }
+                }.toTypedArray(),
+            )
             respond(content = body, status = status, headers = built)
         },
     )

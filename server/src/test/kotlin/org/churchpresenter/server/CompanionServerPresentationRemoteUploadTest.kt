@@ -20,12 +20,12 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.churchpresenter.settings.utils.Constants
+import org.junit.AfterClass
+import org.junit.BeforeClass
 import java.io.File
 import java.nio.file.Files
 import java.util.Base64
 import java.util.concurrent.CopyOnWriteArrayList
-import org.junit.AfterClass
-import org.junit.BeforeClass
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -171,7 +171,7 @@ class CompanionServerPresentationRemoteUploadTest {
         val saved = uploaded.single()
         assertTrue(
             saved.absolutePath.startsWith(tempHome.absolutePath),
-            "must be written under the isolated user.home, not the developer's real one"
+            "must be written under the isolated user.home, not the developer's real one",
         )
         assertEquals("sermon.pdf", saved.name)
         assertEquals(bytes.toList(), saved.readBytes().toList())
@@ -195,7 +195,7 @@ class CompanionServerPresentationRemoteUploadTest {
         awaitUntil("all four uploads") { uploaded.size == 4 }
         assertEquals(
             listOf("apple.key", "deck.pptx", "notes.pdf", "old.ppt"),
-            uploaded.map { it.name }.sorted()
+            uploaded.map { it.name }.sorted(),
         )
     }
 
@@ -224,7 +224,7 @@ class CompanionServerPresentationRemoteUploadTest {
 
         assertEquals(
             HttpStatusCode.OK,
-            upload(body("../../../evil.pdf", dataUri("nope".toByteArray()))).status
+            upload(body("../../../evil.pdf", dataUri("nope".toByteArray()))).status,
         )
 
         awaitUntil("the upload") { uploaded.isNotEmpty() }

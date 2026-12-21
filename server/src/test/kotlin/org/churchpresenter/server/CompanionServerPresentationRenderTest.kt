@@ -14,6 +14,7 @@ import org.apache.pdfbox.pdmodel.PDPage
 import org.apache.pdfbox.pdmodel.PDPageContentStream
 import org.apache.pdfbox.pdmodel.font.PDType1Font
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.settings.utils.Constants
 import org.junit.AfterClass
 import org.junit.BeforeClass
 import java.io.File
@@ -22,7 +23,6 @@ import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import org.churchpresenter.settings.utils.Constants
 
 /**
  * What the server does when a presentation lands in the schedule: load the deck, rasterise every
@@ -94,10 +94,13 @@ class CompanionServerPresentationRenderTest {
             server.updateSchedule(
                 listOf(
                     ScheduleItem.PresentationItem(
-                        id = "warm-up", filePath = warmUp.absolutePath,
-                        fileName = warmUp.nameWithoutExtension, slideCount = 1, fileType = "pdf",
-                    )
-                )
+                        id = "warm-up",
+                        filePath = warmUp.absolutePath,
+                        fileName = warmUp.nameWithoutExtension,
+                        slideCount = 1,
+                        fileType = "pdf",
+                    ),
+                ),
             )
             val warmed = runBlocking {
                 withTimeoutOrNull(60_000) {
@@ -163,8 +166,8 @@ class CompanionServerPresentationRenderTest {
                     fileName = file.nameWithoutExtension,
                     slideCount = pages,
                     fileType = "pdf",
-                )
-            )
+                ),
+            ),
         )
     }
 
@@ -178,7 +181,7 @@ class CompanionServerPresentationRenderTest {
      */
     private fun deck(scheduleItemId: String): Pair<HttpStatusCode, String> = runBlocking {
         val response = http().get(
-            "http://127.0.0.1:$boundPort${Constants.ENDPOINT_PRESENTATIONS}/$scheduleItemId"
+            "http://127.0.0.1:$boundPort${Constants.ENDPOINT_PRESENTATIONS}/$scheduleItemId",
         )
         response.status to response.bodyAsText()
     }
@@ -238,20 +241,27 @@ class CompanionServerPresentationRenderTest {
         server.updateSchedule(
             listOf(
                 ScheduleItem.PresentationItem(
-                    id = "gone", filePath = missing.absolutePath,
-                    fileName = missing.nameWithoutExtension, slideCount = 4, fileType = "pdf",
+                    id = "gone",
+                    filePath = missing.absolutePath,
+                    fileName = missing.nameWithoutExtension,
+                    slideCount = 4,
+                    fileType = "pdf",
                 ),
                 ScheduleItem.PresentationItem(
-                    id = "here", filePath = real.absolutePath,
-                    fileName = real.nameWithoutExtension, slideCount = 1, fileType = "pdf",
+                    id = "here",
+                    filePath = real.absolutePath,
+                    fileName = real.nameWithoutExtension,
+                    slideCount = 1,
+                    fileType = "pdf",
                 ),
-            )
+            ),
         )
 
         awaitDeck("here")
         assertEquals(
-            HttpStatusCode.NotFound, deck("gone").first,
-            "a deck whose file vanished must not be advertised to the phone"
+            HttpStatusCode.NotFound,
+            deck("gone").first,
+            "a deck whose file vanished must not be advertised to the phone",
         )
     }
 

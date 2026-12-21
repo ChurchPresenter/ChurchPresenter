@@ -2,8 +2,8 @@ package org.churchpresenter.presentationengine
 
 import org.churchpresenter.presentationengine.Fixtures.ProtoWriter
 import org.churchpresenter.presentationengine.keynote.KeynoteDeckParser
+import org.churchpresenter.presentationengine.keynote.KeynoteScene
 import org.churchpresenter.presentationengine.keynote.KeynoteSceneRasterizer
-import org.churchpresenter.presentationengine.keynote.KnFields as F
 import org.churchpresenter.presentationengine.model.LayerSpec
 import org.churchpresenter.presentationengine.model.RectPt
 import java.awt.Color
@@ -19,7 +19,7 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.churchpresenter.presentationengine.keynote.KeynoteScene
+import org.churchpresenter.presentationengine.keynote.KnFields as F
 
 /**
  * Rendering **one layer at a time** out of a Keynote scene.
@@ -48,9 +48,18 @@ class KeynoteLayerRasterTest {
     private fun reference(id: Long) = ProtoWriter().apply { varintField(F.REFERENCE_IDENTIFIER, id) }.toByteArray()
 
     private fun geometry(x: Float, y: Float, w: Float, h: Float): ByteArray {
-        val point = ProtoWriter().apply { floatField(1, x); floatField(2, y) }.toByteArray()
-        val size = ProtoWriter().apply { floatField(1, w); floatField(2, h) }.toByteArray()
-        return ProtoWriter().apply { bytesField(1, point); bytesField(2, size) }.toByteArray()
+        val point = ProtoWriter().apply {
+            floatField(1, x)
+            floatField(2, y)
+        }.toByteArray()
+        val size = ProtoWriter().apply {
+            floatField(1, w)
+            floatField(2, h)
+        }.toByteArray()
+        return ProtoWriter().apply {
+            bytesField(1, point)
+            bytesField(2, size)
+        }.toByteArray()
     }
 
     private fun color(r: Float, g: Float, b: Float) = ProtoWriter().apply {
@@ -108,7 +117,10 @@ class KeynoteLayerRasterTest {
             Triple(
                 2L,
                 F.TYPE_KN_SHOW,
-                ProtoWriter().apply { bytesField(3, tree); bytesField(4, size) }.toByteArray(),
+                ProtoWriter().apply {
+                    bytesField(3, tree)
+                    bytesField(4, size)
+                }.toByteArray(),
             ),
             Triple(100L, F.TYPE_KN_SLIDE_NODE, ProtoWriter().apply { bytesField(2, reference(200L)) }.toByteArray()),
             Triple(200L, F.TYPE_KN_SLIDE, slidePayload),
@@ -288,7 +300,11 @@ class KeynoteLayerRasterTest {
         val movieBytes = "not really a movie, but a real file".toByteArray()
         val posterBytes = ByteArrayOutputStream().also { out ->
             val image = BufferedImage(16, 9, BufferedImage.TYPE_INT_RGB)
-            image.createGraphics().apply { paint = Color.WHITE; fillRect(0, 0, 16, 9); dispose() }
+            image.createGraphics().apply {
+                paint = Color.WHITE
+                fillRect(0, 0, 16, 9)
+                dispose()
+            }
             ImageIO.write(image, "png", out)
         }.toByteArray()
 

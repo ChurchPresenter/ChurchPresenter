@@ -1,6 +1,5 @@
 package org.churchpresenter.presenter
 
-import org.churchpresenter.sharedui.utils.VoiceColors
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.offset
 import androidx.compose.runtime.Composable
@@ -17,18 +16,19 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
-import org.churchpresenter.sharedui.composables.rememberTextBlockBackdrop
-import org.churchpresenter.sharedui.utils.combinedTextDecoration
-import org.churchpresenter.sharedui.utils.spacingEm
 import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.core.models.songs.MAX_SONG_TRANSLATIONS
+import org.churchpresenter.core.models.songs.shownNumber
 import org.churchpresenter.core.models.text.TextOutline
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.settings.utils.bilingualGrid
 import org.churchpresenter.sharedui.composables.TextBlockBackdrop
+import org.churchpresenter.sharedui.composables.rememberTextBlockBackdrop
 import org.churchpresenter.sharedui.presenter.BoxMargins
 import org.churchpresenter.sharedui.presenter.textBoxArea
-import org.churchpresenter.core.models.songs.shownNumber
+import org.churchpresenter.sharedui.utils.VoiceColors
+import org.churchpresenter.sharedui.utils.combinedTextDecoration
+import org.churchpresenter.sharedui.utils.spacingEm
 
 /**
  * One slide of a song as the frame draws it: which lines of which languages, the chart rows, and
@@ -167,7 +167,9 @@ internal class SongSlide(
     // Get next section for look-ahead
     val nextSection: LyricSection? = if (lookAheadEnabled && displaySectionIndex >= 0) {
         allLyricSections.getOrNull(displaySectionIndex + 1)?.takeIf { it.lines.isNotEmpty() }
-    } else null
+    } else {
+        null
+    }
 
     // Every language this output draws, sliced the same way: the words now and the
     // words next. One call rather than the four parallel `val`s this replaced --
@@ -270,7 +272,7 @@ internal class SongSlide(
     val laBaseShadow = Shadow(
         color = laShadowColor.copy(alpha = laShadowAlpha),
         offset = Offset(6f * scaleFactor * laShadowSizeMul, 6f * scaleFactor * laShadowSizeMul),
-        blurRadius = 12f * scaleFactor * laShadowSizeMul
+        blurRadius = 12f * scaleFactor * laShadowSizeMul,
     )
     private val laStyleProfile = ss.elementStyle(SongStyleElement.NEXT_SECTION, songTarget)
 
@@ -279,7 +281,7 @@ internal class SongSlide(
         fontStyle = if (laItalic) FontStyle.Italic else FontStyle.Normal,
         textDecoration = combinedTextDecoration(laUnderline, laStyleProfile.strikethrough),
         letterSpacing = spacingEm(laStyleProfile.letterSpacing, laStyleProfile.fontSize).em,
-        shadow = if (laShadowEnabled) laBaseShadow else null
+        shadow = if (laShadowEnabled) laBaseShadow else null,
     )
 
     // Look-ahead next uses auto-fit capped at its own configured max
@@ -287,7 +289,9 @@ internal class SongSlide(
         if (isLowerThird) ss.lowerThirdLookAheadNextFontSizeAutoFit else ss.lookAheadNextFontSizeAutoFit
     val effectiveLaFontSize = if (laAutoFitEnabled) {
         (autoFitFontSize ?: laFontSize).coerceAtMost(laFontSize)
-    } else laFontSize
+    } else {
+        laFontSize
+    }
     private val scaledLaFontSize = (effectiveLaFontSize * scaleFactor).sp
 
     // How each language draws its lyric lines and its look-ahead lines.
@@ -327,14 +331,17 @@ internal class SongSlide(
                 isKey = isKey,
                 shadowOf = this::scaleElementShadow,
             )
-        } else if (!ss.languageOverridesStyle(language)) primaryLyricStyling
-        else songLineStyling(
-            profile = ss.elementStyle(lyricsElement, songTarget, language),
-            autoFitFontSize = if (autoFitEnabled) autoFitFontSize else null,
-            scaleFactor = scaleFactor,
-            isKey = isKey,
-            shadowOf = this::scaleElementShadow,
-        )
+        } else if (!ss.languageOverridesStyle(language)) {
+            primaryLyricStyling
+        } else {
+            songLineStyling(
+                profile = ss.elementStyle(lyricsElement, songTarget, language),
+                autoFitFontSize = if (autoFitEnabled) autoFitFontSize else null,
+                scaleFactor = scaleFactor,
+                isKey = isKey,
+                shadowOf = this::scaleElementShadow,
+            )
+        }
     }
     val languageLaStyling = List(MAX_SONG_TRANSLATIONS) { slot ->
         val language = lookOf(slot)
@@ -346,21 +353,26 @@ internal class SongSlide(
                 isKey = isKey,
                 shadowOf = this::scaleElementShadow,
             )
-        } else if (!ss.languageOverridesStyle(language)) primaryLaStyling
-        else songLineStyling(
-            profile = ss.elementStyle(SongStyleElement.NEXT_SECTION, songTarget, language),
-            autoFitFontSize = if (laAutoFitEnabled) autoFitFontSize else null,
-            scaleFactor = scaleFactor,
-            isKey = isKey,
-            shadowOf = this::scaleElementShadow,
-        )
+        } else if (!ss.languageOverridesStyle(language)) {
+            primaryLaStyling
+        } else {
+            songLineStyling(
+                profile = ss.elementStyle(SongStyleElement.NEXT_SECTION, songTarget, language),
+                autoFitFontSize = if (laAutoFitEnabled) autoFitFontSize else null,
+                scaleFactor = scaleFactor,
+                isKey = isKey,
+                shadowOf = this::scaleElementShadow,
+            )
+        }
     }
 
     // Something held directly under the lyrics takes the marker's place there, and the
     // marker follows it -- otherwise the marker's row, kept on every slide, would sit
     // between the lyrics and what was meant to touch them.
-    val heldBelowLyrics = (sectionLabelPosition == Constants.BELOW_LYRICS &&
-        sectionLabelText(section, ss.layoutExtras.sectionLabel, isTitleSlide) != null) ||
+    val heldBelowLyrics = (
+        sectionLabelPosition == Constants.BELOW_LYRICS &&
+            sectionLabelText(section, ss.layoutExtras.sectionLabel, isTitleSlide) != null
+        ) ||
         (titleConfigured && effectiveTitlePosition == Constants.BELOW_LYRICS) ||
         (numberConfigured && !numberInCorner && effectiveSongNumberPosition == Constants.BELOW_LYRICS)
 
@@ -373,10 +385,12 @@ internal class SongSlide(
 
     // Determine which positions have content for balancing
     val hasBottomContent = (titleConfigured && effectiveTitlePosition == Constants.BELOW_VERSE) ||
-            (numberConfigured && !numberInCorner &&
-                    effectiveSongNumberPosition == Constants.BELOW_VERSE) ||
-            sectionLabelPosition == Constants.BELOW_VERSE ||
-            (lookAheadEnabled && nextSectionPosition == Constants.BELOW_VERSE)
+        (
+            numberConfigured && !numberInCorner &&
+                effectiveSongNumberPosition == Constants.BELOW_VERSE
+            ) ||
+        sectionLabelPosition == Constants.BELOW_VERSE ||
+        (lookAheadEnabled && nextSectionPosition == Constants.BELOW_VERSE)
 }
 
 /** Only animate the text content — background is never inside this block. */
@@ -411,7 +425,7 @@ internal fun SongFrame.TextContent(section: LyricSection, lineIndex: Int, innerM
         }
         BoxWithConstraints(
             modifier = innerModifier,
-            contentAlignment = if (isLowerThird) Alignment.BottomCenter else contentAlignment
+            contentAlignment = if (isLowerThird) Alignment.BottomCenter else contentAlignment,
         ) {
             // Two blocks per language, because two things divide the lines and each division
             // wants its own box. A lyric line and a look-ahead line are drawn by one
@@ -492,12 +506,12 @@ internal fun SongFrame.SlideBoxes(section: LyricSection, lineIndex: Int, alpha: 
                 blocks = blocks,
                 songBlocks = songBlocks,
                 texts = SongBoxTexts(
-                title = titleText.takeIf {
-                    shouldShowText(titleDisplay, section, allLyricSections, displaySectionIndex)
-                },
-                number = section.shownNumber()?.takeIf {
-                    shouldShowText(numberDisplay, section, allLyricSections, displaySectionIndex)
-                },
+                    title = titleText.takeIf {
+                        shouldShowText(titleDisplay, section, allLyricSections, displaySectionIndex)
+                    },
+                    number = section.shownNumber()?.takeIf {
+                        shouldShowText(numberDisplay, section, allLyricSections, displaySectionIndex)
+                    },
                     label = sectionLabelText(section, ss.layoutExtras.sectionLabel, isTitleSlide = false),
                 ),
             ),

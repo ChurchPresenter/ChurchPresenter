@@ -314,7 +314,7 @@ class DocumentTextExtractorTest {
             pdfPages(
                 listOf("Hymns 2024 - 1", "Amazing grace", "how sweet the sound"),
                 listOf("Hymns 2024 - 2", "Twas grace that taught", "my heart to fear"),
-            )
+            ),
         )
         assertEquals(
             listOf("Amazing grace", "how sweet the sound", "Twas grace that taught", "my heart to fear"),
@@ -328,7 +328,7 @@ class DocumentTextExtractorTest {
             pdfPages(
                 listOf("Verse 1", "Amazing grace", "how sweet the sound"),
                 listOf("Verse 2", "Twas grace that taught", "my heart to fear"),
-            )
+            ),
         )
         assertTrue("Verse 1" in lines && "Verse 2" in lines, "got: $lines")
     }
@@ -339,7 +339,7 @@ class DocumentTextExtractorTest {
             pdfPages(
                 listOf("Amazing grace", "This is my story"),
                 listOf("Twas grace that taught", "This is my story"),
-            )
+            ),
         )
         assertEquals(2, lines.count { it == "This is my story" }, "got: $lines")
     }
@@ -350,7 +350,7 @@ class DocumentTextExtractorTest {
             pdfPages(
                 listOf("Amazing grace", "how sweet the sound", "Page 1 of 2"),
                 listOf("Twas grace that taught", "my heart to fear", "2"),
-            )
+            ),
         )
         assertTrue(lines.none { it == "2" || it.startsWith("Page") }, "got: $lines")
         assertEquals(4, lines.size, "got: $lines")

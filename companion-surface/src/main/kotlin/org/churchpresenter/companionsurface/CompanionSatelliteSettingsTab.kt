@@ -1,19 +1,5 @@
 package org.churchpresenter.companionsurface
 
-import org.churchpresenter.strings.generated.resources.timer_step_decrease
-import org.churchpresenter.strings.generated.resources.timer_step_increase
-import org.churchpresenter.strings.generated.resources.server_port
-import androidx.compose.ui.input.key.type
-import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.Key
-import kotlin.math.roundToInt
-import org.churchpresenter.hosanna.composables.model.NumberFieldActions
-import org.churchpresenter.hosanna.composables.model.NumberRange
-import org.churchpresenter.hosanna.composables.field.NumberField
-import androidx.compose.ui.unit.Dp
-import androidx.compose.runtime.MutableState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -25,17 +11,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.companionsatellite.CompanionSatelliteClient
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.sharedui.composables.LabeledCheckbox
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -43,9 +24,36 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.companionsatellite.CompanionConnectionStatus
+import org.churchpresenter.companionsatellite.CompanionSatelliteClient
+import org.churchpresenter.core.models.companion.CompanionSurfacePlacement
+import org.churchpresenter.core.models.companion.CompanionSurfaceSlot
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.NumberField
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.NumberFieldActions
+import org.churchpresenter.hosanna.composables.model.NumberRange
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.CompanionSatelliteSettings
+import org.churchpresenter.sharedui.composables.LabeledCheckbox
+import org.churchpresenter.sharedui.composables.LabeledSwitch
+import org.churchpresenter.sharedui.composables.SettingRow
+import org.churchpresenter.sharedui.composables.SettingsScrollbar
+import org.churchpresenter.sharedui.composables.SettingsScrollbarGutter
+import org.churchpresenter.sharedui.composables.SettingsSection
 import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.atem_status_error
 import org.churchpresenter.strings.generated.resources.companion_satellite_add_connection
 import org.churchpresenter.strings.generated.resources.companion_satellite_autoconnect
 import org.churchpresenter.strings.generated.resources.companion_satellite_bitmap_size
@@ -63,9 +71,9 @@ import org.churchpresenter.strings.generated.resources.companion_satellite_left_
 import org.churchpresenter.strings.generated.resources.companion_satellite_max_button_size
 import org.churchpresenter.strings.generated.resources.companion_satellite_max_button_size_hint
 import org.churchpresenter.strings.generated.resources.companion_satellite_product_name
-import org.churchpresenter.strings.generated.resources.companion_satellite_right_sidebar_device_id
 import org.churchpresenter.strings.generated.resources.companion_satellite_reconnect_delay
 import org.churchpresenter.strings.generated.resources.companion_satellite_remove_connection
+import org.churchpresenter.strings.generated.resources.companion_satellite_right_sidebar_device_id
 import org.churchpresenter.strings.generated.resources.companion_satellite_rows
 import org.churchpresenter.strings.generated.resources.companion_satellite_settings
 import org.churchpresenter.strings.generated.resources.companion_satellite_show_in
@@ -74,24 +82,16 @@ import org.churchpresenter.strings.generated.resources.companion_satellite_show_
 import org.churchpresenter.strings.generated.resources.companion_satellite_show_in_tab
 import org.churchpresenter.strings.generated.resources.companion_satellite_status_connecting
 import org.churchpresenter.strings.generated.resources.companion_satellite_status_disconnected
-import org.churchpresenter.strings.generated.resources.atem_status_error
-import org.churchpresenter.companionsatellite.CompanionConnectionStatus
-import org.churchpresenter.sharedui.composables.SettingRow
-import org.churchpresenter.sharedui.composables.SettingsScrollbar
-import org.churchpresenter.sharedui.composables.SettingsScrollbarGutter
-import org.churchpresenter.sharedui.composables.SettingsSection
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.CompanionSatelliteSettings
-import org.churchpresenter.core.models.companion.CompanionSurfacePlacement
-import org.churchpresenter.core.models.companion.CompanionSurfaceSlot
-import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.composables.LabeledSwitch
+import org.churchpresenter.strings.generated.resources.server_port
+import org.churchpresenter.strings.generated.resources.timer_step_decrease
+import org.churchpresenter.strings.generated.resources.timer_step_increase
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing24
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
+import kotlin.math.roundToInt
 
 private val RECONNECT_DELAY_RANGE = 500..600_000
 private val GRID_RANGE = 1..99
@@ -111,15 +111,17 @@ private val PLACEMENT_ROW_GAP = spacing12
 fun CompanionSatelliteSettingsTab(
     settings: AppSettings,
     onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
-    viewModel: CompanionSatelliteViewModel? = null
+    viewModel: CompanionSatelliteViewModel? = null,
 ) {
     val connections = settings.companionSatelliteConnections
 
     fun updateConnection(id: String, block: CompanionSatelliteSettings.() -> CompanionSatelliteSettings) {
         onSettingsChange { s ->
-            s.copy(companionSatelliteConnections = s.companionSatelliteConnections.map {
-                if (it.id == id) it.block() else it
-            })
+            s.copy(
+                companionSatelliteConnections = s.companionSatelliteConnections.map {
+                    if (it.id == id) it.block() else it
+                },
+            )
         }
     }
 
@@ -141,14 +143,14 @@ fun CompanionSatelliteSettingsTab(
         modifier = Modifier
             .fillMaxSize()
             .background(AppTheme.colors.surfaceVariant)
-            .padding(spacing12)
+            .padding(spacing12),
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(scrollState)
                 .padding(end = SettingsScrollbarGutter),
-            verticalArrangement = Arrangement.spacedBy(spacing12)
+            verticalArrangement = Arrangement.spacedBy(spacing12),
         ) {
             connections.forEach { connection ->
                 CompanionConnectionCard(
@@ -156,7 +158,7 @@ fun CompanionSatelliteSettingsTab(
                     viewModel = viewModel,
                     canRemove = connections.size > 1,
                     onUpdate = { block -> updateConnection(connection.id, block) },
-                    onRemove = { removeConnection(connection.id) }
+                    onRemove = { removeConnection(connection.id) },
                 )
             }
 
@@ -182,22 +184,22 @@ private fun CompanionConnectionCard(
     viewModel: CompanionSatelliteViewModel?,
     canRemove: Boolean,
     onUpdate: (CompanionSatelliteSettings.() -> CompanionSatelliteSettings) -> Unit,
-    onRemove: () -> Unit
+    onRemove: () -> Unit,
 ) {
     SettingsSection(
         title = connection.name.ifBlank { stringResource(Res.string.companion_satellite_settings) },
-        modifier = Modifier.fillMaxWidth().widthIn(max = 1150.dp)
+        modifier = Modifier.fillMaxWidth().widthIn(max = 1150.dp),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(spacing24)
+            horizontalArrangement = Arrangement.spacedBy(spacing24),
         ) {
             // Left column — connection details
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = stringResource(Res.string.companion_satellite_description),
                     style = AppTheme.typography.caption,
-                    color = AppTheme.colors.onSurface.copy(alpha = 0.7f)
+                    color = AppTheme.colors.onSurface.copy(alpha = 0.7f),
                 )
                 Spacer(Modifier.height(12.dp))
 
@@ -260,7 +262,7 @@ private fun CompanionPlacement(
         Row(
             modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
             verticalAlignment = Alignment.Top,
-            horizontalArrangement = Arrangement.spacedBy(spacing08)
+            horizontalArrangement = Arrangement.spacedBy(spacing08),
         ) {
             LabeledCheckbox(
                 checked = checked,
@@ -270,12 +272,18 @@ private fun CompanionPlacement(
             )
             if (checked) {
                 CompanionNumberField(
-                    stringResource(Res.string.companion_satellite_rows), shape.rows, GRID_RANGE,
-                    { onShapeChange(shape.copy(rows = it)) }, Modifier.width(96.dp),
+                    stringResource(Res.string.companion_satellite_rows),
+                    shape.rows,
+                    GRID_RANGE,
+                    { onShapeChange(shape.copy(rows = it)) },
+                    Modifier.width(96.dp),
                 )
                 CompanionNumberField(
-                    stringResource(Res.string.companion_satellite_columns), shape.columns, GRID_RANGE,
-                    { onShapeChange(shape.copy(columns = it)) }, Modifier.width(96.dp),
+                    stringResource(Res.string.companion_satellite_columns),
+                    shape.columns,
+                    GRID_RANGE,
+                    { onShapeChange(shape.copy(columns = it)) },
+                    Modifier.width(96.dp),
                 )
             }
         }
@@ -284,15 +292,20 @@ private fun CompanionPlacement(
                 modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())
                     .padding(start = PLACEMENT_FIELD_INDENT),
                 verticalAlignment = Alignment.Top,
-                horizontalArrangement = Arrangement.spacedBy(spacing08)
+                horizontalArrangement = Arrangement.spacedBy(spacing08),
             ) {
                 CompanionNumberField(
-                    stringResource(Res.string.companion_satellite_bitmap_size), shape.bitmapSize, BITMAP_RANGE,
-                    { onShapeChange(shape.copy(bitmapSize = it)) }, Modifier.width(BITMAP_FIELD_WIDTH),
+                    stringResource(Res.string.companion_satellite_bitmap_size),
+                    shape.bitmapSize,
+                    BITMAP_RANGE,
+                    { onShapeChange(shape.copy(bitmapSize = it)) },
+                    Modifier.width(BITMAP_FIELD_WIDTH),
                 )
                 CompanionNumberField(
-                    stringResource(Res.string.companion_satellite_max_button_size), shape.maxButtonSizeDp,
-                    MAX_BUTTON_RANGE, { onShapeChange(shape.copy(maxButtonSizeDp = it)) },
+                    stringResource(Res.string.companion_satellite_max_button_size),
+                    shape.maxButtonSizeDp,
+                    MAX_BUTTON_RANGE,
+                    { onShapeChange(shape.copy(maxButtonSizeDp = it)) },
                     Modifier.width(MAX_BUTTON_FIELD_WIDTH),
                     helper = stringResource(Res.string.companion_satellite_max_button_size_hint),
                 )
@@ -344,11 +357,11 @@ private fun CompanionConnectRow(
     val primary = primaryPlacement(connection)
     val state = primary?.let { viewModel.connectionStates[CompanionSurfaceSlot(connection.id, it)] }
         ?: CompanionConnectionUiState(
-            CompanionSurfaceSlot(connection.id, CompanionSurfacePlacement.TAB)
+            CompanionSurfaceSlot(connection.id, CompanionSurfacePlacement.TAB),
         )
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing12)
+        horizontalArrangement = Arrangement.spacedBy(spacing12),
     ) {
         if (
             state.status == CompanionConnectionStatus.CONNECTED ||
@@ -369,9 +382,11 @@ private fun CompanionConnectRow(
                     // same as a brand-new connection already gets by default.
                     val effective = if (connection.deviceId.isBlank()) {
                         val generated = java.util.UUID.randomUUID().toString()
-                            onUpdate { copy(deviceId = generated) }
+                        onUpdate { copy(deviceId = generated) }
                         connection.copy(deviceId = generated)
-                    } else connection
+                    } else {
+                        connection
+                    }
                     viewModel.connectAll(effective)
                 },
                 enabled = connection.host.isNotBlank() && primary != null,
@@ -416,13 +431,16 @@ private fun CompanionConnectionFields(
 
     CompanionTextRow(
         Res.string.companion_satellite_connection_name,
-        connection.id, connection.name, null, 250.dp,
+        connection.id,
+        connection.name,
+        null,
+        250.dp,
     ) { value -> onUpdate { copy(name = value) } }
 
     SettingRow(label = Res.string.companion_satellite_host) {
         Row(
             horizontalArrangement = Arrangement.spacedBy(spacing08),
-            modifier = Modifier.widthIn(max = 350.dp)
+            modifier = Modifier.widthIn(max = 350.dp),
         ) {
             TextField(
                 value = hostText,
@@ -431,7 +449,7 @@ private fun CompanionConnectionFields(
                     onUpdate { copy(host = it) }
                 },
                 placeholder = stringResource(Res.string.companion_satellite_host_hint),
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
             )
             CompanionNumberField(
                 label = "",
@@ -463,22 +481,34 @@ private fun CompanionConnectionFields(
 
     CompanionTextRow(
         Res.string.companion_satellite_device_id,
-        connection.id, connection.deviceId, deviceIdHint, 350.dp,
+        connection.id,
+        connection.deviceId,
+        deviceIdHint,
+        350.dp,
     ) { value -> onUpdate { copy(deviceId = value) } }
 
     CompanionTextRow(
         Res.string.companion_satellite_left_sidebar_device_id,
-        connection.id, connection.leftSidebarDeviceId, deviceIdHint, 350.dp,
+        connection.id,
+        connection.leftSidebarDeviceId,
+        deviceIdHint,
+        350.dp,
     ) { value -> onUpdate { copy(leftSidebarDeviceId = value) } }
 
     CompanionTextRow(
         Res.string.companion_satellite_right_sidebar_device_id,
-        connection.id, connection.rightSidebarDeviceId, deviceIdHint, 350.dp,
+        connection.id,
+        connection.rightSidebarDeviceId,
+        deviceIdHint,
+        350.dp,
     ) { value -> onUpdate { copy(rightSidebarDeviceId = value) } }
 
     CompanionTextRow(
         Res.string.companion_satellite_product_name,
-        connection.id, connection.productName, null, 250.dp,
+        connection.id,
+        connection.productName,
+        null,
+        250.dp,
     ) { value -> onUpdate { copy(productName = value) } }
 
     SettingRow(label = Res.string.companion_satellite_reconnect_delay) {
@@ -501,13 +531,13 @@ private fun CompanionPlacements(
 ) {
     Text(
         stringResource(Res.string.companion_satellite_show_in),
-        style = AppTheme.typography.body.copy(fontWeight = FontWeight.Medium)
+        style = AppTheme.typography.body.copy(fontWeight = FontWeight.Medium),
     )
     Spacer(Modifier.height(2.dp))
     Text(
         stringResource(Res.string.companion_satellite_companion_config_note),
         style = AppTheme.typography.caption,
-        color = AppTheme.colors.onSurface.copy(alpha = 0.6f)
+        color = AppTheme.colors.onSurface.copy(alpha = 0.6f),
     )
     Spacer(Modifier.height(12.dp))
 
@@ -516,12 +546,20 @@ private fun CompanionPlacements(
             stringResource(Res.string.companion_satellite_show_in_tab),
             connection.showInTab,
             { onUpdate { copy(showInTab = it) } },
-            PlacementShape(connection.tabRows, connection.tabColumns, connection.tabBitmapSize,
-                connection.tabMaxButtonSizeDp),
+            PlacementShape(
+                connection.tabRows,
+                connection.tabColumns,
+                connection.tabBitmapSize,
+                connection.tabMaxButtonSizeDp,
+            ),
         ) { shape ->
             onUpdate {
-                copy(tabRows = shape.rows, tabColumns = shape.columns, tabBitmapSize = shape.bitmapSize,
-                    tabMaxButtonSizeDp = shape.maxButtonSizeDp)
+                copy(
+                    tabRows = shape.rows,
+                    tabColumns = shape.columns,
+                    tabBitmapSize = shape.bitmapSize,
+                    tabMaxButtonSizeDp = shape.maxButtonSizeDp,
+                )
             }
         }
 
@@ -529,12 +567,20 @@ private fun CompanionPlacements(
             stringResource(Res.string.companion_satellite_show_in_left_sidebar),
             connection.showInLeftSidebar,
             { onUpdate { copy(showInLeftSidebar = it) } },
-            PlacementShape(connection.leftSidebarRows, connection.leftSidebarColumns,
-                connection.leftSidebarBitmapSize, connection.leftSidebarMaxButtonSizeDp),
+            PlacementShape(
+                connection.leftSidebarRows,
+                connection.leftSidebarColumns,
+                connection.leftSidebarBitmapSize,
+                connection.leftSidebarMaxButtonSizeDp,
+            ),
         ) { shape ->
             onUpdate {
-                copy(leftSidebarRows = shape.rows, leftSidebarColumns = shape.columns,
-                    leftSidebarBitmapSize = shape.bitmapSize, leftSidebarMaxButtonSizeDp = shape.maxButtonSizeDp)
+                copy(
+                    leftSidebarRows = shape.rows,
+                    leftSidebarColumns = shape.columns,
+                    leftSidebarBitmapSize = shape.bitmapSize,
+                    leftSidebarMaxButtonSizeDp = shape.maxButtonSizeDp,
+                )
             }
         }
 
@@ -542,13 +588,20 @@ private fun CompanionPlacements(
             stringResource(Res.string.companion_satellite_show_in_right_sidebar),
             connection.showInRightSidebar,
             { onUpdate { copy(showInRightSidebar = it) } },
-            PlacementShape(connection.rightSidebarRows, connection.rightSidebarColumns,
-                connection.rightSidebarBitmapSize, connection.rightSidebarMaxButtonSizeDp),
+            PlacementShape(
+                connection.rightSidebarRows,
+                connection.rightSidebarColumns,
+                connection.rightSidebarBitmapSize,
+                connection.rightSidebarMaxButtonSizeDp,
+            ),
         ) { shape ->
             onUpdate {
-                copy(rightSidebarRows = shape.rows, rightSidebarColumns = shape.columns,
+                copy(
+                    rightSidebarRows = shape.rows,
+                    rightSidebarColumns = shape.columns,
                     rightSidebarBitmapSize = shape.bitmapSize,
-                    rightSidebarMaxButtonSizeDp = shape.maxButtonSizeDp)
+                    rightSidebarMaxButtonSizeDp = shape.maxButtonSizeDp,
+                )
             }
         }
     }
@@ -573,7 +626,7 @@ private fun CompanionTextRow(
                 onChange(it)
             },
             placeholder = placeholder,
-            modifier = Modifier.widthIn(max = maxWidth)
+            modifier = Modifier.widthIn(max = maxWidth),
         )
     }
 }

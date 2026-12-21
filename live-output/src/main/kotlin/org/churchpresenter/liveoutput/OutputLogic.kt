@@ -1,8 +1,8 @@
 package org.churchpresenter.liveoutput
 
 import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.settings.ScreenAssignment
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.models.Presenting
 
 /** Whether going live with [mode] should also raise the output windows — clearing must not. */
@@ -10,8 +10,11 @@ fun shouldShowPresenterWindowFor(mode: Presenting): Boolean = mode != Presenting
 
 /** Whether this output draws the configured background, which is a separate switch per layout. */
 fun showsOutputBackground(profile: OutputProfile): Boolean =
-    if (profile.isLowerThird) profile.look.background.lowerThird
-    else profile.look.background.fullscreen
+    if (profile.isLowerThird) {
+        profile.look.background.lowerThird
+    } else {
+        profile.look.background.fullscreen
+    }
 
 /** What an output is showing: its own lock when it has one, otherwise whatever is live. */
 fun effectiveOutputMode(

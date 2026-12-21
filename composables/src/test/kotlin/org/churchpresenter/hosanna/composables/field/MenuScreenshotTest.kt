@@ -5,11 +5,11 @@ package org.churchpresenter.hosanna.composables.field
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.ExperimentalTestApi
-import kotlin.test.Test
+import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.testing.hosannaPopup
 import org.churchpresenter.hosanna.composables.testing.testIcon
+import kotlin.test.Test
 
 class MenuScreenshotTest {
 
@@ -25,7 +25,9 @@ class MenuScreenshotTest {
                     MenuItem("Paste", {}, enabled = false)
                     MenuDivider()
                     MenuItem(
-                        "Export", {}, supporting = "A copy for the congregation, with no row times",
+                        "Export",
+                        {},
+                        supporting = "A copy for the congregation, with no row times",
                         supportingLines = 3,
                     )
                 }

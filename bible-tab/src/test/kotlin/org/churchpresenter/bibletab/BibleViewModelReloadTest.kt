@@ -29,7 +29,8 @@ class BibleViewModelReloadTest {
 
     private fun module(file: String, text: String, bookId: Int = 43, bookName: String = "John", folder: File = dir) {
         SpbFixture.spbFile(
-            folder, name = file,
+            folder,
+            name = file,
             content = SpbFixture.buildContent(
                 title = file,
                 books = listOf(SpbFixture.Book(bookId, bookName, 1)),

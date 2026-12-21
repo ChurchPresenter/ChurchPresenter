@@ -1,15 +1,5 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.sharedui.guide.guideTarget
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.presenter.styleElement
-import org.churchpresenter.presenter.withElementStyle
-import org.churchpresenter.presenter.elementStyle
-import org.churchpresenter.presenter.SongStyleElement
-import org.churchpresenter.presenter.SongStyleTarget
-import org.churchpresenter.presenter.TITLE_SLIDE_ELEMENTS
-import org.churchpresenter.presenter.hasAutoFit
-import org.churchpresenter.presenter.songShiftKey
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -18,36 +8,46 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import org.churchpresenter.presenter.SongStyleElement
+import org.churchpresenter.presenter.SongStyleTarget
+import org.churchpresenter.presenter.TITLE_SLIDE_ELEMENTS
+import org.churchpresenter.presenter.elementStyle
+import org.churchpresenter.presenter.hasAutoFit
+import org.churchpresenter.presenter.songShiftKey
+import org.churchpresenter.presenter.styleElement
+import org.churchpresenter.presenter.withElementStyle
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.SongSettings
+import org.churchpresenter.settings.profilePaths
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
+import org.churchpresenter.sharedui.utils.rememberSystemFonts
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bottom
 import org.churchpresenter.strings.generated.resources.content_bible_translations_all
-import org.churchpresenter.strings.generated.resources.songs
 import org.churchpresenter.strings.generated.resources.middle
+import org.churchpresenter.strings.generated.resources.profile_box_languages
 import org.churchpresenter.strings.generated.resources.profile_end_marker
 import org.churchpresenter.strings.generated.resources.profile_end_marker_spacing
-import org.churchpresenter.strings.generated.resources.profile_box_languages
 import org.churchpresenter.strings.generated.resources.profile_group_slides
 import org.churchpresenter.strings.generated.resources.profile_group_text
-import org.churchpresenter.strings.generated.resources.profile_repeat_chorus
-import org.churchpresenter.strings.generated.resources.profile_section_label
-import org.churchpresenter.strings.generated.resources.profile_section_label_sub
 import org.churchpresenter.strings.generated.resources.profile_position_above_lyrics
 import org.churchpresenter.strings.generated.resources.profile_position_below_lyrics
 import org.churchpresenter.strings.generated.resources.profile_position_bottom
 import org.churchpresenter.strings.generated.resources.profile_position_top
+import org.churchpresenter.strings.generated.resources.profile_repeat_chorus
+import org.churchpresenter.strings.generated.resources.profile_section_label
+import org.churchpresenter.strings.generated.resources.profile_section_label_sub
 import org.churchpresenter.strings.generated.resources.profile_slide_element
 import org.churchpresenter.strings.generated.resources.profile_song_position
 import org.churchpresenter.strings.generated.resources.profile_title_slide
 import org.churchpresenter.strings.generated.resources.profile_title_slide_sub
 import org.churchpresenter.strings.generated.resources.profile_title_slide_valign
 import org.churchpresenter.strings.generated.resources.profile_word_wrap
+import org.churchpresenter.strings.generated.resources.songs
 import org.churchpresenter.strings.generated.resources.top
-import org.churchpresenter.sharedui.utils.rememberSystemFonts
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.settings.SongSettings
-import org.churchpresenter.settings.profilePaths
-import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -165,9 +165,7 @@ private fun SongTextGroup(
                 targets = if (perLanguage) {
                     listOf(RowOption<SongStyleLanguage?>(null, allLabel, SONG_ALL_LANGUAGES_TAG)) +
                         offered.map { RowOption<SongStyleLanguage?>(it, it.nameLabel(song), songLanguageTag(it)) }
-                } else {
-                    emptyList()
-                },
+                } else { emptyList() },
                 target = editingLanguage,
                 onTarget = targets.language.onChange,
                 elements = elements.map {
@@ -183,61 +181,62 @@ private fun SongTextGroup(
             SlideElementRow(slideElement, targets.slideElement.onChange)
         }
         SongElementRow(draft, profile, styleElement, target, titleSlideView, onSettingsChange, onProfileChange)
-        key(styleElement, editingLanguage) { CompositionLocalProvider(LocalStyleTarget provides edit.styleTarget()) {
-            // One language picked: its own Auto-fit only means something while languages are
-            // fitted one by one; fitted together, All's switch decides for every one of them.
-            val ownFit = edit.picked && !song.layoutExtras.fitLanguagesSeparately
-            // A boxed item is placed by its box and fitted by its box's own choice; its place, its
-            // move and its Auto-fit switch stand aside until the box is turned off.
-            val boxes = edit.boxTarget(lowerThird, titleSlideView)
-            val boxed = boxes?.box?.enabled == true
-            TextLookRows(
-                look = style.toLook(styleElement).let { if (ownFit || boxed) it.copy(autoFit = null) else it },
-                onChange = { look -> edit.write(style.withLook(look)) },
-                extraAdvanced = {
-                    if (!boxed) SongMoveRow(
-                        song = song,
-                        key = songShiftKey(styleElement, lowerThird, editingLanguage?.translation, titleSlideView),
-                        language = editingLanguage != null,
-                        updateSong = updateSong,
-                    )
-                },
-                fonts = rememberSystemFonts(),
-                paths = lookPaths,
-                autoFitScope = if (!titleSlideView && styleElement.hasAutoFit) {
-                    {
-                        AutoFitScopeControl(
-                            eachSlide = song.autoFitEachSlide(lowerThird),
-                            onEachSlideChange = { v -> updateSong { it.withAutoFitEachSlide(lowerThird, v) } },
-                        )
-                    }
-                } else {
-                    null
-                },
-                leading = {
-                    if (styleElement == SongStyleElement.SECTION_LABEL) {
-                        SectionLabelSwitch(song.layoutExtras.sectionLabel.enabled, updateSong)
-                    }
-                    val stored = song.storedPosition(styleElement, lowerThird)
-                    if (song.offersPosition(styleElement, lowerThird, titleSlideView || boxed)) {
-                        SongPositionRow(
-                            selected = stored ?: style.position,
-                            onSelect = { v ->
-                                if (stored != null) {
-                                    updateSong { it.withStoredPosition(styleElement, lowerThird, v) }
-                                } else {
-                                    edit.write(style.copy(position = v))
-                                }
-                            },
-                        )
-                    }
-                },
-                extraBasic = {
-                    SongBoxRows(boxes, song, lowerThird, perLanguage, updateSong)
-                    if (styleElement == SongStyleElement.LYRICS) VoiceColorRows(song, updateSong)
-                },
-            )
-        } }
+        key(styleElement, editingLanguage) {
+            CompositionLocalProvider(LocalStyleTarget provides edit.styleTarget()) {
+                // One language picked: its own Auto-fit only means something while languages are
+                // fitted one by one; fitted together, All's switch decides for every one of them.
+                val ownFit = edit.picked && !song.layoutExtras.fitLanguagesSeparately
+                // A boxed item is placed by its box and fitted by its box's own choice; its place, its
+                // move and its Auto-fit switch stand aside until the box is turned off.
+                val boxes = edit.boxTarget(lowerThird, titleSlideView)
+                val boxed = boxes?.box?.enabled == true
+                TextLookRows(
+                    look = style.toLook(styleElement).let { if (ownFit || boxed) it.copy(autoFit = null) else it },
+                    onChange = { look -> edit.write(style.withLook(look)) },
+                    extraAdvanced = {
+                        if (!boxed) {
+                            SongMoveRow(
+                                song = song,
+                                key = songShiftKey(
+                                    styleElement,
+                                    lowerThird,
+                                    editingLanguage?.translation,
+                                    titleSlideView,
+                                ),
+                                language = editingLanguage != null,
+                                updateSong = updateSong,
+                            )
+                        }
+                    },
+                    fonts = rememberSystemFonts(),
+                    paths = lookPaths,
+                    autoFitScope = autoFitScopeFor(song, lowerThird, updateSong)
+                        .takeIf { !titleSlideView && styleElement.hasAutoFit },
+                    leading = {
+                        if (styleElement == SongStyleElement.SECTION_LABEL) {
+                            SectionLabelSwitch(song.layoutExtras.sectionLabel.enabled, updateSong)
+                        }
+                        val stored = song.storedPosition(styleElement, lowerThird)
+                        if (song.offersPosition(styleElement, lowerThird, titleSlideView || boxed)) {
+                            SongPositionRow(
+                                selected = stored ?: style.position,
+                                onSelect = { v ->
+                                    if (stored != null) {
+                                        updateSong { it.withStoredPosition(styleElement, lowerThird, v) }
+                                    } else {
+                                        edit.write(style.copy(position = v))
+                                    }
+                                },
+                            )
+                        }
+                    },
+                    extraBasic = {
+                        SongBoxRows(boxes, song, lowerThird, perLanguage, updateSong)
+                        if (styleElement == SongStyleElement.LYRICS) VoiceColorRows(song, updateSong)
+                    },
+                )
+            }
+        }
     }
 }
 
@@ -276,12 +275,14 @@ private fun SongPlacementGroups(
         onVerticalAlignment = { v -> updateSong { it.copy(lyricsAlignment = v) } },
         margins = Margins(song.marginTop, song.marginBottom, song.marginLeft, song.marginRight),
         onMargins = { m ->
-            updateSong { it.copy(
-                marginTop = m.top,
-                marginBottom = m.bottom,
-                marginLeft = m.left,
-                marginRight = m.right,
-            ) }
+            updateSong {
+                it.copy(
+                    marginTop = m.top,
+                    marginBottom = m.bottom,
+                    marginLeft = m.left,
+                    marginRight = m.right,
+                )
+            }
         },
         region = song.layoutExtras.contentRegion.takeIf { !lowerThird },
         onRegion = { r -> updateSong { it.copy(layoutExtras = it.layoutExtras.copy(contentRegion = r)) } },

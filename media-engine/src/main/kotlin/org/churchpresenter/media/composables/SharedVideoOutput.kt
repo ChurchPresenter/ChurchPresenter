@@ -1,13 +1,13 @@
 package org.churchpresenter.media.composables
 
+import androidx.compose.foundation.Image
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.toComposeImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import java.awt.image.BufferedImage
-import androidx.compose.foundation.Image
 
 /**
  * Singleton frame buffer written by the single master SoftwareVideoPlayer and read by
@@ -46,6 +46,6 @@ fun SharedVideoOutputDisplay(modifier: Modifier = Modifier, contentScale: Conten
         bitmap = SharedVideoOutput.frame.value ?: emptyFramePlaceholder,
         contentDescription = null,
         contentScale = contentScale,
-        modifier = modifier
+        modifier = modifier,
     )
 }

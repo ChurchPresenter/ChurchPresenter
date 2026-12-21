@@ -2,8 +2,8 @@ package org.churchpresenter.presenter
 
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -11,12 +11,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.LocalDensity
-import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.core.models.bible.SelectedVerse
 import org.churchpresenter.core.models.text.TextBackdrop
 import org.churchpresenter.core.models.text.TextOutline
+import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleTranslationSettings
 import org.churchpresenter.settings.ContentRegion
-import org.churchpresenter.core.models.bible.SelectedVerse
 import org.churchpresenter.settings.utils.Constants
 
 internal const val BIBLE_SHADOW_OFFSET_PX = 6f
@@ -70,7 +70,7 @@ internal const val BIBLE_DIVIDER_ALPHA = 0.45f
 internal fun binarySearchFitScale(
     startScale: Float = 0.15f,
     iterations: Int = 8,
-    fits: (scale: Float) -> Boolean
+    fits: (scale: Float) -> Boolean,
 ): Float {
     if (fits(1f)) return 1f
     var lo = startScale.coerceIn(MIN_FIT_SCALE, 1f)

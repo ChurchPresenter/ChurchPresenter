@@ -2,6 +2,7 @@ package org.churchpresenter.presentationengine.pptx
 
 import org.apache.poi.xslf.usermodel.XSLFSlide
 import org.apache.xmlbeans.XmlObject
+import org.churchpresenter.presentationengine.timeline.PresetCatalog
 import org.openxmlformats.schemas.presentationml.x2006.main.CTTLAnimateBehavior
 import org.openxmlformats.schemas.presentationml.x2006.main.CTTLAnimateEffectBehavior
 import org.openxmlformats.schemas.presentationml.x2006.main.CTTLAnimateMotionBehavior
@@ -17,7 +18,6 @@ import org.openxmlformats.schemas.presentationml.x2006.main.CTTLTimeNodeParallel
 import org.openxmlformats.schemas.presentationml.x2006.main.CTTLTimeNodeSequence
 import org.openxmlformats.schemas.presentationml.x2006.main.CTTLTimeTargetElement
 import org.openxmlformats.schemas.presentationml.x2006.main.CTTimeNodeList
-import org.churchpresenter.presentationengine.timeline.PresetCatalog
 
 /**
  * Parses a slide's `<p:timing>` tree into [TimeNode]s, preserving document order (which encodes
@@ -64,44 +64,49 @@ internal object TimingParser {
             "set" -> behaviorNode((obj as CTTLSetBehavior).cBhvr) { cBhvr, dur, delay ->
                 TimingBehavior.SetValue(
                     target = target(cBhvr.tgtEl),
-                    durMs = dur, delayMs = delay,
+                    durMs = dur,
+                    delayMs = delay,
                     attribute = firstAttrName(cBhvr),
-                    toValue = obj.to?.strVal?.`val`
+                    toValue = obj.to?.strVal?.`val`,
                 )
             }
             "animEffect" -> behaviorNode((obj as CTTLAnimateEffectBehavior).cBhvr) { cBhvr, dur, delay ->
                 TimingBehavior.AnimEffect(
                     target = target(cBhvr.tgtEl),
-                    durMs = dur, delayMs = delay,
+                    durMs = dur,
+                    delayMs = delay,
                     transition = obj.transition?.toString() ?: "in",
-                    filter = if (obj.isSetFilter) obj.filter else null
+                    filter = if (obj.isSetFilter) obj.filter else null,
                 )
             }
             "anim" -> behaviorNode((obj as CTTLAnimateBehavior).cBhvr) { cBhvr, dur, delay ->
                 TimingBehavior.AnimateValue(
                     target = target(cBhvr.tgtEl),
-                    durMs = dur, delayMs = delay,
+                    durMs = dur,
+                    delayMs = delay,
                     attribute = firstAttrName(cBhvr),
                     from = if (obj.isSetFrom) obj.from else null,
                     to = if (obj.isSetTo) obj.to else null,
                     by = if (obj.isSetBy) obj.by else null,
-                    keyframes = parseKeyframes(obj)
+                    keyframes = parseKeyframes(obj),
                 )
             }
             "animMotion" -> behaviorNode((obj as CTTLAnimateMotionBehavior).cBhvr) { cBhvr, dur, delay ->
                 TimingBehavior.AnimateMotion(
                     target = target(cBhvr.tgtEl),
-                    durMs = dur, delayMs = delay,
-                    path = if (obj.isSetPath) obj.path else null
+                    durMs = dur,
+                    delayMs = delay,
+                    path = if (obj.isSetPath) obj.path else null,
                 )
             }
             "animRot" -> behaviorNode((obj as CTTLAnimateRotationBehavior).cBhvr) { cBhvr, dur, delay ->
                 TimingBehavior.AnimateRotation(
                     target = target(cBhvr.tgtEl),
-                    durMs = dur, delayMs = delay,
+                    durMs = dur,
+                    delayMs = delay,
                     fromDeg = if (obj.isSetFrom) obj.from / 60000.0 else null,
                     toDeg = if (obj.isSetTo) obj.to / 60000.0 else null,
-                    byDeg = if (obj.isSetBy) obj.by / 60000.0 else null
+                    byDeg = if (obj.isSetBy) obj.by / 60000.0 else null,
                 )
             }
             "animScale" -> behaviorNode((obj as CTTLAnimateScaleBehavior).cBhvr) { cBhvr, dur, delay ->
@@ -113,14 +118,15 @@ internal object TimingParser {
                     toX = if (obj.isSetTo) TimingValues.parsePercentFactor(obj.to.x) else null,
                     toY = if (obj.isSetTo) TimingValues.parsePercentFactor(obj.to.y) else null,
                     byX = if (obj.isSetBy) TimingValues.parsePercentFactor(obj.by.x) else null,
-                    byY = if (obj.isSetBy) TimingValues.parsePercentFactor(obj.by.y) else null
+                    byY = if (obj.isSetBy) TimingValues.parsePercentFactor(obj.by.y) else null,
                 )
             }
             "cmd" -> behaviorNode((obj as CTTLCommandBehavior).cBhvr) { cBhvr, dur, delay ->
                 TimingBehavior.Command(
                     target = target(cBhvr.tgtEl),
-                    durMs = dur, delayMs = delay,
-                    verb = if (obj.isSetCmd) obj.cmd else ""
+                    durMs = dur,
+                    delayMs = delay,
+                    verb = if (obj.isSetCmd) obj.cmd else "",
                 )
             }
             // audio, video — media declaration nodes (volume/mute/showWhenStopped metadata), not
@@ -146,13 +152,13 @@ internal object TimingParser {
             presetSubtype = if (cTn.isSetPresetSubtype) cTn.presetSubtype else null,
             iterateType = if (cTn.isSetIterate && cTn.iterate.isSetType) cTn.iterate.type.toString() else null,
             children = if (cTn.isSetChildTnLst) childTimeNodes(cTn.childTnLst) else emptyList(),
-            behavior = null
+            behavior = null,
         )
     }
 
     private inline fun behaviorNode(
         cBhvr: CTTLCommonBehaviorData,
-        build: (CTTLCommonBehaviorData, Long?, Long) -> TimingBehavior
+        build: (CTTLCommonBehaviorData, Long?, Long) -> TimingBehavior,
     ): TimeNode {
         val cTn = cBhvr.cTn
         val dur = if (cTn.isSetDur) TimingValues.parseTlTime(cTn.dur) else null
@@ -170,7 +176,7 @@ internal object TimingParser {
             presetId = null, presetClass = null, presetSubtype = null,
             iterateType = null,
             children = emptyList(),
-            behavior = build(cBhvr, dur, delay)
+            behavior = build(cBhvr, dur, delay),
         )
     }
 
@@ -184,7 +190,7 @@ internal object TimingParser {
             delayMs = if (cond.isSetDelay) TimingValues.parseTlTime(cond.delay) else null,
             event = if (cond.isSetEvt) cond.evt.toString() else null,
             triggerShapeId = cond.tgtEl?.spTgt?.spid,
-            triggerNodeId = if (cond.isSetTn) cond.tn.`val` else null
+            triggerNodeId = if (cond.isSetTn) cond.tn.`val` else null,
         )
     }
 
@@ -198,7 +204,7 @@ internal object TimingParser {
             BehaviorTarget(
                 shapeId = spTgt.spid,
                 paragraphIndex = st,
-                widensToShape = end != st
+                widensToShape = end != st,
             )
         } else {
             BehaviorTarget(shapeId = spTgt.spid, paragraphIndex = null)

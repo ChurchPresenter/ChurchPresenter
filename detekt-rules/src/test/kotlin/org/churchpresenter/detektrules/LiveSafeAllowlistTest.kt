@@ -26,7 +26,7 @@ class LiveSafeAllowlistTest {
             a/B.kt: Draw exists   # why
 
             c/D.kt:Load   Thread.sleep
-            """
+            """,
         )
 
         assertEquals(

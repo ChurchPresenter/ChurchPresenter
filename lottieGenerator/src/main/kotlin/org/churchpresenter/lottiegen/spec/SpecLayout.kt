@@ -1,7 +1,7 @@
 package org.churchpresenter.lottiegen.spec
 
-import org.churchpresenter.lottiegen.lottie.TextSize
 import org.churchpresenter.lottiegen.lottie.TextMeasurer
+import org.churchpresenter.lottiegen.lottie.TextSize
 import org.churchpresenter.lottiegen.lottie.emToPx
 import org.churchpresenter.lottiegen.lottie.hexToLottie
 import org.churchpresenter.lottiegen.lottie.remToPx
@@ -61,13 +61,25 @@ class SpecLayoutContext(private val spec: StyleSpec, private val cfg: LottieGenC
     // All three fields are always measured — hiding a line must not shrink the block
     // (classic-style behavior, see Style1Bar).
     val nameMeasured = TextMeasurer.measure(
-        cfg.nameText, cfg.fontFamily, nameSizePx.toFloat(), cfg.nameWeight, cfg.nameTransform
+        cfg.nameText,
+        cfg.fontFamily,
+        nameSizePx.toFloat(),
+        cfg.nameWeight,
+        cfg.nameTransform,
     )
     val infoMeasured = TextMeasurer.measure(
-        cfg.infoText, cfg.fontFamily, infoSizePx.toFloat(), cfg.infoWeight, cfg.infoTransform
+        cfg.infoText,
+        cfg.fontFamily,
+        infoSizePx.toFloat(),
+        cfg.infoWeight,
+        cfg.infoTransform,
     )
     val detailMeasured = TextMeasurer.measure(
-        cfg.detailText, cfg.fontFamily, detailSizePx.toFloat(), cfg.detailWeight, cfg.detailTransform
+        cfg.detailText,
+        cfg.fontFamily,
+        detailSizePx.toFloat(),
+        cfg.detailWeight,
+        cfg.detailTransform,
     )
 
     private val marginHPx = remToPx(cfg.marginH.toDouble(), baseSize)
@@ -307,7 +319,7 @@ class SpecPaint(
             ColorRole.ACCENT -> cfg.accentColor
             ColorRole.BG -> cfg.bgColor
             ColorRole.BORDER -> cfg.borderColor
-        }
+        },
     )
 
     fun roleAlpha(role: ColorRole): Double = when (role) {

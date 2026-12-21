@@ -67,10 +67,14 @@ data class KeyChord(
          * which would otherwise be recorded as a bare `Ctrl` binding before they press the real key.
          */
         val MODIFIER_KEYS: Set<Key> = setOf(
-            Key.CtrlLeft, Key.CtrlRight,
-            Key.ShiftLeft, Key.ShiftRight,
-            Key.AltLeft, Key.AltRight,
-            Key.MetaLeft, Key.MetaRight,
+            Key.CtrlLeft,
+            Key.CtrlRight,
+            Key.ShiftLeft,
+            Key.ShiftRight,
+            Key.AltLeft,
+            Key.AltRight,
+            Key.MetaLeft,
+            Key.MetaRight,
         )
     }
 }

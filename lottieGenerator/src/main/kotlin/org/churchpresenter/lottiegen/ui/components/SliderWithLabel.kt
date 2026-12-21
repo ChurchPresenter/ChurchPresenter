@@ -6,12 +6,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.lottiegen.ui.Tokens
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing08
@@ -29,26 +28,25 @@ fun SliderWithLabel(
     modifier: Modifier = Modifier,
     steps: Int = 0,
     unit: String = "",
-    format: (Float) -> String = { "%.1f".format(it) }
+    format: (Float) -> String = { "%.1f".format(it) },
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.Bottom,
-            horizontalArrangement = Arrangement.spacedBy(spacing08)
+            horizontalArrangement = Arrangement.spacedBy(spacing08),
         ) {
             Text(
                 label,
                 modifier = Modifier.weight(1f),
                 fontSize = AppTheme.typography.caption.fontSize,
                 color = Tokens.LabelText,
-                maxLines = 1
+                maxLines = 1,
             )
             Text(
                 format(value),
-                fontSize = AppTheme.typography.caption.fontSize,
-                fontWeight = FontWeight.SemiBold,
-                color = Tokens.PrimaryText
+                style = AppTheme.typography.captionSemiBold,
+                color = Tokens.PrimaryText,
             )
             if (unit.isNotEmpty()) {
                 Text(unit, fontSize = AppTheme.typography.overline.fontSize, color = Tokens.UnitText)

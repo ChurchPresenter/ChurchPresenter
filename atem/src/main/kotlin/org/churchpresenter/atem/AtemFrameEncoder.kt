@@ -21,7 +21,7 @@ class EncodedFrame(val data: ByteArray, val rawLen: Int)
 object AtemFrameEncoder {
 
     /** 8-byte marker introducing an RLE run. Cannot occur in YUVA data (alpha tops out at 0x3A…). */
-    const val RLE_HEADER = -0x0101010101010102L   // 0xFEFEFEFEFEFEFEFE
+    const val RLE_HEADER = -0x0101010101010102L // 0xFEFEFEFEFEFEFEFE
 
     private const val BLOCK_BYTES = 8
 
@@ -116,8 +116,11 @@ object AtemFrameEncoder {
                 ++identicalCount
                 if (differentCount > 0) {
                     System.arraycopy(
-                        data, sourceOffset - BLOCK_BYTES * (differentCount + 1),
-                        result, resultOffset + BLOCK_BYTES, differentCount * BLOCK_BYTES
+                        data,
+                        sourceOffset - BLOCK_BYTES * (differentCount + 1),
+                        result,
+                        resultOffset + BLOCK_BYTES,
+                        differentCount * BLOCK_BYTES,
                     )
                     resultOffset += differentCount * BLOCK_BYTES
                     differentCount = 0
@@ -126,12 +129,16 @@ object AtemFrameEncoder {
                 continue
             }
             if (identicalCount > MIN_RUN_LENGTH) {
-                resultOffset += BLOCK_BYTES; dst.putLong(resultOffset, RLE_HEADER)
-                resultOffset += BLOCK_BYTES; dst.putLong(resultOffset, (identicalCount + 1).toLong())
-                resultOffset += BLOCK_BYTES; dst.putLong(resultOffset, lastBlock)
+                resultOffset += BLOCK_BYTES
+                dst.putLong(resultOffset, RLE_HEADER)
+                resultOffset += BLOCK_BYTES
+                dst.putLong(resultOffset, (identicalCount + 1).toLong())
+                resultOffset += BLOCK_BYTES
+                dst.putLong(resultOffset, lastBlock)
             } else if (identicalCount > 0) {
                 repeat(identicalCount + 1) {
-                    resultOffset += BLOCK_BYTES; dst.putLong(resultOffset, lastBlock)
+                    resultOffset += BLOCK_BYTES
+                    dst.putLong(resultOffset, lastBlock)
                 }
             } else {
                 ++differentCount
@@ -142,18 +149,25 @@ object AtemFrameEncoder {
         }
 
         if (identicalCount > MIN_RUN_LENGTH) {
-            resultOffset += BLOCK_BYTES; dst.putLong(resultOffset, RLE_HEADER)
-            resultOffset += BLOCK_BYTES; dst.putLong(resultOffset, (identicalCount + 1).toLong())
-            resultOffset += BLOCK_BYTES; dst.putLong(resultOffset, lastBlock)
+            resultOffset += BLOCK_BYTES
+            dst.putLong(resultOffset, RLE_HEADER)
+            resultOffset += BLOCK_BYTES
+            dst.putLong(resultOffset, (identicalCount + 1).toLong())
+            resultOffset += BLOCK_BYTES
+            dst.putLong(resultOffset, lastBlock)
         } else if (identicalCount > 0) {
             repeat(identicalCount + 1) {
-                resultOffset += BLOCK_BYTES; dst.putLong(resultOffset, lastBlock)
+                resultOffset += BLOCK_BYTES
+                dst.putLong(resultOffset, lastBlock)
             }
         } else {
             ++differentCount
             System.arraycopy(
-                data, data.size - BLOCK_BYTES * differentCount,
-                result, resultOffset + BLOCK_BYTES, differentCount * BLOCK_BYTES
+                data,
+                data.size - BLOCK_BYTES * differentCount,
+                result,
+                resultOffset + BLOCK_BYTES,
+                differentCount * BLOCK_BYTES,
             )
             resultOffset += differentCount * BLOCK_BYTES
         }

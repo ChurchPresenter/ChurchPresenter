@@ -2,10 +2,9 @@ package org.churchpresenter.canvas
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import java.awt.Rectangle
-
 import org.churchpresenter.sharedui.utils.CommandRunner
 import org.churchpresenter.sharedui.utils.readCommandOutput
+import java.awt.Rectangle
 
 internal fun findWindowBounds(windowTitle: String): Rectangle? =
     windowBoundsFor(System.getProperty("os.name", "").lowercase(), windowTitle, ::readCommandOutput)
@@ -61,7 +60,10 @@ fun linuxWindowBoundsFrom(title: String, run: CommandRunner): Rectangle? {
  * empty rectangle.
  */
 fun parseXwininfoBounds(output: String): Rectangle? {
-    var x = 0; var y = 0; var w = 0; var h = 0
+    var x = 0
+    var y = 0
+    var w = 0
+    var h = 0
     for (line in output.lines()) {
         val trimmed = line.trim()
         when {
@@ -81,7 +83,9 @@ private fun findWindowsWindowBounds(title: String): Rectangle? {
         val win = windows.find { it.title == title }
         if (win != null) {
             WindowsWindowCapture.getWindowBounds(win.hwnd)
-        } else null
+        } else {
+            null
+        }
     } catch (_: Exception) { null }
 }
 
@@ -113,7 +117,9 @@ fun macWindowBoundsFrom(title: String, run: CommandRunner): Rectangle? {
         parts[BOUNDS_WIDTH_INDEX] > 0 && parts[BOUNDS_HEIGHT_INDEX] > 0
     ) {
         Rectangle(parts[0], parts[1], parts[BOUNDS_WIDTH_INDEX], parts[BOUNDS_HEIGHT_INDEX])
-    } else null
+    } else {
+        null
+    }
 }
 
 private const val WINDOW_BOUNDS_FIELDS = 4

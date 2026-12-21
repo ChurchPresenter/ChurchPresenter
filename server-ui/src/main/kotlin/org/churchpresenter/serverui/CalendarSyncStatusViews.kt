@@ -1,18 +1,18 @@
 package org.churchpresenter.serverui
 
-import org.churchpresenter.hosanna.composables.interaction.linkClick
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.WarningAmber
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import org.churchpresenter.hosanna.composables.interaction.linkClick
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.server.CalendarSyncStatus
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.calendar_sync_details
@@ -33,10 +33,10 @@ import org.churchpresenter.strings.generated.resources.calendar_sync_status_unau
 import org.churchpresenter.strings.generated.resources.calendar_sync_status_unpaired
 import org.churchpresenter.strings.generated.resources.calendar_sync_status_unresolved
 import org.churchpresenter.strings.generated.resources.media_subtitles_off
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing36
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun StatusPill(enabled: Boolean, status: CalendarSyncStatus, clock: LocalTimeText) {

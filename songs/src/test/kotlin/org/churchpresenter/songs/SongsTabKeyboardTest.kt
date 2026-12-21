@@ -2,21 +2,21 @@
 
 package org.churchpresenter.songs
 
-import org.churchpresenter.core.models.songs.SongItem
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.test.onRoot
-import androidx.compose.ui.test.performKeyInput
-import androidx.compose.ui.test.pressKey
-import org.churchpresenter.settings.SongSettings
-import org.churchpresenter.settings.utils.Constants
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
-import org.churchpresenter.settings.KeyboardShortcutSettings
-import org.churchpresenter.core.models.shortcuts.KeyChord
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.pressKey
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.shortcuts.KeyChord
+import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.settings.KeyboardShortcutSettings
+import org.churchpresenter.settings.SongSettings
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.sharedui.utils.ShortcutMap
 import kotlin.test.Test
@@ -254,7 +254,7 @@ class SongsTabKeyboardTest {
             number = "1",
             title = "Amazing Grace",
             lyrics = listOf("[Verse 1]", "Amazing grace", "how sweet the sound", "that saved a wretch"),
-        )
+        ),
     )
 
     /**
@@ -402,8 +402,8 @@ class SongsTabKeyboardTest {
     fun `a rebound next-line key steps the line and the shipped key stops doing so`() {
         val remapped = ShortcutMap.from(
             KeyboardShortcutSettings(
-                overrides = mapOf(ShortcutAction.SONGS_NEXT.name to listOf(KeyChord.of(Key.N)))
-            )
+                overrides = mapOf(ShortcutAction.SONGS_NEXT.name to listOf(KeyChord.of(Key.N))),
+            ),
         )
         songsTab(songSettings = lineMode(), isPresenting = true, shortcuts = remapped) { vm, reports ->
             selectFirstSong(vm)
@@ -441,8 +441,8 @@ class SongsTabKeyboardTest {
                 overrides = mapOf(
                     ShortcutAction.SONGS_PREVIOUS.name to listOf(KeyChord.of(Key.N)),
                     ShortcutAction.SONGS_NEXT.name to listOf(KeyChord.of(Key.P)),
-                )
-            )
+                ),
+            ),
         )
         songsTab(songSettings = lineMode(), shortcuts = remapped) { _, _ ->
             onNodeWithText("Use N  P to navigate lines", substring = true).assertExists()
@@ -454,10 +454,12 @@ class SongsTabKeyboardTest {
         val cleared = ShortcutMap.from(
             KeyboardShortcutSettings(
                 overrides = listOf(
-                    ShortcutAction.SONGS_PREVIOUS, ShortcutAction.SONGS_NEXT,
-                    ShortcutAction.SONGS_PREVIOUS_SECTION, ShortcutAction.SONGS_NEXT_SECTION,
-                ).associate { it.name to emptyList<KeyChord>() }
-            )
+                    ShortcutAction.SONGS_PREVIOUS,
+                    ShortcutAction.SONGS_NEXT,
+                    ShortcutAction.SONGS_PREVIOUS_SECTION,
+                    ShortcutAction.SONGS_NEXT_SECTION,
+                ).associate { it.name to emptyList<KeyChord>() },
+            ),
         )
         songsTab(songSettings = lineMode(), shortcuts = cleared) { _, _ ->
             // A sentence with holes where the keys should be is worse than no sentence.

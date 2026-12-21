@@ -13,8 +13,8 @@ import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import kotlinx.coroutines.async
 import kotlinx.coroutines.runBlocking
 import org.churchpresenter.sharedui.screenshot.PinnedFonts
-import org.churchpresenter.sharedui.screenshot.captureTo
 import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureTo
 import org.churchpresenter.signage.core.Platform
 import org.churchpresenter.signage.core.PlayerMessage
 import org.churchpresenter.theme.ChurchPresenterTheme
@@ -48,7 +48,9 @@ class SignageTabScreenshotTest {
                         ChurchPresenterTheme(mode) {
                             Surface(color = MaterialTheme.colorScheme.background) {
                                 SignageTab(
-                                    world.controller, serverRunning, {},
+                                    world.controller,
+                                    serverRunning,
+                                    {},
                                     modifier = Modifier.fillMaxSize(),
                                     desktop = FakeDesktop().desktop,
                                 )

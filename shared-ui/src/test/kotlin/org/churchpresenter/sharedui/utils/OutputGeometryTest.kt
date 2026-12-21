@@ -24,8 +24,10 @@ class OutputGeometryTest {
     @Test
     fun `a browser source reports its configured resolution, not the screen fields`() {
         val output = ScreenAssignment(
-            targetBoundsW = 1024, targetBoundsH = 768,
-            browserSourceWidth = 2560, browserSourceHeight = 1080,
+            targetBoundsW = 1024,
+            targetBoundsH = 768,
+            browserSourceWidth = 2560,
+            browserSourceHeight = 1080,
         )
         assertEquals(OutputSize(2560, 1080), outputSizeOf(output, OutputKind.BROWSER_SOURCE))
     }
@@ -33,9 +35,12 @@ class OutputGeometryTest {
     @Test
     fun `an OMT output reports its own resolution, not the NDI or browser source one`() {
         val output = ScreenAssignment(
-            browserSourceWidth = 3840, browserSourceHeight = 2160,
-            ndiWidth = 1280, ndiHeight = 720,
-            omtWidth = 1080, omtHeight = 1920,
+            browserSourceWidth = 3840,
+            browserSourceHeight = 2160,
+            ndiWidth = 1280,
+            ndiHeight = 720,
+            omtWidth = 1080,
+            omtHeight = 1920,
         )
         assertEquals(OutputSize(1080, 1920), outputSizeOf(output, OutputKind.OMT))
     }
@@ -46,8 +51,10 @@ class OutputGeometryTest {
         // the NDI card even passes ContentOutputsDialog isBrowserSource = true, meaning only "not a
         // physical screen"). So the kind, not the assignment, has to decide which pair is read.
         val output = ScreenAssignment(
-            browserSourceWidth = 3840, browserSourceHeight = 2160,
-            ndiWidth = 1280, ndiHeight = 720,
+            browserSourceWidth = 3840,
+            browserSourceHeight = 2160,
+            ndiWidth = 1280,
+            ndiHeight = 720,
         )
         assertEquals(OutputSize(1280, 720), outputSizeOf(output, OutputKind.NDI))
     }
@@ -63,9 +70,12 @@ class OutputGeometryTest {
     @Test
     fun `a zero size falls back to 1080p rather than reporting an unusable shape`() {
         val broken = ScreenAssignment(
-            devWindowWidth = 0, devWindowHeight = 0,
-            browserSourceWidth = 0, browserSourceHeight = 0,
-            ndiWidth = 0, ndiHeight = 0,
+            devWindowWidth = 0,
+            devWindowHeight = 0,
+            browserSourceWidth = 0,
+            browserSourceHeight = 0,
+            ndiWidth = 0,
+            ndiHeight = 0,
         )
         OutputKind.entries.forEach { kind ->
             assertEquals(FallbackOutputSize, outputSizeOf(broken, kind), "$kind must not report 0x0")

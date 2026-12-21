@@ -8,9 +8,9 @@ import org.churchpresenter.settings.CAPTION_STYLE_POP_ON
 import org.churchpresenter.settings.CAPTION_STYLE_ROLL_UP
 import org.churchpresenter.settings.CAPTION_STYLE_RSVP
 import org.churchpresenter.settings.CAPTION_STYLE_TICKER
-import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.settings.TextBoxOverflow
 import org.churchpresenter.settings.WebPageView
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.animation_crossfade
 import org.churchpresenter.strings.generated.resources.announcements
@@ -37,6 +37,9 @@ import org.churchpresenter.strings.generated.resources.canvas_text_bg_color
 import org.churchpresenter.strings.generated.resources.canvas_transform
 import org.churchpresenter.strings.generated.resources.center
 import org.churchpresenter.strings.generated.resources.clear_layer_captions
+import org.churchpresenter.strings.generated.resources.customize_translation_label_after_abbreviation
+import org.churchpresenter.strings.generated.resources.customize_translation_label_after_name
+import org.churchpresenter.strings.generated.resources.customize_translation_label_before
 import org.churchpresenter.strings.generated.resources.desktop_view
 import org.churchpresenter.strings.generated.resources.dictionary_bible_primary
 import org.churchpresenter.strings.generated.resources.instance_link_layer_messages
@@ -115,9 +118,6 @@ import org.churchpresenter.strings.generated.resources.tooltip_italic
 import org.churchpresenter.strings.generated.resources.tooltip_strikethrough
 import org.churchpresenter.strings.generated.resources.tooltip_underline
 import org.churchpresenter.strings.generated.resources.top
-import org.churchpresenter.strings.generated.resources.customize_translation_label_after_abbreviation
-import org.churchpresenter.strings.generated.resources.customize_translation_label_after_name
-import org.churchpresenter.strings.generated.resources.customize_translation_label_before
 import org.churchpresenter.stt.presenter.LAYOUT_INTERLEAVED
 import org.jetbrains.compose.resources.StringResource
 

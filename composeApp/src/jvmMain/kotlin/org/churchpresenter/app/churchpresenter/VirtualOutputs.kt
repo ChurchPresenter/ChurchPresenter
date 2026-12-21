@@ -1,40 +1,40 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.liveoutput.effectiveOutputMode
-import org.churchpresenter.server.registerBrowserSourceFrames
-import org.churchpresenter.canvas.liveMerges
-import org.churchpresenter.presenter.mergeHostIndex
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.key as composeKey
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.ndi_output_numbered
-import org.churchpresenter.strings.generated.resources.omt_output_numbered
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.churchpresenter.canvas.liveMerges
+import org.churchpresenter.liveoutput.BrowserSourceVideoRenderer
+import org.churchpresenter.liveoutput.NdiManager
+import org.churchpresenter.liveoutput.OffscreenOutputContext
+import org.churchpresenter.liveoutput.OffscreenOutputKind
+import org.churchpresenter.liveoutput.OmtManager
+import org.churchpresenter.liveoutput.effectiveOutputMode
+import org.churchpresenter.ndi.NdiRuntimeStatus
+import org.churchpresenter.omt.OmtRuntimeStatus
+import org.churchpresenter.presenter.mergeHostIndex
+import org.churchpresenter.server.registerBrowserSourceFrames
 import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.ResolvedMerge
 import org.churchpresenter.settings.getBrowserSourceOutput
 import org.churchpresenter.settings.getNdiOutput
 import org.churchpresenter.settings.getOmtOutput
-import org.churchpresenter.liveoutput.BrowserSourceVideoRenderer
-import org.churchpresenter.liveoutput.NdiManager
-import org.churchpresenter.liveoutput.OmtManager
-import org.churchpresenter.liveoutput.OffscreenOutputContext
-import org.churchpresenter.liveoutput.OffscreenOutputKind
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.ndi_output_numbered
+import org.churchpresenter.strings.generated.resources.omt_output_numbered
 import org.jetbrains.compose.resources.stringResource
-import androidx.compose.runtime.State
-import org.churchpresenter.settings.ResolvedMerge
-import org.churchpresenter.ndi.NdiRuntimeStatus
-import org.churchpresenter.omt.OmtRuntimeStatus
+import androidx.compose.runtime.key as composeKey
 
 /**
  * The virtual outputs, which open no window and so are never seen by PresenterWindows.kt: Browser
@@ -103,7 +103,7 @@ private fun AppRootState.BrowserSourceOutput(
 ) {
     val appSettingsState = rememberUpdatedState(effectiveAppSettings)
     val screenAssignmentState = rememberUpdatedState(
-        appSettings.projectionSettings.getBrowserSourceOutput(i)
+        appSettings.projectionSettings.getBrowserSourceOutput(i),
     )
     val effectiveModeState = remember {
         derivedStateOf {
@@ -121,7 +121,7 @@ private fun AppRootState.BrowserSourceOutput(
         i,
         bsOutput.browserSourceWidth,
         bsOutput.browserSourceHeight,
-        bsOutput.browserSourceFps
+        bsOutput.browserSourceFps,
     ) {
         BrowserSourceVideoRenderer(
             OffscreenOutputContext(
@@ -156,7 +156,7 @@ private fun AppRootState.NdiOutput(
 ) {
     val appSettingsState = rememberUpdatedState(effectiveAppSettings)
     val screenAssignmentState = rememberUpdatedState(
-        appSettings.projectionSettings.getNdiOutput(i)
+        appSettings.projectionSettings.getNdiOutput(i),
     )
     val effectiveModeState = remember {
         derivedStateOf {
@@ -224,7 +224,7 @@ private fun AppRootState.OmtOutput(
 ) {
     val appSettingsState = rememberUpdatedState(effectiveAppSettings)
     val screenAssignmentState = rememberUpdatedState(
-        appSettings.projectionSettings.getOmtOutput(i)
+        appSettings.projectionSettings.getOmtOutput(i),
     )
     val effectiveModeState = remember {
         derivedStateOf {

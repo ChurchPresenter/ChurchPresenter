@@ -1,6 +1,5 @@
 package org.churchpresenter.sharedui.composables
 
-import org.churchpresenter.hosanna.composables.interaction.iconClick
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -9,39 +8,40 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.clip
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BookmarkAdd
 import androidx.compose.material.icons.filled.Tv
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.iconClick
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.Res
 import org.churchpresenter.icons.generated.resources.ic_playlist_add
 import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.sharedui.utils.LocalShortcuts
 import org.churchpresenter.sharedui.utils.label
 import org.churchpresenter.strings.generated.resources.tooltip_with_shortcut
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.strings.generated.resources.Res as StringsRes
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.raised
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.theme.raised
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.strings.generated.resources.Res as StringsRes
 
 private const val DIMMED_ALPHA = 0.5f
 
@@ -74,7 +74,7 @@ fun ActionIconButton(
             Panel(
                 color = AppTheme.colors.inverseSurface,
                 shape = AppTheme.shapes.xs,
-                tonalElevation = 4.dp
+                tonalElevation = 4.dp,
             ) {
                 if (tooltipContent != null) {
                     tooltipContent()
@@ -83,11 +83,11 @@ fun ActionIconButton(
                         text = tooltipText,
                         color = AppTheme.colors.inverseOnSurface,
                         style = AppTheme.typography.caption,
-                        modifier = Modifier.padding(horizontal = spacing08, vertical = spacing04)
+                        modifier = Modifier.padding(horizontal = spacing08, vertical = spacing04),
                     )
                 }
             }
-        }
+        },
     ) {
         val palette = elevationPalette()
         val shape = AppTheme.shapes.control
@@ -103,16 +103,16 @@ fun ActionIconButton(
                         Modifier.raised(shape, palette.tinted(containerColor, contentColor), palette, pressed, hovered)
                     } else {
                         Modifier.clip(shape).background(disabledContainerColor)
-                    }
+                    },
                 )
                 .iconClick(
                     interactionSource = interaction,
                     wash = false,
                     enabled = enabled,
                     role = Role.Button,
-                    onClick = onClick
+                    onClick = onClick,
                 ),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             if (icon != null) {
                 Icon(icon, contentDescription = contentDescription, tint = ink, modifier = Modifier.size(iconSize))
@@ -136,7 +136,7 @@ fun GoLiveButton(
     enabled: Boolean = true,
     dimmed: Boolean = false,
     showsShortcut: Boolean = false,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val key = if (showsShortcut) LocalShortcuts.current.label(ShortcutAction.GO_LIVE) else ""
     val tooltip = if (key.isEmpty()) {
@@ -153,7 +153,7 @@ fun GoLiveButton(
         enabled = enabled,
         containerColor = AppTheme.colors.primary,
         contentColor = AppTheme.colors.onPrimary,
-        modifier = if (dimmed) modifier.alpha(DIMMED_ALPHA) else modifier
+        modifier = if (dimmed) modifier.alpha(DIMMED_ALPHA) else modifier,
     )
 }
 
@@ -167,7 +167,7 @@ fun SavePresetButton(
     onClick: () -> Unit,
     tooltipText: String,
     enabled: Boolean = true,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     ActionIconButton(
         onClick = onClick,
@@ -177,7 +177,7 @@ fun SavePresetButton(
         // Filled like its neighbours: surfaceVariant read as the disabled state next to them.
         containerColor = AppTheme.colors.tertiary,
         contentColor = AppTheme.colors.onTertiary,
-        modifier = modifier
+        modifier = modifier,
     )
 }
 
@@ -187,7 +187,7 @@ fun AddToScheduleButton(
     onClick: () -> Unit,
     tooltipText: String,
     enabled: Boolean = true,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     ActionIconButton(
         onClick = onClick,
@@ -196,6 +196,6 @@ fun AddToScheduleButton(
         enabled = enabled,
         containerColor = AppTheme.colors.secondary,
         contentColor = AppTheme.colors.onSecondary,
-        modifier = modifier
+        modifier = modifier,
     )
 }

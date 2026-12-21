@@ -3,12 +3,12 @@ package org.churchpresenter.presentationengine.keynote
 import org.churchpresenter.presentationengine.model.EffectSpec
 import org.churchpresenter.presentationengine.model.LayerSpec
 import org.churchpresenter.presentationengine.model.RectPt
+import org.churchpresenter.presentationengine.model.Step
 import org.churchpresenter.presentationengine.model.Timeline
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.sin
-import org.churchpresenter.presentationengine.model.Step
 
 /**
  * Layer decomposition for a native Keynote slide — same z-band flattening as the PPTX planner:
@@ -66,8 +66,8 @@ internal object KeynoteLayerPlanner {
                                 boundsPt = bounds,
                                 shapeIndex = drawableIndex,
                                 paragraphIndex = paragraphIndex,
-                                initiallyVisible = true
-                            )
+                                initiallyVisible = true,
+                            ),
                         )
                     }
                 } else if (movie != null) {
@@ -79,8 +79,8 @@ internal object KeynoteLayerPlanner {
                             shapeIndex = drawableIndex,
                             contentRectPt = RectPt(geometry.x, geometry.y, geometry.w, geometry.h),
                             mediaFile = null,
-                            initiallyVisible = true
-                        )
+                            initiallyVisible = true,
+                        ),
                     )
                 } else {
                     layers.add(
@@ -89,8 +89,8 @@ internal object KeynoteLayerPlanner {
                             zIndex = z++,
                             boundsPt = paddedBounds(geometry),
                             shapeIndex = drawableIndex,
-                            initiallyVisible = true
-                        )
+                            initiallyVisible = true,
+                        ),
                     )
                 }
             } else {
@@ -122,9 +122,9 @@ internal object KeynoteLayerPlanner {
                     step.intervals.mapNotNull { interval ->
                         val target = childToTop[interval.layerId] ?: interval.layerId
                         if (target in layerIds) interval.copy(layerId = target) else null
-                    }
+                    },
                 )
-            }.filter { it.intervals.isNotEmpty() }
+            }.filter { it.intervals.isNotEmpty() },
         )
         if (remapped.steps.isEmpty()) return null
 

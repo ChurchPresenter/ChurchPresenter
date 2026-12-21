@@ -2,12 +2,12 @@
 
 package org.churchpresenter.helper.ui
 
-import androidx.compose.ui.test.hasTestTag
-import androidx.compose.ui.test.hasAnyAncestor
-import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithTag
@@ -39,10 +39,13 @@ class ShareChatCardTest {
     private val sent = mutableListOf<Pair<String, String>>()
     private var result = ChatSendResult.SENT
 
-    private fun ComposeUiTest.wick(state: HelperState, sender: ChatSender? = { message, email ->
-        sent += message to email
-        result
-    }) {
+    private fun ComposeUiTest.wick(
+        state: HelperState,
+        sender: ChatSender? = { message, email ->
+            sent += message to email
+            result
+        },
+    ) {
         setContent {
             ChurchPresenterTheme(themeMode = ThemeMode.DARK) {
                 HelperOverlay(

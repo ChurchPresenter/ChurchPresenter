@@ -13,32 +13,32 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.painter.BitmapPainter
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.blur
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.painter.BitmapPainter
+import androidx.compose.ui.graphics.toComposeImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalWindowInfo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import org.churchpresenter.core.models.camera.CameraDeviceRef
 import org.churchpresenter.canvas.CameraBackground
+import org.churchpresenter.core.models.camera.CameraDeviceRef
+import org.churchpresenter.presenter.BACKGROUND_BLUR_OVERSCAN
+import org.churchpresenter.presenter.LocalTransparentBlanking
 import org.churchpresenter.presenter.LoopingVideoBackground
-import org.churchpresenter.sharedui.composables.keySignal
+import org.churchpresenter.presenter.PERCENT
+import org.churchpresenter.presenter.backgroundBlurRadius
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BackgroundSettings
-import org.churchpresenter.presenter.BACKGROUND_BLUR_OVERSCAN
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.keySignal
 import org.churchpresenter.sharedui.presenter.BACKGROUND_REFERENCE_WIDTH
 import org.churchpresenter.sharedui.presenter.REFERENCE_HEIGHT
-import org.churchpresenter.presenter.backgroundBlurRadius
-import org.churchpresenter.presenter.LocalTransparentBlanking
-import org.churchpresenter.presenter.PERCENT
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.slides.utils.PictureDecoder
 import org.churchpresenter.sharedui.utils.Utils.parseHexColor
-import androidx.compose.ui.graphics.toComposeImageBitmap
+import org.churchpresenter.slides.utils.PictureDecoder
 import java.io.File
 
 @Composable
@@ -48,7 +48,7 @@ fun PresenterScreen(
     outputRole: String = Constants.OUTPUT_ROLE_NORMAL,
     isLowerThird: Boolean = false,
     showBackground: Boolean = true,
-    content: @Composable BoxScope.() -> Unit
+    content: @Composable BoxScope.() -> Unit,
 ) {
     val isKey = outputRole == Constants.OUTPUT_ROLE_KEY
     // Browser Source scenes blank to transparent pixels (OBS keys the video underneath);
@@ -92,65 +92,71 @@ fun PresenterScreen(
                 // Overscanned so the blur's own faded edge falls outside the screen rather than
                 // showing as a light border down each side — the same 8% PresenterBackgroundLayers
                 // uses, so a background looks the same here as it does under a verse.
-                if (isBlurred) Modifier
-                    .graphicsLayer { scaleX = BACKGROUND_BLUR_OVERSCAN; scaleY = BACKGROUND_BLUR_OVERSCAN }
-                    .blur(backgroundBlurRadius(bgBlur, outputWidth))
-                else Modifier
-            )
-        ) {
-        // Background layer — black when backgrounds disabled (transparent in Browser Source scenes)
-        if (!showBackground) {
-            if (!transparentBlanking) {
-                Box(modifier = Modifier.fillMaxSize().background(Color.Black))
-            }
-        } else {
-            when (bgType) {
-                Constants.BACKGROUND_IMAGE -> {
-                    val bitmap = backgroundImageBitmap
-                    if (bitmap != null) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .then(Modifier.background(Color.Black))
-                        ) {
-                            Image(
-                                painter = BitmapPainter(bitmap),
-                                contentDescription = null,
-                                contentScale = ContentScale.Crop,
-                                modifier = Modifier.fillMaxSize().alpha(bgOpacity)
-                            )
+                if (isBlurred) {
+                    Modifier
+                        .graphicsLayer {
+                            scaleX = BACKGROUND_BLUR_OVERSCAN
+                            scaleY = BACKGROUND_BLUR_OVERSCAN
                         }
-                    } else {
-                        Box(modifier = Modifier.fillMaxSize().background(Color.Black))
+                        .blur(backgroundBlurRadius(bgBlur, outputWidth))
+                } else {
+                    Modifier
+                },
+            ),
+        ) {
+            // Background layer — black when backgrounds disabled (transparent in Browser Source scenes)
+            if (!showBackground) {
+                if (!transparentBlanking) {
+                    Box(modifier = Modifier.fillMaxSize().background(Color.Black))
+                }
+            } else {
+                when (bgType) {
+                    Constants.BACKGROUND_IMAGE -> {
+                        val bitmap = backgroundImageBitmap
+                        if (bitmap != null) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .then(Modifier.background(Color.Black)),
+                            ) {
+                                Image(
+                                    painter = BitmapPainter(bitmap),
+                                    contentDescription = null,
+                                    contentScale = ContentScale.Crop,
+                                    modifier = Modifier.fillMaxSize().alpha(bgOpacity),
+                                )
+                            }
+                        } else {
+                            Box(modifier = Modifier.fillMaxSize().background(Color.Black))
+                        }
                     }
-                }
-                Constants.BACKGROUND_VIDEO -> {
-                    LoopingVideoBackground(
-                        videoPath = bgVideoPath,
-                        modifier = Modifier.fillMaxSize().alpha(bgOpacity)
-                    )
-                }
-                // This layer is what shows while nothing is live — Pictures, Media, Canvas or an
-                // idle output — so a camera chosen for the Default surface has to be drawn here as
-                // well as under a verse, or it appears only once a song is on screen.
-                Constants.BACKGROUND_CAMERA -> {
-                    CameraBackground(
-                        camera = card.camera,
-                        modifier = Modifier.fillMaxSize().alpha(bgOpacity)
-                    )
-                }
-                Constants.BACKGROUND_TRANSPARENT -> {
-                    // No visible background — black (appears as "nothing" on a projector/display);
-                    // genuinely transparent in Browser Source scenes so OBS can key through it
-                    if (!transparentBlanking) {
-                        Box(modifier = Modifier.fillMaxSize().background(Color.Black))
+                    Constants.BACKGROUND_VIDEO -> {
+                        LoopingVideoBackground(
+                            videoPath = bgVideoPath,
+                            modifier = Modifier.fillMaxSize().alpha(bgOpacity),
+                        )
                     }
-                }
-                else -> {
-                    Box(modifier = Modifier.fillMaxSize().background(backgroundColor.copy(alpha = bgOpacity)))
+                    // This layer is what shows while nothing is live — Pictures, Media, Canvas or an
+                    // idle output — so a camera chosen for the Default surface has to be drawn here as
+                    // well as under a verse, or it appears only once a song is on screen.
+                    Constants.BACKGROUND_CAMERA -> {
+                        CameraBackground(
+                            camera = card.camera,
+                            modifier = Modifier.fillMaxSize().alpha(bgOpacity),
+                        )
+                    }
+                    Constants.BACKGROUND_TRANSPARENT -> {
+                        // No visible background — black (appears as "nothing" on a projector/display);
+                        // genuinely transparent in Browser Source scenes so OBS can key through it
+                        if (!transparentBlanking) {
+                            Box(modifier = Modifier.fillMaxSize().background(Color.Black))
+                        }
+                    }
+                    else -> {
+                        Box(modifier = Modifier.fillMaxSize().background(backgroundColor.copy(alpha = bgOpacity)))
+                    }
                 }
             }
-        }
         }
         if (showBackground && bgDim > 0) {
             Box(modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = bgDim / PERCENT)))

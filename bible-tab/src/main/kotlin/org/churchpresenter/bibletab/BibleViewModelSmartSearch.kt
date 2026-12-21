@@ -53,7 +53,7 @@ internal fun BibleViewModel.rankedBookMatches(token: String): List<Pair<Int, Int
         .sortedWith(
             compareByDescending<Map.Entry<Int, Int>> { it.value }
                 .thenBy { books.getOrNull(it.key)?.length ?: Int.MAX_VALUE }
-                .thenBy { it.key }
+                .thenBy { it.key },
         )
         .map { it.key to it.value }
 }

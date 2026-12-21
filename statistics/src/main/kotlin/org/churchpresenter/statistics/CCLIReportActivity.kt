@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -21,11 +22,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import org.churchpresenter.theme.top
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -37,20 +34,20 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.ccli_activity_title
 import org.churchpresenter.strings.generated.resources.ccli_legend_bible
-import org.churchpresenter.strings.generated.resources.obs_mode_songs
 import org.churchpresenter.strings.generated.resources.ccli_no_data
 import org.churchpresenter.strings.generated.resources.ccli_stat_bible_verses
 import org.churchpresenter.strings.generated.resources.ccli_stat_busiest
 import org.churchpresenter.strings.generated.resources.ccli_stat_songs_presented
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.strings.generated.resources.obs_mode_songs
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
@@ -60,6 +57,8 @@ import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.spacing28
+import org.churchpresenter.theme.top
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun ActivityContent(activity: List<ActivityPoint>) {
@@ -82,7 +81,7 @@ internal fun ActivityContent(activity: List<ActivityPoint>) {
             StatCard(
                 stringResource(Res.string.ccli_stat_busiest),
                 if (busiest != null) "${busiest.label} (${busiest.songCount + busiest.verseCount})" else "—",
-                AppTheme.colors.warning
+                AppTheme.colors.warning,
             )
         }
 
@@ -92,15 +91,14 @@ internal fun ActivityContent(activity: List<ActivityPoint>) {
         Row(verticalAlignment = Alignment.Bottom, modifier = Modifier.padding(bottom = spacing08)) {
             Text(
                 stringResource(Res.string.ccli_activity_title),
-                style = AppTheme.typography.subtitle,
-                fontWeight = FontWeight.SemiBold,
-                color = AppTheme.colors.onSurface
+                style = AppTheme.typography.subtitleSemiBold,
+                color = AppTheme.colors.onSurface,
             )
             Spacer(Modifier.width(8.dp))
             Text(
                 "${activity.first().label} – ${activity.last().label}",
                 style = AppTheme.typography.captionSmall,
-                color = AppTheme.colors.onSurfaceVariant
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
 
@@ -109,13 +107,13 @@ internal fun ActivityContent(activity: List<ActivityPoint>) {
             data = activity,
             songColor = primary,
             verseColor = verseColor,
-            modifier = Modifier.weight(1f).fillMaxWidth()
+            modifier = Modifier.weight(1f).fillMaxWidth(),
         )
 
         // Legend
         Row(
             horizontalArrangement = Arrangement.Center,
-            modifier = Modifier.fillMaxWidth().padding(top = spacing08)
+            modifier = Modifier.fillMaxWidth().padding(top = spacing08),
         ) {
             LegendDot(primary)
             Spacer(Modifier.width(4.dp))
@@ -130,7 +128,7 @@ internal fun ActivityContent(activity: List<ActivityPoint>) {
             Text(
                 stringResource(Res.string.ccli_legend_bible),
                 style = AppTheme.typography.captionSmall,
-                color = AppTheme.colors.onSurfaceVariant
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
     }
@@ -143,15 +141,14 @@ internal fun ChartPanelHeader(title: String, subtitle: String) {
     Column(modifier = Modifier.padding(bottom = spacing12)) {
         Text(
             title,
-            style = AppTheme.typography.subtitle,
-            fontWeight = FontWeight.SemiBold,
-            color = AppTheme.colors.onSurface
+            style = AppTheme.typography.subtitleSemiBold,
+            color = AppTheme.colors.onSurface,
         )
         Text(
             subtitle,
             style = AppTheme.typography.captionSmall,
             color = AppTheme.colors.onSurfaceVariant,
-            modifier = Modifier.padding(top = spacing02)
+            modifier = Modifier.padding(top = spacing02),
         )
     }
 }
@@ -165,7 +162,7 @@ internal fun ChartPanelHeader(title: String, subtitle: String) {
 internal fun TopItemsChart(
     data: List<Pair<String, Int>>,
     accent: Color,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val maxValue = data.maxOfOrNull { it.second }?.coerceAtLeast(1) ?: 1
     val trackColor = AppTheme.colors.surfaceVariant.copy(alpha = 0.5f)
@@ -176,7 +173,7 @@ internal fun TopItemsChart(
     Box(modifier = modifier) {
         Column(
             modifier = Modifier.fillMaxSize().verticalScroll(scrollState).padding(end = spacing12),
-            verticalArrangement = Arrangement.spacedBy(spacing10)
+            verticalArrangement = Arrangement.spacedBy(spacing10),
         ) {
             data.forEach { (label, value) ->
                 Column(verticalArrangement = Arrangement.spacedBy(spacing04), modifier = Modifier.fillMaxWidth()) {
@@ -187,13 +184,13 @@ internal fun TopItemsChart(
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             style = AppTheme.typography.caption,
-                            color = AppTheme.colors.onSurface
+                            color = AppTheme.colors.onSurface,
                         )
                         Spacer(Modifier.width(6.dp))
                         Text(
                             "$value",
-                            style = AppTheme.typography.caption.copy(fontWeight = FontWeight.Bold),
-                            color = accent
+                            style = AppTheme.typography.captionBold,
+                            color = accent,
                         )
                     }
                     Box(
@@ -201,14 +198,14 @@ internal fun TopItemsChart(
                             .fillMaxWidth()
                             .height(6.dp)
                             .clip(AppTheme.shapes.badge)
-                            .background(trackColor)
+                            .background(trackColor),
                     ) {
                         Box(
                             modifier = Modifier
                                 .fillMaxHeight()
                                 .fillMaxWidth(fraction = value.toFloat() / maxValue)
                                 .clip(AppTheme.shapes.badge)
-                                .background(barBrush)
+                                .background(barBrush),
                         )
                     }
                 }
@@ -216,7 +213,7 @@ internal fun TopItemsChart(
         }
         VerticalScrollbar(
             modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-            adapter = rememberScrollbarAdapter(scrollState)
+            adapter = rememberScrollbarAdapter(scrollState),
         )
     }
 }
@@ -227,7 +224,7 @@ private fun ActivityBarChart(
     data: List<ActivityPoint>,
     songColor: Color,
     verseColor: Color,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val maxTotal = data.maxOf { it.songCount + it.verseCount }.coerceAtLeast(1)
     val gridColor = AppTheme.colors.outlineVariant.copy(alpha = 0.4f)
@@ -268,13 +265,13 @@ private fun ActivityBarChart(
                             tooltip = { ActivityTooltip(pt, songsLabel, versesLabel) },
                             tooltipPlacement = TooltipPlacement.ComponentRect(
                                 anchor = Alignment.TopCenter,
-                                offset = DpOffset(0.dp, (-TOOLTIP_VERTICAL_OFFSET_DP).dp)
-                            )
+                                offset = DpOffset(0.dp, (-TOOLTIP_VERTICAL_OFFSET_DP).dp),
+                            ),
                         ) {
                             Row(
                                 modifier = Modifier.fillMaxSize(),
                                 verticalAlignment = Alignment.Bottom,
-                                horizontalArrangement = Arrangement.spacedBy(spacing02, Alignment.CenterHorizontally)
+                                horizontalArrangement = Arrangement.spacedBy(spacing02, Alignment.CenterHorizontally),
                             ) {
                                 if (pt.songCount > 0) {
                                     Box(
@@ -282,7 +279,7 @@ private fun ActivityBarChart(
                                             .width(barWidth)
                                             .fillMaxHeight(songFrac.coerceIn(MIN_BAR_FRACTION, 1f))
                                             .clip(barCorner)
-                                            .background(songBrush)
+                                            .background(songBrush),
                                     )
                                 }
                                 if (pt.verseCount > 0) {
@@ -291,7 +288,7 @@ private fun ActivityBarChart(
                                             .width(barWidth)
                                             .fillMaxHeight(verseFrac.coerceIn(MIN_BAR_FRACTION, 1f))
                                             .clip(barCorner)
-                                            .background(verseBrush)
+                                            .background(verseBrush),
                                     )
                                 }
                             }
@@ -304,7 +301,7 @@ private fun ActivityBarChart(
         // X-axis labels (aligned under the plot area, past the 30dp y-axis gutter)
         Row(
             modifier = Modifier.fillMaxWidth().padding(start = spacing28),
-            horizontalArrangement = Arrangement.Start
+            horizontalArrangement = Arrangement.Start,
         ) {
             data.forEachIndexed { idx, pt ->
                 Box(modifier = Modifier.weight(1f)) {
@@ -315,7 +312,7 @@ private fun ActivityBarChart(
                             color = labelColor,
                             textAlign = TextAlign.Center,
                             maxLines = 2,
-                            modifier = Modifier.align(Alignment.Center)
+                            modifier = Modifier.align(Alignment.Center),
                         )
                     }
                 }
@@ -333,21 +330,20 @@ private fun RowScope.StatCard(label: String, value: String, color: Color) {
             .weight(1f)
             .background(color.copy(alpha = 0.10f), AppTheme.shapes.card)
             .border(1.dp, color.copy(alpha = 0.35f), AppTheme.shapes.card)
-            .padding(horizontal = spacing16, vertical = spacing12)
+            .padding(horizontal = spacing16, vertical = spacing12),
     ) {
         Text(
             value,
-            style = AppTheme.typography.headline,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.headlineBold,
             color = color,
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            overflow = TextOverflow.Ellipsis,
         )
         Text(
             label,
-            style = AppTheme.typography.captionStrong,
+            style = AppTheme.typography.captionSemiBold,
             color = AppTheme.colors.onSurfaceVariant,
-            modifier = Modifier.padding(top = spacing02)
+            modifier = Modifier.padding(top = spacing02),
         )
     }
 }
@@ -369,24 +365,23 @@ private fun ActivityTooltip(point: ActivityPoint, songsLabel: String, versesLabe
     Panel(
         color = AppTheme.colors.inverseSurface,
         shape = AppTheme.shapes.xs,
-        tonalElevation = 4.dp
+        tonalElevation = 4.dp,
     ) {
         Column(modifier = Modifier.padding(horizontal = spacing08, vertical = spacing06)) {
             Text(
                 point.label,
                 color = AppTheme.colors.inverseOnSurface,
-                style = AppTheme.typography.captionStrong,
-                fontWeight = FontWeight.Bold
+                style = AppTheme.typography.captionBold,
             )
             Text(
                 "$songsLabel: ${point.songCount}",
                 color = AppTheme.colors.inverseOnSurface,
-                style = AppTheme.typography.caption
+                style = AppTheme.typography.caption,
             )
             Text(
                 "$versesLabel: ${point.verseCount}",
                 color = AppTheme.colors.inverseOnSurface,
-                style = AppTheme.typography.caption
+                style = AppTheme.typography.caption,
             )
         }
     }
@@ -397,7 +392,7 @@ private fun ActivityTooltip(point: ActivityPoint, songsLabel: String, versesLabe
 private fun ActivityYAxis(maxTotal: Int, labelColor: Color) {
     Column(
         modifier = Modifier.width(30.dp).fillMaxHeight().padding(bottom = spacing04),
-        verticalArrangement = Arrangement.SpaceBetween
+        verticalArrangement = Arrangement.SpaceBetween,
     ) {
         for (i in AXIS_TICK_COUNT downTo 0) {
             Text(
@@ -405,7 +400,7 @@ private fun ActivityYAxis(maxTotal: Int, labelColor: Color) {
                 style = AppTheme.typography.micro,
                 color = labelColor,
                 textAlign = TextAlign.End,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             )
         }
     }

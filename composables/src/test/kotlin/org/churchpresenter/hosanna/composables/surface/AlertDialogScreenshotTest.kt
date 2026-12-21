@@ -4,10 +4,10 @@ package org.churchpresenter.hosanna.composables.surface
 
 import androidx.compose.ui.test.ExperimentalTestApi
 import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.testing.hosannaPopup
 import org.churchpresenter.hosanna.composables.testing.testIcon
-import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.text.Text
 import kotlin.test.Test
 

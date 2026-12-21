@@ -11,6 +11,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.withStyle
 import org.churchpresenter.sharedui.composables.SongSectionKind
 import org.churchpresenter.sharedui.composables.sectionKindOf
+import org.churchpresenter.sharedui.utils.Utils
 import org.churchpresenter.songchords.ChordTransposer
 import org.churchpresenter.songchords.SecondVoice
 import org.churchpresenter.songchords.VOICE_LINE_MARK
@@ -18,7 +19,6 @@ import org.churchpresenter.songchords.VOICE_RUN_OPEN
 import org.churchpresenter.songchords.VoiceKey
 import org.churchpresenter.songchords.blockKeyOf
 import org.churchpresenter.songchords.keyOfMark
-import org.churchpresenter.sharedui.utils.Utils
 
 /** The colours the lyrics box marks its lines in. */
 internal data class LyricsInks(

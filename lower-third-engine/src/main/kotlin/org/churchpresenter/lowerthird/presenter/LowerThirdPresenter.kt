@@ -10,9 +10,9 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import io.github.alexzhirkevich.compottie.LottieComposition
 import io.github.alexzhirkevich.compottie.rememberLottiePainter
-import org.churchpresenter.sharedui.composables.keyColorFilter
-import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.lowerthird.render.LottieFonts
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.keyColorFilter
 
 /**
  * Displays a Lottie animation in the presenter window.
@@ -22,7 +22,7 @@ import org.churchpresenter.lowerthird.render.LottieFonts
  * windows together, off the UI thread. This eliminates per-frame rendering variance across
  * GPU vendors and drivers. Until then the live Compottie painter renders as a fallback.
  *
- * Animation progress is driven centrally by main.kt's playback clock so all presenter
+ * Animation progress is driven centrally by Main.kt's playback clock so all presenter
  * displays stay in perfect sync.
  */
 @Composable
@@ -45,13 +45,13 @@ fun LowerThirdPresenter(
 
     Box(
         modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.BottomCenter
+        contentAlignment = Alignment.BottomCenter,
     ) {
         if (composition != null) {
             // Keep the live Compottie painter mounted for the whole play once composition has
             // loaded (its identity is stable for an entire play — it only changes between
             // distinct plays), and pick which bitmap to actually draw via a plain value check
-            // rather than a key()-forced subtree swap. main.kt's playback loop switches to raw
+            // rather than a key()-forced subtree swap. Main.kt's playback loop switches to raw
             // frames mid-play as soon as they're ready; tearing down and remounting the live
             // painter at that exact moment caused a visible hitch.
             val painter = rememberLottiePainter(
@@ -66,7 +66,7 @@ fun LowerThirdPresenter(
                     contentScale = ContentScale.Fit,
                     alignment = Alignment.BottomCenter,
                     colorFilter = if (isKey) keyColorFilter else null,
-                    modifier = contentModifier
+                    modifier = contentModifier,
                 )
             } else {
                 Image(
@@ -75,7 +75,7 @@ fun LowerThirdPresenter(
                     contentScale = ContentScale.Fit,
                     alignment = Alignment.BottomCenter,
                     colorFilter = if (isKey) keyColorFilter else null,
-                    modifier = contentModifier
+                    modifier = contentModifier,
                 )
             }
         } else if (frame != null) {
@@ -86,7 +86,7 @@ fun LowerThirdPresenter(
                 contentScale = ContentScale.Fit,
                 alignment = Alignment.BottomCenter,
                 colorFilter = if (isKey) keyColorFilter else null,
-                modifier = contentModifier
+                modifier = contentModifier,
             )
         }
     }

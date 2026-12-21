@@ -31,16 +31,34 @@ class SeekBarScreenshotTest {
             verticalArrangement = Arrangement.spacedBy(40.dp),
         ) {
             SeekBar(
-                83.0, 214.0, {}, "Seek", width, remember { frozenSource(state) },
-                buffered = 130.0, enabled = enabled,
+                83.0,
+                214.0,
+                {},
+                "Seek",
+                width,
+                remember { frozenSource(state) },
+                buffered = 130.0,
+                enabled = enabled,
             )
             SeekBar(
-                3700.0, 5400.0, {}, "Long", width, remember { frozenSource(state) },
-                buffered = 4000.0, enabled = enabled,
+                3700.0,
+                5400.0,
+                {},
+                "Long",
+                width,
+                remember { frozenSource(state) },
+                buffered = 4000.0,
+                enabled = enabled,
             )
             SeekBar(
-                60.0, 214.0, {}, "Bare", width, remember { frozenSource(state) },
-                showTimes = false, enabled = enabled,
+                60.0,
+                214.0,
+                {},
+                "Bare",
+                width,
+                remember { frozenSource(state) },
+                showTimes = false,
+                enabled = enabled,
             )
         }
     }
@@ -63,7 +81,9 @@ class SeekBarScreenshotTest {
     @OptIn(ExperimentalTestApi::class)
     @Test
     fun pointer() = hosannaPopup(
-        section, "pointer", keepHover = true,
+        section,
+        "pointer",
+        keepHover = true,
         drive = { onNodeWithContentDescription("Seek").performMouseInput { moveTo(Offset(width * 0.75f, centerY)) } },
     ) {
         Column(Modifier.padding(top = 32.dp, start = 8.dp, end = 8.dp)) {

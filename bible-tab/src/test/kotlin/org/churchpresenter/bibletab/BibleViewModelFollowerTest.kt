@@ -1,12 +1,12 @@
 package org.churchpresenter.bibletab
 
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.job
+import kotlinx.coroutines.runBlocking
 import org.churchpresenter.bible.SpbFixture
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.BibleSyncMode
-import kotlinx.coroutines.cancelAndJoin
-import kotlinx.coroutines.job
-import kotlinx.coroutines.runBlocking
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
@@ -134,7 +134,10 @@ class BibleViewModelFollowerTest {
         vm.setInstanceLinkSource(
             active = true,
             mode = BibleSyncMode.REFERENCE_ONLY,
-            fetchBibleFile = { fetched = true; remoteBible.readBytes() },
+            fetchBibleFile = {
+                fetched = true
+                remoteBible.readBytes()
+            },
             fetchSecondaryBibleFile = null,
         )
         awaitUntil("reload") { vm.isFullyLoaded }
@@ -165,8 +168,12 @@ class BibleViewModelFollowerTest {
         val vm = follower()
         var downloads = 0
         vm.setInstanceLinkSource(
-            active = true, mode = BibleSyncMode.FULL_REPLICA,
-            fetchBibleFile = { downloads++; remoteBible.readBytes() },
+            active = true,
+            mode = BibleSyncMode.FULL_REPLICA,
+            fetchBibleFile = {
+                downloads++
+                remoteBible.readBytes()
+            },
             fetchSecondaryBibleFile = null,
         )
         awaitUntil("first download") { downloads == 1 }
@@ -174,8 +181,12 @@ class BibleViewModelFollowerTest {
 
         val second = follower()
         second.setInstanceLinkSource(
-            active = true, mode = BibleSyncMode.FULL_REPLICA,
-            fetchBibleFile = { downloads++; remoteBible.readBytes() },
+            active = true,
+            mode = BibleSyncMode.FULL_REPLICA,
+            fetchBibleFile = {
+                downloads++
+                remoteBible.readBytes()
+            },
             fetchSecondaryBibleFile = null,
         )
         // Wait for proof the replica was actually applied, rather than sleeping and hoping:
@@ -189,8 +200,12 @@ class BibleViewModelFollowerTest {
         val vm = follower()
         var attempted = false
         vm.setInstanceLinkSource(
-            active = true, mode = BibleSyncMode.FULL_REPLICA,
-            fetchBibleFile = { attempted = true; null }, // the primary is unreachable
+            active = true,
+            mode = BibleSyncMode.FULL_REPLICA,
+            fetchBibleFile = {
+                attempted = true
+                null
+            }, // the primary is unreachable
             fetchSecondaryBibleFile = null,
         )
         // Wait for the fetch itself rather than a fixed delay — the sync gives up as soon as it
@@ -204,9 +219,13 @@ class BibleViewModelFollowerTest {
         val vm = follower()
         var secondaryFetched = false
         vm.setInstanceLinkSource(
-            active = true, mode = BibleSyncMode.FULL_REPLICA,
+            active = true,
+            mode = BibleSyncMode.FULL_REPLICA,
             fetchBibleFile = { remoteBible.readBytes() },
-            fetchSecondaryBibleFile = { secondaryFetched = true; remoteBible.readBytes() },
+            fetchSecondaryBibleFile = {
+                secondaryFetched = true
+                remoteBible.readBytes()
+            },
         )
         awaitUntil("both downloads") { secondaryFetched }
         awaitUntil("replica loaded") { vm.verseTextAt(0, 3).contains("PRIMARY") }
@@ -216,7 +235,8 @@ class BibleViewModelFollowerTest {
     fun `a missing secondary on the primary is not an error`() {
         val vm = follower()
         vm.setInstanceLinkSource(
-            active = true, mode = BibleSyncMode.FULL_REPLICA,
+            active = true,
+            mode = BibleSyncMode.FULL_REPLICA,
             fetchBibleFile = { remoteBible.readBytes() },
             fetchSecondaryBibleFile = { null }, // the primary has no second translation
         )
@@ -229,7 +249,8 @@ class BibleViewModelFollowerTest {
     fun `disconnecting restores the follower's own translation`() {
         val vm = follower()
         vm.setInstanceLinkSource(
-            active = true, mode = BibleSyncMode.FULL_REPLICA,
+            active = true,
+            mode = BibleSyncMode.FULL_REPLICA,
             fetchBibleFile = { remoteBible.readBytes() },
             fetchSecondaryBibleFile = null,
         )
@@ -251,8 +272,12 @@ class BibleViewModelFollowerTest {
         val vm = follower()
         var downloads = 0
         vm.setInstanceLinkSource(
-            active = true, mode = BibleSyncMode.FULL_REPLICA,
-            fetchBibleFile = { downloads++; remoteBible.readBytes() },
+            active = true,
+            mode = BibleSyncMode.FULL_REPLICA,
+            fetchBibleFile = {
+                downloads++
+                remoteBible.readBytes()
+            },
             fetchSecondaryBibleFile = null,
         )
         // Wait for the bytes to actually land on disk: the counter increments inside the fetch
@@ -262,8 +287,12 @@ class BibleViewModelFollowerTest {
 
         vm.invalidateInstanceLinkBibleCache()
         vm.setInstanceLinkSource(
-            active = true, mode = BibleSyncMode.FULL_REPLICA,
-            fetchBibleFile = { downloads++; remoteBible.readBytes() },
+            active = true,
+            mode = BibleSyncMode.FULL_REPLICA,
+            fetchBibleFile = {
+                downloads++
+                remoteBible.readBytes()
+            },
             fetchSecondaryBibleFile = null,
         )
         awaitUntil("re-download after invalidation") { downloads == 2 }
@@ -276,7 +305,8 @@ class BibleViewModelFollowerTest {
         val bilingualDir = Files.createTempDirectory("cp-bible-lookahead-test").toFile()
         try {
             SpbFixture.spbFile(
-                bilingualDir, name = "p.spb",
+                bilingualDir,
+                name = "p.spb",
                 content = SpbFixture.buildContent(
                     title = "Primary",
                     books = listOf(SpbFixture.Book(43, "John", 3)),
@@ -284,7 +314,8 @@ class BibleViewModelFollowerTest {
                 ),
             )
             SpbFixture.spbFile(
-                bilingualDir, name = "s.spb",
+                bilingualDir,
+                name = "s.spb",
                 content = SpbFixture.buildContent(
                     title = "Secondary",
                     books = listOf(SpbFixture.Book(43, "Иоанна", 3)),
@@ -324,7 +355,8 @@ class BibleViewModelFollowerTest {
         val rangeDir = Files.createTempDirectory("cp-bible-range-test").toFile()
         try {
             SpbFixture.spbFile(
-                rangeDir, name = "r.spb",
+                rangeDir,
+                name = "r.spb",
                 content = SpbFixture.buildContent(
                     title = "Range",
                     books = listOf(SpbFixture.Book(43, "John", 3)),
@@ -332,10 +364,12 @@ class BibleViewModelFollowerTest {
                 ),
             )
             val vm = BibleViewModel(
-                AppSettings(bibleSettings = BibleSettings(
-                    storageDirectory = rangeDir.absolutePath,
-                    primaryBible = "r.spb",
-                )),
+                AppSettings(
+                    bibleSettings = BibleSettings(
+                        storageDirectory = rangeDir.absolutePath,
+                        primaryBible = "r.spb",
+                    ),
+                ),
             )
             models += vm
             awaitUntil("load") { vm.books.value.isNotEmpty() && vm.isFullyLoaded }

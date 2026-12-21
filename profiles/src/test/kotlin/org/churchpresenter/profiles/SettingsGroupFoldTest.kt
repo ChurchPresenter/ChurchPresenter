@@ -122,7 +122,9 @@ class SettingsGroupFoldTest {
     private fun linkedDoc(): AppSettings {
         val bible = BibleSettings(translations = listOf(BibleTranslationSettings(fileName = "kjv.spb")))
         val youth = OutputProfile(
-            id = "youth", name = "Youth night", parentId = PROFILE_ID,
+            id = "youth",
+            name = "Youth night",
+            parentId = PROFILE_ID,
             bibleSettings = bible.copy(translations = bible.translations.map { it.copy(textFontSize = 50) }),
             overrides = setOf("bibleSettings.translations[kjv.spb].textFontSize"),
         )

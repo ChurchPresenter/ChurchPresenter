@@ -1,15 +1,18 @@
 package org.churchpresenter.lottiegen.persistence
 
-import java.io.IOException
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import org.churchpresenter.lottiegen.model.ColorTheme
 import org.churchpresenter.lottiegen.model.defaultColorThemes
 import java.io.File
+import java.io.IOException
 
 object ColorThemeStorage {
 
-    private val json = Json { prettyPrint = true; ignoreUnknownKeys = true }
+    private val json = Json {
+        prettyPrint = true
+        ignoreUnknownKeys = true
+    }
 
     private fun themesFile(): File {
         val dir = File(System.getProperty("user.home"), ".churchpresenter/churchpresenter-lottiegen")

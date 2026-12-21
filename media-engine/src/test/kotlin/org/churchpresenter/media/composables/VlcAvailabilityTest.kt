@@ -1,5 +1,7 @@
 package org.churchpresenter.media.composables
 
+import org.churchpresenter.sharedui.testing.FakeCommandRunner
+import org.churchpresenter.sharedui.utils.CommandResult
 import java.nio.file.Files
 import java.nio.file.Path
 import kotlin.test.AfterTest
@@ -7,8 +9,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.utils.CommandResult
-import org.churchpresenter.sharedui.testing.FakeCommandRunner
 
 /**
  * What the app concludes about VLC, and which of the three "no video" messages the operator gets.

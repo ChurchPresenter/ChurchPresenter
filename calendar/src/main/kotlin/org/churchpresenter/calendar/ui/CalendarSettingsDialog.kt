@@ -1,15 +1,5 @@
 package org.churchpresenter.calendar.ui
 
-import org.churchpresenter.calendar.generated.resources.calendar_color_invalid
-import org.churchpresenter.calendar.generated.resources.calendar_color_recent
-import org.churchpresenter.calendar.generated.resources.calendar_color_swatches
-import org.churchpresenter.calendar.generated.resources.calendar_color_opacity
-import org.churchpresenter.calendar.generated.resources.calendar_color_none
-import org.churchpresenter.calendar.generated.resources.calendar_color_pick
-import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.graphics.Color
-import org.churchpresenter.hosanna.composables.model.ColorFieldLabels
-import org.churchpresenter.hosanna.composables.field.ColorField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -23,8 +13,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -33,12 +21,22 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import org.churchpresenter.calendar.CalendarCloudSync
 import org.churchpresenter.calendar.generated.resources.Res
+import org.churchpresenter.calendar.generated.resources.calendar_color_invalid
+import org.churchpresenter.calendar.generated.resources.calendar_color_none
+import org.churchpresenter.calendar.generated.resources.calendar_color_opacity
+import org.churchpresenter.calendar.generated.resources.calendar_color_pick
+import org.churchpresenter.calendar.generated.resources.calendar_color_recent
+import org.churchpresenter.calendar.generated.resources.calendar_color_swatches
+import org.churchpresenter.calendar.generated.resources.calendar_preset_remove
+import org.churchpresenter.calendar.generated.resources.calendar_presets_empty_sub
+import org.churchpresenter.calendar.generated.resources.calendar_presets_note
 import org.churchpresenter.calendar.generated.resources.calendar_section_add
 import org.churchpresenter.calendar.generated.resources.calendar_section_insert
 import org.churchpresenter.calendar.generated.resources.calendar_section_remove
@@ -47,42 +45,43 @@ import org.churchpresenter.calendar.generated.resources.calendar_settings
 import org.churchpresenter.calendar.generated.resources.calendar_settings_defaults
 import org.churchpresenter.calendar.generated.resources.calendar_settings_done
 import org.churchpresenter.calendar.generated.resources.calendar_settings_export
+import org.churchpresenter.calendar.generated.resources.calendar_settings_presets
 import org.churchpresenter.calendar.generated.resources.calendar_settings_sections
 import org.churchpresenter.calendar.generated.resources.calendar_settings_sub
 import org.churchpresenter.calendar.generated.resources.calendar_settings_templates
-import org.churchpresenter.calendar.generated.resources.calendar_templates_empty_sub
-import org.churchpresenter.calendar.generated.resources.calendar_templates_note
 import org.churchpresenter.calendar.generated.resources.calendar_template_remove
 import org.churchpresenter.calendar.generated.resources.calendar_template_saved_sub
-import org.churchpresenter.calendar.model.SavedTemplate
-import org.churchpresenter.calendar.model.ItemPreset
-import org.churchpresenter.calendar.generated.resources.calendar_settings_presets
-import org.churchpresenter.calendar.generated.resources.calendar_presets_empty_sub
-import org.churchpresenter.calendar.generated.resources.calendar_presets_note
-import org.churchpresenter.calendar.generated.resources.calendar_preset_remove
+import org.churchpresenter.calendar.generated.resources.calendar_templates_empty_sub
+import org.churchpresenter.calendar.generated.resources.calendar_templates_note
 import org.churchpresenter.calendar.model.CalendarPreferences
+import org.churchpresenter.calendar.model.ItemPreset
 import org.churchpresenter.calendar.model.SECTION_SWATCHES
+import org.churchpresenter.calendar.model.SavedTemplate
 import org.churchpresenter.calendar.model.SectionStyle
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.calendar.model.clockText
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.button.SegmentedButton
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.field.ColorField
 import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.ColorFieldLabels
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.model.SegmentedOption
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_add
 import org.churchpresenter.icons.generated.resources.ic_close
-import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 private val DIALOG_WIDTH = 720.dp
 private val BODY_HEIGHT = 340.dp
@@ -179,7 +178,7 @@ private fun tabLabel(tab: SettingsTab): String = stringResource(
         SettingsTab.PRESETS -> Res.string.calendar_settings_presets
         SettingsTab.DEFAULTS -> Res.string.calendar_settings_defaults
         SettingsTab.EXPORT -> Res.string.calendar_settings_export
-    }
+    },
 )
 
 private const val WHEN_TINT = 0.16f
@@ -388,8 +387,9 @@ private fun AddSectionRow(existing: List<SectionStyle>, onAdd: (String, String) 
 private fun NoteLine(text: String) {
     Text(
         text = text,
-        style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.captionSmall.fontSize,
-            lineHeight = 16.sp),
+        style = AppTheme.typography.caption.copy(
+            fontSize = AppTheme.typography.captionSmall.fontSize,
+        ),
         color = AppTheme.colors.onSurfaceVariant,
     )
 }

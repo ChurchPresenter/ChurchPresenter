@@ -41,13 +41,13 @@ import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
-import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.defaults.SliderDefaults
 import org.churchpresenter.hosanna.composables.foundation.ButtonState
 import org.churchpresenter.hosanna.composables.foundation.SliderBubble
 import org.churchpresenter.hosanna.composables.foundation.SliderColors
 import org.churchpresenter.hosanna.composables.foundation.SliderThumb
 import org.churchpresenter.hosanna.composables.foundation.buttonState
+import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
 import org.churchpresenter.hosanna.composables.foundation.sliderColors
 import org.churchpresenter.hosanna.composables.model.NumberRange
 import org.churchpresenter.hosanna.composables.model.RangeThumb
@@ -58,8 +58,8 @@ import org.churchpresenter.hosanna.composables.model.nearestRangeThumb
 import org.churchpresenter.hosanna.composables.model.sliderFraction
 import org.churchpresenter.hosanna.composables.model.sliderKey
 import org.churchpresenter.hosanna.composables.model.sliderValueAt
+import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.tabular
-import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
 
 /**
  * A slider with two thumbs that pick a start and an end. The thumbs cannot cross, and each has its own keys.
@@ -144,7 +144,11 @@ fun RangeSlider(
                 val colors = AppTheme.colors.sliderColors(state)
                 val x = xOf(if (which == RangeThumb.Start) startF else endF)
                 SliderThumb(
-                    x, thumb, colors, state, enabled,
+                    x,
+                    thumb,
+                    colors,
+                    state,
+                    enabled,
                     Modifier.rangeThumb(
                         value = value,
                         description = if (which == RangeThumb.Start) startDescription else endDescription,
@@ -170,7 +174,7 @@ fun RangeSlider(
             BasicText(
                 it,
                 modifier = Modifier.padding(start = SliderDefaults.Gap).widthIn(min = SliderDefaults.ValueWidth),
-                style = AppTheme.typography.captionStrong.tabular()
+                style = AppTheme.typography.captionSemiBold.tabular()
                     .copy(color = trackColors.value, textAlign = TextAlign.End),
             )
         }

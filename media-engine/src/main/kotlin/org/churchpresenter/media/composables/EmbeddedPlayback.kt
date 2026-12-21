@@ -55,7 +55,10 @@ internal fun embeddedPlayerEvents(
                             mediaPlayer.controls().setTime(0)
                         }
                     }
-                }.also { it.isRepeats = false; it.start() }
+                }.also {
+                    it.isRepeats = false
+                    it.start()
+                }
             } else {
                 SwingUtilities.invokeLater { gate.ifLive { mediaPlayer.controls().pause() } }
             }
@@ -96,8 +99,11 @@ internal fun loadEmbedded(mp: MediaPlayer, viewModel: MediaViewModel, audioEnabl
     val mrl = mediaResourceLocator(url)
     if (audioEnabled) mp.applyVolume(viewModel.effectiveVolume)
     mp.audio().setMute(!audioEnabled || !viewModel.isPlaying)
-    if (!audioEnabled) mp.media().play(mrl, VLC_OPT_NO_AUDIO)
-    else mp.media().play(mrl)  // VideoPlayer is audio-only; no codec override needed
+    if (!audioEnabled) {
+        mp.media().play(mrl, VLC_OPT_NO_AUDIO)
+    } else {
+        mp.media().play(mrl) // VideoPlayer is audio-only; no codec override needed
+    }
     // Auto-pause is handled by the playing() event listener above.
 }
 
@@ -133,7 +139,7 @@ internal fun EmbeddedPlayback(
     // Load media when the URL changes, and again on every loop restart: once VLC has reached the
     // end of a file it is in the Ended state, where setTime()/play() alone will not start it over.
     LaunchedEffect(viewModel.mediaUrl, viewModel.loopRestartVersion) {
-        firstFrameCaptured.value = false  // reset grace window for each new file
+        firstFrameCaptured.value = false // reset grace window for each new file
         loadEmbedded(mp, viewModel, audioEnabled)
     }
 

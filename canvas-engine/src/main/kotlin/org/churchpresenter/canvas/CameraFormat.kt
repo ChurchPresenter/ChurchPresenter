@@ -6,8 +6,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import org.churchpresenter.diagnostics.Log
-import org.churchpresenter.sharedui.utils.FfmpegBinary
 import org.churchpresenter.sharedui.utils.CommandRunner
+import org.churchpresenter.sharedui.utils.FfmpegBinary
 import org.churchpresenter.sharedui.utils.readCommandOutput
 
 data class CameraFormat(
@@ -15,7 +15,7 @@ data class CameraFormat(
     val height: Int,
     val fps: Int,
     val displayName: String = "${width}x$height @ ${fps}fps",
-    val encodedValue: String = "${width}x$height@$fps"
+    val encodedValue: String = "${width}x$height@$fps",
 )
 
 /** What a camera runs at when its listing names a size but no rate. Every capture device does 30. */
@@ -30,7 +30,10 @@ private val cameraFormatCache = mutableMapOf<String, List<CameraFormat>>()
 fun listCameraFormats(devicePath: String, deviceName: String): List<CameraFormat> {
     cameraFormatCache[devicePath]?.let { return it }
     val formats = cameraFormatsFor(
-        System.getProperty("os.name", "").lowercase(), devicePath, deviceName, ::readCommandOutput
+        System.getProperty("os.name", "").lowercase(),
+        devicePath,
+        deviceName,
+        ::readCommandOutput,
     )
     Log.info("Camera", "Found ${formats.size} format(s) for $deviceName")
     formats.forEach { Log.info("Camera", "  ${it.displayName}") }
@@ -77,11 +80,11 @@ internal fun parseDshowFormats(output: String): List<CameraFormat> {
 
 internal fun v4l2FormatsFrom(device: String, run: CommandRunner): List<CameraFormat> {
     val fromFfmpeg = parseV4l2Formats(
-        run(listOf(FfmpegBinary.path, "-f", "v4l2", "-list_formats", "all", "-i", device), 0L).output
+        run(listOf(FfmpegBinary.path, "-f", "v4l2", "-list_formats", "all", "-i", device), 0L).output,
     )
     if (fromFfmpeg.isNotEmpty()) return fromFfmpeg
     return parseV4l2CtlFormats(
-        run(listOf("v4l2-ctl", "--list-formats-ext", "-d", device), 0L).output
+        run(listOf("v4l2-ctl", "--list-formats-ext", "-d", device), 0L).output,
     )
 }
 

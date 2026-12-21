@@ -1,11 +1,11 @@
 package org.churchpresenter.sharedui.utils
 
-import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.createFontFamilyResolver
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.core.models.songs.LyricSection
@@ -135,7 +135,11 @@ class AutoFitUtilsTest {
     fun `more lines of text yield a smaller font in the same box`() {
         val one = calculateAutoFitFontSize(measurer, "Amazing grace", style, 1600, 400)
         val many = calculateAutoFitFontSize(
-            measurer, List(6) { "Amazing grace" }.joinToString("\n"), style, 1600, 400,
+            measurer,
+            List(6) { "Amazing grace" }.joinToString("\n"),
+            style,
+            1600,
+            400,
         )
         assertTrue(many < one, "6 lines gave $many, not smaller than 1 line's $one")
     }
@@ -224,7 +228,12 @@ class AutoFitUtilsTest {
         val sections = listOf(section("Amazing grace"), section("How sweet the sound"))
         val without = calculateAutoFitForAllSections(measurer, sections, style, 1600, 120)
         val with = calculateAutoFitForAllSections(
-            measurer, sections, style, 1600, 120, includeEndIndicator = true,
+            measurer,
+            sections,
+            style,
+            1600,
+            120,
+            includeEndIndicator = true,
         )
         assertTrue(with <= without, "indicator made the font larger ($with vs $without)")
     }
@@ -320,10 +329,12 @@ class AutoFitUtilsTest {
 
     @Test
     fun `the info line costs height, so it cannot make the chart bigger`() {
-        val pairs = zoneHeights.map { chartSize(height = it, hasInfoLine = true) to chartSize(
-            height = it,
-            hasInfoLine = false,
-        ) }
+        val pairs = zoneHeights.map {
+            chartSize(height = it, hasInfoLine = true) to chartSize(
+                height = it,
+                hasInfoLine = false,
+            )
+        }
 
         assertTrue(pairs.all { (with, without) -> with <= without }, "the info row gained space somewhere: $pairs")
         assertTrue(pairs.any { (with, without) -> with < without }, "the info row never cost anything: $pairs")
@@ -335,10 +346,12 @@ class AutoFitUtilsTest {
         // than a stacked pair at 2.6x, so it must fit at a larger size in the same zone.
         val introOnly = listOf("[G] [C] [D] [Em] [G] [C] [D]")
         val withWords = listOf("[G]Amazing [C]grace how [D]sweet the [Em]sound")
-        val pairs = zoneHeights.map { chartSize(
-            lines = introOnly,
-            height = it,
-        ) to chartSize(lines = withWords, height = it) }
+        val pairs = zoneHeights.map {
+            chartSize(
+                lines = introOnly,
+                height = it,
+            ) to chartSize(lines = withWords, height = it)
+        }
 
         assertTrue(
             pairs.all { (intro, words) -> intro >= words },

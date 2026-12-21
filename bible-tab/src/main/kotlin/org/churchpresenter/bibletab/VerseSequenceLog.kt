@@ -3,8 +3,9 @@ package org.churchpresenter.bibletab
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-import java.io.File
+import org.churchpresenter.core.models.io.LatestWriteQueue
 import org.churchpresenter.core.models.io.writeTextAtomically
+import java.io.File
 
 private const val PACKED_REF_LENGTH = 9
 private const val BOOK_DIGITS = 3
@@ -49,30 +50,47 @@ internal data class VerseSequenceFile(
  */
 class VerseSequenceLog(
     private val file: File = File(
-        System.getProperty("user.home"), ".churchpresenter/verse_sequences.json",
+        System.getProperty("user.home"),
+        ".churchpresenter/verse_sequences.json",
     ),
     private val clock: () -> Long = System::currentTimeMillis,
 ) {
     private val lock = Any()
-    private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+        encodeDefaults = true
+    }
 
     private var state: VerseSequenceFile = load()
 
     private fun load(): VerseSequenceFile = try {
-        if (file.exists()) json.decodeFromString(VerseSequenceFile.serializer(), file.readText())
-        else VerseSequenceFile()
+        // A save still queued for this file is what it holds; reading before it lands would lose it.
+        LatestWriteQueue.shared.flush(file)
+        if (file.exists()) {
+            json.decodeFromString(VerseSequenceFile.serializer(), file.readText())
+        } else {
+            VerseSequenceFile()
+        }
     } catch (_: Exception) {
         // A truncated or hand-edited file costs the learned suggestions, nothing else. Starting
         // empty is strictly better than refusing to record from here on.
         VerseSequenceFile()
     }
 
+    /**
+     * Queued for the file writer: a go-live runs on the event thread, and writing the file there
+     * stalled it mid-service (CHURCH-PRESENTER-DESKTOP-19T). [state] is immutable, so the copy
+     * taken here is what gets written, however many go-lives follow before the writer reaches it.
+     */
     private fun save() {
-        try {
-            file.parentFile?.mkdirs()
-            file.writeTextAtomically(json.encodeToString(VerseSequenceFile.serializer(), state))
-        } catch (_: Exception) {
-            // Learning is a convenience; a read-only home directory must not break a go-live.
+        val snapshot = state
+        LatestWriteQueue.shared.submit(file) {
+            try {
+                file.parentFile?.mkdirs()
+                file.writeTextAtomically(json.encodeToString(VerseSequenceFile.serializer(), snapshot))
+            } catch (_: Exception) {
+                // Learning is a convenience; a read-only home directory must not break a go-live.
+            }
         }
     }
 
@@ -92,9 +110,11 @@ class VerseSequenceLog(
             val seen = state.seen + (target to now)
             if (previous != null && shouldLink(previous, target, now)) {
                 val successors = pairs[previous].orEmpty()
-                pairs = pairs + (previous to capSuccessors(
-                    successors + (target to (successors[target] ?: 0) + 1), seen,
-                ))
+                pairs = pairs + (
+                    previous to capSuccessors(
+                        successors + (target to (successors[target] ?: 0) + 1), seen,
+                    )
+                    )
             }
 
             val capped = capKeys(pairs)
@@ -120,9 +140,11 @@ class VerseSequenceLog(
         val (pairs, seen) = synchronized(lock) { state.pairs[key].orEmpty() to state.seen }
         return pairs.asSequence()
             .filter { it.value >= MIN_CONFIDENCE }
-            .sortedWith(compareByDescending<Map.Entry<String, Int>> { it.value }
-                .thenByDescending { seen[it.key] ?: 0L }
-                .thenBy { it.key })
+            .sortedWith(
+                compareByDescending<Map.Entry<String, Int>> { it.value }
+                    .thenByDescending { seen[it.key] ?: 0L }
+                    .thenBy { it.key },
+            )
             .take(limit)
             .mapNotNull { (target, count) ->
                 unpackRef(target)?.let { LearnedRef(it.first, it.second, it.third, count) }
@@ -171,15 +193,18 @@ class VerseSequenceLog(
      * from another.
      */
     private fun capSuccessors(successors: Map<String, Int>, seen: Map<String, Long>): Map<String, Int> =
-        if (successors.size <= MAX_SUCCESSORS) successors
-        else successors.entries
-            .sortedWith(
-                compareByDescending<Map.Entry<String, Int>> { seen[it.key] ?: 0L }
-                    .thenByDescending { it.value }
-                    .thenBy { it.key }
-            )
-            .take(MAX_SUCCESSORS)
-            .associate { it.key to it.value }
+        if (successors.size <= MAX_SUCCESSORS) {
+            successors
+        } else {
+            successors.entries
+                .sortedWith(
+                    compareByDescending<Map.Entry<String, Int>> { seen[it.key] ?: 0L }
+                        .thenByDescending { it.value }
+                        .thenBy { it.key },
+                )
+                .take(MAX_SUCCESSORS)
+                .associate { it.key to it.value }
+        }
 
     /**
      * Drops recency stamps for verses nothing can ask about any more.
@@ -206,12 +231,16 @@ class VerseSequenceLog(
 
     /** Bounds the file over years of use by dropping the least-used sources first. */
     private fun capKeys(pairs: Map<String, Map<String, Int>>): Map<String, Map<String, Int>> =
-        if (pairs.size <= MAX_KEYS) pairs
-        else pairs.entries.sortedWith(
-            compareByDescending<Map.Entry<String, Map<String, Int>>> { it.value.values.sum() }
-                .thenBy { it.key })
-            .take(MAX_KEYS)
-            .associate { it.key to it.value }
+        if (pairs.size <= MAX_KEYS) {
+            pairs
+        } else {
+            pairs.entries.sortedWith(
+                compareByDescending<Map.Entry<String, Map<String, Int>>> { it.value.values.sum() }
+                    .thenBy { it.key },
+            )
+                .take(MAX_KEYS)
+                .associate { it.key to it.value }
+        }
 
     companion object {
         /** Longer than any gap within a service, shorter than the gap between two of them. */

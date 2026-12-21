@@ -1,70 +1,68 @@
 package org.churchpresenter.canvas
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import org.churchpresenter.strings.generated.resources.canvas_browser_no_url
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Text
-import androidx.compose.ui.unit.TextUnit
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.painter.BitmapPainter
-import androidx.compose.ui.graphics.toComposeImageBitmap
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.show_qr_code
-import org.churchpresenter.strings.generated.resources.canvas_video_vlc_load_failed
-import org.churchpresenter.strings.generated.resources.canvas_video_vlc_not_found
-import org.churchpresenter.strings.generated.resources.canvas_video_no_selection
-import org.churchpresenter.strings.generated.resources.canvas_video_file_not_found
-import org.churchpresenter.strings.generated.resources.canvas_video_loading
-import org.churchpresenter.core.models.scene.SceneSource
-import org.churchpresenter.sharedui.utils.Utils.parseHexColor
-
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.painter.BitmapPainter
+import androidx.compose.ui.graphics.toComposeImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.EncodeHintType
 import com.google.zxing.qrcode.QRCodeWriter
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.withContext
 import kotlinx.coroutines.Dispatchers
-import androidx.compose.runtime.produceState
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import java.awt.image.BufferedImage
-import org.jetbrains.compose.resources.stringResource
-import kotlin.math.cos
-import kotlin.math.sin
-import java.io.File
-import androidx.compose.foundation.Canvas
-
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.graphics.drawscope.Stroke
+import kotlinx.coroutines.withContext
+import org.churchpresenter.core.models.scene.PathPoint
+import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.media.composables.isVlcAvailable
 import org.churchpresenter.media.composables.isVlcLoadFailed
-import androidx.compose.ui.graphics.drawscope.DrawScope
-import org.churchpresenter.core.models.scene.PathPoint
+import org.churchpresenter.sharedui.utils.Utils.parseHexColor
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.canvas_browser_no_url
+import org.churchpresenter.strings.generated.resources.canvas_video_file_not_found
+import org.churchpresenter.strings.generated.resources.canvas_video_loading
+import org.churchpresenter.strings.generated.resources.canvas_video_no_selection
+import org.churchpresenter.strings.generated.resources.canvas_video_vlc_load_failed
+import org.churchpresenter.strings.generated.resources.canvas_video_vlc_not_found
+import org.churchpresenter.strings.generated.resources.show_qr_code
+import org.jetbrains.compose.resources.stringResource
+import java.awt.image.BufferedImage
+import java.io.File
+import kotlin.math.cos
+import kotlin.math.sin
 
 private const val URL_DEBOUNCE_MS = 800L
 
@@ -97,7 +95,7 @@ fun SceneSourceRenderer(
     source: SceneSource,
     modifier: Modifier = Modifier,
     fontScale: Float = 1f,
-    showDiagnostics: Boolean = true
+    showDiagnostics: Boolean = true,
 ) {
     when (source) {
         is SceneSource.ImageSource -> ImageSourceContent(source, modifier)
@@ -123,19 +121,21 @@ private fun ColorSourceContent(source: SceneSource.ColorSource, modifier: Modifi
         val color2 = parseHexColor(source.gradientColor2).copy(alpha = source.gradientColor2Opacity)
         val angleRad = Math.toRadians(source.gradientAngle.toDouble())
         val pos = source.gradientPosition.coerceIn(0.001f, 0.999f)
-        Box(modifier = modifier.fillMaxSize().drawBehind {
-            val cx = 0.5f * size.width
-            val cy = 0.5f * size.height
-            val dx = 0.5f * cos(angleRad).toFloat() * size.width
-            val dy = 0.5f * sin(angleRad).toFloat() * size.height
-            val shift = (pos - 0.5f) * 2f
-            val brush = Brush.linearGradient(
-                colors = listOf(color1, color2),
-                start = Offset(cx - dx + shift * dx, cy - dy + shift * dy),
-                end = Offset(cx + dx + shift * dx, cy + dy + shift * dy)
-            )
-            drawRect(brush = brush, size = size)
-        })
+        Box(
+            modifier = modifier.fillMaxSize().drawBehind {
+                val cx = 0.5f * size.width
+                val cy = 0.5f * size.height
+                val dx = 0.5f * cos(angleRad).toFloat() * size.width
+                val dy = 0.5f * sin(angleRad).toFloat() * size.height
+                val shift = (pos - 0.5f) * 2f
+                val brush = Brush.linearGradient(
+                    colors = listOf(color1, color2),
+                    start = Offset(cx - dx + shift * dx, cy - dy + shift * dy),
+                    end = Offset(cx + dx + shift * dx, cy + dy + shift * dy),
+                )
+                drawRect(brush = brush, size = size)
+            },
+        )
     } else {
         Box(modifier = modifier.fillMaxSize().background(color1))
     }
@@ -159,15 +159,20 @@ private fun VideoSourceContent(
     if (file == null || fileExists != true || !isVlcAvailable) {
         Box(
             modifier = modifier.fillMaxSize().background(Color.DarkGray),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             Text(
-                text = if (isVlcLoadFailed) stringResource(Res.string.canvas_video_vlc_load_failed)
-                       else if (!isVlcAvailable) stringResource(Res.string.canvas_video_vlc_not_found)
-                       else if (file == null) stringResource(Res.string.canvas_video_no_selection)
-                       else stringResource(Res.string.canvas_video_file_not_found, source.filePath),
+                text = if (isVlcLoadFailed) {
+                    stringResource(Res.string.canvas_video_vlc_load_failed)
+                } else if (!isVlcAvailable) {
+                    stringResource(Res.string.canvas_video_vlc_not_found)
+                } else if (file == null) {
+                    stringResource(Res.string.canvas_video_no_selection)
+                } else {
+                    stringResource(Res.string.canvas_video_file_not_found, source.filePath)
+                },
                 color = Color.White,
-                fontSize = 14.sp
+                fontSize = 14.sp,
             )
         }
         return
@@ -198,7 +203,7 @@ private fun VideoSourceContent(
             bitmap = shown,
             contentDescription = source.name,
             contentScale = ContentScale.Fit,
-            modifier = modifier.fillMaxSize()
+            modifier = modifier.fillMaxSize(),
         )
     } else {
         VideoLoading(modifier)
@@ -209,7 +214,7 @@ private fun VideoSourceContent(
 private fun VideoLoading(modifier: Modifier) {
     Box(
         modifier = modifier.fillMaxSize().background(Color.DarkGray),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Text(stringResource(Res.string.canvas_video_loading), color = Color.White, fontSize = 14.sp)
     }
@@ -223,7 +228,7 @@ private fun BrowserSourceContent(
     if (source.url.isBlank()) {
         Box(
             modifier = modifier.fillMaxSize().background(Color.DarkGray),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             Text(text = stringResource(Res.string.canvas_browser_no_url), color = Color.White, fontSize = 14.sp)
         }
@@ -278,18 +283,18 @@ private fun BrowserSourceContent(
             bitmap = frame!!,
             contentDescription = source.name,
             contentScale = ContentScale.Fit,
-            modifier = modifier.fillMaxSize()
+            modifier = modifier.fillMaxSize(),
         )
     } else {
         Box(
             modifier = modifier.fillMaxSize().background(Color.DarkGray),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             Text(
                 text = error ?: "Loading: ${source.url}",
                 color = if (error != null) Color(SOURCE_ERROR_TEXT_COLOR) else Color.White,
                 fontSize = 14.sp,
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
             )
         }
     }
@@ -305,7 +310,7 @@ private fun ShapeSourceContent(source: SceneSource.ShapeSource, modifier: Modifi
     val stroke = Stroke(
         width = strokeWidth,
         cap = StrokeCap.Round,
-        join = StrokeJoin.Round
+        join = StrokeJoin.Round,
     )
 
     // Pre-compute gradient parameters outside Canvas (composable context)
@@ -332,11 +337,13 @@ private fun ShapeSourceContent(source: SceneSource.ShapeSource, modifier: Modifi
             Brush.linearGradient(
                 colors = listOf(fillColor, gradientColor2),
                 start = Offset(cx - dx + shift * dx, cy - dy + shift * dy),
-                end = Offset(cx + dx + shift * dx, cy + dy + shift * dy)
+                end = Offset(cx + dx + shift * dx, cy + dy + shift * dy),
             )
         } else if (fillColor.alpha > 0f) {
             Brush.linearGradient(listOf(fillColor, fillColor))
-        } else null
+        } else {
+            null
+        }
 
         when (source.shapeType) {
             "rectangle" -> {
@@ -362,7 +369,7 @@ private fun ShapeSourceContent(source: SceneSource.ShapeSource, modifier: Modifi
                     start = startPt,
                     end = endPt,
                     strokeWidth = strokeWidth,
-                    cap = StrokeCap.Round
+                    cap = StrokeCap.Round,
                 )
             }
             "arrow" -> {
@@ -400,7 +407,7 @@ private fun DrawScope.drawArrow(startPt: Offset, endPt: Offset, color: Color, st
         start = startPt,
         end = endPt,
         strokeWidth = strokeWidth,
-        cap = StrokeCap.Round
+        cap = StrokeCap.Round,
     )
     val arrowSize = (strokeWidth * ARROWHEAD_STROKES).coerceAtLeast(arrowMinPx)
     val angle = kotlin.math.atan2(endPt.y - startPt.y, endPt.x - startPt.x)
@@ -434,7 +441,7 @@ private fun QRCodeSourceContent(source: SceneSource.QRCodeSource, modifier: Modi
         source.wifiSsid,
         source.wifiPassword,
         source.wifiEncryption,
-        source.wifiHidden
+        source.wifiHidden,
     ) {
         if (source.contentType == "wifi") {
             val encType = when (source.wifiEncryption) {
@@ -458,7 +465,7 @@ private fun QRCodeSourceContent(source: SceneSource.QRCodeSource, modifier: Modi
         source.foregroundColor,
         source.backgroundColor,
         source.transparentBackground,
-        source.errorCorrection
+        source.errorCorrection,
     ) {
         try {
             val ecLevel = when (source.errorCorrection) {
@@ -469,20 +476,27 @@ private fun QRCodeSourceContent(source: SceneSource.QRCodeSource, modifier: Modi
             }
             val hints = mapOf(
                 EncodeHintType.ERROR_CORRECTION to ecLevel,
-                EncodeHintType.MARGIN to 1
+                EncodeHintType.MARGIN to 1,
             )
             val matrix = QRCodeWriter().encode(qrContent, BarcodeFormat.QR_CODE, 256, 256, hints)
             val w = matrix.width
             val h = matrix.height
-            val fgArgb = (((fgColor.alpha * 255).toInt() shl 24) or
+            val fgArgb = (
+                ((fgColor.alpha * 255).toInt() shl 24) or
                     ((fgColor.red * 255).toInt() shl 16) or
                     ((fgColor.green * 255).toInt() shl 8) or
-                    (fgColor.blue * 255).toInt())
-            val bgArgb = if (source.transparentBackground) 0x00000000
-            else (((bgColor.alpha * 255).toInt() shl 24) or
-                    ((bgColor.red * 255).toInt() shl 16) or
-                    ((bgColor.green * 255).toInt() shl 8) or
-                    (bgColor.blue * 255).toInt())
+                    (fgColor.blue * 255).toInt()
+                )
+            val bgArgb = if (source.transparentBackground) {
+                0x00000000
+            } else {
+                (
+                    ((bgColor.alpha * 255).toInt() shl 24) or
+                        ((bgColor.red * 255).toInt() shl 16) or
+                        ((bgColor.green * 255).toInt() shl 8) or
+                        (bgColor.blue * 255).toInt()
+                    )
+            }
             val img = BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB)
             for (y in 0 until h) {
                 for (x in 0 until w) {
@@ -499,14 +513,14 @@ private fun QRCodeSourceContent(source: SceneSource.QRCodeSource, modifier: Modi
 
     Box(
         modifier = modifier.fillMaxSize().background(if (source.transparentBackground) Color.Transparent else bgColor),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         if (bitmap != null) {
             Image(
                 painter = BitmapPainter(bitmap),
                 contentDescription = null,
                 modifier = Modifier.fillMaxSize(),
-                contentScale = ContentScale.Fit
+                contentScale = ContentScale.Fit,
             )
         } else {
             Text(stringResource(Res.string.show_qr_code), color = Color.White, fontSize = 14.sp)

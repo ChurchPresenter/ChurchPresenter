@@ -16,6 +16,11 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.serialization.json.Json
 import org.churchpresenter.app.churchpresenter.TestSingletons
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.sharedui.screenshot.SCREENSHOT_ROOT
+import org.churchpresenter.sharedui.screenshot.THEMES
+import org.churchpresenter.sharedui.screenshot.captureTo
+import org.churchpresenter.statistics.CCLIReportContent
 import org.churchpresenter.statistics.DisplayStatistics
 import org.churchpresenter.statistics.PlayEventLog
 import org.churchpresenter.statistics.SongDisplayEntry
@@ -23,17 +28,12 @@ import org.churchpresenter.statistics.SongPlayEvent
 import org.churchpresenter.statistics.StatisticsManager
 import org.churchpresenter.statistics.VerseDisplayEntry
 import org.churchpresenter.statistics.VersePlayEvent
-import org.churchpresenter.statistics.CCLIReportContent
 import org.churchpresenter.theme.ChurchPresenterTheme
 import org.churchpresenter.theme.ThemeMode
 import java.io.File
 import java.time.LocalDate
 import java.time.ZoneId
 import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.SCREENSHOT_ROOT
-import org.churchpresenter.sharedui.screenshot.THEMES
-import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
 
 class AppPreviewStatisticsScreenshotTest {
 
@@ -180,13 +180,13 @@ class AppPreviewStatisticsScreenshotTest {
                 json.encodeToString(
                     DisplayStatistics.serializer(),
                     DisplayStatistics(songDisplayCounts = songCounts, verseDisplayCounts = verseCounts),
-                )
+                ),
             )
             File(dir, "play_log.json").writeText(
                 json.encodeToString(
                     PlayEventLog.serializer(),
                     PlayEventLog(songEvents = songEvents, verseEvents = verseEvents),
-                )
+                ),
             )
         }
 

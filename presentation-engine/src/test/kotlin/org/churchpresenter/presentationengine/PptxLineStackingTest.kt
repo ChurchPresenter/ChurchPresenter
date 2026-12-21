@@ -30,7 +30,7 @@ class PptxLineStackingTest {
         XMLSlideShow().use { ppt ->
             val box = ppt.createSlide().createTextBox()
             box.anchor = Rectangle(0, 0, 600, 400)
-            box.clearText()
+            box.removeAllParagraphs()
             build(box)
             check(box)
         }
@@ -80,9 +80,17 @@ class PptxLineStackingTest {
         withTextBox({ it.addLines("First line", "Second line") }) { asParagraphs += textHeight(it, SlideDrawFactory) }
         withTextBox({ box ->
             val paragraph = box.addNewTextParagraph()
-            paragraph.addNewTextRun().apply { setText("First line"); fontSize = size; fontFamily = "Arial" }
+            paragraph.addNewTextRun().apply {
+                setText("First line")
+                fontSize = size
+                fontFamily = "Arial"
+            }
             paragraph.addLineBreak()
-            paragraph.addNewTextRun().apply { setText("Second line"); fontSize = size; fontFamily = "Arial" }
+            paragraph.addNewTextRun().apply {
+                setText("Second line")
+                fontSize = size
+                fontFamily = "Arial"
+            }
         }) { asParagraphs += textHeight(it, SlideDrawFactory) }
 
         assertEquals(asParagraphs[0], asParagraphs[1], 0.5)
@@ -114,7 +122,11 @@ class PptxLineStackingTest {
             val paragraph = box.addNewTextParagraph()
             // The break carries its own size, POI's 18pt default unless set.
             paragraph.addLineBreak().fontSize = size
-            paragraph.addNewTextRun().apply { setText("After the break"); fontSize = size; fontFamily = "Arial" }
+            paragraph.addNewTextRun().apply {
+                setText("After the break")
+                fontSize = size
+                fontFamily = "Arial"
+            }
         }) { box ->
             assertEquals(2 * 1.2 * size, textHeight(box, SlideDrawFactory), 0.5)
         }
@@ -126,7 +138,7 @@ class PptxLineStackingTest {
             val shape = ppt.createSlide().createFreeform()
             shape.path = java.awt.geom.Path2D.Double(Rectangle(0, 0, 600, 400))
             shape.anchor = Rectangle(0, 0, 600, 400)
-            shape.clearText()
+            shape.removeAllParagraphs()
             for (text in listOf("First line", "Second line")) {
                 val run = shape.addNewTextParagraph().addNewTextRun()
                 run.setText(text)

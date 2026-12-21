@@ -1,25 +1,15 @@
 package org.churchpresenter.macros
 
-import org.churchpresenter.hosanna.composables.button.SegmentedButton
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.SegmentedButtonSize
-import org.churchpresenter.hosanna.composables.model.SegmentedOption
-import org.churchpresenter.hosanna.composables.selection.Checkbox
-import org.churchpresenter.strings.generated.resources.macro_builder_empty
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -28,14 +18,23 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import org.churchpresenter.hosanna.composables.button.SegmentedButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.SegmentedButtonSize
+import org.churchpresenter.hosanna.composables.model.SegmentedOption
+import org.churchpresenter.hosanna.composables.selection.Checkbox
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.settings.Macro
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.utils.SystemClipboard
 import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.macro_builder_copy_link
+import org.churchpresenter.strings.generated.resources.macro_builder_empty
 import org.churchpresenter.strings.generated.resources.macro_builder_link_copied
 import org.churchpresenter.strings.generated.resources.macro_builder_name
 import org.churchpresenter.strings.generated.resources.macro_builder_option_ask
@@ -51,10 +50,6 @@ import org.churchpresenter.strings.generated.resources.macro_builder_run_from_sc
 import org.churchpresenter.strings.generated.resources.macro_builder_summary
 import org.churchpresenter.strings.generated.resources.macro_builder_test
 import org.churchpresenter.strings.generated.resources.macro_builder_untitled
-import org.churchpresenter.sharedui.utils.SystemClipboard
-import org.jetbrains.compose.resources.stringResource
-import java.net.URLEncoder
-import kotlin.math.roundToInt
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
@@ -63,6 +58,9 @@ import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.spacing20
 import org.churchpresenter.theme.spacing40
+import org.jetbrains.compose.resources.stringResource
+import java.net.URLEncoder
+import kotlin.math.roundToInt
 
 /** Where a macro is run from, as the builder's Run from shows it -- what each needs is a hint. */
 private enum class RunFrom { BUTTON, SCHEDULE, COMPANION }
@@ -234,9 +232,7 @@ private fun OptionBox(label: String, checked: Boolean, onChange: (Boolean) -> Un
 internal fun MacroFieldLabel(text: String) {
     Text(
         text.uppercase(),
-        fontSize = AppTheme.typography.captionSmall.fontSize,
-        fontWeight = FontWeight.Bold,
-        letterSpacing = 0.8.sp,
+        style = AppTheme.typography.captionSmallBold,
         color = AppTheme.colors.onSurfaceVariant,
     )
 }

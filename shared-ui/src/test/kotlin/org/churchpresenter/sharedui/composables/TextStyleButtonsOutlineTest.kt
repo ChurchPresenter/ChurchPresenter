@@ -43,7 +43,10 @@ class TextStyleButtonsOutlineTest {
                     bold = false, italic = false, underline = false, shadow = false,
                     onBoldChange = {}, onItalicChange = {}, onUnderlineChange = {}, onShadowChange = {},
                     outline = state,
-                    onOutlineChange = { state = it; current = it },
+                    onOutlineChange = {
+                        state = it
+                        current = it
+                    },
                 )
             }
         }
@@ -59,8 +62,14 @@ class TextStyleButtonsOutlineTest {
         setContent {
             MaterialTheme {
                 TextStyleButtons(
-                    bold = false, italic = false, underline = false, shadow = false,
-                    onBoldChange = {}, onItalicChange = {}, onUnderlineChange = {}, onShadowChange = {},
+                    bold = false,
+                    italic = false,
+                    underline = false,
+                    shadow = false,
+                    onBoldChange = {},
+                    onItalicChange = {},
+                    onUnderlineChange = {},
+                    onShadowChange = {},
                 )
             }
         }
@@ -151,7 +160,10 @@ class TextStyleButtonsOutlineTest {
                     backdrop = TextBackdrop(),
                     onBackdropChange = {},
                     outline = state,
-                    onOutlineChange = { state = it; outline = it },
+                    onOutlineChange = {
+                        state = it
+                        outline = it
+                    },
                 )
             }
         }

@@ -10,7 +10,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import kotlin.test.Test
 import org.churchpresenter.hosanna.composables.button.icon
 import org.churchpresenter.hosanna.composables.foundation.ButtonState
 import org.churchpresenter.hosanna.composables.model.ChipColor
@@ -18,6 +17,7 @@ import org.churchpresenter.hosanna.composables.model.ChipSize
 import org.churchpresenter.hosanna.composables.testing.frozenSource
 import org.churchpresenter.hosanna.composables.testing.hosannaComponent
 import org.churchpresenter.hosanna.composables.testing.testIcon
+import kotlin.test.Test
 
 class ChipsScreenshotTest {
 
@@ -45,8 +45,13 @@ class ChipsScreenshotTest {
                 Wrap {
                     ChipColor.entries.forEach { color ->
                         ActionChip(
-                            color.name, {}, interactionSource = remember { frozenSource(state) },
-                            icon = testIcon(), size = size, color = color, enabled = state != ButtonState.Disabled,
+                            color.name,
+                            {},
+                            interactionSource = remember { frozenSource(state) },
+                            icon = testIcon(),
+                            size = size,
+                            color = color,
+                            enabled = state != ButtonState.Disabled,
                         )
                     }
                 }
@@ -65,13 +70,23 @@ class ChipsScreenshotTest {
                     ) {
                         listOf(ChipColor.Neutral, ChipColor.Chorus, ChipColor.Bible).forEach { color ->
                             FilterChip(
-                                color.name, selected, {}, interactionSource = remember { frozenSource(state) },
-                                size = size, color = color, enabled = state != ButtonState.Disabled,
+                                color.name,
+                                selected,
+                                {},
+                                interactionSource = remember { frozenSource(state) },
+                                size = size,
+                                color = color,
+                                enabled = state != ButtonState.Disabled,
                             )
                         }
                         FilterChip(
-                            "With icon", selected, {}, interactionSource = remember { frozenSource(state) },
-                            icon = testIcon(), size = size, enabled = state != ButtonState.Disabled,
+                            "With icon",
+                            selected,
+                            {},
+                            interactionSource = remember { frozenSource(state) },
+                            icon = testIcon(),
+                            size = size,
+                            enabled = state != ButtonState.Disabled,
                         )
                     }
                 }

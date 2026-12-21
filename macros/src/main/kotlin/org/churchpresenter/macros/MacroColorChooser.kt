@@ -1,6 +1,5 @@
 package org.churchpresenter.macros
 
-import org.churchpresenter.settings.colorHex
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -24,18 +23,19 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.settings.Macro
+import org.churchpresenter.settings.colorHex
 import org.churchpresenter.sharedui.composables.ColorPickerDialog
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.macro_builder_color_named
-import org.churchpresenter.strings.generated.resources.macro_builder_custom_color
 import org.churchpresenter.strings.generated.resources.macro_builder_background_default
 import org.churchpresenter.strings.generated.resources.macro_builder_background_named
+import org.churchpresenter.strings.generated.resources.macro_builder_color_named
 import org.churchpresenter.strings.generated.resources.macro_builder_custom_background
+import org.churchpresenter.strings.generated.resources.macro_builder_custom_color
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing06
 
 /** Which of the macro's two colors the custom color picker is open for. */
 private enum class ColorTarget { ICON, BACKGROUND }

@@ -1,22 +1,11 @@
 package org.churchpresenter.schedule
 
-import kotlinx.coroutines.withContext
-import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing08
-import org.churchpresenter.theme.spacing10
-import kotlinx.coroutines.Dispatchers
-import org.churchpresenter.calendar.model.UpcomingLoad
-import org.churchpresenter.calendar.ScheduleServiceLink
-import org.churchpresenter.core.models.songs.SongItem
-import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.hosanna.composables.surface.AlertDialog
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -29,34 +18,45 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.churchpresenter.calendar.ScheduleServiceLink
+import org.churchpresenter.calendar.model.PlanDrift
+import org.churchpresenter.calendar.model.RowClock
+import org.churchpresenter.calendar.model.UpcomingLoad
+import org.churchpresenter.calendar.model.planDrift
+import org.churchpresenter.calendar.model.scheduleClocks
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.sharedui.filechooser.FileChooser
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
+import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.strings.generated.resources.Res
-import org.jetbrains.compose.resources.getString
-import org.churchpresenter.strings.generated.resources.schedule_add_files_title
-import org.churchpresenter.strings.generated.resources.tooltip_open_schedule
-import org.churchpresenter.strings.generated.resources.file_chooser_save_schedule
-import org.churchpresenter.strings.generated.resources.file_filter_schedule
 import org.churchpresenter.strings.generated.resources.autosave_restore_confirm
 import org.churchpresenter.strings.generated.resources.autosave_restore_discard
 import org.churchpresenter.strings.generated.resources.autosave_restore_message
 import org.churchpresenter.strings.generated.resources.autosave_restore_title
-import kotlinx.coroutines.launch
-import org.churchpresenter.sharedui.filechooser.FileChooser
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.sharedui.guide.guideTarget
-import org.churchpresenter.calendar.model.planDrift
-import kotlinx.coroutines.delay
-import org.churchpresenter.calendar.model.scheduleClocks
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.strings.generated.resources.file_chooser_save_schedule
+import org.churchpresenter.strings.generated.resources.file_filter_schedule
+import org.churchpresenter.strings.generated.resources.schedule_add_files_title
+import org.churchpresenter.strings.generated.resources.tooltip_open_schedule
+import org.churchpresenter.theme.DefaultAppShapes
+import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 import java.nio.file.Path
 import java.text.SimpleDateFormat
 import java.util.Date
-import org.churchpresenter.calendar.model.RowClock
-import org.churchpresenter.calendar.model.PlanDrift
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
 
 /** How often the live row's behind/ahead badge is re-reckoned. */
 private const val DRIFT_TICK_MS = 1_000L
@@ -76,7 +76,6 @@ internal object ScheduleToolbarTags {
     const val REDO = "schedule_redo"
     const val RESET_PROGRESS = "schedule_reset_progress"
     const val OPTIONS = "schedule_options"
-    const val OPTIONS_LEGACY_ACTIONS = "schedule_options_legacy_actions"
     const val OPTIONS_THUMBNAILS = "schedule_options_thumbnails"
     const val OPTIONS_HIGHLIGHT_LIVE = "schedule_options_highlight_live"
 }
@@ -116,8 +115,8 @@ fun ScheduleTab(
     onAddScheduleToCalendar: (() -> Unit)? = null,
     itemZoomPercent: Int = ZOOM_DEFAULT,
     onItemZoomChange: (Int) -> Unit = {},
-    legacyRowActions: Boolean = false,
-    onLegacyRowActionsChange: (Boolean) -> Unit = {},
+    rowButtons: ScheduleRowButtons = ScheduleRowButtons.OVER_TITLE,
+    onRowButtonsChange: (ScheduleRowButtons) -> Unit = {},
     /** Rows show a picture of what they are, where the app has one (#1050). */
     showThumbnails: Boolean = false,
     onShowThumbnailsChange: (Boolean) -> Unit = {},
@@ -177,8 +176,8 @@ fun ScheduleTab(
             onOpenCalendar = LocalOpenCalendar.current,
             onClearSchedule = { viewModel.clearSchedule() },
             canClear = scheduleItems.isNotEmpty(),
-            legacyRowActions = legacyRowActions,
-            onLegacyRowActionsChange = onLegacyRowActionsChange,
+            rowButtons = rowButtons,
+            onRowButtonsChange = onRowButtonsChange,
             showThumbnails = showThumbnails,
             onShowThumbnailsChange = onShowThumbnailsChange,
             highlightLive = highlightLive,
@@ -188,13 +187,16 @@ fun ScheduleTab(
             hiddenButtons = hiddenToolbarButtons,
             onToggleButton = onToggleToolbarButton,
             toolbarIconSize = toolbarIconSize,
-            onToolbarIconSizeChange = onToolbarIconSizeChange
+            onToolbarIconSizeChange = onToolbarIconSizeChange,
         )
 
         ScheduleRowList(
             viewModel = viewModel,
             look = rememberRowLook(
-                viewModel, density, legacyRowActions, showThumbnails,
+                viewModel,
+                density,
+                rowButtons,
+                showThumbnails,
                 liveMark = if (highlightLive) liveMark(scheduleItems, viewModel.liveRowId, isOnAir) else null,
             ),
             onRowClick = { item ->
@@ -242,8 +244,8 @@ fun ScheduleTab(
 private fun rememberScheduleFileCommands(viewModel: ScheduleViewModel): ScheduleFileCommands {
     val scope = rememberCoroutineScope()
     val strSaveScheduleAs = rememberUpdatedState(stringResource(Res.string.file_chooser_save_schedule))
-    val strOpenSchedule   = rememberUpdatedState(stringResource(Res.string.tooltip_open_schedule))
-    val strFileFilter     = rememberUpdatedState(stringResource(Res.string.file_filter_schedule))
+    val strOpenSchedule = rememberUpdatedState(stringResource(Res.string.tooltip_open_schedule))
+    val strFileFilter = rememberUpdatedState(stringResource(Res.string.file_filter_schedule))
     return remember(viewModel) {
         ScheduleFileCommands(
             open = { scope.launch { viewModel.loadSchedule(strOpenSchedule.value, strFileFilter.value) } },
@@ -269,7 +271,7 @@ private fun ScheduleTabFooter(
         modifier = Modifier.fillMaxWidth()
             .padding(spacing10),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(spacing08)
+        verticalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         ScheduleAddFilesButton(
             onClick = {
@@ -278,7 +280,7 @@ private fun ScheduleTabFooter(
                         path = null,
                         title = getString(Res.string.schedule_add_files_title),
                         filters = emptyList(),
-                        selectDirectory = false
+                        selectDirectory = false,
                     )
                     if (picked != null) {
                         // Picked by hand or dragged in, an unusable file gets the same answer.
@@ -325,22 +327,22 @@ private fun ScheduleAutoRestorePrompt(viewModel: ScheduleViewModel) {
             StandardButton(
                 text = stringResource(Res.string.autosave_restore_confirm),
                 onClick = {
-                viewModel.restoreAutoSave()
-                showAutoRestoreDialog = false
-            },
+                    viewModel.restoreAutoSave()
+                    showAutoRestoreDialog = false
+                },
             )
         },
         dismissButton = {
             StandardButton(
                 text = stringResource(Res.string.autosave_restore_discard),
                 onClick = {
-                viewModel.clearAutoSave()
-                showAutoRestoreDialog = false
-            },
+                    viewModel.clearAutoSave()
+                    showAutoRestoreDialog = false
+                },
                 hierarchy = ButtonHierarchy.Tertiary,
                 intent = ButtonIntent.Neutral,
             )
-        }
+        },
     )
 }
 
@@ -430,7 +432,7 @@ internal val SECTION_ROW_PADDING = spacing02
 private fun rememberRowLook(
     viewModel: ScheduleViewModel,
     density: ScheduleDensity,
-    legacyRowActions: Boolean,
+    rowButtons: ScheduleRowButtons,
     showThumbnails: Boolean,
     liveMark: LiveMark?,
 ): ScheduleRowLook {
@@ -442,7 +444,7 @@ private fun rememberRowLook(
     }
     return ScheduleRowLook(
         density = density,
-        legacyRowActions = legacyRowActions,
+        rowButtons = rowButtons,
         rowClocks = rowClocks,
         drift = rememberLiveDrift(viewModel, rowClocks),
         showThumbnails = showThumbnails,

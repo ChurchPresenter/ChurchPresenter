@@ -1,11 +1,11 @@
 package org.churchpresenter.calendar.model
 
 import kotlinx.serialization.Serializable
-import java.time.Duration
-import java.time.Instant
 import org.churchpresenter.core.models.schedule.CueAction
 import org.churchpresenter.core.models.schedule.RowTiming
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import java.time.Duration
+import java.time.Instant
 
 /**
  * What the planner holds, and the one thing `calendar.json` contains.
@@ -59,7 +59,7 @@ data class CalendarDocument(
                 services.toMutableList().also { it[index] = service }
             } else {
                 services + service
-            }
+            },
         )
     }
 
@@ -85,7 +85,7 @@ data class CalendarDocument(
                 templates.toMutableList().also { it[index] = template }
             } else {
                 templates + template
-            }
+            },
         )
     }
 
@@ -325,7 +325,8 @@ data class ServiceCue(
 enum class ServiceKind(val id: String, val colorHex: String) {
     SUNDAY("sunday", "#5B9DF5"),
     MIDWEEK("midweek", "#C9A2F0"),
-    SPECIAL("special", "#E8A33D");
+    SPECIAL("special", "#E8A33D"),
+    ;
 
     companion object {
         /** Unknown ids fall back to [SUNDAY] rather than throwing — a hand-edited file still opens. */
@@ -343,7 +344,8 @@ enum class ServiceRepeat(val id: String) {
     NONE(""),
     WEEKLY("weekly"),
     BIWEEKLY("biweekly"),
-    MONTHLY("monthly");
+    MONTHLY("monthly"),
+    ;
 
     companion object {
         fun from(id: String): ServiceRepeat = entries.firstOrNull { it.id == id } ?: NONE
@@ -453,6 +455,12 @@ fun defaultSections(): List<SectionStyle> = listOf(
 
 /** The colors a section can be given, as the design's swatch row. */
 val SECTION_SWATCHES: List<String> = listOf(
-    "#E8A33D", "#5B9DF5", "#6FD8A8", "#C9A2F0",
-    "#E0757F", "#4FD3E8", "#D4C25A", "#8B9099",
+    "#E8A33D",
+    "#5B9DF5",
+    "#6FD8A8",
+    "#C9A2F0",
+    "#E0757F",
+    "#4FD3E8",
+    "#D4C25A",
+    "#8B9099",
 )

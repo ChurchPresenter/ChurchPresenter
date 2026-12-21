@@ -5,10 +5,10 @@ package org.churchpresenter.slides.tabs
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.requestFocus
 import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.slides.FakeSlidesOutput
 import org.churchpresenter.slides.viewmodel.PresentationViewModel

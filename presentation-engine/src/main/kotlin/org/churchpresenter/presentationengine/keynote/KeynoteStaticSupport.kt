@@ -29,7 +29,7 @@ internal object KeynoteStaticSupport {
         val hasPreviewPdf: Boolean,
         /** Thumbnail zip entry names (or absolute paths for package-format documents), slide order. */
         val orderedThumbnailEntries: List<String>,
-        val notes: List<String>
+        val notes: List<String>,
     )
 
     fun analyze(file: File): Analysis {
@@ -52,7 +52,7 @@ internal object KeynoteStaticSupport {
                 apxlXml = scan.apxlXml,
                 exists = { it in scan.allEntryNames },
             ),
-            notes = resolveNotes(scan.apxlXml, scan.iwaNotes)
+            notes = resolveNotes(scan.apxlXml, scan.iwaNotes),
         )
     }
 
@@ -101,7 +101,7 @@ internal object KeynoteStaticSupport {
                 apxlXml = apxlXml,
                 exists = { File(dir, it).isFile },
             ).map { if (File(it).isAbsolute) it else File(dir, it).absolutePath },
-            notes = resolveNotes(apxlXml, iwaNotes)
+            notes = resolveNotes(apxlXml, iwaNotes),
         )
     }
 

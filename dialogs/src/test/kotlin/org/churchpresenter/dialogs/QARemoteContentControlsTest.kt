@@ -14,10 +14,10 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
+import org.churchpresenter.server.TunnelStatus
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.QASettings
 import org.churchpresenter.sharedui.testing.retypeNumberField
-import org.churchpresenter.server.TunnelStatus
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -54,7 +54,10 @@ class QARemoteContentControlsTest {
                     onStartTunnel = {},
                     onStopTunnel = {},
                     qaSettings = state.qaSettings,
-                    onSettingsChange = { transform -> state = transform(state); current = state.qaSettings },
+                    onSettingsChange = { transform ->
+                        state = transform(state)
+                        current = state.qaSettings
+                    },
                     onDismiss = {},
                 )
             }

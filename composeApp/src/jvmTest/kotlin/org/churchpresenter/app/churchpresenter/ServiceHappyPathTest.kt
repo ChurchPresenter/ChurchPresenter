@@ -10,11 +10,11 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
-import org.churchpresenter.companionsurface.CompanionSatelliteViewModel
 import org.churchpresenter.bible.SpbFixture
+import org.churchpresenter.companionsurface.CompanionSatelliteViewModel
 import org.churchpresenter.core.models.songs.LyricSection
-import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.core.models.songs.SongFileParser
+import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.liveoutput.PresenterTransitionEffects
 import org.churchpresenter.schedule.SCHEDULE_ROW_CARD_TAG

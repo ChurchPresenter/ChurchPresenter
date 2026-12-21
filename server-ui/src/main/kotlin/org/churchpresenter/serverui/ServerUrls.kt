@@ -4,14 +4,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.graphics.toComposeImageBitmap
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.toComposeImageBitmap
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.EncodeHintType
 import com.google.zxing.qrcode.QRCodeWriter
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel
-import java.awt.image.BufferedImage
 import org.churchpresenter.settings.ServerSettings
+import java.awt.image.BufferedImage
 import java.net.URLEncoder
 
 /** The API key to append to companion URLs, or blank when protection is off or no key is set. */
@@ -48,7 +48,7 @@ internal fun encodeUrlPathSegment(name: String): String =
 internal fun connectionQrBitmap(content: String, sizePx: Int = 512): ImageBitmap? = try {
     val hints = mapOf(
         EncodeHintType.ERROR_CORRECTION to ErrorCorrectionLevel.M,
-        EncodeHintType.MARGIN to 1
+        EncodeHintType.MARGIN to 1,
     )
     val matrix = QRCodeWriter().encode(content, BarcodeFormat.QR_CODE, sizePx, sizePx, hints)
     val img = BufferedImage(matrix.width, matrix.height, BufferedImage.TYPE_INT_ARGB)

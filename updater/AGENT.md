@@ -15,8 +15,8 @@ The in-app updater. It holds:
 - `deleteLeftoverUpdateInstallers`, which clears the previous update's installer at launch;
 - `StorePackage`, whether this is a Microsoft Store install (the Store updates those itself).
 
-A real Gradle module of this build: `include(":updater")`, `implementation(projects.updater)`.
-`:composeApp` is its only consumer: `main.kt` initialises it and clears old installers,
+A real Gradle module of this build: `include(":updater")`, `implementation(project(":updater"))`.
+`:composeApp` is its only consumer: `Main.kt` initialises it and clears old installers,
 `MainWindow` runs the launch check, the menu's Check for Updates (`MainWindowChrome`) runs a manual
 one, `MainWindowDialogs` opens the window, and `AutoStartManager` reads `StorePackage`.
 
@@ -24,7 +24,7 @@ It takes `:shared-ui`, `:strings`, `:settings` and `:theme`, and nothing of `:co
 
 ## Seams to the app
 
-- **The build identity.** `BuildConfig` is generated into `:composeApp`, so `main.kt` passes
+- **The build identity.** `BuildConfig` is generated into `:composeApp`, so `Main.kt` passes
   `UpdaterIdentity(appVersion, isRelease)` to `UpdateChecker.initialize` once at startup, as it does
   `BuildIdentity` for `CrashReporter`. Uninitialised, the updater is a dev build of an unknown
   version: every release is newer, and the beacon is never sent.

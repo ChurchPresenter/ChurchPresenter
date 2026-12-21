@@ -7,15 +7,15 @@ import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
-import org.churchpresenter.settings.KeyboardShortcutSettings
 import org.churchpresenter.core.models.shortcuts.KeyChord
+import org.churchpresenter.settings.KeyboardShortcutSettings
 import org.churchpresenter.sharedui.models.ShortcutAction
+import org.churchpresenter.sharedui.testing.showsContainingText
 import org.churchpresenter.sharedui.utils.ShortcutMap
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.testing.showsContainingText
 
 /**
  * Stepping through a slideshow from the keyboard.
@@ -145,8 +145,8 @@ class PicturesTabKeyboardTest {
     fun `a rebound next-image key steps the slideshow and the shipped key stops doing so`() {
         val remapped = ShortcutMap.from(
             KeyboardShortcutSettings(
-                overrides = mapOf(ShortcutAction.PICTURES_NEXT.name to listOf(KeyChord.of(Key.N)))
-            )
+                overrides = mapOf(ShortcutAction.PICTURES_NEXT.name to listOf(KeyChord.of(Key.N))),
+            ),
         )
         picturesTab(shortcuts = remapped) { vm, _ ->
             press(Key.N)
@@ -160,7 +160,7 @@ class PicturesTabKeyboardTest {
     @Test
     fun `an unbound play-pause key stops toggling playback`() {
         val cleared = ShortcutMap.from(
-            KeyboardShortcutSettings(overrides = mapOf(ShortcutAction.PICTURES_PLAY_PAUSE.name to emptyList()))
+            KeyboardShortcutSettings(overrides = mapOf(ShortcutAction.PICTURES_PLAY_PAUSE.name to emptyList())),
         )
         picturesTab(shortcuts = cleared) { vm, _ ->
             press(Key.Spacebar)
@@ -174,7 +174,7 @@ class PicturesTabKeyboardTest {
     }
 
     private fun unbound(vararg actions: ShortcutAction) = ShortcutMap.from(
-        KeyboardShortcutSettings(overrides = actions.associate { it.name to emptyList<KeyChord>() })
+        KeyboardShortcutSettings(overrides = actions.associate { it.name to emptyList<KeyChord>() }),
     )
 
     @Test

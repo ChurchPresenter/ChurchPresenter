@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateMapOf
@@ -24,27 +23,27 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.preview_layout_done
-import org.churchpresenter.sharedui.presenter.LocalPresentedBlocks
-import org.churchpresenter.sharedui.presenter.PresentedBlock
-import org.churchpresenter.sharedui.utils.OutputSize
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.OutputProfile
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.sharedui.presenter.LocalPresentedBlocks
+import org.churchpresenter.sharedui.presenter.PresentedBlock
+import org.churchpresenter.sharedui.utils.OutputSize
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.preview_layout_done
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.spacing24
+import org.jetbrains.compose.resources.stringResource
 
 private const val SCRIM_ALPHA = 0.94f
 private val SIDE_ROOM = 120.dp
@@ -102,8 +101,7 @@ internal fun LargePreview(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         title,
-                        fontSize = AppTheme.typography.title.fontSize,
-                        fontWeight = FontWeight.SemiBold,
+                        style = AppTheme.typography.titleSemiBold,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f),
@@ -127,31 +125,35 @@ internal fun LargePreview(
                     onSlotChange = onSlotChange,
                     trailing = { adjustModel?.positions?.let { ResetPositionsKey(it, note = false) } },
                 )
-                if (adjustModel != null) AdjustSwitch(
-                    adjust,
-                    onAdjustChange,
-                    adjustModel.band != null,
-                    adjustModel.hasBlocks,
-                    boxesOnly = adjustModel.boxesOnly,
-                    noBoxes = adjustModel.boxesOnly && adjustModel.boxes == null,
-                )
+                if (adjustModel != null) {
+                    AdjustSwitch(
+                        adjust,
+                        onAdjustChange,
+                        adjustModel.band != null,
+                        adjustModel.hasBlocks,
+                        boxesOnly = adjustModel.boxesOnly,
+                        noBoxes = adjustModel.boxesOnly && adjustModel.boxes == null,
+                    )
+                }
             }
             BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                 val output = OutputSize(profile.previewWidth, profile.previewHeight)
                 val width = minOf(maxWidth - SIDE_ROOM, maxHeight * output.aspectRatio, LARGEST_PREVIEW)
-                Box(Modifier.width(width)) { CompositionLocalProvider(LocalPresentedBlocks provides blocks) {
-                    CustomizeStagePanel(
-                        pane = pane,
-                        element = element,
-                        settings = draft,
-                        profile = profile,
-                        output = output,
-                        slot = slot,
-                        modifier = Modifier.fillMaxWidth(),
-                        backgroundMode = backgroundMode,
-                    )
-                    if (adjust && adjustModel != null) PreviewAdjustOverlay(adjustModel, width, output)
-                } }
+                Box(Modifier.width(width)) {
+                    CompositionLocalProvider(LocalPresentedBlocks provides blocks) {
+                        CustomizeStagePanel(
+                            pane = pane,
+                            element = element,
+                            settings = draft,
+                            profile = profile,
+                            output = output,
+                            slot = slot,
+                            modifier = Modifier.fillMaxWidth(),
+                            backgroundMode = backgroundMode,
+                        )
+                        if (adjust && adjustModel != null) PreviewAdjustOverlay(adjustModel, width, output)
+                    }
+                }
             }
         }
     }

@@ -1,9 +1,9 @@
 package org.churchpresenter.songs
 
+import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.core.models.songs.SongBackground
 import org.churchpresenter.core.models.songs.SongBackgroundType
 import org.churchpresenter.core.models.songs.SongItem
-import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.core.models.songs.SongTuning
 import org.churchpresenter.settings.utils.Constants
 import kotlin.test.Test
@@ -33,7 +33,10 @@ class SongPresenterPushTest {
     )
 
     private val dusk = SongBackground(
-        type = SongBackgroundType.GRADIENT, color = "#131a3a", colorEnd = "#3a2352", dim = 25,
+        type = SongBackgroundType.GRADIENT,
+        color = "#131a3a",
+        colorEnd = "#3a2352",
+        dim = 25,
     )
 
     private val band = SongBackground(type = SongBackgroundType.COLOR, color = "#2a1130", dim = 65)

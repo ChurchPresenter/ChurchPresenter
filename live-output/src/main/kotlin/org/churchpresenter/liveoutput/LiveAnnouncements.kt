@@ -6,12 +6,12 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.schedule.formatTimer
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.models.Presenting
 import java.time.Instant
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
-import org.churchpresenter.core.models.schedule.formatTimer
 
 private const val TICK_INTERVAL_MS = 1000L
 private const val SECONDS_PER_HOUR = 3600
@@ -260,7 +260,7 @@ internal class LiveAnnouncementsState(private val context: PresenterContext) : L
                 Constants.TIMER_MODE_CLOCK_DISPLAY -> startAnnouncementClockDisplay(liveClockFormat)
                 else -> startAnnouncementCountdown(
                     item.timerHours * SECONDS_PER_HOUR + item.timerMinutes * SECONDS_PER_MINUTE + item.timerSeconds,
-                    timerExpiredText
+                    timerExpiredText,
                 )
             }
         }

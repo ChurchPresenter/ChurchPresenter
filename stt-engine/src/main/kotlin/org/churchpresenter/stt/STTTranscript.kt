@@ -1,20 +1,20 @@
 package org.churchpresenter.stt
 
-import org.churchpresenter.sharedui.utils.SttClock
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import org.churchpresenter.core.models.stt.HighlightedWord
+import org.churchpresenter.core.models.stt.STTSegment
+import org.churchpresenter.sharedui.utils.SttClock
 import org.json.JSONArray
 import org.json.JSONObject
 import java.net.URI
 import java.net.http.HttpClient
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse
-import org.churchpresenter.core.models.stt.STTSegment
-import org.churchpresenter.core.models.stt.HighlightedWord
 
 private const val HTTP_OK = 200
 private const val DEFAULT_HIGHLIGHT_COLOR = "#ffff00"
@@ -98,7 +98,7 @@ internal class STTTranscript(private val scope: CoroutineScope) {
             _translationSegments.clear()
             // STT app sends "translated_text" for translation segments
             _translationSegments.addAll(
-                segmentsFrom(array) { seg -> seg.stringOr("translated_text").ifBlank { seg.stringOr("text") } }
+                segmentsFrom(array) { seg -> seg.stringOr("translated_text").ifBlank { seg.stringOr("text") } },
             )
         }
 
@@ -156,7 +156,7 @@ internal class STTTranscript(private val scope: CoroutineScope) {
                 text = textOf(seg),
                 start = seg.optDouble("start", 0.0),
                 end = seg.optDouble("end", 0.0),
-                completed = seg.optBoolean("completed", true)
+                completed = seg.optBoolean("completed", true),
             )
         }
 
@@ -189,7 +189,7 @@ internal class STTTranscript(private val scope: CoroutineScope) {
                     word = w.stringOr("word"),
                     color = w.stringOr("color", DEFAULT_HIGHLIGHT_COLOR),
                     caseSensitive = w.optBoolean("case_sensitive", false),
-                    isRegex = w.optBoolean("is_regex", false)
+                    isRegex = w.optBoolean("is_regex", false),
                 )
             }
     }

@@ -1,6 +1,5 @@
 package org.churchpresenter.lottiegen.lottie.styles
 
-import org.churchpresenter.lottiegen.lottie.TextRun
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
@@ -11,6 +10,7 @@ import org.churchpresenter.lottiegen.lottie.KeyframeInput
 import org.churchpresenter.lottiegen.lottie.LottieBuilder
 import org.churchpresenter.lottiegen.lottie.PERCENT_SCALE
 import org.churchpresenter.lottiegen.lottie.TextMeasurer
+import org.churchpresenter.lottiegen.lottie.TextRun
 import org.churchpresenter.lottiegen.lottie.buildKeyframes
 import org.churchpresenter.lottiegen.lottie.emToPx
 import org.churchpresenter.lottiegen.lottie.hexToLottie
@@ -84,13 +84,25 @@ private class GradientGeometry(builder: LottieBuilder, val cfg: LottieGenConfig)
     val infoSizePx = emToPx(cfg.infoSize.toDouble(), baseSize)
     val detailSizePx = emToPx(cfg.detailSize.toDouble(), baseSize)
     val nameM = TextMeasurer.measure(
-        cfg.nameText, cfg.fontFamily, nameSizePx.toFloat(), cfg.nameWeight, cfg.nameTransform,
+        cfg.nameText,
+        cfg.fontFamily,
+        nameSizePx.toFloat(),
+        cfg.nameWeight,
+        cfg.nameTransform,
     )
     val infoM = TextMeasurer.measure(
-        cfg.infoText, cfg.fontFamily, infoSizePx.toFloat(), cfg.infoWeight, cfg.infoTransform,
+        cfg.infoText,
+        cfg.fontFamily,
+        infoSizePx.toFloat(),
+        cfg.infoWeight,
+        cfg.infoTransform,
     )
     val detailM = TextMeasurer.measure(
-        cfg.detailText, cfg.fontFamily, detailSizePx.toFloat(), cfg.detailWeight, cfg.detailTransform,
+        cfg.detailText,
+        cfg.fontFamily,
+        detailSizePx.toFloat(),
+        cfg.detailWeight,
+        cfg.detailTransform,
     )
 
     val paddingX = emToPx(PAD_X_EM, baseSize)
@@ -225,10 +237,16 @@ private class GradientGeometry(builder: LottieBuilder, val cfg: LottieGenConfig)
     fun barGradient(color: List<Double>, barW: Double): JsonObject = when {
         isCenter -> centreGradient(color, barW)
         isRight -> makeGradientFill(
-            color, FULL_PERCENT_D, listOf(-barW / 2 + gradientExtra, 0.0), listOf(-barW / 2, 0.0),
+            color,
+            FULL_PERCENT_D,
+            listOf(-barW / 2 + gradientExtra, 0.0),
+            listOf(-barW / 2, 0.0),
         )
         else -> makeGradientFill(
-            color, FULL_PERCENT_D, listOf(barW / 2 - gradientExtra, 0.0), listOf(barW / 2, 0.0),
+            color,
+            FULL_PERCENT_D,
+            listOf(barW / 2 - gradientExtra, 0.0),
+            listOf(barW / 2, 0.0),
         )
     }
 
@@ -240,32 +258,73 @@ private class GradientGeometry(builder: LottieBuilder, val cfg: LottieGenConfig)
         val fadeRatio = gradientExtra / 2 / barW
         return buildJsonObject {
             put("ty", JsonPrimitive("gf"))
-            put("o", buildJsonObject { put("a", JsonPrimitive(0)); put("k", JsonPrimitive(FULL_PERCENT_D)) })
+            put(
+                "o",
+                buildJsonObject {
+                    put("a", JsonPrimitive(0))
+                    put("k", JsonPrimitive(FULL_PERCENT_D))
+                },
+            )
             put("r", JsonPrimitive(1))
             put("bm", JsonPrimitive(0))
             put("t", JsonPrimitive(1))
-            put("s", buildJsonObject { put("a", JsonPrimitive(0)); put("k", jsonArrayOf(-barW / 2, 0.0)) })
-            put("e", buildJsonObject { put("a", JsonPrimitive(0)); put("k", jsonArrayOf(barW / 2, 0.0)) })
-            put("g", buildJsonObject {
-                put("p", JsonPrimitive(GRADIENT_STOP_COUNT))
-                put("k", buildJsonObject {
+            put(
+                "s",
+                buildJsonObject {
                     put("a", JsonPrimitive(0))
-                    put("k", buildJsonArray {
-                        // Colour stops: the same colour throughout; only the opacity moves.
-                        add(JsonPrimitive(0.0)); add(JsonPrimitive(r)); add(JsonPrimitive(g)); add(JsonPrimitive(b))
-                        add(JsonPrimitive(fadeRatio))
-                        add(JsonPrimitive(r)); add(JsonPrimitive(g)); add(JsonPrimitive(b))
-                        add(JsonPrimitive(1 - fadeRatio))
-                        add(JsonPrimitive(r)); add(JsonPrimitive(g)); add(JsonPrimitive(b))
-                        add(JsonPrimitive(1.0)); add(JsonPrimitive(r)); add(JsonPrimitive(g)); add(JsonPrimitive(b))
-                        // Opacity stops.
-                        add(JsonPrimitive(0.0)); add(JsonPrimitive(0.0))
-                        add(JsonPrimitive(fadeRatio)); add(JsonPrimitive(1.0))
-                        add(JsonPrimitive(1 - fadeRatio)); add(JsonPrimitive(1.0))
-                        add(JsonPrimitive(1.0)); add(JsonPrimitive(0.0))
-                    })
-                })
-            })
+                    put("k", jsonArrayOf(-barW / 2, 0.0))
+                },
+            )
+            put(
+                "e",
+                buildJsonObject {
+                    put("a", JsonPrimitive(0))
+                    put("k", jsonArrayOf(barW / 2, 0.0))
+                },
+            )
+            put(
+                "g",
+                buildJsonObject {
+                    put("p", JsonPrimitive(GRADIENT_STOP_COUNT))
+                    put(
+                        "k",
+                        buildJsonObject {
+                            put("a", JsonPrimitive(0))
+                            put(
+                                "k",
+                                buildJsonArray {
+                                    // Colour stops: the same colour throughout; only the opacity moves.
+                                    add(JsonPrimitive(0.0))
+                                    add(JsonPrimitive(r))
+                                    add(JsonPrimitive(g))
+                                    add(JsonPrimitive(b))
+                                    add(JsonPrimitive(fadeRatio))
+                                    add(JsonPrimitive(r))
+                                    add(JsonPrimitive(g))
+                                    add(JsonPrimitive(b))
+                                    add(JsonPrimitive(1 - fadeRatio))
+                                    add(JsonPrimitive(r))
+                                    add(JsonPrimitive(g))
+                                    add(JsonPrimitive(b))
+                                    add(JsonPrimitive(1.0))
+                                    add(JsonPrimitive(r))
+                                    add(JsonPrimitive(g))
+                                    add(JsonPrimitive(b))
+                                    // Opacity stops.
+                                    add(JsonPrimitive(0.0))
+                                    add(JsonPrimitive(0.0))
+                                    add(JsonPrimitive(fadeRatio))
+                                    add(JsonPrimitive(1.0))
+                                    add(JsonPrimitive(1 - fadeRatio))
+                                    add(JsonPrimitive(1.0))
+                                    add(JsonPrimitive(1.0))
+                                    add(JsonPrimitive(0.0))
+                                },
+                            )
+                        },
+                    )
+                },
+            )
         }
     }
 }
@@ -471,7 +530,8 @@ private fun LottieBuilder.addLogo(g: GradientGeometry) {
     )
     addImageAsset("logo", cfg.logoData, cfg.logoW, cfg.logoH)
     addImageLayer(
-        "Logo", "logo",
+        "Logo",
+        "logo",
         LottieBuilder.defaultTransform(
             position = LottieBuilder.staticPropArray(cx, cy, 0.0),
             anchor = LottieBuilder.staticPropArray(cfg.logoW / 2.0, cfg.logoH / 2.0, 0.0),

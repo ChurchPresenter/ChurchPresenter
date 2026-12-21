@@ -9,13 +9,13 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.performClick
 import org.apache.pdfbox.pdmodel.PDDocument
 import org.apache.pdfbox.pdmodel.PDPage
-import org.churchpresenter.slides.viewmodel.PresentationViewModel
 import org.churchpresenter.presentationengine.LoadResult
 import org.churchpresenter.presentationengine.model.Fidelity
 import org.churchpresenter.presentationengine.model.LayerSpec
 import org.churchpresenter.presentationengine.model.RectPt
 import org.churchpresenter.presentationengine.model.Slide
 import org.churchpresenter.presentationengine.model.pdfDeck
+import org.churchpresenter.slides.viewmodel.PresentationViewModel
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
@@ -75,7 +75,10 @@ class PresentationTabVlcBannerTest {
     private fun pdf(): File {
         val dir = Files.createTempDirectory("cp-vlc-banner").toFile().also { temps += it }
         val file = File(dir, "deck.pdf")
-        PDDocument().use { doc -> doc.addPage(PDPage()); doc.save(file) }
+        PDDocument().use { doc ->
+            doc.addPage(PDPage())
+            doc.save(file)
+        }
         return file
     }
 
@@ -88,19 +91,23 @@ class PresentationTabVlcBannerTest {
                 index = 0,
                 notes = "",
                 transition = null,
-                layers = if (withVideo) listOf(
-                    LayerSpec.Media(
-                        id = "media-0",
-                        zIndex = 0,
-                        boundsPt = RectPt(0.0, 0.0, 100.0, 100.0),
-                        shapeIndex = 0,
-                        contentRectPt = RectPt(0.0, 0.0, 100.0, 100.0),
-                        mediaFile = null,
+                layers = if (withVideo) {
+                    listOf(
+                        LayerSpec.Media(
+                            id = "media-0",
+                            zIndex = 0,
+                            boundsPt = RectPt(0.0, 0.0, 100.0, 100.0),
+                            shapeIndex = 0,
+                            contentRectPt = RectPt(0.0, 0.0, 100.0, 100.0),
+                            mediaFile = null,
+                        ),
                     )
-                ) else emptyList(),
+                } else {
+                    emptyList()
+                },
                 timeline = null,
                 fidelity = Fidelity.NATIVE,
-            )
+            ),
         ),
     )
 
@@ -115,7 +122,10 @@ class PresentationTabVlcBannerTest {
     private fun ComposeUiTest.awaitLoad(vm: PresentationViewModel, generationBefore: Int) {
         val deadline = System.currentTimeMillis() + 10_000
         while (System.currentTimeMillis() < deadline) {
-            if (vm.loadGeneration != generationBefore && !vm.isLoading) { waitForIdle(); return }
+            if (vm.loadGeneration != generationBefore && !vm.isLoading) {
+                waitForIdle()
+                return
+            }
             Thread.sleep(20)
         }
         throw AssertionError("the deck never finished rasterising")
@@ -150,7 +160,8 @@ class PresentationTabVlcBannerTest {
             node.boundsInRoot.center.y in title.top..title.bottom
         }
         assertEquals(
-            1, inTitleRow.size,
+            1,
+            inTitleRow.size,
             "expected exactly one dismiss button in the banner's row, found ${inTitleRow.size}",
         )
         clears[inTitleRow.single().index].performClick()

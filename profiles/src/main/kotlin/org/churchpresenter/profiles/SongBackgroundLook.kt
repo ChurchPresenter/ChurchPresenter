@@ -5,14 +5,6 @@
  */
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.interaction.buttonClick
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing01
-import org.churchpresenter.theme.spacing04
-import org.churchpresenter.theme.spacing06
-import org.churchpresenter.theme.spacing08
-import org.churchpresenter.theme.spacing10
-import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -29,16 +21,21 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import org.churchpresenter.core.models.songs.SONG_BACKGROUND_MAX_BLUR
+import org.churchpresenter.core.models.songs.SongBackground
+import org.churchpresenter.core.models.songs.SongBackgroundType
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.interaction.buttonClick
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.sharedui.composables.RecentColors
+import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.background_opacity
 import org.churchpresenter.strings.generated.resources.song_background_apply_to_songbook
@@ -48,11 +45,12 @@ import org.churchpresenter.strings.generated.resources.song_background_look
 import org.churchpresenter.strings.generated.resources.song_background_sample_line
 import org.churchpresenter.strings.generated.resources.song_background_your_color
 import org.churchpresenter.strings.generated.resources.unit_px
-import org.churchpresenter.sharedui.composables.RecentColors
-import org.churchpresenter.sharedui.utils.Utils.parseHexColor
-import org.churchpresenter.core.models.songs.SONG_BACKGROUND_MAX_BLUR
-import org.churchpresenter.core.models.songs.SongBackground
-import org.churchpresenter.core.models.songs.SongBackgroundType
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -74,8 +72,7 @@ internal fun SongBackgroundLookColumn(
             Column(verticalArrangement = Arrangement.spacedBy(spacing01)) {
                 Text(
                     text = songBackgroundName(background),
-                    fontSize = AppTheme.typography.captionSmall.fontSize,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.captionSmallBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     color = AppTheme.colors.onSurface,
@@ -132,8 +129,7 @@ internal fun SongBackgroundLookColumn(
                 ) {
                     Text(
                         text = stringResource(Res.string.song_background_apply_to_songbook),
-                        fontSize = AppTheme.typography.captionSmall.fontSize,
-                        fontWeight = FontWeight.SemiBold,
+                        style = AppTheme.typography.captionSmallSemiBold,
                         maxLines = 1,
                         color = AppTheme.colors.onSurfaceVariant,
                     )
@@ -163,8 +159,7 @@ private fun SongBackgroundStage(background: SongBackground, sampleLine: String, 
         }
         Text(
             text = sampleLine.ifBlank { stringResource(Res.string.song_background_sample_line) },
-            fontSize = AppTheme.typography.overline.fontSize,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.overlineSemiBold,
             color = AppTheme.colors.shine,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
@@ -172,9 +167,7 @@ private fun SongBackgroundStage(background: SongBackground, sampleLine: String, 
         )
         Text(
             text = songBackgroundBadge(background).uppercase(),
-            fontSize = AppTheme.typography.gridNumber.fontSize,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 0.6.sp,
+            style = AppTheme.typography.gridNumberBold,
             maxLines = 1,
             color = AppTheme.colors.shine.copy(alpha = BADGE_INK_ALPHA),
             modifier = Modifier.align(Alignment.BottomEnd).padding(end = spacing06, bottom = spacing04),
@@ -195,7 +188,7 @@ private fun YourColor(background: SongBackground, onChange: (SongBackground) -> 
             Box(
                 Modifier.size(14.dp).clip(AppTheme.shapes.tag)
                     .background(parseHexColor(background.color))
-                    .border(1.dp, AppTheme.colors.outline, AppTheme.shapes.tag)
+                    .border(1.dp, AppTheme.colors.outline, AppTheme.shapes.tag),
             )
             TextField(
                 value = background.color,
@@ -216,13 +209,16 @@ private fun YourColor(background: SongBackground, onChange: (SongBackground) -> 
                         .background(parseHexColor(hex))
                         .border(
                             1.dp,
-                            if (selected) AppTheme.colors.primary
-                            else AppTheme.colors.outlineVariant,
+                            if (selected) {
+                                AppTheme.colors.primary
+                            } else {
+                                AppTheme.colors.outlineVariant
+                            },
                             AppTheme.shapes.tag,
                         )
                         .clickable {
                             onChange(background.copy(type = SongBackgroundType.COLOR, color = hex))
-                        }
+                        },
                 )
             }
         }

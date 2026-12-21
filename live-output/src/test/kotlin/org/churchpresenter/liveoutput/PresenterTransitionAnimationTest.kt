@@ -4,14 +4,14 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
+import org.churchpresenter.core.models.bible.SelectedVerse
+import org.churchpresenter.core.models.presentation.AnimationType
 import org.churchpresenter.settings.AnnouncementsSettings
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.SongSettings
-import org.churchpresenter.core.models.presentation.AnimationType
-import org.churchpresenter.core.models.bible.SelectedVerse
-import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.models.Presenting
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -188,7 +188,7 @@ class PresenterTransitionAnimationTest {
             animationType = animationType,
             animationDuration = animationDuration,
             loopCount = loopCount,
-        )
+        ),
     )
 
     @Test
@@ -339,7 +339,10 @@ class PresenterTransitionAnimationTest {
         const val SHORT_TRANSITION_MS = 30
 
         val VERSE = SelectedVerse(
-            bookName = "John", chapter = 3, verseNumber = 16, verseText = "For God so loved the world"
+            bookName = "John",
+            chapter = 3,
+            verseNumber = 16,
+            verseText = "For God so loved the world",
         )
     }
 }

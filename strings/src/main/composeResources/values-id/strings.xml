@@ -608,7 +608,11 @@
     <string name="schedule_density_normal">Normal</string>
     <string name="schedule_density_detailed">Rinci</string>
     <string name="tooltip_schedule_options">Opsi Jadwal</string>
-    <string name="schedule_show_buttons_under_title">Tampilkan tombol di bawah judul</string>
+    <string name="schedule_row_buttons">Tombol baris</string>
+    <string name="schedule_row_buttons_over_title">Di atas judul</string>
+    <string name="schedule_row_buttons_play_menu">Menu</string>
+    <string name="schedule_row_buttons_under_title">Di bawah judul</string>
+    <string name="schedule_row_more">Opsi lainnya</string>
     <string name="schedule_option_item_count">Jumlah Item</string>
     <string name="schedule_option_zoom">Kontrol Zoom</string>
     <string name="schedule_option_icon_size">Ukuran ikon bilah alat</string>

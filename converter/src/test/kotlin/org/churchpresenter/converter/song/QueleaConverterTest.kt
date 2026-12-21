@@ -177,7 +177,7 @@ class QueleaConverterTest {
                     "Grace",
                     "Verse 3" to "VERSE1:\nNO LONGER ASHAMED",
                     "Verse 4" to "PRE-CHORUS:\nYOU SAVE",
-                )
+                ),
             ),
         )
 

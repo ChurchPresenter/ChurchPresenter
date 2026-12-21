@@ -2,17 +2,17 @@ package org.churchpresenter.core.models.schedule
 
 import io.kotest.property.Arb
 import io.kotest.property.PropTestConfig
+import io.kotest.property.arbitrary.Codepoint
+import io.kotest.property.arbitrary.az
 import io.kotest.property.arbitrary.bind
 import io.kotest.property.arbitrary.boolean
 import io.kotest.property.arbitrary.choice
+import io.kotest.property.arbitrary.cyrillic
 import io.kotest.property.arbitrary.int
 import io.kotest.property.arbitrary.long
-import io.kotest.property.arbitrary.string
-import io.kotest.property.arbitrary.Codepoint
-import io.kotest.property.arbitrary.az
-import io.kotest.property.arbitrary.cyrillic
 import io.kotest.property.arbitrary.merge
 import io.kotest.property.arbitrary.printableAscii
+import io.kotest.property.arbitrary.string
 import io.kotest.property.checkAll
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
@@ -38,7 +38,11 @@ class ScheduleItemRoundTripPropertyTest {
         },
         Arb.bind(text, text, count, count, text) { id, book, chapter, verse, body ->
             ScheduleItem.BibleVerseItem(
-                id = id, bookName = book, chapter = chapter, verseNumber = verse, verseText = body,
+                id = id,
+                bookName = book,
+                chapter = chapter,
+                verseNumber = verse,
+                verseText = body,
             )
         },
         Arb.bind(text, text, text, text) { id, label, fg, bg ->
@@ -49,7 +53,11 @@ class ScheduleItemRoundTripPropertyTest {
         },
         Arb.bind(text, text, text, count, text) { id, path, name, slides, type ->
             ScheduleItem.PresentationItem(
-                id = id, filePath = path, fileName = name, slideCount = slides, fileType = type,
+                id = id,
+                filePath = path,
+                fileName = name,
+                slideCount = slides,
+                fileType = type,
             )
         },
         Arb.bind(text, text, text, text) { id, url, title, type ->
@@ -57,7 +65,11 @@ class ScheduleItemRoundTripPropertyTest {
         },
         Arb.bind(text, text, text, Arb.boolean(), Arb.long(0L..60_000L)) { id, preset, label, pause, pauseMs ->
             ScheduleItem.LowerThirdItem(
-                id = id, presetId = preset, presetLabel = label, pauseAtFrame = pause, pauseDurationMs = pauseMs,
+                id = id,
+                presetId = preset,
+                presetLabel = label,
+                pauseAtFrame = pause,
+                pauseDurationMs = pauseMs,
             )
         },
     )

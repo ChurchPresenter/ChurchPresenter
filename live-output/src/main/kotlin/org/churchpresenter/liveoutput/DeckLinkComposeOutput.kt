@@ -1,14 +1,13 @@
 package org.churchpresenter.liveoutput
 
-import org.churchpresenter.presenter.MergedTile
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import org.churchpresenter.settings.ResolvedMerge
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.awt.ComposePanel
@@ -19,13 +18,6 @@ import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.graphics.toAwtImage
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.diagnostics.Log
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.strings.generated.resources.decklink_output_title
-import org.churchpresenter.icons.generated.resources.ic_app_icon
-import org.jetbrains.compose.resources.painterResource
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -35,19 +27,27 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import androidx.compose.runtime.rememberUpdatedState
 import org.churchpresenter.canvas.DeckLinkManager
 import org.churchpresenter.canvas.DeckLinkOutputSessions
+import org.churchpresenter.diagnostics.CrashReporter
+import org.churchpresenter.diagnostics.Log
+import org.churchpresenter.icons.generated.resources.ic_app_icon
 import org.churchpresenter.media.viewmodel.LocalMediaViewModel
 import org.churchpresenter.media.viewmodel.MediaViewModel
-import org.churchpresenter.diagnostics.CrashReporter
+import org.churchpresenter.presenter.MergedTile
 import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.ResolvedMerge
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.decklink_output_title
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.skiko.SkiaLayer
 import java.awt.Container
 import java.awt.Dimension
 import javax.swing.JFrame
 import javax.swing.SwingUtilities
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 private const val OPAQUE_ALPHA = 0xFF
 private const val ALPHA_SHIFT = 24
@@ -76,7 +76,7 @@ fun DeckLinkComposeOutput(
     mergeOutput: String = "",
     /** Where the device is opened and closed; the app's own [DeckLinkManager.outputs] unless a test gives a fake. */
     outputs: DeckLinkOutputSessions = DeckLinkManager.outputs,
-    content: @Composable BoxScope.() -> Unit
+    content: @Composable BoxScope.() -> Unit,
 ) {
     val currentAppSettings by rememberUpdatedState(appSettings)
     val currentIsLowerThird by rememberUpdatedState(isLowerThird)
@@ -114,7 +114,7 @@ fun DeckLinkComposeOutput(
                                 modifier = Modifier.fillMaxSize(),
                                 appSettings = currentAppSettings,
                                 outputRole = renderRole,
-                                isLowerThird = currentIsLowerThird
+                                isLowerThird = currentIsLowerThird,
                             ) {
                                 content()
                             }
@@ -133,7 +133,7 @@ fun DeckLinkComposeOutput(
                 Log.warn("DeckLink", "Device $deviceIndex: Could not find SkiaLayer")
                 CrashReporter.reportWarning(
                     "DeckLink: Could not find SkiaLayer for device $deviceIndex output",
-                    tags = mapOf("subsystem" to "decklink")
+                    tags = mapOf("subsystem" to "decklink"),
                 )
                 return@launch
             }

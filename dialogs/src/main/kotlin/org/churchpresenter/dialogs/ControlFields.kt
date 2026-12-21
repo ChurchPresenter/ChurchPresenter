@@ -1,6 +1,5 @@
 package org.churchpresenter.dialogs
 
-import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -13,6 +12,7 @@ import org.churchpresenter.controlin.OutMessage
 import org.churchpresenter.controlin.OutputEvents
 import org.churchpresenter.controlin.Trigger
 import org.churchpresenter.controlin.TriggerKinds
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.sharedui.composables.DropdownSettingsField
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.control_any

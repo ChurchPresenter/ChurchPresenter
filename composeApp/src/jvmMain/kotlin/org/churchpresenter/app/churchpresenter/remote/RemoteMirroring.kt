@@ -1,14 +1,14 @@
 package org.churchpresenter.app.churchpresenter.remote
 
-import org.churchpresenter.server.InstanceLinkStatus
-import java.io.File
 import org.churchpresenter.core.models.camera.CameraDeviceRef
+import org.churchpresenter.server.InstanceLinkLogSide
+import org.churchpresenter.server.InstanceLinkLogger
+import org.churchpresenter.server.InstanceLinkStatus
+import org.churchpresenter.server.InstanceLinkViewModel
 import org.churchpresenter.settings.BackgroundSettings
 import org.churchpresenter.settings.InstanceLinkRole
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.server.InstanceLinkLogSide
-import org.churchpresenter.server.InstanceLinkLogger
-import org.churchpresenter.server.InstanceLinkViewModel
+import java.io.File
 
 /** Where fetched background image/video bytes are cached, keyed by slot — BackgroundConfig's
  *  image/video fields need a local path, not bytes, same reasoning as [instanceLinkPictureCacheDir]. */
@@ -18,7 +18,7 @@ internal val instanceLinkBackgroundCacheDir: File by lazy {
 
 /**
  * Whether this instance mirrors the primary's live output onto its own presenter — the single
- * decision behind every "does the follower follow?" gate in `main.kt` (live state, the dedicated
+ * decision behind every "does the follower follow?" gate in `Main.kt` (live state, the dedicated
  * presentation-slide broadcast, and display_cleared).
  *
  * Only [InstanceLinkRole.CONTROLLED] mirrors. A [InstanceLinkRole.CONTROLLER] drives the primary
@@ -50,7 +50,7 @@ internal fun shouldUseRemoteContent(status: InstanceLinkStatus, role: InstanceLi
 internal fun shouldMirrorRemoteBackgrounds(
     status: InstanceLinkStatus,
     role: InstanceLinkRole,
-    mirrorBackgrounds: Boolean
+    mirrorBackgrounds: Boolean,
 ): Boolean = mirrorBackgrounds && shouldUseRemoteContent(status, role)
 
 /**
@@ -63,7 +63,7 @@ internal fun shouldMirrorRemoteBackgrounds(
  */
 internal suspend fun downloadMirroredBackgroundSettings(
     remote: BackgroundSettings,
-    instanceLinkViewModel: InstanceLinkViewModel
+    instanceLinkViewModel: InstanceLinkViewModel,
 ): BackgroundSettings {
     suspend fun cache(slot: String, path: String, isVideo: Boolean): String {
         if (path.isBlank()) return path
@@ -74,8 +74,9 @@ internal suspend fun downloadMirroredBackgroundSettings(
             val bytes = instanceLinkViewModel.fetchBackgroundAsset(slot, isVideo)
             if (bytes == null) {
                 InstanceLinkLogger.log(
-                    InstanceLinkLogSide.FOLLOWER, "background_asset_fetch_failed",
-                    mapOf("slot" to slot, "isVideo" to isVideo)
+                    InstanceLinkLogSide.FOLLOWER,
+                    "background_asset_fetch_failed",
+                    mapOf("slot" to slot, "isVideo" to isVideo),
                 )
                 return ""
             }
@@ -94,45 +95,45 @@ internal suspend fun downloadMirroredBackgroundSettings(
         defaultLowerThirdBackgroundImage = cache(
             Constants.BACKGROUND_SLOT_DEFAULT_LOWER_THIRD,
             remote.defaultLowerThirdBackgroundImage,
-            false
+            false,
         ),
         defaultLowerThirdBackgroundVideo = cache(
             Constants.BACKGROUND_SLOT_DEFAULT_LOWER_THIRD,
             remote.defaultLowerThirdBackgroundVideo,
-            true
+            true,
         ),
         bibleBackground = remote.bibleBackground.copy(
             backgroundImage = cache(Constants.BACKGROUND_SLOT_BIBLE, remote.bibleBackground.backgroundImage, false),
-            backgroundVideo = cache(Constants.BACKGROUND_SLOT_BIBLE, remote.bibleBackground.backgroundVideo, true)
+            backgroundVideo = cache(Constants.BACKGROUND_SLOT_BIBLE, remote.bibleBackground.backgroundVideo, true),
         ),
         bibleLowerThirdBackground = remote.bibleLowerThirdBackground.copy(
             backgroundImage = cache(
                 Constants.BACKGROUND_SLOT_BIBLE_LOWER_THIRD,
                 remote.bibleLowerThirdBackground.backgroundImage,
-                false
+                false,
             ),
             backgroundVideo = cache(
                 Constants.BACKGROUND_SLOT_BIBLE_LOWER_THIRD,
                 remote.bibleLowerThirdBackground.backgroundVideo,
-                true
-            )
+                true,
+            ),
         ),
         songBackground = remote.songBackground.copy(
             backgroundImage = cache(Constants.BACKGROUND_SLOT_SONG, remote.songBackground.backgroundImage, false),
-            backgroundVideo = cache(Constants.BACKGROUND_SLOT_SONG, remote.songBackground.backgroundVideo, true)
+            backgroundVideo = cache(Constants.BACKGROUND_SLOT_SONG, remote.songBackground.backgroundVideo, true),
         ),
         songLowerThirdBackground = remote.songLowerThirdBackground.copy(
             backgroundImage = cache(
                 Constants.BACKGROUND_SLOT_SONG_LOWER_THIRD,
                 remote.songLowerThirdBackground.backgroundImage,
-                false
+                false,
             ),
             backgroundVideo = cache(
                 Constants.BACKGROUND_SLOT_SONG_LOWER_THIRD,
                 remote.songLowerThirdBackground.backgroundVideo,
-                true
-            )
-        )
+                true,
+            ),
+        ),
     )
 }
 

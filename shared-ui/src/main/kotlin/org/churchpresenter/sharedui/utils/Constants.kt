@@ -92,7 +92,9 @@ internal fun assignedBoundsOf(
             val bounds = device.defaultConfiguration.bounds
             bounds.x == assignment.targetBoundsX && bounds.y == assignment.targetBoundsY
         }
-    } else null
+    } else {
+        null
+    }
     val device = matched
         ?: screens.getOrNull(assignment.targetDisplay)
         ?: screens.firstOrNull { it != primary }
@@ -102,7 +104,7 @@ internal fun assignedBoundsOf(
 
 /** Find a screen index by stored bounds. Returns null if no match. */
 fun findScreenIndexByBounds(screens: Array<GraphicsDevice>, x: Int, y: Int, w: Int, h: Int): Int? {
-    if (x == Int.MIN_VALUE) return null  // bounds not set
+    if (x == Int.MIN_VALUE) return null // bounds not set
     return screens.indexOfFirst { device ->
         val b = device.defaultConfiguration.bounds
         b.x == x && b.y == y && b.width == w && b.height == h

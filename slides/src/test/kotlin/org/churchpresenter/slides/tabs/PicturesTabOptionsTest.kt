@@ -1,6 +1,5 @@
 package org.churchpresenter.slides.tabs
 
-import kotlinx.coroutines.runBlocking
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -8,13 +7,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.doubleClick
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performMouseInput
-import androidx.compose.ui.test.doubleClick
 import androidx.compose.ui.test.v2.runComposeUiTest
+import kotlinx.coroutines.runBlocking
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.PictureSettings
@@ -41,7 +41,10 @@ class PicturesTabOptionsTest {
     private val dir = tempDir("cp-pictures-options")
     private val swap = RecentFilesSwap(
         readPaths = { RecentPictureFolders.file to RecentPictureFolders.pinnedFile },
-        writePaths = { f, p -> RecentPictureFolders.file = f; RecentPictureFolders.pinnedFile = p },
+        writePaths = { f, p ->
+            RecentPictureFolders.file = f
+            RecentPictureFolders.pinnedFile = p
+        },
         entries = RecentPictureFolders.folders,
         pinned = RecentPictureFolders.pinned,
         prefix = "cp-pictures-options-recent",
@@ -107,7 +110,10 @@ class PicturesTabOptionsTest {
                             selectedPictureItem = harness.item,
                             selectedPictureItemVersion = harness.version,
                             presenterManager = output,
-                            onSettingsChange = { calls.settingsChanges++; calls.lastSettings = it(settings) },
+                            onSettingsChange = {
+                                calls.settingsChanges++
+                                calls.lastSettings = it(settings)
+                            },
                             viewModel = vm,
                         )
                     }

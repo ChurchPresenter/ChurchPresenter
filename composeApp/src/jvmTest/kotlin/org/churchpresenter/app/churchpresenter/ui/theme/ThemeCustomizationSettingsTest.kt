@@ -1,11 +1,11 @@
 package org.churchpresenter.app.churchpresenter.ui.theme
 
-import org.churchpresenter.sharedui.composables.cpColorToHex
-import org.churchpresenter.sharedui.composables.cpTryParseHex
 import org.churchpresenter.dialogs.defaultChoice
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.CustomThemeColors
 import org.churchpresenter.settings.ListRowSpacing
+import org.churchpresenter.sharedui.composables.cpColorToHex
+import org.churchpresenter.sharedui.composables.cpTryParseHex
 import org.churchpresenter.theme.DEFAULT_ROW_SPACING
 import org.churchpresenter.theme.DefaultCustomAccent
 import org.churchpresenter.theme.UI_SCALES
@@ -45,8 +45,13 @@ class ThemeCustomizationSettingsTest {
                 customThemeAccent = "#AA3355",
                 customThemeDark = false,
                 customThemeColors = CustomThemeColors(
-                    background = "#102030", secondary = "#20A0A0", text = "#F0F0F0",
-                    success = "#30C060", warning = "#E0A020", error = "#D02040", selection = "#405080",
+                    background = "#102030",
+                    secondary = "#20A0A0",
+                    text = "#F0F0F0",
+                    success = "#30C060",
+                    warning = "#E0A020",
+                    error = "#D02040",
+                    selection = "#405080",
                 ),
             ),
         )

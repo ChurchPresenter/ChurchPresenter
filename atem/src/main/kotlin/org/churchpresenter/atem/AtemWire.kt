@@ -5,7 +5,7 @@ package org.churchpresenter.atem
 
 internal const val HEADER_SIZE = 12
 
-internal const val MAX_PACKET_ID = 0x8000   // ATEM wraps packet ids at 15 bits
+internal const val MAX_PACKET_ID = 0x8000 // ATEM wraps packet ids at 15 bits
 
 internal const val BYTE_MASK = 0xFF
 

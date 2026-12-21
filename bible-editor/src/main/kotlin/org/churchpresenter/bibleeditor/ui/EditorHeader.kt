@@ -15,8 +15,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.History
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DontMemoize
 import androidx.compose.runtime.getValue
@@ -33,7 +31,9 @@ import org.churchpresenter.bibleeditor.goToIssue
 import org.churchpresenter.bibleeditor.openIssues
 import org.churchpresenter.bibleeditor.openMissing
 import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_arrow_down
 import org.churchpresenter.icons.generated.resources.ic_arrow_up
 import org.churchpresenter.icons.generated.resources.ic_check
@@ -46,9 +46,6 @@ import org.churchpresenter.strings.generated.resources.bible_editor_next_issue
 import org.churchpresenter.strings.generated.resources.bible_editor_previous_issue
 import org.churchpresenter.strings.generated.resources.bible_editor_title
 import org.churchpresenter.strings.generated.resources.bible_editor_validate
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
@@ -56,6 +53,9 @@ import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.spacing20
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /** The top bar: the title, the Bible, book and chapter pickers, Validate and History. */
 @Composable
@@ -66,9 +66,11 @@ internal fun EditorHeader(state: BibleEditorState, openMissing: Int) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(spacing10),
     ) {
-        Text(stringResource(Res.string.bible_editor_title), color = colors.ink,
-            fontSize = AppTheme.typography.title.fontSize,
-            fontWeight = FontWeight.Bold)
+        Text(
+            stringResource(Res.string.bible_editor_title),
+            color = colors.ink,
+            style = AppTheme.typography.titleBold,
+        )
         Spacer(Modifier.weight(1f))
         BiblePicker(state)
         BookPicker(state)
@@ -78,8 +80,12 @@ internal fun EditorHeader(state: BibleEditorState, openMissing: Int) {
             stringResource(Res.string.bible_editor_validate),
             onClick = { state.missingOpen = true },
             leading = {
-                Icon(painterResource(IconRes.drawable.ic_check), null, tint = colors.good,
-                    modifier = Modifier.size(14.dp))
+                Icon(
+                    painterResource(IconRes.drawable.ic_check),
+                    null,
+                    tint = colors.good,
+                    modifier = Modifier.size(14.dp),
+                )
             },
             trailing = if (openMissing > 0) {
                 { CountBadge(openMissing) }
@@ -106,13 +112,19 @@ private fun IssueButtons(state: BibleEditorState) {
         horizontalArrangement = Arrangement.spacedBy(spacing02),
     ) {
         EditorIconButton(
-            painterResource(IconRes.drawable.ic_arrow_up), stringResource(Res.string.bible_editor_previous_issue),
-            onClick = @DontMemoize { state.goToIssue(IssueStep.PREVIOUS) }, size = 28.dp, iconSize = 12.dp,
+            painterResource(IconRes.drawable.ic_arrow_up),
+            stringResource(Res.string.bible_editor_previous_issue),
+            onClick = @DontMemoize { state.goToIssue(IssueStep.PREVIOUS) },
+            size = 28.dp,
+            iconSize = 12.dp,
             enabled = any,
         )
         EditorIconButton(
-            painterResource(IconRes.drawable.ic_arrow_down), stringResource(Res.string.bible_editor_next_issue),
-            onClick = @DontMemoize { state.goToIssue(IssueStep.NEXT) }, size = 28.dp, iconSize = 12.dp,
+            painterResource(IconRes.drawable.ic_arrow_down),
+            stringResource(Res.string.bible_editor_next_issue),
+            onClick = @DontMemoize { state.goToIssue(IssueStep.NEXT) },
+            size = 28.dp,
+            iconSize = 12.dp,
             enabled = any,
         )
     }
@@ -126,8 +138,12 @@ private fun CountBadge(count: Int) {
             .padding(horizontal = spacing04),
         contentAlignment = Alignment.Center,
     ) {
-        Text(count.toString(), color = colors.shell, fontSize = AppTheme.typography.captionSmall.fontSize,
-            fontWeight = FontWeight.ExtraBold)
+        Text(
+            count.toString(),
+            color = colors.shell,
+            fontSize = AppTheme.typography.captionSmall.fontSize,
+            fontWeight = FontWeight.ExtraBold,
+        )
     }
 }
 
@@ -139,12 +155,21 @@ private fun HistoryToggle(state: BibleEditorState) {
         stringResource(Res.string.bible_editor_history),
         onClick = { state.historyOpen = !on },
         tone = if (on) ButtonTone.QUIET else ButtonTone.KEY,
-        modifier = if (on) Modifier.border(1.dp, colors.accentLine, ButtonShape).background(colors.accentBg,
-            ButtonShape)
-        else Modifier,
+        modifier = if (on) {
+            Modifier.border(1.dp, colors.accentLine, ButtonShape).background(
+                colors.accentBg,
+                ButtonShape,
+            )
+        } else {
+            Modifier
+        },
         leading = {
-            Icon(Icons.Filled.History, null, tint = if (on) colors.accent else colors.ink,
-                modifier = Modifier.size(15.dp))
+            Icon(
+                Icons.Filled.History,
+                null,
+                tint = if (on) colors.accent else colors.ink,
+                modifier = Modifier.size(15.dp),
+            )
         },
     )
 }

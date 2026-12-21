@@ -1,11 +1,11 @@
 package org.churchpresenter.songlibrary
 
-import org.churchpresenter.core.models.songs.SaveOutcome
-import org.churchpresenter.core.models.songs.SongField
-import org.churchpresenter.core.models.songs.SortColumn
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
+import org.churchpresenter.core.models.songs.SaveOutcome
+import org.churchpresenter.core.models.songs.SongField
+import org.churchpresenter.core.models.songs.SortColumn
 import java.io.File
 import java.nio.file.Files
 import kotlin.coroutines.CoroutineContext
@@ -401,7 +401,10 @@ class SongLibraryStateTest {
     @Test
     fun `durations are read once per song from whoever measures them`() {
         val asked = mutableListOf<String>()
-        val measured = SongLibraryState(root) { song -> asked += song.title; if (song.title == "Rise") 272 else null }
+        val measured = SongLibraryState(root) { song ->
+            asked += song.title
+            if (song.title == "Rise") 272 else null
+        }
         runBlocking { measured.reloadAsync(Dispatchers.Unconfined) }
 
         assertEquals(mapOf(fileOf("Rise") to 272).keys, measured.durations.keys)

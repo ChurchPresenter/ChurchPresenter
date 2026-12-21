@@ -1,17 +1,17 @@
 package org.churchpresenter.profiles
 
 import androidx.compose.runtime.Composable
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.media
-import org.churchpresenter.strings.generated.resources.profile_mode_full
-import org.churchpresenter.strings.generated.resources.lower_third_placement_in_band
-import org.churchpresenter.strings.generated.resources.pictures
-import org.churchpresenter.strings.generated.resources.presentation
-import org.churchpresenter.strings.generated.resources.projection_content_web
-import org.churchpresenter.strings.generated.resources.tab_canvas
 import org.churchpresenter.settings.LowerThirdPlacement
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.PlaceableContent
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.lower_third_placement_in_band
+import org.churchpresenter.strings.generated.resources.media
+import org.churchpresenter.strings.generated.resources.pictures
+import org.churchpresenter.strings.generated.resources.presentation
+import org.churchpresenter.strings.generated.resources.profile_mode_full
+import org.churchpresenter.strings.generated.resources.projection_content_web
+import org.churchpresenter.strings.generated.resources.tab_canvas
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 

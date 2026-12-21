@@ -3,7 +3,6 @@ package org.churchpresenter.presentationengine
 import org.churchpresenter.presentationengine.Fixtures.ProtoWriter
 import org.churchpresenter.presentationengine.keynote.KeynoteDeckParser
 import org.churchpresenter.presentationengine.keynote.KnDrawable
-import org.churchpresenter.presentationengine.keynote.KnFields as F
 import java.awt.Color
 import java.io.File
 import java.nio.file.Files
@@ -14,6 +13,7 @@ import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import org.churchpresenter.presentationengine.keynote.KnFields as F
 
 /**
  * The drawables on a Keynote slide: shapes and their fills, images, and movies.
@@ -47,9 +47,15 @@ class KeynoteDrawableParsingTest {
     private fun document(showId: Long) = ProtoWriter().apply { bytesField(2, reference(showId)) }.toByteArray()
 
     private fun show(nodeIds: List<Long>): ByteArray {
-        val size = ProtoWriter().apply { floatField(1, 1920f); floatField(2, 1080f) }.toByteArray()
+        val size = ProtoWriter().apply {
+            floatField(1, 1920f)
+            floatField(2, 1080f)
+        }.toByteArray()
         val tree = ProtoWriter().apply { nodeIds.forEach { bytesField(2, reference(it)) } }.toByteArray()
-        return ProtoWriter().apply { bytesField(3, tree); bytesField(4, size) }.toByteArray()
+        return ProtoWriter().apply {
+            bytesField(3, tree)
+            bytesField(4, size)
+        }.toByteArray()
     }
 
     private fun slideNode(slideId: Long) = ProtoWriter().apply { bytesField(2, reference(slideId)) }.toByteArray()
@@ -60,9 +66,18 @@ class KeynoteDrawableParsingTest {
     }.toByteArray()
 
     private fun geometry(x: Float = 0f, y: Float = 0f, w: Float = 100f, h: Float = 50f): ByteArray {
-        val point = ProtoWriter().apply { floatField(1, x); floatField(2, y) }.toByteArray()
-        val size = ProtoWriter().apply { floatField(1, w); floatField(2, h) }.toByteArray()
-        return ProtoWriter().apply { bytesField(1, point); bytesField(2, size) }.toByteArray()
+        val point = ProtoWriter().apply {
+            floatField(1, x)
+            floatField(2, y)
+        }.toByteArray()
+        val size = ProtoWriter().apply {
+            floatField(1, w)
+            floatField(2, h)
+        }.toByteArray()
+        return ProtoWriter().apply {
+            bytesField(1, point)
+            bytesField(2, size)
+        }.toByteArray()
     }
 
     /** TSP.Color in the rgb model, components 0..1. */
@@ -166,7 +181,7 @@ class KeynoteDrawableParsingTest {
                 Triple(100L, F.TYPE_KN_SLIDE_NODE, slideNode(200L)),
                 Triple(200L, F.TYPE_KN_SLIDE, slideWithDrawables(drawables.map { it.first })),
             ) + drawables + extra,
-        )
+        ),
     )
 
     // ── Shape fills ───────────────────────────────────────────────────────────
@@ -179,7 +194,7 @@ class KeynoteDrawableParsingTest {
                 extra = listOf(
                     Triple(400L, F.TYPE_TSD_SHAPE_STYLE, shapeStyle(fill = solidFill(color(1f, 0f, 0f)))),
                 ),
-            )
+            ),
         )
         val drawable = assertIs<KnDrawable.Shape>(scene.slides.single().drawables.single().drawable)
         assertEquals(Color.RED, assertNotNull(drawable.fill?.color), "a fill that does not resolve draws nothing")
@@ -197,7 +212,7 @@ class KeynoteDrawableParsingTest {
                         shapeStyle(fill = gradientFill(color(0f, 0f, 1f), color(0f, 1f, 0f))),
                     ),
                 ),
-            )
+            ),
         )
         val drawable = assertIs<KnDrawable.Shape>(scene.slides.single().drawables.single().drawable)
         assertEquals(Color.BLUE, assertNotNull(drawable.fill?.color), "the first stop stands in for the ramp")
@@ -212,7 +227,7 @@ class KeynoteDrawableParsingTest {
                     Triple(400L, F.TYPE_TSD_SHAPE_STYLE, shapeStyle(fill = imageFill(dataId = 7L))),
                     Triple(900L, F.TYPE_TSP_PACKAGE_METADATA, packageMetadata(mapOf(7L to "backdrop.png"))),
                 ),
-            )
+            ),
         )
         val drawable = assertIs<KnDrawable.Shape>(scene.slides.single().drawables.single().drawable)
         assertEquals("backdrop.png", drawable.fill?.imageFile)
@@ -226,7 +241,7 @@ class KeynoteDrawableParsingTest {
                 extra = listOf(
                     Triple(400L, F.TYPE_TSD_SHAPE_STYLE, shapeStyle(fill = imageFill(dataId = 7L))),
                 ),
-            )
+            ),
         )
         val drawable = assertIs<KnDrawable.Shape>(scene.slides.single().drawables.single().drawable)
         assertNull(drawable.fill, "an unresolvable image fill is no fill, not a gate")
@@ -244,7 +259,7 @@ class KeynoteDrawableParsingTest {
                         shapeStyle(strokeColor = color(0f, 0f, 0f), strokeWidth = 3f, opacity = 0.5f),
                     ),
                 ),
-            )
+            ),
         )
         val drawable = assertIs<KnDrawable.Shape>(scene.slides.single().drawables.single().drawable)
         assertEquals(Color.BLACK, drawable.strokeColor)
@@ -255,7 +270,7 @@ class KeynoteDrawableParsingTest {
     @Test
     fun `a shape with no style at all is still a shape`() {
         val scene = assertNotNull(
-            parseSlide(drawables = listOf(Triple(300L, F.TYPE_TSD_SHAPE, shape())))
+            parseSlide(drawables = listOf(Triple(300L, F.TYPE_TSD_SHAPE, shape()))),
         )
         val drawable = assertIs<KnDrawable.Shape>(scene.slides.single().drawables.single().drawable)
         assertNull(drawable.fill)
@@ -272,7 +287,7 @@ class KeynoteDrawableParsingTest {
                 extra = listOf(
                     Triple(900L, F.TYPE_TSP_PACKAGE_METADATA, packageMetadata(mapOf(5L to "photo.jpg"))),
                 ),
-            )
+            ),
         )
         val drawable = assertIs<KnDrawable.Image>(scene.slides.single().drawables.single().drawable)
         assertEquals("photo.jpg", drawable.dataFile)
@@ -286,7 +301,7 @@ class KeynoteDrawableParsingTest {
                 extra = listOf(
                     Triple(900L, F.TYPE_TSP_PACKAGE_METADATA, packageMetadata(mapOf(5L to "artwork.heic"))),
                 ),
-            )
+            ),
         )
         val slide = scene.slides.single()
         assertNotNull(slide.gateReason, "an undrawable image must gate rather than leave a hole")
@@ -301,7 +316,7 @@ class KeynoteDrawableParsingTest {
                 extra = listOf(
                     Triple(900L, F.TYPE_TSP_PACKAGE_METADATA, packageMetadata(mapOf(5L to "photo.jpg"))),
                 ),
-            )
+            ),
         )
         assertTrue(
             assertNotNull(scene.slides.single().gateReason).contains("mask"),
@@ -312,7 +327,7 @@ class KeynoteDrawableParsingTest {
     @Test
     fun `an image with no data reference gates its slide`() {
         val scene = assertNotNull(
-            parseSlide(drawables = listOf(Triple(300L, F.TYPE_TSD_IMAGE, image(dataId = null))))
+            parseSlide(drawables = listOf(Triple(300L, F.TYPE_TSD_IMAGE, image(dataId = null)))),
         )
         assertNotNull(scene.slides.single().gateReason)
     }
@@ -320,7 +335,7 @@ class KeynoteDrawableParsingTest {
     @Test
     fun `an image whose data id is not in the package metadata gates its slide`() {
         val scene = assertNotNull(
-            parseSlide(drawables = listOf(Triple(300L, F.TYPE_TSD_IMAGE, image(dataId = 5L))))
+            parseSlide(drawables = listOf(Triple(300L, F.TYPE_TSD_IMAGE, image(dataId = 5L)))),
         )
         assertTrue(assertNotNull(scene.slides.single().gateReason).contains("5"), "the reason names the id")
     }
@@ -339,7 +354,7 @@ class KeynoteDrawableParsingTest {
                         packageMetadata(mapOf(5L to "sermon.mov", 6L to "poster.jpg")),
                     ),
                 ),
-            )
+            ),
         )
         val drawable = assertIs<KnDrawable.Movie>(scene.slides.single().drawables.single().drawable)
         assertEquals("sermon.mov", drawable.videoFile)
@@ -354,7 +369,7 @@ class KeynoteDrawableParsingTest {
                 extra = listOf(
                     Triple(900L, F.TYPE_TSP_PACKAGE_METADATA, packageMetadata(mapOf(5L to "sermon.mov"))),
                 ),
-            )
+            ),
         )
         val drawable = assertIs<KnDrawable.Movie>(scene.slides.single().drawables.single().drawable)
         assertNull(drawable.posterFile)
@@ -364,7 +379,7 @@ class KeynoteDrawableParsingTest {
     @Test
     fun `a movie whose asset cannot be resolved gates its slide`() {
         val scene = assertNotNull(
-            parseSlide(drawables = listOf(Triple(300L, F.TYPE_TSD_MOVIE, movie(dataId = 5L))))
+            parseSlide(drawables = listOf(Triple(300L, F.TYPE_TSD_MOVIE, movie(dataId = 5L)))),
         )
         assertNotNull(scene.slides.single().gateReason)
     }

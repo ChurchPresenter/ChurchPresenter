@@ -10,12 +10,12 @@ import androidx.compose.runtime.setValue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.churchpresenter.calendar.PresetStore
+import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.dialogs.AddLabelDialog
 import org.churchpresenter.dialogs.CrashFeedbackDialog
 import org.churchpresenter.dialogs.KonamiEasterEggDialog
 import org.churchpresenter.dialogs.SavePresetDialog
-import org.churchpresenter.calendar.PresetStore
-import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.settings.calendarFolder
 
 /** The dialogs the main screen opens itself: presets, labels, and the two it offers unasked. */
@@ -68,7 +68,7 @@ internal fun MainDesktopScope.MainDesktopDialogs() {
         // Empty, not a hardcoded pair: a new label picks its colours up from the active theme.
         existingTextColor = editingLabelItem?.textColor.orEmpty(),
         existingBackgroundColor = editingLabelItem?.backgroundColor.orEmpty(),
-        isEdit = editingLabelItem != null
+        isEdit = editingLabelItem != null,
     )
 
     KonamiEasterEggDialog(
@@ -84,7 +84,7 @@ internal fun MainDesktopScope.MainDesktopDialogs() {
                 // Sending waits for the network (Sentry's flush), so it never runs on this thread.
                 feedbackScope.launch(Dispatchers.IO) { CrashReporter.sendUserFeedback(comment, email = email) }
                 state.showCrashFeedback = false
-            }
+            },
         )
     }
 }

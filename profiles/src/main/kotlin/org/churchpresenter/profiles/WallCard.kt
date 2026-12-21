@@ -14,8 +14,6 @@ import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.text.Text
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing08
 import org.churchpresenter.settings.MergeKind
 import org.churchpresenter.settings.OutputMerge
 import org.churchpresenter.settings.TestPattern
@@ -43,6 +41,8 @@ import org.churchpresenter.strings.generated.resources.wall_test_numbers
 import org.churchpresenter.strings.generated.resources.wall_test_off
 import org.churchpresenter.strings.generated.resources.wall_test_ruler
 import org.churchpresenter.strings.generated.resources.wall_test_white
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -148,7 +148,10 @@ private fun WallArrangements(merge: OutputMerge, onChange: (OutputMerge) -> Unit
                 )
                 StandardButton(
                     text = stringResource(Res.string.wall_arrangement_save),
-                    onClick = { onChange(merge.savedAs(name)); name = "" },
+                    onClick = {
+                        onChange(merge.savedAs(name))
+                        name = ""
+                    },
                     hierarchy = ButtonHierarchy.Secondary,
                     intent = ButtonIntent.Neutral,
                     enabled = name.isNotBlank(),

@@ -110,7 +110,9 @@ class ProfileMergeCardEdgeCasesTest {
                 ProfileMergeCard(
                     profile = profile,
                     proj = ProjectionSettings(
-                        ndiOutputs = listOf(ndi()), omtOutputs = listOf(omt), outputProfiles = listOf(profile),
+                        ndiOutputs = listOf(ndi()),
+                        omtOutputs = listOf(omt),
+                        outputProfiles = listOf(profile),
                     ),
                     tiles = listOf(tile(OutputKind.NDI, 0, "Lobby"), tile(OutputKind.OMT, 0, "Stream")),
                     onMergeChange = {},

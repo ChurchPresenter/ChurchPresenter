@@ -43,7 +43,7 @@ class MarkdownSongDocumentTest {
 
             Verse 1
             Be thou my vision O Lord of my heart
-            """
+            """,
         )
         assertEquals(listOf("Amazing Grace", "Be Thou My Vision"), songs.map { it.title })
     }
@@ -63,7 +63,7 @@ class MarkdownSongDocumentTest {
 
             Verse 1
             Be thou my vision
-            """
+            """,
         )
         assertEquals("John Newton", songs.first().author)
         assertEquals("", songs.last().author)
@@ -82,7 +82,7 @@ class MarkdownSongDocumentTest {
             Be Thou My Vision
 
             Be thou my vision O Lord of my heart
-            """
+            """,
         )
         assertEquals(listOf("Amazing Grace", "Be Thou My Vision"), songs.map { it.title })
     }
@@ -100,7 +100,7 @@ class MarkdownSongDocumentTest {
             Be Thou My Vision
 
             Be thou my vision
-            """
+            """,
         )
         assertEquals(2, songs.size)
     }
@@ -115,7 +115,7 @@ class MarkdownSongDocumentTest {
 
             Verse 1
             Amazing grace how sweet the sound
-            """
+            """,
         )
         assertEquals(1, songs.size)
         assertEquals("Amazing Grace", songs.single().title)
@@ -132,7 +132,7 @@ class MarkdownSongDocumentTest {
 
             <!-- slide -->
             Twas grace that taught my heart to fear
-            """
+            """,
         )
         assertEquals(1, songs.size)
     }
@@ -145,7 +145,7 @@ class MarkdownSongDocumentTest {
 
             Verse 1
             Amazing grace how sweet the sound
-            """
+            """,
         )
         assertEquals(1, songs.size)
     }
@@ -189,7 +189,7 @@ class MarkdownSongDocumentTest {
             Amazing Grace
 
             Amazing grace how sweet the sound
-            """
+            """,
         )
         assertEquals("Amazing Grace", songs.single().title)
         assertEquals("John Newton", songs.single().author)
@@ -210,7 +210,7 @@ class MarkdownSongDocumentTest {
             Second verse of the song
 
             The repeated refrain
-            """
+            """,
         ).single()
 
         assertEquals(listOf("Verse 1", "Chorus", "Verse 2"), song.sections.map { it.label })
@@ -226,7 +226,7 @@ class MarkdownSongDocumentTest {
             First verse of the song
 
             Second verse of the song
-            """
+            """,
         ).single()
         assertEquals(listOf("Verse 1", "Verse 2"), song.sections.map { it.label })
     }
@@ -245,7 +245,7 @@ class MarkdownSongDocumentTest {
 
             Chorus
             The repeated refrain
-            """
+            """,
         ).single()
         assertTrue(song.sections.count { it.label.startsWith("Chorus") } >= 1)
         assertTrue(song.sections.any { it.lines == listOf("First verse of the song") })
@@ -273,8 +273,10 @@ class MarkdownSongDocumentTest {
             "songbook.docx",
             out,
         )
-        assertEquals(listOf("0001 - Amazing Grace.song", "0002 - Be Thou My Vision.song"),
-            result.outputFiles.map { it.name })
+        assertEquals(
+            listOf("0001 - Amazing Grace.song", "0002 - Be Thou My Vision.song"),
+            result.outputFiles.map { it.name },
+        )
     }
 
     @Test
@@ -327,7 +329,7 @@ class MarkdownSongDocumentTest {
             O what a foretaste of glory divine
 
             Words by Fanny Crosby, tune by Phoebe Knapp
-            """
+            """,
         ).single()
         assertEquals("Fanny Crosby", song.author)
         assertEquals("Phoebe Knapp", song.composer)
@@ -343,7 +345,7 @@ class MarkdownSongDocumentTest {
             Amazing grace how sweet the sound
 
             Music by William Walker
-            """
+            """,
         ).single()
         assertEquals("William Walker", song.composer)
     }
@@ -356,7 +358,7 @@ class MarkdownSongDocumentTest {
 
             Come thou fount of every blessing
             Tune my heart to sing thy grace
-            """
+            """,
         ).single()
         assertEquals("", song.composer)
         assertTrue("Tune my heart to sing thy grace" in song.sections.flatMap { it.lines })

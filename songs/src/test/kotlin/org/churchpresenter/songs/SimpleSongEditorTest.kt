@@ -9,11 +9,12 @@ import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
-import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -66,6 +67,7 @@ class SimpleSongEditorTest {
         isNewSong: Boolean = false,
         saveError: String? = null,
         appSettings: AppSettings? = null,
+        songbooks: List<String> = listOf("Hymnal"),
         block: ComposeUiTest.(Outcome) -> Unit,
     ) {
         val out = Outcome()
@@ -74,7 +76,7 @@ class SimpleSongEditorTest {
                 MaterialTheme {
                     SimpleSongEditorContent(
                         song = song,
-                        songbooks = listOf("Hymnal"),
+                        songbooks = songbooks,
                         existingSongs = existing,
                         isNewSong = isNewSong,
                         theme = ThemeMode.LIGHT,
@@ -313,8 +315,8 @@ class SimpleSongEditorTest {
         editor(song = aSong(lyrics = listOf("[Verse 1]", "one", "[---]", "two", "[---]", "three"))) { _ ->
             onNodeWithText("Slides").performClick()
             waitForIdle()
-            onNodeWithText("1  Verse 1 (1/3)").assertExists()
-            onNodeWithText("3  Verse 1 (3/3)").assertExists()
+            onNodeWithText("Verse 1 (1/3)").assertExists()
+            onNodeWithText("Verse 1 (3/3)").assertExists()
             onNodeWithText("3 slides").assertExists()
         }
 
@@ -405,15 +407,68 @@ class SimpleSongEditorTest {
     }
 
     @Test
-    fun `choosing a colour from the bar makes it the song's own`() = editor { out ->
-        onNodeWithText("#FFFFFF").performClick()
+    fun `typing a color in the bar makes it the song's own`() = editor { out ->
+        onNodeWithText("#FFFFFF").performTextReplacement("#FF8800")
         waitForIdle()
-        onAllNodesWithText("OK").onLast().performClick()
-        waitForIdle()
-        onAllNodesWithText("OK").onLast().performClick()
-        waitForIdle()
-        assertNotNull(out.saved)
+        onNodeWithText("OK").performClick()
+        assertEquals("#FF8800", assertNotNull(out.saved).textOverrides.color)
     }
+
+    @Test
+    fun `a style pressed twice is off again, and each press leaves the others alone`() = editor { out ->
+        val styles = listOf("Italic", "Underline", "Shadow", "Outline")
+        styles.forEach { onNodeWithContentDescription(it).performClick() }
+        waitForIdle()
+        styles.forEach { onNodeWithContentDescription(it).assertIsOn() }
+
+        onNodeWithContentDescription("Underline").performClick()
+        waitForIdle()
+        listOf("Italic", "Shadow", "Outline").forEach { onNodeWithContentDescription(it).assertIsOn() }
+        listOf("Italic", "Shadow", "Outline").forEach { onNodeWithContentDescription(it).performClick() }
+        waitForIdle()
+        styles.forEach { onNodeWithContentDescription(it).assertIsOff() }
+
+        onNodeWithText("OK").performClick()
+        val look = assertNotNull(out.saved).textOverrides
+        assertEquals(
+            listOf<Boolean?>(false, false, false, false),
+            listOf(look.italic, look.underline, look.shadow, look.outline),
+        )
+    }
+
+    @Test
+    fun `a song with its own look opens showing it`() {
+        val look = SongTextOverrides(color = "#123456", sizePercent = 130, outline = true, bold = true)
+        editor(song = aSong().copy(textOverrides = look)) { out ->
+            onNodeWithText("#123456").assertExists()
+            onNodeWithText("130%").assertExists()
+            onNodeWithContentDescription("Outline").assertIsOn()
+            onNodeWithContentDescription("Bold").assertIsOn()
+            onNodeWithText("OK").performClick()
+            assertEquals(look, assertNotNull(out.saved).textOverrides)
+        }
+    }
+
+    @Test
+    fun `picking another songbook saves the song into it`() =
+        editor(songbooks = listOf("Hymnal", "Chorus Book")) { out ->
+            onNodeWithText("Hymnal").performClick()
+            waitForIdle()
+            onNodeWithText("Chorus Book").performClick()
+            waitForIdle()
+            onNodeWithText("OK").performClick()
+            assertEquals("Chorus Book", assertNotNull(out.saved).songbook)
+        }
+
+    @Test
+    fun `clearing a typed title lets it follow the lyrics again`() =
+        editor(song = aSong(title = "", number = "", lyrics = emptyList()), isNewSong = true) { out ->
+            typeInto(0, "My Title")
+            typeInto(0, "")
+            typeLyrics("Verse 1\nHow great thou art")
+            onNodeWithText("OK").performClick()
+            assertEquals("How great thou art", assertNotNull(out.saved).title)
+        }
 
     private companion object {
         const val SIZE_STEP = 10
@@ -464,6 +519,11 @@ class SimpleLyricsTest {
     @Test
     fun `a slide break with nothing before it adds no gap`() {
         assertEquals("a", simpleTextOf(listOf("[---]", "a")))
+    }
+
+    @Test
+    fun `slide breaks written twice running, or just before a header, leave a single gap`() {
+        assertEquals("a\n\nb\n\nChorus\nc", simpleTextOf(listOf("a", "[---]", "[---]", "b", "[---]", "{Chorus}", "c")))
     }
 
     @Test

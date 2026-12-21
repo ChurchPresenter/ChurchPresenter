@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -22,10 +21,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.presenter.LocalTransparentBlanking
 import org.churchpresenter.presenter.ScaledOutputBox
 import org.churchpresenter.presenter.SongPresenter
@@ -47,11 +45,11 @@ import org.churchpresenter.strings.generated.resources.song_chunk_verse
 import org.churchpresenter.strings.generated.resources.song_output_full_screen
 import org.churchpresenter.strings.generated.resources.song_output_lower_third
 import org.churchpresenter.strings.generated.resources.song_output_nothing
-import org.churchpresenter.theme.DefaultAppShapes
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.DefaultAppShapes
+import org.jetbrains.compose.resources.stringResource
 
 /** Test handles for the editor's two output previews. */
 internal const val OUTPUT_PREVIEW_FULL_TAG = "song_editor_output_full"
@@ -170,9 +168,7 @@ internal fun EditSongOutputPane(state: EditSongState, appSettings: AppSettings, 
 private fun PreviewCaption(kind: String, profileName: String) {
     Text(
         text = listOf(kind.uppercase(), profileName).filter { it.isNotBlank() }.joinToString(" · "),
-        fontSize = AppTheme.typography.micro.fontSize,
-        fontWeight = FontWeight.Bold,
-        letterSpacing = 1.0.sp,
+        style = AppTheme.typography.microBold,
         color = AppTheme.colors.onSurfaceVariant,
     )
 }

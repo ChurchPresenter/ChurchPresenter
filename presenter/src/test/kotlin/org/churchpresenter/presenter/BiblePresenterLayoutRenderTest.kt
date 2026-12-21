@@ -5,17 +5,17 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.onRoot
-import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.core.models.bible.SelectedVerse
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.BibleTranslationSettings
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.core.models.bible.SelectedVerse
 import kotlin.test.Test
 import kotlin.test.assertTrue
 
@@ -190,25 +190,25 @@ class BiblePresenterLayoutRenderTest {
     @Test
     fun `an unlabelled full-screen translation shows the reference alone`() =
         runComposeUiTest {
-        // Same rule on the full-screen path, which builds its reference in a different place.
-        val settings = AppSettings(
-            bibleSettings = BibleSettings().withTranslations(
-                listOf(BibleTranslationSettings(fileName = "untitled.spb", showAbbreviation = true)),
-            ),
-        )
-        setContent {
-            Box(screen) {
-                BiblePresenter(
-                    selectedVerses = listOf(
-                        verse("For God so loved the world", 16, abbreviation = "", fileName = "untitled.spb"),
-                    ),
-                    appSettings = settings,
-                )
+            // Same rule on the full-screen path, which builds its reference in a different place.
+            val settings = AppSettings(
+                bibleSettings = BibleSettings().withTranslations(
+                    listOf(BibleTranslationSettings(fileName = "untitled.spb", showAbbreviation = true)),
+                ),
+            )
+            setContent {
+                Box(screen) {
+                    BiblePresenter(
+                        selectedVerses = listOf(
+                            verse("For God so loved the world", 16, abbreviation = "", fileName = "untitled.spb"),
+                        ),
+                        appSettings = settings,
+                    )
+                }
             }
-        }
 
-        onNodeWithText("John 3:16", substring = true).assertExists()
-    }
+            onNodeWithText("John 3:16", substring = true).assertExists()
+        }
 
     @Test
     fun `a bilingual band drops the abbreviation of whichever translation lacks one`() = runComposeUiTest {
@@ -791,30 +791,30 @@ class BiblePresenterLayoutRenderTest {
     @Test
     fun `a verse arriving with a second translation this output never asked for shows only the first`() =
         runComposeUiTest {
-        val settings = AppSettings(
-            bibleSettings = BibleSettings().withTranslations(
-                listOf(BibleTranslationSettings(fileName = "kjv.spb")),
-            ),
-        )
-        setContent {
-            Box(screen) {
-                BiblePresenter(
-                    selectedVerses = listOf(
-                        verse("For God so loved the world", 16, fileName = "kjv.spb"),
-                        verse(
-                            "Ибо так возлюбил Бог мир",
-                            16,
-                            book = "Иоанна",
-                            abbreviation = "RST",
-                            fileName = "rst.spb",
+            val settings = AppSettings(
+                bibleSettings = BibleSettings().withTranslations(
+                    listOf(BibleTranslationSettings(fileName = "kjv.spb")),
+                ),
+            )
+            setContent {
+                Box(screen) {
+                    BiblePresenter(
+                        selectedVerses = listOf(
+                            verse("For God so loved the world", 16, fileName = "kjv.spb"),
+                            verse(
+                                "Ибо так возлюбил Бог мир",
+                                16,
+                                book = "Иоанна",
+                                abbreviation = "RST",
+                                fileName = "rst.spb",
+                            ),
                         ),
-                    ),
-                    appSettings = settings,
-                )
+                        appSettings = settings,
+                    )
+                }
             }
-        }
 
-        onNodeWithText("For God so loved the world", substring = true).assertExists()
-        onAllNodesWithText("Ибо так возлюбил Бог мир", substring = true).assertCountEquals(0)
-    }
+            onNodeWithText("For God so loved the world", substring = true).assertExists()
+            onAllNodesWithText("Ибо так возлюбил Бог мир", substring = true).assertCountEquals(0)
+        }
 }

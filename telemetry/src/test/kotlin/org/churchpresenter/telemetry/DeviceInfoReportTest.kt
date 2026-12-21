@@ -125,8 +125,13 @@ class DeviceInfoReportTest {
         val text = report()
         for (section in listOf(
             "=== ChurchPresenter Diagnostic Report ===",
-            "-- App --", "-- System --", "-- Displays --", "-- DeckLink --",
-            "-- Video / Web --", "-- Libraries --", "-- Outputs & Integrations --",
+            "-- App --",
+            "-- System --",
+            "-- Displays --",
+            "-- DeckLink --",
+            "-- Video / Web --",
+            "-- Libraries --",
+            "-- Outputs & Integrations --",
         )) {
             assertTrue(section in text, "missing section: $section")
         }
@@ -241,10 +246,14 @@ class DeviceInfoReportTest {
 
     @Test
     fun `unavailable VLC includes the reason`() {
-        assertTrue("VLC: unavailable (libvlc not found)" in render(facts(
-            vlcAvailable = false,
-            vlcReason = "libvlc not found",
-        )))
+        assertTrue(
+            "VLC: unavailable (libvlc not found)" in render(
+                facts(
+                    vlcAvailable = false,
+                    vlcReason = "libvlc not found",
+                ),
+            ),
+        )
     }
 
     @Test

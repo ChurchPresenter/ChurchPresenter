@@ -1,14 +1,14 @@
 package org.churchpresenter.app.churchpresenter.remote
 
-import org.churchpresenter.server.LiveStateDto
 import kotlinx.coroutines.runBlocking
 import org.churchpresenter.app.churchpresenter.TestSingletons
 import org.churchpresenter.bible.Bible
 import org.churchpresenter.bible.SpbFixture
+import org.churchpresenter.liveoutput.PresenterManager
+import org.churchpresenter.server.InstanceLinkViewModel
+import org.churchpresenter.server.LiveStateDto
 import org.churchpresenter.settings.BibleSyncMode
 import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.server.InstanceLinkViewModel
-import org.churchpresenter.liveoutput.PresenterManager
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
@@ -71,15 +71,25 @@ class ApplyRemoteLiveStateBibleCodeTest {
             ),
             verses = listOf(
                 SpbFixture.Verse(
-                    book = 19, chapter = 22, verse = 1, text = "Господь — Пастырь мой",
-                    codeBook = 19, codeChapter = 23, codeVerse = 1
+                    book = 19,
+                    chapter = 22,
+                    verse = 1,
+                    text = "Господь — Пастырь мой",
+                    codeBook = 19,
+                    codeChapter = 23,
+                    codeVerse = 1,
                 ),
                 SpbFixture.Verse(
-                    book = 43, chapter = 3, verse = 15, text = "Ибо так возлюбил Бог мир",
-                    codeBook = 43, codeChapter = 3, codeVerse = 16
+                    book = 43,
+                    chapter = 3,
+                    verse = 15,
+                    text = "Ибо так возлюбил Бог мир",
+                    codeBook = 43,
+                    codeChapter = 3,
+                    codeVerse = 16,
                 ),
             ),
-        )
+        ),
     )
 
     private fun apply(
@@ -175,11 +185,12 @@ class ApplyRemoteLiveStateBibleCodeTest {
 
         assertTrue(
             presenter.selectedVerses.value.isEmpty(),
-            "showing nothing is right; showing the primary's wording would defeat reference-only mode"
+            "showing nothing is right; showing the primary's wording would defeat reference-only mode",
         )
         assertEquals(
-            Presenting.BIBLE, presenter.slideContent.value,
-            "the follower still moves off the song it was showing rather than leaving it up"
+            Presenting.BIBLE,
+            presenter.slideContent.value,
+            "the follower still moves off the song it was showing rather than leaving it up",
         )
     }
 

@@ -15,17 +15,15 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.theme.DefaultAppShapes
-import org.churchpresenter.theme.keyboardFocusRing
 import androidx.compose.material3.CheckboxColors
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.LocalContentColor
@@ -44,18 +42,20 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.isSpecified
-import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.isSpecified
+import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.RaisedFill
-import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.drawShiftedY
+import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.raised
 import org.churchpresenter.theme.sunken
 
@@ -136,7 +136,7 @@ fun RaisedCheckbox(
                         Modifier.raised(shape, fill, palette, hovered = hovered, lift = 2.dp, moves = false)
                     } else {
                         Modifier.sunken(shape, palette, rim = if (hovered) hoverRim else uncheckedRim)
-                    }
+                    },
                 ),
         ) {
             if (checked) CheckMark(fill.ink)
@@ -211,7 +211,7 @@ fun RaisedRadioButton(
                         Modifier.raised(CircleShape, fill, palette, hovered = hovered, lift = 2.dp, moves = false)
                     } else {
                         Modifier.sunken(CircleShape, palette, rim = if (hovered) hoverRim else Color.Unspecified)
-                    }
+                    },
                 ),
             contentAlignment = Alignment.Center,
         ) {
@@ -294,7 +294,7 @@ fun RaisedChip(
                     Modifier.raised(shape, fill, palette, pressed, hovered, lift = 2.dp)
                 } else {
                     Modifier.clip(shape)
-                }
+                },
             )
             .alpha(if (enabled) 1f else DISABLED_ALPHA)
             .clickable(
@@ -361,7 +361,7 @@ fun SegmentTrackItem(
                     hovered -> Modifier.drawShiftedY(-SEGMENT_HOVER_SHIFT)
                         .clip(shape).background(ink.copy(alpha = SEGMENT_HOVER_ALPHA))
                     else -> Modifier.clip(shape)
-                }
+                },
             )
             .hoverable(interaction)
             .selectable(

@@ -808,8 +808,14 @@ class MediaViewModelTest {
     @Test
     fun `a subtitle named after the video is picked up with it`() {
         val folder = createTempDirectory().toFile().apply { deleteOnExit() }
-        val video = File(folder, "sermon.mp4").apply { writeText("x"); deleteOnExit() }
-        File(folder, "sermon.srt").apply { writeText(CUE_TEXT); deleteOnExit() }
+        val video = File(folder, "sermon.mp4").apply {
+            writeText("x")
+            deleteOnExit()
+        }
+        File(folder, "sermon.srt").apply {
+            writeText(CUE_TEXT)
+            deleteOnExit()
+        }
         val vm = MediaViewModel { url, apply -> apply(readSiblingSubtitles(url)) }
 
         vm.loadMedia(video.absolutePath, Constants.MEDIA_TYPE_LOCAL)
@@ -820,9 +826,18 @@ class MediaViewModelTest {
     @Test
     fun `language-suffixed subtitles are picked up in name order`() {
         val folder = createTempDirectory().toFile().apply { deleteOnExit() }
-        val video = File(folder, "sermon.mp4").apply { writeText("x"); deleteOnExit() }
-        File(folder, "sermon.es.srt").apply { writeText(CUE_TEXT); deleteOnExit() }
-        File(folder, "sermon.en.srt").apply { writeText(CUE_TEXT); deleteOnExit() }
+        val video = File(folder, "sermon.mp4").apply {
+            writeText("x")
+            deleteOnExit()
+        }
+        File(folder, "sermon.es.srt").apply {
+            writeText(CUE_TEXT)
+            deleteOnExit()
+        }
+        File(folder, "sermon.en.srt").apply {
+            writeText(CUE_TEXT)
+            deleteOnExit()
+        }
         val vm = MediaViewModel { url, apply -> apply(readSiblingSubtitles(url)) }
 
         vm.loadMedia(video.absolutePath, Constants.MEDIA_TYPE_LOCAL)
@@ -833,8 +848,14 @@ class MediaViewModelTest {
     @Test
     fun `subtitles found for a clip already replaced are dropped`() {
         val folder = createTempDirectory().toFile().apply { deleteOnExit() }
-        val video = File(folder, "sermon.mp4").apply { writeText("x"); deleteOnExit() }
-        File(folder, "sermon.srt").apply { writeText(CUE_TEXT); deleteOnExit() }
+        val video = File(folder, "sermon.mp4").apply {
+            writeText("x")
+            deleteOnExit()
+        }
+        File(folder, "sermon.srt").apply {
+            writeText(CUE_TEXT)
+            deleteOnExit()
+        }
         val pending = mutableListOf<() -> Unit>()
         val vm = MediaViewModel { url, apply -> pending += { apply(readSiblingSubtitles(url)) } }
 
@@ -848,10 +869,19 @@ class MediaViewModelTest {
     @Test
     fun `a subtitle for a different video is left alone`() {
         val folder = createTempDirectory().toFile().apply { deleteOnExit() }
-        val video = File(folder, "sermon.mp4").apply { writeText("x"); deleteOnExit() }
-        File(folder, "announcements.srt").apply { writeText(CUE_TEXT); deleteOnExit() }
+        val video = File(folder, "sermon.mp4").apply {
+            writeText("x")
+            deleteOnExit()
+        }
+        File(folder, "announcements.srt").apply {
+            writeText(CUE_TEXT)
+            deleteOnExit()
+        }
         // Two dotted parts past the stem is somebody else's naming scheme, not a language tag.
-        File(folder, "sermon.en.draft.srt").apply { writeText(CUE_TEXT); deleteOnExit() }
+        File(folder, "sermon.en.draft.srt").apply {
+            writeText(CUE_TEXT)
+            deleteOnExit()
+        }
         val vm = MediaViewModel()
 
         vm.loadMedia(video.absolutePath, Constants.MEDIA_TYPE_LOCAL)

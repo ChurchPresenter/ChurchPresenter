@@ -1,12 +1,13 @@
 package org.churchpresenter.slides.viewmodel
 
 import kotlinx.coroutines.runBlocking
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.PictureSettings
 import org.churchpresenter.core.models.presentation.AnimationType
 import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.PictureSettings
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.slides.FakeSlidesOutput
 import java.awt.image.BufferedImage
 import java.io.File
 import java.nio.file.Files
@@ -18,7 +19,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.churchpresenter.slides.FakeSlidesOutput
 
 /**
  * The image slideshow: which files a folder offers, where next/previous land, and what reaches the
@@ -82,7 +82,7 @@ class PicturesViewModelTest {
             isLooping = looping,
             transitionDuration = duration,
             animationType = animation,
-        )
+        ),
     )
 
     // ── Loading a folder ────────────────────────────────────────────────────────
@@ -99,7 +99,9 @@ class PicturesViewModelTest {
 
     @Test
     fun `choosing a folder loads its images in name order`() {
-        image("c.jpg"); image("a.jpg"); image("b.jpg")
+        image("c.jpg")
+        image("a.jpg")
+        image("b.jpg")
         val vm = vm()
 
         runBlocking { vm.openFolder(folder) }
@@ -110,7 +112,9 @@ class PicturesViewModelTest {
 
     @Test
     fun `a single dropped picture opens its folder on itself`() {
-        image("a.jpg"); image("b.jpg"); image("c.jpg")
+        image("a.jpg")
+        image("b.jpg")
+        image("c.jpg")
         val vm = vm()
 
         runBlocking { vm.openFolder(folder) }
@@ -121,7 +125,8 @@ class PicturesViewModelTest {
 
     @Test
     fun `a folder row, or a picture no longer there, leaves the selection alone`() {
-        image("a.jpg"); image("b.jpg")
+        image("a.jpg")
+        image("b.jpg")
         val vm = vm()
         runBlocking { vm.openFolder(folder) }
 
@@ -136,7 +141,8 @@ class PicturesViewModelTest {
         // PicturesTab keys its LazyVerticalGrid by absolutePath; a duplicate path there is a fatal
         // IllegalArgumentException at render time. A repeated load (re-entrant calls, or the file
         // watcher racing the initial load) must stay idempotent — no path may appear twice.
-        image("a.jpg"); image("b.jpg")
+        image("a.jpg")
+        image("b.jpg")
         val vm = vm()
 
         runBlocking { vm.openFolder(folder) }
@@ -149,7 +155,11 @@ class PicturesViewModelTest {
 
     @Test
     fun `every supported image format is picked up, whatever the case of its extension`() {
-        image("photo.jpg"); image("photo2.JPEG"); image("shot.PNG"); image("anim.gif"); image("old.bmp")
+        image("photo.jpg")
+        image("photo2.JPEG")
+        image("shot.PNG")
+        image("anim.gif")
+        image("old.bmp")
         val vm = vm()
 
         runBlocking { vm.openFolder(folder) }
@@ -160,7 +170,9 @@ class PicturesViewModelTest {
     @Test
     fun `files that are not images are left out`() {
         image("photo.jpg")
-        other("notes.txt"); other("song.sps"); other("README")
+        other("notes.txt")
+        other("song.sps")
+        other("README")
         val vm = vm()
 
         runBlocking { vm.openFolder(folder) }
@@ -215,7 +227,8 @@ class PicturesViewModelTest {
 
     @Test
     fun `clearing resets the position and stops playback`() {
-        image("a.jpg"); image("b.jpg")
+        image("a.jpg")
+        image("b.jpg")
         val vm = vm()
         runBlocking { vm.openFolder(folder) }
         vm.selectImage(1)
@@ -414,7 +427,8 @@ class PicturesViewModelTest {
 
     @Test
     fun `a folder can be handed to the schedule with its name and count`() {
-        image("a.jpg"); image("b.jpg")
+        image("a.jpg")
+        image("b.jpg")
         val vm = vm()
         runBlocking { vm.openFolder(folder) }
 
@@ -479,7 +493,8 @@ class PicturesViewModelTest {
 
     @Test
     fun `going live as a controller sends the whole folder to the primary`() {
-        image("a.jpg"); image("b.jpg")
+        image("a.jpg")
+        image("b.jpg")
         val vm = vm()
         runBlocking { vm.openFolder(folder) }
         val sent = mutableListOf<ScheduleItem>()
@@ -580,13 +595,14 @@ class PicturesViewModelTest {
         assertEquals(
             AnimationType.CROSSFADE,
             vm(settings(animation = "SOME_OLD_VALUE")).animationType,
-            "a settings file from a newer build must not leave the slideshow with no transition"
+            "a settings file from a newer build must not leave the slideshow with no transition",
         )
     }
 
     @Test
     fun `the last used folder is reopened on startup`() {
-        image("a.jpg"); image("b.jpg")
+        image("a.jpg")
+        image("b.jpg")
 
         val vm = vm(settings(directory = folder.absolutePath))
         // The saved folder is checked and listed off the event thread; wait for that to finish.

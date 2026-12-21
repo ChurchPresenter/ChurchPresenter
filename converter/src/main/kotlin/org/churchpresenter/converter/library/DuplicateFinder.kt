@@ -1,9 +1,9 @@
 package org.churchpresenter.converter.library
 
 import org.churchpresenter.core.models.songs.decodeUtf8OrCyrillic
+import org.churchpresenter.songchords.SecondVoice
 import java.io.File
 import java.nio.charset.Charset
-import org.churchpresenter.songchords.SecondVoice
 
 data class SongInfo(
     val file: File,
@@ -12,14 +12,14 @@ data class SongInfo(
     /** Section headers found in [Primary], e.g. ["Verse 1", "Chorus", "Verse 2"] */
     val sections: List<String> = emptyList(),
     /** Verse/section name → lyrics text */
-    val verses: Map<String, String> = emptyMap()
+    val verses: Map<String, String> = emptyMap(),
 )
 
 data class DuplicateGroup(
     val songs: List<SongInfo>,
     val reason: String,
     /** Pairwise similarity of each song to the first song in the group (1.0 for the first). */
-    val similarities: List<Double> = emptyList()
+    val similarities: List<Double> = emptyList(),
 )
 
 // Split into one small function per step, which is what keeps the readers below within the
@@ -197,7 +197,7 @@ object DuplicateFinder {
                     SIMILAR_LYRICS,
                     // The first song is the one the rest of the group is scored against.
                     listOf(lineSimilarity(allLines[first], allLines[first]), sim),
-                )
+                ),
             )
             assigned.add(si)
             assigned.add(sj)
@@ -399,12 +399,12 @@ object DuplicateFinder {
     }
 
     private val structuralMarkerRegex = Regex(
-        """^\{.*\}[.:]?$"""
+        """^\{.*\}[.:]?$""",
     )
     private val bareLabelRegex = Regex(
         """^(припев|куплет|хор|вступление|окончание|бридж|кода|""" +
             """chorus|verse|bridge|intro|outro|refrain|coda)\s*\d*\s*[.:]?\s*${'$'}""",
-        RegexOption.IGNORE_CASE
+        RegexOption.IGNORE_CASE,
     )
 
     private fun isStructuralMarker(line: String): Boolean {
@@ -419,7 +419,7 @@ object DuplicateFinder {
     private val homoglyphMap = mapOf(
         'a' to 'а', 'c' to 'с', 'e' to 'е', 'o' to 'о', 'p' to 'р',
         'x' to 'х', 'y' to 'у', 'b' to 'в', 'h' to 'н', 'k' to 'к',
-        'm' to 'м', 't' to 'т'
+        'm' to 'м', 't' to 'т',
     )
 
     /** Full-case map for fixing actual file content (both lower and upper). */
@@ -428,7 +428,7 @@ object DuplicateFinder {
         'e' to 'е', 'E' to 'Е', 'o' to 'о', 'O' to 'О',
         'p' to 'р', 'P' to 'Р', 'x' to 'х', 'X' to 'Х',
         'y' to 'у', 'B' to 'В', 'H' to 'Н', 'K' to 'К',
-        'M' to 'М', 'T' to 'Т'
+        'M' to 'М', 'T' to 'Т',
     )
 
     /** Check if a line is primarily Cyrillic (more Cyrillic letters than Latin). */

@@ -23,7 +23,7 @@ an iWork '09 or password-protected document still yields its text.
 ## How it is wired in
 
 A real Gradle module of this build: `include(":presentation-engine")`,
-`implementation(projects.presentationEngine)`. It was the **last** module mounted into
+`implementation(project(":presentation-engine"))`. It was the **last** module mounted into
 `:composeApp` through `kotlin.srcDir` — its source used to compile as part of the app while it also
 kept a Gradle wrapper of its own. Both are gone: there is one build, one wrapper, one place its
 classes come from.

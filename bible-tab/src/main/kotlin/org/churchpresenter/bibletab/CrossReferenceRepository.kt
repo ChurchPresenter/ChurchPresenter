@@ -81,7 +81,8 @@ class CrossReferenceRepository(
             if (loaded) return
             withContext(Dispatchers.IO) {
                 val file = json.decodeFromString(
-                    CrossReferenceFile.serializer(), loader().decodeToString(),
+                    CrossReferenceFile.serializer(),
+                    loader().decodeToString(),
                 )
                 val parsed = HashMap<Int, List<CrossRef>>(file.refs.size)
                 for ((key, targets) in file.refs) {
@@ -127,7 +128,7 @@ private fun parseKey(key: String): Int? {
     return refKey(
         key.substring(0, BOOK_DIGITS).toInt(),
         key.substring(BOOK_DIGITS, CHAPTER_END).toInt(),
-        key.substring(CHAPTER_END).toInt()
+        key.substring(CHAPTER_END).toInt(),
     )
 }
 
@@ -250,7 +251,7 @@ internal fun aggregateCrossRefs(perVerse: List<List<CrossRef>>, limit: Int): Lis
         .sortedWith(
             compareByDescending<PassageRef> { it.sourceCount }
                 .thenBy { it.bookId }
-                .thenBy { it.chapter }
+                .thenBy { it.chapter },
         )
         .take(limit)
 }

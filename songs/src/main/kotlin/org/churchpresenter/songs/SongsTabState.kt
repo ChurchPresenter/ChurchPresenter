@@ -28,13 +28,27 @@ internal class SongDialogRequests {
     /** Whether Save is waiting for a songs folder to be chosen. */
     var folderPrompt by mutableStateOf(false)
 
-    fun edit(song: SongItem?) { editing = song; saveError = null }
+    fun edit(song: SongItem?) {
+        editing = song
+        saveError = null
+    }
     fun delete(song: SongItem?) { deleting = song }
-    fun createNew() { creatingNew = true; saveError = null }
+    fun createNew() {
+        creatingNew = true
+        saveError = null
+    }
 
-    fun closeEditor() { editing = null; saveError = null; folderPrompt = false }
+    fun closeEditor() {
+        editing = null
+        saveError = null
+        folderPrompt = false
+    }
     fun closeDelete() { deleting = null }
-    fun closeNew() { creatingNew = false; saveError = null; folderPrompt = false }
+    fun closeNew() {
+        creatingNew = false
+        saveError = null
+        folderPrompt = false
+    }
 }
 
 /**

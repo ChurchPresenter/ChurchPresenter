@@ -1,15 +1,15 @@
 package org.churchpresenter.settings
 
-import org.churchpresenter.settings.utils.Constants
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonPrimitive
+import org.churchpresenter.settings.utils.Constants
 
 // The raw-JSON steps for screens, Companion Satellite, the stage monitor, the lower third and
 // projection (1, 2, 3, 4, 7, 8, 9).
@@ -102,10 +102,12 @@ internal fun migrateCompanionSatelliteStartPage(raw: String): String {
             val toRename = renames.filterKeys { obj.containsKey(it) && !obj.containsKey(renames.getValue(it)) }
             if (toRename.isNotEmpty()) {
                 changed = true
-                add(buildJsonObject {
-                    obj.forEach { (k, v) -> if (k !in toRename) put(k, v) }
-                    toRename.forEach { (oldKey, newKey) -> put(newKey, obj.getValue(oldKey)) }
-                })
+                add(
+                    buildJsonObject {
+                        obj.forEach { (k, v) -> if (k !in toRename) put(k, v) }
+                        toRename.forEach { (oldKey, newKey) -> put(newKey, obj.getValue(oldKey)) }
+                    },
+                )
             } else { add(element) }
         }
     }
@@ -165,10 +167,16 @@ internal fun migrateStageMonitorChords(raw: String): String {
         return buildJsonArray {
             for (element in outputs) {
                 val obj = element.jsonObject
-                if ("showChords" in obj) add(element) else add(buildJsonObject {
-                    obj.forEach { (k, v) -> put(k, v) }
-                    put("showChords", JsonPrimitive(false))
-                })
+                if ("showChords" in obj) {
+                    add(element)
+                } else {
+                    add(
+                        buildJsonObject {
+                            obj.forEach { (k, v) -> put(k, v) }
+                            put("showChords", JsonPrimitive(false))
+                        },
+                    )
+                }
             }
         }
     }
@@ -199,8 +207,11 @@ internal fun migrateStageMonitorZoneNames(raw: String): String {
     val stageMonitor = parseSettingsRoot(raw)?.get("stageMonitorSettings")?.jsonObject ?: return raw
     val root = parseSettingsRoot(raw) ?: return raw
     val slots = mapOf(
-        "TOP_LEFT" to "A", "TOP_RIGHT" to "B",
-        "BOTTOM_LEFT" to "C", "BOTTOM_MIDDLE" to "D", "BOTTOM_RIGHT" to "E",
+        "TOP_LEFT" to "A",
+        "TOP_RIGHT" to "B",
+        "BOTTOM_LEFT" to "C",
+        "BOTTOM_MIDDLE" to "D",
+        "BOTTOM_RIGHT" to "E",
     )
     val zones = stageMonitor["contentZones"]?.jsonObject
     val styles = stageMonitor["zoneStyles"]?.jsonObject
@@ -210,16 +221,22 @@ internal fun migrateStageMonitorZoneNames(raw: String): String {
         stageMonitor.forEach { (k, v) ->
             when (k) {
                 // Values name the zone: "BIBLE": "TOP_LEFT".
-                "contentZones" -> put(k, buildJsonObject {
-                    zones?.forEach { (type, zone) ->
-                        val named = (zone as? JsonPrimitive)?.content
-                        put(type, JsonPrimitive(slots[named] ?: named ?: ""))
-                    }
-                })
+                "contentZones" -> put(
+                    k,
+                    buildJsonObject {
+                        zones?.forEach { (type, zone) ->
+                            val named = (zone as? JsonPrimitive)?.content
+                            put(type, JsonPrimitive(slots[named] ?: named ?: ""))
+                        }
+                    },
+                )
                 // Keys name the zone: "TOP_LEFT": { ...style... }.
-                "zoneStyles" -> put(k, buildJsonObject {
-                    styles?.forEach { (zone, style) -> put(slots[zone] ?: zone, style) }
-                })
+                "zoneStyles" -> put(
+                    k,
+                    buildJsonObject {
+                        styles?.forEach { (zone, style) -> put(slots[zone] ?: zone, style) }
+                    },
+                )
                 else -> put(k, v)
             }
         }
@@ -288,11 +305,20 @@ internal fun migrateProjectionSettings(raw: String): String {
     val proj = root["projectionSettings"]?.jsonObject ?: return raw
     if ("screenAssignments" in proj) return raw // already new format
 
-    val oldKeys = setOf("screen1Assignment", "screen2Assignment",
-        "screen3Assignment", "screen4Assignment", "numberOfWindows")
+    val oldKeys = setOf(
+        "screen1Assignment",
+        "screen2Assignment",
+        "screen3Assignment",
+        "screen4Assignment",
+        "numberOfWindows",
+    )
     val assignments = buildJsonArray {
-        for (key in listOf("screen1Assignment", "screen2Assignment",
-                           "screen3Assignment", "screen4Assignment")) {
+        for (key in listOf(
+            "screen1Assignment",
+            "screen2Assignment",
+            "screen3Assignment",
+            "screen4Assignment",
+        )) {
             val value = proj[key]
             if (value != null) add(value)
         }

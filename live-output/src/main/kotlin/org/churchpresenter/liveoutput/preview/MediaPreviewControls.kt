@@ -1,7 +1,5 @@
 package org.churchpresenter.liveoutput.preview
 
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -17,23 +15,25 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing04
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.icons.generated.resources.ic_pause
 import org.churchpresenter.icons.generated.resources.ic_play
+import org.churchpresenter.sharedui.composables.SlimSlider
+import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.pause
 import org.churchpresenter.strings.generated.resources.play
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.composables.SlimSlider
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 // The media transport under a preview showing a video: play, pause, seek and the audio level.
 
@@ -49,24 +49,24 @@ internal fun AnimatedEqualizer() {
             animationSpec = infiniteRepeatable(
                 animation = tween(
                     durationMillis = 300 + index * 100,
-                    easing = LinearEasing
+                    easing = LinearEasing,
                 ),
-                repeatMode = RepeatMode.Reverse
-            )
+                repeatMode = RepeatMode.Reverse,
+            ),
         )
     }
 
     Row(
         horizontalArrangement = Arrangement.spacedBy(spacing02),
         verticalAlignment = Alignment.Bottom,
-        modifier = Modifier.height(14.dp)
+        modifier = Modifier.height(14.dp),
     ) {
         barHeights.forEach { heightFraction ->
             Box(
                 modifier = Modifier
                     .width(3.dp)
                     .fillMaxHeight(heightFraction.value)
-                    .background(Color(AUDIO_LEVEL_COLOR), AppTheme.shapes.hairline)
+                    .background(Color(AUDIO_LEVEL_COLOR), AppTheme.shapes.hairline),
             )
         }
     }
@@ -84,15 +84,15 @@ internal fun MediaPreviewControls(
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing04)
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         IconButton(
             icon = painterResource(
-                    if (isPlaying) IconRes.drawable.ic_pause else IconRes.drawable.ic_play
-                ),
+                if (isPlaying) IconRes.drawable.ic_pause else IconRes.drawable.ic_play,
+            ),
             contentDescription = stringResource(
-                    if (isPlaying) Res.string.pause else Res.string.play
-                ),
+                if (isPlaying) Res.string.pause else Res.string.play,
+            ),
             onClick = onTogglePlayPause,
             hierarchy = ButtonHierarchy.Secondary,
         )
@@ -103,7 +103,7 @@ internal fun MediaPreviewControls(
                 onValueChange = { onSeekTo(it.toLong()) },
                 valueRange = 0f..duration.toFloat(),
                 modifier = Modifier.weight(1f),
-                trailingLabel = formatTime(currentPosition)
+                trailingLabel = formatTime(currentPosition),
             )
         } else {
             Spacer(modifier = Modifier.weight(1f))

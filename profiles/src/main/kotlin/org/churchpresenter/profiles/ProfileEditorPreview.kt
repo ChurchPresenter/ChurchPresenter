@@ -1,13 +1,10 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.interaction.toggleRow
-import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.OpenInFull
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -18,10 +15,23 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.interaction.toggleRow
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.selection.SwitchControl
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.TextBox
+import org.churchpresenter.settings.TextBoxOptions
+import org.churchpresenter.sharedui.presenter.LocalPresentedBlocks
+import org.churchpresenter.sharedui.presenter.PresentedBlock
+import org.churchpresenter.sharedui.utils.OutputSize
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.profile_adjust
 import org.churchpresenter.strings.generated.resources.profile_adjust_guide
@@ -33,21 +43,10 @@ import org.churchpresenter.strings.generated.resources.profile_page_title
 import org.churchpresenter.strings.generated.resources.profile_preview_larger
 import org.churchpresenter.strings.generated.resources.profile_reset_positions
 import org.churchpresenter.strings.generated.resources.profile_reset_positions_sub
-import org.churchpresenter.sharedui.presenter.LocalPresentedBlocks
-import org.churchpresenter.sharedui.presenter.PresentedBlock
-import org.churchpresenter.sharedui.utils.OutputSize
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.settings.TextBox
-import org.churchpresenter.settings.TextBoxOptions
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing10
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * What the Adjust handles can reach on the page being edited, pointed where its Text rows are --
@@ -73,29 +72,39 @@ internal fun adjustModelFor(
     )
     CustomizePane.SONGS -> songAdjustModel(draft, profile, songTargets, onSettingsChange)
     CustomizePane.CAPTIONS -> draft.sttSettings.let { stt ->
-        boxesOnlyAdjustModel(pageBoxTargets(stt.textBoxes, stt.textBoxOptions) { boxes ->
-            onSettingsChange { s -> s.copy(sttSettings = s.sttSettings.copy(textBoxes = boxes)) }
-        })
+        boxesOnlyAdjustModel(
+            pageBoxTargets(stt.textBoxes, stt.textBoxOptions) { boxes ->
+                onSettingsChange { s -> s.copy(sttSettings = s.sttSettings.copy(textBoxes = boxes)) }
+            },
+        )
     }
     CustomizePane.SUBTITLES -> draft.mediaSettings.let { media ->
-        boxesOnlyAdjustModel(pageBoxTargets(media.textBoxes, media.textBoxOptions) { boxes ->
-            onSettingsChange { s -> s.copy(mediaSettings = s.mediaSettings.copy(textBoxes = boxes)) }
-        })
+        boxesOnlyAdjustModel(
+            pageBoxTargets(media.textBoxes, media.textBoxOptions) { boxes ->
+                onSettingsChange { s -> s.copy(mediaSettings = s.mediaSettings.copy(textBoxes = boxes)) }
+            },
+        )
     }
     CustomizePane.QA -> draft.qaSettings.let { qa ->
-        boxesOnlyAdjustModel(pageBoxTargets(qa.textBoxes, qa.textBoxOptions) { boxes ->
-            onSettingsChange { s -> s.copy(qaSettings = s.qaSettings.copy(textBoxes = boxes)) }
-        })
+        boxesOnlyAdjustModel(
+            pageBoxTargets(qa.textBoxes, qa.textBoxOptions) { boxes ->
+                onSettingsChange { s -> s.copy(qaSettings = s.qaSettings.copy(textBoxes = boxes)) }
+            },
+        )
     }
     CustomizePane.DICTIONARY -> draft.dictionarySettings.let { ds ->
-        boxesOnlyAdjustModel(pageBoxTargets(ds.textBoxes, ds.textBoxOptions) { boxes ->
-            onSettingsChange { s -> s.copy(dictionarySettings = s.dictionarySettings.copy(textBoxes = boxes)) }
-        })
+        boxesOnlyAdjustModel(
+            pageBoxTargets(ds.textBoxes, ds.textBoxOptions) { boxes ->
+                onSettingsChange { s -> s.copy(dictionarySettings = s.dictionarySettings.copy(textBoxes = boxes)) }
+            },
+        )
     }
     CustomizePane.STAGE_MONITOR -> draft.stageMonitorSettings.let { sm ->
-        boxesOnlyAdjustModel(pageBoxTargets(sm.textBoxes, sm.textBoxOptions) { boxes ->
-            onSettingsChange { s -> s.copy(stageMonitorSettings = s.stageMonitorSettings.copy(textBoxes = boxes)) }
-        })
+        boxesOnlyAdjustModel(
+            pageBoxTargets(sm.textBoxes, sm.textBoxOptions) { boxes ->
+                onSettingsChange { s -> s.copy(stageMonitorSettings = s.stageMonitorSettings.copy(textBoxes = boxes)) }
+            },
+        )
     }
     else -> null
 }
@@ -141,35 +150,39 @@ internal fun EditorPreview(
     // Where the presenter drew each block, for the handles to find them. The large preview keeps
     // its own: both are on screen at once, at different sizes.
     val blocks = remember { mutableStateMapOf<PresentedBlock, Rect>() }
-    CompositionLocalProvider(LocalPresentedBlocks provides blocks) { ProfilePreviewColumn(
-        pane = pane,
-        pageLabel = pageLabel,
-        element = element,
-        draft = draft,
-        profile = profile,
-        usedBy = usedBy,
-        onProfileFieldChange = onProfileChange,
-        slot = slot,
-        onSlotChange = { slot = it },
-        backgroundMode = backgroundMode,
-        onBackgroundModeChange = { backgroundMode = it },
-        onOpenOutputs = onOpenOutputs,
-        // Not for the stage layout, whose picture is a miniature -- the page draws it to scale.
-        toolbarActions = { if (pane != null && pane != CustomizePane.STAGE_MONITOR) LargerKey { large = true } },
-        overlay = { width -> if (adjust && adjustModel != null) PreviewAdjustOverlay(adjustModel, width, output) },
-        underPreview = {
-            if (adjustModel != null) AdjustSwitch(
-                adjust,
-                { adjust = it },
-                adjustModel.band != null,
-                adjustModel.hasBlocks,
-                boxesOnly = adjustModel.boxesOnly,
-                noBoxes = adjustModel.boxesOnly && adjustModel.boxes == null,
-            )
-            adjustModel?.positions?.let { ResetPositionsKey(it) }
-        },
-        contextCard = contextCard,
-    ) }
+    CompositionLocalProvider(LocalPresentedBlocks provides blocks) {
+        ProfilePreviewColumn(
+            pane = pane,
+            pageLabel = pageLabel,
+            element = element,
+            draft = draft,
+            profile = profile,
+            usedBy = usedBy,
+            onProfileFieldChange = onProfileChange,
+            slot = slot,
+            onSlotChange = { slot = it },
+            backgroundMode = backgroundMode,
+            onBackgroundModeChange = { backgroundMode = it },
+            onOpenOutputs = onOpenOutputs,
+            // Not for the stage layout, whose picture is a miniature -- the page draws it to scale.
+            toolbarActions = { if (pane != null && pane != CustomizePane.STAGE_MONITOR) LargerKey { large = true } },
+            overlay = { width -> if (adjust && adjustModel != null) PreviewAdjustOverlay(adjustModel, width, output) },
+            underPreview = {
+                if (adjustModel != null) {
+                    AdjustSwitch(
+                        adjust,
+                        { adjust = it },
+                        adjustModel.band != null,
+                        adjustModel.hasBlocks,
+                        boxesOnly = adjustModel.boxesOnly,
+                        noBoxes = adjustModel.boxesOnly && adjustModel.boxes == null,
+                    )
+                }
+                adjustModel?.positions?.let { ResetPositionsKey(it) }
+            },
+            contextCard = contextCard,
+        )
+    }
     if (large && pane != null) {
         LargePreview(
             pane = pane,
@@ -235,7 +248,6 @@ internal fun AdjustSwitch(
             Text(
                 stringResource(Res.string.profile_adjust_no_boxes),
                 fontSize = AppTheme.typography.caption.fontSize,
-                lineHeight = 16.sp,
                 fontWeight = FontWeight.Medium,
                 color = AppTheme.colors.warning,
                 modifier = Modifier.testTag(ADJUST_NO_BOXES_TAG),
@@ -244,21 +256,18 @@ internal fun AdjustSwitch(
             Text(
                 stringResource(Res.string.profile_adjust_guide_boxes),
                 fontSize = AppTheme.typography.captionSmall.fontSize,
-                lineHeight = 15.sp,
                 color = profilesPalette().faintText,
             )
         } else if (checked) {
             Text(
                 stringResource(if (band) Res.string.profile_adjust_guide_band else Res.string.profile_adjust_guide),
                 fontSize = AppTheme.typography.captionSmall.fontSize,
-                lineHeight = 15.sp,
                 color = profilesPalette().faintText,
             )
             if (blocks) {
                 Text(
                     stringResource(Res.string.profile_adjust_guide_blocks),
                     fontSize = AppTheme.typography.captionSmall.fontSize,
-                    lineHeight = 15.sp,
                     color = profilesPalette().faintText,
                 )
             }
@@ -290,7 +299,6 @@ internal fun ResetPositionsKey(
             Text(
                 stringResource(Res.string.profile_reset_positions_sub),
                 fontSize = AppTheme.typography.captionSmall.fontSize,
-                lineHeight = 15.sp,
                 color = profilesPalette().faintText,
             )
         }

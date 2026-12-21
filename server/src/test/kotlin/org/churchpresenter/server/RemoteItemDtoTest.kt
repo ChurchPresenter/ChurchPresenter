@@ -1,8 +1,8 @@
 package org.churchpresenter.server
 
-import org.churchpresenter.core.models.songs.SongItem
 import kotlinx.serialization.json.Json
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.settings.utils.Constants
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -80,7 +80,8 @@ class RemoteItemDtoTest {
         )
 
         assertEquals(
-            5, item.bookId,
+            5,
+            item.bookId,
             "a Russian book name cannot be matched against an English Bible; the number can",
         )
     }
@@ -213,9 +214,11 @@ class RemoteItemDtoTest {
                              "announcementText":"x","url":"https://example.org""""
 
         assertIs<ScheduleItem.SongItem>(parse("""{"songNumber":1,$laterFields}"""))
-        assertIs<ScheduleItem.BibleVerseItem>(parse(
-            """{"bookName":"John","chapter":3,"verseNumber":16,$laterFields}""",
-        ))
+        assertIs<ScheduleItem.BibleVerseItem>(
+            parse(
+                """{"bookName":"John","chapter":3,"verseNumber":16,$laterFields}""",
+            ),
+        )
         assertIs<ScheduleItem.PictureItem>(
             parse(
                 """{"folderPath":"/p","filePath":"/d","mediaUrl":"/m","strongsNumber":"G1","announcementText":"x","url":"u"}""",
@@ -224,9 +227,11 @@ class RemoteItemDtoTest {
         assertIs<ScheduleItem.PresentationItem>(
             parse("""{"filePath":"/d","mediaUrl":"/m","strongsNumber":"G1","announcementText":"x","url":"u"}"""),
         )
-        assertIs<ScheduleItem.MediaItem>(parse(
-            """{"mediaUrl":"/m","strongsNumber":"G1","announcementText":"x","url":"u"}""",
-        ))
+        assertIs<ScheduleItem.MediaItem>(
+            parse(
+                """{"mediaUrl":"/m","strongsNumber":"G1","announcementText":"x","url":"u"}""",
+            ),
+        )
         assertIs<ScheduleItem.DictionaryItem>(parse("""{"strongsNumber":"G1","announcementText":"x","url":"u"}"""))
         assertIs<ScheduleItem.AnnouncementItem>(parse("""{"announcementText":"x","url":"u"}"""))
         assertIs<ScheduleItem.WebsiteItem>(parse("""{"url":"https://example.org"}"""))

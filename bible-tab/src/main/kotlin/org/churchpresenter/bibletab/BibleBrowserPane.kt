@@ -6,12 +6,13 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.items
@@ -20,8 +21,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -29,37 +30,36 @@ import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.isSecondary
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.flow.first
 import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.icons.generated.resources.ic_copy
+import org.churchpresenter.icons.generated.resources.ic_go_live
+import org.churchpresenter.icons.generated.resources.ic_link
+import org.churchpresenter.icons.generated.resources.ic_playlist_add
+import org.churchpresenter.sharedui.composables.ContextMenu
+import org.churchpresenter.sharedui.composables.ContextMenuHeader
+import org.churchpresenter.sharedui.composables.ContextMenuItem
+import org.churchpresenter.sharedui.composables.DragHandle
+import org.churchpresenter.sharedui.composables.bibleListCard
+import org.churchpresenter.sharedui.composables.contextMenuShortcut
+import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.add_to_schedule
+import org.churchpresenter.strings.generated.resources.bible_cross_references
 import org.churchpresenter.strings.generated.resources.book
 import org.churchpresenter.strings.generated.resources.chapter
 import org.churchpresenter.strings.generated.resources.copy_verse
 import org.churchpresenter.strings.generated.resources.go_live
-import org.churchpresenter.icons.generated.resources.ic_copy
-import org.churchpresenter.icons.generated.resources.ic_go_live
-import org.churchpresenter.icons.generated.resources.ic_link
-import org.churchpresenter.strings.generated.resources.bible_cross_references
-import org.churchpresenter.sharedui.composables.ContextMenu
-import org.churchpresenter.sharedui.composables.ContextMenuHeader
-import org.churchpresenter.sharedui.composables.ContextMenuItem
-import org.churchpresenter.sharedui.composables.contextMenuShortcut
-import org.churchpresenter.sharedui.models.ShortcutAction
-import org.churchpresenter.icons.generated.resources.ic_playlist_add
-import kotlinx.coroutines.flow.first
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.composables.DragHandle
-import org.churchpresenter.sharedui.composables.bibleListCard
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
-import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing16
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /**
  * The three-column browser: books, chapters, verses, and whatever is docked beside them.
@@ -134,31 +134,31 @@ internal fun ColumnScope.BibleBrowserPane(
     footer: @Composable () -> Unit,
 ) {
     val density = LocalDensity.current
-        Row(Modifier.fillMaxWidth().weight(1f).padding(start = spacing04, end = spacing04, bottom = spacing04)) {
-            leadingColumn?.invoke()
-            BookCard(
-                books = books,
-                filteredBooks = filteredBooks,
-                selectedBookIndex = selectedBookIndex,
-                bookWidthPx = bookWidthPx,
-                onBookWidthChange = onBookWidthChange,
-                onSaveColumnWidths = onSaveColumnWidths,
-                onBookSelected = onBookSelected,
-            )
+    Row( Modifier.fillMaxWidth().weight(1f).padding(start = spacing04, end = spacing04, bottom = spacing04)) {
+        leadingColumn?.invoke()
+        BookCard(
+            books = books,
+            filteredBooks = filteredBooks,
+            selectedBookIndex = selectedBookIndex,
+            bookWidthPx = bookWidthPx,
+            onBookWidthChange = onBookWidthChange,
+            onSaveColumnWidths = onSaveColumnWidths,
+            onBookSelected = onBookSelected,
+        )
 
-            val chapterCard: @Composable () -> Unit = {
-                ChapterCard(
-                    underHeader = isSplitActive,
-                    filteredChapters = filteredChapters,
-                    selectedChapter = selectedChapter,
-                    chapterWidthPx = chapterWidthPx,
-                    onChapterWidthChange = onChapterWidthChange,
-                    onSaveColumnWidths = onSaveColumnWidths,
-                    onChapterSelected = onChapterSelected,
-                )
-            }
-            val verseArea: @Composable ColumnScope.() -> Unit = {
-                BoxWithConstraints(modifier = Modifier.weight(1f).fillMaxWidth()) {
+        val chapterCard: @Composable () -> Unit = {
+            ChapterCard(
+                underHeader = isSplitActive,
+                filteredChapters = filteredChapters,
+                selectedChapter = selectedChapter,
+                chapterWidthPx = chapterWidthPx,
+                onChapterWidthChange = onChapterWidthChange,
+                onSaveColumnWidths = onSaveColumnWidths,
+                onChapterSelected = onChapterSelected,
+            )
+        }
+        val verseArea: @Composable ColumnScope.() -> Unit = {
+            BoxWithConstraints(modifier = Modifier.weight(1f).fillMaxWidth()) {
                 val maxSplitWidth = maxSplitWidthPx(density, constraints.maxWidth, crossRefsDocked, crossRefWidthPx)
                 val effectiveSplitWidth = if (isSplitActive) splitWidthPx.coerceAtMost(maxSplitWidth) else 0f
                 Row(modifier = Modifier.fillMaxSize()) {
@@ -185,7 +185,9 @@ internal fun ColumnScope.BibleBrowserPane(
                         onCopyVerse = onCopyVerse,
                         onAddToSchedule = onAddToSchedule,
                         menuHeading = VerseMenuHeading(
-                            books.getOrNull(selectedBookIndex).orEmpty(), selectedChapter, translationTitle,
+                            books.getOrNull(selectedBookIndex).orEmpty(),
+                            selectedChapter,
+                            translationTitle,
                         ),
                         header = { if (!isSplitActive) verseHeader(true) },
                         verseScrollAhead = verseScrollAhead, verseDragRow = verseDragRow,
@@ -193,8 +195,14 @@ internal fun ColumnScope.BibleBrowserPane(
 
                     if (crossRefsDocked) {
                         DockedCrossRefs(
-                            crossRefs, crossRefWidthPx, onCrossRefWidthChange, onSaveCrossRefWidth,
-                            onOpenCrossRef, onGoLiveCrossRef, onScheduleCrossRef, onUndockCrossRefs,
+                            crossRefs,
+                            crossRefWidthPx,
+                            onCrossRefWidthChange,
+                            onSaveCrossRefWidth,
+                            onOpenCrossRef,
+                            onGoLiveCrossRef,
+                            onScheduleCrossRef,
+                            onUndockCrossRefs,
                         )
                     }
 
@@ -218,28 +226,13 @@ internal fun ColumnScope.BibleBrowserPane(
                         )
                     }
                 }
-                }
-
-                footer()
             }
 
-            if (isSplitActive) {
-                // Split mode leaves the verse card narrow, so the header gets a row of its own
-                // spanning the chapters, the verses and the live pane, without the Verse label.
-                Column(modifier = Modifier.weight(1f).fillMaxHeight()) {
-                    Box(modifier = Modifier.fillMaxWidth().padding(bottom = spacing08).bibleListCard()) {
-                        verseHeader(false)
-                    }
-                    Row(modifier = Modifier.weight(1f).fillMaxWidth()) {
-                        chapterCard()
-                        Column(modifier = Modifier.weight(1f).fillMaxHeight()) { verseArea() }
-                    }
-                }
-            } else {
-                chapterCard()
-                Column(modifier = Modifier.weight(1f).fillMaxHeight()) { verseArea() }
-            }
+            footer()
         }
+
+        VersePaneLayout(isSplitActive, verseHeader, chapterCard, verseArea)
+    }
 }
 
 @OptIn(ExperimentalComposeUiApi::class)
@@ -278,18 +271,19 @@ private fun VerseCard(
         var verseContextMenuOffset by remember { mutableStateOf(DpOffset.Zero) }
         var verseContextMenuIndex by remember { mutableStateOf(-1) }
 
-        Box(modifier = Modifier.fillMaxSize()
-            .pointerInput(Unit) {
-                awaitPointerEventScope {
-                    while (true) {
-                        val event = awaitPointerEvent(PointerEventPass.Main)
-                        if (event.type == PointerEventType.Press && event.button?.isSecondary == true) {
-                            val pos = event.changes.first().position
-                            verseContextMenuOffset = with(density) { DpOffset(pos.x.toDp(), pos.y.toDp()) }
+        Box(
+            modifier = Modifier.fillMaxSize()
+                .pointerInput(Unit) {
+                    awaitPointerEventScope {
+                        while (true) {
+                            val event = awaitPointerEvent(PointerEventPass.Main)
+                            if (event.type == PointerEventType.Press && event.button?.isSecondary == true) {
+                                val pos = event.changes.first().position
+                                verseContextMenuOffset = with(density) { DpOffset(pos.x.toDp(), pos.y.toDp()) }
+                            }
                         }
                     }
-                }
-            }
+                },
         ) {
             BibleVerseColumn(
                 verses = filteredVerses,
@@ -324,7 +318,7 @@ private fun VerseCard(
                     onVerseRightClicked(index)
                     verseContextMenuIndex = index
                     showVerseContextMenu = true
-                }
+                },
             )
 
             VerseContextMenu(
@@ -386,27 +380,39 @@ private fun VerseContextMenu(
             accent = AppTheme.colors.primary,
             shortcut = contextMenuShortcut(ShortcutAction.GO_LIVE),
             emphasized = true,
-            onClick = { onGoLive(); onDismissRequest() },
+            onClick = {
+                onGoLive()
+                onDismissRequest()
+            },
         )
         ContextMenuItem(
             label = stringResource(Res.string.add_to_schedule),
             icon = painterResource(IconRes.drawable.ic_playlist_add),
             accent = AppTheme.colors.success,
             shortcut = contextMenuShortcut(ShortcutAction.ADD_TO_SCHEDULE),
-            onClick = { onAddToSchedule(); onDismissRequest() },
+            onClick = {
+                onAddToSchedule()
+                onDismissRequest()
+            },
         )
         ContextMenuItem(
             label = stringResource(Res.string.copy_verse),
             icon = painterResource(IconRes.drawable.ic_copy),
             accent = AppTheme.colors.info,
-            onClick = { onCopyVerse(); onDismissRequest() },
+            onClick = {
+                onCopyVerse()
+                onDismissRequest()
+            },
         )
         if (showCrossRefs && menuVerse != null && refCountFor(menuVerse) > 0) {
             ContextMenuItem(
                 label = stringResource(Res.string.bible_cross_references),
                 icon = painterResource(IconRes.drawable.ic_link),
                 accent = AppTheme.colors.warning,
-                onClick = { onCrossRefs(index); onDismissRequest() },
+                onClick = {
+                    onCrossRefs(index)
+                    onDismissRequest()
+                },
             )
         }
     }
@@ -437,7 +443,7 @@ private fun BookCard(
             items = filteredBooks,
             selectedIndex = filteredBooks.indexOf(books.getOrNull(selectedBookIndex) ?: "").coerceAtLeast(0),
             singleLine = true,
-            onItemSelected = onBookSelected
+            onItemSelected = onBookSelected,
         )
     }
 
@@ -477,7 +483,7 @@ private fun ChapterCard(
             items = filteredChapters,
             selectedIndex = filteredChapters.indexOf(selectedChapter.toString()).coerceAtLeast(0),
             centerText = true,
-            onItemSelected = onChapterSelected
+            onItemSelected = onChapterSelected,
         )
     }
 
@@ -539,4 +545,30 @@ private fun maxSplitWidthPx(
     val crossRefReserve = if (crossRefsDocked) crossRefWidthPx + with(density) { 8.dp.toPx() } else 0f
     val verseCardMinPx = with(density) { (100.dp + 6.dp).toPx() }
     return (availablePx - crossRefReserve - verseCardMinPx).coerceAtLeast(0f)
+}
+
+/** The chapters beside the verses; split, the verse header gets a row of its own above them. */
+@Composable
+private fun RowScope.VersePaneLayout(
+    isSplitActive: Boolean,
+    verseHeader: @Composable (showLabel: Boolean) -> Unit,
+    chapterCard: @Composable () -> Unit,
+    verseArea: @Composable ColumnScope.() -> Unit,
+) {
+    if (isSplitActive) {
+        // Split mode leaves the verse card narrow, so the header gets a row of its own
+        // spanning the chapters, the verses and the live pane, without the Verse label.
+        Column(modifier = Modifier.weight(1f).fillMaxHeight()) {
+            Box(modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).bibleListCard()) {
+                verseHeader(false)
+            }
+            Row(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                chapterCard()
+                Column(modifier = Modifier.weight(1f).fillMaxHeight()) { verseArea() }
+            }
+        }
+    } else {
+        chapterCard()
+        Column(modifier = Modifier.weight(1f).fillMaxHeight()) { verseArea() }
+    }
 }

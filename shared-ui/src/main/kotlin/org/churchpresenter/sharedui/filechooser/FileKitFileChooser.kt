@@ -36,7 +36,7 @@ object FileKitFileChooser : FileChooser() {
     internal fun dialogSettings(title: String): FileKitDialogSettings =
         FileKitDialogSettings(
             title = title,
-            parent = parentWindow()?.let { FileKitDialogParent.awt(it) }
+            parent = parentWindow()?.let { FileKitDialogParent.awt(it) },
         )
 
     /**
@@ -71,7 +71,7 @@ object FileKitFileChooser : FileChooser() {
         filters: List<FileNameExtensionFilter>,
         selectDirectory: Boolean,
         multiple: Boolean,
-        openNative: suspend (PickerMode, FileKitType, PlatformFile) -> List<File>?
+        openNative: suspend (PickerMode, FileKitType, PlatformFile) -> List<File>?,
     ): List<Path>? {
         val mode = pickerMode(selectDirectory, multiple)
         val picked = openNative(mode, filters.toFileKitType(), PlatformFile(path.toFile()))
@@ -96,8 +96,8 @@ object FileKitFileChooser : FileChooser() {
             baseName: String,
             defaultExtension: String?,
             allowed: Set<String>?,
-            directory: PlatformFile
-        ) -> File?
+            directory: PlatformFile,
+        ) -> File?,
     ): Path? {
         val extensions = filters.allExtensions()
         val (baseName, extension) = saveNameParts(suggestedName, extensions)
@@ -110,40 +110,41 @@ object FileKitFileChooser : FileChooser() {
         filters: List<FileNameExtensionFilter>,
         title: String,
         selectDirectory: Boolean,
-        multiple: Boolean
+        multiple: Boolean,
     ): List<Path>? = withNativeDialog(
         context = "FileKitFileChooser.chooseImpl",
         attempt = {
             openWith(path, filters, selectDirectory, multiple) { mode, type, directory ->
                 withOwnerRetry(title) { settings ->
                     when (mode) {
-                        PickerMode.DIRECTORY -> FileKit
-                            .openDirectoryPicker(directory = directory, dialogSettings = settings)
-                            ?.file?.let { listOf(it) }
+                        PickerMode.DIRECTORY ->
+                            FileKit
+                                .openDirectoryPicker(directory = directory, dialogSettings = settings)
+                                ?.file?.let { listOf(it) }
                         PickerMode.MULTIPLE_FILES -> FileKit.openFilePicker(
                             type = type,
                             mode = FileKitMode.Multiple(),
                             directory = directory,
-                            dialogSettings = settings
+                            dialogSettings = settings,
                         )?.map { it.file }
                         PickerMode.SINGLE_FILE -> FileKit.openFilePicker(
                             type = type,
                             mode = FileKitMode.Single,
                             directory = directory,
-                            dialogSettings = settings
+                            dialogSettings = settings,
                         )?.file?.let { listOf(it) }
                     }
                 }
             }
         },
-        fallback = { SwingFileChooser.fallbackChoose(path, filters, title, selectDirectory, multiple) }
+        fallback = { SwingFileChooser.fallbackChoose(path, filters, title, selectDirectory, multiple) },
     )
 
     override suspend fun saveImpl(
         location: Path,
         suggestedName: String,
         filters: List<FileNameExtensionFilter>,
-        title: String
+        title: String,
     ): Path? = withNativeDialog(
         context = "FileKitFileChooser.saveImpl",
         attempt = {
@@ -154,12 +155,12 @@ object FileKitFileChooser : FileChooser() {
                         defaultExtension = extension,
                         allowedExtensions = allowed,
                         directory = directory,
-                        dialogSettings = settings
+                        dialogSettings = settings,
                     )?.file
                 }
             }
         },
-        fallback = { SwingFileChooser.fallbackSave(location, suggestedName, filters, title) }
+        fallback = { SwingFileChooser.fallbackSave(location, suggestedName, filters, title) },
     )
 
     /**
@@ -180,7 +181,7 @@ object FileKitFileChooser : FileChooser() {
     internal fun resolveParentWindow(): java.awt.Window? =
         chooseParentWindow(
             KeyboardFocusManager.getCurrentKeyboardFocusManager().activeWindow,
-            java.awt.Window.getWindows()
+            java.awt.Window.getWindows(),
         )
 }
 
@@ -243,7 +244,7 @@ internal fun allowedExtensions(extensions: List<String>): Set<String>? =
  */
 internal fun chooseParentWindow(
     activeWindow: java.awt.Window?,
-    windows: Array<java.awt.Window>
+    windows: Array<java.awt.Window>,
 ): java.awt.Window? =
     activeWindow
         ?: windows.firstOrNull { it.isShowing && it.isFocused }

@@ -12,6 +12,9 @@ import androidx.compose.ui.test.performClick
 import org.churchpresenter.bible.SpbFixture
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.testing.renderedText
+import org.churchpresenter.sharedui.testing.showsContainingText
+import org.churchpresenter.sharedui.testing.showsExactly
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
@@ -20,9 +23,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.testing.renderedText
-import org.churchpresenter.sharedui.testing.showsContainingText
-import org.churchpresenter.sharedui.testing.showsExactly
 
 /**
  * The cross-reference column beside the verse list.
@@ -97,7 +97,7 @@ class BibleTabCrossReferenceTest {
     private fun ComposeUiTest.crossRefRow(reference: String) = onNode(
         SemanticsMatcher("cross-reference row for $reference") { node ->
             node.config.getOrNull(SemanticsProperties.Text)?.joinToString("") { it.text } == reference
-        }
+        },
     )
 
     private fun ComposeUiTest.showsCrossRef(reference: String, verseFragment: String): Boolean =
@@ -394,7 +394,8 @@ class BibleTabCrossReferenceTest {
 
     private fun withSplitPanel(settings: AppSettings) = settings.copy(
         bibleSettings = settings.bibleSettings.copy(
-            crossReferencesPanel = true, splitBrowseMode = true,
+            crossReferencesPanel = true,
+            splitBrowseMode = true,
         ),
     )
 

@@ -1,30 +1,30 @@
 package org.churchpresenter.qa
 
 import androidx.compose.foundation.ExperimentalFoundationApi
-import org.churchpresenter.theme.spacing04
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.Stable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import kotlinx.coroutines.CoroutineScope
+import org.churchpresenter.core.models.qa.Question
+import org.churchpresenter.core.models.qa.QuestionStatus
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.sharedui.composables.bibleListCard
+import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.qa_export_dialog_title
 import org.churchpresenter.strings.generated.resources.qa_import_dialog_title
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.core.models.qa.Question
-import org.churchpresenter.core.models.qa.QuestionStatus
-import org.churchpresenter.sharedui.models.Presenting
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.composables.bibleListCard
-import kotlinx.coroutines.CoroutineScope
+import org.churchpresenter.theme.spacing04
 
 private const val SORT_BY_VOTES = 3
 internal const val DISPLAY_PREVIEW_CHARS = 50
@@ -87,7 +87,7 @@ fun QATab(
         Column(
             modifier = Modifier.weight(1f).fillMaxWidth()
                 .padding(start = spacing04, top = spacing04, end = spacing04, bottom = spacing04)
-                .bibleListCard()
+                .bibleListCard(),
         ) {
             tab.TopBar()
             tab.FilterBar()
@@ -182,7 +182,7 @@ internal class QATabScope(
                 1 -> sorted(questions.filter { it.status == QuestionStatus.PENDING })
                 2 -> sorted(questions.filter { it.status == QuestionStatus.APPROVED })
                 3 -> sorted(
-                    questions.filter { it.status == QuestionStatus.PENDING || it.status == QuestionStatus.APPROVED }
+                    questions.filter { it.status == QuestionStatus.PENDING || it.status == QuestionStatus.APPROVED },
                 )
                 4 -> sorted(questions.filter { it.status == QuestionStatus.DONE })
                 5 -> sorted(questions.filter { it.status == QuestionStatus.DENIED })

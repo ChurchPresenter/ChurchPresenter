@@ -5,8 +5,8 @@ import org.churchpresenter.core.models.songs.SongTranslation
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
-import kotlin.test.assertTrue
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 /** Where [findSongMatch] says a search found a song, and the snippet it cuts around the match. */
 class SongSearchMatchTest {

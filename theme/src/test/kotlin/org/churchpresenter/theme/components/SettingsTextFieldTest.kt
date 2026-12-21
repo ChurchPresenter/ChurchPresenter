@@ -5,19 +5,19 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertHeightIsEqualTo
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performTextInput
-import androidx.compose.ui.test.v2.runComposeUiTest
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.performTextReplacement
-import androidx.compose.ui.test.assertIsEnabled
-import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -55,7 +55,10 @@ class SettingsTextFieldTest {
         setContent {
             MaterialTheme {
                 SettingsTextField(
-                    value = value, onValueChange = { value = it }, label = "Hex", placeholder = { Text("#RRGGBB") },
+                    value = value,
+                    onValueChange = { value = it },
+                    label = "Hex",
+                    placeholder = { Text("#RRGGBB") },
                 )
                 SettingsTextField(value = value, onValueChange = { value = it }, placeholder = { Text("plain hint") })
             }
@@ -72,8 +75,13 @@ class SettingsTextFieldTest {
         setContent {
             MaterialTheme {
                 SettingsTextField(
-                    value = "x", onValueChange = { }, label = "With extras", enabled = false, isError = true,
-                    trailingIcon = { Text("swatch") }, supportingText = { Text("must be six digits") },
+                    value = "x",
+                    onValueChange = { },
+                    label = "With extras",
+                    enabled = false,
+                    isError = true,
+                    trailingIcon = { Text("swatch") },
+                    supportingText = { Text("must be six digits") },
                 )
                 SettingsTextField(value = "y", onValueChange = { }, trailingIcon = { Text("plain swatch") })
             }
@@ -90,12 +98,20 @@ class SettingsTextFieldTest {
         setContent {
             MaterialTheme {
                 SettingsTextField(
-                    value = "one", onValueChange = { }, label = "Single", fillWidth = true,
+                    value = "one",
+                    onValueChange = { },
+                    label = "Single",
+                    fillWidth = true,
                     modifier = Modifier.testTag("single"),
                 )
                 SettingsTextField(
-                    value = "one\ntwo\nthree\nfour", onValueChange = { }, label = "Multi", singleLine = false,
-                    fillWidth = true, containerColor = Color.Red, modifier = Modifier.testTag("multi"),
+                    value = "one\ntwo\nthree\nfour",
+                    onValueChange = { },
+                    label = "Multi",
+                    singleLine = false,
+                    fillWidth = true,
+                    containerColor = Color.Red,
+                    modifier = Modifier.testTag("multi"),
                 )
             }
         }

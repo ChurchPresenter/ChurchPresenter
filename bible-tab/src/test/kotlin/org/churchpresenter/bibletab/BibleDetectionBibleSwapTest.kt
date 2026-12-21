@@ -81,7 +81,12 @@ class BibleDetectionBibleSwapTest {
 
     private fun detect(book: Int, chapter: Int, verse: Int) = vm.onEngineScripture(
         EngineScripture(
-            book, chapter, verse, null, "", "reverse",
+            book,
+            chapter,
+            verse,
+            null,
+            "",
+            "reverse",
             canonicalCodeStart = "B%03dC%03dV%03d".format(book, chapter, verse),
         ),
     )
@@ -140,8 +145,14 @@ class BibleDetectionBibleSwapTest {
         // A range keeps its end verse.
         vm.onEngineScripture(
             EngineScripture(
-                45, 8, 28, 29, "", "reverse",
-                canonicalCodeStart = "B045C008V028", canonicalCodeEnd = "B045C008V029",
+                45,
+                8,
+                28,
+                29,
+                "",
+                "reverse",
+                canonicalCodeStart = "B045C008V028",
+                canonicalCodeEnd = "B045C008V029",
             ),
         )
         detect(19, 23, 1)

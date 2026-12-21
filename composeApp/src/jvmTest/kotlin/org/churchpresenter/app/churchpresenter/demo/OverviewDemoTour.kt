@@ -18,6 +18,8 @@ import io.mockk.coEvery
 import io.mockk.mockkObject
 import io.mockk.unmockkObject
 import org.churchpresenter.app.churchpresenter.TestSingletons
+import org.churchpresenter.app.churchpresenter.screenshot.AppPreviewStatisticsScreenshotTest
+import org.churchpresenter.app.churchpresenter.screenshot.LIBRARY
 import org.churchpresenter.appsettings.SystemSettingsTab
 import org.churchpresenter.converter.ui.App
 import org.churchpresenter.converter.ui.ConverterTab
@@ -40,8 +42,6 @@ import org.churchpresenter.statistics.StatisticsManager
 import org.churchpresenter.theme.ThemeMode
 import java.io.File
 import kotlin.test.Test
-import org.churchpresenter.app.churchpresenter.screenshot.AppPreviewStatisticsScreenshotTest
-import org.churchpresenter.app.churchpresenter.screenshot.LIBRARY
 
 /** A first look around the main window: the schedule, the tabs, going live, the previews and the tools. */
 class OverviewDemoTour {

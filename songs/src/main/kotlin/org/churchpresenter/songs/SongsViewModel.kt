@@ -1,6 +1,5 @@
 package org.churchpresenter.songs
 
-import org.churchpresenter.core.models.schedule.ScheduleItem
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
@@ -12,10 +11,11 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.core.models.songs.CachedSong
 import org.churchpresenter.core.models.songs.SongFileParser
 import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.utils.Constants
 import java.io.File
 import java.util.IdentityHashMap
@@ -54,7 +54,12 @@ class SongsViewModel(
         enableFolderWatcher: Boolean = true,
         remoteSyncLog: (event: String, fields: Map<String, Any?>) -> Unit = { _, _ -> },
     ) : this(
-        mutableStateOf(appSettings), onSongsLoaded, dispatcher, ioDispatcher, enableFolderWatcher, remoteSyncLog,
+        mutableStateOf(appSettings),
+        onSongsLoaded,
+        dispatcher,
+        ioDispatcher,
+        enableFolderWatcher,
+        remoteSyncLog,
     )
 
     /** The app's settings as they are now. */
@@ -222,7 +227,7 @@ class SongsViewModel(
     fun setInstanceLinkSource(
         active: Boolean,
         catalog: List<SongItem>?,
-        fetchLyrics: (suspend (number: String, songbook: String) -> List<String>?)?
+        fetchLyrics: (suspend (number: String, songbook: String) -> List<String>?)?,
     ) {
         if (!active) {
             if (remoteModeActive) {
@@ -250,8 +255,12 @@ class SongsViewModel(
             try {
                 // Read once and used by both phases: a large library's cache decoded twice is two
                 // copies of every song held at once.
-                val songCache = if (storageDir.isEmpty()) null else withContext(ioDispatcher) {
-                    SongFileParser.readSongCache(storageDir)
+                val songCache = if (storageDir.isEmpty()) {
+                    null
+                } else {
+                    withContext(ioDispatcher) {
+                        SongFileParser.readSongCache(storageDir)
+                    }
                 }
                 // Phase 1: the cache, for instant display at startup -- only while nothing is shown.
                 // On a reload the cache is older than what is on screen, and showing it put an

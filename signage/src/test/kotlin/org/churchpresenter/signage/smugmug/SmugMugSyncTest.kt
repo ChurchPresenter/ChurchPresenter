@@ -40,7 +40,9 @@ class SmugMugSyncTest {
     @AfterTest
     fun cleanUp() = root.deleteRecursively()
 
-    private fun photos(): List<String> = if (!dir.exists()) emptyList() else {
+    private fun photos(): List<String> = if (!dir.exists()) {
+        emptyList()
+    } else {
         dir.listDirectoryEntries().map { it.name }.filterNot { it.startsWith(".") }.sorted()
     }
 

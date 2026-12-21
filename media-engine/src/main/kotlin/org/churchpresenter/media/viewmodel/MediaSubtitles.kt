@@ -1,11 +1,11 @@
 package org.churchpresenter.media.viewmodel
 
-import javax.swing.SwingUtilities
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import org.churchpresenter.media.subtitles.SubtitleCue
 import org.churchpresenter.media.subtitles.SubtitleCueParser
 import java.io.File
+import javax.swing.SwingUtilities
 
 /** The subtitle formats `SubtitleCueParser` reads, and so the ones the app draws itself. */
 private val APP_DRAWN_SUBTITLE_EXTENSIONS = setOf("srt", "vtt")

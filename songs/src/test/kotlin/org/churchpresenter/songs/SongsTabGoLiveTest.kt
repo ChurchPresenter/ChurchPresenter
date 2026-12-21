@@ -199,7 +199,10 @@ class SongsTabGoLiveTest {
         val built = mutableListOf<String>()
         songsTab(
             songSettings = titleSlideOn,
-            titleSlideFor = { song, tuning, settings -> built += song.title; fakeTitleSlide(song, tuning, settings) },
+            titleSlideFor = { song, tuning, settings ->
+                built += song.title
+                fakeTitleSlide(song, tuning, settings)
+            },
         ) { _, reports ->
             clickRow("Amazing Grace")
             onNodeWithText("SONG TITLE SLIDE").performClick()

@@ -9,8 +9,8 @@ import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertContains
-import kotlin.test.assertNotEquals
 import kotlin.test.assertEquals
+import kotlin.test.assertNotEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
@@ -95,7 +95,7 @@ class SslCertificateManagerTest {
         SslCertificateManager.getOrCreateKeyStore("127.0.0.1")
         val firstCa = assertNotNull(SslCertificateManager.getCaCertBytes())
         val firstPrint = SslCertificateManager.getCaCertFingerprint()
-        SslCertificateManager.getOrCreateKeyStore("10.0.0.9")   // different host, same CA
+        SslCertificateManager.getOrCreateKeyStore("10.0.0.9") // different host, same CA
         val secondCa = assertNotNull(SslCertificateManager.getCaCertBytes())
         assertTrue(firstCa.contentEquals(secondCa), "regenerating the CA would un-trust every installed phone")
         assertEquals(firstPrint, SslCertificateManager.getCaCertFingerprint())
@@ -108,7 +108,7 @@ class SslCertificateManagerTest {
         // SHA-256 = 32 bytes => 32 hex pairs joined by 31 colons; users read this to verify the cert.
         assertTrue(
             print.matches(Regex("^([0-9A-F]{2}:){31}[0-9A-F]{2}$")),
-            "fingerprint must be the readable XX:XX:… form, was: $print"
+            "fingerprint must be the readable XX:XX:… form, was: $print",
         )
     }
 
@@ -118,7 +118,7 @@ class SslCertificateManagerTest {
         val pem = assertNotNull(SslCertificateManager.getCaCertPem())
         assertTrue(
             pem.trimStart().startsWith("-----BEGIN CERTIFICATE-----"),
-            "Android network-security-config needs a standard PEM block"
+            "Android network-security-config needs a standard PEM block",
         )
     }
 
