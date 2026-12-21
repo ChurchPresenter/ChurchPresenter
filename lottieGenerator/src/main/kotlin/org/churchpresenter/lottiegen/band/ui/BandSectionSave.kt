@@ -10,7 +10,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.text.Text
@@ -56,7 +55,6 @@ internal fun SaveSection(viewModel: BibleLottieGenViewModel) {
     Text(
         Strings.bandSaveHint,
         fontSize = AppTheme.typography.overline.fontSize,
-        lineHeight = 15.sp,
         color = Tokens.HintText,
     )
 }

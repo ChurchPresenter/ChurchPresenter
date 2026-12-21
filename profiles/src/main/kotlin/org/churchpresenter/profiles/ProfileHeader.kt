@@ -25,7 +25,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.interaction.chipClick
 import org.churchpresenter.hosanna.composables.text.Text
@@ -230,7 +229,6 @@ internal fun ProfileModeBadge(displayMode: String) {
     Text(
         text = label.uppercase(),
         style = AppTheme.typography.microBold,
-        letterSpacing = 0.6.sp,
         color = color,
         maxLines = 1,
         modifier = Modifier

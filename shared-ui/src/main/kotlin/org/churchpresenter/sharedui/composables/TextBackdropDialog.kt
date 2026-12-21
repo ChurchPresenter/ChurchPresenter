@@ -32,7 +32,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import org.churchpresenter.core.models.text.TextBackdrop
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -448,7 +447,6 @@ private fun SectionLabel(text: String, modifier: Modifier = Modifier) {
         text = text.uppercase(),
         fontSize = AppTheme.typography.overline.fontSize,
         fontWeight = FontWeight.ExtraBold,
-        letterSpacing = 0.8.sp,
         color = AppTheme.colors.onSurfaceVariant,
         modifier = modifier,
     )

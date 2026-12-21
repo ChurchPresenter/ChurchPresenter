@@ -42,7 +42,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.interaction.rowClick
@@ -93,14 +92,12 @@ internal fun MacroBuilderList(model: MacroBuilderModel, shortcuts: ShortcutMap, 
         Text(
             stringResource(Res.string.macro_builder_list_title, model.drafts.size),
             style = AppTheme.typography.captionSmallBold,
-            letterSpacing = 0.8.sp,
             color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.padding(start = 8.dp, bottom = 2.dp),
         )
         Text(
             stringResource(Res.string.macro_builder_list_hint),
             fontSize = AppTheme.typography.overline.fontSize,
-            lineHeight = 14.sp,
             color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.padding(start = 8.dp, end = 8.dp, bottom = 8.dp),
         )

@@ -30,7 +30,6 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.bibleeditor.BibleEditorState
 import org.churchpresenter.bibleeditor.ChapterRow
 import org.churchpresenter.hosanna.composables.text.Text
@@ -184,7 +183,6 @@ private fun CareNote(onHide: () -> Unit) {
             },
             Modifier.weight(1f),
             fontSize = AppTheme.typography.caption.fontSize,
-            lineHeight = 19.sp,
             color = colors.dim,
         )
         EditorIconButton(

@@ -39,7 +39,6 @@ import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
@@ -166,7 +165,6 @@ private fun FontPickerTrigger(
                 text = value,
                 style = AppTheme.typography.caption.copy(
                     fontSize = AppTheme.typography.label.fontSize,
-                    lineHeight = 14.sp,
                     fontWeight = FontWeight.Medium,
                     fontFamily = LocalFontPreviewFace.current(value),
                 ),

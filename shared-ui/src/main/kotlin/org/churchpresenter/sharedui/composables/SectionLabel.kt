@@ -10,7 +10,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.songchords.SongSectionWordGroup
@@ -103,7 +102,6 @@ fun ZoneLabel(text: String, modifier: Modifier = Modifier, color: Color? = null)
     Text(
         text = text.uppercase(),
         style = AppTheme.typography.microBold,
-        letterSpacing = 1.0.sp,
         color = color ?: AppTheme.colors.onSurfaceVariant,
         modifier = modifier,
     )

@@ -24,7 +24,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.interaction.linkClick
 import org.churchpresenter.hosanna.composables.model.SwitchLayout
@@ -207,7 +206,6 @@ internal fun ColumnScope.WhatsNew(info: UpdateInfo, onOpenUrl: (String) -> Unit)
                 modifier = Modifier.weight(1f),
                 style = AppTheme.typography.captionSmall,
                 fontWeight = FontWeight.ExtraBold,
-                letterSpacing = 0.11.em,
                 color = AppTheme.colors.outline,
             )
             Row(

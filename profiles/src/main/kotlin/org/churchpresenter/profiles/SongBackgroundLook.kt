@@ -27,7 +27,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.core.models.songs.SONG_BACKGROUND_MAX_BLUR
 import org.churchpresenter.core.models.songs.SongBackground
 import org.churchpresenter.core.models.songs.SongBackgroundType
@@ -164,7 +163,6 @@ private fun SongBackgroundStage(background: SongBackground, sampleLine: String, 
         Text(
             text = songBackgroundBadge(background).uppercase(),
             style = AppTheme.typography.gridNumberBold,
-            letterSpacing = 0.6.sp,
             maxLines = 1,
             color = AppTheme.colors.shine.copy(alpha = BADGE_INK_ALPHA),
             modifier = Modifier.align(Alignment.BottomEnd).padding(end = 6.dp, bottom = 4.dp),

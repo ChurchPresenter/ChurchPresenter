@@ -37,7 +37,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.interaction.linkClick
 import org.churchpresenter.hosanna.composables.interaction.toggleRow
@@ -275,7 +274,6 @@ internal fun GroupCaption(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text.uppercase(),
         style = AppTheme.typography.overlineBold,
-        letterSpacing = 1.2.sp,
         color = AppTheme.colors.tertiary,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
@@ -387,7 +385,6 @@ internal fun SettingsRowBody(
                             Text(
                                 text = sub,
                                 fontSize = AppTheme.typography.captionSmall.fontSize,
-                                lineHeight = 14.sp,
                                 color = palette.faintText,
                             )
                         }

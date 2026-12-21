@@ -26,7 +26,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppRadius
@@ -226,7 +225,6 @@ internal fun FieldHeading(text: String, modifier: Modifier = Modifier) {
         text = text.uppercase(),
         fontSize = AppTheme.typography.captionSmall.fontSize,
         fontWeight = FontWeight.ExtraBold,
-        letterSpacing = 1.sp,
         color = AppTheme.colors.onSurfaceVariant,
         modifier = modifier,
     )

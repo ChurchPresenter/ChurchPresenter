@@ -31,7 +31,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.calendar.model.RowClock
 import org.churchpresenter.core.models.schedule.RowTiming
 import org.churchpresenter.core.models.schedule.ScheduleItem
@@ -207,7 +206,6 @@ internal fun ScheduleRowTitle(
                 Text(
                     text = item.displayText,
                     style = AppTheme.typography.labelBold,
-                    letterSpacing = 1.sp,
                     color = look.sectionText,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

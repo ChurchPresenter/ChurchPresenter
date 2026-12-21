@@ -20,7 +20,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.hosanna.composables.field.NumberField
@@ -213,7 +212,6 @@ internal fun fieldValueStyle(emphasis: Boolean = false): TextStyle = AppTheme.ty
     // book -- five cards where there used to be three, and the largest text in the narrowest space.
     fontSize = AppTheme.typography.body.fontSize,
     fontWeight = if (emphasis) FontWeight.SemiBold else FontWeight.Normal,
-    lineHeight = 19.sp,
 )
 
 /** The tiny uppercase caption that names a metadata card. */
@@ -222,7 +220,6 @@ internal fun CardLabel(text: String) {
     Text(
         text = text.uppercase(),
         style = AppTheme.typography.microBold,
-        letterSpacing = 1.0.sp,
         color = AppTheme.colors.onSurfaceVariant,
         maxLines = 1,
     )

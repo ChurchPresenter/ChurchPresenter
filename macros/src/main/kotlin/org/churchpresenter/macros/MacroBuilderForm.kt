@@ -20,7 +20,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.button.SegmentedButton
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.field.TextField
@@ -227,7 +226,6 @@ internal fun MacroFieldLabel(text: String) {
     Text(
         text.uppercase(),
         style = AppTheme.typography.captionSmallBold,
-        letterSpacing = 0.8.sp,
         color = AppTheme.colors.onSurfaceVariant,
     )
 }

@@ -36,7 +36,6 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.interaction.buttonClick
 import org.churchpresenter.hosanna.composables.interaction.chipClick
@@ -55,7 +54,6 @@ internal fun PanelCaption(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text.uppercase(),
         style = AppTheme.typography.microBold,
-        letterSpacing = 0.9.sp,
         color = AppTheme.colors.onSurfaceVariant,
         maxLines = 1,
         modifier = modifier,

@@ -25,7 +25,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.bibleeditor.BibleEditorState
 import org.churchpresenter.bibleeditor.HistoryScope
 import org.churchpresenter.bibleeditor.bookNameIn
@@ -274,7 +273,6 @@ private fun HistoryEmpty() {
             stringResource(Res.string.bible_editor_history_empty_body),
             Modifier.padding(top = 4.dp),
             fontSize = AppTheme.typography.caption.fontSize,
-            lineHeight = 18.sp,
             color = colors.dim,
             textAlign = TextAlign.Center,
         )

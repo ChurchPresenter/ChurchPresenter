@@ -23,7 +23,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.calendar.generated.resources.Res
 import org.churchpresenter.calendar.generated.resources.calendar_cue_fire_now
 import org.churchpresenter.calendar.generated.resources.calendar_cue_fired_at
@@ -127,7 +126,6 @@ private fun CueBadge(action: String, ink: Float) {
         text = badge.uppercase(),
         style = AppTheme.typography.captionSmall.copy(
             fontSize = AppTheme.typography.micro.fontSize,
-            letterSpacing = 0.4.sp,
         ),
         fontWeight = FontWeight.ExtraBold,
         color = scheme.tertiary.copy(alpha = ink),

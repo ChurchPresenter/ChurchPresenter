@@ -32,7 +32,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.hosanna.composables.icon.Icon
@@ -210,7 +209,6 @@ private fun ProfileMenu(
             Text(
                 text = heading,
                 style = AppTheme.typography.overlineBold,
-                letterSpacing = 1.sp,
                 color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 1,
                 modifier = Modifier.padding(start = 8.dp, end = 8.dp, top = 2.dp, bottom = 4.dp),

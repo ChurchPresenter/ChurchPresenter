@@ -43,7 +43,6 @@ import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
@@ -203,7 +202,7 @@ private fun CrossReferenceCard(
             if (row.preview.isNotEmpty()) {
                 Text(
                     text = row.preview,
-                    style = AppTheme.typography.caption.copy(lineHeight = 12.sp * 1.55f),
+                    style = AppTheme.typography.caption,
                     color = AppTheme.colors.onSurfaceVariant,
                 )
             }

@@ -22,7 +22,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.interaction.iconClick
 import org.churchpresenter.hosanna.composables.text.Text
@@ -80,7 +79,6 @@ internal fun SongNotesCard(notes: String, onEdit: () -> Unit) {
             text = stringResource(Res.string.song_notes_tag).uppercase(),
             fontSize = AppTheme.typography.micro.fontSize,
             fontWeight = FontWeight.ExtraBold,
-            letterSpacing = 0.8.sp,
             color = accent,
             modifier = Modifier.padding(top = 1.dp)
                 .background(accent.copy(alpha = NOTES_TAG_ALPHA), TagShape)

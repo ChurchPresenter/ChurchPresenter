@@ -31,7 +31,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.chip.ActionChip
@@ -186,7 +185,6 @@ private fun Library(modifier: Modifier, onAdd: (ActionKind) -> Unit, onAddAction
                 count = kinds.size.toString(),
                 ink = groupInk(group),
                 fontSize = AppTheme.typography.overline.fontSize,
-                letterSpacing = 0.6.sp,
                 modifier = Modifier.height(GROUP_HEADER_HEIGHT),
             )
             if (open) {
@@ -223,7 +221,6 @@ private fun FoldHeader(
     count: String,
     ink: Color,
     fontSize: TextUnit,
-    letterSpacing: TextUnit,
     modifier: Modifier = Modifier,
 ) {
     val shape = AppTheme.shapes.swatch
@@ -247,7 +244,6 @@ private fun FoldHeader(
             title,
             fontSize = fontSize,
             fontWeight = FontWeight.ExtraBold,
-            letterSpacing = letterSpacing,
             color = ink,
             modifier = Modifier.weight(1f),
         )

@@ -36,7 +36,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.core.models.dictionary.StrongsEntry
 import org.churchpresenter.dictionary.data.InterlinearVerse
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -411,14 +410,12 @@ private fun DetailSection(
                 text = annotated,
                 style = AppTheme.typography.body,
                 color = AppTheme.colors.onSurface,
-                lineHeight = 22.sp,
             )
         } else {
             Text(
                 text = body,
                 style = AppTheme.typography.body,
                 color = AppTheme.colors.onSurface,
-                lineHeight = 22.sp,
             )
         }
     }

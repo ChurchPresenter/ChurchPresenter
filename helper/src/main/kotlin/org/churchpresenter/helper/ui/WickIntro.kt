@@ -55,7 +55,6 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.hosanna.composables.icon.Icon
@@ -275,7 +274,6 @@ private fun IntroText(title: StringResource, body: StringResource) {
     Text(
         withBold(stringResource(body)),
         fontSize = AppTheme.typography.subtitle.fontSize,
-        lineHeight = 21.sp,
         color = AppTheme.colors.onSurfaceVariant,
         modifier = Modifier.padding(top = 8.dp),
     )
@@ -328,7 +326,6 @@ private fun IntroAsk(animate: Boolean) {
             Text(
                 stringResource(question.reply),
                 fontSize = AppTheme.typography.label.fontSize,
-                lineHeight = 19.sp,
                 color = colors.onSurface,
                 modifier = Modifier
                     .background(
@@ -365,7 +362,6 @@ private fun IntroPoint(icon: ImageVector, text: StringResource) {
         Text(
             stringResource(text),
             fontSize = AppTheme.typography.body.fontSize,
-            lineHeight = 19.sp,
             color = colors.onSurface,
             modifier = Modifier.padding(top = 3.dp),
         )

@@ -29,7 +29,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
@@ -105,7 +104,6 @@ private fun PanelHeader() {
             Strings.appTitle,
             modifier = Modifier.weight(1f),
             style = AppTheme.typography.subtitleBold,
-            letterSpacing = (-0.21).sp,
             color = Tokens.TitleText,
             maxLines = 1,
         )

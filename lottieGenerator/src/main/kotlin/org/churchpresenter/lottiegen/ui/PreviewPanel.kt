@@ -38,7 +38,6 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import io.github.alexzhirkevich.compottie.LottieCompositionSpec
 import io.github.alexzhirkevich.compottie.animateLottieCompositionAsState
 import io.github.alexzhirkevich.compottie.rememberLottieComposition
@@ -195,7 +194,6 @@ private fun PreviewHeader(canvasW: Int, canvasH: Int, durationSeconds: Float, se
         Text(
             Strings.previewLabel,
             style = AppTheme.typography.captionSmallBold,
-            letterSpacing = 0.99.sp,
             color = Tokens.HintText,
         )
         if (canvasW > 0 && canvasH > 0) {

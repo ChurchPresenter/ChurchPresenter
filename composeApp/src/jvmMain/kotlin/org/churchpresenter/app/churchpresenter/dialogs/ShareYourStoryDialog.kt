@@ -33,7 +33,6 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import churchpresenter.composeapp.generated.resources.cormorant_garamond_italic
 import org.churchpresenter.dialogs.DialogFrame
 import org.churchpresenter.dialogs.DialogFrameSpec
@@ -208,7 +207,6 @@ private fun StoryIllustrationColumn() {
                 fontFamily = quoteFont,
                 fontStyle = FontStyle.Italic,
                 fontSize = AppTheme.typography.headline.fontSize,
-                lineHeight = 25.sp,
                 color = palette.quote,
             )
         }
@@ -324,7 +322,6 @@ private fun StoryBadge() {
         Text(
             text = stringResource(Res.string.story_prompt_badge).uppercase(),
             style = AppTheme.typography.captionSmallBold,
-            letterSpacing = 0.9.sp,
             color = AppTheme.colors.onSuccessContainer,
         )
     }

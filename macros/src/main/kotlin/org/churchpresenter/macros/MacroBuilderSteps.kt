@@ -34,7 +34,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -208,7 +207,6 @@ internal fun GroupBadge(group: MacroActionGroup) {
         stringResource(group.title),
         fontSize = AppTheme.typography.overline.fontSize,
         fontWeight = FontWeight.ExtraBold,
-        letterSpacing = 0.6.sp,
         maxLines = 1,
         color = group.color,
         textAlign = TextAlign.Center,

@@ -44,7 +44,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.bibleeditor.BibleEditorState
 import org.churchpresenter.bibleeditor.ChapterRow
 import org.churchpresenter.bibleeditor.HistoryScope
@@ -114,7 +113,6 @@ internal fun GapRow(verse: Int, joinedTo: Int?, onAdd: () -> Unit) {
                         stringResource(Res.string.bible_editor_gap_end_caution, joinedTo),
                         Modifier.padding(top = 2.dp),
                         fontSize = AppTheme.typography.captionSmall.fontSize,
-                        lineHeight = 16.sp,
                         color = colors.dim,
                     )
                 }
@@ -291,7 +289,6 @@ internal fun VerseLine(state: BibleEditorState, row: ChapterRow.Verse, now: Long
                 color = if (row.removed) colors.faint else colors.ink,
                 fontFamily = ScriptureFamily,
                 fontSize = AppTheme.typography.reading.fontSize,
-                lineHeight = 27.sp,
                 style = TextStyle(
                     textDecoration = if (row.removed) TextDecoration.LineThrough else TextDecoration.None,
                 ),

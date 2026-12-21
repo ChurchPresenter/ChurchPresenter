@@ -466,7 +466,6 @@ private fun BackgroundStagePreview(
                     },
                 ).uppercase(),
                 style = AppTheme.typography.microBold,
-                letterSpacing = 0.7.sp,
                 color = AppTheme.colors.shine.copy(alpha = STAGE_BADGE_ALPHA),
                 modifier = Modifier
                     .align(Alignment.TopStart)

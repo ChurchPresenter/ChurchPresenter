@@ -35,7 +35,6 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.field.DropdownTrigger
 import org.churchpresenter.hosanna.composables.field.Menu
@@ -429,7 +428,6 @@ private fun PlaylistPicker(row: ScreenRowState, onPlay: (String) -> Unit) {
                 Text(
                     plays.uppercase(),
                     style = AppTheme.typography.overlineBold,
-                    letterSpacing = 0.6.sp,
                     color = AppTheme.colors.outline,
                 )
                 current?.let { KindTile(tileKindOf(it.kind), size = 18.dp) }

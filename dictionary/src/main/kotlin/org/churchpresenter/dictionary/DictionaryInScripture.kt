@@ -23,7 +23,6 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.core.models.dictionary.StrongsEntry
 import org.churchpresenter.dictionary.data.InterlinearVerse
 import org.churchpresenter.dictionary.data.InterlinearWord
@@ -224,7 +223,6 @@ private fun InterlinearVerseRow(
                 text = verseText,
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurface,
-                lineHeight = 18.sp,
             )
         }
         FlowRow(

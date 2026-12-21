@@ -24,7 +24,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.chip.FilterChip
@@ -241,7 +240,7 @@ private fun LanguageTag(language: CompareLanguage) {
     ) {
         Text(
             language.code,
-            style = LibraryType.columnHead.copy(fontSize = AppTheme.typography.overline.fontSize, letterSpacing = 0.sp),
+            style = LibraryType.columnHead.copy(fontSize = AppTheme.typography.overline.fontSize),
             color = language.accent,
         )
     }

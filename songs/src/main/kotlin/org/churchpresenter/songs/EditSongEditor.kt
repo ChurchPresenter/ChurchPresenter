@@ -19,7 +19,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.core.models.songs.MAX_SONG_EXTRA_TRANSLATIONS
 import org.churchpresenter.core.models.songs.SongBackground
 import org.churchpresenter.hosanna.composables.chip.ActionChip
@@ -184,7 +183,6 @@ private fun SectionMarkerChips(state: EditSongState) {
         Text(
             text = stringResource(Res.string.song_insert_section).uppercase(),
             style = AppTheme.typography.microBold,
-            letterSpacing = 1.0.sp,
             color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.align(Alignment.CenterVertically).padding(end = 2.dp),
         )

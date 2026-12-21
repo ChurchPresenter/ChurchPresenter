@@ -21,7 +21,6 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
@@ -117,7 +116,6 @@ fun LiveToolSectionLabel(text: String, modifier: Modifier = Modifier) {
         text.uppercase(),
         fontSize = AppTheme.typography.captionSmall.fontSize,
         fontWeight = FontWeight.ExtraBold,
-        letterSpacing = 0.11.em,
         color = AppTheme.colors.onSurfaceVariant,
         modifier = modifier,
     )
