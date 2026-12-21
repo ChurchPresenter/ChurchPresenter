@@ -54,8 +54,7 @@ import org.jetbrains.compose.resources.painterResource
 internal fun PanelCaption(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text.uppercase(),
-        fontSize = AppTheme.typography.micro.fontSize,
-        fontWeight = FontWeight.Bold,
+        style = AppTheme.typography.microBold,
         letterSpacing = 0.9.sp,
         color = AppTheme.colors.onSurfaceVariant,
         maxLines = 1,
@@ -284,8 +283,7 @@ internal fun PanelSlider(label: String, readout: String, value: Int, max: Int, o
             PanelCaption(label, Modifier.weight(1f))
             Text(
                 text = readout,
-                fontSize = AppTheme.typography.overline.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.overlineBold,
                 color = AppTheme.colors.primary,
             )
         }

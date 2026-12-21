@@ -28,7 +28,6 @@ import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -207,8 +206,7 @@ internal fun ScheduleRowTitle(
             if (isSection) {
                 Text(
                     text = item.displayText,
-                    style = AppTheme.typography.label,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.labelBold,
                     letterSpacing = 1.sp,
                     color = look.sectionText,
                     maxLines = 1,

@@ -272,8 +272,7 @@ private fun StoryProseColumn(modifier: Modifier = Modifier) {
 
             Text(
                 text = stringResource(Res.string.story_prompt_heading),
-                style = AppTheme.typography.headline,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.headlineBold,
                 color = AppTheme.colors.onSurface,
             )
 
@@ -324,8 +323,7 @@ private fun StoryBadge() {
         Spacer(modifier = Modifier.width(8.dp))
         Text(
             text = stringResource(Res.string.story_prompt_badge).uppercase(),
-            style = AppTheme.typography.captionSmall,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.captionSmallBold,
             letterSpacing = 0.9.sp,
             color = AppTheme.colors.onSuccessContainer,
         )

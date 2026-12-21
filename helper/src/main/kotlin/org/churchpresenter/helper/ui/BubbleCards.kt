@@ -82,7 +82,7 @@ internal fun HideCard(onCancel: () -> Unit, onHide: () -> Unit) {
             )
             Text(
                 stringResource(Res.string.helper_hide_menu_path),
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 color = colors.onSurface,
                 modifier = Modifier
                     .background(colors.onSurface.copy(alpha = KEY_ALPHA), AppTheme.shapes.xs)

@@ -167,7 +167,7 @@ private fun RowText(
             headline,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            style = (if (strong) typography.bodyStrong else typography.body).copy(color = colors.content),
+            style = (if (strong) typography.bodySemiBold else typography.body).copy(color = colors.content),
         )
         supporting?.let {
             BasicText(

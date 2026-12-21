@@ -203,7 +203,7 @@ private fun RowScope.SwitchText(
         modifier = if (fill) Modifier.weight(1f) else Modifier,
         verticalArrangement = Arrangement.spacedBy(SwitchDefaults.DescriptionGap),
     ) {
-        BasicText(label, style = (if (strong) typography.label else typography.bodyStrong).copy(color = colors.label))
+        BasicText(label, style = (if (strong) typography.label else typography.bodySemiBold).copy(color = colors.label))
         description?.let { BasicText(it, style = typography.caption.copy(color = colors.description)) }
         error?.let { BasicText(it, style = typography.caption.copy(color = AppTheme.colors.error)) }
     }

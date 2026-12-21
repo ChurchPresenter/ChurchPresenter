@@ -31,7 +31,6 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.key.utf16CodePoint
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -273,7 +272,7 @@ internal fun CrosswordCellBox(
         }
         Text(
             text = inputChar?.toString() ?: "",
-            style = AppTheme.typography.body.copy(fontWeight = FontWeight.Bold),
+            style = AppTheme.typography.bodyBold,
             color = AppTheme.colors.onPaper,
         )
     }

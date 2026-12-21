@@ -67,8 +67,7 @@ internal fun Pill(text: String, color: Color, dot: Boolean = false, round: Boole
         Text(
             text,
             color = color,
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.captionSmallBold,
             maxLines = 1,
         )
     }
@@ -102,12 +101,11 @@ internal fun SubCardHeader(
         IconChip(icon, tint)
         Column(modifier = Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(title, style = AppTheme.typography.subtitle, fontWeight = FontWeight.Bold)
+                Text(title, style = AppTheme.typography.subtitleBold)
                 if (count != null) {
                     Text(
                         count.toString(),
-                        style = AppTheme.typography.captionSmall,
-                        fontWeight = FontWeight.Bold,
+                        style = AppTheme.typography.captionSmallBold,
                         color = AppTheme.colors.onSurfaceVariant,
                     )
                 }
@@ -142,8 +140,7 @@ internal fun ListRow(
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
                     title,
-                    style = AppTheme.typography.body,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.bodySemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false),
@@ -213,7 +210,7 @@ internal fun Banner(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(11.dp)) {
             IconChip(icon, tint, size = 26.dp, iconSize = 15.dp)
             Column(modifier = Modifier.weight(1f)) {
-                Text(title, style = AppTheme.typography.body, fontWeight = FontWeight.Bold)
+                Text(title, style = AppTheme.typography.bodyBold)
                 body()
             }
             trailing()

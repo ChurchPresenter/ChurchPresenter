@@ -212,7 +212,7 @@ private fun DetectionChip(text: String, enabled: Boolean, onClick: () -> Unit) {
     ) {
         BasicText(
             text,
-            style = AppTheme.typography.captionStrong.copy(color = colors.onPrimaryContainer),
+            style = AppTheme.typography.captionSemiBold.copy(color = colors.onPrimaryContainer),
             maxLines = 1,
         )
     }

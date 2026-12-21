@@ -34,7 +34,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
@@ -275,8 +274,7 @@ private class CardBounds {
 internal fun GroupCaption(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text.uppercase(),
-        fontSize = AppTheme.typography.overline.fontSize,
-        fontWeight = FontWeight.Bold,
+        style = AppTheme.typography.overlineBold,
         letterSpacing = 1.2.sp,
         color = AppTheme.colors.tertiary,
         maxLines = 1,

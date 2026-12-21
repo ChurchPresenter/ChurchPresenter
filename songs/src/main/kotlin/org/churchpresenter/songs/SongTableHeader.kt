@@ -40,7 +40,6 @@ import androidx.compose.ui.input.pointer.isSecondary
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
@@ -279,8 +278,7 @@ private fun SongListScope.SongDataHeaderCell(
         ) {
             Text(
                 text = colHeaderLabels[colId] ?: colId,
-                style = AppTheme.typography.captionStrong,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.captionSemiBold,
                 color = cellColor,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

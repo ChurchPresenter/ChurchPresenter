@@ -63,7 +63,7 @@ internal fun PolygonEditor(element: PolygonElement, onChange: (PolygonElement) -
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
             Strings.editorVertices,
-            style = AppTheme.typography.captionStrong,
+            style = AppTheme.typography.captionSemiBold,
             color = AppTheme.colors.onSurfaceVariant,
         )
         element.verticesEm.forEachIndexed { index, vertex ->
@@ -209,7 +209,7 @@ internal fun PathVerticesEditor(element: PathElement, onChange: (PathElement) ->
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
             Strings.editorVertices,
-            style = AppTheme.typography.captionStrong,
+            style = AppTheme.typography.captionSemiBold,
             color = AppTheme.colors.onSurfaceVariant,
         )
         element.verticesEm.forEachIndexed { index, vertex ->

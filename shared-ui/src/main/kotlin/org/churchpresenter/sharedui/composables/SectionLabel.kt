@@ -9,7 +9,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
@@ -103,8 +102,7 @@ fun SectionLabelRow(
 fun ZoneLabel(text: String, modifier: Modifier = Modifier, color: Color? = null) {
     Text(
         text = text.uppercase(),
-        fontSize = AppTheme.typography.micro.fontSize,
-        fontWeight = FontWeight.Bold,
+        style = AppTheme.typography.microBold,
         letterSpacing = 1.0.sp,
         color = color ?: AppTheme.colors.onSurfaceVariant,
         modifier = modifier,

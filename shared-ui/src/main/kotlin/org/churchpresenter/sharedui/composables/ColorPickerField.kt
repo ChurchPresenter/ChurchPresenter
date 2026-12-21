@@ -86,9 +86,8 @@ fun ColorPickerField(
         if (label.isNotEmpty()) {
             Text(
                 text = label.uppercase(),
-                fontSize = AppTheme.typography.overline.fontSize,
+                style = AppTheme.typography.overlineSemiBold,
                 lineHeight = 11.sp,
-                fontWeight = FontWeight.SemiBold,
                 letterSpacing = 0.sp,
                 color = AppTheme.colors.onSurface.copy(alpha = 0.5f),
                 maxLines = 1,

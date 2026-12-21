@@ -36,7 +36,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
@@ -183,8 +182,7 @@ private fun CrossReferenceCard(
                 }
                 Text(
                     text = row.label,
-                    style = AppTheme.typography.captionStrong,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.captionBold,
                     color = if (row.available) {
                         AppTheme.colors.primary
                     } else {
@@ -335,8 +333,7 @@ private fun CrossReferenceHeader(
         )
         Text(
             text = title,
-            style = AppTheme.typography.captionStrong,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.captionSemiBold,
             color = AppTheme.colors.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

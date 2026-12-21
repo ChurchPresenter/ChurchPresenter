@@ -140,10 +140,8 @@ fun OrderSelector(
             ) {
                 Text(
                     text = primaryName,
-                    style = AppTheme.typography.caption.copy(
-                        fontSize = AppTheme.typography.caption.fontSize,
+                    style = AppTheme.typography.captionSemiBold.copy(
                         lineHeight = 13.sp,
-                        fontWeight = FontWeight.SemiBold,
                     ),
                     color = AppTheme.colors.onSurfaceVariant,
                     maxLines = 1,
@@ -414,8 +412,7 @@ private fun OrderIndexBadge(index: Int, isPrimary: Boolean) {
     ) {
         Text(
             text = "${index + 1}",
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.captionSmallBold,
             color = if (isPrimary) {
                 AppTheme.colors.onPrimary
             } else {

@@ -14,7 +14,6 @@ import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.text.Text
@@ -54,8 +53,7 @@ internal fun NoticeCaption(text: String, modifier: Modifier = Modifier) {
         Icon(Icons.Outlined.Lightbulb, contentDescription = null, tint = accent, modifier = Modifier.size(15.dp))
         Text(
             text,
-            style = AppTheme.typography.captionStrong,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.captionBold,
             color = accent,
         )
     }

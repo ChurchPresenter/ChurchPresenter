@@ -282,8 +282,7 @@ private fun StrongsEntrySummary(
     ) {
         Text(
             text = entry.number,
-            style = AppTheme.typography.headline,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.headlineBold,
             color = numberColor,
         )
         Panel(
@@ -292,8 +291,7 @@ private fun StrongsEntrySummary(
         ) {
             Text(
                 text = languageLabel,
-                style = AppTheme.typography.captionSmall,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.captionSmallSemiBold,
                 color = numberColor,
                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
             )
@@ -344,8 +342,7 @@ private fun DetailRow(label: String, value: String) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
             text = "$label:",
-            style = AppTheme.typography.captionStrong,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.captionSemiBold,
             color = AppTheme.colors.onSurfaceVariant,
         )
         Text(
@@ -402,8 +399,7 @@ private fun DetailSection(
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
             text = label,
-            style = AppTheme.typography.label,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.labelSemiBold,
             color = AppTheme.colors.onSurfaceVariant,
         )
         if (onStrongsClick != null) {

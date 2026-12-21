@@ -8,7 +8,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.songs.sectionOrderAbbreviation
@@ -46,8 +45,7 @@ fun SectionOrderTokens(order: List<String>, asWrittenLabel: String, modifier: Mo
             Text(
                 text = sectionOrderAbbreviation(key),
                 fontFamily = AppTheme.typography.code.fontFamily,
-                fontSize = AppTheme.typography.overline.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.overlineBold,
                 color = ink,
                 maxLines = 1,
                 softWrap = false,

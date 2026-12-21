@@ -202,7 +202,7 @@ internal fun ReportRangeHeader(
         ) {
             Text(
                 stringResource(Res.string.ccli_from),
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.onSurfaceVariant,
             )
             DatePicker(
@@ -215,7 +215,7 @@ internal fun ReportRangeHeader(
             Spacer(Modifier.width(16.dp))
             Text(
                 stringResource(Res.string.ccli_to),
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.onSurfaceVariant,
             )
             DatePicker(

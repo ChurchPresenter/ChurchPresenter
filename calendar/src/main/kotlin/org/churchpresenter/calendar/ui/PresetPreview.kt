@@ -27,7 +27,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -226,8 +225,7 @@ private fun TimerPreview(item: ScheduleItem.AnnouncementItem, now: LocalTime = L
     PreviewFrame(background = AppTheme.colors.projector) {
         Text(
             text = readout,
-            style = AppTheme.typography.display,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.displayBold,
             color = parseHex(item.timerTextColor),
             maxLines = 1,
         )

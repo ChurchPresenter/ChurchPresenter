@@ -290,7 +290,7 @@ internal fun MenuRow(
         Column(Modifier.weight(1f)) {
             BasicText(
                 item.label,
-                style = (if (selected) typography.bodyStrong else typography.body).copy(color = ink),
+                style = (if (selected) typography.bodySemiBold else typography.body).copy(color = ink),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -328,7 +328,7 @@ private fun CountBadge(text: String, selected: Boolean) {
     ) {
         BasicText(
             text,
-            style = AppTheme.typography.captionStrong.copy(
+            style = AppTheme.typography.captionSemiBold.copy(
                 color = if (selected) colors.primary else colors.onSurfaceFaint,
             ),
         )

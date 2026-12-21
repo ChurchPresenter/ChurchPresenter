@@ -28,7 +28,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.WindowPlacement
@@ -205,7 +204,7 @@ internal fun SectionLabel(text: String) {
     if (text.isNotEmpty()) {
         Text(
             text = text,
-            style = AppTheme.typography.captionStrong,
+            style = AppTheme.typography.captionSemiBold,
             color = AppTheme.colors.onSurfaceVariant,
         )
     }
@@ -273,8 +272,7 @@ internal fun TimerColumn(
         )
         Text(
             label.uppercase(),
-            style = AppTheme.typography.captionSmall,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.captionSmallBold,
             color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
         )
     }

@@ -176,8 +176,7 @@ internal fun BoxScope.PreviewProfileLabel(
         Text(
             text = name,
             color = AppTheme.colors.shine.copy(alpha = 0.6f),
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.captionSmallSemiBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -210,8 +209,7 @@ private fun ProfileMenu(
         Column {
             Text(
                 text = heading,
-                fontSize = AppTheme.typography.overline.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.overlineBold,
                 letterSpacing = 1.sp,
                 color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 1,

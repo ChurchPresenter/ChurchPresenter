@@ -20,7 +20,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
@@ -93,8 +92,7 @@ internal fun InScriptureSection(
     ) {
         Text(
             text = stringResource(Res.string.dictionary_in_scripture_header),
-            style = AppTheme.typography.label,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.labelSemiBold,
             color = AppTheme.colors.onSurfaceVariant,
         )
         if (!isInterlinearLoading && cardAvailableBooks.size > 1) {
@@ -206,8 +204,7 @@ private fun InterlinearVerseRow(
             Tooltip(text = goToVerseStr) {
                 Text(
                     text = refLabel,
-                    style = AppTheme.typography.captionSmall,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.captionSmallSemiBold,
                     color = AppTheme.colors.primary,
                     textDecoration = TextDecoration.Underline,
                     modifier = Modifier.linkClick {
@@ -218,8 +215,7 @@ private fun InterlinearVerseRow(
         } else {
             Text(
                 text = refLabel,
-                style = AppTheme.typography.captionSmall,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.captionSmallSemiBold,
                 color = AppTheme.colors.onSurfaceVariant,
             )
         }
@@ -288,8 +284,7 @@ private fun InterlinearWordChip(
                             )
                             Text(
                                 text = entry.word,
-                                style = AppTheme.typography.captionSmall,
-                                fontWeight = FontWeight.Bold,
+                                style = AppTheme.typography.captionSmallBold,
                                 color = AppTheme.colors.inverseOnSurface,
                             )
                             Text(

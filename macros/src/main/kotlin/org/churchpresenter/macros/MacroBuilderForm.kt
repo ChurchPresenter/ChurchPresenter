@@ -18,7 +18,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -227,8 +226,7 @@ private fun OptionBox(label: String, checked: Boolean, onChange: (Boolean) -> Un
 internal fun MacroFieldLabel(text: String) {
     Text(
         text.uppercase(),
-        fontSize = AppTheme.typography.captionSmall.fontSize,
-        fontWeight = FontWeight.Bold,
+        style = AppTheme.typography.captionSmallBold,
         letterSpacing = 0.8.sp,
         color = AppTheme.colors.onSurfaceVariant,
     )

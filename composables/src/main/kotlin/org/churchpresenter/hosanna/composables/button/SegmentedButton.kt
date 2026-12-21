@@ -235,7 +235,7 @@ private fun Segment(
             ) {
                 option.icon?.let { ButtonIcon(it, colors.content, metrics.icon) }
                 val style = if (size == SegmentedButtonSize.Small) {
-                    AppTheme.typography.captionStrong
+                    AppTheme.typography.captionSemiBold
                 } else {
                     AppTheme.typography.label
                 }

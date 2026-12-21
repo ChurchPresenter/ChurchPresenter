@@ -397,7 +397,7 @@ private fun ExportDialog(
                 }
                 Text(
                     Strings.editorExportRegistered,
-                    style = AppTheme.typography.captionStrong,
+                    style = AppTheme.typography.captionSemiBold,
                     color = AppTheme.colors.onSurfaceVariant,
                 )
                 Text(

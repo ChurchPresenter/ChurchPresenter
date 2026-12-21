@@ -100,9 +100,8 @@ internal fun CaptionedButton(
             )
             Text(
                 value,
-                fontSize = AppTheme.typography.caption.fontSize,
+                style = AppTheme.typography.captionSemiBold,
                 lineHeight = 15.sp,
-                fontWeight = FontWeight.SemiBold,
                 color = Tokens.PrimaryText,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

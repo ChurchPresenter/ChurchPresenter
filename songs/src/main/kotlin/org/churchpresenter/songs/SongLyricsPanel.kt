@@ -43,7 +43,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import org.churchpresenter.core.models.songs.LyricSection
@@ -614,8 +613,7 @@ private fun TitleSlideEntry(
         )
         Text(
             text = titleLine,
-            style = AppTheme.typography.body,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.bodyBold,
             color = contentColor,
         )
         if (creditLine.isNotBlank()) {

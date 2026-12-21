@@ -204,7 +204,7 @@ internal fun PicturesMissingAudioBand(viewModel: PicturesViewModel) {
         Column(modifier = Modifier.widthIn(min = 260.dp, max = 560.dp)) {
             Text(
                 text = stringResource(Res.string.pictures_audio_missing_title, file.name),
-                style = AppTheme.typography.bodyStrong,
+                style = AppTheme.typography.bodySemiBold,
                 color = AppTheme.colors.onWarningContainer,
             )
             Text(

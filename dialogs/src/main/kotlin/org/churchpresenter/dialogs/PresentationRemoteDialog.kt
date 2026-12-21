@@ -21,7 +21,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
@@ -212,8 +211,7 @@ internal fun PresentationRemoteDialogContent(
 
                 Text(
                     stringResource(Res.string.qa_public_access),
-                    style = AppTheme.typography.captionStrong,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.captionSemiBold,
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(

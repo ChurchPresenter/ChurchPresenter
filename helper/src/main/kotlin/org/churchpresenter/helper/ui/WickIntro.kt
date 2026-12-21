@@ -221,8 +221,7 @@ private fun IntroHero(onSkip: () -> Unit, animate: Boolean) {
         }
         Text(
             stringResource(Res.string.helper_intro_skip),
-            fontSize = AppTheme.typography.caption.fontSize,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.captionSemiBold,
             color = Color.White.copy(alpha = SKIP_INK),
             modifier = Modifier
                 .align(Alignment.TopEnd)
@@ -293,8 +292,7 @@ internal fun withBold(text: String): AnnotatedString = buildAnnotatedString {
 private fun IntroTitle(title: StringResource) {
     Text(
         stringResource(title),
-        fontSize = AppTheme.typography.headline.fontSize,
-        fontWeight = FontWeight.Bold,
+        style = AppTheme.typography.headlineBold,
         color = AppTheme.colors.onSurface,
     )
 }

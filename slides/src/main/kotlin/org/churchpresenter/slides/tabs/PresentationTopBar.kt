@@ -121,7 +121,7 @@ private fun PresentationTabScope.PresentationFileBar(viewModel: PresentationView
                     viewModel.slideFiles.size,
                     viewModel.totalSlides,
                 ),
-                style = AppTheme.typography.captionStrong.copy(fontWeight = FontWeight.SemiBold),
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.primary,
             )
         }

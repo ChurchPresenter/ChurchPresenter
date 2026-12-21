@@ -213,8 +213,7 @@ private fun ThemeSection(
     Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
         Text(
             text = heading,
-            style = AppTheme.typography.captionStrong,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.captionBold,
             color = AppTheme.colors.onSurfaceVariant,
         )
         FlowRow(
@@ -334,8 +333,7 @@ internal fun WelcomeStep(onGoToStep: (Int) -> Unit) {
         Column {
             Text(
                 text = stringResource(Res.string.setup_step1_title),
-                style = AppTheme.typography.headline,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.headlineBold,
                 color = AppTheme.colors.onSurface,
             )
             Text(
@@ -399,8 +397,7 @@ private fun WelcomeCard(icon: ImageVector, title: String, body: String, step: In
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
-                style = AppTheme.typography.reading,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.readingBold,
                 color = AppTheme.colors.onSurface,
             )
             Text(

@@ -27,7 +27,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.icon.Icon
@@ -77,7 +76,7 @@ internal fun ServerSettingsCard(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(9.dp),
                 ) {
-                    Text(title, style = AppTheme.typography.title, fontWeight = FontWeight.Bold)
+                    Text(title, style = AppTheme.typography.titleBold)
                     titleExtra()
                 }
                 DimText(description)
@@ -118,7 +117,7 @@ internal fun ColumnScope.SwitchBlock(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(title, style = AppTheme.typography.body, fontWeight = FontWeight.SemiBold)
+                Text(title, style = AppTheme.typography.bodySemiBold)
                 DimText(description)
             }
             SwitchControl(checked = checked, onCheckedChange = null, interactionSource = interaction)
@@ -204,8 +203,7 @@ internal fun CardTab(
             ) {
                 Text(
                     count.toString(),
-                    fontSize = AppTheme.typography.captionSmall.fontSize,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.captionSmallBold,
                     color = if (selected) primary else AppTheme.colors.onSurfaceVariant,
                 )
             }

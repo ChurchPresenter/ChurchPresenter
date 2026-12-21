@@ -44,7 +44,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.DpSize
 import org.churchpresenter.sharedui.utils.OwnedDialogWindow
@@ -93,7 +92,7 @@ fun BulkRenameTab() {
     ) {
         Text(
             Strings.renameTitle,
-            style = AppTheme.typography.title.copy(fontWeight = FontWeight.Bold)
+            style = AppTheme.typography.titleBold
         )
         Text(
             Strings.renameDesc,

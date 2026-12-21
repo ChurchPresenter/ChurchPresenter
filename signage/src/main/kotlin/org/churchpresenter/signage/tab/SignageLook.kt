@@ -28,7 +28,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.icon.Icon
@@ -103,8 +102,7 @@ internal fun CountedHeading(text: String, count: Int?, modifier: Modifier = Modi
         if (count != null) {
             Text(
                 count.toString(),
-                fontSize = AppTheme.typography.captionSmall.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.captionSmallBold,
                 color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier
                     .background(AppTheme.colors.onSurface.copy(alpha = TAG_ALPHA), CircleShape)
@@ -126,8 +124,7 @@ internal fun StatusPill(text: String, color: Color) {
         Spacer(Modifier.size(5.dp))
         Text(
             text,
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.captionSmallBold,
             color = color,
             maxLines = 1,
         )
@@ -151,8 +148,7 @@ internal fun HealthChip(name: String, value: String, warn: Color?) {
         Spacer(Modifier.size(5.dp))
         Text(
             value,
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.captionSmallSemiBold,
             color = warn ?: scheme.onSurface,
         )
     }

@@ -141,8 +141,7 @@ private fun TrayHeader(
             )
             Text(
                 text = stringResource(Res.string.quick_backgrounds).uppercase(),
-                fontSize = AppTheme.typography.micro.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.microBold,
                 letterSpacing = 0.9.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -323,8 +322,7 @@ private fun SlotBadge(slot: Int, modifier: Modifier = Modifier) {
     ) {
         Text(
             text = slot.toString(),
-            fontSize = AppTheme.typography.micro.fontSize,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.microBold,
             color = AppTheme.colors.shine.copy(alpha = SLOT_INK_ALPHA),
         )
     }

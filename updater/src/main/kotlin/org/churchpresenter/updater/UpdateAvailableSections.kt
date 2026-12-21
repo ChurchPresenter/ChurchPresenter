@@ -83,8 +83,7 @@ internal fun UpdateHero(info: UpdateInfo) {
     HeroRow(icon = Icons.Default.Download, accent = AppTheme.colors.primary) {
         Text(
             stringResource(Res.string.update_dialog_ready_title),
-            style = AppTheme.typography.headline,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.headlineBold,
             color = AppTheme.colors.onSurface,
         )
         Row(
@@ -107,8 +106,7 @@ internal fun UpdateHero(info: UpdateInfo) {
             }
             Text(
                 info.latestVersion,
-                style = AppTheme.typography.body,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.bodyBold,
                 color = AppTheme.colors.onSurface,
             )
             ChannelBadge(info.isPrerelease)
@@ -130,8 +128,7 @@ internal fun UpToDateHero() {
     HeroRow(icon = Icons.Default.Check, accent = AppTheme.colors.success) {
         Text(
             stringResource(Res.string.update_dialog_up_to_date_title),
-            style = AppTheme.typography.headline,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.headlineBold,
             color = AppTheme.colors.onSurface,
         )
         Text(
@@ -221,8 +218,7 @@ internal fun ColumnScope.WhatsNew(info: UpdateInfo, onOpenUrl: (String) -> Unit)
             ) {
                 Text(
                     stringResource(Res.string.update_dialog_full_notes),
-                    style = AppTheme.typography.captionStrong,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.captionSemiBold,
                     color = AppTheme.colors.primary,
                 )
                 Icon(

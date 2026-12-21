@@ -356,7 +356,7 @@ private fun RowScope.UsageBadgeCell(
         ) {
             Text(
                 "$count",
-                style = AppTheme.typography.captionSmall.copy(fontWeight = FontWeight.Bold),
+                style = AppTheme.typography.captionSmallBold,
                 color = fg,
             )
         }
@@ -379,7 +379,7 @@ private fun RowScope.TableCell(
         else -> AppTheme.colors.onSurface
     }
     val style = if (bold) {
-        AppTheme.typography.caption.copy(fontWeight = FontWeight.Bold)
+        AppTheme.typography.captionBold
     } else {
         AppTheme.typography.caption
     }

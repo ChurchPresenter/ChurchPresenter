@@ -27,7 +27,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -105,8 +104,7 @@ private fun PanelHeader() {
         Text(
             Strings.appTitle,
             modifier = Modifier.weight(1f),
-            fontSize = AppTheme.typography.subtitle.fontSize,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.subtitleBold,
             letterSpacing = (-0.21).sp,
             color = Tokens.TitleText,
             maxLines = 1,
@@ -170,8 +168,7 @@ fun ControlPanel(
             title = {
                 Text(
                     Strings.batchImportTitle,
-                    fontSize = AppTheme.typography.title.fontSize,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.titleBold,
                     color = Tokens.TitleText,
                 )
             },

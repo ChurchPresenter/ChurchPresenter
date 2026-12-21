@@ -42,7 +42,6 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -161,8 +160,7 @@ internal fun VerseEditorCard(state: BibleEditorState, row: ChapterRow) {
                         if (isNew) Res.string.bible_editor_type_missing_title else Res.string.bible_editor_edit_title,
                         row.verse,
                     ),
-                    fontSize = AppTheme.typography.caption.fontSize,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.captionBold,
                     color = colors.ink,
                 )
                 Spacer(Modifier.weight(1f))

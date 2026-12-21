@@ -95,8 +95,7 @@ fun LiveToolDialogHeader(tool: LiveTool, painter: Painter, title: String, purpos
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 title,
-                fontSize = AppTheme.typography.reading.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.readingBold,
                 color = AppTheme.colors.onSurface,
             )
             Text(purpose, fontSize = AppTheme.typography.caption.fontSize, color = AppTheme.colors.onSurfaceVariant)

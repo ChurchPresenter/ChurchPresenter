@@ -136,7 +136,7 @@ private fun TabBody(
                 }
             }
             if (!iconOnly) {
-                BasicText(tab.label, style = AppTheme.typography.bodyStrong.copy(color = colors.content))
+                BasicText(tab.label, style = AppTheme.typography.bodySemiBold.copy(color = colors.content))
                 tab.badge?.let { TabBadge(it, colors, NavigationDefaults.Badge) }
             }
         }
@@ -169,7 +169,7 @@ private fun TabBadge(text: String, colors: TabColors, height: Dp, modifier: Modi
             .padding(horizontal = NavigationDefaults.BadgePadding),
         contentAlignment = Alignment.Center,
     ) {
-        BasicText(text, style = AppTheme.typography.captionStrong.copy(color = colors.onBadge))
+        BasicText(text, style = AppTheme.typography.captionSemiBold.copy(color = colors.onBadge))
     }
 }
 

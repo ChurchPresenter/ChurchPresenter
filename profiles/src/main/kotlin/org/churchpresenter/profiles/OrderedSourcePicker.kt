@@ -22,7 +22,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -199,7 +198,7 @@ private fun OrderRow(
     ) {
         Text(
             text = "${slot + 1}",
-            style = AppTheme.typography.captionStrong,
+            style = AppTheme.typography.captionSemiBold,
             color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.widthIn(min = 14.dp),
         )
@@ -263,8 +262,7 @@ private fun TranslationName(
         if (showCode && info.code.isNotBlank()) {
             Text(
                 text = info.code,
-                style = AppTheme.typography.label,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.labelSemiBold,
                 color = AppTheme.colors.onSurface,
                 maxLines = 1,
             )

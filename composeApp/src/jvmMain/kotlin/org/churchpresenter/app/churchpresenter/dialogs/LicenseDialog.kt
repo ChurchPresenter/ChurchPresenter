@@ -22,7 +22,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.FrameWindowScope
@@ -125,8 +124,7 @@ internal fun LicenseDialogContent(licenseText: String, onAccept: () -> Unit, onD
                 Column {
                     Text(
                         text = stringResource(Res.string.license_title),
-                        style = AppTheme.typography.title,
-                        fontWeight = FontWeight.Bold,
+                        style = AppTheme.typography.titleBold,
                         color = AppTheme.colors.onPrimaryContainer,
                     )
                     Spacer(modifier = Modifier.height(4.dp))

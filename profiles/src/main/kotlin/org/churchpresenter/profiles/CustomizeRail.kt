@@ -1,7 +1,6 @@
 package org.churchpresenter.profiles
 
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.settings.utils.Constants
@@ -33,9 +32,7 @@ internal fun displayModeLabel(mode: String): String = when (shownDisplayMode(mod
 internal fun CustomizeCaption(label: String) {
     Text(
         text = label.uppercase(),
-        style = AppTheme.typography.captionSmall,
-        fontWeight = FontWeight.Bold,
-        fontSize = AppTheme.typography.overline.fontSize,
+        style = AppTheme.typography.overlineBold,
         letterSpacing = CAPTION_TRACKING,
         color = AppTheme.colors.tertiary,
     )

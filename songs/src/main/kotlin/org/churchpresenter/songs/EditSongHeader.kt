@@ -221,8 +221,7 @@ internal fun fieldValueStyle(emphasis: Boolean = false): TextStyle = AppTheme.ty
 internal fun CardLabel(text: String) {
     Text(
         text = text.uppercase(),
-        fontSize = AppTheme.typography.micro.fontSize,
-        fontWeight = FontWeight.Bold,
+        style = AppTheme.typography.microBold,
         letterSpacing = 1.0.sp,
         color = AppTheme.colors.onSurfaceVariant,
         maxLines = 1,
@@ -244,7 +243,7 @@ internal fun RowScope.FieldCard(
         onValueChange = onValueChange,
         modifier = modifier.weight(weight),
         label = label,
-        textStyle = if (emphasis) AppTheme.typography.bodyStrong else null,
+        textStyle = if (emphasis) AppTheme.typography.bodySemiBold else null,
     )
 }
 

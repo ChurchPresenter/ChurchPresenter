@@ -101,8 +101,8 @@ private fun TabRow(
     modifier: Modifier,
 ) {
     val measurer = rememberTextMeasurer()
-    val label = AppTheme.typography.bodyStrong
-    val badge = AppTheme.typography.captionStrong
+    val label = AppTheme.typography.bodySemiBold
+    val badge = AppTheme.typography.captionSemiBold
     val density = LocalDensity.current
     val requesters = remember(tabs.map { it.key }) { tabs.associate { it.key to FocusRequester() } }
     val scroll = rememberScrollState()

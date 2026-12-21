@@ -33,7 +33,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -116,8 +115,7 @@ internal fun PendingScreenCard(player: PendingScreen, onApprove: () -> Unit, onD
                 Spacer(Modifier.width(8.dp))
                 Text(
                     stringResource(Res.string.signage_new_screen),
-                    style = AppTheme.typography.subtitle,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.subtitleBold,
                 )
             }
             Text(
@@ -170,8 +168,7 @@ private fun PairingCode(code: String) {
                 Text(
                     digit.toString(),
                     fontFamily = AppTheme.typography.code.fontFamily,
-                    fontSize = AppTheme.typography.headline.fontSize,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.headlineBold,
                 )
             }
         }
@@ -292,8 +289,7 @@ private fun RowScope.ScreenDetails(
             ) {
                 Text(
                     screen.name,
-                    style = AppTheme.typography.title,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.titleBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false),
@@ -432,16 +428,14 @@ private fun PlaylistPicker(row: ScreenRowState, onPlay: (String) -> Unit) {
             ) {
                 Text(
                     plays.uppercase(),
-                    fontSize = AppTheme.typography.overline.fontSize,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.overlineBold,
                     letterSpacing = 0.6.sp,
                     color = AppTheme.colors.outline,
                 )
                 current?.let { KindTile(tileKindOf(it.kind), size = 18.dp) }
                 Text(
                     current?.name ?: nothing,
-                    style = AppTheme.typography.body,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.bodySemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.widthIn(max = PICKER_MAX_NAME),

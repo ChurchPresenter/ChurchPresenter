@@ -24,7 +24,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.WindowPosition
@@ -166,7 +165,7 @@ private fun BuilderHeader(model: MacroBuilderModel, fileChooser: FileChooser) {
             tint = AppTheme.colors.primary,
             modifier = Modifier.size(18.dp),
         )
-        Text(title, fontSize = AppTheme.typography.title.fontSize, fontWeight = FontWeight.Bold)
+        Text(title, style = AppTheme.typography.titleBold)
         Text(
             stringResource(Res.string.macro_builder_subtitle),
             fontSize = AppTheme.typography.caption.fontSize,

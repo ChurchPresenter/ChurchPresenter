@@ -62,7 +62,7 @@ private fun TextTab(label: String, selected: Boolean, onClick: () -> Unit, modif
         BasicText(
             label,
             modifier = Modifier.align(Alignment.Center).padding(horizontal = NavigationDefaults.TabPadding),
-            style = AppTheme.typography.bodyStrong.copy(color = colors.content),
+            style = AppTheme.typography.bodySemiBold.copy(color = colors.content),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
