@@ -7,6 +7,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
@@ -35,7 +36,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
@@ -48,10 +51,13 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.onPointerEvent
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import org.churchpresenter.hosanna.composables.button.icon
 import org.churchpresenter.hosanna.composables.defaults.FieldDefaults
@@ -111,11 +117,22 @@ fun NumberField(
     var outOfRange by remember { mutableStateOf(false) }
     val colors = numberFieldColors(interactionSource, enabled, outOfRange)
     val shape = AppTheme.shapes.m
+    val inputFocus = remember { FocusRequester() }
+    var caretToEnd by remember { mutableStateOf(0) }
     Column(modifier) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .numberFrame(colors, shape, interactionSource, enabled)
+                // A click on the label or the padding types into the field; the arrows keep their own.
+                .pointerInput(enabled) {
+                    if (enabled) {
+                        detectTapGestures {
+                            caretToEnd++
+                            inputFocus.requestFocus()
+                        }
+                    }
+                }
                 .height(if (label.isEmpty()) FieldDefaults.CompactHeight else FieldDefaults.LabeledHeight)
                 .padding(start = FieldDefaults.HorizontalPadding, end = NumberFieldDefaults.ArrowInset),
             verticalAlignment = Alignment.CenterVertically,
@@ -129,7 +146,9 @@ fun NumberField(
                     value, onValueChange, range, live = true, interactionSource, enabled,
                     AppTheme.typography.bodySemiBold.tabular().copy(color = colors.value),
                     colors.caret,
+                    Modifier.focusRequester(inputFocus),
                     name = label,
+                    caretToEnd = caretToEnd,
                 ) { outOfRange = it }
             }
             if (enabled) {
@@ -231,10 +250,14 @@ private fun NumberInput(
     caret: Color,
     modifier: Modifier = Modifier,
     name: String = "",
+    caretToEnd: Int = 0,
     onOutOfRange: (Boolean) -> Unit,
 ) {
     val focused by interactionSource.collectIsFocusedAsState()
     var text by remember { mutableStateOf(formatNumber(value, range.decimals)) }
+    var selection by remember { mutableStateOf(TextRange.Zero) }
+    // A click beside the number (its label, its padding) puts the caret after it.
+    LaunchedEffect(caretToEnd) { if (caretToEnd > 0) selection = TextRange(text.length) }
     var focusedOnce by remember { mutableStateOf(false) }
     // The last number this input reported. A value that differs came from outside -- the arrows
     // beside it, which never take focus -- so it replaces the text even while typing.
@@ -263,9 +286,13 @@ private fun NumberInput(
         onOutOfRange(false)
     }
     BasicTextField(
-        value = text,
+        value = TextFieldValue(
+            text,
+            TextRange(selection.start.coerceAtMost(text.length), selection.end.coerceAtMost(text.length)),
+        ),
         onValueChange = { typed ->
-            text = filterNumberInput(typed, range)
+            text = filterNumberInput(typed.text, range)
+            selection = if (text == typed.text) typed.selection else TextRange(text.length)
             val parsed = parseNumber(text)
             onOutOfRange(parsed != null && !inRange(parsed, range))
             if (live && parsed != null && inRange(parsed, range)) report(parsed)
