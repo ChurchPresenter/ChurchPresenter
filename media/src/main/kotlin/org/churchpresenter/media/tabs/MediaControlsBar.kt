@@ -23,7 +23,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import org.churchpresenter.hosanna.composables.button.CircularButton
@@ -82,14 +81,11 @@ import org.churchpresenter.icons.generated.resources.Res as IconRes
 @Composable
 internal fun MediaTabScope.MediaControlsBar(viewModel: MediaViewModel) {
     // ── Playback controls bar ─────────────────────────────────────
-    // The same room at the bottom as the Pictures and Presentation bars keep for their two counter
-    // lines, so the buttons sit at the same height on all three tabs.
-    val counterBand = with(LocalDensity.current) { (AppTheme.typography.caption.lineHeight * 2).toDp() } + 2.dp
     FlowRow(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 52.dp)
-            .padding(start = 16.dp, end = 16.dp, top = 5.dp, bottom = 5.dp + counterBand),
+            .padding(horizontal = 16.dp, vertical = 5.dp),
         itemVerticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         // The centre alignment matters: a bare spacedBy anchors the lines to the top of the

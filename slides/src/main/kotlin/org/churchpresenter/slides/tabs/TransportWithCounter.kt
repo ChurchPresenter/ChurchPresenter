@@ -11,13 +11,10 @@ import org.churchpresenter.theme.AppTheme
 
 private val COUNTER_GAP = 2.dp
 
-// The slide counter's two lines, kept on both tabs so their buttons sit at the same height.
-private const val COUNTER_LINES = 2
-
-// The room under the transport that the counter hangs into; the bar keeps it at its bottom.
+// The room under the transport that a counter of this many lines hangs into; the bar keeps it at its bottom.
 @Composable
-internal fun counterBand(): Dp =
-    with(LocalDensity.current) { (AppTheme.typography.caption.lineHeight * COUNTER_LINES).toDp() } + COUNTER_GAP
+internal fun counterBand(lines: Int): Dp =
+    with(LocalDensity.current) { (AppTheme.typography.caption.lineHeight * lines).toDp() } + COUNTER_GAP
 
 // Only the buttons count toward the height, so the row centres on them; the counter hangs below.
 @Composable

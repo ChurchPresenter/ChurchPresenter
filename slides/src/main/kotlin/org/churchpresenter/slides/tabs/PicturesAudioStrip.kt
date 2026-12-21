@@ -73,7 +73,6 @@ internal fun PicturesAudioPanel(viewModel: PicturesViewModel) {
     if (soundtrack.tracks.any { it !in viewModel.missingTracks }) PicturesAudioStrip(viewModel, soundtrack)
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PicturesAudioStrip(viewModel: PicturesViewModel, soundtrack: PictureSoundtrack) {
     val status = viewModel.soundtrackStatus
@@ -87,14 +86,14 @@ private fun PicturesAudioStrip(viewModel: PicturesViewModel, soundtrack: Picture
             .background(AppTheme.colors.surfaceContainerHigh)
             .border(1.dp, AppTheme.colors.outlineVariant, shape),
     ) {
-        FlowRow(
+        // One row: the name and the seek bar share what the buttons leave.
+        Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 6.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-            itemVerticalAlignment = Alignment.CenterVertically,
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            AudioNowPlaying(viewModel, soundtrack, status)
-            AudioSeek(viewModel, soundtrack, status)
+            AudioNowPlaying(viewModel, soundtrack, status, Modifier.weight(1f))
+            AudioSeek(viewModel, soundtrack, status, Modifier.weight(1f))
             AudioButtons(viewModel, soundtrack, status, listOpen) { listOpen = !listOpen }
         }
         if (listOpen && soundtrack.tracks.size > 1) {
@@ -111,14 +110,19 @@ private fun PicturesAudioStrip(viewModel: PicturesViewModel, soundtrack: Picture
  * track is loaded (when the bar is disabled) as while it plays. Before loading, the length is the file's.
  */
 @Composable
-private fun AudioSeek(viewModel: PicturesViewModel, soundtrack: PictureSoundtrack, status: SoundtrackStatus) {
+private fun AudioSeek(
+    viewModel: PicturesViewModel,
+    soundtrack: PictureSoundtrack,
+    status: SoundtrackStatus,
+    modifier: Modifier = Modifier,
+) {
     val track = status.currentTrack ?: soundtrack.tracks.first()
     val lengthMs = status.durationMs.takeIf { it > 0 }
         ?: viewModel.trackSeconds[track]?.let { (it * MILLIS_PER_SECOND).toLong() }
         ?: 0L
     val timeStyle = AppTheme.typography.captionSemiBold.tabular()
     Row(
-        modifier = Modifier.widthIn(min = 200.dp, max = 400.dp),
+        modifier = modifier.widthIn(max = 400.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -148,11 +152,16 @@ private val NOW_PLAYING_WIDTH = 380.dp
 
 /** Audio-only play, the track's name with a line under it, and the Muted or Fading chip. */
 @Composable
-private fun AudioNowPlaying(viewModel: PicturesViewModel, soundtrack: PictureSoundtrack, status: SoundtrackStatus) {
+private fun AudioNowPlaying(
+    viewModel: PicturesViewModel,
+    soundtrack: PictureSoundtrack,
+    status: SoundtrackStatus,
+    modifier: Modifier = Modifier,
+) {
     Row(
         // One width whatever the track is called, or whether a chip shows, so the seek bar beside it
         // never moves; a narrower panel gets what it has.
-        modifier = Modifier.widthIn(max = NOW_PLAYING_WIDTH).fillMaxWidth(),
+        modifier = modifier.widthIn(max = NOW_PLAYING_WIDTH).fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
