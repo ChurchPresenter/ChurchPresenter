@@ -67,6 +67,7 @@ import org.churchpresenter.strings.generated.resources.media_vlc_required
 import org.churchpresenter.strings.generated.resources.select_presentation_file
 import org.churchpresenter.strings.generated.resources.slide_number
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
@@ -75,7 +76,6 @@ import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
-import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import java.io.File

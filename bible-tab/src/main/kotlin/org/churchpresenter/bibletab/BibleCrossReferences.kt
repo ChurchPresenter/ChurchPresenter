@@ -175,7 +175,10 @@ private fun CrossReferenceCard(
                     },
                 )
                 .padding(
-                    start = rowPad(spacing08), top = rowPad(spacing06), bottom = rowPad(spacing06), end = spacing04,
+                    start = rowPad(spacing08),
+                    top = rowPad(spacing06),
+                    bottom = rowPad(spacing06),
+                    end = spacing04,
                 ),
             verticalArrangement = Arrangement.spacedBy(rowPad(spacing02)),
         ) {
@@ -331,7 +334,10 @@ private fun CrossReferenceHeader(
 ) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(
-            start = spacing10, end = spacing06, top = spacing04, bottom = spacing04,
+            start = spacing10,
+            end = spacing06,
+            top = spacing04,
+            bottom = spacing04,
         ),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(spacing06),

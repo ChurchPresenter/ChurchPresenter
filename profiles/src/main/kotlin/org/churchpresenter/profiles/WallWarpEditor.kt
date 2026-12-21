@@ -1,7 +1,6 @@
 package org.churchpresenter.profiles
 
 import androidx.compose.foundation.layout.Arrangement
-import org.churchpresenter.theme.spacing08
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
@@ -34,6 +33,7 @@ import org.churchpresenter.strings.generated.resources.wall_warp_mesh
 import org.churchpresenter.strings.generated.resources.wall_warp_pad
 import org.churchpresenter.strings.generated.resources.wall_warp_pad_mask
 import org.churchpresenter.strings.generated.resources.wall_warp_reset
+import org.churchpresenter.theme.spacing08
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 

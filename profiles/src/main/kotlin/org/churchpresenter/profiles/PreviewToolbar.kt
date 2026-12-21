@@ -67,7 +67,8 @@ internal fun PreviewToolbar(
             CustomizeCaption(stringResource(Res.string.profile_preview_caption, pageLabel))
             Spacer(modifier = Modifier.weight(1f))
             Row(
-                horizontalArrangement = Arrangement.spacedBy(spacing06), verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(spacing06),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 actions()
                 PreviewShapeMenu(profile = profile, state = shapeState, onProfileChange = onProfileChange)

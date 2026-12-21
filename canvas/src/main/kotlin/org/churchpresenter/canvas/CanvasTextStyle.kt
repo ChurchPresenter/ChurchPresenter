@@ -1,7 +1,6 @@
 package org.churchpresenter.canvas
 
 import androidx.compose.foundation.layout.Arrangement
-import org.churchpresenter.theme.spacing06
 import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -23,6 +22,7 @@ import org.churchpresenter.strings.generated.resources.tooltip_italic
 import org.churchpresenter.strings.generated.resources.tooltip_outline_options
 import org.churchpresenter.strings.generated.resources.tooltip_strikethrough
 import org.churchpresenter.strings.generated.resources.tooltip_underline
+import org.churchpresenter.theme.spacing06
 import org.jetbrains.compose.resources.stringResource
 
 /** The faces a canvas text can take: the four styles and its outline. */

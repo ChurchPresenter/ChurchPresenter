@@ -68,7 +68,8 @@ internal fun PolygonEditor(element: PolygonElement, onChange: (PolygonElement) -
         )
         element.verticesEm.forEachIndexed { index, vertex ->
             Row(
-                horizontalArrangement = Arrangement.spacedBy(spacing08), verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(spacing08),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 NumberField(
                     Strings.editorOffsetX,
@@ -219,7 +220,8 @@ internal fun PathVerticesEditor(element: PathElement, onChange: (PathElement) ->
                 onChange(element.copy(verticesEm = element.verticesEm.replaceAt(index, transform)))
             }
             Row(
-                horizontalArrangement = Arrangement.spacedBy(spacing08), verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(spacing08),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 NumberField(
                     Strings.editorOffsetX,

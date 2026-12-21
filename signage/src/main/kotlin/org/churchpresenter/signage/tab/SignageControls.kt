@@ -40,13 +40,13 @@ import org.churchpresenter.hosanna.composables.interaction.toggleRow
 import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
-import org.churchpresenter.theme.keyboardFocusRing
 
 /**
  * A signage dialog's title: [kind]'s tile (or [icon] on [tint]), the title, and a line under it on

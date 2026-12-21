@@ -37,12 +37,12 @@ import org.churchpresenter.hosanna.composables.interaction.iconClick
 import org.churchpresenter.hosanna.composables.interaction.tabSelect
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing06
-import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.TypeSizes
 import org.churchpresenter.theme.keyboardFocusRing
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing12
 
 /** The window's colors, every one a role of the app's theme. */
 @Immutable

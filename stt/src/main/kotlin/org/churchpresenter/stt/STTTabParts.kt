@@ -244,9 +244,12 @@ internal fun LivePreview(sttManager: STTManager, view: STTTabView, urlInput: Str
                 )
             }
             if (view.layout == STTTabView.LAYOUT_STACKED) {
-                Column(Modifier.fillMaxSize().padding(
-                    top = spacing04,
-                ), verticalArrangement = Arrangement.spacedBy(spacing08)) {
+                Column(
+                    Modifier.fillMaxSize().padding(
+                        top = spacing04,
+                    ),
+                    verticalArrangement = Arrangement.spacedBy(spacing08),
+                ) {
                     if (showTranscription) transcription(Modifier.weight(1f).fillMaxWidth())
                     if (showTranslation) translation(Modifier.weight(1f).fillMaxWidth())
                 }

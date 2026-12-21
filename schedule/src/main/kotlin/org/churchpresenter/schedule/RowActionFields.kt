@@ -1,8 +1,6 @@
 package org.churchpresenter.schedule
 
 import androidx.compose.foundation.layout.Arrangement
-import org.churchpresenter.theme.spacing06
-import org.churchpresenter.theme.spacing08
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -38,6 +36,8 @@ import org.churchpresenter.strings.generated.resources.clear_layer_media
 import org.churchpresenter.strings.generated.resources.clear_layer_messages
 import org.churchpresenter.strings.generated.resources.clear_layer_props
 import org.churchpresenter.strings.generated.resources.clear_layer_slide
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 

@@ -55,6 +55,7 @@ import org.churchpresenter.strings.generated.resources.copy_verse
 import org.churchpresenter.strings.generated.resources.go_live
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing16
 import org.jetbrains.compose.resources.painterResource
@@ -134,7 +135,7 @@ internal fun ColumnScope.BibleBrowserPane(
     footer: @Composable () -> Unit,
 ) {
     val density = LocalDensity.current
-    Row( Modifier.fillMaxWidth().weight(1f).padding(start = spacing04, end = spacing04, bottom = spacing04)) {
+    Row(Modifier.fillMaxWidth().weight(1f).padding(start = spacing04, end = spacing04, bottom = spacing04)) {
         leadingColumn?.invoke()
         BookCard(
             books = books,
@@ -559,7 +560,7 @@ private fun RowScope.VersePaneLayout(
         // Split mode leaves the verse card narrow, so the header gets a row of its own
         // spanning the chapters, the verses and the live pane, without the Verse label.
         Column(modifier = Modifier.weight(1f).fillMaxHeight()) {
-            Box(modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).bibleListCard()) {
+            Box(modifier = Modifier.fillMaxWidth().padding(bottom = spacing08).bibleListCard()) {
                 verseHeader(false)
             }
             Row(modifier = Modifier.weight(1f).fillMaxWidth()) {

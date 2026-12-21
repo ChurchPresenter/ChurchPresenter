@@ -61,14 +61,14 @@ import org.churchpresenter.strings.generated.resources.backdrop_vertical_offset
 import org.churchpresenter.strings.generated.resources.backdrop_width_offset
 import org.churchpresenter.strings.generated.resources.close
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.theme.raised
+import org.churchpresenter.theme.raisedHover
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.raised
-import org.churchpresenter.theme.raisedHover
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes

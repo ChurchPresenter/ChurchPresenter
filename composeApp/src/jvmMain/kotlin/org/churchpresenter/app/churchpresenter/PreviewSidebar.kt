@@ -95,13 +95,13 @@ import org.churchpresenter.strings.generated.resources.tooltip_props
 import org.churchpresenter.strings.generated.resources.tooltip_restore_text
 import org.churchpresenter.strings.generated.resources.tooltip_toggle_displays
 import org.churchpresenter.stt.STTManager
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import javax.swing.filechooser.FileNameExtensionFilter
 import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.theme.spacing04
-import org.churchpresenter.theme.spacing06
-import org.churchpresenter.theme.spacing08
 
 /**
  * A Companion surface drawn in one of the main screen's sidebars: the connection it shows and where.

@@ -26,14 +26,14 @@ import org.churchpresenter.hosanna.composables.interaction.iconClick
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing04
-import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.flatDisabled
 import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.raised
 import org.churchpresenter.theme.raisedHover
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 
 private const val DISABLED_INK_ALPHA = 0.35f
 private val KEY_INSET = spacing02

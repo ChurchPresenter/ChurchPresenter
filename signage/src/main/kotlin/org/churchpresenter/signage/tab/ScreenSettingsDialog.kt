@@ -77,11 +77,11 @@ import org.churchpresenter.strings.generated.resources.signage_touch_target
 import org.churchpresenter.strings.generated.resources.signage_tv_off
 import org.churchpresenter.strings.generated.resources.signage_tv_on
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
-import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 

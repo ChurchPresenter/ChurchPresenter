@@ -34,15 +34,15 @@ import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.settings.PreviewArea
 import org.churchpresenter.settings.SPLIT_ACROSS
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
+import org.churchpresenter.theme.components.toggleRow
+import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
-import org.churchpresenter.theme.DefaultAppShapes
-import org.churchpresenter.theme.components.toggleRow
-import org.churchpresenter.theme.keyboardFocusRing
 
 internal val ROW_HEIGHT = 32.dp
 private val ROW_SHAPE = DefaultAppShapes.m

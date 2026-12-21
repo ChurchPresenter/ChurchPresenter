@@ -218,7 +218,8 @@ internal fun KeyframeTable(
         }
         keyframes.forEachIndexed { index, keyframe ->
             Row(
-                horizontalArrangement = Arrangement.spacedBy(spacing08), verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(spacing08),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 NumberField(
                     Strings.editorPct,

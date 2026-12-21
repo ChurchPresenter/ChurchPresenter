@@ -36,9 +36,9 @@ import org.churchpresenter.strings.generated.resources.instance_link_following_h
 import org.churchpresenter.strings.generated.resources.instance_link_primary_badge
 import org.churchpresenter.strings.generated.resources.instance_link_status_reconnecting_in
 import org.churchpresenter.strings.generated.resources.menu_disconnect
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
+import org.jetbrains.compose.resources.stringResource
 
 private const val CLOCK_TICK_MS = 1000L
 

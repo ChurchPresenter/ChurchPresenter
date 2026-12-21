@@ -35,10 +35,10 @@ import org.churchpresenter.strings.generated.resources.set_as_background
 import org.churchpresenter.strings.generated.resources.set_as_background_all_outputs
 import org.churchpresenter.strings.generated.resources.songs
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
-import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
@@ -89,7 +89,10 @@ private fun BackgroundTargetRow(
     // name like "Screen 1 + NDI Output 1" was cut off in a menu this narrow.
     Column(
         modifier = Modifier.fillMaxWidth().padding(
-            start = TARGET_INDENT, end = spacing08, top = spacing04, bottom = spacing04,
+            start = TARGET_INDENT,
+            end = spacing08,
+            top = spacing04,
+            bottom = spacing04,
         ),
         verticalArrangement = Arrangement.spacedBy(spacing04),
     ) {

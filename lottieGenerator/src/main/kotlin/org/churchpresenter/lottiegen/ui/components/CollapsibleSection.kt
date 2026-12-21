@@ -39,6 +39,7 @@ import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.lottiegen.ui.Tokens
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -102,8 +103,13 @@ fun SectionCard(
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(Tokens.Divider))
         Column(
-            modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 11.dp, bottom = 13.dp),
-            verticalArrangement = Arrangement.spacedBy(7.dp),
+            modifier = Modifier.fillMaxWidth().padding(
+                start = spacing12,
+                end = spacing12,
+                top = spacing10,
+                bottom = spacing12,
+            ),
+            verticalArrangement = Arrangement.spacedBy(spacing06),
         ) {
             content()
         }

@@ -1,7 +1,6 @@
 package org.churchpresenter.schedule
 
 import androidx.compose.foundation.layout.Arrangement
-import org.churchpresenter.theme.spacing08
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
@@ -30,6 +29,7 @@ import org.churchpresenter.strings.generated.resources.action_switch_on
 import org.churchpresenter.strings.generated.resources.action_switch_toggle
 import org.churchpresenter.strings.generated.resources.browse_directory
 import org.churchpresenter.strings.generated.resources.select_folder
+import org.churchpresenter.theme.spacing08
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import java.io.File

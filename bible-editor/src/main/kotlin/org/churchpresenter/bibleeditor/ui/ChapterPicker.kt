@@ -76,14 +76,14 @@ import org.churchpresenter.strings.generated.resources.bible_editor_previous_cha
 import org.churchpresenter.strings.generated.resources.bible_editor_some_chapters_missing
 import org.churchpresenter.strings.generated.resources.bible_editor_state_restored
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
+import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
-import org.churchpresenter.theme.DefaultAppShapes
-import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
@@ -211,7 +211,8 @@ private fun Legend() {
             colors.good to stringResource(Res.string.bible_editor_state_restored),
         ).forEach { (dot, label) ->
             Row(
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing04),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(spacing04),
             ) {
                 Dot(dot)
                 Text(label, fontSize = AppTheme.typography.captionSmall.fontSize, color = colors.dim)

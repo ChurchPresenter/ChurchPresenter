@@ -31,10 +31,10 @@ import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.detected_files_less
 import org.churchpresenter.strings.generated.resources.detected_files_more
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
-import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes

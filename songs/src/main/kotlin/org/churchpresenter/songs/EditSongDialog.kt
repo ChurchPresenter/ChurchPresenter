@@ -51,11 +51,11 @@ import org.churchpresenter.strings.generated.resources.song_pane_output
 import org.churchpresenter.strings.generated.resources.song_stats
 import org.churchpresenter.strings.generated.resources.song_typical_live
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.ThemeMode
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
-import org.churchpresenter.theme.ThemeMode
 import org.jetbrains.compose.resources.stringResource
 
 /** The Background button's slot: the app draws `:profiles`' `SongBackgroundButton` in it. */

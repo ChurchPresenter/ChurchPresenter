@@ -1,7 +1,6 @@
 package org.churchpresenter.profiles
 
 import androidx.compose.foundation.layout.Arrangement
-import org.churchpresenter.theme.spacing08
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
@@ -43,6 +42,7 @@ import org.churchpresenter.strings.generated.resources.wall_reset_tile
 import org.churchpresenter.strings.generated.resources.wall_rotation
 import org.churchpresenter.strings.generated.resources.wall_tile_caption
 import org.churchpresenter.strings.generated.resources.wall_tile_pick
+import org.churchpresenter.theme.spacing08
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt

@@ -69,9 +69,9 @@ import org.churchpresenter.strings.generated.resources.setup_theme_count
 import org.churchpresenter.strings.generated.resources.setup_wizard_done
 import org.churchpresenter.strings.generated.resources.setup_wizard_title
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.ThemeMode
 import org.churchpresenter.theme.spacing20
 import org.churchpresenter.theme.spacing28
-import org.churchpresenter.theme.ThemeMode
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource

@@ -31,12 +31,12 @@ import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing06
-import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.hoverTint
 import org.churchpresenter.theme.keyboardFocusRing
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.sunken
 import kotlin.math.roundToInt
 

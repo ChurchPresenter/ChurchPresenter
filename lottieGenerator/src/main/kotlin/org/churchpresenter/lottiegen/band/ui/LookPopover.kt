@@ -47,11 +47,11 @@ import org.churchpresenter.lottiegen.ui.Tokens
 import org.churchpresenter.lottiegen.ui.components.LocalLottieGenPickers
 import org.churchpresenter.lottiegen.ui.components.LottieGenPickers
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
-import org.churchpresenter.theme.DefaultAppShapes
 import java.io.File
 
 private const val MAX_BLUR_PX = 60f
@@ -104,7 +104,8 @@ internal fun LookPopover(
                 color = Tokens.TitleText,
             )
             Row(
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(spacing08),
             ) {
                 HexAlphaField(
                     Strings.bandLookWash,
@@ -115,7 +116,8 @@ internal fun LookPopover(
                 )
             }
             Row(
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(spacing08),
             ) {
                 PictureButton(onClick = { viewModel.chooseBandImage(role, pickImage ?: { chooseWith(pickers) }) })
                 Text(

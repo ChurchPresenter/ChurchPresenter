@@ -58,9 +58,10 @@ import org.churchpresenter.strings.generated.resources.qa_qr_code_shows
 import org.churchpresenter.strings.generated.resources.qa_retry
 import org.churchpresenter.strings.generated.resources.qa_starting_tunnel
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.ProvideUiScale
 import org.churchpresenter.theme.components.toggleRow
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing16
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -159,7 +160,7 @@ internal fun PresentationRemoteDialogContent(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(scrollState)
-                .padding(16.dp),
+                .padding(spacing16),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(

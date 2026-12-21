@@ -199,9 +199,11 @@ internal fun SectionRail(rows: List<CompareRow>, onJump: (Int) -> Unit) {
 @Composable
 internal fun ColumnHead(language: CompareLanguage, isReference: Boolean, modifier: Modifier) {
     val scheme = AppTheme.colors
-    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(
-        spacing08,
-    )) {
+    Row(
+        modifier,
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
+    ) {
         LanguageTag(language)
         Text(
             language.name,

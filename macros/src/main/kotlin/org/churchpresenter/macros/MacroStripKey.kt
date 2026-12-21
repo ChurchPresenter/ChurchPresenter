@@ -29,11 +29,11 @@ import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.theme.raised
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.raised
 
 /**
  * One macro as a 48dp square key on the Macros strip: its color as a light, its icon (or its

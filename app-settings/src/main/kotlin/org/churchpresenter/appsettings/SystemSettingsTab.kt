@@ -489,7 +489,10 @@ private fun ManageSettingsCard(companionServer: CompanionServer?) {
         // it wrapped onto.
         Column(
             modifier = Modifier.fillMaxWidth().padding(
-                start = spacing16, end = spacing16, top = spacing12, bottom = spacing16,
+                start = spacing16,
+                end = spacing16,
+                top = spacing12,
+                bottom = spacing16,
             ),
             verticalArrangement = Arrangement.spacedBy(spacing08),
         ) {

@@ -23,8 +23,8 @@ import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.qa_export_dialog_title
 import org.churchpresenter.strings.generated.resources.qa_import_dialog_title
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.spacing04
+import org.jetbrains.compose.resources.stringResource
 
 private const val SORT_BY_VOTES = 3
 internal const val DISPLAY_PREVIEW_CHARS = 50

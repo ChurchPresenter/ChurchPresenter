@@ -42,12 +42,12 @@ import org.churchpresenter.strings.generated.resources.profile_not_in_use
 import org.churchpresenter.strings.generated.resources.profile_page_title
 import org.churchpresenter.strings.generated.resources.profile_shown_on
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
-import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.stringResource
 
 private const val BADGE_FILL_ALPHA = 0.16f
@@ -78,7 +78,8 @@ internal fun ProfilePageHeader(
     Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing06)) {
             Row(
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing10),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(spacing10),
             ) {
                 // The title and its badge take the line, the title giving way only when it must.
                 Row(

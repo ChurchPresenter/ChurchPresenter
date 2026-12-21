@@ -46,8 +46,10 @@ import org.churchpresenter.strings.generated.resources.contact_us_title
 import org.churchpresenter.telemetry.ContactReporter
 import org.churchpresenter.telemetry.TelemetryIdentity
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing24
 import org.churchpresenter.theme.ProvideUiScale
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing24
 import org.jetbrains.compose.resources.stringResource
 
 private const val SENT_CONFIRMATION_MS = 1500L
@@ -233,7 +235,7 @@ fun ContactUsDialogContent(
 
             Column(
                 modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(14.dp),
+                verticalArrangement = Arrangement.spacedBy(spacing12),
             ) {
                 // Type selector — pill chips that wrap, mirroring the website's
                 // contact form (a native dropdown here felt out of place).
@@ -242,8 +244,8 @@ fun ContactUsDialogContent(
                     Spacer(modifier = Modifier.height(6.dp))
                     @OptIn(ExperimentalLayoutApi::class)
                     FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(spacing08),
+                        verticalArrangement = Arrangement.spacedBy(spacing08),
                     ) {
                         types.forEach { type ->
                             TypePill(

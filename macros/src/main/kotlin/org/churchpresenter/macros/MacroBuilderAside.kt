@@ -64,13 +64,13 @@ import org.churchpresenter.strings.generated.resources.macro_builder_no_fields
 import org.churchpresenter.strings.generated.resources.macro_builder_pick_step
 import org.churchpresenter.strings.generated.resources.macro_builder_step_header
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing20
-import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes

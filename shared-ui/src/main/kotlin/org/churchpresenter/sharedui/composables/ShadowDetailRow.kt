@@ -13,8 +13,8 @@ import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.color
 import org.churchpresenter.strings.generated.resources.shadow_opacity
 import org.churchpresenter.strings.generated.resources.shadow_size
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.spacing06
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * Shadow detail controls: color, size, and opacity — labels inside each field.

@@ -85,7 +85,7 @@ internal fun BibleHistoryPanel(
                 text = stringResource(Res.string.bible_history),
                 style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.onSurface,
-                modifier = Modifier.padding(start = 4.dp),
+                modifier = Modifier.padding(start = spacing04),
             )
             Spacer(modifier = Modifier.weight(1f))
             Tooltip(text = stringResource(Res.string.bible_history_clear)) {
@@ -102,7 +102,7 @@ internal fun BibleHistoryPanel(
             LaunchedEffect(entries.size) { historyListState.scrollToItem(0) }
             val markerColor = AppTheme.colors.marker
             Box(modifier = Modifier.fillMaxWidth().height(120.dp)) {
-                LazyColumn(state = historyListState, modifier = Modifier.fillMaxSize().padding(end = 8.dp)) {
+                LazyColumn(state = historyListState, modifier = Modifier.fillMaxSize().padding(end = spacing08)) {
                     itemsIndexed(entries) { idx, entry ->
                         Text(
                             text = buildAnnotatedString {
@@ -136,7 +136,7 @@ internal fun BibleHistoryPanel(
                                     onClick = { onEntryClick(idx) },
                                     onDoubleClick = { onEntryDoubleClick(idx) },
                                 )
-                                .padding(horizontal = 8.dp, vertical = 4.dp),
+                                .padding(horizontal = spacing08, vertical = spacing04),
                             overflow = TextOverflow.Ellipsis,
                         )
                     }

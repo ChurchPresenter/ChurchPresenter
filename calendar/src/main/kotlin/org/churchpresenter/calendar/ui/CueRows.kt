@@ -213,7 +213,8 @@ internal fun CueRow(
         }
         Column(Modifier.weight(1f)) {
             Row(
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing04),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(spacing04),
             ) {
                 if (problem != null) {
                     // A cue's song or verse is chosen on the row it was copied from, so only a

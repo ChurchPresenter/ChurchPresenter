@@ -59,13 +59,13 @@ import org.churchpresenter.strings.generated.resources.song_editor_no_preview
 import org.churchpresenter.strings.generated.resources.song_editor_slides
 import org.churchpresenter.strings.generated.resources.song_editor_words
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing24
-import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.stringResource
 
 /** The lyrics box, for tests to type into. */

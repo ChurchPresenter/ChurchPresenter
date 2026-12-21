@@ -36,8 +36,8 @@ import org.churchpresenter.strings.generated.resources.konami_dialog_headline
 import org.churchpresenter.strings.generated.resources.konami_dialog_message
 import org.churchpresenter.strings.generated.resources.konami_dialog_title
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing32
 import org.churchpresenter.theme.ProvideUiScale
+import org.churchpresenter.theme.spacing32
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.sin
 import kotlin.random.Random

@@ -32,11 +32,11 @@ import org.churchpresenter.strings.generated.resources.profile_revert_to
 import org.churchpresenter.strings.generated.resources.profile_value_off
 import org.churchpresenter.strings.generated.resources.profile_value_on
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
+import org.churchpresenter.theme.components.ControlTooltip
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
-import org.churchpresenter.theme.DefaultAppShapes
-import org.churchpresenter.theme.components.ControlTooltip
 import org.jetbrains.compose.resources.stringResource
 
 private const val INHERITED_ALPHA = 0.75f

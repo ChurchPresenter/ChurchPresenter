@@ -23,10 +23,10 @@ import org.churchpresenter.strings.generated.resources.background_above_band_opa
 import org.churchpresenter.strings.generated.resources.background_camera_option
 import org.churchpresenter.strings.generated.resources.background_image_file
 import org.churchpresenter.strings.generated.resources.background_video_file
-import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing10
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * What covers the two thirds a band does not: a wash, a picture, a clip, a camera, or nothing.

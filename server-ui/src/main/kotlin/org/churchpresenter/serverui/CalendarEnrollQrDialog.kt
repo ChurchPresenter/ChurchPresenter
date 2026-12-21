@@ -35,9 +35,9 @@ import org.churchpresenter.strings.generated.resources.calendar_enroll_qr_body
 import org.churchpresenter.strings.generated.resources.calendar_enroll_qr_title
 import org.churchpresenter.strings.generated.resources.close
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.ThemeMode
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
-import org.churchpresenter.theme.ThemeMode
 import org.jetbrains.compose.resources.stringResource
 
 /** The QR a phone scans to enroll -- or, when the relay could not be asked, what went wrong. */

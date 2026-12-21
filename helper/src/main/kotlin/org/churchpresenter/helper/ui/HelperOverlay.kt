@@ -348,7 +348,8 @@ private fun PanelHeader(
                 style = AppTheme.typography.subtitleBold,
             )
             Row(
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing04),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(spacing04),
             ) {
                 Box(Modifier.size(6.dp).background(AppTheme.colors.success, CircleShape))
                 Text(

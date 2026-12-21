@@ -66,6 +66,7 @@ import org.churchpresenter.strings.generated.resources.remove
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.jetbrains.compose.resources.stringResource
 
@@ -108,8 +109,8 @@ internal fun BrowserSourceOutputsCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(AppTheme.colors.surfaceVariant.copy(alpha = 0.5f), AppTheme.shapes.tag)
-                    .padding(10.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
+                    .padding(spacing10),
+                verticalArrangement = Arrangement.spacedBy(spacing06),
             ) {
                 var showRemoveConfirm by remember { mutableStateOf(false) }
                 val defaultLabel = stringResource(Res.string.browser_source_output_label, i + 1)

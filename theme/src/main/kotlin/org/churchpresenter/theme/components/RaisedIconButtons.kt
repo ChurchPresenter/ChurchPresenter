@@ -25,12 +25,12 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.flatDisabled
 import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.raised
+import org.churchpresenter.theme.spacing02
 
 private val ICON_BUTTON_SIZE = 40.dp
 private val ICON_KEY_INSET = spacing02

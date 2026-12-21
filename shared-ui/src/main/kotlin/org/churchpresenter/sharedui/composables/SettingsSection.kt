@@ -32,11 +32,11 @@ import org.churchpresenter.icons.generated.resources.ic_arrow_right
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.components.toggleRow
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
-import org.churchpresenter.theme.components.toggleRow
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource

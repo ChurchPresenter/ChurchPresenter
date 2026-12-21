@@ -36,11 +36,11 @@ import org.churchpresenter.strings.generated.resources.song_editor_ok
 import org.churchpresenter.strings.generated.resources.song_number
 import org.churchpresenter.strings.generated.resources.song_title
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.ThemeMode
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
-import org.churchpresenter.theme.ThemeMode
 import org.jetbrains.compose.resources.stringResource
 
 /**

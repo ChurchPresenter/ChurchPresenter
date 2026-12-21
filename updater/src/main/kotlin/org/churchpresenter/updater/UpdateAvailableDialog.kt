@@ -40,10 +40,10 @@ import org.churchpresenter.strings.generated.resources.update_interval_monthly
 import org.churchpresenter.strings.generated.resources.update_interval_never
 import org.churchpresenter.strings.generated.resources.update_interval_weekly
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.ProvideUiScale
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing28
-import org.churchpresenter.theme.ProvideUiScale
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
 import java.io.InputStream

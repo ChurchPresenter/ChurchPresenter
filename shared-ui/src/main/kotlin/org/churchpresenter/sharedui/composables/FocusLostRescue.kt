@@ -21,12 +21,12 @@ import kotlinx.coroutines.delay
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.sharedui.guide.LocalGuideSession
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing16
 import java.awt.Canvas
 import java.awt.Component
 import java.awt.Container
 import java.awt.Window as AwtWindow
-import org.churchpresenter.theme.spacing08
-import org.churchpresenter.theme.spacing16
 
 /** The banner's gap from what is above and below it. */
 private val BANNER_GAP = spacing08

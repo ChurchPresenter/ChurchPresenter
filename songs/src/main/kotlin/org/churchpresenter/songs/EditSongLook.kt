@@ -53,10 +53,10 @@ import org.churchpresenter.strings.generated.resources.song_look_voice2
 import org.churchpresenter.strings.generated.resources.song_look_voice3
 import org.churchpresenter.strings.generated.resources.theme
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
-import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource

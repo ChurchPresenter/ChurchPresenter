@@ -63,11 +63,11 @@ import org.churchpresenter.strings.generated.resources.shortcut_settings_reset_a
 import org.churchpresenter.strings.generated.resources.shortcut_unsaved_many
 import org.churchpresenter.strings.generated.resources.shortcut_unsaved_one
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing24
-import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.sunken
 import org.jetbrains.compose.resources.stringResource
 

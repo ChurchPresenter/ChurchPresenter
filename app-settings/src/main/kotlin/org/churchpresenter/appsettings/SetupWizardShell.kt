@@ -42,6 +42,7 @@ import org.churchpresenter.strings.generated.resources.setup_wizard_skip
 import org.churchpresenter.strings.generated.resources.setup_wizard_step
 import org.churchpresenter.strings.generated.resources.setup_wizard_title
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
@@ -50,7 +51,6 @@ import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.spacing20
 import org.churchpresenter.theme.spacing24
-import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.stringResource
 
 /*

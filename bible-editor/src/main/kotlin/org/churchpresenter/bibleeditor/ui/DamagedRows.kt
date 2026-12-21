@@ -43,12 +43,15 @@ import org.churchpresenter.strings.generated.resources.bible_editor_damaged_repl
 import org.churchpresenter.strings.generated.resources.bible_editor_damaged_title
 import org.churchpresenter.strings.generated.resources.bible_editor_damaged_use
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
+import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
-import org.churchpresenter.theme.DefaultAppShapes
+import org.churchpresenter.theme.spacing32
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
@@ -75,7 +78,7 @@ internal fun DamagedRowCard(state: BibleEditorState, row: ChapterRow.Damaged) {
         VerseNumber(row.verse, colors.warn, top = 14)
         Column(
             Modifier.weight(1f).clip(DamagedShape).background(colors.warnBg)
-                .border(1.5.dp, colors.warnLine, DamagedShape).padding(spacing12),
+                .border(spacing01, colors.warnLine, DamagedShape).padding(spacing12),
             verticalArrangement = Arrangement.spacedBy(spacing08),
         ) {
             Text(
@@ -104,7 +107,7 @@ internal fun DamagedRowCard(state: BibleEditorState, row: ChapterRow.Damaged) {
                 )
                 Spacer(Modifier.padding(start = spacing08))
                 Row(
-                    Modifier.height(34.dp).clip(ButtonShape).background(colors.well).padding(spacing02),
+                    Modifier.height(spacing32).clip(ButtonShape).background(colors.well).padding(spacing02),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(spacing02),
                 ) {
@@ -161,7 +164,7 @@ internal fun DamagedRowCard(state: BibleEditorState, row: ChapterRow.Damaged) {
 private fun DismissedDamagedRow(state: BibleEditorState, row: ChapterRow.Damaged) {
     val colors = editorColors()
     val type = AppTheme.typography
-    Row(Modifier.padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.padding(vertical = spacing02), verticalAlignment = Alignment.CenterVertically) {
         VerseNumber(row.verse, colors.faint, top = 0)
         Text(
             stringResource(Res.string.bible_editor_damaged_removed, row.row.verseId),
@@ -186,11 +189,11 @@ private fun ExistingVerse(present: String, target: Int) {
     val type = AppTheme.typography
     Column(
         Modifier.fillMaxWidth().clip(DefaultAppShapes.m).background(colors.well)
-            .padding(horizontal = 10.dp, vertical = 8.dp),
+            .padding(horizontal = spacing10, vertical = spacing08),
     ) {
         Caption(
             stringResource(Res.string.bible_editor_damaged_existing, target),
-            Modifier.padding(bottom = 3.dp),
+            Modifier.padding(bottom = spacing02),
             fontSize = type.micro.fontSize,
         )
         Text(

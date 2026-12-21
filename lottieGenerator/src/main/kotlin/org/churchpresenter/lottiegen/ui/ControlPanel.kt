@@ -44,6 +44,7 @@ import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
 
 /** The ranges every numeric field in this panel is clamped to. */
@@ -140,8 +141,13 @@ fun ControlPanel(
                 modifier = Modifier
                     .fillMaxSize()
                     .verticalScroll(scrollState)
-                    .padding(start = 13.dp, end = 13.dp + PANEL_SCROLLBAR_GUTTER, top = 10.dp, bottom = 18.dp),
-                verticalArrangement = Arrangement.spacedBy(7.dp),
+                    .padding(
+                        start = spacing12,
+                        end = spacing12 + PANEL_SCROLLBAR_GUTTER,
+                        top = spacing10,
+                        bottom = spacing16,
+                    ),
+                verticalArrangement = Arrangement.spacedBy(spacing06),
             ) {
                 CanvasSection(viewModel)
                 StyleLayoutSection(viewModel)

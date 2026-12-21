@@ -1,7 +1,6 @@
 package org.churchpresenter.profiles
 
 import androidx.compose.foundation.layout.Arrangement
-import org.churchpresenter.theme.spacing06
 import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
@@ -40,6 +39,7 @@ import org.churchpresenter.strings.generated.resources.profile_box_vertical
 import org.churchpresenter.strings.generated.resources.profile_box_x
 import org.churchpresenter.strings.generated.resources.profile_box_y
 import org.churchpresenter.strings.generated.resources.top
+import org.churchpresenter.theme.spacing06
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 

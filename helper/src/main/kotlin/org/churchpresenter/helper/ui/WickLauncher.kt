@@ -67,13 +67,13 @@ import org.churchpresenter.strings.generated.resources.helper_name
 import org.churchpresenter.strings.generated.resources.helper_open
 import org.churchpresenter.strings.generated.resources.helper_teaser_dismiss
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.SpeechFromEndShape
+import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
-import org.churchpresenter.theme.SpeechFromEndShape
-import org.churchpresenter.theme.elevationPalette
 import org.jetbrains.compose.resources.stringResource
 
 // Wick's own colours: the teal of its lamp and the gold of its flame, the same in every theme.

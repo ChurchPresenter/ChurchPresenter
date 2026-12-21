@@ -39,9 +39,9 @@ import org.churchpresenter.strings.generated.resources.profile_adjust_band
 import org.churchpresenter.strings.generated.resources.profile_adjust_size
 import org.churchpresenter.strings.generated.resources.profile_adjust_width
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing04
-import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 

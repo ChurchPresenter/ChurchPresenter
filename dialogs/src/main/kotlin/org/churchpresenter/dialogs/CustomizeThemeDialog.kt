@@ -90,10 +90,6 @@ import org.churchpresenter.strings.generated.resources.setup_theme_section_dark
 import org.churchpresenter.strings.generated.resources.setup_theme_section_light
 import org.churchpresenter.strings.generated.resources.theme
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing06
-import org.churchpresenter.theme.spacing08
-import org.churchpresenter.theme.spacing10
-import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.ChurchPresenterTheme
 import org.churchpresenter.theme.LocalThemeCustomization
 import org.churchpresenter.theme.ThemeMode
@@ -101,6 +97,10 @@ import org.churchpresenter.theme.UI_FONT_SCALES
 import org.churchpresenter.theme.UI_SCALES
 import org.churchpresenter.theme.customColorScheme
 import org.churchpresenter.theme.customSemanticColorsFor
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.uiScaleSteps
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -478,7 +478,8 @@ private fun TextSection(
     SettingsSection(title = stringResource(Res.string.profile_text_font)) {
         Column(modifier = Modifier.padding(SECTION_PADDING), verticalArrangement = Arrangement.spacedBy(ROW_GAP)) {
             Row(
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(spacing08),
             ) {
                 FontSettingsDropdown(
                     modifier = Modifier.weight(1f),
@@ -496,7 +497,8 @@ private fun TextSection(
                 )
             }
             Row(
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(spacing08),
             ) {
                 FieldLabel(stringResource(Res.string.profile_box_size))
                 SegmentedButton(
@@ -508,7 +510,8 @@ private fun TextSection(
                 )
             }
             Row(
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(spacing08),
             ) {
                 FieldLabel(stringResource(Res.string.customize_theme_interface_size))
                 SegmentedButton(
@@ -520,7 +523,8 @@ private fun TextSection(
                 )
             }
             Row(
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(spacing08),
             ) {
                 FieldLabel(stringResource(Res.string.customize_theme_margin))
                 SegmentedButton(

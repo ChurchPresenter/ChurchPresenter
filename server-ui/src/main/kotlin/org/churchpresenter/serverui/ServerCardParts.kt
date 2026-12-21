@@ -37,14 +37,14 @@ import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.components.toggleRow
+import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
-import org.churchpresenter.theme.components.toggleRow
-import org.churchpresenter.theme.keyboardFocusRing
 
 // The Server page's cards: one shell -- a tinted chip, the title, a line under it and the header's
 // own controls -- and the rows the cards are built from.
@@ -73,7 +73,10 @@ internal fun ServerSettingsCard(
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(
-                start = spacing16, end = spacing12, top = spacing12, bottom = spacing12,
+                start = spacing16,
+                end = spacing12,
+                top = spacing12,
+                bottom = spacing12,
             ),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(spacing12),

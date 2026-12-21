@@ -37,11 +37,11 @@ import org.churchpresenter.strings.generated.resources.customize_group_reference
 import org.churchpresenter.strings.generated.resources.mode
 import org.churchpresenter.strings.generated.resources.scope
 import org.churchpresenter.strings.generated.resources.search
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.theme.spacing04
-import org.churchpresenter.theme.spacing06
 
 /**
  * The smart search box, its scope and mode selectors, and the search button.

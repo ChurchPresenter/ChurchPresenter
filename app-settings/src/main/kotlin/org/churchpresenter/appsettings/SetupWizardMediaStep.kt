@@ -153,7 +153,8 @@ internal fun VlcStep(
             )
             WizardCardRule()
             Row(
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing12),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(spacing12),
             ) {
                 WizardCardText(stringResource(Res.string.setup_media_recheck_hint), Modifier.weight(1f))
                 StandardButton(

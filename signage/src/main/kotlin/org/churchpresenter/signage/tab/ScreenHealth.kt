@@ -52,7 +52,8 @@ internal fun StrainChips(status: PlayerMessage.Status?) {
     )
     if (chips.isEmpty()) return
     FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(spacing04), verticalArrangement = Arrangement.spacedBy(spacing04),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
+        verticalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         chips.forEach { (name, value) -> HealthChip(stringResource(name), value, warn) }
     }

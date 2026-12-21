@@ -48,6 +48,10 @@ import org.churchpresenter.strings.generated.resources.bible_search_matched_in
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -78,7 +82,7 @@ internal fun ColumnScope.BibleSearchResults(
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().height(40.dp)
-                .padding(horizontal = 16.dp),
+                .padding(horizontal = spacing16),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
@@ -101,8 +105,8 @@ internal fun ColumnScope.BibleSearchResults(
             LazyColumn(
                 state = listState,
                 modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(start = 8.dp, end = 12.dp, bottom = 10.dp),
-                verticalArrangement = Arrangement.spacedBy(rowPad(2.dp)),
+                contentPadding = PaddingValues(start = spacing08, end = spacing12, bottom = spacing10),
+                verticalArrangement = Arrangement.spacedBy(rowPad(spacing02)),
             ) {
                 itemsIndexed(results) { index, result ->
 
@@ -117,10 +121,10 @@ internal fun ColumnScope.BibleSearchResults(
                             .hoverable(hover)
                             .initialPassClickable { onResultChosen(result) }
                             .padding(
-                                start = rowPad(12.dp),
-                                top = rowPad(8.dp),
-                                end = rowPad(10.dp),
-                                bottom = rowPad(8.dp),
+                                start = rowPad(spacing12),
+                                top = rowPad(spacing08),
+                                end = rowPad(spacing10),
+                                bottom = rowPad(spacing08),
                             ),
                     ) {
                         SearchResultText(result, query, italicBrackets, showMatchOnly)

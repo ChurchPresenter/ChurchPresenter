@@ -17,9 +17,9 @@ import org.churchpresenter.sharedui.composables.EmptyStateContent
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.dictionary_empty_body
 import org.churchpresenter.strings.generated.resources.dictionary_empty_title
+import org.churchpresenter.theme.spacing06
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.theme.spacing06
 
 /** The examples' row, so a finder for the entry list can tell a chip from a list row. */
 const val EXAMPLE_ENTRIES_TAG = "dictionaryExampleEntries"

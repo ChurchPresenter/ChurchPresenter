@@ -1,7 +1,6 @@
 package org.churchpresenter.dictionary
 
 import androidx.compose.foundation.layout.Row
-import org.churchpresenter.theme.spacing04
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -23,6 +22,7 @@ import org.churchpresenter.sharedui.composables.DragHandle
 import org.churchpresenter.sharedui.composables.SearchFieldFocus
 import org.churchpresenter.sharedui.composables.bibleListCard
 import org.churchpresenter.sharedui.composables.goLiveKeyTarget
+import org.churchpresenter.theme.spacing04
 
 /** The divider between the entry list and the detail pane, dragged to resize the list. */
 internal const val DICTIONARY_LIST_DIVIDER_TAG = "dictionary-list-divider"

@@ -43,11 +43,11 @@ import org.churchpresenter.strings.generated.resources.license_decline_button
 import org.churchpresenter.strings.generated.resources.license_prompt
 import org.churchpresenter.strings.generated.resources.license_title
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.ProvideUiScale
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.spacing20
 import org.churchpresenter.theme.spacing24
-import org.churchpresenter.theme.ProvideUiScale
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import churchpresenter.composeapp.generated.resources.Res as AppRes

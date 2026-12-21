@@ -109,6 +109,7 @@ import org.churchpresenter.strings.generated.resources.songs_indexing
 import org.churchpresenter.strings.generated.resources.title
 import org.churchpresenter.strings.generated.resources.tune
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
@@ -158,9 +159,9 @@ internal fun SongListScope.SongListBody(hScrollState: ScrollState, contentMinWid
                             modifier = Modifier
                                 .width(contentMinWidthDp)
                                 .fillMaxHeight()
-                                .padding(start = 6.dp, end = 8.dp),
-                            contentPadding = PaddingValues(bottom = 8.dp),
-                            verticalArrangement = Arrangement.spacedBy(rowPad(1.dp)),
+                                .padding(start = spacing06, end = spacing08),
+                            contentPadding = PaddingValues(bottom = spacing08),
+                            verticalArrangement = Arrangement.spacedBy(rowPad(spacing01)),
                         ) {
                             itemsIndexed(filteredSongs) { index, song ->
                                 SongRow(index, song)

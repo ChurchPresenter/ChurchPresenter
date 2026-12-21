@@ -86,8 +86,9 @@ import org.churchpresenter.strings.generated.resources.remote_client_label
 import org.churchpresenter.strings.generated.resources.remote_queue_waiting_many
 import org.churchpresenter.strings.generated.resources.remote_queue_waiting_one
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.ProvideUiScale
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing20
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -277,7 +278,7 @@ fun RemoteEventDialogContent(
         color = AppTheme.colors.background,
     ) {
         Column(
-            modifier = Modifier.fillMaxSize().padding(20.dp),
+            modifier = Modifier.fillMaxSize().padding(spacing20),
             verticalArrangement = Arrangement.SpaceBetween,
         ) {
             // ── Header ────────────────────────────────────────────────────
@@ -327,7 +328,7 @@ fun RemoteEventDialogContent(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 // Left: block actions
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
                     ActionIconButton(
                         tooltip = stringResource(Res.string.block_permanently),
                         onClick = onBlockPermanently,

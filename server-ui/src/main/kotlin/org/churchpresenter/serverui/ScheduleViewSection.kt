@@ -33,9 +33,9 @@ import org.churchpresenter.strings.generated.resources.schedule_view_description
 import org.churchpresenter.strings.generated.resources.schedule_view_qr_title
 import org.churchpresenter.strings.generated.resources.schedule_view_title
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.ThemeMode
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing16
-import org.churchpresenter.theme.ThemeMode
 import org.jetbrains.compose.resources.stringResource
 
 private const val DARK_LUMINANCE = 0.5f

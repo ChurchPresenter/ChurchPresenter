@@ -1,8 +1,6 @@
 package org.churchpresenter.lottiegen.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
-import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing10
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -13,6 +11,8 @@ import androidx.compose.ui.graphics.Color
 import org.churchpresenter.hosanna.composables.field.ColorField
 import org.churchpresenter.hosanna.composables.model.ColorFieldLabels
 import org.churchpresenter.lottiegen.ui.Strings
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing10
 import kotlin.math.roundToInt
 
 /** Alpha travels through the generator as a percentage. */

@@ -31,10 +31,10 @@ import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.recent
 import org.churchpresenter.strings.generated.resources.theme
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing06
-import org.churchpresenter.theme.spacing24
 import org.churchpresenter.theme.ThemeMode
 import org.churchpresenter.theme.colorSchemeFor
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing24
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
 
@@ -183,9 +183,12 @@ private fun LabelColorColumn(
             style = AppTheme.typography.captionSmall,
             color = AppTheme.colors.onSurfaceVariant,
         )
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(
-            spacing06,
-        ), verticalArrangement = Arrangement.spacedBy(spacing06)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(
+                spacing06,
+            ),
+            verticalArrangement = Arrangement.spacedBy(spacing06),
+        ) {
             colors.forEachIndexed { index, pair ->
                 val background = parseHexColor(pair.background)
                 Box(

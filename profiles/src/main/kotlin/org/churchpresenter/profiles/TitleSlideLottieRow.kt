@@ -1,7 +1,6 @@
 package org.churchpresenter.profiles
 
 import androidx.compose.foundation.layout.Arrangement
-import org.churchpresenter.theme.spacing04
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
@@ -24,6 +23,7 @@ import org.churchpresenter.strings.generated.resources.title_slide_animation
 import org.churchpresenter.strings.generated.resources.title_slide_animation_browse
 import org.churchpresenter.strings.generated.resources.title_slide_animation_files
 import org.churchpresenter.strings.generated.resources.title_slide_animation_sub
+import org.churchpresenter.theme.spacing04
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
 import javax.swing.filechooser.FileNameExtensionFilter

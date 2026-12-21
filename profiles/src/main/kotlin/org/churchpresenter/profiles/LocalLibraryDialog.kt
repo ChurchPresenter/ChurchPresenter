@@ -61,11 +61,11 @@ import org.churchpresenter.strings.generated.resources.stock_library_search_plac
 import org.churchpresenter.strings.generated.resources.stock_library_title_photos
 import org.churchpresenter.strings.generated.resources.stock_library_title_videos
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.ProvideUiScale
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing20
-import org.churchpresenter.theme.ProvideUiScale
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
 import kotlin.coroutines.CoroutineContext

@@ -1,7 +1,6 @@
 package org.churchpresenter.lottiegen.editor.ui
 
 import androidx.compose.foundation.layout.Arrangement
-import org.churchpresenter.theme.spacing08
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
@@ -15,6 +14,7 @@ import org.churchpresenter.lottiegen.ui.components.CollapsibleSection
 import org.churchpresenter.lottiegen.ui.components.ColorPickerRow
 import org.churchpresenter.lottiegen.ui.components.LottieTextField
 import org.churchpresenter.lottiegen.ui.components.SliderWithLabel
+import org.churchpresenter.theme.spacing08
 
 /**
  * The sample operator configuration the draft style is previewed against — the

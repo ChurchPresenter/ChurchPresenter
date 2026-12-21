@@ -87,7 +87,10 @@ internal fun FontSearchRow(
 internal fun FontGroupHeader(header: FontRow.Header) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(
-            start = spacing06, end = spacing06, top = spacing04, bottom = spacing04,
+            start = spacing06,
+            end = spacing06,
+            top = spacing04,
+            bottom = spacing04,
         ),
         verticalAlignment = Alignment.CenterVertically,
     ) {

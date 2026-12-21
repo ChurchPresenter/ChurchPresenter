@@ -66,14 +66,15 @@ import org.churchpresenter.strings.generated.resources.tooltip_italic
 import org.churchpresenter.strings.generated.resources.tooltip_send_to_stage_monitor
 import org.churchpresenter.strings.generated.resources.tooltip_shadow
 import org.churchpresenter.strings.generated.resources.tooltip_underline
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /*
  * The Announcements tab's left column: the text card, with its actions, input and formatting, and
@@ -403,8 +404,13 @@ private fun AnnouncementsTabScope.AnnouncementsSettingsCard(viewModel: Announcem
             modifier = Modifier
                 .fillMaxWidth()
                 .verticalScroll(settingsScroll)
-                .padding(start = 16.dp, top = 16.dp, bottom = 16.dp, end = 16.dp + SettingsScrollbarGutter),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+                .padding(
+                    start = spacing16,
+                    top = spacing16,
+                    bottom = spacing16,
+                    end = spacing16 + SettingsScrollbarGutter,
+                ),
+            verticalArrangement = Arrangement.spacedBy(spacing10),
         ) {
             AnnouncementsTimerSection(viewModel)
         } // end settings column

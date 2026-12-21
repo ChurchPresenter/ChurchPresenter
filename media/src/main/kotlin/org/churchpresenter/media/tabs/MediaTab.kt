@@ -83,12 +83,12 @@ import org.churchpresenter.strings.generated.resources.media_vlc_install
 import org.churchpresenter.strings.generated.resources.media_vlc_load_failed
 import org.churchpresenter.strings.generated.resources.media_vlc_required
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
-import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
 
@@ -246,7 +246,8 @@ fun MediaTab(
 private fun MediaVlcUnavailable(modifier: Modifier, vlcArchMismatch: Boolean, vlcLoadFailed: Boolean) {
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Column(
-            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(spacing08),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(spacing08),
         ) {
             Icon(
                 imageVector = if (vlcArchMismatch || vlcLoadFailed) Icons.Default.Warning else Icons.Default.Videocam,

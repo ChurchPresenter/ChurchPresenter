@@ -255,7 +255,10 @@ internal fun ProfilesList(
 private fun ProfileListHeader(onNew: () -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(
-            start = spacing16, end = spacing10, top = spacing12, bottom = spacing08,
+            start = spacing16,
+            end = spacing10,
+            top = spacing12,
+            bottom = spacing08,
         ),
         verticalAlignment = Alignment.CenterVertically,
     ) {

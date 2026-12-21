@@ -90,6 +90,7 @@ import org.churchpresenter.strings.generated.resources.signage_wipe_confirm
 import org.churchpresenter.strings.generated.resources.signage_wipe_text
 import org.churchpresenter.strings.generated.resources.signage_wipe_title
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
@@ -97,7 +98,6 @@ import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
-import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.sunken
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource

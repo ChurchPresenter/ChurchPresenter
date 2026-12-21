@@ -57,10 +57,10 @@ import org.churchpresenter.strings.generated.resources.entire_bible
 import org.churchpresenter.strings.generated.resources.exact_match
 import org.churchpresenter.strings.generated.resources.tab_focus_lost
 import org.churchpresenter.stt.STTManager
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /** The tab's body under its key handler: the search row, detections, and the browser or a notice. */
 @Composable
@@ -577,7 +577,7 @@ private fun BibleRowWarnings(viewModel: BibleViewModel, tab: BibleTabScope) {
                         )
                     }
                 },
-                modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 4.dp),
+                modifier = Modifier.fillMaxWidth().padding(start = spacing04, end = spacing04, top = spacing04),
                 onFix = onFixDamagedVerses?.let { fix -> { warning -> fix(warning.path) } },
             )
         }

@@ -34,11 +34,11 @@ import org.churchpresenter.strings.generated.resources.remote_client_permissions
 import org.churchpresenter.strings.generated.resources.remote_client_permissions_count
 import org.churchpresenter.strings.generated.resources.remote_client_permissions_note
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.components.toggleRow
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing52
-import org.churchpresenter.theme.components.toggleRow
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -75,7 +75,10 @@ internal fun ClientPermissionsPanel(
 ) {
     Column(
         modifier = Modifier.fillMaxWidth().padding(
-            start = spacing52, end = spacing12, top = spacing08, bottom = spacing10,
+            start = spacing52,
+            end = spacing12,
+            top = spacing08,
+            bottom = spacing10,
         ),
         verticalArrangement = Arrangement.spacedBy(spacing08),
     ) {

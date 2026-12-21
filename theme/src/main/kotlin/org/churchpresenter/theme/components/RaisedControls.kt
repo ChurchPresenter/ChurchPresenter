@@ -48,8 +48,8 @@ import org.churchpresenter.theme.RaisedFill
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.flatDisabled
 import org.churchpresenter.theme.raised
-import org.churchpresenter.theme.sunken
 import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.sunken
 
 /**
  * `Button` in the elevated look: a raised key in its container color, top-lit, with a drop shadow

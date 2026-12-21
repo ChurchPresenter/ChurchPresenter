@@ -1,8 +1,6 @@
 package org.churchpresenter.theme.components
 
 import androidx.compose.foundation.ExperimentalFoundationApi
-import org.churchpresenter.theme.spacing04
-import org.churchpresenter.theme.spacing08
 import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.hoverable
@@ -35,6 +33,8 @@ import androidx.compose.ui.unit.sp
 import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.raised
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 
 private const val LABEL_SIZE_FRACTION = 0.36f
 

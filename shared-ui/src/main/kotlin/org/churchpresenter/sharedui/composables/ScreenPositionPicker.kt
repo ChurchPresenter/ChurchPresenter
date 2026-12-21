@@ -37,12 +37,12 @@ import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.position_showing_at
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
-import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.components.ControlTooltip
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.raised
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.sunken
 import org.jetbrains.compose.resources.stringResource
 

@@ -55,11 +55,11 @@ import org.churchpresenter.strings.generated.resources.shortcut_search_match_man
 import org.churchpresenter.strings.generated.resources.shortcut_search_match_one
 import org.churchpresenter.strings.generated.resources.shortcut_search_results
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.ProvideUiScale
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing20
-import org.churchpresenter.theme.ProvideUiScale
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
@@ -284,7 +284,10 @@ internal fun KeyboardShortcutsDialogContent(
 private fun SectionHeading(title: String, subtitle: String) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(
-            start = spacing12, end = spacing12, top = spacing12, bottom = spacing08,
+            start = spacing12,
+            end = spacing12,
+            top = spacing12,
+            bottom = spacing08,
         ),
         horizontalArrangement = Arrangement.spacedBy(spacing08),
         verticalAlignment = Alignment.CenterVertically,

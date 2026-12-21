@@ -42,6 +42,7 @@ import org.churchpresenter.strings.generated.resources.update_dialog_size_mb
 import org.churchpresenter.strings.generated.resources.update_dialog_up_to_date_title
 import org.churchpresenter.strings.generated.resources.update_dialog_whats_new
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
@@ -49,7 +50,6 @@ import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.spacing24
 import org.churchpresenter.theme.spacing28
-import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.stringResource
 import java.time.Instant
 import java.time.ZoneOffset
@@ -150,7 +150,10 @@ internal fun UpToDateHero() {
 private fun HeroRow(icon: ImageVector, accent: Color, text: @Composable ColumnScope.() -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(
-            start = spacing28, end = spacing28, top = spacing24, bottom = spacing16,
+            start = spacing28,
+            end = spacing28,
+            top = spacing24,
+            bottom = spacing16,
         ),
         horizontalArrangement = Arrangement.spacedBy(spacing16),
         verticalAlignment = Alignment.CenterVertically,

@@ -35,10 +35,10 @@ import org.churchpresenter.sharedui.utils.LocalShortcuts
 import org.churchpresenter.sharedui.utils.label
 import org.churchpresenter.strings.generated.resources.tooltip_with_shortcut
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
-import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.raised
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.strings.generated.resources.Res as StringsRes

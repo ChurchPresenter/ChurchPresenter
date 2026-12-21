@@ -13,9 +13,9 @@ import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.apply
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.ok
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * Cancel / Apply / OK along the foot of a small style dialog -- the outline and the backdrop.

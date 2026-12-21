@@ -45,11 +45,12 @@ import org.churchpresenter.strings.generated.resources.stt_go_live_on_startup_hi
 import org.churchpresenter.strings.generated.resources.stt_help_dev_mode
 import org.churchpresenter.strings.generated.resources.stt_settings_dialog_title
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.ProvideUiScale
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.spacing24
 import org.churchpresenter.theme.spacing48
-import org.churchpresenter.theme.ProvideUiScale
 import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -122,8 +123,8 @@ internal fun STTSettingsDialogContent(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(scrollState)
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+                .padding(spacing16),
+            verticalArrangement = Arrangement.spacedBy(spacing08),
         ) {
             SttStartupFields(sttSettings, onSettingsChange)
             STTTabViewFields(sttSettings.tab, onSettingsChange)

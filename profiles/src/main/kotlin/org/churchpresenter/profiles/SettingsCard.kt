@@ -19,13 +19,13 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
-import org.churchpresenter.theme.DefaultAppShapes
 
 /** The corner radius every System settings card is drawn with. */
 private val SettingsCardShape = DefaultAppShapes.panel
@@ -56,7 +56,10 @@ fun SettingsCard(
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(
-                start = spacing16, end = spacing16, top = spacing12, bottom = spacing10,
+                start = spacing16,
+                end = spacing16,
+                top = spacing12,
+                bottom = spacing10,
             ),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(spacing12),

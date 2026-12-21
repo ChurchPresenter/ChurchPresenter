@@ -34,8 +34,8 @@ import org.churchpresenter.strings.generated.resources.signage_preview
 import org.churchpresenter.strings.generated.resources.signage_preview_close
 import org.churchpresenter.strings.generated.resources.signage_preview_large
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.keyboardFocusRing
+import org.churchpresenter.theme.spacing08
 import org.jetbrains.compose.resources.stringResource
 import java.util.Base64
 import org.jetbrains.skia.Image as SkiaImage

@@ -43,9 +43,9 @@ import org.churchpresenter.strings.generated.resources.memory_monitor_non_heap
 import org.churchpresenter.strings.generated.resources.memory_monitor_used
 import org.churchpresenter.strings.generated.resources.memory_monitor_window_title
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.ThemeMode
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing16
-import org.churchpresenter.theme.ThemeMode
 import org.jetbrains.compose.resources.stringResource
 import java.lang.management.GarbageCollectorMXBean
 import java.lang.management.ManagementFactory

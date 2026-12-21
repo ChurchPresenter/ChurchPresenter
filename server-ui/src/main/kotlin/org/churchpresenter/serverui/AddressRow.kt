@@ -21,9 +21,9 @@ import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.server_url_copy
 import org.churchpresenter.strings.generated.resources.show_qr_code
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
-import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.sunken
 import org.jetbrains.compose.resources.stringResource
 

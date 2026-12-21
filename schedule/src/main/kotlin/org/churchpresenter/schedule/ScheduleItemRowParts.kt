@@ -43,11 +43,12 @@ import org.churchpresenter.icons.generated.resources.ic_drag_dots
 import org.churchpresenter.sharedui.composables.initialPassCombinedClickable
 import org.churchpresenter.sharedui.utils.Utils
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.RaisedFill
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.raised
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 
@@ -348,7 +349,7 @@ internal fun Modifier.scheduleTitleLine(isSection: Boolean, density: ScheduleDen
     val vertical = if (isSection) SECTION_ROW_PADDING else density.rowPadding()
     // Where the accent used to stand, plus the gap after it: the bar is drawn over the card now, and
     // this keeps the drag handle where it always was.
-    return padding(start = ACCENT_START + ACCENT_WIDTH + 5.dp, end = 6.dp, top = vertical, bottom = vertical)
+    return padding(start = ACCENT_START + ACCENT_WIDTH + spacing04, end = spacing06, top = vertical, bottom = vertical)
         .heightIn(min = if (isSection) 0.dp else density.rowMinHeight())
         .height(IntrinsicSize.Min)
 }

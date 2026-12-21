@@ -52,13 +52,13 @@ import org.churchpresenter.strings.generated.resources.macros_deck_stop
 import org.churchpresenter.strings.generated.resources.macros_deck_waiting
 import org.churchpresenter.strings.generated.resources.macros_run
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
-import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.top
 import org.jetbrains.compose.resources.stringResource
 
@@ -159,7 +159,8 @@ private fun StripKeys(state: MacroDeckState, actions: MacroDeckActions, modifier
     Row(
         horizontalArrangement = Arrangement.spacedBy(spacing06),
         modifier = modifier.horizontalScroll(rememberScrollState()).padding(
-            vertical = spacing04, horizontal = spacing02,
+            vertical = spacing04,
+            horizontal = spacing02,
         ),
     ) {
         shown.forEach { (index, macro) ->

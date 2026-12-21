@@ -69,13 +69,13 @@ import org.churchpresenter.strings.generated.resources.signage_rotation_title_ed
 import org.churchpresenter.strings.generated.resources.signage_rotation_video_seconds
 import org.churchpresenter.theme.AppRadius
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.spacing00
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
-import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.stringResource
 
 /**

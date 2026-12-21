@@ -37,11 +37,11 @@ import org.churchpresenter.strings.generated.resources.toggle_menu_always
 import org.churchpresenter.strings.generated.resources.toggle_menu_count
 import org.churchpresenter.strings.generated.resources.toggle_menu_show_all
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
-import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.stringResource
 
 private val ToggleItemShape = DefaultAppShapes.control

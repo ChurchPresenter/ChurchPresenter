@@ -57,9 +57,9 @@ import org.churchpresenter.strings.generated.resources.tooltip_copy_link
 import org.churchpresenter.telemetry.DeviceInfoReport
 import org.churchpresenter.telemetry.TelemetryIdentity
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.ThemeMode
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing24
-import org.churchpresenter.theme.ThemeMode
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import java.awt.Desktop

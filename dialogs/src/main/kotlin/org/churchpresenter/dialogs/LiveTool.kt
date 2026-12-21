@@ -32,15 +32,15 @@ import org.churchpresenter.sharedui.composables.TooltipIconButton
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.close
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing08
-import org.churchpresenter.theme.spacing12
-import org.churchpresenter.theme.spacing16
-import org.churchpresenter.theme.spacing20
 import org.churchpresenter.theme.LiveToolPalette
 import org.churchpresenter.theme.LiveToolTint
 import org.churchpresenter.theme.LiveToolTints
 import org.churchpresenter.theme.StateAlpha
 import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing20
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
@@ -137,7 +137,10 @@ fun LiveToolDialogFooter(content: @Composable RowScope.() -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(spacing08),
             modifier = Modifier.fillMaxWidth().padding(
-                start = spacing16, end = spacing20, top = spacing12, bottom = spacing16,
+                start = spacing16,
+                end = spacing20,
+                top = spacing12,
+                bottom = spacing16,
             ),
             content = content,
         )

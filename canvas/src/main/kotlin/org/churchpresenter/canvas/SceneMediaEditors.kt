@@ -81,11 +81,11 @@ import org.churchpresenter.strings.generated.resources.position
 import org.churchpresenter.strings.generated.resources.vlc_browse
 import org.churchpresenter.strings.generated.resources.website_url_label
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.ProvideUiScale
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing16
-import org.churchpresenter.theme.ProvideUiScale
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import javax.swing.filechooser.FileNameExtensionFilter

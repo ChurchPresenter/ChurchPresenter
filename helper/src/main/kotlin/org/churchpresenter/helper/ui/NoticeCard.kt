@@ -18,10 +18,10 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
-import org.churchpresenter.theme.DefaultAppShapes
 
 /**
  * A suggestion or a tip: something Wick brings up on its own, so it is set apart from its replies — a
@@ -52,9 +52,13 @@ internal fun NoticeCard(
 @Composable
 internal fun NoticeCaption(text: String, modifier: Modifier = Modifier) {
     val accent = AppTheme.colors.primary
-    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(
-        spacing04,
-    )) {
+    Row(
+        modifier,
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(
+            spacing04,
+        ),
+    ) {
         Icon(Icons.Outlined.Lightbulb, contentDescription = null, tint = accent, modifier = Modifier.size(15.dp))
         Text(
             text,

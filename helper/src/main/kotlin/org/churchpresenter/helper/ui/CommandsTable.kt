@@ -31,12 +31,12 @@ import org.churchpresenter.strings.generated.resources.helper_commands_intro
 import org.churchpresenter.strings.generated.resources.helper_commands_wick_does
 import org.churchpresenter.strings.generated.resources.helper_commands_you_type
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
-import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.stringResource
 
 private val TableShape = DefaultAppShapes.l

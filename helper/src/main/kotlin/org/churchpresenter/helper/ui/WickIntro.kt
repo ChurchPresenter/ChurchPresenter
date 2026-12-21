@@ -88,6 +88,9 @@ import org.churchpresenter.strings.generated.resources.helper_intro_title_1
 import org.churchpresenter.strings.generated.resources.helper_intro_title_2
 import org.churchpresenter.strings.generated.resources.helper_intro_title_3
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
+import org.churchpresenter.theme.SpeechFromStartShape
+import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
@@ -97,9 +100,6 @@ import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.spacing20
 import org.churchpresenter.theme.spacing24
-import org.churchpresenter.theme.DefaultAppShapes
-import org.churchpresenter.theme.SpeechFromStartShape
-import org.churchpresenter.theme.elevationPalette
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -166,7 +166,9 @@ fun WickIntro(onDone: () -> Unit, animate: Boolean = true, modifier: Modifier = 
                 IntroHero(onSkip = onDone, animate = animate)
                 Column(
                     Modifier.fillMaxWidth().heightIn(min = 178.dp).padding(
-                        start = spacing24, end = spacing24, top = spacing20,
+                        start = spacing24,
+                        end = spacing24,
+                        top = spacing20,
                     ),
                 ) {
                     when (step) {

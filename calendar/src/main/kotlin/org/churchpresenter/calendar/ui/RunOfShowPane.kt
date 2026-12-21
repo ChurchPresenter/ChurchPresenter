@@ -204,7 +204,10 @@ internal fun RunOfShowPane(
         ScrollableList(
             state = listState,
             modifier = Modifier.fillMaxSize().padding(
-                start = spacing10, end = spacing04, top = spacing08, bottom = spacing12,
+                start = spacing10,
+                end = spacing04,
+                top = spacing08,
+                bottom = spacing12,
             ),
             verticalArrangement = Arrangement.spacedBy(ROW_GAP),
         ) {
@@ -326,7 +329,8 @@ private fun RunRow(
         }
         Column(Modifier.weight(1f).padding(vertical = spacing01)) {
             Row(
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing04),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(spacing04),
             ) {
                 if (problem != null) ProblemMark(problem, onFix = onFixProblem)
                 Text(

@@ -70,6 +70,7 @@ import org.churchpresenter.strings.generated.resources.song_order_repeat
 import org.churchpresenter.strings.generated.resources.song_order_slides
 import org.churchpresenter.strings.generated.resources.song_order_unused
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
@@ -78,7 +79,6 @@ import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.spacing24
-import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
@@ -143,7 +143,10 @@ internal fun EditSongOrderColumn(state: EditSongState, sections: EditSongSection
         HorizontalDivider(color = AppTheme.colors.outlineVariant)
         Column(
             modifier = Modifier.fillMaxWidth().padding(
-                start = spacing10, end = spacing10, top = spacing08, bottom = spacing12,
+                start = spacing10,
+                end = spacing10,
+                top = spacing08,
+                bottom = spacing12,
             ),
             verticalArrangement = Arrangement.spacedBy(spacing06),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -172,7 +175,9 @@ private fun OrderChips(
     var dragOffset by remember { mutableFloatStateOf(0f) }
     Column(
         modifier = modifier.verticalScroll(rememberScrollState()).padding(
-            start = spacing10, end = spacing10, bottom = spacing08,
+            start = spacing10,
+            end = spacing10,
+            bottom = spacing08,
         ),
         verticalArrangement = Arrangement.spacedBy(CHIP_GAP),
     ) {

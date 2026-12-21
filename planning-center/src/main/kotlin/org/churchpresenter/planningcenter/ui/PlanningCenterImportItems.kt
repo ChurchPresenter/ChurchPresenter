@@ -66,12 +66,12 @@ import org.churchpresenter.strings.generated.resources.planning_center_import_se
 import org.churchpresenter.strings.generated.resources.planning_center_import_service_type
 import org.churchpresenter.strings.generated.resources.planning_center_status_connected
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.components.toggleRow
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing40
-import org.churchpresenter.theme.components.toggleRow
 import org.jetbrains.compose.resources.stringResource
 
 /** The service type and plan pickers, and who is connected with a way to disconnect. */

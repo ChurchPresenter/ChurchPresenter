@@ -31,10 +31,10 @@ import org.churchpresenter.lottiegen.ui.components.colorFieldLabels
 import org.churchpresenter.lottiegen.ui.components.colorHex
 import org.churchpresenter.lottiegen.ui.components.hexColor
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
-import org.churchpresenter.theme.DefaultAppShapes
 import kotlin.math.roundToInt
 
 /*

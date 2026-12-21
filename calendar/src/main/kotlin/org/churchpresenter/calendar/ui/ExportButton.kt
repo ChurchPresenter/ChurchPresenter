@@ -46,8 +46,8 @@ import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_arrow_down
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.StateAlpha
+import org.churchpresenter.theme.spacing06
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes

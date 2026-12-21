@@ -46,11 +46,11 @@ import org.churchpresenter.strings.generated.resources.bible_stt_detected_versio
 import org.churchpresenter.strings.generated.resources.bible_stt_detected_version_tooltip
 import org.churchpresenter.strings.generated.resources.close
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
-import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.json.JSONObject
@@ -144,7 +144,10 @@ private fun DetectedVersionPopover(versions: List<VersionGuess>, onClose: () -> 
         Column(modifier = Modifier.width(VERSION_POPOVER_WIDTH)) {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(
-                    start = spacing10, end = spacing06, top = spacing04, bottom = spacing04,
+                    start = spacing10,
+                    end = spacing06,
+                    top = spacing04,
+                    bottom = spacing04,
                 ),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(spacing06),

@@ -41,6 +41,7 @@ import org.churchpresenter.strings.generated.resources.book_names_show_as
 import org.churchpresenter.strings.generated.resources.book_names_use_default
 import org.churchpresenter.strings.generated.resources.book_names_use_file_name
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
@@ -48,7 +49,6 @@ import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.spacing24
-import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes

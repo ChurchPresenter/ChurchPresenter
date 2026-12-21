@@ -58,10 +58,10 @@ import org.churchpresenter.strings.generated.resources.tooltip_underline
 import org.churchpresenter.theme.components.TextStyleToggleButton
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.raised
+import org.churchpresenter.theme.spacing04
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.theme.spacing04
 
 /**
  * A row of toggle buttons for text style: Bold, Italic, Underline, Shadow.

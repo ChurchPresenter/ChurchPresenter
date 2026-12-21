@@ -44,12 +44,12 @@ import org.churchpresenter.strings.generated.resources.lower_third_animation_fil
 import org.churchpresenter.strings.generated.resources.lower_third_animation_generate
 import org.churchpresenter.strings.generated.resources.lower_third_animation_none
 import org.churchpresenter.theme.ProvideUiScale
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
 import javax.swing.filechooser.FileNameExtensionFilter
 import kotlin.math.roundToInt
-import org.churchpresenter.theme.spacing04
-import org.churchpresenter.theme.spacing06
 
 private val GENERATOR_WINDOW_WIDTH = 1240.dp
 private val GENERATOR_WINDOW_HEIGHT = 820.dp

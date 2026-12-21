@@ -45,13 +45,13 @@ import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.sharedui.composables.SettingsScrollbar
 import org.churchpresenter.sharedui.composables.SettingsScrollbarGutter
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
-import org.churchpresenter.theme.DefaultAppShapes
 
 private val PanelShape = DefaultAppShapes.panel
 private val GroupChipShape = DefaultAppShapes.tile
@@ -81,7 +81,10 @@ internal fun ReleaseNotesPanel(groups: List<NotesGroup>, onOpenUrl: (String) -> 
                 .fillMaxWidth()
                 .verticalScroll(scrollState)
                 .padding(
-                    start = spacing12, end = spacing12 + SettingsScrollbarGutter, top = spacing04, bottom = spacing10,
+                    start = spacing12,
+                    end = spacing12 + SettingsScrollbarGutter,
+                    top = spacing04,
+                    bottom = spacing10,
                 ),
         ) {
             groups.forEachIndexed { index, group ->

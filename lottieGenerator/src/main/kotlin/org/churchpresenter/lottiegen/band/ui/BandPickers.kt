@@ -50,10 +50,10 @@ import org.churchpresenter.hosanna.composables.interaction.menuItemClick
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.lottiegen.ui.Tokens
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
-import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.sunken
 
 /*

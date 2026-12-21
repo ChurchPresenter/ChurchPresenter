@@ -32,10 +32,10 @@ import org.churchpresenter.strings.generated.resources.already_running_message
 import org.churchpresenter.strings.generated.resources.already_running_ok
 import org.churchpresenter.strings.generated.resources.already_running_title
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing06
-import org.churchpresenter.theme.spacing24
 import org.churchpresenter.theme.LocalThemeCustomization
 import org.churchpresenter.theme.ThemeCustomization
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing24
 import org.churchpresenter.theme.themeFromSettings
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource

@@ -39,12 +39,12 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.interaction.buttonClick
 import org.churchpresenter.hosanna.composables.surface.LocalContentColor
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing06
-import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.RaisedFill
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.raised
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing10
 
 /**
  * A compact raised key at the design's own height -- the theme's buttons keep a 40dp minimum, which

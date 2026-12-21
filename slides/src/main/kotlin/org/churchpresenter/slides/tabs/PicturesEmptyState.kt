@@ -32,9 +32,9 @@ import org.churchpresenter.strings.generated.resources.pictures_empty_choose_fol
 import org.churchpresenter.strings.generated.resources.pictures_empty_drag_hint
 import org.churchpresenter.strings.generated.resources.pictures_empty_folder_body
 import org.churchpresenter.strings.generated.resources.pictures_empty_folder_title
+import org.churchpresenter.theme.spacing08
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.theme.spacing08
 
 /**
  * What the Pictures tab shows with no pictures: no folder chosen yet, or a folder with none in it.

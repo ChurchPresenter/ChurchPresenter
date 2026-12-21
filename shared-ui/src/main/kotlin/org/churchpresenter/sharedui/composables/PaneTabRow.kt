@@ -13,10 +13,10 @@ import androidx.compose.ui.text.font.FontWeight
 import org.churchpresenter.hosanna.composables.interaction.tabClick
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing12
-import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.sunken
 
 /**

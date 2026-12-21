@@ -99,8 +99,8 @@ import org.churchpresenter.strings.generated.resources.songs
 import org.churchpresenter.strings.generated.resources.symbol_cancel
 import org.churchpresenter.strings.generated.resources.symbol_ok
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.ThemeMode
+import org.churchpresenter.theme.spacing16
 import org.jetbrains.compose.resources.stringResource
 
 /** The Options dialog's size when the screen has not reported a real one. */

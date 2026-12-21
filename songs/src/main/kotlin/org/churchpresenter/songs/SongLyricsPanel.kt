@@ -118,6 +118,7 @@ import org.churchpresenter.strings.generated.resources.songs_empty_title
 import org.churchpresenter.strings.generated.resources.tab_focus_lost
 import org.churchpresenter.strings.generated.resources.title
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
@@ -125,7 +126,6 @@ import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
-import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import kotlin.io.path.absolutePathString
@@ -610,7 +610,12 @@ private fun TitleSlideEntry(
                     tabFocusRequester.requestFocus()
                 },
             )
-            .padding(start = rowPad(14.dp), top = rowPad(10.dp), end = rowPad(14.dp), bottom = rowPad(12.dp)),
+            .padding(
+                start = rowPad(spacing12),
+                top = rowPad(spacing10),
+                end = rowPad(spacing12),
+                bottom = rowPad(spacing12),
+            ),
     ) {
         // Same chip the lyric sections use, so the title slide reads as
         // one more entry in the list rather than a differently-styled one.
@@ -677,7 +682,12 @@ private fun LyricSectionEntry(
                     tabFocusRequester.requestFocus()
                 },
             )
-            .padding(start = rowPad(14.dp), top = rowPad(10.dp), end = rowPad(14.dp), bottom = rowPad(12.dp)),
+            .padding(
+                start = rowPad(spacing12),
+                top = rowPad(spacing10),
+                end = rowPad(spacing12),
+                bottom = rowPad(spacing12),
+            ),
     ) {
         // A section the song's order leaves out stays in the list, faded, so it can still be
         // clicked onto the screen when the pastor calls for it after all.

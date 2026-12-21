@@ -99,7 +99,10 @@ fun PresetPreview(item: ScheduleItem, sources: PreviewSources, modifier: Modifie
     Column(
         verticalArrangement = Arrangement.spacedBy(spacing06),
         modifier = modifier.fillMaxWidth().padding(
-            start = spacing32, end = spacing10, top = spacing04, bottom = spacing08,
+            start = spacing32,
+            end = spacing10,
+            top = spacing04,
+            bottom = spacing08,
         ),
     ) {
         when (item) {
@@ -323,7 +326,8 @@ private fun PreviewFrame(background: Color? = null, content: @Composable () -> U
 private fun ThumbnailStrip(thumbs: List<ImageBitmap>) {
     val scheme = AppTheme.colors
     FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(spacing04), verticalArrangement = Arrangement.spacedBy(spacing04),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
+        verticalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         thumbs.forEach { bitmap ->
             Image(

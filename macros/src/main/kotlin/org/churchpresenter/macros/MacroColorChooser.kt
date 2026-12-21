@@ -32,9 +32,9 @@ import org.churchpresenter.strings.generated.resources.macro_builder_color_named
 import org.churchpresenter.strings.generated.resources.macro_builder_custom_background
 import org.churchpresenter.strings.generated.resources.macro_builder_custom_color
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.keyboardFocusRing
+import org.churchpresenter.theme.spacing06
 import org.jetbrains.compose.resources.stringResource
 
 /** Which of the macro's two colors the custom color picker is open for. */

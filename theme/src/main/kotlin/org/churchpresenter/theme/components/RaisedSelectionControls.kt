@@ -1,10 +1,6 @@
 package org.churchpresenter.theme.components
 
 import androidx.compose.foundation.Canvas
-import org.churchpresenter.theme.spacing01
-import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing06
-import org.churchpresenter.theme.spacing10
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.hoverable
@@ -57,6 +53,10 @@ import org.churchpresenter.theme.drawShiftedY
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.raised
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.sunken
 
 private const val DISABLED_ALPHA = 0.45f

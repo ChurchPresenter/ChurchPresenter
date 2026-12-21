@@ -1,7 +1,6 @@
 package org.churchpresenter.calendar.ui
 
 import androidx.compose.foundation.layout.Arrangement
-import org.churchpresenter.theme.spacing04
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
@@ -28,6 +27,7 @@ import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.theme.spacing04
 import org.jetbrains.compose.resources.stringResource
 
 @Composable

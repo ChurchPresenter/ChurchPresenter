@@ -132,7 +132,8 @@ fun LibraryDialog(
             Box(Modifier.fillMaxWidth().height(1.dp).background(scheme.outlineVariant))
             Row(
                 Modifier.fillMaxWidth().background(scheme.background).padding(
-                    horizontal = spacing16, vertical = spacing12,
+                    horizontal = spacing16,
+                    vertical = spacing12,
                 ),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(spacing08),

@@ -65,7 +65,9 @@ internal fun WebTabScope.WebPreviewCard(modifier: Modifier) {
         // Fit preview to remaining space while keeping the output's aspect ratio
         BoxWithConstraints(
             modifier = Modifier.weight(1f).fillMaxWidth().padding(
-                start = spacing10, end = spacing10, bottom = spacing10,
+                start = spacing10,
+                end = spacing10,
+                bottom = spacing10,
             ),
             contentAlignment = Alignment.TopCenter,
         ) {

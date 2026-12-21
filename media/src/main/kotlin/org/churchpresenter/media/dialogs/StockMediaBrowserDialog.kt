@@ -98,11 +98,11 @@ import org.churchpresenter.strings.generated.resources.stock_photo_show_key
 import org.churchpresenter.strings.generated.resources.stock_photo_source_pexels
 import org.churchpresenter.strings.generated.resources.stock_photo_source_pixabay
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.ProvideUiScale
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing20
-import org.churchpresenter.theme.ProvideUiScale
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -271,7 +271,7 @@ internal fun StockMediaBrowserDialogContent(
             Spacer(Modifier.height(12.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+                horizontalArrangement = Arrangement.spacedBy(spacing08, Alignment.End),
             ) {
                 StandardButton(
                     text = stringResource(Res.string.cancel),

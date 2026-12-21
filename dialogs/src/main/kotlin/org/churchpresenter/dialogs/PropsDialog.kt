@@ -67,12 +67,12 @@ import org.churchpresenter.strings.generated.resources.props_save
 import org.churchpresenter.strings.generated.resources.props_size
 import org.churchpresenter.strings.generated.resources.props_title
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.ProvideUiScale
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
-import org.churchpresenter.theme.ProvideUiScale
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 

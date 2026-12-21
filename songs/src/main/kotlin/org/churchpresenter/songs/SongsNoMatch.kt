@@ -25,10 +25,10 @@ import org.churchpresenter.strings.generated.resources.songs_no_match_search_lyr
 import org.churchpresenter.strings.generated.resources.songs_no_match_title
 import org.churchpresenter.strings.generated.resources.songs_no_selection_body
 import org.churchpresenter.strings.generated.resources.songs_no_selection_title
+import org.churchpresenter.theme.spacing08
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.theme.spacing08
 
 /**
  * A search with no songs: what was searched for, and the next step -- searching the lyrics when the

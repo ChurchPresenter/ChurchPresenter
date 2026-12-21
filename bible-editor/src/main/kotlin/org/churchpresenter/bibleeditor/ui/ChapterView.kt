@@ -54,6 +54,7 @@ import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing20
 import org.churchpresenter.theme.spacing24
 import org.churchpresenter.theme.spacing28
 import org.churchpresenter.theme.spacing48
@@ -86,7 +87,7 @@ internal fun ChapterView(state: BibleEditorState, rows: List<ChapterRow>, now: L
             item(key = "hint") {
                 Text(
                     stringResource(Res.string.bible_editor_double_click_hint),
-                    Modifier.padding(start = 50.dp, top = 22.dp),
+                    Modifier.padding(start = spacing48, top = spacing20),
                     fontSize = AppTheme.typography.caption.fontSize,
                     color = editorColors().faint,
                 )
@@ -115,7 +116,7 @@ private fun ChapterTitle(state: BibleEditorState, rows: List<ChapterRow>) {
             Text(
                 "${state.selected?.abbreviation.orEmpty()} · " +
                     stringResource(Res.string.bible_editor_verses_present, present, verseRows),
-                Modifier.padding(bottom = 6.dp),
+                Modifier.padding(bottom = spacing06),
                 fontSize = AppTheme.typography.caption.fontSize,
                 color = colors.dim,
             )
@@ -162,7 +163,7 @@ private fun ChapterTitle(state: BibleEditorState, rows: List<ChapterRow>) {
 @Composable
 private fun StatusChip(text: String, background: Color, ink: Color, dot: Boolean) {
     Row(
-        Modifier.height(24.dp).clip(AppTheme.shapes.s).background(background).padding(horizontal = spacing08),
+        Modifier.height(spacing24).clip(AppTheme.shapes.s).background(background).padding(horizontal = spacing08),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(spacing06),
     ) {
@@ -178,7 +179,10 @@ private fun CareNote(onHide: () -> Unit) {
     Row(
         Modifier.padding(start = spacing48, bottom = spacing16).fillMaxWidth().clip(shape).background(colors.warnBg)
             .border(1.dp, colors.warnLine, shape).padding(
-                start = spacing12, end = spacing10, top = spacing10, bottom = spacing10,
+                start = spacing12,
+                end = spacing10,
+                top = spacing10,
+                bottom = spacing10,
             ),
         horizontalArrangement = Arrangement.spacedBy(spacing12),
     ) {

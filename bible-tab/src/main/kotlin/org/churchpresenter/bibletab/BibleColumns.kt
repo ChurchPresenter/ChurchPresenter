@@ -88,6 +88,7 @@ import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
@@ -107,7 +108,7 @@ internal fun BibleLoadErrorBanner(errors: List<BibleLoadError>, modifier: Modifi
             Icon(
                 painter = painterResource(IconRes.drawable.ic_warning),
                 contentDescription = null,
-                modifier = Modifier.size(18.dp).padding(top = spacing01),
+                modifier = Modifier.size(spacing16).padding(top = spacing01),
             )
             Column(verticalArrangement = Arrangement.spacedBy(spacing02)) {
                 val anyPartial = errors.any { it.partial }
@@ -227,7 +228,12 @@ internal fun LiveChapterPanel(
                                 Modifier
                             },
                         )
-                        .padding(start = rowPad(12.dp), top = rowPad(8.dp), end = rowPad(10.dp), bottom = rowPad(8.dp)),
+                        .padding(
+                            start = rowPad(spacing12),
+                            top = rowPad(spacing08),
+                            end = rowPad(spacing10),
+                            bottom = rowPad(spacing08),
+                        ),
                 )
             }
         }
@@ -501,7 +507,12 @@ private fun VerseRow(
                 modifier = Modifier
                     .fillMaxWidth()
                     .verseRowGestures(dragRow, AppTheme.colors.primary) { currentOnPointerAction(it) }
-                    .padding(start = rowPad(12.dp), top = rowPad(8.dp), end = rowPad(10.dp), bottom = rowPad(8.dp)),
+                    .padding(
+                        start = rowPad(spacing12),
+                        top = rowPad(spacing08),
+                        end = rowPad(spacing10),
+                        bottom = rowPad(spacing08),
+                    ),
             )
         }
         if (refCount > 0) {

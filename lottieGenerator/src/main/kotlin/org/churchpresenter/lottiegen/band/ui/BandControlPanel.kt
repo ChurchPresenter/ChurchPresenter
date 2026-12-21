@@ -29,11 +29,11 @@ import org.churchpresenter.lottiegen.band.BandFontPicker
 import org.churchpresenter.lottiegen.band.BibleLottieGenViewModel
 import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.Tokens
-import java.io.File
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
+import java.io.File
 
 /** The five panes the band generator's controls are split across. */
 private enum class BandPane {
@@ -72,7 +72,10 @@ internal fun BandControlPanel(
                     .fillMaxSize()
                     .verticalScroll(scrollState)
                     .padding(
-                        start = spacing12, end = spacing12 + SCROLLBAR_GUTTER, top = spacing10, bottom = spacing12,
+                        start = spacing12,
+                        end = spacing12 + SCROLLBAR_GUTTER,
+                        top = spacing10,
+                        bottom = spacing12,
                     ),
                 verticalArrangement = Arrangement.spacedBy(spacing10),
             ) {

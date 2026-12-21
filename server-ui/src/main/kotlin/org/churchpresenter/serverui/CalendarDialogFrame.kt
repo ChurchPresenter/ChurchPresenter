@@ -46,6 +46,7 @@ import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.calendar_computer_code_expiry
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.ThemeMode
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
@@ -53,7 +54,6 @@ import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.spacing20
-import org.churchpresenter.theme.ThemeMode
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -115,7 +115,10 @@ internal fun DialogFooter(content: @Composable RowScope.() -> Unit) {
     HorizontalDivider(color = AppTheme.colors.outlineVariant)
     Row(
         modifier = Modifier.fillMaxWidth().padding(
-            start = spacing20, end = spacing20, top = spacing12, bottom = spacing16,
+            start = spacing20,
+            end = spacing20,
+            top = spacing12,
+            bottom = spacing16,
         ),
         horizontalArrangement = Arrangement.spacedBy(spacing08, Alignment.End),
         verticalAlignment = Alignment.CenterVertically,

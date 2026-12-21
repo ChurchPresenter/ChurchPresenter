@@ -65,12 +65,12 @@ import org.churchpresenter.strings.generated.resources.stats_period_last_12_mont
 import org.churchpresenter.strings.generated.resources.stats_period_last_3_months
 import org.churchpresenter.strings.generated.resources.stats_period_last_6_months
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.ThemeMode
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.spacing32
-import org.churchpresenter.theme.ThemeMode
 import org.jetbrains.compose.resources.stringResource
 import java.time.LocalDate
 import java.time.ZoneId

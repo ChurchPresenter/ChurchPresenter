@@ -35,7 +35,8 @@ private val CAPTION_SKELETON_HEIGHT = 10.dp
 @Composable
 internal fun SkeletonStrip(count: Int = SKELETON_COUNT) {
     FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(spacing04), verticalArrangement = Arrangement.spacedBy(spacing04),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
+        verticalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         repeat(count) {
             SkeletonBox(Modifier.width(THUMB_WIDTH).height(THUMB_HEIGHT))

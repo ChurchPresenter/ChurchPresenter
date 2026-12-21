@@ -139,7 +139,10 @@ fun SignageTab(
             HorizontalDivider(color = AppTheme.colors.outlineVariant)
             Column(
                 modifier = Modifier.fillMaxSize().padding(
-                    start = spacing16, end = spacing16, top = spacing12, bottom = spacing08,
+                    start = spacing16,
+                    end = spacing16,
+                    top = spacing12,
+                    bottom = spacing08,
                 ),
                 verticalArrangement = Arrangement.spacedBy(spacing12),
             ) {

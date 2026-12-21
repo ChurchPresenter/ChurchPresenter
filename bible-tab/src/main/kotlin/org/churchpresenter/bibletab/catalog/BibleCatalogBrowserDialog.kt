@@ -66,10 +66,10 @@ import org.churchpresenter.strings.generated.resources.bible_catalog_source_zefa
 import org.churchpresenter.strings.generated.resources.bible_catalog_title
 import org.churchpresenter.strings.generated.resources.ok
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.ProvideUiScale
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing20
-import org.churchpresenter.theme.ProvideUiScale
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 

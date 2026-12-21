@@ -208,7 +208,10 @@ internal fun UpToDateFooter(onOpenReleasePage: (String) -> Unit, onDismiss: () -
 private fun FooterRow(content: @Composable RowScope.() -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(
-            start = spacing28, end = spacing28, top = spacing12, bottom = spacing16,
+            start = spacing28,
+            end = spacing28,
+            top = spacing12,
+            bottom = spacing16,
         ),
         horizontalArrangement = Arrangement.spacedBy(spacing10),
         verticalAlignment = Alignment.CenterVertically,

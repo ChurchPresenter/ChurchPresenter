@@ -67,14 +67,14 @@ import org.churchpresenter.strings.generated.resources.setup_welcome_projection_
 import org.churchpresenter.strings.generated.resources.setup_welcome_songs_body
 import org.churchpresenter.strings.generated.resources.setup_welcome_songs_title
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.ThemeMode
+import org.churchpresenter.theme.colorSchemeFor
+import org.churchpresenter.theme.isLightTheme
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
-import org.churchpresenter.theme.ThemeMode
-import org.churchpresenter.theme.colorSchemeFor
-import org.churchpresenter.theme.isLightTheme
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes

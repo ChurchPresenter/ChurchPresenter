@@ -55,14 +55,15 @@ import org.churchpresenter.strings.generated.resources.bible_editor_scope_chapte
 import org.churchpresenter.strings.generated.resources.bible_editor_show_all
 import org.churchpresenter.strings.generated.resources.bible_editor_undid
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing24
 import org.churchpresenter.theme.spacing40
-import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
@@ -119,7 +120,7 @@ private fun VerseFilter(state: BibleEditorState, verse: Int) {
     val colors = editorColors()
     val book = state.bookName
     Row(
-        Modifier.padding(top = spacing10).height(26.dp).clip(AppTheme.shapes.s).background(colors.accentBg)
+        Modifier.padding(top = spacing10).height(spacing24).clip(AppTheme.shapes.s).background(colors.accentBg)
             .padding(start = spacing10, end = spacing04),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(spacing06),
@@ -144,16 +145,17 @@ private fun VerseFilter(state: BibleEditorState, verse: Int) {
 private fun HistoryList(state: BibleEditorState, shown: List<EditEntry>, now: Long) {
     val groups = shown.groupBy { dayLabel(it.time, now) }
     LazyColumn(
-        Modifier.fillMaxWidth(), contentPadding = PaddingValues(start = spacing12, end = spacing12, bottom = spacing16),
+        Modifier.fillMaxWidth(),
+        contentPadding = PaddingValues(start = spacing12, end = spacing12, bottom = spacing16),
     ) {
         groups.forEach { (day, entries) ->
             item(key = "day-$day") {
                 Caption(
                     day,
                     Modifier.padding(
-                        start = 4.dp,
-                        end = 4.dp,
-                        top = 12.dp,
+                        start = spacing04,
+                        end = spacing04,
+                        top = spacing12,
                         bottom = spacing06,
                     ),
                 )

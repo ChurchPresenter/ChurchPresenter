@@ -251,7 +251,8 @@ private fun CardHeader(
         IconChip(Icons.Outlined.CalendarMonth, AppTheme.colors.info, size = 40.dp, iconSize = 20.dp)
         Column(modifier = Modifier.weight(1f)) {
             Row(
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing10),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(spacing10),
             ) {
                 Text(
                     stringResource(Res.string.calendar_sync_card_title),

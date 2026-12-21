@@ -35,9 +35,6 @@ import org.churchpresenter.hosanna.composables.text.LocalTextStyle
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing00
-import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.ElevationPalette
 import org.churchpresenter.theme.RaisedFill
 import org.churchpresenter.theme.TypeSizes
@@ -45,6 +42,9 @@ import org.churchpresenter.theme.drawShiftedY
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.raised
+import org.churchpresenter.theme.spacing00
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.sunken
 
 /** Tight enough that a two-line label still fits a segment sized for one and a bit. */

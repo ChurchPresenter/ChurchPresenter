@@ -88,7 +88,10 @@ fun CueToast(event: FiredCue, onDismiss: () -> Unit, modifier: Modifier = Modifi
             verticalAlignment = Alignment.Top,
             horizontalArrangement = Arrangement.spacedBy(spacing08),
             modifier = Modifier.weight(1f).padding(
-                start = spacing10, end = spacing08, top = spacing08, bottom = spacing08,
+                start = spacing10,
+                end = spacing08,
+                top = spacing08,
+                bottom = spacing08,
             ),
         ) {
             Box(

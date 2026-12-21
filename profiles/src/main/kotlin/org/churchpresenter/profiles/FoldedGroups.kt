@@ -1,7 +1,6 @@
 package org.churchpresenter.profiles
 
 import androidx.compose.foundation.layout.Arrangement
-import org.churchpresenter.theme.spacing08
 import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
@@ -10,6 +9,7 @@ import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.profile_fold_all
 import org.churchpresenter.strings.generated.resources.profile_open_all
+import org.churchpresenter.theme.spacing08
 import org.jetbrains.compose.resources.stringResource
 
 /**

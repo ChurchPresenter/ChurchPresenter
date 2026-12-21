@@ -85,7 +85,10 @@ import org.churchpresenter.icons.generated.resources.Res as IconRes
 internal fun QATabScope.TopBar() {
     Row(
         modifier = Modifier.fillMaxWidth().padding(
-            start = spacing12, top = spacing10, end = spacing12, bottom = spacing04,
+            start = spacing12,
+            top = spacing10,
+            end = spacing12,
+            bottom = spacing04,
         ),
         horizontalArrangement = Arrangement.spacedBy(spacing08),
         verticalAlignment = Alignment.CenterVertically,

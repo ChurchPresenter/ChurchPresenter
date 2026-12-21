@@ -49,14 +49,14 @@ import org.churchpresenter.strings.generated.resources.file_filter_schedule
 import org.churchpresenter.strings.generated.resources.schedule_add_files_title
 import org.churchpresenter.strings.generated.resources.tooltip_open_schedule
 import org.churchpresenter.theme.DefaultAppShapes
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 import java.nio.file.Path
 import java.text.SimpleDateFormat
 import java.util.Date
-import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing08
-import org.churchpresenter.theme.spacing10
 
 /** How often the live row's behind/ahead badge is re-reckoned. */
 private const val DRIFT_TICK_MS = 1_000L

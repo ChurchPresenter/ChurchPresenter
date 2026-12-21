@@ -50,11 +50,11 @@ import org.churchpresenter.strings.generated.resources.control_tab_ports
 import org.churchpresenter.strings.generated.resources.control_tab_triggers
 import org.churchpresenter.strings.generated.resources.control_title
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.ProvideUiScale
 import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing24
-import org.churchpresenter.theme.ProvideUiScale
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 

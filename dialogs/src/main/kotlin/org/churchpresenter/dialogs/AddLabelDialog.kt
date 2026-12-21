@@ -40,9 +40,9 @@ import org.churchpresenter.strings.generated.resources.label_text
 import org.churchpresenter.strings.generated.resources.ok
 import org.churchpresenter.strings.generated.resources.text_color
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.ProvideUiScale
 import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.spacing24
-import org.churchpresenter.theme.ProvideUiScale
 import org.jetbrains.compose.resources.stringResource
 
 @Composable

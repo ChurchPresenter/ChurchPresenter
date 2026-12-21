@@ -33,9 +33,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.ElevationPalette
 import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.theme.spacing10
 import kotlin.math.abs
 
 private const val DISABLED_ALPHA = 0.5f

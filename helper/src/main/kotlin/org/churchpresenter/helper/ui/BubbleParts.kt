@@ -42,13 +42,13 @@ import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.SpeechFromEndShape
+import org.churchpresenter.theme.SpeechFromStartShape
 import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing24
-import org.churchpresenter.theme.SpeechFromEndShape
-import org.churchpresenter.theme.SpeechFromStartShape
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -143,7 +143,8 @@ internal fun BubbleHeading(text: String, icon: ImageVector) {
 @Composable
 internal fun ChipRow(options: List<ChipOption>) {
     FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(spacing06), verticalArrangement = Arrangement.spacedBy(spacing06),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
+        verticalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         options.forEach { WickChip(it) }
     }

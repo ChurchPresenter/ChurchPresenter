@@ -49,6 +49,8 @@ import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.profile_group_fold
 import org.churchpresenter.strings.generated.resources.profile_group_open
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
+import org.churchpresenter.theme.bottom
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
@@ -57,8 +59,6 @@ import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
-import org.churchpresenter.theme.DefaultAppShapes
-import org.churchpresenter.theme.bottom
 import org.churchpresenter.theme.top
 import org.jetbrains.compose.resources.stringResource
 
@@ -221,9 +221,14 @@ private fun FoldableCaption(
     key: String,
     end: @Composable RowScope.() -> Unit,
 ) {
-    val padding = if (folded) Modifier.padding(
-        horizontal = spacing12, vertical = spacing10,
-    ) else Modifier.padding(spacing04)
+    val padding = if (folded) {
+        Modifier.padding(
+            horizontal = spacing12,
+            vertical = spacing10,
+        )
+    } else {
+        Modifier.padding(spacing04)
+    }
     Row(
         modifier = Modifier
             .fillMaxWidth()

@@ -260,7 +260,8 @@ private fun OutputTileCard(
                 )
             }
             Row(
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing04),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(spacing04),
             ) {
                 when {
                     tile.notUsed -> Text(

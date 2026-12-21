@@ -1,7 +1,6 @@
 package org.churchpresenter.calendar.ui
 
 import androidx.compose.foundation.ScrollState
-import org.churchpresenter.theme.spacing00
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -27,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.theme.spacing00
 
 /**
  * The scrollbars this is a desktop window, not a phone.

@@ -72,9 +72,16 @@ internal fun ProfileSectionNav(
             .fillMaxHeight()
             .background(palette.sections),
     ) {
-        SearchField(query, onQueryChange, Modifier.padding(
-            start = spacing10, end = spacing10, top = spacing12, bottom = spacing06,
-        ))
+        SearchField(
+            query,
+            onQueryChange,
+            Modifier.padding(
+                start = spacing10,
+                end = spacing10,
+                top = spacing12,
+                bottom = spacing06,
+            ),
+        )
         val scroll = rememberScrollState()
         Box(Modifier.weight(1f)) {
             Column(
@@ -87,7 +94,8 @@ internal fun ProfileSectionNav(
                     if (pages.isEmpty()) return@forEach
                     any = true
                     GroupCaption(
-                        section.title, Modifier.padding(start = spacing10, top = spacing12, bottom = spacing06),
+                        section.title,
+                        Modifier.padding(start = spacing10, top = spacing12, bottom = spacing06),
                     )
                     pages.forEach { page ->
                         NavItem(

@@ -61,9 +61,9 @@ import org.churchpresenter.strings.generated.resources.splash_message_plants
 import org.churchpresenter.strings.generated.resources.splash_message_projector
 import org.churchpresenter.strings.generated.resources.splash_message_seat
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
-import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource

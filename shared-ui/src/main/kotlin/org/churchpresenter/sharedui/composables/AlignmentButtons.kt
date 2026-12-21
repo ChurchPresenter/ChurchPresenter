@@ -38,11 +38,11 @@ import org.churchpresenter.strings.generated.resources.align_middle
 import org.churchpresenter.strings.generated.resources.align_right
 import org.churchpresenter.strings.generated.resources.align_top
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.drawShiftedY
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.raised
+import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.sunken
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource

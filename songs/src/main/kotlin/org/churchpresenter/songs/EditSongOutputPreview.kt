@@ -46,9 +46,9 @@ import org.churchpresenter.strings.generated.resources.song_output_full_screen
 import org.churchpresenter.strings.generated.resources.song_output_lower_third
 import org.churchpresenter.strings.generated.resources.song_output_nothing
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
-import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.stringResource
 
 /** Test handles for the editor's two output previews. */

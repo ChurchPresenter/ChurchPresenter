@@ -222,7 +222,10 @@ private fun PlaylistRow(
 ) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(
-            start = spacing10, end = spacing04, top = spacing06, bottom = spacing06,
+            start = spacing10,
+            end = spacing04,
+            top = spacing06,
+            bottom = spacing06,
         ),
         verticalAlignment = Alignment.CenterVertically,
     ) {

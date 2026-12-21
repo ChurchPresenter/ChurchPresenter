@@ -66,6 +66,7 @@ import org.churchpresenter.strings.generated.resources.bible_editor_type_it
 import org.churchpresenter.strings.generated.resources.bible_editor_type_next
 import org.churchpresenter.strings.generated.resources.bible_editor_view
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
@@ -76,7 +77,7 @@ import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.spacing20
 import org.churchpresenter.theme.spacing32
-import org.churchpresenter.theme.DefaultAppShapes
+import org.churchpresenter.theme.spacing40
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
@@ -213,17 +214,17 @@ private fun MissingList(state: BibleEditorState, shown: List<MissingVerse>) {
                 Caption(
                     name,
                     Modifier.padding(
-                        start = 2.dp,
-                        end = 2.dp,
-                        top = 12.dp,
-                        bottom = 6.dp,
+                        start = spacing02,
+                        end = spacing02,
+                        top = spacing12,
+                        bottom = spacing06,
                     ),
                 )
             }
             items(verses, key = { "${it.book}-${it.chapter}-${it.verse}" }) { verse ->
                 val fixed = state.isRestored(verse)
                 Row(
-                    Modifier.padding(bottom = spacing04).fillMaxWidth().height(42.dp).clip(AppTheme.shapes.m)
+                    Modifier.padding(bottom = spacing04).fillMaxWidth().height(spacing40).clip(AppTheme.shapes.m)
                         .background(colors.raise).border(1.dp, colors.line, AppTheme.shapes.m)
                         .padding(start = spacing12, end = spacing06),
                     verticalAlignment = Alignment.CenterVertically,

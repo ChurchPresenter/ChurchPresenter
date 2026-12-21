@@ -28,8 +28,8 @@ import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.macros_deck_ask
 import org.churchpresenter.strings.generated.resources.macros_run
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.spacing04
+import org.jetbrains.compose.resources.stringResource
 
 /** What the Macros deck and the Macros button read and do, wired to the app's macro runs. */
 class MacroHooks(

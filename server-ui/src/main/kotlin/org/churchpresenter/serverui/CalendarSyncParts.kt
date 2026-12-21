@@ -106,7 +106,8 @@ internal fun SubCardHeader(
         IconChip(icon, tint)
         Column(modifier = Modifier.weight(1f)) {
             Row(
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(spacing08),
             ) {
                 Text(title, style = AppTheme.typography.subtitleBold)
                 if (count != null) {
@@ -145,7 +146,8 @@ internal fun ListRow(
         Box(Modifier.size(8.dp).background(dot, CircleShape))
         Column(modifier = Modifier.weight(1f)) {
             Row(
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(spacing08),
             ) {
                 Text(
                     title,

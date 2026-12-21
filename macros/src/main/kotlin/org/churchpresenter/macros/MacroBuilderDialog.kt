@@ -60,10 +60,10 @@ import org.churchpresenter.strings.generated.resources.macros_title
 import org.churchpresenter.strings.generated.resources.ok
 import org.churchpresenter.strings.generated.resources.search_clear
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.ProvideUiScale
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
-import org.churchpresenter.theme.ProvideUiScale
 import org.jetbrains.compose.resources.stringResource
 import javax.swing.filechooser.FileNameExtensionFilter
 import kotlin.io.path.readText

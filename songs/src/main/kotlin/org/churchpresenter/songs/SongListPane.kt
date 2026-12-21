@@ -301,9 +301,12 @@ private fun SongListScope.SongListColumn(modifier: Modifier) {
         }
 
         // The header and the list share one card.
-        Column(modifier = Modifier.weight(1f).fillMaxWidth().padding(
-            start = spacing04, bottom = spacing04,
-        ).bibleListCard()) {
+        Column(
+            modifier = Modifier.weight(1f).fillMaxWidth().padding(
+                start = spacing04,
+                bottom = spacing04,
+            ).bibleListCard(),
+        ) {
             SongTableHeader(hScrollState, contentMinWidthDp, allColLabels)
 
             // Song list + horizontal scrollbar
