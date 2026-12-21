@@ -296,7 +296,6 @@ internal fun RowScope.SongLyricsPanel(
 }
 
 /** Header row with action buttons — switches to icon-only when width is tight. */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun LyricsActionBar(
     currentSong: SongItem?,
@@ -317,14 +316,14 @@ private fun LyricsActionBar(
     val goLiveStr = stringResource(Res.string.go_live)
     val addScheduleStr = stringResource(Res.string.add_to_schedule)
 
-    FlowRow(
+    Row(
         // Same inset and the same minimum height as the search row opposite it, so the two top
         // bars end level and the divider beneath them runs straight across both panes.
         modifier = Modifier.fillMaxWidth()
             .heightIn(min = SongsTopBarMinHeight)
             .padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End),
-        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         SongLanguageOrder(
             currentSong,
@@ -333,6 +332,8 @@ private fun LyricsActionBar(
             onMoveLanguage,
             onRenameLanguage,
             onShowLanguageInPanel,
+            // Takes what the buttons leave, so the bar stays one row in a narrow pane.
+            Modifier.weight(1f, fill = false),
         )
 
         if (currentSong != null) {
@@ -759,6 +760,7 @@ private fun SongLanguageOrder(
     onMoveLanguage: (available: Int, index: Int, offset: Int) -> Unit,
     onRenameLanguage: (slot: Int, name: String) -> Unit,
     onShowLanguageInPanel: (slot: Int, shown: Boolean) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val songLanguages = currentSong?.let { 1 + it.extraTranslations().size } ?: 1
     val named = songSettings.languageNames.indexOfLast { it.isNotBlank() } + 1
@@ -793,7 +795,7 @@ private fun SongLanguageOrder(
             onToggle = { key, shown -> onShowLanguageInPanel(key.toInt(), shown) },
         ),
         // As tall as the 34dp buttons beside it.
-        modifier = Modifier.widthIn(min = 127.dp, max = 174.dp).height(34.dp),
+        modifier = modifier.widthIn(max = 174.dp).height(34.dp),
     )
 }
 

@@ -100,13 +100,17 @@ internal fun PresentationTabScope.PresentationControlsBar(viewModel: Presentatio
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 52.dp)
-            .padding(horizontal = 16.dp, vertical = 5.dp),
+            // The bottom keeps the room the counter hangs into under the transport.
+            .padding(start = 16.dp, end = 16.dp, top = 5.dp, bottom = counterBand(2)),
         itemVerticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp + counterBand(2)),
     ) {
-        PresentationTransport(viewModel)
-        PresentationSlideCounter(viewModel)
+        // The counter sits under the transport, so the settings keep to the same row.
+        TransportWithCounter(
+            transport = { PresentationTransport(viewModel) },
+            counter = { PresentationSlideCounter(viewModel) },
+        )
         PresentationLoopButton(viewModel)
 
         // Divider
@@ -197,7 +201,7 @@ private fun PresentationTabScope.PresentationSlideCounter(viewModel: Presentatio
     val builds = liveFrame?.takeIf { it.stepCount > 0 && it.slideIndex == viewModel.selectedSlideIndex }
     // The build count sits under the slide count, its line always kept: coming and going with the
     // slide, it would otherwise change the bar's width and make the whole row jump or wrap.
-    Column(modifier = Modifier.widthIn(min = 60.dp)) {
+    Column(modifier = Modifier.widthIn(min = 60.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
             text = if (hiddenCount == 0) {
                 stringResource(Res.string.slide_counter, viewModel.selectedSlideIndex + 1, viewModel.slideFiles.size)
