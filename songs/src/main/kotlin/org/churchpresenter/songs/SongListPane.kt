@@ -26,7 +26,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -316,9 +315,7 @@ private fun SongListScope.SongSearchBar() {
     FlowRow(
         // Bible's search-row inset (BibleSearchRow.kt), so the two tabs' top bars sit on the
         // same margins instead of Songs starting 8.dp further left and 6.dp higher.
-        modifier = Modifier.fillMaxWidth()
-            .searchBarCard(end = 0.dp)
-            .heightIn(min = SongsTopBarMinHeight),
+        modifier = Modifier.fillMaxWidth().searchBarCard(end = 0.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
         itemVerticalAlignment = Alignment.CenterVertically,
