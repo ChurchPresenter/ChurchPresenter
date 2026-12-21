@@ -43,7 +43,6 @@ object CalendarMetrics {
 
     val dayCellRadius = DefaultAppShapes.tile
     val rowRadius = DefaultAppShapes.row
-    val chipRadius = 9.dp
     val smallRadius = DefaultAppShapes.swatch
     val buttonRadius = DefaultAppShapes.control
 
@@ -92,7 +91,6 @@ fun weekdayStyle(): TextStyle =
     AppTheme.typography.captionSmall.copy(
         fontSize = AppTheme.typography.micro.fontSize,
         fontWeight = FontWeight.ExtraBold,
-        letterSpacing = 0.45.sp,
     )
 
 private const val OVERLINE_TRACKING = 0.1f

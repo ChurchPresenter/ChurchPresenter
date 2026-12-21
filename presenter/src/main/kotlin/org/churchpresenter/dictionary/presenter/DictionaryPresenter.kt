@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -52,6 +51,7 @@ import org.churchpresenter.sharedui.presenter.fitInBox
 import org.churchpresenter.sharedui.presenter.rectIn
 import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
+import org.churchpresenter.theme.AppTheme
 
 @Composable
 fun DictionaryPresenter(
@@ -252,7 +252,7 @@ private fun DictionaryPresenterContent(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = outerPaddingH, vertical = outerPaddingV)
-                        .clip(RoundedCornerShape(16.dp))
+                        .clip(AppTheme.shapes.xl)
                         .background(cardBgColor.copy(alpha = ds.cardBackgroundOpacity))
                         .padding(horizontal = innerPaddingH, vertical = innerPaddingV)
                         .verticalScroll(rememberScrollState()),

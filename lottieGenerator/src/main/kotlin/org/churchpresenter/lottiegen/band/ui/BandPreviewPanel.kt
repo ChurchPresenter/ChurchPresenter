@@ -32,7 +32,6 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -81,8 +80,7 @@ internal fun BandPreviewPanel(viewModel: BibleLottieGenViewModel) {
             Box(Modifier.weight(1f))
             Text(
                 "%.1fs / %.1fs".format(seekValue * total, total),
-                fontSize = AppTheme.typography.captionSmall.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.captionSmallBold,
                 color = Tokens.Accent,
                 maxLines = 1,
             )
@@ -223,7 +221,7 @@ private fun Transport(
         }
         val phase = BandPhase.at(timeline, seekValue)
         // As wide as the longest phase name, so the scrubber keeps one width as the name changes.
-        val labelStyle = AppTheme.typography.captionSmall.copy(fontWeight = FontWeight.Bold)
+        val labelStyle = AppTheme.typography.captionSmallBold
         val measurer = rememberTextMeasurer()
         val density = LocalDensity.current
         val labelWidth = remember(labelStyle, density) {

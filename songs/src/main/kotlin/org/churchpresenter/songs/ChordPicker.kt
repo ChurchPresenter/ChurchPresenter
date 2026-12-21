@@ -20,7 +20,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -140,8 +139,7 @@ internal fun ChordChip(text: String, highlighted: Boolean, onClick: () -> Unit) 
     Text(
         text = text,
         fontFamily = AppTheme.typography.code.fontFamily,
-        fontSize = AppTheme.typography.caption.fontSize,
-        fontWeight = FontWeight.Bold,
+        style = AppTheme.typography.captionBold,
         color = if (highlighted) primary else AppTheme.colors.onSurfaceVariant,
         textAlign = TextAlign.Center,
         modifier = Modifier

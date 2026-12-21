@@ -68,7 +68,7 @@ internal fun LowerThirdTabScope.LowerThirdAtemDialog() {
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 // Mode selection
-                Text(stringResource(Res.string.atem_upload_mode), style = AppTheme.typography.captionStrong)
+                Text(stringResource(Res.string.atem_upload_mode), style = AppTheme.typography.captionSemiBold)
                 AtemUploadModeRow()
 
                 AtemFrameWarnings()
@@ -206,7 +206,7 @@ private fun LowerThirdTabScope.AtemFrameWarnings() {
 private fun LowerThirdTabScope.AtemSlotPicker() {
     // Slot — dropdown when slots are loaded, text field fallback
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(stringResource(Res.string.atem_slot), style = AppTheme.typography.captionStrong)
+        Text(stringResource(Res.string.atem_slot), style = AppTheme.typography.captionSemiBold)
         when {
             atemSlotsLoading -> {
                 Row(

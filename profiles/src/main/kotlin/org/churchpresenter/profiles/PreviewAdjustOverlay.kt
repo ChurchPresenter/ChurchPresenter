@@ -25,7 +25,6 @@ import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.text.Text
@@ -48,7 +47,7 @@ private val MARGIN_BAR_LONG = 32.dp
 private val MARGIN_BAR_SHORT = 10.dp
 private val WIDTH_DOT = 12.dp
 private val WIDTH_LABEL_ROOM = 52.dp
-private val SIZE_CORNER = 12.dp
+private val SIZE_HANDLE = 12.dp
 private val BAND_BAR = 4.dp
 private const val WIDTH_DOT_HEIGHT = 0.72f
 private const val SIZE_PER_OUTPUT_PX = 0.2f
@@ -262,8 +261,7 @@ private fun ValueChip(text: String, x: Dp, y: Dp, accent: Boolean) {
     val semantic = AppTheme.colors
     Text(
         text = text,
-        fontSize = AppTheme.typography.micro.fontSize,
-        fontWeight = FontWeight.SemiBold,
+        style = AppTheme.typography.microSemiBold,
         color = if (accent) semantic.onAdjustAccent else semantic.onAdjustHandle,
         modifier = Modifier
             .offset(x, y)
@@ -313,8 +311,8 @@ private fun SizeCorner(model: AdjustModel, inner: AdjustFrame, scale: Float) {
     var from by remember { mutableStateOf(model.textSize.value) }
     Box(
         Modifier
-            .offset(inner.right - SIZE_CORNER, inner.bottom - SIZE_CORNER)
-            .size(SIZE_CORNER)
+            .offset(inner.right - SIZE_HANDLE, inner.bottom - SIZE_HANDLE)
+            .size(SIZE_HANDLE)
             .background(AppTheme.colors.adjustAccent)
             .adjustDrag(scale, onStart = { from = model.textSize.value }, onDrag = { total ->
                 val change = (total.x + total.y) / 2 * SIZE_PER_OUTPUT_PX
@@ -325,7 +323,7 @@ private fun SizeCorner(model: AdjustModel, inner: AdjustFrame, scale: Float) {
     ValueChip(
         stringResource(Res.string.profile_adjust_size, model.textSize.value),
         inner.right - 44.dp,
-        inner.bottom - SIZE_CORNER - 16.dp,
+        inner.bottom - SIZE_HANDLE - 16.dp,
         accent = true,
     )
 }

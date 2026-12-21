@@ -608,7 +608,11 @@
     <string name="schedule_density_normal">ປົກກະຕິ</string>
     <string name="schedule_density_detailed">ລະອຽດ</string>
     <string name="tooltip_schedule_options">ຕົວເລືອກລາຍການ</string>
-    <string name="schedule_show_buttons_under_title">ສະແດງປຸ່ມໃຕ້ຫົວຂໍ້</string>
+    <string name="schedule_row_buttons">ປຸ່ມຂອງແຖວ</string>
+    <string name="schedule_row_buttons_over_title">ເທິງຫົວຂໍ້</string>
+    <string name="schedule_row_buttons_play_menu">ເມນູ</string>
+    <string name="schedule_row_buttons_under_title">ໃຕ້ຫົວຂໍ້</string>
+    <string name="schedule_row_more">ຕົວເລືອກເພີ່ມເຕີມ</string>
     <string name="schedule_option_item_count">ຈຳນວນລາຍການ</string>
     <string name="schedule_option_zoom">ປຸ່ມຂະຫຍາຍ-ຫຍໍ້</string>
     <string name="schedule_option_icon_size">ຂະໜາດໄອຄອນແຖບເຄື່ອງມື</string>

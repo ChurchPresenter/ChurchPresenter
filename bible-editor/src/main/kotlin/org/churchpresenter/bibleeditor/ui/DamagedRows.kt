@@ -21,7 +21,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.bibleeditor.BibleEditorState
 import org.churchpresenter.bibleeditor.ChapterRow
 import org.churchpresenter.bibleeditor.bringBackDamaged
@@ -83,14 +82,12 @@ internal fun DamagedRowCard(state: BibleEditorState, row: ChapterRow.Damaged) {
             Text(
                 stringResource(Res.string.bible_editor_damaged_caption),
                 fontSize = type.captionSmall.fontSize,
-                lineHeight = 16.sp,
                 color = colors.dim,
             )
             Text(
                 row.row.text,
                 fontFamily = ScriptureFamily,
                 fontSize = type.body.fontSize,
-                lineHeight = 22.sp,
                 color = colors.ink,
             )
             if (present != null) ExistingVerse(present, target)
@@ -195,7 +192,6 @@ private fun ExistingVerse(present: String, target: Int) {
             present,
             fontFamily = ScriptureFamily,
             fontSize = type.label.fontSize,
-            lineHeight = 19.sp,
             color = colors.dim,
         )
     }

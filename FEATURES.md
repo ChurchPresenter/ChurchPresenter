@@ -234,6 +234,7 @@
 - **Drag-and-drop schedules** — build your whole service from songs, scripture, slides, media, lower thirds, announcements and websites.
 - **Save & reopen services** — store schedules as files and pick up exactly where you left off, with autosave and crash recovery.
 - **Stay organized** — color-coded labels, per-item notes, quick reordering, recents and full undo/redo; Add Item stays pinned below the run of show however long it grows.
+- **Row buttons** — in the Schedule's options menu, keep every button over the title, show only Play and a menu, or put them under the title. Right-click a row for the same menu.
 - **Thumbnails** — turn on Show thumbnails in the Schedule's options menu to see each picture, presentation and video row as a small picture of its first image, slide or frame.
 - **Live item** — turn on Highlight live item in the options menu to mark the row on screen with a red LIVE badge. Once something else goes up, or the display is cleared, a "Left off" bar sits under that row instead.
 - **Progress** — rows that have been on screen and gone are greyed in the Schedule; Reset progress in the options menu clears it.

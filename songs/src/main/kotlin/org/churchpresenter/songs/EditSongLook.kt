@@ -92,8 +92,7 @@ internal fun SongLookCard(state: EditSongState, appSettings: AppSettings, profil
     ) {
         Text(
             text = stringResource(Res.string.song_look_title),
-            fontWeight = FontWeight.SemiBold,
-            style = AppTheme.typography.body,
+            style = AppTheme.typography.bodySemiBold,
         )
         Text(
             text = stringResource(Res.string.song_look_sub),

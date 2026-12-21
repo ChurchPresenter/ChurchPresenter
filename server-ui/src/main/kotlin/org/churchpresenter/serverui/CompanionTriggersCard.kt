@@ -110,8 +110,7 @@ internal fun CompanionTriggersCard(
             if (serving && lowerThirds.isNotEmpty()) {
                 Text(
                     lowerThirds.size.toString(),
-                    style = AppTheme.typography.captionStrong,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.captionBold,
                     color = AppTheme.colors.onSurfaceVariant,
                 )
             }
@@ -255,8 +254,7 @@ private fun GoLiveSplit(onLive: () -> Unit, plusKey: String, keyName: String, on
 private fun VariantTag(variant: String) {
     Text(
         variant,
-        fontSize = AppTheme.typography.captionSmall.fontSize,
-        fontWeight = FontWeight.Bold,
+        style = AppTheme.typography.captionSmallBold,
         color = AppTheme.colors.onSurfaceVariant,
         modifier = Modifier
             .background(AppTheme.colors.surfaceContainerHighest, AppTheme.shapes.swatch)
@@ -278,8 +276,7 @@ private fun AtemKeyRow(serverUrl: String, keyTypeParam: String, apiKey: String, 
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 stringResource(Res.string.companion_atem_key_section),
-                style = AppTheme.typography.body,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.bodySemiBold,
             )
             DimText(stringResource(Res.string.companion_atem_key_desc))
         }

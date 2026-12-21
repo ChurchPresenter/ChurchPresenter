@@ -22,7 +22,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.calendar.generated.resources.Res
 import org.churchpresenter.calendar.generated.resources.calendar_close
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -199,7 +198,6 @@ fun SheetOverline(text: String, modifier: Modifier = Modifier) {
         style = AppTheme.typography.captionSmall.copy(
             fontSize = AppTheme.typography.micro.fontSize,
             fontWeight = FontWeight.ExtraBold,
-            letterSpacing = 0.85.sp,
         ),
         color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.75f),
         modifier = modifier,

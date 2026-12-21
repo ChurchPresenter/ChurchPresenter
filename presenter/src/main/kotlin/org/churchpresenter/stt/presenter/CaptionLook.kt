@@ -6,7 +6,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.absolutePadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
@@ -32,6 +31,7 @@ import org.churchpresenter.settings.STTSettings
 import org.churchpresenter.sharedui.composables.BottomAlignedText
 import org.churchpresenter.sharedui.presenter.sttPositionToAlignment
 import org.churchpresenter.sharedui.utils.spacingEm
+import org.churchpresenter.theme.DefaultAppShapes
 
 /**
  * Fades the captions out once [shown] has stayed the same for [CaptionReading.clearAfterSeconds],
@@ -84,7 +84,6 @@ internal fun Modifier.captionMargins(s: STTSettings): Modifier {
     )
 }
 
-private val CAPTION_CARD_SHAPE = RoundedCornerShape(16.dp)
 private val CAPTION_CARD_PADDING = 24.dp
 private val CAPTION_BAND_PADDING = 16.dp
 
@@ -95,7 +94,7 @@ private val CAPTION_BAND_PADDING = 16.dp
  */
 internal fun Modifier.captionCard(s: STTSettings, background: Color, inTextBox: Boolean = false): Modifier =
     if (!s.isBand) {
-        fillMaxWidth().clip(CAPTION_CARD_SHAPE).background(background).padding(CAPTION_CARD_PADDING)
+        fillMaxWidth().clip(DefaultAppShapes.xl).background(background).padding(CAPTION_CARD_PADDING)
     } else {
         val side = if (inTextBox) CAPTION_CARD_PADDING else 0.dp
         fillMaxWidth().background(background).absolutePadding(

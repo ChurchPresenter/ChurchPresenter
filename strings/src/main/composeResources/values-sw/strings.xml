@@ -608,7 +608,11 @@
     <string name="schedule_density_normal">Kawaida</string>
     <string name="schedule_density_detailed">Kwa Kina</string>
     <string name="tooltip_schedule_options">Machaguo ya Ratiba</string>
-    <string name="schedule_show_buttons_under_title">Onyesha vitufe chini ya kichwa</string>
+    <string name="schedule_row_buttons">Vitufe vya safu</string>
+    <string name="schedule_row_buttons_over_title">Juu ya kichwa</string>
+    <string name="schedule_row_buttons_play_menu">Menyu</string>
+    <string name="schedule_row_buttons_under_title">Chini ya kichwa</string>
+    <string name="schedule_row_more">Chaguo zaidi</string>
     <string name="schedule_option_item_count">Idadi ya Vipengee</string>
     <string name="schedule_option_zoom">Vidhibiti vya Kukuza</string>
     <string name="schedule_option_icon_size">Ukubwa wa aikoni za upau wa zana</string>

@@ -71,7 +71,7 @@ internal fun <T> RowSegmented(
     if (options.isEmpty()) return
     val allowance = if (compact) COMPACT_TRACK_ALLOWANCE else SEGMENT_TRACK_ALLOWANCE
     val type = AppTheme.typography
-    val fontSize = if (compact) type.captionSmall.fontSize else type.captionStrong.fontSize
+    val fontSize = if (compact) type.captionSmall.fontSize else type.captionSemiBold.fontSize
     // The compact row measures its labels rather than estimating them from a letter count, since
     // it is sized to fit and a wide word ("Number") would otherwise be cut short. Measured in the
     // style the segment draws them in -- labelLarge, bold -- so a label is never narrower here than

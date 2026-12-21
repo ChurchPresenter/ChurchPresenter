@@ -29,7 +29,6 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
@@ -86,7 +85,7 @@ internal fun DialogHeader(
     ) {
         IconChip(icon, tint, size = 36.dp, iconSize = 18.dp)
         Column(modifier = Modifier.weight(1f)) {
-            Text(title, style = AppTheme.typography.title, fontWeight = FontWeight.Bold)
+            Text(title, style = AppTheme.typography.titleBold)
             DimText(subtitle)
         }
         trailing()
@@ -187,8 +186,7 @@ internal fun ExpiryChip() {
         Icon(Icons.Outlined.Schedule, contentDescription = null, tint = warning, modifier = Modifier.size(11.dp))
         Text(
             stringResource(Res.string.calendar_computer_code_expiry),
-            style = AppTheme.typography.captionSmall,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.captionSmallBold,
             color = warning,
         )
     }

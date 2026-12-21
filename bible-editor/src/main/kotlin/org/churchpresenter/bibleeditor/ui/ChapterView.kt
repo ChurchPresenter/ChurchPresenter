@@ -30,7 +30,6 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.bibleeditor.BibleEditorState
 import org.churchpresenter.bibleeditor.ChapterRow
 import org.churchpresenter.hosanna.composables.text.Text
@@ -102,8 +101,7 @@ private fun ChapterTitle(state: BibleEditorState, rows: List<ChapterRow>) {
                 "$book ${state.chapter}",
                 color = colors.ink,
                 fontFamily = ScriptureFamily,
-                fontSize = AppTheme.typography.display.fontSize,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.displaySemiBold,
             )
             Text(
                 "${state.selected?.abbreviation.orEmpty()} · " +
@@ -160,7 +158,7 @@ private fun StatusChip(text: String, background: Color, ink: Color, dot: Boolean
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         if (dot) Dot(ink)
-        Text(text, color = ink, fontSize = AppTheme.typography.caption.fontSize, fontWeight = FontWeight.Bold)
+        Text(text, color = ink, style = AppTheme.typography.captionBold)
     }
 }
 
@@ -185,7 +183,6 @@ private fun CareNote(onHide: () -> Unit) {
             },
             Modifier.weight(1f),
             fontSize = AppTheme.typography.caption.fontSize,
-            lineHeight = 19.sp,
             color = colors.dim,
         )
         EditorIconButton(
@@ -220,8 +217,7 @@ internal fun VerseNumber(number: Int, color: Color, top: Int = 4) {
         Text(
             number.toString(),
             color = color,
-            fontSize = AppTheme.typography.caption.fontSize,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.captionBold,
         )
     }
 }

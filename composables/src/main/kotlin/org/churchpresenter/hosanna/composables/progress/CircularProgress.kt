@@ -96,7 +96,7 @@ fun CircularProgress(
         } else {
             BasicText(
                 percentText(progress),
-                style = AppTheme.typography.captionStrong.tabular().copy(color = colors.label),
+                style = AppTheme.typography.captionSemiBold.tabular().copy(color = colors.label),
             )
         }
     }

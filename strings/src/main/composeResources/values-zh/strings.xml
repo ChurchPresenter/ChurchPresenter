@@ -608,7 +608,11 @@
     <string name="schedule_density_normal">标准</string>
     <string name="schedule_density_detailed">详细</string>
     <string name="tooltip_schedule_options">程序单选项</string>
-    <string name="schedule_show_buttons_under_title">在标题下方显示按钮</string>
+    <string name="schedule_row_buttons">行按钮</string>
+    <string name="schedule_row_buttons_over_title">标题上方</string>
+    <string name="schedule_row_buttons_play_menu">菜单</string>
+    <string name="schedule_row_buttons_under_title">标题下方</string>
+    <string name="schedule_row_more">更多选项</string>
     <string name="schedule_option_item_count">项目数量</string>
     <string name="schedule_option_zoom">缩放控件</string>
     <string name="schedule_option_icon_size">工具栏图标大小</string>

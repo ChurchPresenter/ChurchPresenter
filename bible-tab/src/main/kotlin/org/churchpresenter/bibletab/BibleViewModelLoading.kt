@@ -13,12 +13,14 @@ import org.churchpresenter.bible.BibleLoadError
 import org.churchpresenter.bibleedits.BibleEditsStore
 import org.churchpresenter.bibleedits.applySavedEdits
 import org.churchpresenter.bibleformats.catalog.BibleInstallSupport
+import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.BibleSyncMode
 import org.churchpresenter.settings.BibleTranslationSettings
 import org.churchpresenter.settings.operatorBibleSettings
 import java.io.File
+import java.io.IOException
 
 /**
  * Reading modules off disk, following a settings change, and mirroring a linked instance.
@@ -115,16 +117,23 @@ private val cacheFileMoveLock = Any()
  * The moves themselves take turns. On Windows the fallback in `moveIntoPlace` deletes the destination
  * and then renames onto it, so a second writer landing between those steps fails the first with
  * `FileAlreadyExistsException`.
+ *
+ * A write that fails keeps the copy already cached. On Windows a module this instance has open
+ * cannot be replaced ("being used by another process"), and that must not end the sync.
  */
 internal fun writeCacheFile(cacheFile: File, bytes: ByteArray) {
-    val part = File.createTempFile("${cacheFile.name}.", ".part", cacheFile.parentFile)
     try {
-        part.writeBytes(bytes)
-        synchronized(cacheFileMoveLock) {
-            BibleInstallSupport.moveIntoPlace(part, cacheFile)
+        val part = File.createTempFile("${cacheFile.name}.", ".part", cacheFile.parentFile)
+        try {
+            part.writeBytes(bytes)
+            synchronized(cacheFileMoveLock) {
+                BibleInstallSupport.moveIntoPlace(part, cacheFile)
+            }
+        } finally {
+            part.delete()
         }
-    } finally {
-        part.delete()
+    } catch (e: IOException) {
+        Log.warn("bible-sync", "could not update ${cacheFile.name}, keeping the cached copy: ${e.message}")
     }
 }
 

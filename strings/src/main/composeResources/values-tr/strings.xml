@@ -608,7 +608,11 @@
     <string name="schedule_density_normal">Normal</string>
     <string name="schedule_density_detailed">Ayrıntılı</string>
     <string name="tooltip_schedule_options">Program Seçenekleri</string>
-    <string name="schedule_show_buttons_under_title">Düğmeleri başlığın altında göster</string>
+    <string name="schedule_row_buttons">Satır düğmeleri</string>
+    <string name="schedule_row_buttons_over_title">Başlık üstünde</string>
+    <string name="schedule_row_buttons_play_menu">Menü</string>
+    <string name="schedule_row_buttons_under_title">Başlık altında</string>
+    <string name="schedule_row_more">Diğer seçenekler</string>
     <string name="schedule_option_item_count">Öğe Sayısı</string>
     <string name="schedule_option_zoom">Yakınlaştırma Düğmeleri</string>
     <string name="schedule_option_icon_size">Araç çubuğu simge boyutu</string>

@@ -14,6 +14,7 @@ dependencies {
     implementation(project(":icons"))
     implementation(project(":core-models"))
     implementation(project(":settings"))
+    implementation(project(":theme"))
     implementation(project(":diagnostics"))
     implementation(project(":canvas-engine"))
     implementation(project(":slides-engine"))

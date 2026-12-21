@@ -12,7 +12,6 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -172,8 +171,7 @@ private fun ReadyToInstall(modifier: Modifier) {
         )
         Text(
             stringResource(Res.string.update_dialog_ready_to_install),
-            style = AppTheme.typography.body,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.bodySemiBold,
             color = AppTheme.colors.success,
         )
     }

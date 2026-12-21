@@ -36,7 +36,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -214,8 +213,7 @@ private fun SlideCard(index: Int, label: String, lines: List<String>, selected: 
     ) {
         Text(
             label,
-            style = AppTheme.typography.label,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.labelSemiBold,
             color = if (selected) AppTheme.colors.onPrimary else AppTheme.colors.primary,
             modifier = Modifier
                 .fillMaxWidth()
@@ -272,7 +270,7 @@ private fun SongStage(
             OutputPreview(settings, output, shown, CaretSlide(shown, index, 0), lowerThird = false)
             val credit = listOf(state.title, state.author).filter { it.isNotBlank() }.joinToString(" - ")
             if (credit.isNotBlank()) {
-                Text(credit, style = AppTheme.typography.label, fontWeight = FontWeight.SemiBold)
+                Text(credit, style = AppTheme.typography.labelSemiBold)
             }
         }
     }

@@ -9,6 +9,7 @@ plugins {
 dependencies {
     implementation(project(":shared-ui"))
     implementation(project(":settings"))
+    implementation(project(":theme"))
     implementation(project(":diagnostics"))
     // SoundtrackPlayer is the Pictures tab's SoundtrackOutput (#1175).
     implementation(project(":output-api"))

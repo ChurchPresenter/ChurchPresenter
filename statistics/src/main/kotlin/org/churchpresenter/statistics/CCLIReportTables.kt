@@ -37,7 +37,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
@@ -323,7 +322,7 @@ private fun RowScope.TableHeader(
     val mod = if (fixedWidth != null) Modifier.width(fixedWidth.dp) else Modifier.weight(weight)
     Text(
         text.uppercase(),
-        style = AppTheme.typography.captionSmall.copy(letterSpacing = 0.6.sp),
+        style = AppTheme.typography.captionSmall,
         fontWeight = FontWeight.SemiBold,
         color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
         modifier = mod,
@@ -356,7 +355,7 @@ private fun RowScope.UsageBadgeCell(
         ) {
             Text(
                 "$count",
-                style = AppTheme.typography.captionSmall.copy(fontWeight = FontWeight.Bold),
+                style = AppTheme.typography.captionSmallBold,
                 color = fg,
             )
         }
@@ -379,7 +378,7 @@ private fun RowScope.TableCell(
         else -> AppTheme.colors.onSurface
     }
     val style = if (bold) {
-        AppTheme.typography.caption.copy(fontWeight = FontWeight.Bold)
+        AppTheme.typography.captionBold
     } else {
         AppTheme.typography.caption
     }

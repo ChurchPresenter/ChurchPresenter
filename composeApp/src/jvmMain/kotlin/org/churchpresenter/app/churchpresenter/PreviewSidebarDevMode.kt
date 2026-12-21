@@ -24,7 +24,6 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
 import org.churchpresenter.controlin.ControlHub
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.dialogs.LiveTool
@@ -68,7 +67,6 @@ internal fun DevModeBox(content: @Composable FlowRowScope.() -> Unit) {
                 stringResource(Res.string.dev_mode_only).uppercase(),
                 fontSize = AppTheme.typography.overline.fontSize,
                 fontWeight = FontWeight.ExtraBold,
-                letterSpacing = 0.11.em,
                 color = AppTheme.colors.onSurfaceVariant,
             )
             CompositionLocalProvider(LocalLiveToolLabels provides wide) {

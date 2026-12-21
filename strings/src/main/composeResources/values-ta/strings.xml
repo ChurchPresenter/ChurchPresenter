@@ -615,7 +615,11 @@
     <string name="schedule_density_normal">இயல்பானது</string>
     <string name="schedule_density_detailed">விரிவானது</string>
     <string name="tooltip_schedule_options">அட்டவணை விருப்பங்கள்</string>
-    <string name="schedule_show_buttons_under_title">தலைப்பின் கீழ் பொத்தான்களைக் காட்டு</string>
+    <string name="schedule_row_buttons">வரிசைப் பொத்தான்கள்</string>
+    <string name="schedule_row_buttons_over_title">தலைப்பின் மேல்</string>
+    <string name="schedule_row_buttons_play_menu">பட்டி</string>
+    <string name="schedule_row_buttons_under_title">தலைப்பின் கீழ்</string>
+    <string name="schedule_row_more">மேலும் விருப்பங்கள்</string>
     <string name="schedule_option_item_count">உருப்படி எண்ணிக்கை</string>
     <string name="schedule_option_zoom">பெரிதாக்கல் கட்டுப்பாடுகள்</string>
     <string name="schedule_option_icon_size">கருவிப்பட்டை ஐகான் அளவு</string>

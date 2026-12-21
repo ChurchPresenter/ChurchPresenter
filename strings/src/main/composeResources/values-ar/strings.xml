@@ -608,7 +608,11 @@
     <string name="schedule_density_normal">عادي</string>
     <string name="schedule_density_detailed">مفصّل</string>
     <string name="tooltip_schedule_options">خيارات البرنامج</string>
-    <string name="schedule_show_buttons_under_title">عرض الأزرار تحت العنوان</string>
+    <string name="schedule_row_buttons">أزرار الصف</string>
+    <string name="schedule_row_buttons_over_title">فوق العنوان</string>
+    <string name="schedule_row_buttons_play_menu">قائمة</string>
+    <string name="schedule_row_buttons_under_title">تحت العنوان</string>
+    <string name="schedule_row_more">خيارات أخرى</string>
     <string name="schedule_option_item_count">عدد العناصر</string>
     <string name="schedule_option_zoom">أدوات التكبير</string>
     <string name="schedule_option_icon_size">حجم أيقونات شريط الأدوات</string>

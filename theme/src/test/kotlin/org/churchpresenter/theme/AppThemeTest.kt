@@ -116,9 +116,17 @@ class AppThemeTest {
     fun `the type scale is set in the font it is given`() {
         val scale = typeScale(FontFamily.Monospace)
         listOf(
-            scale.display, scale.headline, scale.title, scale.subtitle, scale.body, scale.bodyStrong, scale.label,
-            scale.caption, scale.captionStrong, scale.overline,
+            scale.specimen, scale.specimenSemiBold, scale.specimenBold, scale.readout, scale.readoutSemiBold,
+            scale.readoutBold, scale.display, scale.displaySemiBold, scale.displayBold, scale.headline,
+            scale.headlineSemiBold, scale.headlineBold, scale.title, scale.titleSemiBold, scale.titleBold,
+            scale.subtitle, scale.subtitleSemiBold, scale.subtitleBold, scale.body, scale.bodySemiBold,
+            scale.bodyBold, scale.label, scale.labelSemiBold, scale.labelBold, scale.caption,
+            scale.captionSemiBold, scale.captionBold, scale.captionSmall,
+            scale.captionSmallSemiBold, scale.captionSmallBold, scale.micro, scale.microSemiBold, scale.microBold,
+            scale.overline, scale.overlineSemiBold, scale.overlineBold, scale.gridNumber, scale.gridNumberSemiBold,
+            scale.gridNumberBold, scale.reading, scale.readingSemiBold, scale.readingBold,
         ).forEach { assertEquals(FontFamily.Monospace, it.fontFamily) }
+        listOf(scale.codeSemiBold, scale.codeBold).forEach { assertEquals(FontFamily.Monospace, it.fontFamily) }
         assertEquals("tnum", scale.body.tabular().fontFeatureSettings)
         assertEquals("HELLO", "hello".asOverline())
     }

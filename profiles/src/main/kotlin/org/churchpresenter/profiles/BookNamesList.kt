@@ -25,10 +25,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.key
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
 import org.churchpresenter.hosanna.composables.text.Text
@@ -95,9 +93,7 @@ internal fun ColumnCaption(text: String, modifier: Modifier = Modifier) {
     Text(
         text.uppercase(),
         modifier = modifier,
-        fontSize = AppTheme.typography.overline.fontSize,
-        fontWeight = FontWeight.SemiBold,
-        letterSpacing = 0.6.sp,
+        style = AppTheme.typography.overlineSemiBold,
         color = AppTheme.colors.onSurfaceVariant,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
@@ -207,7 +203,6 @@ private fun BookTitle(localizedName: String, englishName: String, modifier: Modi
         Text(
             localizedName,
             fontSize = AppTheme.typography.label.fontSize,
-            lineHeight = 16.sp,
             color = AppTheme.colors.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -216,7 +211,6 @@ private fun BookTitle(localizedName: String, englishName: String, modifier: Modi
             Text(
                 englishName,
                 fontSize = AppTheme.typography.captionSmall.fontSize,
-                lineHeight = 13.sp,
                 color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

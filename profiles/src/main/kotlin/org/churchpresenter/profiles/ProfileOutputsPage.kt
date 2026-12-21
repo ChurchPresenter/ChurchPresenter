@@ -23,7 +23,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -241,8 +240,7 @@ private fun OutputTileCard(
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
                 tile.label,
-                fontSize = AppTheme.typography.label.fontSize,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.labelSemiBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

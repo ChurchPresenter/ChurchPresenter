@@ -53,6 +53,7 @@ import org.churchpresenter.sharedui.guide.LocalGuideRingColor
 import org.churchpresenter.sharedui.guide.LocalGuideSession
 import org.churchpresenter.sharedui.guide.LocalGuideTargetRegistry
 import org.churchpresenter.sharedui.guide.LocalWickCorner
+import org.churchpresenter.theme.AppRadius
 import org.churchpresenter.theme.AppTheme
 import kotlin.math.max
 
@@ -76,7 +77,7 @@ private const val FULL_TURN = 360f
 private val LAND_EASING = CubicBezierEasing(0.2f, 0.9f, 0.3f, 1.25f)
 
 internal val SPOTLIGHT_OUTSET = 6.dp
-private val RING_CORNER = 12.dp
+private val RING_CORNER = AppRadius.L
 private val RING_WIDTH = 2.dp
 
 /** How far a dialog's lamp sits above its corner: clear of its Cancel / OK row. */

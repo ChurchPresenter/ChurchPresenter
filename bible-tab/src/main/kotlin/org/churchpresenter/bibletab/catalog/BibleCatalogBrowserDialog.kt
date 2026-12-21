@@ -29,7 +29,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.bibleformats.catalog.BebliaSource
 import org.churchpresenter.bibleformats.catalog.BibleModule
@@ -239,8 +238,7 @@ private fun CatalogModuleArea(
                     Spacer(Modifier.height(8.dp))
                     Text(
                         text = stringResource(Res.string.bible_catalog_empty),
-                        style = AppTheme.typography.body,
-                        fontWeight = FontWeight.SemiBold,
+                        style = AppTheme.typography.bodySemiBold,
                         color = AppTheme.colors.onSurface.copy(alpha = 0.8f),
                     )
                     Spacer(Modifier.height(2.dp))

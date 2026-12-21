@@ -12,7 +12,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.icon.Icon
@@ -69,8 +68,7 @@ internal fun BibleRowWarningBanner(
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
                     text = stringResource(Res.string.bible_row_warning_title),
-                    style = AppTheme.typography.body,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.bodyBold,
                 )
                 warnings.forEach { warning -> WarningDetail(warning, showVerses, onFix) }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

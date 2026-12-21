@@ -40,7 +40,6 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.sharedui.composables.SettingsScrollbar
@@ -107,8 +106,7 @@ private fun GroupTitle(title: String, icon: ImageVector, accent: Color) {
         }
         Text(
             title,
-            style = AppTheme.typography.body,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.bodyBold,
             color = AppTheme.colors.onSurface,
         )
     }
@@ -131,7 +129,7 @@ private fun NotesLineRow(line: NotesLine, accent: Color, onOpenUrl: (String) -> 
         Text(
             text = notesLineText(line, onOpenUrl),
             modifier = Modifier.weight(1f),
-            style = AppTheme.typography.caption.copy(lineHeight = 19.sp),
+            style = AppTheme.typography.caption,
             color = AppTheme.colors.onSurfaceVariant,
         )
     }

@@ -23,10 +23,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.interaction.chipClick
 import org.churchpresenter.hosanna.composables.text.Text
@@ -83,8 +81,7 @@ internal fun ProfilePageHeader(
                 ) {
                     Text(
                         text = stringResource(Res.string.profile_page_title, profile.displayName(), page.label()),
-                        fontSize = AppTheme.typography.headline.fontSize,
-                        fontWeight = FontWeight.SemiBold,
+                        style = AppTheme.typography.headlineSemiBold,
                         color = AppTheme.colors.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -174,8 +171,7 @@ internal fun OutputChip(label: String) {
         Box(Modifier.size(6.dp).background(AppTheme.colors.success, CircleShape))
         Text(
             label,
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.captionSmallSemiBold,
             color = AppTheme.colors.onPrimaryContainer,
             maxLines = 1,
         )
@@ -232,9 +228,7 @@ internal fun ProfileModeBadge(displayMode: String) {
     }
     Text(
         text = label.uppercase(),
-        fontSize = AppTheme.typography.micro.fontSize,
-        fontWeight = FontWeight.Bold,
-        letterSpacing = 0.6.sp,
+        style = AppTheme.typography.microBold,
         color = color,
         maxLines = 1,
         modifier = Modifier

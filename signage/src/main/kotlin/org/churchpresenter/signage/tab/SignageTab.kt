@@ -31,7 +31,6 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -203,8 +202,7 @@ private fun SignageHeader(
         Column(Modifier.weight(1f)) {
             Text(
                 stringResource(Res.string.tab_signage),
-                style = AppTheme.typography.title,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.titleBold,
             )
             Text(
                 summary,
@@ -397,8 +395,7 @@ private fun NoScreens() {
         KindTile(TileKind.SCREEN, size = 56.dp)
         Text(
             stringResource(Res.string.signage_no_screens),
-            style = AppTheme.typography.title,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.titleBold,
             modifier = Modifier.padding(top = 6.dp),
         )
         Text(
@@ -429,8 +426,7 @@ private fun ServerOffBanner(onTurnOnServer: () -> Unit) {
         title = {
             Text(
                 stringResource(Res.string.signage_server_off_title),
-                style = AppTheme.typography.body,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.bodyBold,
             )
         },
         hint = stringResource(Res.string.signage_server_off),

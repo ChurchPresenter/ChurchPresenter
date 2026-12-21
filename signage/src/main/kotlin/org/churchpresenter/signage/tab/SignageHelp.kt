@@ -18,7 +18,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
@@ -92,7 +91,7 @@ private fun HelpSection(kind: TileKind, title: StringResource, body: StringResou
     Row(modifier = Modifier.padding(vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
         KindTile(kind, size = 30.dp)
         Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            Text(stringResource(title), style = AppTheme.typography.body, fontWeight = FontWeight.SemiBold)
+            Text(stringResource(title), style = AppTheme.typography.bodySemiBold)
             Text(
                 stringResource(body),
                 style = AppTheme.typography.caption,
