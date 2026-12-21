@@ -1,5 +1,17 @@
+@file:OptIn(androidx.compose.ui.test.ExperimentalTestApi::class)
+
 package org.churchpresenter.liveoutput
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.test.v2.runComposeUiTest
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.IntSize
+import java.awt.Dimension
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
@@ -149,5 +161,41 @@ class DeckLinkFrameScaleTest {
         skiaFrameToArgbPixels(ByteArray(0), SkiaFrame(0, 0, 0), 2, 1, out)
 
         assertContentEquals(IntArray(2) { 0x01020304 }, out)
+    }
+
+    @Test
+    fun `a frame a few pixels larger is cropped from its top left, not scaled`() {
+        // What a 1.75 display scale makes: a panel cannot be exactly the device's size.
+        val source = frame(201, 201) { x, y -> argb(255, x, y, 0) }
+
+        val out = convert(source, 200, 200)
+
+        assertContentEquals(IntArray(200 * 200) { argb(255, it % 200, it / 200, 0) }, out)
+    }
+
+    @Test
+    fun `the panel is the device's size divided by the display scale, rounded up`() {
+        assertEquals(Dimension(1920, 1080), logicalSize(1920, 1080, 1.0))
+        assertEquals(Dimension(960, 540), logicalSize(1920, 1080, 2.0))
+        assertEquals(Dimension(1098, 618), logicalSize(1920, 1080, 1.75))
+        assertEquals(Dimension(1920, 1080), logicalSize(1920, 1080, 0.0))
+    }
+
+    @Test
+    fun `the content is laid out on the device's pixels whatever the display's density`() = runComposeUiTest {
+        var density = 0f
+        var size = IntSize.Zero
+        setContent {
+            CompositionLocalProvider(LocalDensity provides Density(2f)) {
+                DeviceSizedContent(320, 180) {
+                    density = LocalDensity.current.density
+                    Box(Modifier.fillMaxSize().onSizeChanged { size = it })
+                }
+            }
+        }
+        waitForIdle()
+
+        assertEquals(1f, density)
+        assertEquals(IntSize(320, 180), size)
     }
 }
