@@ -9,6 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsEnabled
@@ -100,6 +101,17 @@ class SmugMugDialogTest {
         assertEquals(setOf("a2"), playlist.excludedAlbumKeys)
         assertEquals(listOf("KEY"), saved.keys)
         assertEquals(listOf(API_KEY_URL), saved.opened)
+    }
+
+    @Test
+    fun `the API key is masked until the eye shows it, and masked again after`() = runComposeUiTest {
+        fun drawn() = field(SMUGMUG_KEY_TAG).fetchSemanticsNode().config[SemanticsProperties.EditableText].text
+        dialog(Saved(), apiKey = "KEY")
+        assertEquals("•••", drawn())
+        onNodeWithContentDescription("Show API key").performClick()
+        assertEquals("KEY", drawn())
+        onNodeWithContentDescription("Hide API key").performClick()
+        assertEquals("•••", drawn())
     }
 
     @Test
