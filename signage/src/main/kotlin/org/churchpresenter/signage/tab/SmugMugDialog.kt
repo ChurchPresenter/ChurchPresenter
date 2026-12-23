@@ -16,6 +16,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Error
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -28,13 +30,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
+import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
 import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import org.churchpresenter.hosanna.composables.surface.AlertDialog
@@ -71,6 +76,8 @@ import org.churchpresenter.strings.generated.resources.signage_smugmug_unlisted
 import org.churchpresenter.strings.generated.resources.signage_smugmug_unlisted_hint
 import org.churchpresenter.strings.generated.resources.signage_smugmug_unreachable
 import org.churchpresenter.strings.generated.resources.signage_smugmug_wrong_key
+import org.churchpresenter.strings.generated.resources.stock_photo_hide_key
+import org.churchpresenter.strings.generated.resources.stock_photo_show_key
 import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 import java.io.IOException
@@ -232,6 +239,7 @@ private fun SiteFields(
     found: @Composable () -> Unit,
     openUrl: (String) -> Unit,
 ) {
+    var showKey by remember { mutableStateOf(false) }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         TextField(
             value = site,
@@ -254,7 +262,18 @@ private fun SiteFields(
             value = key,
             onValueChange = onKey,
             label = stringResource(Res.string.signage_smugmug_key),
-            visualTransformation = PasswordVisualTransformation(),
+            visualTransformation = if (showKey) VisualTransformation.None else PasswordVisualTransformation(),
+            trailing = {
+                IconButton(
+                    icon = if (showKey) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                    contentDescription = stringResource(
+                        if (showKey) Res.string.stock_photo_hide_key else Res.string.stock_photo_show_key,
+                    ),
+                    onClick = { showKey = !showKey },
+                    size = IconButtonSize.Compact,
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
+            },
             modifier = Modifier.weight(1f).testTag(SMUGMUG_KEY_TAG),
         )
         InfoHint(stringResource(Res.string.signage_smugmug_key_hint))
