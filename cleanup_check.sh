@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # ChurchPresenter Code Quality Report
 # Run this before committing to verify code quality standards
 
@@ -10,7 +10,7 @@ echo ""
 # Count wildcard imports
 WILDCARDS=$(grep -r 'import.*\.\*' --include='*.kt' composeApp/src/ 2>/dev/null | wc -l | tr -d ' ')
 echo "📦 Wildcard imports: $WILDCARDS"
-if [ "$WILDCARDS" -gt 0 ]; then
+if (( WILDCARDS > 0 )); then
     echo "   ❌ FAIL - Should be 0"
 else
     echo "   ✅ PASS"
@@ -21,9 +21,10 @@ fi
 # here rather than being flagged as a false Material 2 violation)
 # Anchored to the start of the line, as an import is written: the indented imports inside a test's
 # sample source are text, not imports.
-MATERIAL2=$(grep -rE '^import androidx\.compose\.material\.[^3]' --include='*.kt' composeApp/src/ 2>/dev/null | grep -v 'import androidx\.compose\.material\.icons' | wc -l | tr -d ' ')
+MATERIAL2=$(grep -rE '^import androidx\.compose\.material\.[^3]' --include='*.kt' composeApp/src/ 2>/dev/null \
+                | grep -cv 'import androidx\.compose\.material\.icons' | tr -d ' ')
 echo "🎨 Material 2 imports: $MATERIAL2"
-if [ "$MATERIAL2" -gt 0 ]; then
+if (( MATERIAL2 > 0 )); then
     echo "   ❌ FAIL - Should be 0"
 else
     echo "   ✅ PASS"
@@ -31,9 +32,10 @@ fi
 
 # Count prints, System.err included: the app's diagnostics go through org.churchpresenter.diagnostics.Log.
 # Word-boundaried so e.g. "getCaCertFingerprint(" doesn't match "print(" as a substring.
-PRINTS=$(grep -rE '\b(println|print)\(' --include='*.kt' composeApp/src/jvmMain/kotlin/ 2>/dev/null | wc -l | tr -d ' ')
+PRINTS=$(grep -rE '\b(println|print)\(' --include='*.kt' composeApp/src/jvmMain/kotlin/ 2>/dev/null \
+                | wc -l | tr -d ' ')
 echo "🐛 Debug print statements: $PRINTS"
-if [ "$PRINTS" -gt 0 ]; then
+if (( PRINTS > 0 )); then
     echo "   ⚠️  WARN - Should be 0"
 else
     echo "   ✅ PASS"
@@ -58,14 +60,13 @@ fi
 # Without those exclusions this reported 306 against a documented target of 0 — a check that cannot
 # pass is a check nobody reads, and it was hiding 21 real violations in the noise.
 QUALIFIED=$(grep -rE 'androidx\.compose\.[a-z]*\.[a-zA-Z]*\.[A-Z]' --include='*.kt' composeApp/src/ 2>/dev/null \
-    | grep -vE '^\S*:\s*import\b' \
-    | grep -vE '@file:OptIn|@OptIn' \
-    | grep -vE '^\S*:\s*[A-Za-z0-9_.]+Api::class,?\s*$' \
-    | grep -vE '^\S*:\s*(\*|//|/\*)' \
-    | grep -v '"androidx\.' \
-    | wc -l | tr -d ' ')
+                | grep -vE '^\S*:\s*import\b' \
+                | grep -vE '@file:OptIn|@OptIn' \
+                | grep -vE '^\S*:\s*[A-Za-z0-9_.]+Api::class,?\s*$' \
+                | grep -vE '^\S*:\s*(\*|//|/\*)' \
+                | grep -cv '"androidx\.' | tr -d ' ')
 echo "📝 Fully qualified type names: $QUALIFIED"
-if [ "$QUALIFIED" -gt 0 ]; then
+if (( QUALIFIED > 0 )); then
     echo "   ⚠️  WARN - Should be 0"
 else
     echo "   ✅ PASS"
@@ -78,34 +79,43 @@ fi
 # `verboseLog` flag. DEVELOPMENT_GUIDE.md's decision log lists the same exceptions.
 echo ""
 echo "Modules:"
-MODULES=$(grep -oE 'include\(":[A-Za-z-]+"\)' settings.gradle.kts | sed -E 's/include\(":(.*)"\)/\1/' | grep -v '^composeApp$')
+MODULES=()
+mapfile -t MODULES < <(grep -oE 'include\(":[A-Za-z-]+"\)' settings.gradle.kts \
+                                | sed -E 's/include\(":(.*)"\)/\1/' \
+                                | grep -v '^composeApp$') || true
 MOD_CRITICAL=0
 MOD_WARNINGS=0
 MOD_DIRTY=0
-for MOD in $MODULES; do
-    [ -d "$MOD/src" ] || continue
-    M_WILD=$(grep -rE '^import .*\.\*$' --include='*.kt' "$MOD/src" 2>/dev/null | wc -l | tr -d ' ')
+for MOD in "${MODULES[@]}"; do
+    [[ -d "$MOD/src" ]] || continue
+    M_WILD=$(grep -rE '^import .*\.\*$' --include='*.kt' "$MOD/src" 2>/dev/null \
+                    | wc -l | tr -d ' ')
     M_M2=$(grep -rE '^import androidx\.compose\.material\.' --include='*.kt' "$MOD/src" 2>/dev/null \
-        | grep -v 'import androidx\.compose\.material\.icons' | wc -l | tr -d ' ')
+                    | grep -cv 'import androidx\.compose\.material\.icons' \
+                    | tr -d ' ')
     M_PRINT=$(grep -rE '\b(println|print)\(' --include='*.kt' "$MOD/src/main" 2>/dev/null \
-        | grep -v 'System\.err\.println' \
-        | grep -vE '/tools/|bible-engine/.*/(Main|AppConfig)\.kt:|verboseLog' | wc -l | tr -d ' ')
+                    | grep -v 'System\.err\.println' \
+                    | grep -cvE '/tools/|bible-engine/.*/(Main|AppConfig)\.kt:|verboseLog' \
+                    | tr -d ' ')
     M_FQN=$(grep -rE 'androidx\.compose\.[a-z]*\.[a-zA-Z]*\.[A-Z]' --include='*.kt' "$MOD/src" 2>/dev/null \
-        | grep -vE '^\S*:\s*import\b' \
-        | grep -vE '@file:OptIn|@OptIn' \
-        | grep -vE '^\S*:\s*[A-Za-z0-9_.]+Api::class,?\s*$' \
-        | grep -vE '^\S*:\s*(\*|//|/\*)' \
-        | grep -v '"androidx\.' \
-        | wc -l | tr -d ' ')
-    MOD_CRITICAL=$((MOD_CRITICAL + M_WILD + M_M2))
-    MOD_WARNINGS=$((MOD_WARNINGS + M_PRINT + M_FQN))
-    if [ $((M_WILD + M_M2 + M_PRINT + M_FQN)) -gt 0 ]; then
-        MOD_DIRTY=$((MOD_DIRTY + 1))
+                    | grep -vE '^\S*:\s*import\b' \
+                    | grep -vE '@file:OptIn|@OptIn' \
+                    | grep -vE '^\S*:\s*[A-Za-z0-9_.]+Api::class,?\s*$' \
+                    | grep -vE '^\S*:\s*(\*|//|/\*)' \
+                    | grep -cv '"androidx\.' | tr -d ' ')
+    CURR_MOD_CRIT=0
+    CURR_MOD_WARN=0
+    (( CURR_MOD_CRIT = M_WILD + M_M2 ))       || true
+    (( CURR_MOD_WARN = M_PRINT + M_FQN ))     || true
+    (( MOD_CRITICAL += CURR_MOD_CRIT ))       || true
+    (( MOD_WARNINGS += CURR_MOD_WARN ))       || true
+    if (( (CURR_MOD_CRIT + CURR_MOD_WARN) > 0 )); then
+        (( MOD_DIRTY++ ))     || true
         printf "   ❌ %-22s wildcard %s · Material 2 %s · prints %s · FQN %s\n" "$MOD" "$M_WILD" "$M_M2" "$M_PRINT" "$M_FQN"
     fi
 done
-if [ "$MOD_DIRTY" -eq 0 ]; then
-    echo "   ✅ PASS — $(echo "$MODULES" | wc -l | tr -d ' ') modules clean"
+if (( MOD_DIRTY == 0 )); then
+    echo "   ✅ PASS — $(echo "${MODULES[*]}" | wc -l | tr -d ' ') modules clean"
 fi
 
 echo ""
@@ -123,16 +133,16 @@ if ! ./gradlew compileKotlinJvm compileKotlin --no-daemon --rerun-tasks --no-bui
     exit 1
 fi
 
-UNUSED_IMPORTS=$(grep 'Unused import' "$BUILD_OUTPUT" | wc -l | tr -d ' ')
+UNUSED_IMPORTS=$(grep -c 'Unused import' "$BUILD_OUTPUT" | tr -d ' ')
 echo "📥 Unused imports: $UNUSED_IMPORTS"
 
-UNUSED_PARAMS=$(grep 'Parameter.*never used' "$BUILD_OUTPUT" | wc -l | tr -d ' ')
+UNUSED_PARAMS=$(grep -c 'Parameter.*never used' "$BUILD_OUTPUT" | tr -d ' ')
 echo "🔧 Unused parameters: $UNUSED_PARAMS"
 
-UNUSED_FUNCS=$(grep 'Function.*never used' "$BUILD_OUTPUT" | wc -l | tr -d ' ')
+UNUSED_FUNCS=$(grep -c 'Function.*never used' "$BUILD_OUTPUT" | tr -d ' ')
 echo "⚙️  Unused functions: $UNUSED_FUNCS"
 
-UNUSED_PROPS=$(grep 'Property.*never used' "$BUILD_OUTPUT" | wc -l | tr -d ' ')
+UNUSED_PROPS=$(grep -c 'Property.*never used' "$BUILD_OUTPUT" | tr -d ' ')
 echo "💾 Unused properties: $UNUSED_PROPS"
 
 echo ""
@@ -144,22 +154,25 @@ echo "╚═══════════════════════�
 CRITICAL=0
 WARNINGS=0
 
-if [ "$WILDCARDS" -gt 0 ]; then CRITICAL=$((CRITICAL+1)); fi
-if [ "$MATERIAL2" -gt 0 ]; then CRITICAL=$((CRITICAL+1)); fi
-if [ "$PRINTS" -gt 0 ]; then WARNINGS=$((WARNINGS+1)); fi
-if [ "$QUALIFIED" -gt 0 ]; then WARNINGS=$((WARNINGS+1)); fi
-if [ "$UNUSED_IMPORTS" -gt 0 ]; then WARNINGS=$((WARNINGS+1)); fi
-if [ "$MOD_CRITICAL" -gt 0 ]; then CRITICAL=$((CRITICAL+1)); fi
-if [ "$MOD_WARNINGS" -gt 0 ]; then WARNINGS=$((WARNINGS+1)); fi
+for crit_check in "$WILDCARDS" "$MATERIAL2" "$MOD_CRITI"; do
+    if (( crit_check > 0 )); then
+        (( CRITICAL++ ))     || true
+    fi
+done
 
-if [ "$CRITICAL" -eq 0 ] && [ "$WARNINGS" -eq 0 ]; then
+for warn_check in "$PRINTS" "$QUALIFIED" "$UNUSED_IMPORTS" "$MOD_WARNINGS"; do
+    if (( warn_check > 0 )); then
+        (( WARNINGS++ ))     || true
+    fi
+done
+
+if (( (CRITICAL + WARNINGS) == 0 )); then
     echo "✅ All checks passed! Code is ready to commit."
     exit 0
-elif [ "$CRITICAL" -eq 0 ]; then
+elif (( CRITICAL == 0 )); then
     echo "⚠️  Code has $WARNINGS warning(s). Review and fix before committing."
     exit 0
 else
     echo "❌ Code has $CRITICAL critical issue(s)! Fix before committing."
     exit 1
 fi
-
