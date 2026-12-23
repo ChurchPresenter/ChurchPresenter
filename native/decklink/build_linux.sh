@@ -9,10 +9,11 @@
 # Usage: ./build_linux.sh [path-to-decklink-sdk-headers]
 
 set -e
+# CHANGED - use BASH_SOURCE[0] for path to script over $0
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 REPO_DIR="$SCRIPT_DIR/../.."
-
+# CHANGED - add library and header file variables
 DECKLINK_LIB='libdecklink_jni.so'
 DECKLINK_H='DeckLinkAPI.h'
 
@@ -29,11 +30,12 @@ if [[ ! -d "$SDK_DIR" ]]; then
 fi
 
 # Auto-detect Linux/include subdirectory if given the SDK root
+# CHANGED - use header file variable and combine both checks into single [[ ]] block
 if [[ ! -f "$SDK_DIR/$DECKLINK_H" && -f "$SDK_DIR/Linux/include/$DECKLINK_H" ]]; then
     SDK_DIR="$SDK_DIR/Linux/include"
     echo "Auto-detected headers in: $SDK_DIR"
 fi
-
+# CHANGED - use header file variable
 if [[ ! -f "$SDK_DIR/$DECKLINK_H" ]]; then
     echo "ERROR: $DECKLINK_H not found in $SDK_DIR"
     echo "Pass the path containing $DECKLINK_H (e.g. /path/to/SDK/Linux/include)"
@@ -55,24 +57,25 @@ if [[ -z "$JAVA_HOME" ]]; then
     fi
     echo "Auto-detected JAVA_HOME: $JAVA_HOME"
 fi
-
+# CHANGED - use library file variable
 echo "Building $DECKLINK_LIB..."
 echo "DeckLink SDK: $SDK_DIR"
 echo "JAVA_HOME: $JAVA_HOME"
-
+# CHANGED - use library file variable
 g++ -std=c++17 -shared -fPIC -o "$DECKLINK_LIB" \
     -I"$JAVA_HOME/include" -I"$JAVA_HOME/include/linux" \
     -I"$SDK_DIR" \
     decklink_jni.cpp \
     "$SDK_DIR/DeckLinkAPIDispatch.cpp" \
     -ldl
-
+# CHANGED - use library file variable
 if [[ -f $DECKLINK_LIB ]]; then
     echo ""
     echo "=== BUILD SUCCESS ==="
     ls -la "$DECKLINK_LIB"
 
     # Copy to resource locations
+    # CHANGED - use library file variable and JVM directory variable
     JVM_MAIN="$REPO_DIR/composeApp/src/jvmMain"
     cp -v "$DECKLINK_LIB" "$JVM_MAIN/resources/linux-x64/$DECKLINK_LIB"
     cp -v "$DECKLINK_LIB" "$JVM_MAIN/appResources/linux/$DECKLINK_LIB"
