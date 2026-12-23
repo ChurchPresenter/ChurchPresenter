@@ -331,13 +331,13 @@ fun RemoteEventDialogContent(
                         tooltip = stringResource(Res.string.block_permanently),
                         onClick = onBlockPermanently,
                         icon = Icons.Filled.Block,
-                        style = ActionIconStyle.ErrorOutlined,
+                        intent = ButtonIntent.Critical,
                     )
                     ActionIconButton(
                         tooltip = stringResource(Res.string.block_for_session),
                         onClick = onBlockForSession,
                         icon = Icons.Filled.RemoveCircle,
-                        style = ActionIconStyle.ErrorFilled,
+                        intent = ButtonIntent.Critical,
                     )
                 }
 
@@ -347,27 +347,28 @@ fun RemoteEventDialogContent(
                         tooltip = stringResource(Res.string.deny),
                         onClick = onDeny,
                         icon = Icons.Filled.Close,
-                        style = ActionIconStyle.Outlined,
+                        intent = ButtonIntent.Subtle,
                     )
                     ActionIconButton(
                         tooltip = stringResource(Res.string.allow_for_session),
                         onClick = onAllowForSession,
                         icon = Icons.Filled.Schedule,
-                        style = ActionIconStyle.PrimaryOutlined,
+                        intent = ButtonIntent.Default,
                     )
                     if (showAllowPermanently) {
                         ActionIconButton(
                             tooltip = stringResource(Res.string.allow_permanently),
                             onClick = onAllowPermanently,
                             icon = Icons.Filled.Star,
-                            style = ActionIconStyle.SuccessFilled,
+                            intent = ButtonIntent.Success,
                         )
                     }
                     ActionIconButton(
                         tooltip = stringResource(Res.string.allow),
                         onClick = onAllow,
                         icon = Icons.Filled.Check,
-                        style = ActionIconStyle.PrimaryFilled,
+                        intent = ButtonIntent.Success,
+                        hierarchy = ButtonHierarchy.Primary,
                     )
                 }
             }
@@ -375,66 +376,22 @@ fun RemoteEventDialogContent(
     }
 }
 
-private enum class ActionIconStyle {
-    ErrorOutlined,
-    ErrorFilled,
-    Outlined,
-    PrimaryOutlined,
-    SuccessFilled,
-    PrimaryFilled,
-}
-
 @Composable
 private fun ActionIconButton(
     tooltip: String,
     onClick: () -> Unit,
     icon: ImageVector,
-    style: ActionIconStyle,
+    intent: ButtonIntent,
+    hierarchy: ButtonHierarchy = ButtonHierarchy.Secondary,
 ) {
     Tooltip(text = tooltip) {
-        when (style) {
-            ActionIconStyle.ErrorOutlined -> IconButton(
-                icon = icon,
-                contentDescription = tooltip,
-                onClick = onClick,
-                hierarchy = ButtonHierarchy.Secondary,
-            )
-
-            ActionIconStyle.ErrorFilled -> IconButton(
-                icon = icon,
-                contentDescription = tooltip,
-                onClick = onClick,
-                hierarchy = ButtonHierarchy.Secondary,
-            )
-
-            ActionIconStyle.Outlined -> IconButton(
-                icon = icon,
-                contentDescription = tooltip,
-                onClick = onClick,
-                hierarchy = ButtonHierarchy.Secondary,
-            )
-
-            ActionIconStyle.PrimaryOutlined -> IconButton(
-                icon = icon,
-                contentDescription = tooltip,
-                onClick = onClick,
-                hierarchy = ButtonHierarchy.Secondary,
-            )
-
-            ActionIconStyle.SuccessFilled -> IconButton(
-                icon = icon,
-                contentDescription = tooltip,
-                onClick = onClick,
-                hierarchy = ButtonHierarchy.Secondary,
-            )
-
-            ActionIconStyle.PrimaryFilled -> IconButton(
-                icon = icon,
-                contentDescription = tooltip,
-                onClick = onClick,
-                hierarchy = ButtonHierarchy.Secondary,
-            )
-        }
+        IconButton(
+            icon = icon,
+            contentDescription = tooltip,
+            onClick = onClick,
+            hierarchy = hierarchy,
+            intent = intent,
+        )
     }
 }
 
