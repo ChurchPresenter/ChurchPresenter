@@ -1214,6 +1214,8 @@
     <string name="song_folder_with_count">%1$s (%2$d cantiques)</string>
     <string name="system_storage">Stockage</string>
     <string name="system_storage_subtitle">Où Church Presenter cherche votre contenu</string>
+    <string name="system_storage_check_folders">Vérifier les modifications des dossiers partagés</string>
+    <string name="system_storage_check_folders_hint">Vérifie les dossiers des cantiques, des images, des bandeaux inférieurs et du calendrier toutes les quelques secondes.</string>
     <string name="system_storage_linked_count">%1$d liés</string>
     <string name="system_storage_needs_attention_count">%1$d à vérifier</string>
     <string name="system_storage_status_not_found">Dossier introuvable</string>

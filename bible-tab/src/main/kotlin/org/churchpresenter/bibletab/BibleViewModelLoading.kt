@@ -252,6 +252,7 @@ internal fun BibleViewModel.loadBibles() {
     // A module kept for the search box may be the one that changed on disk; read it again when next searched.
     searchOnlyTranslations.clear()
     val previousBookId = _primaryBible.value?.getBookId(_selectedBookIndex.value)
+    watchModules()
     viewModelScope.launch {
         _isLoading.value = true
         _isFullyLoadedFlow.value = false

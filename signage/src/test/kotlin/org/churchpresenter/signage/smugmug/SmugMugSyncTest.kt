@@ -145,6 +145,45 @@ class SmugMugSyncTest {
     }
 
     @Test
+    fun `while another computer is picking, nothing is picked until its claim goes stale`() = runTest {
+        val theirs = assertNotNull(SmugMugClaim.take(dir) { now })
+        assertNull(SmugMugClaim.take(dir) { now })
+        assertEquals(SmugMugState(), sync.pick(show))
+        assertTrue(smugMug.asked.isEmpty())
+
+        now += SmugMugClaim.STALE_MS + 1
+        assertEquals(3, sync.pick(show).photos)
+        assertNotNull(SmugMugClaim.take(dir) { now }, "given up after the pick")
+        theirs.release()
+        assertNull(SmugMugClaim.take(dir) { now }, "a claim taken over is not released by its old holder")
+    }
+
+    @Test
+    fun `a pick nobody wants any more by its turn is not made`() = runTest {
+        sync.pick(show, stillWanted = { false })
+        assertTrue(smugMug.asked.isEmpty())
+        assertNotNull(SmugMugClaim.take(dir) { now })
+    }
+
+    @Test
+    fun `a computer without a key leaves a picked set to one that has a key`() = runTest {
+        sync.pick(show)
+        now += show.refreshHours * 3_600_000L
+        key = ""
+        assertFalse(sync.isDue(show))
+        key = "KEY"
+        assertTrue(sync.isDue(show))
+    }
+
+    @Test
+    fun `one computer's missing key holds no other back`() = runTest {
+        key = ""
+        sync.pick(show)
+        key = "KEY"
+        assertTrue(sync.isDue(show))
+    }
+
+    @Test
     fun `an unreadable state is treated as none`() {
         dir.createDirectories().resolve(SmugMugSync.STATE_FILE).writeText("{ not json")
         assertEquals(SmugMugState(), sync.state(show))

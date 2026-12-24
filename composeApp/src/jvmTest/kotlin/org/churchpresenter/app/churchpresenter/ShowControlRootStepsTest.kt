@@ -69,6 +69,24 @@ class ShowControlRootStepsTest {
     }
 
     @Test
+    fun `search, open and send actions reach what carries them out`(): Unit = runBlocking {
+        val pictures = File(dir, "pictures").apply { mkdirs() }
+        File(pictures, "one.png").writeText("x")
+        val deck = File(dir, "deck.pdf").apply { writeText("x") }
+        val clip = File(dir, "clip.mp4").apply { writeText("x") }
+
+        host.searchBible(" John ")
+        host.showPassage(" John 3:16 ")
+        assertFailsWith<IllegalArgumentException> { host.showSong("No such song") }
+        host.openPictures(pictures.path)
+        host.openPresentation(deck.path)
+        host.openMedia(clip.path)
+        host.clearPresentation()
+        assertFailsWith<IllegalArgumentException> { host.sendOsc(Action.SendOsc("/go")) }
+        assertFailsWith<IllegalArgumentException> { host.sendMidi(Action.SendMidi()) }
+    }
+
+    @Test
     fun `a note shows in the strip, a row is selected and a window opened by name`() = runBlocking {
         host.showNote("Pastor up")
         assertEquals("Pastor up", root.macroNote)

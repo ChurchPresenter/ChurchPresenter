@@ -1253,6 +1253,8 @@
     <string name="song_folder_with_count">%1$s (%2$d cântări)</string>
     <string name="system_storage">Stocare</string>
     <string name="system_storage_subtitle">Unde caută Church Presenter conținutul tău</string>
+    <string name="system_storage_check_folders">Verifică modificările din folderele partajate</string>
+    <string name="system_storage_check_folders_hint">Verifică folderele pentru cântări, imagini, lower third și calendar la fiecare câteva secunde.</string>
     <string name="system_storage_linked_count">%1$d conectate</string>
     <string name="system_storage_needs_attention_count">%1$d necesită atenție</string>
     <string name="system_storage_status_not_found">Dosarul nu a fost găsit</string>

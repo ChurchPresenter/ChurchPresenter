@@ -1481,6 +1481,8 @@
     <string name="song_folder_with_count">%1$s（%2$d 首诗歌）</string>
     <string name="system_storage">存储</string>
     <string name="system_storage_subtitle">Church Presenter 在哪里查找您的内容</string>
+    <string name="system_storage_check_folders">检查共享文件夹的更改</string>
+    <string name="system_storage_check_folders_hint">每隔几秒检查一次歌曲、图片、字幕条和日历文件夹。</string>
     <string name="system_storage_linked_count">已链接 %1$d 个</string>
     <string name="system_storage_needs_attention_count">%1$d 个需要处理</string>
     <string name="system_storage_status_not_found">未找到文件夹</string>

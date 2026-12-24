@@ -8,6 +8,7 @@ import androidx.compose.runtime.mutableStateOf
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -376,6 +377,9 @@ class BibleViewModel(
     internal val viewModelScope = CoroutineScope(dispatcher + SupervisorJob())
 
     internal var loadChapterJob: kotlinx.coroutines.Job? = null
+
+    /** The check of the configured modules for another computer's changes; see `loadBibles`. */
+    internal var moduleWatch: Job? = null
 
     // The schedule hand-over (verse and version) the Bible tab last acted on. The tab is rebuilt on
     // every visit and the app keeps the last schedule verse, so this is how a visit tells a fresh

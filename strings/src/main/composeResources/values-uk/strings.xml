@@ -966,6 +966,8 @@
     <string name="song_folder_with_count">%1$s (%2$d пісень)</string>
     <string name="system_storage">Сховище</string>
     <string name="system_storage_subtitle">Де Church Presenter шукає ваш вміст</string>
+    <string name="system_storage_check_folders">Перевіряти зміни в спільних папках</string>
+    <string name="system_storage_check_folders_hint">Перевіряє папки пісень, зображень, нижньої третини та календаря кожні кілька секунд.</string>
     <string name="system_storage_linked_count">%1$d підключено</string>
     <string name="system_storage_needs_attention_count">%1$d потребує уваги</string>
     <string name="system_storage_status_not_found">Теку не знайдено</string>

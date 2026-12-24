@@ -64,6 +64,13 @@ class SystemSettingsTogglesTest {
     }
 
     @Test
+    fun `the storage card's switch turns checking shared folders on`() = runComposeUiTest {
+        val read = tab(AppSettings())
+        press("Check shared folders for changes")
+        assertTrue(read().checkSharedFolders)
+    }
+
+    @Test
     fun `in dev mode the preview switch turns preview mode on`() = runComposeUiTest {
         val read = tab(AppSettings(), devMode = true)
         press("Preview mode")

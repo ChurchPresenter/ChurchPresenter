@@ -3,6 +3,8 @@ package org.churchpresenter.slides.viewmodel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.runBlocking
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.PictureSettings
 import java.awt.image.BufferedImage
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -17,6 +19,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
+import kotlin.test.assertSame
 import kotlin.test.assertTrue
 
 class PicturesViewModelWatchTest {
@@ -34,6 +37,21 @@ class PicturesViewModelWatchTest {
     fun cleanUp() {
         model.dispose()
         dir.deleteRecursively()
+    }
+
+    @Test
+    fun `a pictures folder changed in Settings is opened`() = runBlocking {
+        image("one.png")
+        val settings = AppSettings(pictureSettings = PictureSettings(storageDirectory = dir.absolutePath))
+
+        model.updateSettings(settings)
+        model.openJob?.join()
+        assertEquals(dir, model.selectedFolder)
+        assertEquals(listOf("one.png"), model.images.map { it.name })
+
+        val opened = model.openJob
+        model.updateSettings(settings)
+        assertSame(opened, model.openJob, "nothing moved, so nothing is read again")
     }
 
     private val pngBytes: ByteArray by lazy {

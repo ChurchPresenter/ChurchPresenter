@@ -1486,6 +1486,8 @@
     <string name="song_folder_with_count">%1$s (%2$d ترنيمة)</string>
     <string name="system_storage">التخزين</string>
     <string name="system_storage_subtitle">أين يبحث Church Presenter عن المحتوى الخاص بك</string>
+    <string name="system_storage_check_folders">التحقق من التغييرات في المجلدات المشتركة</string>
+    <string name="system_storage_check_folders_hint">يتحقق من مجلدات الترانيم والصور والثلث السفلي والتقويم كل بضع ثوانٍ.</string>
     <string name="system_storage_linked_count">%1$d مرتبط</string>
     <string name="system_storage_needs_attention_count">%1$d يحتاج إلى انتباه</string>
     <string name="system_storage_status_not_found">لم يتم العثور على المجلد</string>

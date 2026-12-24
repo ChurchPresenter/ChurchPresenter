@@ -1482,6 +1482,8 @@
     <string name="song_folder_with_count">%1$s (%2$d गीत)</string>
     <string name="system_storage">संग्रहण</string>
     <string name="system_storage_subtitle">Church Presenter आपकी सामग्री कहाँ खोजता है</string>
+    <string name="system_storage_check_folders">साझा फ़ोल्डरों में बदलाव जाँचें</string>
+    <string name="system_storage_check_folders_hint">हर कुछ सेकंड में गीत, चित्र, लोअर थर्ड और कैलेंडर के फ़ोल्डर जाँचता है।</string>
     <string name="system_storage_linked_count">%1$d जुड़े</string>
     <string name="system_storage_needs_attention_count">%1$d पर ध्यान चाहिए</string>
     <string name="system_storage_status_not_found">फ़ोल्डर नहीं मिला</string>

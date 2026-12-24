@@ -24,6 +24,7 @@ import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.async
 import kotlinx.coroutines.channels.consumeEach
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.serialization.SerializationException
 import org.churchpresenter.diagnostics.Log
@@ -51,6 +52,11 @@ private const val TAG = "Signage"
 internal fun Route.signageRoutes(server: CompanionServer) {
     route(SIGNAGE_ROOT) {
         install(SignageGate) { this.server = server }
+        // A player connected to another computer sharing this setup asks, to tell the two apart.
+        get("/instance") {
+            call.signageScreen(server) ?: return@get
+            call.respondText(server.signage?.instanceId.orEmpty())
+        }
         get("/manifest") {
             val screen = call.signageScreen(server) ?: return@get
             val published = server.signage?.published(screen.id)
@@ -86,20 +92,34 @@ internal fun Route.signageRoutes(server: CompanionServer) {
         }
         webSocket("/ws") {
             val hub = server.signage ?: return@webSocket
-            val hello = receiveHello() ?: return@webSocket
-            if (!supportsProtocol(hello.protocolMin, hello.protocolMax)) {
-                sendSignage(ServerMessage.Unsupported(PROTOCOL_VERSION))
-                close(CloseReason(CloseReason.Codes.NORMAL, "unsupported protocol"))
-                return@webSocket
+            val opened = hub.disconnects.value
+            val dropper = launch {
+                hub.disconnects.first { it != opened }
+                close(CloseReason(CloseReason.Codes.GOING_AWAY, "signage moved or turned off"))
             }
-            val screen = call.signageScreen(server, respond = false)
-            val address = call.request.origin.remoteAddress
-            if (screen != null && screen.id == hello.playerId) {
-                runPairedSession(hub, hello, address)
-            } else {
-                runPairing(hub, hello, address)
+            try {
+                serve(server, hub)
+            } finally {
+                dropper.cancel()
             }
         }
+    }
+}
+
+/** One player's connection to [hub], from its hello until either side closes. */
+private suspend fun DefaultWebSocketServerSession.serve(server: CompanionServer, hub: SignageHub) {
+    val hello = receiveHello() ?: return
+    if (!supportsProtocol(hello.protocolMin, hello.protocolMax)) {
+        sendSignage(ServerMessage.Unsupported(PROTOCOL_VERSION))
+        close(CloseReason(CloseReason.Codes.NORMAL, "unsupported protocol"))
+        return
+    }
+    val screen = call.signageScreen(server, respond = false)
+    val address = call.request.origin.remoteAddress
+    if (screen != null && screen.id == hello.playerId) {
+        runPairedSession(hub, hello, address)
+    } else {
+        runPairing(hub, hello, address)
     }
 }
 
@@ -113,6 +133,9 @@ private val SignageGate = createRouteScopedPlugin("SignageGate", ::SignageGateCo
         when {
             !server.signageEnabled || server.signage == null ->
                 call.respond(HttpStatusCode.Forbidden, """{"ok":false,"reason":"signage is off"}""")
+            // Before the paired screens are read, every token looks unknown, and a 401 unpairs.
+            server.signage?.registry?.loaded != true ->
+                call.respond(HttpStatusCode.ServiceUnavailable, """{"ok":false,"reason":"starting"}""")
             call.bearerToken() != null && call.signageScreen(server, respond = false) == null -> {
                 server.signage?.refusedToken(call.bearerToken().orEmpty(), call.request.origin.remoteAddress)
                 call.respond(HttpStatusCode.Unauthorized, """{"ok":false,"reason":"unknown screen"}""")

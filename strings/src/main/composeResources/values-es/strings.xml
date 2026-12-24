@@ -1214,6 +1214,8 @@
     <string name="song_folder_with_count">%1$s (%2$d cantos)</string>
     <string name="system_storage">Almacenamiento</string>
     <string name="system_storage_subtitle">Dónde busca Church Presenter tu contenido</string>
+    <string name="system_storage_check_folders">Buscar cambios en las carpetas compartidas</string>
+    <string name="system_storage_check_folders_hint">Revisa las carpetas de cantos, imágenes, rótulos inferiores y calendario cada pocos segundos.</string>
     <string name="system_storage_linked_count">%1$d vinculadas</string>
     <string name="system_storage_needs_attention_count">%1$d requieren atención</string>
     <string name="system_storage_status_not_found">Carpeta no encontrada</string>

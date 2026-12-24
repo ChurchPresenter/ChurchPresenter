@@ -2,12 +2,15 @@ package org.churchpresenter.slides.viewmodel
 
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.utils.folderStamps
 import org.churchpresenter.sharedui.utils.isSystemArtifact
+import org.churchpresenter.sharedui.utils.pollForChanges
 import java.io.File
 import java.nio.file.FileSystems
 import java.nio.file.StandardWatchEventKinds
@@ -55,14 +58,20 @@ internal class PictureFolderWatcher(
     internal var watchJob: Job? = null
         private set
 
+    /** Looks at the folder as well: another computer's writes to a share do not always raise events. */
+    private var pollJob: Job? = null
+
     /** Stops watching whatever folder is being watched. */
     fun cancel() {
         watchJob?.cancel()
         watchJob = null
+        pollJob?.cancel()
+        pollJob = null
     }
 
     fun start(folder: File) {
-        watchJob?.cancel()
+        cancel()
+        poll(folder)
         watchJob = scope.launch {
             try {
                 val watchService = source.open()
@@ -124,6 +133,27 @@ internal class PictureFolderWatcher(
         }
     }
 
+    private fun poll(folder: File) {
+        pollJob = scope.launch(Dispatchers.IO) {
+            val poller = this
+            val read = { folderStamps(folder, recursive = false, ::isPictureName)?.keys?.toSet() }
+            pollForChanges(read) { names ->
+                withContext(mainDispatcher) { with(poller) { follow(folder, names) } }
+            }
+        }
+    }
+
+    /** Brings the image list to what [folder] holds now, [names]; already listed or gone is left alone. */
+    private fun CoroutineScope.follow(folder: File, names: Set<String>) {
+        val shown = synchronized(state.imagesLock) { state.images.filter { it.parentFile == folder } }
+        shown.filter { it.name !in names }.forEach { removeWatchedImage(it) }
+        val listed = shown.map { it.name }.toSet()
+        (names - listed).sorted().forEach { addWatchedImage(File(folder, it)) }
+    }
+
+    private fun isPictureName(name: String): Boolean =
+        !isSystemArtifact(name) && name.substringAfterLast('.', "").lowercase() in PICTURE_EXTENSIONS
+
     /**
      * The image file name [event] refers to, or null when it is not an event to act on.
      *
@@ -134,8 +164,7 @@ internal class PictureFolderWatcher(
     fun watchedImageName(event: WatchEvent<*>): String? {
         if (event.kind() == StandardWatchEventKinds.OVERFLOW) return null
         val fileName = event.context()?.toString() ?: return null
-        if (isSystemArtifact(fileName)) return null
-        return if (fileName.substringAfterLast('.', "").lowercase() in PICTURE_EXTENSIONS) fileName else null
+        return fileName.takeIf(::isPictureName)
     }
 
     /** Applies one watch event to the image list; true when the list actually changed. */

@@ -516,6 +516,7 @@ class CompanionServer(
     @Volatile var signageEnabled: Boolean = false
         set(value) {
             field = value
+            if (!value) signage?.disconnectAll()
             signageAdvert.refresh()
             signageNudger.refresh()
         }
@@ -526,6 +527,8 @@ class CompanionServer(
      */
     @Volatile var signage: SignageHub? = null
         set(value) {
+            // A player left on the old hub would never be seen by the new one.
+            if (field !== value) field?.disconnectAll()
             field = value
             signageAdvert.refresh()
             signageNudger.refresh()

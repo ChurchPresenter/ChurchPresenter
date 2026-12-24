@@ -1214,6 +1214,8 @@
     <string name="song_folder_with_count">%1$s (%2$d músicas)</string>
     <string name="system_storage">Armazenamento</string>
     <string name="system_storage_subtitle">Onde o Church Presenter procura o seu conteúdo</string>
+    <string name="system_storage_check_folders">Verificar alterações nas pastas partilhadas</string>
+    <string name="system_storage_check_folders_hint">Verifica as pastas de músicas, imagens, lower third e calendário a cada poucos segundos.</string>
     <string name="system_storage_linked_count">%1$d vinculadas</string>
     <string name="system_storage_needs_attention_count">%1$d precisam de atenção</string>
     <string name="system_storage_status_not_found">Pasta não encontrada</string>

@@ -38,6 +38,7 @@ import org.churchpresenter.settings.operatorSongSettings
 import org.churchpresenter.settings.utils.AppDataDir
 import org.churchpresenter.settings.withWallCommand
 import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.utils.FolderChecks
 import org.churchpresenter.sharedui.utils.UsageEvent
 import org.churchpresenter.sharedui.utils.UsageEvents
 import org.churchpresenter.strings.generated.resources.Res
@@ -96,6 +97,7 @@ internal fun MainWindowScope.CalendarAutomationWiring() {
         // A row added, removed or cleared changes what the notice and the save
         // button say at once, not at the loader's next minute.
         LaunchedEffect(serviceAutoLoader, currentScheduleItems) { serviceAutoLoader.refresh() }
+        LaunchedEffect(appSettings.checkSharedFolders) { FolderChecks.enabled = appSettings.checkSharedFolders }
         // And a service added or edited in the Calendar Manager -- or synced
         // from a phone -- changes them as soon as it is saved.
         LaunchedEffect(serviceAutoLoader, calendarFolder) {

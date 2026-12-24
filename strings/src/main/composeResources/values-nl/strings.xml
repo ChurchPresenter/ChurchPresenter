@@ -1213,6 +1213,8 @@
     <string name="song_folder_with_count">%1$s (%2$d liederen)</string>
     <string name="system_storage">Opslag</string>
     <string name="system_storage_subtitle">Waar Church Presenter naar je content zoekt</string>
+    <string name="system_storage_check_folders">Gedeelde mappen op wijzigingen controleren</string>
+    <string name="system_storage_check_folders_hint">Controleert elke paar seconden de mappen voor liederen, afbeeldingen, lower thirds en de kalender.</string>
     <string name="system_storage_linked_count">%1$d gekoppeld</string>
     <string name="system_storage_needs_attention_count">%1$d vereisen aandacht</string>
     <string name="system_storage_status_not_found">Map niet gevonden</string>

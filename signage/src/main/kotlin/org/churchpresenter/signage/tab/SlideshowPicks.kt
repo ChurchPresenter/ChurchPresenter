@@ -81,17 +81,21 @@ class SlideshowPicks internal constructor(
             key = apiKey.value
             shows.forEach { show ->
                 val failedForKey = keyChanged && sync.state(show).error != null
-                if (show.id in now || failedForKey || sync.isDue(show)) pick(show)
+                val asked = show.id in now || failedForKey
+                if (asked || sync.isDue(show)) pick(show, asked)
             }
             state.update { current -> current.copy(slideshows = shows.associate { it.id to sync.state(it) }) }
             withTimeoutOrNull(CHECK_MS) { wake.receive() }
         }
     }
 
-    /** Picks [show]'s photos now, said in [state] while it runs. */
-    private suspend fun pick(show: SmugMugPlaylist) {
+    /**
+     * Picks [show]'s photos now, said in [state] while it runs; one not [asked] for is dropped if
+     * another computer has just picked.
+     */
+    private suspend fun pick(show: SmugMugPlaylist, asked: Boolean) {
         state.update { it.copy(picking = it.picking + show.id) }
-        sync.pick(show) { progress ->
+        sync.pick(show, stillWanted = { asked || sync.isDue(show) }) { progress ->
             state.update { it.copy(pickProgress = it.pickProgress + (show.id to progress)) }
         }
         // Removed while it picked: what the pick just made goes too.

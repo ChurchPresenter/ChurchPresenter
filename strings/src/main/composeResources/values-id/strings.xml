@@ -1481,6 +1481,8 @@
     <string name="song_folder_with_count">%1$s (%2$d lagu)</string>
     <string name="system_storage">Penyimpanan</string>
     <string name="system_storage_subtitle">Tempat Church Presenter mencari konten Anda</string>
+    <string name="system_storage_check_folders">Periksa perubahan di folder bersama</string>
+    <string name="system_storage_check_folders_hint">Memeriksa folder lagu, gambar, lower third, dan kalender setiap beberapa detik.</string>
     <string name="system_storage_linked_count">%1$d tertaut</string>
     <string name="system_storage_needs_attention_count">%1$d perlu perhatian</string>
     <string name="system_storage_status_not_found">Folder tidak ditemukan</string>
