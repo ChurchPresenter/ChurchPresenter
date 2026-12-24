@@ -121,10 +121,13 @@ fun DeckLinkComposeOutput(
                         }
                     }
                 }
-                jframe = offscreenFrame(frameTitle, w, h, appIconImage).apply {
+                val frame = offscreenFrame(frameTitle, w, h, appIconImage).apply {
                     contentPane.add(panel)
                     isVisible = true
                 }
+                jframe = frame
+                val scale = fitToDevice(frame, panel, w, h)
+                Log.info("DeckLink", "Device $deviceIndex: display scale $scale")
                 panel
             }
 
@@ -156,11 +159,24 @@ fun DeckLinkComposeOutput(
     }
 }
 
-/** The panel the device's content is composed in, at the device's own size. */
+/** The panel the device's content is composed in, [width] x [height] pixels of it. */
 private fun deckLinkPanel(width: Int, height: Int, content: @Composable () -> Unit) = ComposePanel().apply {
     preferredSize = Dimension(width, height)
     setSize(width, height)
-    setContent(content)
+    setContent { DeviceSizedContent(width, height, content) }
+}
+
+/**
+ * Shrinks the panel and its frame by the display's scale, so the layer draws the device's own number of
+ * pixels. At 2x the layer would otherwise draw four times as many, too slow to read back every frame.
+ */
+private fun fitToDevice(frame: JFrame, panel: ComposePanel, width: Int, height: Int): Double {
+    val scale = frame.graphicsConfiguration.defaultTransform.scaleX
+    val size = logicalSize(width, height, scale)
+    panel.preferredSize = size
+    panel.size = size
+    frame.size = size
+    return scale
 }
 
 /**
@@ -175,7 +191,6 @@ private suspend fun captureFrames(
     send: (IntArray) -> Unit,
 ) = coroutineScope {
     val pixels = IntArray(w * h)
-    val byteBuf = ByteArray(w * h * 4)
     while (isActive) {
         try {
             // screenshot() safely reads the Skia backing surface
@@ -185,10 +200,12 @@ private suspend fun captureFrames(
                 val pixmap = bitmap.peekPixels()
                 if (pixmap != null) {
                     val data = pixmap.buffer
-                    val bytes = data.getBytes(0, (w * h * 4).coerceAtMost(data.size))
-                    System.arraycopy(bytes, 0, byteBuf, 0, bytes.size)
-
-                    skiaBgraToArgbPixels(byteBuf, pixels, w * h)
+                    val srcW = bitmap.width
+                    val srcH = bitmap.height
+                    val rowBytes = pixmap.rowBytes
+                    // Normally the device's size; a picture that is not is fitted rather than cut off.
+                    val bytes = data.getBytes(0, (rowBytes * srcH).coerceAtMost(data.size))
+                    skiaFrameToArgbPixels(bytes, SkiaFrame(srcW, srcH, rowBytes), w, h, pixels)
 
                     // For key output: convert rendered fill to key signal.
                     // Content on black bg → white where content is, black where it isn't.
@@ -223,21 +240,6 @@ internal fun convertToKeySignal(pixels: IntArray) {
         val b = pixels[i] and 0xFF
         val key = maxOf(r, g, b)
         pixels[i] = (OPAQUE_ALPHA shl ALPHA_SHIFT) or (key shl RED_SHIFT) or (key shl GREEN_SHIFT) or key
-    }
-}
-
-/**
- * Converts Skia's native BGRA_8888 byte buffer into packed ARGB ints for the DeckLink JNI bridge.
- * [byteBuf] must hold at least `pixelCount * 4` bytes; result is written into [pixels].
- */
-internal fun skiaBgraToArgbPixels(byteBuf: ByteArray, pixels: IntArray, pixelCount: Int) {
-    for (i in 0 until pixelCount) {
-        val off = i * 4
-        val b = byteBuf[off].toInt() and 0xFF
-        val g = byteBuf[off + 1].toInt() and 0xFF
-        val r = byteBuf[off + 2].toInt() and 0xFF
-        val a = byteBuf[off + 3].toInt() and 0xFF
-        pixels[i] = (a shl ALPHA_SHIFT) or (r shl RED_SHIFT) or (g shl GREEN_SHIFT) or b
     }
 }
 

@@ -56,7 +56,7 @@ fun LayoutInspector(state: EditorState) {
 
             Text(
                 Strings.editorSlots,
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.onSurfaceVariant,
             )
             layout.slots.forEachIndexed { index, slot ->

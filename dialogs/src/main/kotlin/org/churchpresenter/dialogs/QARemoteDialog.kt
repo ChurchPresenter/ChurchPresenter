@@ -30,7 +30,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -236,8 +235,7 @@ internal fun QARemoteContent(
                     Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(
                             stringResource(Res.string.qa_public_access),
-                            style = AppTheme.typography.subtitle,
-                            fontWeight = FontWeight.Bold,
+                            style = AppTheme.typography.subtitleBold,
                             color = AppTheme.colors.onSurface,
                         )
                         Spacer(Modifier.height(4.dp))
@@ -379,8 +377,7 @@ private fun QaQrColumn(
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
             title,
-            style = AppTheme.typography.subtitle,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.subtitleBold,
             color = AppTheme.colors.onSurface,
         )
         if (description != null) {
@@ -423,6 +420,12 @@ private fun QrMessageField(
     onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    // The saved value comes back through the main window a frame late, which would pull the cursor back.
+    var message by remember { mutableStateOf(qaSettings.qrCodeMessage) }
+    fun change(text: String) {
+        message = text
+        onSettingsChange { s -> s.copy(qaSettings = s.qaSettings.copy(qrCodeMessage = text)) }
+    }
     Column(modifier = modifier) {
         Text(
             stringResource(Res.string.qa_qr_message_label),
@@ -431,19 +434,15 @@ private fun QrMessageField(
         )
         Spacer(Modifier.height(4.dp))
         TextField(
-            value = qaSettings.qrCodeMessage,
-            onValueChange = {
-                onSettingsChange { s -> s.copy(qaSettings = s.qaSettings.copy(qrCodeMessage = it)) }
-            },
+            value = message,
+            onValueChange = ::change,
             modifier = Modifier.fillMaxWidth(),
             placeholder = stringResource(Res.string.qa_qr_message_default),
             trailing = {
                 IconButton(
                     icon = Icons.Default.Refresh,
                     contentDescription = stringResource(Res.string.qa_qr_message_reset),
-                    onClick = {
-                        onSettingsChange { s -> s.copy(qaSettings = s.qaSettings.copy(qrCodeMessage = "")) }
-                    },
+                    onClick = { change("") },
                     size = IconButtonSize.Compact,
                     hierarchy = ButtonHierarchy.Tertiary,
                 )
@@ -531,6 +530,8 @@ private fun QaAdminPasswordField(
     modifier: Modifier = Modifier,
 ) {
     var shown by remember { mutableStateOf(false) }
+    // The saved value comes back through the main window a frame late, which would pull the cursor back.
+    var password by remember { mutableStateOf(qaSettings.adminPassword) }
     Column(modifier = modifier) {
         Text(
             stringResource(Res.string.qa_admin_password_label),
@@ -539,8 +540,9 @@ private fun QaAdminPasswordField(
         )
         Spacer(Modifier.height(4.dp))
         TextField(
-            value = qaSettings.adminPassword,
+            value = password,
             onValueChange = { pw ->
+                password = pw
                 onSettingsChange { s -> s.copy(qaSettings = s.qaSettings.copy(adminPassword = pw)) }
             },
             modifier = Modifier.fillMaxWidth(),

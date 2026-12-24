@@ -41,7 +41,6 @@ import androidx.compose.ui.input.pointer.AwaitPointerEventScope
 import androidx.compose.ui.input.pointer.PointerEvent
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventType
-import androidx.compose.ui.input.pointer.isShiftPressed
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
@@ -78,7 +77,7 @@ import org.churchpresenter.icons.generated.resources.Res as IconRes
 /** How every row is drawn: its density and layout, when it is due, and the live row's drift. */
 internal class ScheduleRowLook(
     val density: ScheduleDensity,
-    val legacyRowActions: Boolean,
+    val rowButtons: ScheduleRowButtons,
     val rowClocks: Map<String, RowClock>,
     val drift: PlanDrift?,
     /** Each row's picture in place of its type chip, where there is one (#1050). */
@@ -160,7 +159,7 @@ internal fun ScheduleRowList(
                             dragHandleModifier = Modifier
                                 .reorderGesture(index, requireShift = false, drag, geometry),
                             density = look.density,
-                            legacyRowActions = look.legacyRowActions,
+                            rowButtons = look.rowButtons,
                             showThumbnail = look.showThumbnails,
                             isLive = look.liveMark?.takeIf { it.onAir }?.rowId == item.id,
                             isSelected = item.id == selectedItemId,
@@ -282,11 +281,7 @@ internal fun Modifier.reorderGesture(
     awaitPointerEventScope {
         while (true) {
             val pressEvent = awaitPointerEvent(PointerEventPass.Initial)
-            if (pressEvent.type != PointerEventType.Press ||
-                (requireShift && !pressEvent.keyboardModifiers.isShiftPressed)
-            ) {
-                continue
-            }
+            if (!startsRowDrag(pressEvent, requireShift)) continue
             if (requireShift) pressEvent.changes.forEach { it.consume() }
             val travelled = if (requireShift) geometry.thresholdPx else 0f
             trackRowDrag(index, pressEvent.changes.first().position, travelled, drag, geometry)

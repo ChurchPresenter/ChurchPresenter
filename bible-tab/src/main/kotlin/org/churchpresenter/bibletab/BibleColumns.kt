@@ -113,8 +113,7 @@ internal fun BibleLoadErrorBanner(errors: List<BibleLoadError>, modifier: Modifi
                             Res.string.bible_load_failed_title
                         },
                     ),
-                    style = AppTheme.typography.body,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.bodyBold,
                 )
                 errors.forEach { error ->
                     Text(

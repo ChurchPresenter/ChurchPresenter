@@ -29,7 +29,6 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -165,8 +164,7 @@ private fun DialogHeader(title: String, onClose: () -> Unit) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 stringResource(Res.string.book_names),
-                fontSize = AppTheme.typography.title.fontSize,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.titleSemiBold,
                 color = AppTheme.colors.onSurface,
             )
             Text(
@@ -215,8 +213,7 @@ private fun SourceBanner(module: ModuleBookNames) {
         Column {
             Text(
                 stringResource(title),
-                fontSize = AppTheme.typography.caption.fontSize,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.onSurface,
             )
             Text(

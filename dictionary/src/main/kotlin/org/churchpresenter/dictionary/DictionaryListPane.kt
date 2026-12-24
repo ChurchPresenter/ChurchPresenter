@@ -313,8 +313,7 @@ private fun DictionaryEntryRow(
         ) {
             Text(
                 text = entry.number,
-                style = AppTheme.typography.captionSmall,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.captionSmallBold,
                 color = numberColor,
                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp),
                 maxLines = 1,

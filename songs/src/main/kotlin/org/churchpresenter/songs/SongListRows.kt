@@ -314,7 +314,7 @@ private fun SongListScope.SongDataCell(
                 AnnotatedString(cellText)
             },
             // The title is what an operator scans for: bold and a size up from the other columns.
-            style = if (colId == SongColumnId.TITLE) AppTheme.typography.bodyStrong else AppTheme.typography.caption,
+            style = if (colId == SongColumnId.TITLE) AppTheme.typography.bodySemiBold else AppTheme.typography.caption,
             textAlign = if (colId == SongColumnId.PLAY_COUNT) {
                 TextAlign.End
             } else {

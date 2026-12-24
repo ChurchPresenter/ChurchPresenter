@@ -31,7 +31,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.interaction.buttonClick
 import org.churchpresenter.hosanna.composables.interaction.iconClick
@@ -212,7 +211,6 @@ internal fun Pill(text: String, background: Color, ink: Color, modifier: Modifie
             color = ink,
             fontSize = AppTheme.typography.overline.fontSize,
             fontWeight = FontWeight.ExtraBold,
-            letterSpacing = 0.7.sp,
         )
     }
 }
@@ -273,7 +271,6 @@ internal fun Caption(
         color = editorColors().faint,
         fontSize = fontSize,
         fontWeight = FontWeight.ExtraBold,
-        letterSpacing = 1.2.sp,
     )
 }
 

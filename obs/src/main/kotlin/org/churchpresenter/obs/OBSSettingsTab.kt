@@ -14,6 +14,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -22,11 +25,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.field.NumberField
 import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.model.NumberFieldActions
 import org.churchpresenter.hosanna.composables.model.NumberRange
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
@@ -72,6 +79,8 @@ import org.churchpresenter.strings.generated.resources.obs_status_connecting
 import org.churchpresenter.strings.generated.resources.obs_status_disconnected
 import org.churchpresenter.strings.generated.resources.obs_status_error
 import org.churchpresenter.strings.generated.resources.presentation
+import org.churchpresenter.strings.generated.resources.qa_hide_password
+import org.churchpresenter.strings.generated.resources.qa_show_password
 import org.churchpresenter.strings.generated.resources.server_port
 import org.churchpresenter.strings.generated.resources.timer_step_decrease
 import org.churchpresenter.strings.generated.resources.timer_step_increase
@@ -169,15 +178,12 @@ fun OBSSettingsTab(
                     Spacer(Modifier.height(4.dp))
 
                     SettingRow(label = Res.string.obs_password) {
-                        TextField(
+                        PasswordField(
                             value = passwordText,
                             onValueChange = {
                                 passwordText = it
                                 update { copy(password = it) }
                             },
-                            placeholder = stringResource(Res.string.obs_password_hint),
-                            visualTransformation = PasswordVisualTransformation(),
-                            modifier = Modifier.widthIn(max = 350.dp),
                         )
                     }
 
@@ -339,5 +345,28 @@ private fun SceneMappingField(
         },
         placeholder = stringResource(Res.string.obs_scene_hint),
         modifier = modifier,
+    )
+}
+
+@Composable
+private fun PasswordField(value: String, onValueChange: (String) -> Unit) {
+    var shown by remember { mutableStateOf(false) }
+    TextField(
+        value = value,
+        onValueChange = onValueChange,
+        placeholder = stringResource(Res.string.obs_password_hint),
+        visualTransformation = if (shown) VisualTransformation.None else PasswordVisualTransformation(),
+        trailing = {
+            IconButton(
+                icon = if (shown) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                contentDescription = stringResource(
+                    if (shown) Res.string.qa_hide_password else Res.string.qa_show_password,
+                ),
+                onClick = { shown = !shown },
+                size = IconButtonSize.Compact,
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
+        },
+        modifier = Modifier.widthIn(max = 350.dp),
     )
 }

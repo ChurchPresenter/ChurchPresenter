@@ -13,7 +13,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.text.Text
@@ -121,8 +120,7 @@ internal fun MotionSection(viewModel: BibleLottieGenViewModel) {
         Caption(Strings.bandTiming, Modifier.weight(1f))
         Text(
             "%.1f".format(viewModel.timeline.totalSeconds) + Strings.bandUnitSeconds,
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.captionSmallBold,
             color = Tokens.Accent,
         )
     }
@@ -174,8 +172,7 @@ internal fun PhaseBar(cfg: BibleLottieGenConfig, modifier: Modifier = Modifier) 
             ) {
                 Text(
                     "%.1f".format(seconds),
-                    fontSize = AppTheme.typography.micro.fontSize,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.microBold,
                     maxLines = 1,
                     overflow = TextOverflow.Clip,
                     color = if (phase == BandPhase.HOLD) Color.White else Tokens.OnAccent,

@@ -24,7 +24,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
@@ -193,8 +192,7 @@ internal fun MemoryMonitorDialogContent(
         Column(modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp)) {
             Text(
                 text = stringResource(Res.string.memory_monitor_heap),
-                style = AppTheme.typography.title,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.titleBold,
             )
             Spacer(Modifier.height(6.dp))
             LinearProgress(progress = usedFraction, modifier = Modifier.fillMaxWidth())
@@ -212,8 +210,7 @@ internal fun MemoryMonitorDialogContent(
             Spacer(Modifier.height(14.dp))
             Text(
                 text = stringResource(Res.string.memory_monitor_non_heap),
-                style = AppTheme.typography.title,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.titleBold,
             )
             Spacer(Modifier.height(6.dp))
             StatRow(stringResource(Res.string.memory_monitor_used), formatMb(nonHeapUsed))

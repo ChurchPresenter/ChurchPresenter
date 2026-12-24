@@ -27,7 +27,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
@@ -206,8 +205,7 @@ private fun PropRow(
         ) {
             Text(
                 prop.name,
-                fontSize = AppTheme.typography.body.fontSize,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.bodySemiBold,
                 color = AppTheme.colors.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

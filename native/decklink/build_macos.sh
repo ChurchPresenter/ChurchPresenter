@@ -54,7 +54,8 @@ echo "Building $DECKLINK_LIB..."
 echo "DeckLink SDK: $SDK_DIR"
 echo "JAVA_HOME: $JAVA_HOME"
 
-clang++ -std=c++17 -shared -o "$DECKLINK_LIB" \
+# Universal binary: Apple Silicon and Intel Macs both load it.
+clang++ -std=c++17 -shared -arch arm64 -arch x86_64 -o "$DECKLINK_LIB" \
     -I"$JAVA_HOME/include" -I"$JAVA_HOME/include/darwin" \
     -I"$SDK_DIR" \
     -framework CoreFoundation \
@@ -66,12 +67,8 @@ if [[ -f $DECKLINK_LIB ]]; then
     echo "=== BUILD SUCCESS ==="
     ls -la "$DECKLINK_LIB"
 
-    # Detect architecture for resource folder
-    if [[ $(uname -m) == arm64 ]]; then
-        RES_DIR="macos-arm64"
-    else
-        RES_DIR="macos-x64"
-    fi
+    lipo -info "$DECKLINK_LIB"
+    RES_DIR="macos-x64"  # folder name is historical; the dylib is universal
 
     # Copy to resource locations
     # CHANGED - use library file variable and JVM directory variable

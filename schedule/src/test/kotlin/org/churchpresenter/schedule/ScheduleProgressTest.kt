@@ -145,7 +145,9 @@ class ScheduleProgressTest {
 
     @Test
     fun `a done row's buttons under the title put it back`() =
-        scheduleTab(legacyRowActions = true, seed = { seedService() }) { vm, _ -> markNotDoneFromTheRow(vm) }
+        scheduleTab(rowButtons = ScheduleRowButtons.UNDER_TITLE, seed = { seedService() }) { vm, _ ->
+            markNotDoneFromTheRow(vm)
+        }
 
     @Test
     fun `the toolbar's Reset progress waits for a done row, then forgets them all`() =

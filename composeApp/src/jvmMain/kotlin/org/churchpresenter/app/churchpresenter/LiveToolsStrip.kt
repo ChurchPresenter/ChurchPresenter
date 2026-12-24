@@ -28,7 +28,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.dialogs.LiveTool
 import org.churchpresenter.dialogs.LiveToolChip
@@ -135,8 +134,7 @@ internal fun LiveToolButton(
             if (showLabel) {
                 Text(
                     label,
-                    fontSize = AppTheme.typography.caption.fontSize,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.captionSemiBold,
                     color = if (on) accent else AppTheme.colors.onSurface,
                     maxLines = 1,
                 )

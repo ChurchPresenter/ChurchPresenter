@@ -30,7 +30,6 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.helper.HelperText
@@ -128,8 +127,7 @@ internal fun BubbleHeading(text: String, icon: ImageVector) {
         Icon(icon, contentDescription = null, tint = accent, modifier = Modifier.size(12.dp))
         Text(
             text,
-            style = AppTheme.typography.captionSmall,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.captionSmallSemiBold,
             color = accent,
         )
     }
@@ -227,7 +225,7 @@ internal fun QuietLink(res: StringResource, onClick: () -> Unit, modifier: Modif
     val hovered by interaction.collectIsHoveredAsState()
     Text(
         stringResource(res),
-        style = AppTheme.typography.captionStrong,
+        style = AppTheme.typography.captionSemiBold,
         color = if (hovered) AppTheme.colors.onSurface else AppTheme.colors.onSurfaceVariant,
         textDecoration = if (hovered) TextDecoration.Underline else null,
         modifier = modifier

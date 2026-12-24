@@ -4,8 +4,10 @@ package org.churchpresenter.obs
 
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -60,6 +62,28 @@ class OBSSettingsTabConnectionTest {
         obsTab(initial = obsEnabled { copy(password = "hunter2") }) { _, _ ->
             assertObsFieldShows("•••••••", "the password box")
             onNodeWithText("hunter2").assertExists("the raw text is still in InputText, unmasked")
+        }
+    }
+
+    @Test
+    fun `the eye shows the password and masks it again`() {
+        obsTab(initial = obsEnabled { copy(password = "hunter2") }) { _, _ ->
+            onNodeWithContentDescription("Show password").performClick()
+            assertObsFieldShows("hunter2", "the password box once shown")
+
+            onNodeWithContentDescription("Hide password").performClick()
+            assertObsFieldShows("•••••••", "the password box once hidden")
+        }
+    }
+
+    @Test
+    fun `a password typed a key at a time keeps its order`() {
+        obsTab(initial = obsEnabled()) { get, _ ->
+            "12345".forEach { key ->
+                fieldRightOf(ObsLabel.PASSWORD).performTextInput(key.toString())
+                waitForIdle()
+            }
+            assertEquals("12345", get().obsSettings.password)
         }
     }
 

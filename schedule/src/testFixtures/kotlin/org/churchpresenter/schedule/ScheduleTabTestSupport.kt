@@ -54,7 +54,7 @@ internal class ScheduleReports {
     var addLabelRequests = 0
     var addWebsiteRequests = 0
     val zoomChanges = mutableListOf<Int>()
-    val legacyRowActionChanges = mutableListOf<Boolean>()
+    val rowButtonsChanges = mutableListOf<ScheduleRowButtons>()
     val thumbnailChanges = mutableListOf<Boolean>()
     val highlightLiveChanges = mutableListOf<Boolean>()
     val toolbarButtonToggles = mutableListOf<ScheduleToolbarButton>()
@@ -84,7 +84,7 @@ internal class ScheduleReports {
 internal fun scheduleTab(
     itemZoomPercent: Int = 100,
     /** The legacy card layout — buttons on their own line under the title, always visible. */
-    legacyRowActions: Boolean = false,
+    rowButtons: ScheduleRowButtons = ScheduleRowButtons.OVER_TITLE,
     /** Toolbar buttons turned off from the panel's options menu, by [ScheduleToolbarButton] name. */
     hiddenToolbarButtons: Set<String> = emptySet(),
     /** How large the toolbar's icons are drawn, as chosen from the options menu. */
@@ -135,8 +135,8 @@ internal fun scheduleTab(
                                     scheduleViewModel = vm,
                                     itemZoomPercent = itemZoomPercent,
                                     onItemZoomChange = { reports.zoomChanges += it },
-                                    legacyRowActions = legacyRowActions,
-                                    onLegacyRowActionsChange = { reports.legacyRowActionChanges += it },
+                                    rowButtons = rowButtons,
+                                    onRowButtonsChange = { reports.rowButtonsChanges += it },
                                     showThumbnails = showThumbnails,
                                     onShowThumbnailsChange = { reports.thumbnailChanges += it },
                                     isOnAir = isOnAir,

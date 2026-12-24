@@ -30,7 +30,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.text.Text
@@ -141,9 +140,7 @@ private fun TrayHeader(
             )
             Text(
                 text = stringResource(Res.string.quick_backgrounds).uppercase(),
-                fontSize = AppTheme.typography.micro.fontSize,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 0.9.sp,
+                style = AppTheme.typography.microBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 color = AppTheme.colors.onSurfaceVariant,
@@ -323,8 +320,7 @@ private fun SlotBadge(slot: Int, modifier: Modifier = Modifier) {
     ) {
         Text(
             text = slot.toString(),
-            fontSize = AppTheme.typography.micro.fontSize,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.microBold,
             color = AppTheme.colors.shine.copy(alpha = SLOT_INK_ALPHA),
         )
     }

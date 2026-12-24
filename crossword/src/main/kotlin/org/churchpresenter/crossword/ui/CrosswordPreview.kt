@@ -14,7 +14,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.crossword.data.ClueEntry
 import org.churchpresenter.crossword.data.CrosswordEngine
@@ -49,12 +48,12 @@ fun CrosswordPreview(clues: List<ClueEntry>, modifier: Modifier = Modifier) {
             val down = clues.filter { it.direction == Direction.DOWN && it.answer.isNotBlank() }
 
             if (across.isNotEmpty()) {
-                Text(Strings.cluesAcross, fontWeight = FontWeight.Bold, style = AppTheme.typography.captionStrong)
+                Text(Strings.cluesAcross, style = AppTheme.typography.captionBold)
                 across.forEach { Text("${it.number}. ${it.clue}", style = AppTheme.typography.caption) }
                 Spacer(Modifier.height(8.dp))
             }
             if (down.isNotEmpty()) {
-                Text(Strings.cluesDown, fontWeight = FontWeight.Bold, style = AppTheme.typography.captionStrong)
+                Text(Strings.cluesDown, style = AppTheme.typography.captionBold)
                 down.forEach { Text("${it.number}. ${it.clue}", style = AppTheme.typography.caption) }
             }
         }
@@ -81,8 +80,7 @@ private fun PreviewCell(letter: Char?, clueNumber: Int?) {
             }
             Text(
                 text = letter.toString(),
-                fontSize = AppTheme.typography.caption.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.captionBold,
                 color = AppTheme.colors.primary,
                 modifier = Modifier.align(Alignment.Center),
             )

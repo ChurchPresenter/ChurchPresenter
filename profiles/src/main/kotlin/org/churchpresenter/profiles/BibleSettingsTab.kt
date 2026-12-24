@@ -165,7 +165,7 @@ private fun TranslationsSection(
         headerTrailing = {
             Text(
                 text = translations.size.toString(),
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier.padding(end = 10.dp),
             )

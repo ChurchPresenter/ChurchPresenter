@@ -413,7 +413,7 @@ private fun TourBody(state: HelperState, reply: HelperReply.Touring, executor: H
     if (reply.tour.steps.size > 1) {
         Text(
             stringResource(Res.string.helper_tour_step, reply.index + 1, reply.tour.steps.size),
-            style = AppTheme.typography.captionStrong,
+            style = AppTheme.typography.captionSemiBold,
             color = AppTheme.colors.primary,
         )
     }

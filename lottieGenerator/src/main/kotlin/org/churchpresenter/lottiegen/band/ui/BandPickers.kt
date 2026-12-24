@@ -92,7 +92,6 @@ internal fun CaptionedButton(
             Text(
                 caption.uppercase(),
                 fontSize = AppTheme.typography.micro.fontSize,
-                lineHeight = 10.sp,
                 fontWeight = FontWeight.ExtraBold,
                 letterSpacing = (8.5f * CAPTION_TRACKING).sp,
                 color = Tokens.HintText,
@@ -100,9 +99,7 @@ internal fun CaptionedButton(
             )
             Text(
                 value,
-                fontSize = AppTheme.typography.caption.fontSize,
-                lineHeight = 15.sp,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.captionSemiBold,
                 color = Tokens.PrimaryText,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

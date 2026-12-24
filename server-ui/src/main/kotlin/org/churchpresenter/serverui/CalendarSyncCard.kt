@@ -30,7 +30,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -250,8 +249,7 @@ private fun CardHeader(
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
                     stringResource(Res.string.calendar_sync_card_title),
-                    style = AppTheme.typography.title,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.titleBold,
                 )
                 StatusPill(enabled, status, clock)
             }

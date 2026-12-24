@@ -117,7 +117,7 @@ private fun HeaderCell(column: TableColumn, sort: TableSort?, onSortChange: (Tab
             Modifier.weight(1f, fill = false),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            style = AppTheme.typography.captionStrong.copy(color = ink),
+            style = AppTheme.typography.captionSemiBold.copy(color = ink),
         )
         if (sorted) {
             Image(
@@ -143,7 +143,7 @@ private fun HeaderDivider(
     val density = LocalDensity.current
     val measurer = rememberTextMeasurer()
     val body = AppTheme.typography.body
-    val label = AppTheme.typography.captionStrong
+    val label = AppTheme.typography.captionSemiBold
     fun fitWidth(column: TableColumn, layout: TableLayout, rows: List<TableRow>): Dp {
         val index = layout.columns.indexOf(column)
         val cells = rows.map { measurer.measure(it.cells.getOrElse(index) { "" }, body).size.width }

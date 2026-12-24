@@ -38,7 +38,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -189,8 +188,7 @@ private fun StepRow(
     ) {
         Text(
             number.toString(),
-            style = AppTheme.typography.captionStrong,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.captionBold,
             color = AppTheme.colors.outline,
             textAlign = TextAlign.Center,
             modifier = Modifier.width(18.dp),
@@ -270,8 +268,7 @@ private fun AddStepButton(enabled: Boolean, onClick: () -> Unit) {
         Spacer(Modifier.width(6.dp))
         Text(
             stringResource(Res.string.signage_rotation_add_step),
-            style = AppTheme.typography.body,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.bodySemiBold,
             color = colour,
         )
     }

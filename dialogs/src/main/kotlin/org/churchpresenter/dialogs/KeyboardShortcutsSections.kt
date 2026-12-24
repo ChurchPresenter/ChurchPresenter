@@ -381,7 +381,7 @@ internal fun ShortcutsFooter(
                 } else {
                     stringResource(Res.string.shortcut_unsaved_many, unsavedCount)
                 },
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.primary,
                 modifier = Modifier.testTag(SHORTCUT_UNSAVED_TAG),
             )

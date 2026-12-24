@@ -26,7 +26,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -316,9 +315,7 @@ private fun SongListScope.SongSearchBar() {
     FlowRow(
         // Bible's search-row inset (BibleSearchRow.kt), so the two tabs' top bars sit on the
         // same margins instead of Songs starting 8.dp further left and 6.dp higher.
-        modifier = Modifier.fillMaxWidth()
-            .searchBarCard(end = 0.dp)
-            .heightIn(min = SongsTopBarMinHeight),
+        modifier = Modifier.fillMaxWidth().searchBarCard(end = 0.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
         itemVerticalAlignment = Alignment.CenterVertically,
@@ -497,7 +494,7 @@ private fun SongListScope.SongFavoritesHeader() {
         )
         Text(
             text = stringResource(Res.string.song_favorites),
-            style = AppTheme.typography.captionStrong,
+            style = AppTheme.typography.captionSemiBold,
             color = AppTheme.colors.onSurface,
             modifier = Modifier.padding(start = 4.dp),
         )
@@ -534,7 +531,7 @@ private fun SongListScope.SongFavoriteItem(song: SongItem) {
     ) {
         Text(
             text = if (song.number.isNotBlank()) "${song.number}. ${song.title}" else song.title,
-            style = AppTheme.typography.bodyStrong,
+            style = AppTheme.typography.bodySemiBold,
             color = AppTheme.colors.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

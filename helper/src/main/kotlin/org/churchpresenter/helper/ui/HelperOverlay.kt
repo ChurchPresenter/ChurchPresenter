@@ -53,7 +53,6 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.TextRange
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
@@ -343,8 +342,7 @@ private fun PanelHeader(
         Column(Modifier.weight(1f)) {
             Text(
                 stringResource(Res.string.helper_name),
-                style = AppTheme.typography.subtitle,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.subtitleBold,
             )
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 Box(Modifier.size(6.dp).background(AppTheme.colors.success, CircleShape))

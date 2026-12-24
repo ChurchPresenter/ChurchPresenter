@@ -24,7 +24,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import org.churchpresenter.calendar.CalendarCloudSync
@@ -386,7 +385,6 @@ private fun NoteLine(text: String) {
         text = text,
         style = AppTheme.typography.caption.copy(
             fontSize = AppTheme.typography.captionSmall.fontSize,
-            lineHeight = 16.sp,
         ),
         color = AppTheme.colors.onSurfaceVariant,
     )

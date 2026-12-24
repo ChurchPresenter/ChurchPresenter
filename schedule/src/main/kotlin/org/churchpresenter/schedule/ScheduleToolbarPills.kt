@@ -16,7 +16,6 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.button.FlatIconButton
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -108,8 +107,7 @@ internal fun ScheduleZoomPill(
             listOf(compactName, normalName, detailedName).forEach { name ->
                 Text(
                     text = name,
-                    style = AppTheme.typography.captionSmall,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.captionSmallBold,
                     maxLines = 1,
                     softWrap = false,
                     modifier = Modifier.alpha(0f).clearAndSetSemantics {},
@@ -117,8 +115,7 @@ internal fun ScheduleZoomPill(
             }
             Text(
                 text = densityName,
-                style = AppTheme.typography.captionSmall,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.captionSmallBold,
                 color = AppTheme.colors.onSurface,
                 maxLines = 1,
                 softWrap = false,

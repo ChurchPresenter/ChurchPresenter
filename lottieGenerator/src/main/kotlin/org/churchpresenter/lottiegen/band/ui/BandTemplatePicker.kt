@@ -24,7 +24,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -110,8 +109,7 @@ private fun TemplateRow(
         StyleThumbnail(viewModel, style, thumbHeight)
         Text(
             Strings.bandEnumLabel("style", style.name),
-            fontSize = AppTheme.typography.caption.fontSize,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.captionSemiBold,
             color = if (selected) Tokens.Accent else Tokens.PrimaryText,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -119,8 +117,7 @@ private fun TemplateRow(
         )
         Text(
             Strings.bandTemplateColors(count),
-            fontSize = AppTheme.typography.micro.fontSize,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.microBold,
             color = Tokens.LabelText,
         )
         SelectedMark(selected)
@@ -131,8 +128,7 @@ private fun TemplateRow(
 private fun CountBadge(text: String) {
     Text(
         text,
-        fontSize = AppTheme.typography.micro.fontSize,
-        fontWeight = FontWeight.Bold,
+        style = AppTheme.typography.microBold,
         color = Tokens.Accent,
         maxLines = 1,
         modifier = Modifier

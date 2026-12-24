@@ -32,7 +32,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -134,8 +133,7 @@ internal fun PcoItemsHeader(viewModel: PlanningCenterImportViewModel) {
     ) {
         Text(
             stringResource(Res.string.planning_center_import_items),
-            style = AppTheme.typography.subtitle,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.subtitleBold,
         )
         Spacer(Modifier.width(12.dp))
         val selectAllInteraction = remember { MutableInteractionSource() }
@@ -210,8 +208,7 @@ internal fun PcoPlanItemRow(
                     )
                     Text(
                         pco.title,
-                        style = AppTheme.typography.subtitle,
-                        fontWeight = FontWeight.Bold,
+                        style = AppTheme.typography.subtitleBold,
                         modifier = Modifier.weight(1f),
                     )
                 }
@@ -333,7 +330,7 @@ private fun RowScope.GenericItemCells(
                     Res.string.planning_center_import_file_count,
                     fileCount,
                 ),
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.onSurfaceVariant,
             )
         }
@@ -407,7 +404,7 @@ private fun MatchedTag() {
         // The string already carries a leading "✓".
         Text(
             stringResource(Res.string.planning_center_import_matched),
-            style = AppTheme.typography.captionStrong,
+            style = AppTheme.typography.captionSemiBold,
             color = AppTheme.colors.onSuccessContainer,
         )
     }

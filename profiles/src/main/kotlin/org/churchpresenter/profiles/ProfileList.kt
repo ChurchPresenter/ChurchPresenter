@@ -60,7 +60,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.icon.Icon
@@ -269,7 +268,6 @@ private fun ProfileListHint() {
     Text(
         text = stringResource(Res.string.profile_list_hint),
         fontSize = AppTheme.typography.captionSmall.fontSize,
-        lineHeight = 15.sp,
         color = palette.faintText,
         modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 14.dp),
     )

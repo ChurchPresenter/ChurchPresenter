@@ -5,6 +5,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
@@ -33,13 +34,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.TextFieldValue
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.button.icon
 import org.churchpresenter.hosanna.composables.defaults.ColorFieldDefaults
@@ -130,6 +136,8 @@ fun ColorField(
         original = color
         open = true
     }
+    val inputFocus = remember { FocusRequester() }
+    var caretToEnd by remember { mutableStateOf(0) }
     Column(modifier.width(IntrinsicSize.Max)) {
         Box {
             Row(
@@ -141,6 +149,16 @@ fun ColorField(
                     .background(container, shape)
                     .border(FieldDefaults.Border, border, shape)
                     .height(if (label.isEmpty()) FieldDefaults.CompactHeight else FieldDefaults.LabeledHeight)
+                    // A click on the label or the padding types into the field; the swatch and the
+                    // palette button keep their own.
+                    .pointerInput(enabled) {
+                        if (enabled) {
+                            detectTapGestures {
+                                caretToEnd++
+                                inputFocus.requestFocus()
+                            }
+                        }
+                    }
                     .padding(start = FieldDefaults.HorizontalPadding, end = TimeFieldDefaults.EndPadding),
                 horizontalArrangement = Arrangement.spacedBy(FieldDefaults.IconGap),
                 verticalAlignment = Alignment.CenterVertically,
@@ -154,6 +172,8 @@ fun ColorField(
                     enabled = enabled,
                     interactionSource = interactionSource,
                     modifier = Modifier.weight(1f),
+                    focus = inputFocus,
+                    caretToEnd = caretToEnd,
                     onText = { typed ->
                         text = typed
                         invalid = false
@@ -235,11 +255,16 @@ private fun ColorValue(
     enabled: Boolean,
     interactionSource: MutableInteractionSource,
     modifier: Modifier,
+    focus: FocusRequester,
+    caretToEnd: Int,
     onText: (String) -> Unit,
     onLeave: () -> Unit,
 ) {
     val typography = AppTheme.typography
     var focusedOnce by remember { mutableStateOf(false) }
+    var selection by remember { mutableStateOf(TextRange.Zero) }
+    // A click beside the text (its label, its padding) puts the caret after it.
+    LaunchedEffect(caretToEnd) { if (caretToEnd > 0) selection = TextRange(text.length) }
     Column(modifier) {
         if (label.isNotEmpty()) {
             BasicText(label.asOverline(), style = typography.overline.copy(color = colors.label))
@@ -250,15 +275,22 @@ private fun ColorValue(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             BasicTextField(
-                value = text,
-                onValueChange = onText,
+                value = TextFieldValue(
+                    text,
+                    TextRange(selection.start.coerceAtMost(text.length), selection.end.coerceAtMost(text.length)),
+                ),
+                onValueChange = { typed ->
+                    selection = typed.selection
+                    if (typed.text != text) onText(typed.text)
+                },
                 modifier = Modifier
                     .weight(1f)
+                    .focusRequester(focus)
                     .onFocusChanged {
                         if (it.isFocused) focusedOnce = true else if (focusedOnce) onLeave()
                     },
                 enabled = enabled,
-                textStyle = typography.bodyStrong.tabular().copy(color = colors.value),
+                textStyle = typography.bodySemiBold.tabular().copy(color = colors.value),
                 singleLine = true,
                 cursorBrush = SolidColor(colors.caret),
                 interactionSource = interactionSource,

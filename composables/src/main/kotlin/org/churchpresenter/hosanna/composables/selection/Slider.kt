@@ -136,7 +136,7 @@ fun Slider(
                 modifier = Modifier
                     .padding(start = SliderDefaults.Gap - SliderDefaults.LabelGap)
                     .widthIn(min = if (centered) SliderDefaults.SignedValueWidth else SliderDefaults.ValueWidth),
-                style = AppTheme.typography.captionStrong.tabular()
+                style = AppTheme.typography.captionSemiBold.tabular()
                     .copy(color = colors.value, textAlign = TextAlign.End),
             )
         }

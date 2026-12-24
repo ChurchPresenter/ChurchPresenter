@@ -91,7 +91,6 @@ fun weekdayStyle(): TextStyle =
     AppTheme.typography.captionSmall.copy(
         fontSize = AppTheme.typography.micro.fontSize,
         fontWeight = FontWeight.ExtraBold,
-        letterSpacing = 0.45.sp,
     )
 
 private const val OVERLINE_TRACKING = 0.1f

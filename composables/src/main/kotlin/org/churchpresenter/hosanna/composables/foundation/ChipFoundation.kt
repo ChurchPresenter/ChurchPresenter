@@ -100,7 +100,7 @@ internal fun ThemeColors.chipColors(color: ChipColor, selected: Boolean, state: 
 
 @Composable
 internal fun chipTextStyle(size: ChipSize): TextStyle =
-    if (size == ChipSize.Small) AppTheme.typography.captionStrong else AppTheme.typography.label
+    if (size == ChipSize.Small) AppTheme.typography.captionSemiBold else AppTheme.typography.label
 
 @Composable
 internal fun ChipFrame(

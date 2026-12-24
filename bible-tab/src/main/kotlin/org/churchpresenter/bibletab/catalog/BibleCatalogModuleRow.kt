@@ -25,7 +25,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.bibleformats.catalog.BibleModule
@@ -92,8 +91,7 @@ internal fun ModuleRow(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = module.displayName,
-                    style = AppTheme.typography.reading,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.readingSemiBold,
                     color = AppTheme.colors.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -145,10 +143,7 @@ private fun InstalledBadge() {
             Spacer(Modifier.width(3.dp))
             Text(
                 text = stringResource(Res.string.bible_catalog_installed),
-                style = AppTheme.typography.captionSmall.copy(
-                    fontSize = AppTheme.typography.micro.fontSize,
-                    fontWeight = FontWeight.Bold,
-                ),
+                style = AppTheme.typography.microBold,
             )
         }
     }
@@ -219,19 +214,13 @@ internal fun ModuleAvatar(module: BibleModule) {
         ) {
             Text(
                 text = module.identifier.take(BADGE_CHARS).uppercase(),
-                style = AppTheme.typography.captionSmall.copy(
-                    fontSize = AppTheme.typography.overline.fontSize,
-                    fontWeight = FontWeight.Bold,
-                ),
+                style = AppTheme.typography.overlineBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = testamentLabel,
-                style = AppTheme.typography.captionSmall.copy(
-                    fontSize = AppTheme.typography.micro.fontSize,
-                    fontWeight = FontWeight.Bold,
-                ),
+                style = AppTheme.typography.microBold,
                 maxLines = 1,
             )
         }

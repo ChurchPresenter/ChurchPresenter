@@ -80,7 +80,7 @@ fun SourceInitialsTile(initials: String, selected: Boolean, size: Dp) {
     ) {
         Text(
             initials,
-            style = AppTheme.typography.captionSmall.copy(fontWeight = FontWeight.Bold),
+            style = AppTheme.typography.captionSmallBold,
             color = if (selected) AppTheme.colors.onPrimaryContainer
             else AppTheme.colors.onSurfaceVariant
         )
@@ -215,7 +215,7 @@ fun RequestFormatNote() {
             )
             Text(
                 Strings.requestFormatTitle,
-                style = AppTheme.typography.caption.copy(fontWeight = FontWeight.SemiBold)
+                style = AppTheme.typography.captionSemiBold
             )
         }
         Spacer(Modifier.height(5.dp))
@@ -272,14 +272,14 @@ fun StepHeader(index: Int, complete: Boolean, label: String, hint: String = "") 
             } else {
                 Text(
                     index.toString(),
-                    style = AppTheme.typography.captionSmall.copy(fontWeight = FontWeight.Bold),
+                    style = AppTheme.typography.captionSmallBold,
                     color = AppTheme.colors.onSurfaceVariant
                 )
             }
         }
         Text(
             label,
-            style = AppTheme.typography.body.copy(fontWeight = FontWeight.SemiBold)
+            style = AppTheme.typography.bodySemiBold
         )
         if (hint.isNotEmpty()) {
             Text(hint, style = AppTheme.typography.caption, color = AppTheme.colors.onSurfaceVariant)
@@ -506,7 +506,7 @@ fun SectionCard(
             ) {
                 Text(
                     title,
-                    style = AppTheme.typography.body.copy(fontWeight = FontWeight.SemiBold),
+                    style = AppTheme.typography.bodySemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )

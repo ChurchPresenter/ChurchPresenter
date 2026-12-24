@@ -34,7 +34,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
@@ -84,8 +83,7 @@ internal fun ActivityContent(activity: List<ActivityPoint>) {
         Row(verticalAlignment = Alignment.Bottom, modifier = Modifier.padding(bottom = 8.dp)) {
             Text(
                 stringResource(Res.string.ccli_activity_title),
-                style = AppTheme.typography.subtitle,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.subtitleSemiBold,
                 color = AppTheme.colors.onSurface,
             )
             Spacer(Modifier.width(8.dp))
@@ -135,8 +133,7 @@ internal fun ChartPanelHeader(title: String, subtitle: String) {
     Column(modifier = Modifier.padding(bottom = 12.dp)) {
         Text(
             title,
-            style = AppTheme.typography.subtitle,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.subtitleSemiBold,
             color = AppTheme.colors.onSurface,
         )
         Text(
@@ -184,7 +181,7 @@ internal fun TopItemsChart(
                         Spacer(Modifier.width(6.dp))
                         Text(
                             "$value",
-                            style = AppTheme.typography.caption.copy(fontWeight = FontWeight.Bold),
+                            style = AppTheme.typography.captionBold,
                             color = accent,
                         )
                     }
@@ -329,15 +326,14 @@ private fun RowScope.StatCard(label: String, value: String, color: Color) {
     ) {
         Text(
             value,
-            style = AppTheme.typography.headline,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.headlineBold,
             color = color,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
         Text(
             label,
-            style = AppTheme.typography.captionStrong,
+            style = AppTheme.typography.captionSemiBold,
             color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.padding(top = 2.dp),
         )
@@ -367,8 +363,7 @@ private fun ActivityTooltip(point: ActivityPoint, songsLabel: String, versesLabe
             Text(
                 point.label,
                 color = AppTheme.colors.inverseOnSurface,
-                style = AppTheme.typography.captionStrong,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.captionBold,
             )
             Text(
                 "$songsLabel: ${point.songCount}",

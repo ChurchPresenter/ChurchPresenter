@@ -1,5 +1,6 @@
 package org.churchpresenter.bibletab
 
+import org.churchpresenter.core.models.io.LatestWriteQueue
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
@@ -386,6 +387,7 @@ class VerseSequenceLogTest {
         assertTrue(!storeFile.exists(), "merely opening the log must not write to disk")
 
         log().goLive(john316)
+        LatestWriteQueue.shared.flush(storeFile)
         assertTrue(storeFile.exists())
     }
 

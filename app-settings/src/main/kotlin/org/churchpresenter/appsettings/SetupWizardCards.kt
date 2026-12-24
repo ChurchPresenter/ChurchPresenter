@@ -107,8 +107,7 @@ internal fun WizardFolderCard(
             }
             Text(
                 text = title,
-                style = AppTheme.typography.reading,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.readingSemiBold,
                 color = AppTheme.colors.onSurface,
                 modifier = Modifier.weight(1f),
             )
@@ -220,8 +219,7 @@ internal fun ConverterCard(
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     text = title,
-                    style = AppTheme.typography.body,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.bodySemiBold,
                     color = AppTheme.colors.onSurface,
                 )
                 WizardCardText(body)

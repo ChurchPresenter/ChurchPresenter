@@ -97,8 +97,7 @@ internal fun WizardRail(
         Column(modifier = Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 20.dp)) {
             Text(
                 text = stringResource(Res.string.setup_wizard_title),
-                style = AppTheme.typography.title,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.titleBold,
                 color = AppTheme.colors.onSurface,
             )
             Text(
@@ -245,8 +244,7 @@ private fun WizardStepMarker(index: Int, selected: Boolean, complete: Boolean) {
         } else {
             Text(
                 text = "${index + 1}",
-                fontSize = AppTheme.typography.captionSmall.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.captionSmallBold,
                 color = if (filled) {
                     AppTheme.colors.onPrimary
                 } else {
@@ -293,8 +291,7 @@ internal fun WizardPanelHeader(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
-                style = AppTheme.typography.headline,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.headlineBold,
                 color = AppTheme.colors.onSurface,
             )
             Text(
@@ -312,8 +309,7 @@ internal fun WizardPanelHeader(
             ) {
                 Text(
                     text = stringResource(Res.string.setup_step_count, instructionCount),
-                    style = AppTheme.typography.captionSmall,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.captionSmallBold,
                     color = AppTheme.colors.primary,
                 )
             }
@@ -354,7 +350,7 @@ internal fun WizardPanelFooter(
         if (status.isNotEmpty()) {
             Text(
                 text = status,
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier.padding(end = 14.dp),
             )
@@ -391,8 +387,7 @@ internal fun WizardMockPanel(
             Spacer(modifier = Modifier.width(8.dp))
             Text(
                 text = title,
-                style = AppTheme.typography.captionStrong,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.captionBold,
                 color = AppTheme.colors.onSurface,
             )
             if (trailing != null) {

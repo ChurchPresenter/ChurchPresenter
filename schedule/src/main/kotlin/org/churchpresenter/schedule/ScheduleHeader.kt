@@ -33,7 +33,6 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -88,8 +87,8 @@ internal fun ScheduleHeader(
     onOpenCalendar: () -> Unit,
     onClearSchedule: () -> Unit,
     canClear: Boolean = true,
-    legacyRowActions: Boolean = false,
-    onLegacyRowActionsChange: (Boolean) -> Unit = {},
+    rowButtons: ScheduleRowButtons = ScheduleRowButtons.OVER_TITLE,
+    onRowButtonsChange: (ScheduleRowButtons) -> Unit = {},
     showThumbnails: Boolean,
     onShowThumbnailsChange: (Boolean) -> Unit,
     highlightLive: Boolean,
@@ -117,8 +116,7 @@ internal fun ScheduleHeader(
         ) {
             Text(
                 text = stringResource(Res.string.schedule),
-                style = AppTheme.typography.title,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.titleBold,
                 color = AppTheme.colors.onSurface,
             )
 
@@ -126,8 +124,7 @@ internal fun ScheduleHeader(
                 // The count sits in a sunken pill: it is a readout, not something to press.
                 Text(
                     text = stringResource(Res.string.schedule_item_count, itemCount),
-                    style = AppTheme.typography.captionSmall,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.captionSmallBold,
                     color = AppTheme.colors.onSurfaceVariant,
                     maxLines = 1,
                     modifier = Modifier
@@ -140,8 +137,8 @@ internal fun ScheduleHeader(
                 ScheduleZoomPill(density, canZoomOut, canZoomIn, onZoomOut, onZoomIn)
             }
             ScheduleOptionsButton(
-                legacyRowActions = legacyRowActions,
-                onLegacyRowActionsChange = onLegacyRowActionsChange,
+                rowButtons = rowButtons,
+                onRowButtonsChange = onRowButtonsChange,
                 showThumbnails = showThumbnails,
                 onShowThumbnailsChange = onShowThumbnailsChange,
                 highlightLive = highlightLive,
@@ -322,8 +319,7 @@ internal fun ScheduleAddFilesButton(onClick: () -> Unit, modifier: Modifier = Mo
         Text(
             text = stringResource(Res.string.schedule_add_files),
             color = contentColor,
-            style = AppTheme.typography.captionStrong,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.captionSemiBold,
         )
     }
 }

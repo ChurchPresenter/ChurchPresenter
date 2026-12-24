@@ -608,7 +608,11 @@
     <string name="schedule_density_normal">Normalno</string>
     <string name="schedule_density_detailed">Detaljno</string>
     <string name="tooltip_schedule_options">Mogućnosti rasporeda</string>
-    <string name="schedule_show_buttons_under_title">Prikaži gumbe pod naslovom</string>
+    <string name="schedule_row_buttons">Gumbi u retku</string>
+    <string name="schedule_row_buttons_over_title">Preko naslova</string>
+    <string name="schedule_row_buttons_play_menu">Izbornik</string>
+    <string name="schedule_row_buttons_under_title">Pod naslovom</string>
+    <string name="schedule_row_more">Više mogućnosti</string>
     <string name="schedule_option_item_count">Broj stavki</string>
     <string name="schedule_option_zoom">Kontrole zumiranja</string>
     <string name="schedule_option_icon_size">Veličina ikona alatne trake</string>

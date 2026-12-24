@@ -170,7 +170,7 @@ internal fun RichTooltipCard(
             .padding(horizontal = RichTooltipDefaults.PaddingX, vertical = RichTooltipDefaults.PaddingY),
         verticalArrangement = Arrangement.spacedBy(RichTooltipDefaults.TitleGap),
     ) {
-        BasicText(title, style = AppTheme.typography.bodyStrong.copy(color = colors.onSurface))
+        BasicText(title, style = AppTheme.typography.bodySemiBold.copy(color = colors.onSurface))
         BasicText(body, style = AppTheme.typography.caption.copy(color = colors.onSurfaceVariant))
         actionText?.let {
             StandardButton(
