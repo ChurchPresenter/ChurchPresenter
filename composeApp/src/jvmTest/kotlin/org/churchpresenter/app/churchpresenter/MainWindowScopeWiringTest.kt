@@ -28,6 +28,7 @@ import org.churchpresenter.server.RemoteEventType
 import org.churchpresenter.server.TunnelStatus
 import org.churchpresenter.settings.CalendarSyncSettings
 import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.utils.FolderChecks
 import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.theme.ThemeCustomization
 import java.awt.image.BufferedImage
@@ -208,6 +209,17 @@ class MainWindowScopeWiringTest {
         waitUntil(timeoutMillis = 5_000) { blocked.decision.isCompleted }
         assertFalse(blocked.decision.let { runBlocking { it.await() } })
         assertTrue(win.remoteEventQueue.isEmpty())
+    }
+
+    @Test
+    fun `the check shared folders setting reaches the folder checks`() = runComposeUiTest {
+        root.appSettings = root.appSettings.copy(checkSharedFolders = true)
+        try {
+            setContent { MaterialTheme { windowScope().CalendarAutomationWiring() } }
+            waitUntil(timeoutMillis = 5_000) { FolderChecks.enabled }
+        } finally {
+            FolderChecks.enabled = false
+        }
     }
 
     @Test
