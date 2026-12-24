@@ -64,14 +64,17 @@ class SmugMugSync(
     /**
      * Whether [playlist] should pick a new set now: its settings changed since its last try (at once,
      * even just after a failure), it never picked one, or its time is up; a failed try waits
-     * [RETRY_MS] before the same one is tried again.
+     * [RETRY_MS] before the same one is tried again. A computer without a key leaves a set another
+     * picked to the computers that have one, and the lack of a key holds none of them back.
      */
     fun isDue(playlist: SmugMugPlaylist): Boolean {
         val state = state(playlist)
         val t = now()
         val picked = state.pickedAtMs
-        val waiting = state.error != null && state.triedAtMs != null && t - state.triedAtMs < RETRY_MS
+        val failed = state.error != null && state.error != NO_KEY
+        val waiting = failed && state.triedAtMs != null && t - state.triedAtMs < RETRY_MS
         return when {
+            apiKey().isBlank() && picked != null -> false
             state.settingsKey != keyOf(playlist) -> true
             waiting -> false
             picked == null -> true
@@ -82,9 +85,33 @@ class SmugMugSync(
     /**
      * Picks a new set for [playlist] and puts it in its folder; on failure keeps the set it had. How far
      * it has got goes to [onProgress] as it goes: the galleries listed, then the photos saved.
+     *
+     * Only one computer sharing the folder picks at a time: while another does, nothing is done. Nor
+     * is it when [stillWanted] says no once this one's turn has come.
      */
-    suspend fun pick(playlist: SmugMugPlaylist, onProgress: (SmugMugProgress) -> Unit = {}): SmugMugState {
+    suspend fun pick(
+        playlist: SmugMugPlaylist,
+        stillWanted: () -> Boolean = { true },
+        onProgress: (SmugMugProgress) -> Unit = {},
+    ): SmugMugState {
         val dir = dirOf(playlist)
+        val claim = withContext(Dispatchers.IO) { SmugMugClaim.take(dir, now) } ?: return state(playlist)
+        return try {
+            if (!stillWanted()) return state(playlist)
+            pickClaimed(playlist, dir) { progress ->
+                claim.keepAlive()
+                onProgress(progress)
+            }
+        } finally {
+            claim.release()
+        }
+    }
+
+    private suspend fun pickClaimed(
+        playlist: SmugMugPlaylist,
+        dir: Path,
+        onProgress: (SmugMugProgress) -> Unit,
+    ): SmugMugState {
         val before = state(playlist)
         val after = try {
             val key = apiKey().trim()
