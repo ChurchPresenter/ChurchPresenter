@@ -12,7 +12,6 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
-import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.signage.core.Platform
 import org.churchpresenter.signage.core.PlayerMessage
 import org.churchpresenter.signage.core.SignageJson
@@ -20,11 +19,11 @@ import org.churchpresenter.signage.core.sha256Hex
 import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.Path
-import java.nio.file.StandardCopyOption
 import java.security.MessageDigest
 import java.security.SecureRandom
 import java.util.Base64
 import java.util.UUID
+import java.util.concurrent.ConcurrentLinkedQueue
 
 /** A screen this ChurchPresenter owns. Its token is kept only as a hash. */
 @Serializable
@@ -52,11 +51,14 @@ data class PairedScreen(
 data class RemovedScreen(val id: String, val name: String, val tokenSha256: String, val removedAtMs: Long)
 
 @Serializable
-private data class RegistryFile(
+internal data class RegistryFile(
     val ownerId: String,
     val screens: List<PairedScreen> = emptyList(),
     val removed: List<RemovedScreen> = emptyList(),
-)
+) {
+    /** Without [id] among the removed screens. */
+    fun without(id: String): RegistryFile = copy(removed = removed.filterNot { it.id == id })
+}
 
 /**
  * The screens this ChurchPresenter owns, and its own owner id, kept in [file]. Writes happen on
@@ -76,36 +78,37 @@ class ScreenRegistry(
         private set
 
     /** The screens removed from here lately, known by their old tokens; saved with the paired ones. */
-    val removed = RemovedScreens(clock) { save() }
+    val removed = RemovedScreens(clock) { id -> save { file -> file.without(id) } }
+
+    /** Whether [file] has been read, or found not to be there: until then no token can be judged. */
+    @Volatile var loaded: Boolean = false
+        private set
 
     private val saving = Mutex()
+    private val shared = RegistryStore(file)
+
+    /** The changes made here that are not written yet, to be made again on top of another computer's. */
+    private val unwritten = ConcurrentLinkedQueue<(RegistryFile) -> RegistryFile>()
 
     /**
-     * [file] as it was last read or written here, to tell another computer's write from ours. Its
-     * content, not its time: a network share keeps times only to a second or two.
+     * Reads [file], or starts a new owner id when there is none or it is damaged (a copy of it is
+     * kept). A file that is there but cannot be read is left alone and tried again by
+     * [reloadIfChanged]: writing a new one over it would unpair every screen on every computer that
+     * shares it.
      */
-    @Volatile private var seen: String? = null
-
-    /** Reads [file], or starts a new owner id when there is none. */
-    suspend fun load() = withContext(Dispatchers.IO) {
-        val stored = try {
-            if (Files.exists(file)) {
-                SignageJson.decodeFromString(RegistryFile.serializer(), Files.readString(file))
-            } else {
-                null
+    suspend fun load() {
+        val fresh = withContext(Dispatchers.IO) {
+            saving.withLock {
+                (Files.notExists(file) || shared.setAsideDamaged()).also { fresh ->
+                    if (fresh) {
+                        ownerId = UUID.randomUUID().toString()
+                        loaded = true
+                        shared.write(RegistryFile(ownerId))
+                    }
+                }
             }
-        } catch (e: IOException) {
-            Log.warn(TAG, "Could not read the paired screens: ${e.message}")
-            null
-        } catch (e: SerializationException) {
-            Log.warn(TAG, "Paired screens file is damaged: ${e.message}")
-            null
         }
-        ownerId = stored?.ownerId ?: UUID.randomUUID().toString()
-        _screens.value = stored?.screens.orEmpty()
-        removed.list.value = stored?.removed.orEmpty()
-        seen = textOf(file)
-        if (stored == null) save()
+        if (!fresh) reloadIfChanged()
     }
 
     /**
@@ -114,20 +117,18 @@ class ScreenRegistry(
      */
     suspend fun reloadIfChanged(): Boolean = withContext(Dispatchers.IO) {
         saving.withLock {
-            val text = textOf(file)
-            if (text == null || text == seen) return@withLock false
-            val stored = try {
-                SignageJson.decodeFromString(RegistryFile.serializer(), text)
-            } catch (e: SerializationException) {
-                Log.warn(TAG, "Paired screens file is damaged: ${e.message}")
-                return@withLock false
-            }
-            ownerId = stored.ownerId
-            _screens.value = stored.screens
-            removed.list.value = stored.removed
-            seen = text
+            val stored = shared.changedElsewhere() ?: return@withLock false
+            take(stored)
+            loaded = true
             true
         }
+    }
+
+    /** Makes [stored] what this registry holds. */
+    private val take: (RegistryFile) -> Unit = { stored ->
+        ownerId = stored.ownerId
+        _screens.value = stored.screens
+        removed.list.value = stored.removed
     }
 
     fun screen(id: String): PairedScreen? = _screens.value.firstOrNull { it.id == id }
@@ -154,7 +155,12 @@ class ScreenRegistry(
         )
         _screens.update { list -> list.filterNot { it.id == screen.id } + screen }
         removed.list.update { list -> list.filterNot { it.id == screen.id } }
-        save()
+        save { stored ->
+            stored.copy(
+                screens = stored.screens.filterNot { it.id == screen.id } + screen,
+                removed = stored.removed.filterNot { it.id == screen.id },
+            )
+        }
         return token
     }
 
@@ -185,35 +191,34 @@ class ScreenRegistry(
     fun remove(id: String) {
         val old = screen(id)
         _screens.update { list -> list.filterNot { it.id == id } }
-        if (old != null) {
-            val entry = RemovedScreen(old.id, old.name, old.tokenSha256, clock())
-            removed.list.update { list -> list.filterNot { it.id == id } + entry }
+        val entry = old?.let { RemovedScreen(it.id, it.name, it.tokenSha256, clock()) }
+        if (entry != null) removed.list.update { list -> list.filterNot { it.id == id } + entry }
+        save { stored ->
+            stored.copy(
+                screens = stored.screens.filterNot { it.id == id },
+                removed = if (entry == null) stored.removed else stored.removed.filterNot { it.id == id } + entry,
+            )
         }
-        save()
     }
 
     private fun replace(screen: PairedScreen) {
         _screens.update { list -> list.map { if (it.id == screen.id) screen else it } }
-        save()
+        save { stored -> stored.copy(screens = stored.screens.map { if (it.id == screen.id) screen else it }) }
     }
 
     /**
      * Writes the list as it is when the write runs, not when it was asked for: saves run one at a
-     * time but not necessarily in order, and a list taken earlier could overwrite a newer one.
+     * time but not necessarily in order, and a list taken earlier could overwrite a newer one. When
+     * another computer has written [file] since it was seen here, [change] and any others still
+     * unwritten are made on top of what it wrote, so neither loses the other's.
      */
-    private fun save() {
+    private fun save(change: (RegistryFile) -> RegistryFile) {
+        unwritten.add(change)
         scope.launch(Dispatchers.IO) {
             saving.withLock {
-                val snapshot = RegistryFile(ownerId, _screens.value, removed.kept())
-                try {
-                    Files.createDirectories(file.parent)
-                    val next = file.resolveSibling("${file.fileName}.next")
-                    Files.writeString(next, SignageJson.encodeToString(RegistryFile.serializer(), snapshot))
-                    Files.move(next, file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE)
-                    seen = textOf(file)
-                } catch (e: IOException) {
-                    Log.error(TAG, "Could not save the paired screens: ${e.message}")
-                }
+                val changes = generateSequence { unwritten.poll() }.toList()
+                shared.changedElsewhere()?.let { theirs -> take(changes.fold(theirs) { file, each -> each(file) }) }
+                shared.write(RegistryFile(ownerId, _screens.value, removed.kept()))
             }
         }
     }
@@ -222,19 +227,12 @@ class ScreenRegistry(
         /** How long a removed screen's token is remembered: long enough for a screen left off for weeks. */
         const val REMOVED_KEEP_MS = 30L * 24 * 60 * 60 * 1000
 
-        private const val TAG = "Signage"
-
-        private fun textOf(file: Path): String? = try {
-            if (Files.exists(file)) Files.readString(file) else null
-        } catch (_: IOException) {
-            null
-        }
         private const val TOKEN_BYTES = 32
     }
 }
 
-/** The screens removed from a [ScreenRegistry], kept for [ScreenRegistry.REMOVED_KEEP_MS]; [changed] saves them. */
-class RemovedScreens internal constructor(private val clock: () -> Long, private val changed: () -> Unit) {
+/** The screens removed from a [ScreenRegistry], kept for [ScreenRegistry.REMOVED_KEEP_MS]; [taken] saves a take. */
+class RemovedScreens internal constructor(private val clock: () -> Long, private val taken: (id: String) -> Unit) {
     internal val list = MutableStateFlow<List<RemovedScreen>>(emptyList())
 
     /**
@@ -245,7 +243,7 @@ class RemovedScreens internal constructor(private val clock: () -> Long, private
         val hash = sha256Hex(token.toByteArray()).toByteArray()
         val found = kept().firstOrNull { MessageDigest.isEqual(it.tokenSha256.toByteArray(), hash) } ?: return null
         list.update { all -> all.filterNot { it.id == found.id } }
-        changed()
+        taken(found.id)
         return found
     }
 

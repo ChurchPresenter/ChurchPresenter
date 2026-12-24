@@ -18,6 +18,7 @@ import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.StandardCopyOption
 import java.security.MessageDigest
+import java.util.UUID
 
 /** What the Signage tab keeps between runs, apart from the paired screens themselves. */
 @Serializable
@@ -211,7 +212,8 @@ class SignageStore(private val dir: Path, private val cacheDir: Path = dir) {
     private fun <T> write(file: Path, serializer: KSerializer<T>, value: T) {
         try {
             Files.createDirectories(file.parent)
-            val next = file.resolveSibling("${file.fileName}.next")
+            // A name of its own: another computer sharing the folder may be saving at the same moment.
+            val next = file.resolveSibling("${file.fileName}.${UUID.randomUUID()}.next")
             Files.writeString(next, SignageJson.encodeToString(serializer, value))
             Files.move(next, file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE)
         } catch (e: IOException) {

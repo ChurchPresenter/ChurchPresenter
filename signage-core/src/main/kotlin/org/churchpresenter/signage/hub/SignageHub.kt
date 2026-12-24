@@ -1,6 +1,10 @@
 package org.churchpresenter.signage.hub
 
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.signage.core.Features
 import org.churchpresenter.signage.core.Manifest
@@ -37,6 +41,16 @@ class SignageHub(
     val pairing = PairingQueue(clock)
     val links = ScreenLinks(clock)
     private val published = ConcurrentHashMap<String, PublishedManifest>()
+    private val drops = MutableStateFlow(0)
+
+    /** Counts [disconnectAll]; a player's connection ends when this moves from what it opened at. */
+    val disconnects: StateFlow<Int> = drops.asStateFlow()
+
+    /**
+     * Ends every player's connection, so each looks again: this hub is being replaced, or signage
+     * turned off.
+     */
+    fun disconnectAll() = drops.update { it + 1 }
 
     /** Pairs a waiting player under [name]; false when it stopped waiting. */
     fun approve(playerId: String, name: String): Boolean {

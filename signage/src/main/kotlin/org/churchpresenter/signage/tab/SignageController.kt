@@ -168,7 +168,8 @@ class SignageController(
         scope.launch(io) {
             // An edit made before the first read changes what was saved, not the defaults.
             if (!loaded) loadSettings()
-            val settings = change(_state.value.settings)
+            // On top of what another computer saved since the last look, or its edit would be lost.
+            val settings = change(store.settingsChangedElsewhere() ?: _state.value.settings)
             store.saveSettings(settings)
             _state.update { it.copy(settings = settings) }
             publishAll()
