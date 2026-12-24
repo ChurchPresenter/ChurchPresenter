@@ -219,6 +219,7 @@ registers them; `{name}` is a path parameter.
 | Route | Auth | Dev mode | Notes |
 |-------|------|----------|-------|
 | `WS /api/signage/ws` | Player token | dev | The player's control channel; see [Signage Players](#signage-players) |
+| `GET /api/signage/instance` | Player token | dev | Which computer this is, as plain text, to a player connected to several |
 | `GET /api/signage/manifest` | Player token | dev | Its manifest; version in `ETag` |
 | `GET /api/signage/files/{sha256}` | Player token | dev | A file of its manifest, by SHA-256 |
 | `GET /api/signage/agent/{platform}` | Player token | dev | The player build it was offered, for its own platform |
@@ -1707,6 +1708,9 @@ as below.
   `override`, `identify`, `refresh` and `released`, and reports `status`. A player that lists
   `preview` in its hello is sent `preview_request` while the Signage tab is open and answers
   `preview`; one that lists `update` can be sent `update_available` and reports `update_progress`.
+- `GET /api/signage/instance` — a random id for this running ChurchPresenter, as plain text. A player
+  connected to every computer sharing a signage folder uses it to tell them apart. Like the other
+  signage routes it answers `503` for the moment before the paired screens have been read.
 - `GET /api/signage/manifest` — that player's manifest as JSON, its version in the `ETag` header;
   `404` before anything is published to it.
 - `GET /api/signage/files/{sha256}` — one file of that manifest; `404` for any other hash.
