@@ -1,8 +1,13 @@
 package org.churchpresenter.calendar
 
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.yield
 import java.io.File
 import java.nio.file.Files
@@ -52,6 +57,57 @@ class CalendarFileWatcherTest {
         CalendarFileWatcher(File(folder, "missing")).run(onChanged = { heard = true })
 
         assertFalse(heard)
+    }
+
+    @Test
+    fun `both files are noticed by looking, whether or not events arrive`() = runBlocking {
+        File(folder, CALENDAR_FILE).writeText("{}")
+        val calendar = CompletableDeferred<Unit>()
+        val presets = CompletableDeferred<Unit>()
+        val job = launch(Dispatchers.IO) {
+            CalendarFileWatcher(folder, pollMs = 20).run({ calendar.complete(Unit) }, { presets.complete(Unit) })
+        }
+        withTimeout(WAIT_MS) {
+            // Written again until heard: the watcher may not have taken its first look yet.
+            var edit = 0
+            while (!calendar.isCompleted || !presets.isCompleted) {
+                edit++
+                if (!calendar.isCompleted) File(folder, CALENDAR_FILE).writeText("x".repeat(edit))
+                if (!presets.isCompleted) File(folder, PRESET_FILE).writeText("x".repeat(edit))
+                delay(100)
+            }
+        }
+        job.cancelAndJoin()
+    }
+
+    @Test
+    fun `an event for a file that has gone is read once, not for ever`() = runTest {
+        val watcher = CalendarFileWatcher(folder)
+
+        assertEquals(1, watcher.hear(Event(CALENDAR_FILE)).calendar)
+        assertEquals(0, watcher.hear(Event(CALENDAR_FILE)).calendar)
+    }
+
+    @Test
+    fun `a change to the calendar alone does not reload the presets`() = runBlocking {
+        File(folder, CALENDAR_FILE).writeText("{}")
+        File(folder, PRESET_FILE).writeText("{}")
+        File(folder, "notes.txt").writeText("not one of the two")
+        val calendar = CompletableDeferred<Unit>()
+        var presets = 0
+        val job = launch(Dispatchers.IO) {
+            CalendarFileWatcher(folder, pollMs = 20).run({ calendar.complete(Unit) }, { presets++ })
+        }
+        withTimeout(WAIT_MS) {
+            var edit = 0
+            while (!calendar.isCompleted) {
+                File(folder, CALENDAR_FILE).writeText("x".repeat(++edit))
+                delay(100)
+            }
+        }
+        job.cancelAndJoin()
+
+        assertEquals(0, presets)
     }
 
     @Test
@@ -136,5 +192,20 @@ class CalendarFileWatcherTest {
 
         assertEquals(0, heard.calendar)
         assertEquals(0, heard.presets)
+    }
+
+    @Test
+    fun `an edit that leaves the file the same length is still somebody else's`() = runTest {
+        val watcher = CalendarFileWatcher(folder)
+        File(folder, CALENDAR_FILE).writeText("{\"a\":1}")
+        watcher.savedHere()
+
+        File(folder, CALENDAR_FILE).writeText("{\"a\":2}")
+
+        assertEquals(1, watcher.hear(Event(CALENDAR_FILE)).calendar)
+    }
+
+    private companion object {
+        const val WAIT_MS = 30_000L
     }
 }

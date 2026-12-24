@@ -8,6 +8,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.churchpresenter.sharedui.utils.FOLDER_POLL_MS
 import org.churchpresenter.sharedui.utils.folderStamps
 import org.churchpresenter.sharedui.utils.pollForChanges
 import java.io.File
@@ -41,6 +42,8 @@ import kotlin.coroutines.coroutineContext
 class CalendarFileWatcher(
     private val folder: File,
     private val io: CoroutineDispatcher = Dispatchers.IO,
+    /** How often the files are looked at, beside waiting for events. */
+    private val pollMs: Long = FOLDER_POLL_MS,
 ) {
     /** A digest of each file as this window last wrote or read it — see [savedHere]. */
     private val lastWrittenHere = ConcurrentHashMap<String, String>()
@@ -68,7 +71,7 @@ class CalendarFileWatcher(
     private suspend fun poll(onChanged: suspend () -> Unit, onPresetsChanged: suspend () -> Unit) {
         val names = listOf(CALENDAR_FILE, PRESET_FILE)
         withContext(io) { names.forEach { lastWrittenHere.putIfAbsent(it, digestOf(File(folder, it))) } }
-        pollForChanges({ folderStamps(folder, recursive = false) { it in names } }, io = io) {
+        pollForChanges({ folderStamps(folder, recursive = false) { it in names } }, pollMs, io) {
             if (withContext(io) { changedElsewhere(CALENDAR_FILE) }) onChanged()
             if (withContext(io) { changedElsewhere(PRESET_FILE) }) onPresetsChanged()
         }

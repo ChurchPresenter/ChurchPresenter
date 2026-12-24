@@ -120,6 +120,38 @@ class CompanionServerSignageTest {
     }
 
     @Test
+    fun aPlayerCanAskWhichComputerItReached() = runBlocking<Unit> {
+        val token = paired()
+        val response = client.get(url("/instance")) { bearerAuth(token) }
+        assertEquals(hub.instanceId, response.bodyAsText())
+        assertEquals(401, client.get(url("/instance")).status.value)
+    }
+
+    @Test
+    fun beforeThePairedScreensAreReadNoTokenIsJudged() = runBlocking<Unit> {
+        server.signage = SignageHub(dir.resolve("later"), "Main PC", scope, updates = updates)
+        assertEquals(503, client.get(url("/manifest")) { bearerAuth("anyone") }.status.value)
+    }
+
+    @Test
+    fun replacingTheHubOrTurningSignageOffLetsThePlayersGo() = runBlocking<Unit> {
+        val token = paired()
+        suspend fun closedBy(action: () -> Unit) {
+            client.webSocket(urlString = "ws://127.0.0.1:$port/api/signage/ws", request = { bearerAuth(token) }) {
+                say(hello(code = null))
+                withTimeout(WAIT_MS) { hub.links.links.first { "player-1" in it } }
+                action()
+                while (hear() != null) Unit
+                assertEquals(CloseReason.Codes.GOING_AWAY.code, closeReason.await()?.code)
+            }
+            withTimeout(WAIT_MS) { hub.links.links.first { "player-1" !in it } }
+        }
+        closedBy { server.signage = SignageHub(dir.resolve("other"), "Main PC", scope, updates = updates) }
+        server.signage = hub
+        closedBy { server.signageEnabled = false }
+    }
+
+    @Test
     fun anUnknownTokenIsRefusedBeforeAnything() = runBlocking<Unit> {
         assertEquals(401, client.get(url("/manifest")) { bearerAuth("nobody") }.status.value)
         assertEquals(401, client.get(url("/manifest")).status.value, "no token at all")

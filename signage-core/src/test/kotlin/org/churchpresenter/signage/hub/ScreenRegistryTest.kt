@@ -6,8 +6,10 @@ import kotlinx.coroutines.test.runTest
 import org.churchpresenter.signage.core.Platform
 import java.security.SecureRandom
 import kotlin.io.path.ExperimentalPathApi
+import kotlin.io.path.createDirectory
 import kotlin.io.path.createTempDirectory
 import kotlin.io.path.deleteRecursively
+import kotlin.io.path.isDirectory
 import kotlin.io.path.readText
 import kotlin.io.path.writeText
 import kotlin.test.AfterTest
@@ -113,6 +115,40 @@ class ScreenRegistryTest {
         repeat(SCREENS) { registry.pair(pending(id = "p$it"), "Screen $it") }
         scope.settle()
         assertEquals(SCREENS, registry().also { it.load() }.screens.value.size)
+    }
+
+    @Test
+    fun twoComputersSavingAtOnceKeepEachOthersScreens() = runTest {
+        val here = registry().also { it.load() }
+        scope.settle()
+        val there = registry().also { it.load() }
+        there.pair(pending(id = "theirs"), "Hall")
+        scope.settle()
+        // Saved here without having looked at what the other wrote.
+        here.pair(pending(id = "mine"), "Lobby")
+        scope.settle()
+
+        val both = registry().also { it.load() }.screens.value.map { it.name }.toSet()
+        assertEquals(setOf("Hall", "Lobby"), both)
+        assertEquals(setOf("Hall", "Lobby"), here.screens.value.map { it.name }.toSet())
+    }
+
+    @Test
+    fun aFileThatCannotBeReadIsNeverReplaced() = runTest {
+        // A folder where the file should be: there, and unreadable.
+        file.createDirectory()
+        val registry = registry().also { it.load() }
+        scope.settle()
+        assertFalse(registry.loaded)
+        assertEquals("", registry.ownerId)
+        assertTrue(file.isDirectory())
+    }
+
+    @Test
+    fun aDamagedFileIsKeptBesideTheNewOne() = runTest {
+        file.writeText("{ not json")
+        registry().load()
+        assertEquals("{ not json", dir.resolve("screens.json.damaged").readText())
     }
 
     @Test

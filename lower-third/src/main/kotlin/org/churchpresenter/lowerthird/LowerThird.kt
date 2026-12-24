@@ -22,6 +22,7 @@ import io.github.alexzhirkevich.compottie.LottieCompositionSpec
 import io.github.alexzhirkevich.compottie.rememberLottieComposition
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.withContext
 import org.churchpresenter.atem.AtemClient
@@ -205,18 +206,15 @@ fun LowerThirdTab(
 /** Watches the lower-third folder and bumps [LowerThirdUiState.refreshKey] when a `.json` in it changes. */
 @Composable
 private fun WatchLowerThirdFolder(lottieFolder: String, ui: LowerThirdUiState) {
-    // Another computer's writes to a shared folder do not always raise events, so it is looked at too.
-    LaunchedEffect(lottieFolder) {
-        if (lottieFolder.isEmpty()) return@LaunchedEffect
-        val read = {
-            folderStamps(File(lottieFolder), recursive = false) { it.endsWith(".json", ignoreCase = true) }
-        }
-        pollForChanges(read) { ui.refreshKey++ }
-    }
     // Watch for external file changes (add/remove via file explorer, etc.)
     LaunchedEffect(lottieFolder) {
         if (lottieFolder.isEmpty()) return@LaunchedEffect
         val folder = File(lottieFolder)
+        // Another computer's writes to a shared folder do not always raise events, so it is looked at too.
+        launch {
+            val read = { folderStamps(folder, recursive = false) { it.endsWith(".json", ignoreCase = true) } }
+            pollForChanges(read) { ui.refreshKey++ }
+        }
         withContext(Dispatchers.IO) {
             if (!folder.isDirectory) return@withContext
             try {
