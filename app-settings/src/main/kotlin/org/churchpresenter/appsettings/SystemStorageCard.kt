@@ -66,6 +66,8 @@ import org.churchpresenter.strings.generated.resources.shortcut_unbound
 import org.churchpresenter.strings.generated.resources.signage_storage
 import org.churchpresenter.strings.generated.resources.songs
 import org.churchpresenter.strings.generated.resources.system_storage
+import org.churchpresenter.strings.generated.resources.system_storage_check_folders
+import org.churchpresenter.strings.generated.resources.system_storage_check_folders_hint
 import org.churchpresenter.strings.generated.resources.system_storage_linked_count
 import org.churchpresenter.strings.generated.resources.system_storage_needs_attention_count
 import org.churchpresenter.strings.generated.resources.system_storage_status_file_count
@@ -376,6 +378,15 @@ internal fun SystemStorageCard(
             if (index < folders.lastIndex) {
                 HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = ROW_LINE_ALPHA))
             }
+        }
+        HorizontalDivider(color = AppTheme.colors.outlineVariant)
+        Box(modifier = Modifier.padding(horizontal = STORAGE_ROW_PADDING)) {
+            GeneralToggleRow(
+                label = Res.string.system_storage_check_folders,
+                hint = stringResource(Res.string.system_storage_check_folders_hint),
+                checked = settings.checkSharedFolders,
+                onCheckedChange = { on -> onSettingsChange { s -> s.copy(checkSharedFolders = on) } },
+            )
         }
     }
 }

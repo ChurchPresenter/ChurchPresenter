@@ -43,7 +43,9 @@ class FolderPollTest {
         var holds: String? = "first"
         val heard = mutableListOf<String>()
         val dispatcher = StandardTestDispatcher(testScheduler)
-        val job = launch { pollForChanges({ holds }, intervalMs = STEP, io = dispatcher) { heard += it } }
+        val job = launch {
+            pollForChanges({ holds }, intervalMs = STEP, io = dispatcher, enabled = { true }) { heard += it }
+        }
         suspend fun look() {
             advanceTimeBy(STEP)
             runCurrent()
@@ -70,6 +72,25 @@ class FolderPollTest {
         look()
         look()
         assertEquals(listOf("written", "edited"), heard)
+        job.cancel()
+    }
+
+    @Test
+    fun `nothing is read while checking is off, and turning it on reports what is there`() = runTest {
+        var on = false
+        var reads = 0
+        val heard = mutableListOf<String>()
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        val read = { "written".also { reads++ } }
+        val job = launch { pollForChanges(read, STEP, dispatcher, { on }) { heard += it } }
+        advanceTimeBy(STEP * 3)
+        runCurrent()
+        assertEquals(0, reads)
+
+        on = true
+        advanceTimeBy(STEP * 3)
+        runCurrent()
+        assertEquals(listOf("written"), heard)
         job.cancel()
     }
 

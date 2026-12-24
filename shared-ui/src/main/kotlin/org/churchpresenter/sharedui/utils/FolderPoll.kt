@@ -28,6 +28,14 @@ private const val COST_FACTOR = 20L
 
 private const val NANOS_PER_MS = 1_000_000L
 
+/**
+ * Whether folders that already have a watcher are looked at as well: the app keeps this at the
+ * user's "check shared folders" setting. Off, only what has no watcher is looked at.
+ */
+object FolderChecks {
+    @Volatile var enabled: Boolean = false
+}
+
 /** A file as a look at its folder sees it. */
 data class FileStamp(val size: Long, val modifiedMs: Long)
 
@@ -62,19 +70,21 @@ fun folderStamps(folder: File, recursive: Boolean, accept: (name: String) -> Boo
  * Calls [onChange] each time what [read] returns differs from before and has stood still for one
  * more look, so a copy in progress is not reported half-written. Runs until cancelled. A null from
  * [read] (the folder is gone, the share dropped) is not reported: what was there is kept until it is
- * back.
+ * back. While [enabled] says no, nothing is read; turned on, what the folder holds is reported once.
  */
 suspend fun <T : Any> pollForChanges(
     read: () -> T?,
     intervalMs: Long = FOLDER_POLL_MS,
     io: CoroutineDispatcher = Dispatchers.IO,
+    enabled: () -> Boolean = { FolderChecks.enabled },
     onChange: suspend (T) -> Unit,
 ) {
-    var reported = withContext(io) { read() }
+    var reported = if (enabled()) withContext(io) { read() } else null
     var previous = reported
     var cost = 0L
     while (currentCoroutineContext().isActive) {
         delay(maxOf(intervalMs, cost * COST_FACTOR))
+        if (!enabled()) continue
         val started = System.nanoTime()
         val now = withContext(io) { read() }
         cost = (System.nanoTime() - started) / NANOS_PER_MS

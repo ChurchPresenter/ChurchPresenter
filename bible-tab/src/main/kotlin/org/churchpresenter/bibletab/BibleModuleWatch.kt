@@ -17,7 +17,8 @@ internal fun BibleViewModel.watchModules() {
     val names = appSettings.bibleSettings.translationList().map { it.fileName }.filter { it.isNotEmpty() }.toSet()
     if (remoteModeActive || folder.isEmpty() || names.isEmpty()) return
     moduleWatch = viewModelScope.launch(Dispatchers.IO) {
-        pollForChanges(read = { folderStamps(File(folder), recursive = false) { it in names } }) {
+        // Always: unlike the other folders, nothing else watches this one.
+        pollForChanges(read = { folderStamps(File(folder), recursive = false) { it in names } }, enabled = { true }) {
             viewModelScope.launch { loadBibles() }
         }
     }

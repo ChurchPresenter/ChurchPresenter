@@ -289,10 +289,10 @@ class SystemSettingsTabTest {
             }
         }
 
-        // Analytics is the seventh switch declared, after launch-at-login, start-hidden, hide-cursor,
-        // smooth web output, overlay-end-clears and focus-search-on-open. Preview mode is not here:
-        // it is in the sidebar's dev box.
-        onAllNodes(isToggleable())[6].performScrollTo().performClick()
+        // Analytics is the eighth switch, after check-shared-folders (under the folders), launch-at-login,
+        // start-hidden, hide-cursor, smooth web output, overlay-end-clears and focus-search-on-open.
+        // Preview mode is not here: it is in the sidebar's dev box.
+        onAllNodes(isToggleable())[7].performScrollTo().performClick()
         waitForIdle()
 
         assertEquals(true, applied?.analyticsReportingEnabled, "clicking the off analytics switch turns reporting on")
@@ -356,11 +356,11 @@ class SystemSettingsTabTest {
             }
         }
 
-        onAllNodes(isToggleable()).assertCountEquals(8)
-        // Launch-at-login is declared first. The switch follows the OS registration, not the click:
+        onAllNodes(isToggleable()).assertCountEquals(9)
+        // Launch-at-login follows the storage card's switch. The switch follows the OS registration, not the click:
         // it can only turn on if setEnabled() reported success, which cannot happen here — so this
         // cannot race the coroutine the click starts.
-        onAllNodes(isToggleable())[0].performScrollTo().performClick()
+        onAllNodes(isToggleable())[1].performScrollTo().performClick()
         waitForIdle()
         onAllNodes(isToggleable() and isOn()).assertCountEquals(0)
     }

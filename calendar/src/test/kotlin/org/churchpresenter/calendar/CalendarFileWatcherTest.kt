@@ -9,6 +9,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.yield
+import org.churchpresenter.sharedui.utils.FolderChecks
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.StandardWatchEventKinds
@@ -25,6 +26,7 @@ class CalendarFileWatcherTest {
 
     @AfterTest
     fun cleanUp() {
+        FolderChecks.enabled = false
         folder.deleteRecursively()
     }
 
@@ -61,6 +63,7 @@ class CalendarFileWatcherTest {
 
     @Test
     fun `both files are noticed by looking, whether or not events arrive`() = runBlocking {
+        FolderChecks.enabled = true
         File(folder, CALENDAR_FILE).writeText("{}")
         val calendar = CompletableDeferred<Unit>()
         val presets = CompletableDeferred<Unit>()
@@ -90,6 +93,7 @@ class CalendarFileWatcherTest {
 
     @Test
     fun `a change to the calendar alone does not reload the presets`() = runBlocking {
+        FolderChecks.enabled = true
         File(folder, CALENDAR_FILE).writeText("{}")
         File(folder, PRESET_FILE).writeText("{}")
         File(folder, "notes.txt").writeText("not one of the two")
