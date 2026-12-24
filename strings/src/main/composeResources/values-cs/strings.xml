@@ -1015,6 +1015,8 @@
     <string name="song_folder_with_count">%1$s (%2$d písní)</string>
     <string name="system_storage">Úložiště</string>
     <string name="system_storage_subtitle">Kde Church Presenter hledá váš obsah</string>
+    <string name="system_storage_check_folders">Kontrolovat změny ve sdílených složkách</string>
+    <string name="system_storage_check_folders_hint">Každých několik sekund zkontroluje složky s písněmi, obrázky, spodní třetinou a kalendářem.</string>
     <string name="system_storage_linked_count">%1$d propojeno</string>
     <string name="system_storage_needs_attention_count">%1$d vyžaduje pozornost</string>
     <string name="system_storage_status_not_found">Složka nenalezena</string>

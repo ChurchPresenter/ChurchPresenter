@@ -1482,6 +1482,8 @@
     <string name="song_folder_with_count">%1$s (%2$d ilahi)</string>
     <string name="system_storage">Depolama</string>
     <string name="system_storage_subtitle">Church Presenter içeriğinizi nerede arıyor</string>
+    <string name="system_storage_check_folders">Paylaşılan klasörlerdeki değişiklikleri denetle</string>
+    <string name="system_storage_check_folders_hint">Şarkı, resim, alt bant ve takvim klasörlerini birkaç saniyede bir denetler.</string>
     <string name="system_storage_linked_count">%1$d bağlı</string>
     <string name="system_storage_needs_attention_count">%1$d ilgi gerektiriyor</string>
     <string name="system_storage_status_not_found">Klasör bulunamadı</string>

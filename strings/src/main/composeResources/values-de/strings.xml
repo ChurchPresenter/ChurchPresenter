@@ -966,6 +966,8 @@
     <string name="song_folder_with_count">%1$s (%2$d Lieder)</string>
     <string name="system_storage">Speicher</string>
     <string name="system_storage_subtitle">Wo Church Presenter nach Ihren Inhalten sucht</string>
+    <string name="system_storage_check_folders">Freigegebene Ordner auf Änderungen prüfen</string>
+    <string name="system_storage_check_folders_hint">Prüft die Ordner für Lieder, Bilder, unteres Drittel und Kalender alle paar Sekunden.</string>
     <string name="system_storage_linked_count">%1$d verknüpft</string>
     <string name="system_storage_needs_attention_count">%1$d benötigen Aufmerksamkeit</string>
     <string name="system_storage_status_not_found">Ordner nicht gefunden</string>

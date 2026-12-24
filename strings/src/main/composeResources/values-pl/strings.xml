@@ -965,6 +965,8 @@
     <string name="song_folder_with_count">%1$s (%2$d piosenek)</string>
     <string name="system_storage">Pamięć</string>
     <string name="system_storage_subtitle">Gdzie Church Presenter szuka Twoich treści</string>
+    <string name="system_storage_check_folders">Sprawdzaj zmiany w folderach udostępnionych</string>
+    <string name="system_storage_check_folders_hint">Co kilka sekund sprawdza foldery pieśni, obrazów, dolnej trzeciej i kalendarza.</string>
     <string name="system_storage_linked_count">%1$d powiązanych</string>
     <string name="system_storage_needs_attention_count">%1$d wymaga uwagi</string>
     <string name="system_storage_status_not_found">Nie znaleziono folderu</string>

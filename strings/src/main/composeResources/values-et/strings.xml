@@ -1297,6 +1297,8 @@
     <string name="song_folder_with_count">%1$s (%2$d laulu)</string>
     <string name="system_storage">Salvestusruum</string>
     <string name="system_storage_subtitle">Kust Church Presenter sinu sisu otsib</string>
+    <string name="system_storage_check_folders">Kontrolli jagatud kaustade muudatusi</string>
+    <string name="system_storage_check_folders_hint">Kontrollib laulude, piltide, alumise kolmandiku ja kalendri kaustu iga mõne sekundi järel.</string>
     <string name="system_storage_linked_count">%1$d ühendatud</string>
     <string name="system_storage_needs_attention_count">%1$d vajab tähelepanu</string>
     <string name="system_storage_status_not_found">Kausta ei leitud</string>

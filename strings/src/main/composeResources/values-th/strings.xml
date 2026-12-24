@@ -1481,6 +1481,8 @@
     <string name="song_folder_with_count">%1$s (%2$d เพลง)</string>
     <string name="system_storage">ที่จัดเก็บ</string>
     <string name="system_storage_subtitle">Church Presenter ค้นหาเนื้อหาของคุณจากที่ใด</string>
+    <string name="system_storage_check_folders">ตรวจหาการเปลี่ยนแปลงในโฟลเดอร์ที่แชร์</string>
+    <string name="system_storage_check_folders_hint">ตรวจโฟลเดอร์เพลง ภาพ แถบล่าง และปฏิทินทุกสองสามวินาที</string>
     <string name="system_storage_linked_count">เชื่อมโยงแล้ว %1$d</string>
     <string name="system_storage_needs_attention_count">ต้องตรวจสอบ %1$d</string>
     <string name="system_storage_status_not_found">ไม่พบโฟลเดอร์</string>

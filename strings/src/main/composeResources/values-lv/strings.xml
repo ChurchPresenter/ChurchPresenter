@@ -1483,6 +1483,8 @@
     <string name="song_folder_with_count">%1$s (%2$d dziesmas)</string>
     <string name="system_storage">Krātuve</string>
     <string name="system_storage_subtitle">Kur Church Presenter meklē jūsu saturu</string>
+    <string name="system_storage_check_folders">Pārbaudīt izmaiņas koplietotajās mapēs</string>
+    <string name="system_storage_check_folders_hint">Ik pēc dažām sekundēm pārbauda dziesmu, attēlu, apakšjoslas un kalendāra mapes.</string>
     <string name="system_storage_linked_count">%1$d saistītas</string>
     <string name="system_storage_needs_attention_count">%1$d nepieciešama uzmanība</string>
     <string name="system_storage_status_not_found">Mape nav atrasta</string>

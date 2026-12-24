@@ -1482,6 +1482,8 @@
     <string name="song_folder_with_count">%1$s (%2$d awit)</string>
     <string name="system_storage">Imbakan</string>
     <string name="system_storage_subtitle">Kung saan hinahanap ng Church Presenter ang iyong nilalaman</string>
+    <string name="system_storage_check_folders">Suriin ang mga pagbabago sa mga nakabahaging folder</string>
+    <string name="system_storage_check_folders_hint">Sinusuri ang mga folder ng awit, larawan, lower third, at kalendaryo tuwing ilang segundo.</string>
     <string name="system_storage_linked_count">%1$d naka-link</string>
     <string name="system_storage_needs_attention_count">%1$d kailangang asikasuhin</string>
     <string name="system_storage_status_not_found">Hindi nahanap ang folder</string>

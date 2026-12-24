@@ -1482,6 +1482,8 @@
     <string name="song_folder_with_count">%1$s (%2$d qoʻshiq)</string>
     <string name="system_storage">Saqlash</string>
     <string name="system_storage_subtitle">Church Presenter kontentingizni qayerdan qidiradi</string>
+    <string name="system_storage_check_folders">Umumiy jildlardagi oʻzgarishlarni tekshirish</string>
+    <string name="system_storage_check_folders_hint">Qoʻshiq, rasm, pastki titr va taqvim jildlarini har bir necha soniyada tekshiradi.</string>
     <string name="system_storage_linked_count">%1$d ulangan</string>
     <string name="system_storage_needs_attention_count">%1$d e'tibor talab qiladi</string>
     <string name="system_storage_status_not_found">Papka topilmadi</string>

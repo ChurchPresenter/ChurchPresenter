@@ -1004,6 +1004,8 @@
     <string name="song_folder_with_count">%1$s (%2$d песен)</string>
     <string name="system_storage">Хранилище</string>
     <string name="system_storage_subtitle">Где Church Presenter ищет ваш контент</string>
+    <string name="system_storage_check_folders">Проверять изменения в общих папках</string>
+    <string name="system_storage_check_folders_hint">Проверяет папки песен, изображений, нижней трети и календаря каждые несколько секунд.</string>
     <string name="system_storage_linked_count">%1$d подключено</string>
     <string name="system_storage_needs_attention_count">%1$d требует внимания</string>
     <string name="system_storage_status_not_found">Папка не найдена</string>

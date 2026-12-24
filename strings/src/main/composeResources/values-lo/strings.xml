@@ -1481,6 +1481,8 @@
     <string name="song_folder_with_count">%1$s (%2$d ເພງ)</string>
     <string name="system_storage">ບ່ອນເກັບຂໍ້ມູນ</string>
     <string name="system_storage_subtitle">Church Presenter ຄົ້ນຫາເນື້ອຫາຂອງທ່ານຢູ່ໃສ</string>
+    <string name="system_storage_check_folders">ກວດການປ່ຽນແປງໃນໂຟນເດີທີ່ແບ່ງປັນ</string>
+    <string name="system_storage_check_folders_hint">ກວດໂຟນເດີເພງ, ຮູບພາບ, ແຖບລຸ່ມ ແລະ ປະຕິທິນ ທຸກໆສອງສາມວິນາທີ.</string>
     <string name="system_storage_linked_count">ເຊື່ອມຕໍ່ແລ້ວ %1$d</string>
     <string name="system_storage_needs_attention_count">ຕ້ອງກວດສອບ %1$d</string>
     <string name="system_storage_status_not_found">ບໍ່ພົບໂຟນເດີ</string>

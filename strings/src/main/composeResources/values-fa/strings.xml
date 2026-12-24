@@ -1482,6 +1482,8 @@
     <string name="song_folder_with_count">%1$s (%2$d سرود)</string>
     <string name="system_storage">فضای ذخیره‌سازی</string>
     <string name="system_storage_subtitle">Church Presenter محتوای شما را کجا جست‌وجو می‌کند</string>
+    <string name="system_storage_check_folders">بررسی تغییرات پوشه‌های اشتراکی</string>
+    <string name="system_storage_check_folders_hint">پوشه‌های سرود، تصاویر، نوار پایین و تقویم را هر چند ثانیه بررسی می‌کند.</string>
     <string name="system_storage_linked_count">%1$d متصل</string>
     <string name="system_storage_needs_attention_count">%1$d نیاز به توجه دارد</string>
     <string name="system_storage_status_not_found">پوشه پیدا نشد</string>
