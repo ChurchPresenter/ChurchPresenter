@@ -2,9 +2,11 @@ package org.churchpresenter.calendar
 
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -20,7 +22,6 @@ import java.nio.file.WatchService
 import java.security.MessageDigest
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
-import kotlin.coroutines.coroutineContext
 
 /**
  * Watches `calendar.json` and `presets.json` for a write this window did not make.
@@ -94,19 +95,26 @@ class CalendarFileWatcher(
         }
     }
 
+    /**
+     * The whole wait is made on [io], and the caller, on the event thread, is resumed only when
+     * something did happen: coming back after every empty look woke it five times a second for as long
+     * as the app ran (CHURCH-PRESENTER-DESKTOP-R5).
+     */
     private suspend fun watch(onChanged: suspend () -> Unit, onPresetsChanged: suspend () -> Unit) {
-        val service = withContext(io) { openWatch() } ?: return
-        try {
-            while (coroutineContext.isActive) {
-                val key = withContext(io) { service.poll(POLL_MS, TimeUnit.MILLISECONDS) } ?: continue
-                val events = key.pollEvents()
-                key.reset()
-                report(events, onChanged, onPresetsChanged)
+        flow {
+            val service = openWatch() ?: return@flow
+            try {
+                while (currentCoroutineContext().isActive) {
+                    val key = service.poll(POLL_MS, TimeUnit.MILLISECONDS) ?: continue
+                    val events = key.pollEvents()
+                    key.reset()
+                    emit(events)
+                }
+            } finally {
+                // Closing waits for the watch's own thread to stop, hundreds of milliseconds on Windows.
+                runCatching { service.close() }
             }
-        } finally {
-            // Closing waits for the watch's own thread to stop, hundreds of milliseconds on Windows.
-            withContext(NonCancellable + io) { runCatching { service.close() } }
-        }
+        }.flowOn(io).collect { report(it, onChanged, onPresetsChanged) }
     }
 
     /** A watch on [folder], or null when there is no folder or it cannot be watched. */

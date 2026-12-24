@@ -1,6 +1,7 @@
 package org.churchpresenter.calendar
 
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
@@ -14,6 +15,8 @@ import java.io.File
 import java.nio.file.Files
 import java.nio.file.StandardWatchEventKinds
 import java.nio.file.WatchEvent
+import java.util.concurrent.atomic.AtomicInteger
+import kotlin.coroutines.CoroutineContext
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -114,6 +117,38 @@ class CalendarFileWatcherTest {
         assertEquals(0, presets)
     }
 
+    /** Counts the times a coroutine is resumed on it, as the event thread would be. */
+    private class Counting : CoroutineDispatcher() {
+        val resumed = AtomicInteger()
+
+        override fun dispatch(context: CoroutineContext, block: Runnable) {
+            resumed.incrementAndGet()
+            Dispatchers.Default.dispatch(context, block)
+        }
+    }
+
+    @Test
+    fun `a quiet folder does not wake the caller, and a change to it still arrives`() = runBlocking {
+        val caller = Counting()
+        val heard = CompletableDeferred<Unit>()
+        val job = launch(caller) {
+            CalendarFileWatcher(folder, pollMs = WAIT_MS * 10).run({ heard.complete(Unit) })
+        }
+        delay(SETTLE_MS)
+        val before = caller.resumed.get()
+        delay(SETTLE_MS)
+        assertEquals(before, caller.resumed.get(), "nothing happened, so nothing to come back for")
+
+        withTimeout(WAIT_MS) {
+            var edit = 0
+            while (!heard.isCompleted) {
+                File(folder, CALENDAR_FILE).writeText("x".repeat(++edit))
+                delay(WRITE_EVERY_MS)
+            }
+        }
+        job.cancelAndJoin()
+    }
+
     @Test
     fun `the watch stops when the window closes`() = runTest {
         val job = launch { CalendarFileWatcher(folder).run(onChanged = {}) }
@@ -211,5 +246,7 @@ class CalendarFileWatcherTest {
 
     private companion object {
         const val WAIT_MS = 30_000L
+        const val SETTLE_MS = 600L
+        const val WRITE_EVERY_MS = 2_000L
     }
 }
