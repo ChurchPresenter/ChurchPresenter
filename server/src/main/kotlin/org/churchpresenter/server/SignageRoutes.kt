@@ -52,6 +52,11 @@ private const val TAG = "Signage"
 internal fun Route.signageRoutes(server: CompanionServer) {
     route(SIGNAGE_ROOT) {
         install(SignageGate) { this.server = server }
+        // A player connected to another computer sharing this setup asks, to tell the two apart.
+        get("/instance") {
+            call.signageScreen(server) ?: return@get
+            call.respondText(server.signage?.instanceId.orEmpty())
+        }
         get("/manifest") {
             val screen = call.signageScreen(server) ?: return@get
             val published = server.signage?.published(screen.id)

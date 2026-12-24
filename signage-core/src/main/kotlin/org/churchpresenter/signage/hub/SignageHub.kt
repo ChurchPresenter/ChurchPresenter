@@ -17,6 +17,7 @@ import org.churchpresenter.signage.core.UpdateState
 import org.churchpresenter.signage.core.version
 import java.io.IOException
 import java.nio.file.Path
+import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 
 /** A screen's manifest as last written, with the file each of its hashes is served from. */
@@ -37,6 +38,9 @@ class SignageHub(
     clock: () -> Long = System::currentTimeMillis,
     val updates: AgentUpdates = AgentUpdates(dir.resolve(BUILDS_DIR)),
 ) {
+    /** Tells this running ChurchPresenter from another one that shares its screens. */
+    val instanceId: String = UUID.randomUUID().toString()
+
     val registry = ScreenRegistry(dir.resolve(REGISTRY_FILE), scope, clock)
     val pairing = PairingQueue(clock)
     val links = ScreenLinks(clock)
