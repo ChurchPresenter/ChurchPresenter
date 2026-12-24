@@ -1966,6 +1966,8 @@
     <!-- System Settings - storage list -->
     <string name="system_storage">Vāhi vaiiho</string>
     <string name="system_storage_subtitle">I hea te Church Presenter e ʻimi ai i tō ʻoe mau mea</string>
+    <string name="system_storage_check_folders">Hiʻopoʻa i te mau tauiraʻa i roto i te mau vairaa ʻōpahia</string>
+    <string name="system_storage_check_folders_hint">E hiʻopoʻa i te mau vairaa hīmene, hōhoʻa, bandeau i raro e tārena mahana i te tahi mau tetoni atoʻa.</string>
     <string name="system_storage_linked_count">%1$d tei tūatihia</string>
     <string name="system_storage_needs_attention_count">%1$d e titau i te hiʻopoʻaraʻa</string>
     <string name="system_storage_status_not_found">ʻAita te dossier i ʻitehia</string>

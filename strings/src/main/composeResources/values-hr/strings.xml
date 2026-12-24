@@ -1483,6 +1483,8 @@
     <string name="song_folder_with_count">%1$s (%2$d pjesama)</string>
     <string name="system_storage">Pohrana</string>
     <string name="system_storage_subtitle">Gdje Church Presenter traži vaš sadržaj</string>
+    <string name="system_storage_check_folders">Provjeravaj promjene u dijeljenim mapama</string>
+    <string name="system_storage_check_folders_hint">Svakih nekoliko sekundi provjerava mape s pjesmama, slikama, donjom trakom i kalendarom.</string>
     <string name="system_storage_linked_count">%1$d povezano</string>
     <string name="system_storage_needs_attention_count">%1$d zahtijeva pozornost</string>
     <string name="system_storage_status_not_found">Mapa nije pronađena</string>

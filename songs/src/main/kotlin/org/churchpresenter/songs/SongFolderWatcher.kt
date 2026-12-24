@@ -9,6 +9,8 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.utils.folderStamps
+import org.churchpresenter.sharedui.utils.pollForChanges
 import java.io.File
 import java.nio.file.ClosedWatchServiceException
 import java.nio.file.FileSystems
@@ -46,6 +48,12 @@ class SongFolderWatcher(
         stop()
         watchJob = scope.launch(Dispatchers.IO) {
             if (rootDir.isFile) return@launch
+            // Looked at as well: another computer's writes to a share do not always raise events.
+            launch {
+                pollForChanges(read = { folderStamps(rootDir, recursive = true, ::isSongName) }) {
+                    withContext(Dispatchers.Main) { onSongsChanged() }
+                }
+            }
             if (rootDir.isDirectory) watchFolderTree(rootDir) else awaitFolder(rootDir)
         }
     }
@@ -129,7 +137,7 @@ class SongFolderWatcher(
         // here enforces that and a null dereference would take the watcher's whole coroutine down.
         if (event.kind() == StandardWatchEventKinds.OVERFLOW) return false
         val fileName = event.context()?.toString() ?: return false
-        val isSongFile = fileName.substringAfterLast('.', "").lowercase() == Constants.EXTENSION_SONG
+        val isSongFile = isSongName(fileName)
         // Windows reports some names that are not valid paths, like the `.::TMPNAME:…` a folder
         // briefly carries while it is renamed; the final name arrives as an event of its own.
         val file = try {
@@ -211,6 +219,9 @@ class SongFolderWatcher(
         }
     }
 }
+
+private fun isSongName(name: String): Boolean =
+    name.substringAfterLast('.', "").lowercase() == Constants.EXTENSION_SONG
 
 /** What waiting for a missing song folder does next. */
 internal sealed interface AwaitStep {

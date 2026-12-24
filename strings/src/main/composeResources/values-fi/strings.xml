@@ -1482,6 +1482,8 @@
     <string name="song_folder_with_count">%1$s (%2$d laulua)</string>
     <string name="system_storage">Tallennus</string>
     <string name="system_storage_subtitle">Mistä Church Presenter etsii sisältösi</string>
+    <string name="system_storage_check_folders">Tarkista jaettujen kansioiden muutokset</string>
+    <string name="system_storage_check_folders_hint">Tarkistaa laulujen, kuvien, alapalkin ja kalenterin kansiot muutaman sekunnin välein.</string>
     <string name="system_storage_linked_count">%1$d linkitetty</string>
     <string name="system_storage_needs_attention_count">%1$d vaatii huomiota</string>
     <string name="system_storage_status_not_found">Kansiota ei löydy</string>

@@ -22,6 +22,7 @@ import io.github.alexzhirkevich.compottie.LottieCompositionSpec
 import io.github.alexzhirkevich.compottie.rememberLottieComposition
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.withContext
 import org.churchpresenter.atem.AtemClient
@@ -35,6 +36,8 @@ import org.churchpresenter.settings.AtemSettings
 import org.churchpresenter.sharedui.composables.goLiveKeyTarget
 import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import org.churchpresenter.sharedui.utils.PreviewOutput
+import org.churchpresenter.sharedui.utils.folderStamps
+import org.churchpresenter.sharedui.utils.pollForChanges
 import java.awt.Window
 import java.io.File
 import java.nio.file.FileSystems
@@ -207,6 +210,11 @@ private fun WatchLowerThirdFolder(lottieFolder: String, ui: LowerThirdUiState) {
     LaunchedEffect(lottieFolder) {
         if (lottieFolder.isEmpty()) return@LaunchedEffect
         val folder = File(lottieFolder)
+        // Another computer's writes to a shared folder do not always raise events, so it is looked at too.
+        launch {
+            val read = { folderStamps(folder, recursive = false) { it.endsWith(".json", ignoreCase = true) } }
+            pollForChanges(read) { ui.refreshKey++ }
+        }
         withContext(Dispatchers.IO) {
             if (!folder.isDirectory) return@withContext
             try {

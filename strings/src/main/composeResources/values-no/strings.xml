@@ -1482,6 +1482,8 @@
     <string name="song_folder_with_count">%1$s (%2$d sanger)</string>
     <string name="system_storage">Lagring</string>
     <string name="system_storage_subtitle">Hvor Church Presenter leter etter innholdet ditt</string>
+    <string name="system_storage_check_folders">Se etter endringer i delte mapper</string>
+    <string name="system_storage_check_folders_hint">Sjekker mappene for sanger, bilder, nedre tredjedel og kalender med noen sekunders mellomrom.</string>
     <string name="system_storage_linked_count">%1$d koblet</string>
     <string name="system_storage_needs_attention_count">%1$d trenger tilsyn</string>
     <string name="system_storage_status_not_found">Fant ikke mappen</string>

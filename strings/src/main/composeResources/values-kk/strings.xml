@@ -966,6 +966,8 @@
     <string name="song_folder_with_count">%1$s (%2$d ән)</string>
     <string name="system_storage">Сақтау орны</string>
     <string name="system_storage_subtitle">Church Presenter мазмұныңызды қайдан іздейді</string>
+    <string name="system_storage_check_folders">Ортақ қалталардағы өзгерістерді тексеру</string>
+    <string name="system_storage_check_folders_hint">Әнұран, сурет, төменгі үштен бір және күнтізбе қалталарын бірнеше секунд сайын тексереді.</string>
     <string name="system_storage_linked_count">%1$d байланысқан</string>
     <string name="system_storage_needs_attention_count">%1$d назар аударуды қажет етеді</string>
     <string name="system_storage_status_not_found">Қалта табылмады</string>

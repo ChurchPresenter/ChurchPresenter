@@ -60,6 +60,11 @@ data class AppSettings(
      */
     val signageStorageDirectory: String = "",
     /**
+     * Whether the song, picture, lower-third and calendar folders are looked at every few seconds as
+     * well as watched, for a shared folder whose changes from another computer do not show up.
+     */
+    val checkSharedFolders: Boolean = false,
+    /**
      * The SmugMug API key the Signage tab's SmugMug slideshows read public galleries with; blank when
      * none is set. A credential, so a shared export leaves it out ([withoutSecrets]).
      */

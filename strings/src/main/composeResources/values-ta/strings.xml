@@ -1487,6 +1487,8 @@
     <string name="song_folder_with_count">%1$s (%2$d பாடல்கள்)</string>
     <string name="system_storage">சேமிப்பு</string>
     <string name="system_storage_subtitle">Church Presenter உங்கள் உள்ளடக்கத்தை எங்கே தேடுகிறது</string>
+    <string name="system_storage_check_folders">பகிர்ந்த கோப்புறைகளில் மாற்றங்களைச் சரிபார்</string>
+    <string name="system_storage_check_folders_hint">பாடல்கள், படங்கள், கீழ்ப்பட்டை, நாட்காட்டி கோப்புறைகளைச் சில வினாடிகளுக்கு ஒருமுறை சரிபார்க்கிறது.</string>
     <string name="system_storage_linked_count">%1$d இணைக்கப்பட்டது</string>
     <string name="system_storage_needs_attention_count">%1$d கவனம் தேவை</string>
     <string name="system_storage_status_not_found">கோப்புறை கிடைக்கவில்லை</string>

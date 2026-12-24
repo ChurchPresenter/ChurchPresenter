@@ -1482,6 +1482,8 @@
     <string name="song_folder_with_count">%1$s (%2$d गीत)</string>
     <string name="system_storage">भण्डारण</string>
     <string name="system_storage_subtitle">Church Presenter ले तपाईंको सामग्री कहाँ खोज्छ</string>
+    <string name="system_storage_check_folders">साझा फोल्डरहरूमा परिवर्तन जाँच्नुहोस्</string>
+    <string name="system_storage_check_folders_hint">हरेक केही सेकेन्डमा गीत, तस्बिर, तल्लो पट्टी र क्यालेन्डरका फोल्डरहरू जाँच्छ।</string>
     <string name="system_storage_linked_count">%1$d जोडिएको</string>
     <string name="system_storage_needs_attention_count">%1$d लाई ध्यान चाहिन्छ</string>
     <string name="system_storage_status_not_found">फोल्डर फेला परेन</string>

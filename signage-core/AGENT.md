@@ -26,6 +26,13 @@ The player itself lives in its own repo, `ChurchPresenter/ChurchPresenter-Signag
   (`WireFormatTest` against the same fixture) hold this side to it. Change it only by copying the
   signage repo's `core` again, never by editing here first. Say which signage commit it came from in
   the commit message.
+- **A player may be connected to several computers sharing one setup**: `GET /api/signage/instance`
+  answers `SignageHub.instanceId`, so it does not connect to the same one twice.
+- **`screens.json` may be written by another computer at any moment**: a save made when it has
+  moved on applies its change on top of theirs, and a file that cannot be read is never overwritten.
+- **Until it is read, no token is judged** (`ScreenRegistry.loaded`): the server answers 503, since a
+  401 makes a player unpair. `disconnectAll()` ends the players' connections when a hub is replaced
+  or signage turned off, or they would stay on the old one.
 - **Tokens are kept only as SHA-256 hashes**, compared with `MessageDigest.isEqual`.
 - **No I/O on the caller's thread**: `ScreenRegistry.load()` is a suspend function on
   `Dispatchers.IO`, and every save is launched there, one at a time.

@@ -2057,6 +2057,8 @@
     <!-- System Settings - storage list -->
     <string name="system_storage">Storage</string>
     <string name="system_storage_subtitle">Where Church Presenter looks for your content</string>
+    <string name="system_storage_check_folders">Check shared folders for changes</string>
+    <string name="system_storage_check_folders_hint">Checks the song, picture, lower third and calendar folders every few seconds.</string>
     <string name="system_storage_linked_count">%1$d linked</string>
     <string name="system_storage_needs_attention_count">%1$d need attention</string>
     <string name="system_storage_status_not_found">Folder not found</string>

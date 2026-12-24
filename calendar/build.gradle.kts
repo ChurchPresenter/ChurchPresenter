@@ -21,6 +21,7 @@ dependencies {
     implementation(project(":theme"))
     implementation(project(":composables"))
     implementation(project(":icons"))
+    implementation(project(":shared-ui"))
 
     implementation(libs.kotlinx.coroutines.core)
     // The run-of-show PDF export. Already on the build for :presentation-engine and :converter, so

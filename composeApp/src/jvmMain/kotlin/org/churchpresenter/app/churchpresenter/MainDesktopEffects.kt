@@ -29,6 +29,8 @@ import java.awt.GraphicsEnvironment
  */
 @Composable
 internal fun MainDesktopScope.LeadingEffects() {
+    // A pictures folder changed in Settings opens at once, not at the next start.
+    LaunchedEffect(appSettings) { picturesViewModel.updateSettings(appSettings) }
     // The picture slideshow's audio: its output device, and fading when the screen moves on (#1175).
     SoundtrackEffects()
 

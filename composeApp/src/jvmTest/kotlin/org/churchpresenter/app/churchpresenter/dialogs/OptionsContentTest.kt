@@ -255,10 +255,10 @@ class OptionsContentTest {
 
     @Test
     fun `toggling analytics reporting on the System tab feeds back into saved settings`() = dialog { result ->
-        // Ordinal 0 is Launch at Login, which registers a real OS autostart entry — never touch it.
-        // Ordinal 1 is start-hidden, 2 is hide-cursor, 3 is smooth web output, 4 is overlay-end-clears,
-        // 5 is focus-search-on-open; analytics is ordinal 6.
-        onAllNodes(isToggleable())[6].performScrollTo().performClick()
+        // Ordinal 0 is check-shared-folders. Ordinal 1 is Launch at Login, which registers a real OS
+        // autostart entry — never touch it. 2 is start-hidden, 3 is hide-cursor, 4 is smooth web
+        // output, 5 is overlay-end-clears, 6 is focus-search-on-open; analytics is ordinal 7.
+        onAllNodes(isToggleable())[7].performScrollTo().performClick()
         onNodeWithText("Apply").performClick()
 
         assertEquals(!AppSettings().analyticsReportingEnabled, result.saved?.analyticsReportingEnabled)
