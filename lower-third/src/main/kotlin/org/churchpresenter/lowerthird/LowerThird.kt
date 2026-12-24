@@ -35,6 +35,8 @@ import org.churchpresenter.settings.AtemSettings
 import org.churchpresenter.sharedui.composables.goLiveKeyTarget
 import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import org.churchpresenter.sharedui.utils.PreviewOutput
+import org.churchpresenter.sharedui.utils.folderStamps
+import org.churchpresenter.sharedui.utils.pollForChanges
 import java.awt.Window
 import java.io.File
 import java.nio.file.FileSystems
@@ -203,6 +205,14 @@ fun LowerThirdTab(
 /** Watches the lower-third folder and bumps [LowerThirdUiState.refreshKey] when a `.json` in it changes. */
 @Composable
 private fun WatchLowerThirdFolder(lottieFolder: String, ui: LowerThirdUiState) {
+    // Another computer's writes to a shared folder do not always raise events, so it is looked at too.
+    LaunchedEffect(lottieFolder) {
+        if (lottieFolder.isEmpty()) return@LaunchedEffect
+        val read = {
+            folderStamps(File(lottieFolder), recursive = false) { it.endsWith(".json", ignoreCase = true) }
+        }
+        pollForChanges(read) { ui.refreshKey++ }
+    }
     // Watch for external file changes (add/remove via file explorer, etc.)
     LaunchedEffect(lottieFolder) {
         if (lottieFolder.isEmpty()) return@LaunchedEffect

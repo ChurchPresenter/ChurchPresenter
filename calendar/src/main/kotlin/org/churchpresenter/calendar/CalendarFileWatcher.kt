@@ -3,14 +3,20 @@ package org.churchpresenter.calendar
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.churchpresenter.sharedui.utils.folderStamps
+import org.churchpresenter.sharedui.utils.pollForChanges
 import java.io.File
+import java.io.IOException
 import java.nio.file.FileSystems
 import java.nio.file.StandardWatchEventKinds
 import java.nio.file.WatchEvent
 import java.nio.file.WatchService
+import java.security.MessageDigest
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
 import kotlin.coroutines.coroutineContext
@@ -36,8 +42,8 @@ class CalendarFileWatcher(
     private val folder: File,
     private val io: CoroutineDispatcher = Dispatchers.IO,
 ) {
-    /** The length of each file as this window last wrote it — see [savedHere]. */
-    private val lastWrittenHere = ConcurrentHashMap<String, Long>()
+    /** A digest of each file as this window last wrote or read it — see [savedHere]. */
+    private val lastWrittenHere = ConcurrentHashMap<String, String>()
 
     /** Called after this window saves the calendar, so its own write is not read back as somebody else's. */
     fun savedHere() = noteWritten(CALENDAR_FILE)
@@ -46,14 +52,26 @@ class CalendarFileWatcher(
     fun savedPresetsHere() = noteWritten(PRESET_FILE)
 
     private fun noteWritten(name: String) {
-        lastWrittenHere[name] = File(folder, name).length()
+        lastWrittenHere[name] = digestOf(File(folder, name))
     }
 
     /** Whether [name] differs from what this window last wrote, remembering the new length either way. */
     private fun changedElsewhere(name: String): Boolean {
-        val length = File(folder, name).length()
-        val ours = lastWrittenHere.put(name, length)
-        return ours != length
+        val now = digestOf(File(folder, name))
+        return lastWrittenHere.put(name, now) != now
+    }
+
+    /**
+     * Looks at the two files as well as waiting for events: another computer's writes to a shared
+     * folder do not always raise them.
+     */
+    private suspend fun poll(onChanged: suspend () -> Unit, onPresetsChanged: suspend () -> Unit) {
+        val names = listOf(CALENDAR_FILE, PRESET_FILE)
+        withContext(io) { names.forEach { lastWrittenHere.putIfAbsent(it, digestOf(File(folder, it))) } }
+        pollForChanges({ folderStamps(folder, recursive = false) { it in names } }, io = io) {
+            if (withContext(io) { changedElsewhere(CALENDAR_FILE) }) onChanged()
+            if (withContext(io) { changedElsewhere(PRESET_FILE) }) onPresetsChanged()
+        }
     }
 
     /**
@@ -66,6 +84,14 @@ class CalendarFileWatcher(
     suspend fun run(onChanged: suspend () -> Unit, onPresetsChanged: suspend () -> Unit = {}) {
         // Made on [io]: the caller is the window's composition scope, on the event thread, and
         // checking the folder and registering it touch the disk (CHURCH-PRESENTER-DESKTOP-R5).
+        if (!withContext(io) { folder.isDirectory }) return
+        coroutineScope {
+            launch { poll(onChanged, onPresetsChanged) }
+            watch(onChanged, onPresetsChanged)
+        }
+    }
+
+    private suspend fun watch(onChanged: suspend () -> Unit, onPresetsChanged: suspend () -> Unit) {
         val service = withContext(io) { openWatch() } ?: return
         try {
             while (coroutineContext.isActive) {
@@ -82,7 +108,6 @@ class CalendarFileWatcher(
 
     /** A watch on [folder], or null when there is no folder or it cannot be watched. */
     private fun openWatch(): WatchService? {
-        if (!folder.isDirectory) return null
         val service = runCatching { FileSystems.getDefault().newWatchService() }.getOrNull() ?: return null
         val registered = runCatching {
             folder.toPath().register(
@@ -125,4 +150,14 @@ class CalendarFileWatcher(
         /** How often the watch gives the coroutine a chance to be cancelled. */
         const val POLL_MS = 500L
     }
+}
+
+/** What [file] holds, as a digest: an edit that leaves the length alone is still an edit. */
+private fun digestOf(file: File): String {
+    val bytes = try {
+        file.readBytes()
+    } catch (_: IOException) {
+        return ""
+    }
+    return MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
 }

@@ -377,6 +377,9 @@ class BibleViewModel(
 
     internal var loadChapterJob: kotlinx.coroutines.Job? = null
 
+    /** The check of the configured modules for another computer's changes; see `loadBibles`. */
+    internal var moduleWatch: kotlinx.coroutines.Job? = null
+
     // The schedule hand-over (verse and version) the Bible tab last acted on. The tab is rebuilt on
     // every visit and the app keeps the last schedule verse, so this is how a visit tells a fresh
     // schedule click apart from one it has already handled.

@@ -74,7 +74,7 @@ class PicturesViewModel private constructor(
 
     private val state = parts.state
     private val scope = parts.scope
-    private val defaultDirectory = appSettings?.pictureSettings?.storageDirectory ?: ""
+    private var defaultDirectory = appSettings?.pictureSettings?.storageDirectory ?: ""
 
     /** The thumbnail decoder, for a test that drives one decode directly. */
     internal val thumbnailing: PictureThumbnails get() = parts.thumbnails
@@ -160,6 +160,22 @@ class PicturesViewModel private constructor(
             openJob = scope.launch(parts.mainDispatcher) {
                 if (withContext(Dispatchers.IO) { folder.isDirectory }) openFolder(folder)
             }
+        }
+    }
+
+    /**
+     * Follows [newSettings], which are the app's settings now: a pictures folder changed in Settings
+     * is opened. A folder picked on the tab is saved there too, and is already open.
+     */
+    fun updateSettings(newSettings: AppSettings) {
+        val saved = newSettings.pictureSettings.storageDirectory
+        if (saved == defaultDirectory) return
+        defaultDirectory = saved
+        val folder = File(saved)
+        if (saved.isEmpty() || state.selectedFolder.value?.absolutePath == folder.absolutePath) return
+        openJob?.cancel()
+        openJob = scope.launch(parts.mainDispatcher) {
+            if (withContext(Dispatchers.IO) { folder.isDirectory }) openFolder(folder)
         }
     }
 
