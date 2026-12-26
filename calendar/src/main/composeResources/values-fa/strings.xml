@@ -266,6 +266,8 @@
     <string name="calendar_preview_timer_then">سپس: %1$s</string>
     <string name="calendar_preview_none">چیزی برای پیش‌نمایش نیست</string>
     <string name="calendar_preview_pictures">%1$d تصویر</string>
+    <string name="calendar_preview_audio">با صدا: %1$d قطعه</string>
+    <string name="calendar_preview_audio_fit">با صدا: %1$d قطعه، تصاویر در طول آن پخش شده‌اند</string>
     <string name="calendar_preview_pictures_cap">نمایش %1$d تصویر نخست از %2$d</string>
     <string name="calendar_preview_slides">%1$d اسلاید</string>
     <string name="calendar_preview_slides_cap">نمایش %1$d اسلاید نخست از %2$d</string>
@@ -282,6 +284,7 @@
     <string name="calendar_needs_attention_tip">چیزی که این ردیف‌ها به آن اشاره می‌کنند از بین رفته — فایلی جابه‌جا شده، سرودی حذف شده، آیه‌ای که در کتاب مقدس نیست. برای دیدن کدام، نشانگر را روی ردیف علامت‌خورده نگه دارید.</string>
     <string name="calendar_problem_missing_file">فایل پیدا نشد — از زمان برنامه‌ریزی جابه‌جا یا تغییرنام داده شده</string>
     <string name="calendar_problem_missing_folder">پوشه پیدا نشد — از زمان برنامه‌ریزی جابه‌جا یا تغییرنام داده شده</string>
+    <string name="calendar_problem_missing_audio">فایل صوتی پیدا نشد — پس از برنامه‌ریزی جابه‌جا شده یا نامش تغییر کرده است؛ تصاویر همچنان پخش می‌شوند</string>
     <string name="calendar_problem_song_missing">دیگر در کتابخانهٔ سرودها نیست</string>
     <string name="calendar_problem_book_missing">کتاب در کتاب مقدس اصلی نیست</string>
     <string name="calendar_problem_chapter">باب در این کتاب نیست</string>

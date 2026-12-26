@@ -266,6 +266,8 @@
     <string name="calendar_preview_timer_then">Poté: %1$s</string>
     <string name="calendar_preview_none">Není co zobrazit</string>
     <string name="calendar_preview_pictures">%1$d obrázků</string>
+    <string name="calendar_preview_audio">S hudbou, skladby: %1$d</string>
+    <string name="calendar_preview_audio_fit">S hudbou, skladby: %1$d, obrázky rozložené na celou její délku</string>
     <string name="calendar_preview_pictures_cap">Zobrazeno prvních %1$d z %2$d obrázků</string>
     <string name="calendar_preview_slides">%1$d snímků</string>
     <string name="calendar_preview_slides_cap">Zobrazeno prvních %1$d z %2$d snímků</string>
@@ -282,6 +284,7 @@
     <string name="calendar_needs_attention_tip">Něco, na co tyto řádky odkazují, zmizelo — přesunutý soubor, odstraněná píseň, verš, který Bible nemá. Najeďte na označený řádek a uvidíte co.</string>
     <string name="calendar_problem_missing_file">Soubor nenalezen — od naplánování přesunut nebo přejmenován</string>
     <string name="calendar_problem_missing_folder">Složka nenalezena — od naplánování přesunuta nebo přejmenována</string>
+    <string name="calendar_problem_missing_audio">Zvukový soubor nenalezen — po naplánování byl přesunut nebo přejmenován; obrázky se přesto přehrají</string>
     <string name="calendar_problem_song_missing">Už není v knihovně písní</string>
     <string name="calendar_problem_book_missing">Kniha není v hlavní Bibli</string>
     <string name="calendar_problem_chapter">Kapitola není v této knize</string>

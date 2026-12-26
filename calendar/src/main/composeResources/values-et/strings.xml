@@ -266,6 +266,8 @@
     <string name="calendar_preview_timer_then">Seejärel: %1$s</string>
     <string name="calendar_preview_none">Pole midagi näidata</string>
     <string name="calendar_preview_pictures">%1$d pilti</string>
+    <string name="calendar_preview_audio">Heliga, lugusid: %1$d</string>
+    <string name="calendar_preview_audio_fit">Heliga, lugusid: %1$d; pildid jaotatud kogu heli pikkusele</string>
     <string name="calendar_preview_pictures_cap">Näidatakse esimesi %1$d pilti %2$d-st</string>
     <string name="calendar_preview_slides">%1$d slaidi</string>
     <string name="calendar_preview_slides_cap">Näidatakse esimesi %1$d slaidi %2$d-st</string>
@@ -282,6 +284,7 @@
     <string name="calendar_needs_attention_tip">Miski, millele need read viitavad, on kadunud — teisaldatud fail, eemaldatud laul, salm, mida Piiblis pole. Hoia kursorit märgitud real, et näha, mis.</string>
     <string name="calendar_problem_missing_file">Faili ei leitud — pärast planeerimist teisaldatud või ümber nimetatud</string>
     <string name="calendar_problem_missing_folder">Kausta ei leitud — pärast planeerimist teisaldatud või ümber nimetatud</string>
+    <string name="calendar_problem_missing_audio">Helifaili ei leitud – see on pärast planeerimist teisaldatud või ümber nimetatud; pilte esitatakse ikka</string>
     <string name="calendar_problem_song_missing">Pole enam laulukogus</string>
     <string name="calendar_problem_book_missing">Raamatut pole põhipiiblis</string>
     <string name="calendar_problem_chapter">Peatükki pole selles raamatus</string>

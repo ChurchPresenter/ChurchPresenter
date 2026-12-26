@@ -266,6 +266,8 @@
     <string name="calendar_preview_timer_then">Daarna: %1$s</string>
     <string name="calendar_preview_none">Niets om te tonen</string>
     <string name="calendar_preview_pictures">%1$d afbeeldingen</string>
+    <string name="calendar_preview_audio">Met muziek: %1$d nummer(s)</string>
+    <string name="calendar_preview_audio_fit">Met muziek: %1$d nummer(s), de afbeeldingen worden erover verdeeld</string>
     <string name="calendar_preview_pictures_cap">Toont de eerste %1$d van %2$d afbeeldingen</string>
     <string name="calendar_preview_slides">%1$d dia's</string>
     <string name="calendar_preview_slides_cap">Toont de eerste %1$d van %2$d dia's</string>
@@ -282,6 +284,7 @@
     <string name="calendar_needs_attention_tip">Iets waar deze rijen naar verwijzen is weg — een verplaatst bestand, een verwijderd lied, een vers dat de Bijbel niet heeft. Beweeg over een gemarkeerde rij om te zien wat.</string>
     <string name="calendar_problem_missing_file">Bestand niet gevonden — verplaatst of hernoemd sinds de planning</string>
     <string name="calendar_problem_missing_folder">Map niet gevonden — verplaatst of hernoemd sinds de planning</string>
+    <string name="calendar_problem_missing_audio">Audiobestand niet gevonden – verplaatst of hernoemd sinds de planning; de afbeeldingen worden wel afgespeeld</string>
     <string name="calendar_problem_song_missing">Staat niet meer in de liedbibliotheek</string>
     <string name="calendar_problem_book_missing">Boek staat niet in de primaire Bijbel</string>
     <string name="calendar_problem_chapter">Hoofdstuk staat niet in dit boek</string>

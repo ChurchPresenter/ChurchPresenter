@@ -266,6 +266,8 @@
     <string name="calendar_preview_timer_then">Pagkatapos: %1$s</string>
     <string name="calendar_preview_none">Walang maipapakita</string>
     <string name="calendar_preview_pictures">%1$d larawan</string>
+    <string name="calendar_preview_audio">May audio: %1$d track</string>
+    <string name="calendar_preview_audio_fit">May audio: %1$d track, nakakalat dito ang mga larawan</string>
     <string name="calendar_preview_pictures_cap">Ipinapakita ang unang %1$d sa %2$d larawan</string>
     <string name="calendar_preview_slides">%1$d slide</string>
     <string name="calendar_preview_slides_cap">Ipinapakita ang unang %1$d sa %2$d slide</string>
@@ -282,6 +284,7 @@
     <string name="calendar_needs_attention_tip">Wala na ang tinutukoy ng mga row na ito — nailipat na file, inalis na awit, talatang wala sa Bibliya. I-hover ang may markang row para makita kung alin.</string>
     <string name="calendar_problem_missing_file">Hindi nahanap ang file — nailipat o napalitan ng pangalan mula nang planuhin</string>
     <string name="calendar_problem_missing_folder">Hindi nahanap ang folder — nailipat o napalitan ng pangalan mula nang planuhin</string>
+    <string name="calendar_problem_missing_audio">Hindi nakita ang audio file — inilipat o pinalitan ng pangalan mula nang planuhin; magpe-play pa rin ang mga larawan</string>
     <string name="calendar_problem_song_missing">Wala na sa song library</string>
     <string name="calendar_problem_book_missing">Wala ang aklat sa pangunahing Bibliya</string>
     <string name="calendar_problem_chapter">Wala ang kabanata sa aklat na ito</string>

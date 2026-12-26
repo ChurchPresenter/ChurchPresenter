@@ -266,6 +266,8 @@
     <string name="calendar_preview_timer_then">Sonra: %1$s</string>
     <string name="calendar_preview_none">Önizlenecek bir şey yok</string>
     <string name="calendar_preview_pictures">%1$d resim</string>
+    <string name="calendar_preview_audio">Sesli: %1$d parça</string>
+    <string name="calendar_preview_audio_fit">Sesli: %1$d parça, resimler sesin süresine yayılır</string>
     <string name="calendar_preview_pictures_cap">%2$d resmin ilk %1$d tanesi gösteriliyor</string>
     <string name="calendar_preview_slides">%1$d slayt</string>
     <string name="calendar_preview_slides_cap">%2$d slaydın ilk %1$d tanesi gösteriliyor</string>
@@ -282,6 +284,7 @@
     <string name="calendar_needs_attention_tip">Bu satırların işaret ettiği bir şey kayıp — taşınmış bir dosya, kaldırılmış bir şarkı, Kutsal Kitap'ta olmayan bir ayet. Hangisi olduğunu görmek için işaretli satırın üzerine gelin.</string>
     <string name="calendar_problem_missing_file">Dosya bulunamadı — planlandığından beri taşınmış ya da yeniden adlandırılmış</string>
     <string name="calendar_problem_missing_folder">Klasör bulunamadı — planlandığından beri taşınmış ya da yeniden adlandırılmış</string>
+    <string name="calendar_problem_missing_audio">Ses dosyası bulunamadı: planlandıktan sonra taşınmış ya da adı değişmiş. Resimler yine de oynatılır</string>
     <string name="calendar_problem_song_missing">Artık şarkı kitaplığında değil</string>
     <string name="calendar_problem_book_missing">Kitap birincil Kutsal Kitap'ta yok</string>
     <string name="calendar_problem_chapter">Bölüm bu kitapta yok</string>

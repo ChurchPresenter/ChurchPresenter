@@ -266,6 +266,8 @@
     <string name="calendar_preview_timer_then">ຈາກນັ້ນ: %1$s</string>
     <string name="calendar_preview_none">ບໍ່ມີຫຍັງໃຫ້ເບິ່ງຕົວຢ່າງ</string>
     <string name="calendar_preview_pictures">%1$d ຮູບ</string>
+    <string name="calendar_preview_audio">ມີສຽງ: %1$d ແທຣັກ</string>
+    <string name="calendar_preview_audio_fit">ມີສຽງ: %1$d ແທຣັກ, ກະຈາຍຮູບພາບໃຫ້ເຕັມຄວາມຍາວ</string>
     <string name="calendar_preview_pictures_cap">ສະແດງ %1$d ຮູບທຳອິດຈາກ %2$d ຮູບ</string>
     <string name="calendar_preview_slides">%1$d ສະໄລ້</string>
     <string name="calendar_preview_slides_cap">ສະແດງ %1$d ສະໄລ້ທຳອິດຈາກ %2$d ສະໄລ້</string>
@@ -282,6 +284,7 @@
     <string name="calendar_needs_attention_tip">ສິ່ງທີ່ແຖວເຫລົ່ານີ້ຊີ້ໄປຫາບໍ່ມີແລ້ວ — ໄຟລ໌ຖືກຍ້າຍ, ເພງຖືກລຶບ, ຂໍ້ທີ່ບໍ່ມີໃນພຣະຄຳພີ. ວາງເມົ້າເທິງແຖວທີ່ມີເຄື່ອງໝາຍເພື່ອເບິ່ງວ່າອັນໃດ.</string>
     <string name="calendar_problem_missing_file">ບໍ່ພົບໄຟລ໌ — ຖືກຍ້າຍ ຫລື ປ່ຽນຊື່ຫລັງຈາກວາງແຜນ</string>
     <string name="calendar_problem_missing_folder">ບໍ່ພົບໂຟນເດີ — ຖືກຍ້າຍ ຫລື ປ່ຽນຊື່ຫລັງຈາກວາງແຜນ</string>
+    <string name="calendar_problem_missing_audio">ບໍ່ພົບໄຟລ໌ສຽງ, ອາດຖືກຍ້າຍ ຫຼື ປ່ຽນຊື່ຫຼັງຈາກວາງແຜນ; ຮູບພາບຍັງຫຼິ້ນໄດ້</string>
     <string name="calendar_problem_song_missing">ບໍ່ມີໃນຄັງເພງແລ້ວ</string>
     <string name="calendar_problem_book_missing">ບໍ່ມີພຣະທຳນີ້ໃນພຣະຄຳພີຫລັກ</string>
     <string name="calendar_problem_chapter">ບໍ່ມີບົດນີ້ໃນພຣະທຳນີ້</string>

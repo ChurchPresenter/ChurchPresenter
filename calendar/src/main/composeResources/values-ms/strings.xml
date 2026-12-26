@@ -266,6 +266,8 @@
     <string name="calendar_preview_timer_then">Kemudian: %1$s</string>
     <string name="calendar_preview_none">Tiada apa-apa untuk dipratonton</string>
     <string name="calendar_preview_pictures">%1$d gambar</string>
+    <string name="calendar_preview_audio">Dengan audio: %1$d runut</string>
+    <string name="calendar_preview_audio_fit">Dengan audio: %1$d runut, gambar diagihkan sepanjang audio</string>
     <string name="calendar_preview_pictures_cap">Memaparkan %1$d gambar pertama daripada %2$d</string>
     <string name="calendar_preview_slides">%1$d slaid</string>
     <string name="calendar_preview_slides_cap">Memaparkan %1$d slaid pertama daripada %2$d</string>
@@ -282,6 +284,7 @@
     <string name="calendar_needs_attention_tip">Sesuatu yang dirujuk baris ini sudah tiada — fail dipindahkan, lagu dibuang, ayat yang tiada dalam Alkitab. Tuding pada baris bertanda untuk melihat yang mana.</string>
     <string name="calendar_problem_missing_file">Fail tidak ditemui — dipindahkan atau dinamakan semula sejak dirancang</string>
     <string name="calendar_problem_missing_folder">Folder tidak ditemui — dipindahkan atau dinamakan semula sejak dirancang</string>
+    <string name="calendar_problem_missing_audio">Fail audio tidak ditemui — dialihkan atau dinamakan semula sejak dirancang; gambar tetap dimainkan</string>
     <string name="calendar_problem_song_missing">Tiada lagi dalam pustaka lagu</string>
     <string name="calendar_problem_book_missing">Kitab tiada dalam Alkitab utama</string>
     <string name="calendar_problem_chapter">Bab tiada dalam kitab ini</string>

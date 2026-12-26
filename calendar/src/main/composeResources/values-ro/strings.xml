@@ -266,6 +266,8 @@
     <string name="calendar_preview_timer_then">Apoi: %1$s</string>
     <string name="calendar_preview_none">Nimic de previzualizat</string>
     <string name="calendar_preview_pictures">%1$d imagini</string>
+    <string name="calendar_preview_audio">Cu audio · Piese: %1$d</string>
+    <string name="calendar_preview_audio_fit">Cu audio · Piese: %1$d, cu imaginile distribuite pe durata lor</string>
     <string name="calendar_preview_pictures_cap">Se afișează primele %1$d din %2$d imagini</string>
     <string name="calendar_preview_slides">%1$d diapozitive</string>
     <string name="calendar_preview_slides_cap">Se afișează primele %1$d din %2$d diapozitive</string>
@@ -282,6 +284,7 @@
     <string name="calendar_needs_attention_tip">Ceva la care indică aceste rânduri a dispărut — un fișier mutat, o cântare ștearsă, un verset pe care Biblia nu îl are. Trece cu mouse-ul peste un rând marcat ca să vezi care.</string>
     <string name="calendar_problem_missing_file">Fișierul nu a fost găsit — mutat sau redenumit de la planificare</string>
     <string name="calendar_problem_missing_folder">Dosarul nu a fost găsit — mutat sau redenumit de la planificare</string>
+    <string name="calendar_problem_missing_audio">Fișierul audio nu a fost găsit: a fost mutat sau redenumit după planificare; imaginile vor rula în continuare</string>
     <string name="calendar_problem_song_missing">Nu mai este în biblioteca de cântări</string>
     <string name="calendar_problem_book_missing">Cartea nu este în Biblia principală</string>
     <string name="calendar_problem_chapter">Capitolul nu este în această carte</string>

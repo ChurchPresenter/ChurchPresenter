@@ -266,6 +266,8 @@
     <string name="calendar_preview_timer_then">Pēc tam: %1$s</string>
     <string name="calendar_preview_none">Nav ko priekšskatīt</string>
     <string name="calendar_preview_pictures">%1$d attēli</string>
+    <string name="calendar_preview_audio">Ar audio, ieraksti: %1$d</string>
+    <string name="calendar_preview_audio_fit">Ar audio, ieraksti: %1$d; attēli sadalīti pa visu garumu</string>
     <string name="calendar_preview_pictures_cap">Rāda pirmos %1$d no %2$d attēliem</string>
     <string name="calendar_preview_slides">%1$d slaidi</string>
     <string name="calendar_preview_slides_cap">Rāda pirmos %1$d no %2$d slaidiem</string>
@@ -282,6 +284,7 @@
     <string name="calendar_needs_attention_tip">Kaut kas, uz ko šīs rindas norāda, ir pazudis — pārvietots fails, izdzēsta dziesma, pants, kura Bībelē nav. Turiet kursoru virs atzīmētas rindas, lai redzētu, kas.</string>
     <string name="calendar_problem_missing_file">Fails nav atrasts — pēc ieplānošanas pārvietots vai pārdēvēts</string>
     <string name="calendar_problem_missing_folder">Mape nav atrasta — pēc ieplānošanas pārvietota vai pārdēvēta</string>
+    <string name="calendar_problem_missing_audio">Audio fails nav atrasts – pēc plānošanas tas ir pārvietots vai pārdēvēts; attēli tik un tā tiks rādīti</string>
     <string name="calendar_problem_song_missing">Vairs nav dziesmu bibliotēkā</string>
     <string name="calendar_problem_book_missing">Grāmatas nav galvenajā Bībelē</string>
     <string name="calendar_problem_chapter">Nodaļas nav šajā grāmatā</string>
