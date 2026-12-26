@@ -50,8 +50,11 @@ private class FakeNdiLibC(
         return createReturns
     }
 
+    var onSendDestroy: () -> Unit = {}
+
     override fun NDIlib_send_destroy(sender: Pointer) {
         destroyedSenders += Pointer.nativeValue(sender)
+        onSendDestroy()
     }
 
     override fun NDIlib_send_send_video_v2(sender: Pointer, frame: NdiVideoFrameStruct) {
@@ -332,6 +335,20 @@ class JnaNdiLibraryTest {
         // into memory that was freed with the handle.
         lib.sendVideo(HANDLE_VALUE, frame(ByteArray(4), 1, 1))
         assertTrue(c.videoFrames[0].p_data !== c.videoFrames[3].p_data)
+    }
+
+    @Test
+    fun `a new sender given a freed handle keeps its buffer while the old one is torn down`() {
+        val c = FakeNdiLibC()
+        val lib = JnaNdiLibrary(c)
+        lib.sendVideo(HANDLE_VALUE, frame(ByteArray(4), 1, 1))
+        c.onSendDestroy = { lib.sendVideo(HANDLE_VALUE, frame(byteArrayOf(5, 6, 7, 8), 1, 1)) }
+
+        lib.sendDestroy(HANDLE_VALUE)
+        lib.sendVideo(HANDLE_VALUE, frame(ByteArray(4), 1, 1))
+
+        assertTrue(c.videoFrames[0].p_data !== c.videoFrames[1].p_data)
+        assertSame(c.videoFrames[1].p_data, c.videoFrames[2].p_data)
     }
 
     @Test

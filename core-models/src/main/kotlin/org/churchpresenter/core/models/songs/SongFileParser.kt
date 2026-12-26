@@ -2,10 +2,10 @@ package org.churchpresenter.core.models.songs
 
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.decodeFromStream
-import org.churchpresenter.core.models.io.writeTextAtomically
+import kotlinx.serialization.json.encodeToStream
+import org.churchpresenter.core.models.io.writeStreamAtomically
 import java.io.File
 import java.nio.charset.StandardCharsets
 import java.nio.file.Files
@@ -422,10 +422,11 @@ class SongFileParser {
         fun loadCachedSongMap(storageDirectory: String): Map<String, CachedSong> =
             songMapIn(readSongCache(storageDirectory))
 
+        @OptIn(ExperimentalSerializationApi::class)
         fun saveSongCache(storageDirectory: String, cachedSongs: List<CachedSong>) {
             try {
                 val cache = SongCache(storageDirectory = storageDirectory, cachedSongs = cachedSongs)
-                cacheFile.writeTextAtomically(cacheJson.encodeToString(cache), StandardCharsets.UTF_8)
+                cacheFile.writeStreamAtomically { out -> cacheJson.encodeToStream(cache, out) }
             } catch (_: Exception) {
             }
         }

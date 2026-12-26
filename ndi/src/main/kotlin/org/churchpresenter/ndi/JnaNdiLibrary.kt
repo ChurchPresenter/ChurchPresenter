@@ -281,10 +281,11 @@ class JnaNdiLibrary internal constructor(private val lib: NdiLibC) : NdiLibrary 
 
     override fun sendDestroy(sender: Long) {
         if (sender == 0L) return
+        // Taken out before the handle is freed: the runtime can give the same address to a sender
+        // created meanwhile, and removing by handle afterwards would free that sender's buffer.
+        val buffer = buffers.remove(sender)
         lib.NDIlib_send_destroy(Pointer(sender))
-        // The handle is dead, so its buffer can never be written again; keeping it would leak a
-        // frame's worth of native memory per output an operator removes during a service.
-        buffers.remove(sender)?.close()
+        buffer?.close()
     }
 
     override fun findCreate(showLocalSources: Boolean, groups: String): Long {

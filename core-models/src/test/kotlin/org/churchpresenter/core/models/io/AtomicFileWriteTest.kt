@@ -111,4 +111,30 @@ class AtomicFileWriteTest {
 
         assertEquals("new", target.readText())
     }
+
+    @Test
+    fun `a stream that fails partway leaves the previous content and no scratch file`() {
+        val target = File(root, "data.json")
+        target.writeText("old")
+
+        assertFailsWith<IllegalStateException> {
+            target.writeStreamAtomically { out ->
+                out.write("half".toByteArray())
+                error("stopped")
+            }
+        }
+
+        assertEquals("old", target.readText())
+        assertEquals(emptyList(), strays(root))
+    }
+
+    @Test
+    fun `a stream written in several pieces lands whole`() {
+        val target = File(root, "data.json")
+
+        target.writeStreamAtomically { out -> repeat(3) { out.write("part$it ".toByteArray()) } }
+
+        assertEquals("part0 part1 part2 ", target.readText())
+        assertEquals(emptyList(), strays(root))
+    }
 }
