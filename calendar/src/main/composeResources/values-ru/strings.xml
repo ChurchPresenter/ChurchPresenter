@@ -266,6 +266,8 @@
     <string name="calendar_preview_timer_then">Затем: %1$s</string>
     <string name="calendar_preview_none">Нечего показать</string>
     <string name="calendar_preview_pictures">%1$d картинок</string>
+    <string name="calendar_preview_audio">С музыкой, дорожек: %1$d</string>
+    <string name="calendar_preview_audio_fit">С музыкой, дорожек: %1$d, изображения распределены на всю длину</string>
     <string name="calendar_preview_pictures_cap">Показаны первые %1$d из %2$d картинок</string>
     <string name="calendar_preview_slides">%1$d слайдов</string>
     <string name="calendar_preview_slides_cap">Показаны первые %1$d из %2$d слайдов</string>
@@ -282,6 +284,7 @@
     <string name="calendar_needs_attention_tip">То, на что указывают эти строки, пропало — файл перемещён, песня удалена, стиха нет в Библии. Наведите на отмеченную строку, чтобы узнать, что именно.</string>
     <string name="calendar_problem_missing_file">Файл не найден — перемещён или переименован после планирования</string>
     <string name="calendar_problem_missing_folder">Папка не найдена — перемещена или переименована после планирования</string>
+    <string name="calendar_problem_missing_audio">Аудиофайл не найден: его переместили или переименовали после планирования; изображения всё равно будут показаны</string>
     <string name="calendar_problem_song_missing">Больше нет в библиотеке песен</string>
     <string name="calendar_problem_book_missing">Книги нет в основной Библии</string>
     <string name="calendar_problem_chapter">Такой главы нет в этой книге</string>

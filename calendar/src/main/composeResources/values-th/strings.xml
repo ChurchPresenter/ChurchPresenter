@@ -266,6 +266,8 @@
     <string name="calendar_preview_timer_then">จากนั้น: %1$s</string>
     <string name="calendar_preview_none">ไม่มีอะไรให้ดูตัวอย่าง</string>
     <string name="calendar_preview_pictures">%1$d รูป</string>
+    <string name="calendar_preview_audio">มีเสียง: %1$d แทร็ก</string>
+    <string name="calendar_preview_audio_fit">มีเสียง: %1$d แทร็ก กระจายภาพให้เต็มความยาว</string>
     <string name="calendar_preview_pictures_cap">แสดง %1$d รูปแรกจาก %2$d รูป</string>
     <string name="calendar_preview_slides">%1$d สไลด์</string>
     <string name="calendar_preview_slides_cap">แสดง %1$d สไลด์แรกจาก %2$d สไลด์</string>
@@ -282,6 +284,7 @@
     <string name="calendar_needs_attention_tip">สิ่งที่แถวเหล่านี้อ้างถึงหายไปแล้ว — ไฟล์ถูกย้าย เพลงถูกลบ หรือข้อพระคัมภีร์ที่ไม่มีในพระคัมภีร์ วางเมาส์บนแถวที่มีเครื่องหมายเพื่อดูว่าเป็นอะไร</string>
     <string name="calendar_problem_missing_file">ไม่พบไฟล์ — ถูกย้ายหรือเปลี่ยนชื่อหลังจากวางแผนไว้</string>
     <string name="calendar_problem_missing_folder">ไม่พบโฟลเดอร์ — ถูกย้ายหรือเปลี่ยนชื่อหลังจากวางแผนไว้</string>
+    <string name="calendar_problem_missing_audio">ไม่พบไฟล์เสียง อาจถูกย้ายหรือเปลี่ยนชื่อหลังจากวางแผนไว้ แต่ภาพยังเล่นได้</string>
     <string name="calendar_problem_song_missing">ไม่มีในคลังเพลงอีกแล้ว</string>
     <string name="calendar_problem_book_missing">ไม่มีหนังสือเล่มนี้ในพระคัมภีร์หลัก</string>
     <string name="calendar_problem_chapter">ไม่มีบทนี้ในหนังสือเล่มนี้</string>

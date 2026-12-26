@@ -266,6 +266,8 @@
     <string name="calendar_preview_timer_then">ثم: %1$s</string>
     <string name="calendar_preview_none">لا شيء لمعاينته</string>
     <string name="calendar_preview_pictures">%1$d صورة</string>
+    <string name="calendar_preview_audio">مع صوت: المقطوعات %1$d</string>
+    <string name="calendar_preview_audio_fit">مع صوت: المقطوعات %1$d، والصور موزّعة على طوله</string>
     <string name="calendar_preview_pictures_cap">عرض أول %1$d من %2$d صورة</string>
     <string name="calendar_preview_slides">%1$d شريحة</string>
     <string name="calendar_preview_slides_cap">عرض أول %1$d من %2$d شريحة</string>
@@ -282,6 +284,7 @@
     <string name="calendar_needs_attention_tip">شيء تشير إليه هذه الصفوف قد اختفى — ملف نُقل، ترنيمة أُزيلت، آية ليست في الكتاب المقدس. مرّر المؤشر فوق صف مُعلَّم لمعرفة أيها.</string>
     <string name="calendar_problem_missing_file">الملف غير موجود — نُقل أو أُعيدت تسميته منذ التخطيط</string>
     <string name="calendar_problem_missing_folder">المجلد غير موجود — نُقل أو أُعيدت تسميته منذ التخطيط</string>
+    <string name="calendar_problem_missing_audio">ملف الصوت غير موجود — نُقل أو تغيّر اسمه منذ التخطيط؛ ستظل الصور تُعرض</string>
     <string name="calendar_problem_song_missing">لم تعد في مكتبة الترانيم</string>
     <string name="calendar_problem_book_missing">السفر ليس في الكتاب المقدس الأساسي</string>
     <string name="calendar_problem_chapter">الأصحاح ليس في هذا السفر</string>

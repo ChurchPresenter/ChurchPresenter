@@ -266,6 +266,8 @@
     <string name="calendar_preview_timer_then">然后：%1$s</string>
     <string name="calendar_preview_none">没有可预览的内容</string>
     <string name="calendar_preview_pictures">%1$d 张图片</string>
+    <string name="calendar_preview_audio">含音频：%1$d 首曲目</string>
+    <string name="calendar_preview_audio_fit">含音频：%1$d 首曲目，图片均匀分布其中</string>
     <string name="calendar_preview_pictures_cap">显示 %2$d 张图片中的前 %1$d 张</string>
     <string name="calendar_preview_slides">%1$d 张幻灯片</string>
     <string name="calendar_preview_slides_cap">显示 %2$d 张幻灯片中的前 %1$d 张</string>
@@ -282,6 +284,7 @@
     <string name="calendar_needs_attention_tip">这些行指向的内容已不存在 — 文件被移动、歌曲被删除，或圣经中没有这节经文。将鼠标悬停在标记的行上可查看具体原因。</string>
     <string name="calendar_problem_missing_file">找不到文件 — 计划后被移动或重命名</string>
     <string name="calendar_problem_missing_folder">找不到文件夹 — 计划后被移动或重命名</string>
+    <string name="calendar_problem_missing_audio">找不到音频文件，可能在计划后被移动或重命名；图片仍会播放</string>
     <string name="calendar_problem_song_missing">歌曲库中已没有这首歌</string>
     <string name="calendar_problem_book_missing">主圣经中没有这卷书</string>
     <string name="calendar_problem_chapter">这卷书中没有这一章</string>

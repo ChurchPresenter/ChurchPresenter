@@ -266,6 +266,8 @@
     <string name="calendar_preview_timer_then">Sedan: %1$s</string>
     <string name="calendar_preview_none">Inget att visa</string>
     <string name="calendar_preview_pictures">%1$d bilder</string>
+    <string name="calendar_preview_audio">Med musik: %1$d spår</string>
+    <string name="calendar_preview_audio_fit">Med musik: %1$d spår, bilderna fördelas över musiken</string>
     <string name="calendar_preview_pictures_cap">Visar de första %1$d av %2$d bilderna</string>
     <string name="calendar_preview_slides">%1$d sidor</string>
     <string name="calendar_preview_slides_cap">Visar de första %1$d av %2$d sidorna</string>
@@ -282,6 +284,7 @@
     <string name="calendar_needs_attention_tip">Något som dessa rader pekar på är borta — en flyttad fil, en borttagen sång, en vers som Bibeln inte har. Håll muspekaren över en markerad rad för att se vilket.</string>
     <string name="calendar_problem_missing_file">Filen hittades inte — flyttad eller omdöpt sedan den planerades</string>
     <string name="calendar_problem_missing_folder">Mappen hittades inte — flyttad eller omdöpt sedan den planerades</string>
+    <string name="calendar_problem_missing_audio">Ljudfilen hittades inte – flyttad eller omdöpt sedan planeringen; bilderna spelas ändå</string>
     <string name="calendar_problem_song_missing">Finns inte längre i sångbiblioteket</string>
     <string name="calendar_problem_book_missing">Boken finns inte i den primära Bibeln</string>
     <string name="calendar_problem_chapter">Kapitlet finns inte i den här boken</string>

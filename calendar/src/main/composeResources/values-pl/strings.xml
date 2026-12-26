@@ -266,6 +266,8 @@
     <string name="calendar_preview_timer_then">Potem: %1$s</string>
     <string name="calendar_preview_none">Nie ma czego pokazać</string>
     <string name="calendar_preview_pictures">%1$d obrazów</string>
+    <string name="calendar_preview_audio">Z muzyką, utwory: %1$d</string>
+    <string name="calendar_preview_audio_fit">Z muzyką, utwory: %1$d, obrazy rozłożone na cały czas jej trwania</string>
     <string name="calendar_preview_pictures_cap">Pokazano pierwsze %1$d z %2$d obrazów</string>
     <string name="calendar_preview_slides">%1$d slajdów</string>
     <string name="calendar_preview_slides_cap">Pokazano pierwsze %1$d z %2$d slajdów</string>
@@ -282,6 +284,7 @@
     <string name="calendar_needs_attention_tip">Coś, na co wskazują te wiersze, zniknęło — przeniesiony plik, usunięta pieśń, werset, którego nie ma w Biblii. Najedź na oznaczony wiersz, aby zobaczyć co.</string>
     <string name="calendar_problem_missing_file">Nie znaleziono pliku — przeniesiony lub zmieniono nazwę od czasu planowania</string>
     <string name="calendar_problem_missing_folder">Nie znaleziono folderu — przeniesiony lub zmieniono nazwę od czasu planowania</string>
+    <string name="calendar_problem_missing_audio">Nie znaleziono pliku audio — przeniesiono go lub zmieniono jego nazwę po zaplanowaniu; obrazy i tak będą wyświetlane</string>
     <string name="calendar_problem_song_missing">Nie ma już w bibliotece pieśni</string>
     <string name="calendar_problem_book_missing">Księgi nie ma w głównej Biblii</string>
     <string name="calendar_problem_chapter">Rozdziału nie ma w tej księdze</string>

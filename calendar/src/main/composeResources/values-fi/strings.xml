@@ -266,6 +266,8 @@
     <string name="calendar_preview_timer_then">Sitten: %1$s</string>
     <string name="calendar_preview_none">Ei mitään esikatseltavaa</string>
     <string name="calendar_preview_pictures">%1$d kuvaa</string>
+    <string name="calendar_preview_audio">Äänen kanssa, kappaleita: %1$d</string>
+    <string name="calendar_preview_audio_fit">Äänen kanssa, kappaleita: %1$d; kuvat jaettu äänen kestolle</string>
     <string name="calendar_preview_pictures_cap">Näytetään ensimmäiset %1$d / %2$d kuvasta</string>
     <string name="calendar_preview_slides">%1$d diaa</string>
     <string name="calendar_preview_slides_cap">Näytetään ensimmäiset %1$d / %2$d diasta</string>
@@ -282,6 +284,7 @@
     <string name="calendar_needs_attention_tip">Jotain, mihin nämä rivit viittaavat, on poissa — siirretty tiedosto, poistettu laulu, jae jota Raamatussa ei ole. Vie hiiri merkityn rivin päälle nähdäksesi mikä.</string>
     <string name="calendar_problem_missing_file">Tiedostoa ei löydy — siirretty tai nimetty uudelleen suunnittelun jälkeen</string>
     <string name="calendar_problem_missing_folder">Kansiota ei löydy — siirretty tai nimetty uudelleen suunnittelun jälkeen</string>
+    <string name="calendar_problem_missing_audio">Äänitiedostoa ei löydy – se on siirretty tai nimetty uudelleen suunnittelun jälkeen; kuvat näytetään silti</string>
     <string name="calendar_problem_song_missing">Ei ole enää laulukirjastossa</string>
     <string name="calendar_problem_book_missing">Kirjaa ei ole ensisijaisessa Raamatussa</string>
     <string name="calendar_problem_chapter">Lukua ei ole tässä kirjassa</string>

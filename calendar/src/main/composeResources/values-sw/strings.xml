@@ -266,6 +266,8 @@
     <string name="calendar_preview_timer_then">Kisha: %1$s</string>
     <string name="calendar_preview_none">Hakuna cha kuhakiki</string>
     <string name="calendar_preview_pictures">Picha %1$d</string>
+    <string name="calendar_preview_audio">Pamoja na sauti: nyimbo %1$d</string>
+    <string name="calendar_preview_audio_fit">Pamoja na sauti: nyimbo %1$d, picha zikisambazwa katika urefu wake</string>
     <string name="calendar_preview_pictures_cap">Inaonyesha picha %1$d za kwanza kati ya %2$d</string>
     <string name="calendar_preview_slides">Slaidi %1$d</string>
     <string name="calendar_preview_slides_cap">Inaonyesha slaidi %1$d za kwanza kati ya %2$d</string>
@@ -282,6 +284,7 @@
     <string name="calendar_needs_attention_tip">Kitu ambacho safu hizi zinaelekeza hakipo tena — faili imehamishwa, wimbo umeondolewa, mstari ambao Biblia haina. Elea juu ya safu iliyowekwa alama ili kuona kipi.</string>
     <string name="calendar_problem_missing_file">Faili haikupatikana — imehamishwa au kubadilishwa jina tangu ilipopangwa</string>
     <string name="calendar_problem_missing_folder">Folda haikupatikana — imehamishwa au kubadilishwa jina tangu ilipopangwa</string>
+    <string name="calendar_problem_missing_audio">Faili ya sauti haikupatikana — imehamishwa au kubadilishwa jina tangu ipangwe; picha bado zitacheza</string>
     <string name="calendar_problem_song_missing">Haupo tena kwenye maktaba ya nyimbo</string>
     <string name="calendar_problem_book_missing">Kitabu hakipo kwenye Biblia kuu</string>
     <string name="calendar_problem_chapter">Sura haipo kwenye kitabu hiki</string>

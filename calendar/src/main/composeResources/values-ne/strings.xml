@@ -266,6 +266,8 @@
     <string name="calendar_preview_timer_then">त्यसपछि: %1$s</string>
     <string name="calendar_preview_none">देखाउने केही छैन</string>
     <string name="calendar_preview_pictures">%1$d तस्बिर</string>
+    <string name="calendar_preview_audio">अडियोसहित: %1$d ट्र्याक</string>
+    <string name="calendar_preview_audio_fit">अडियोसहित: %1$d ट्र्याक, तस्बिरहरू पूरै अवधिमा फैलिएका</string>
     <string name="calendar_preview_pictures_cap">%2$d मध्ये पहिलो %1$d तस्बिर देखाइँदै</string>
     <string name="calendar_preview_slides">%1$d स्लाइड</string>
     <string name="calendar_preview_slides_cap">%2$d मध्ये पहिलो %1$d स्लाइड देखाइँदै</string>
@@ -282,6 +284,7 @@
     <string name="calendar_needs_attention_tip">यी पङ्क्तिहरूले देखाउने कुरा अब छैन — फाइल सारियो, गीत हटाइयो, वा बाइबलमा नभएको पद। कुन हो भनी हेर्न चिह्न लगाइएको पङ्क्तिमा माउस राख्नुहोस्।</string>
     <string name="calendar_problem_missing_file">फाइल भेटिएन — योजना बनाएपछि सारियो वा नाम बदलियो</string>
     <string name="calendar_problem_missing_folder">फोल्डर भेटिएन — योजना बनाएपछि सारियो वा नाम बदलियो</string>
+    <string name="calendar_problem_missing_audio">अडियो फाइल भेटिएन — योजना बनाएपछि सारिएको वा नाम बदलिएको छ; तस्बिरहरू भने चल्छन्</string>
     <string name="calendar_problem_song_missing">अब गीत पुस्तकालयमा छैन</string>
     <string name="calendar_problem_book_missing">पुस्तक प्राथमिक बाइबलमा छैन</string>
     <string name="calendar_problem_chapter">अध्याय यो पुस्तकमा छैन</string>

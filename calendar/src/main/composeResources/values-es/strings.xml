@@ -266,6 +266,8 @@
     <string name="calendar_preview_timer_then">Después: %1$s</string>
     <string name="calendar_preview_none">Nada que previsualizar</string>
     <string name="calendar_preview_pictures">%1$d imágenes</string>
+    <string name="calendar_preview_audio">Con audio · Pistas: %1$d</string>
+    <string name="calendar_preview_audio_fit">Con audio · Pistas: %1$d, con las imágenes repartidas en su duración</string>
     <string name="calendar_preview_pictures_cap">Mostrando las primeras %1$d de %2$d imágenes</string>
     <string name="calendar_preview_slides">%1$d diapositivas</string>
     <string name="calendar_preview_slides_cap">Mostrando las primeras %1$d de %2$d diapositivas</string>
@@ -282,6 +284,7 @@
     <string name="calendar_needs_attention_tip">Algo a lo que apuntan estas filas ya no está — un archivo movido, una canción eliminada, un versículo que la Biblia no tiene. Pasa el cursor por una fila marcada para ver cuál.</string>
     <string name="calendar_problem_missing_file">Archivo no encontrado — movido o renombrado desde que se planificó</string>
     <string name="calendar_problem_missing_folder">Carpeta no encontrada — movida o renombrada desde que se planificó</string>
+    <string name="calendar_problem_missing_audio">Archivo de audio no encontrado: se movió o cambió de nombre después de planificarlo; las imágenes se mostrarán igualmente</string>
     <string name="calendar_problem_song_missing">Ya no está en la biblioteca de canciones</string>
     <string name="calendar_problem_book_missing">El libro no está en la Biblia principal</string>
     <string name="calendar_problem_chapter">El capítulo no está en este libro</string>

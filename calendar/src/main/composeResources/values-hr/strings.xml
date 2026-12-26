@@ -266,6 +266,8 @@
     <string name="calendar_preview_timer_then">Zatim: %1$s</string>
     <string name="calendar_preview_none">Nema što pregledati</string>
     <string name="calendar_preview_pictures">%1$d slika</string>
+    <string name="calendar_preview_audio">S glazbom, broj pjesama: %1$d</string>
+    <string name="calendar_preview_audio_fit">S glazbom, broj pjesama: %1$d, slike raspoređene na cijelo trajanje</string>
     <string name="calendar_preview_pictures_cap">Prikazuje prvih %1$d od %2$d slika</string>
     <string name="calendar_preview_slides">%1$d slajdova</string>
     <string name="calendar_preview_slides_cap">Prikazuje prvih %1$d od %2$d slajdova</string>
@@ -282,6 +284,7 @@
     <string name="calendar_needs_attention_tip">Nešto na što ovi redci upućuju nestalo je — premještena datoteka, uklonjena pjesma, redak kojeg Biblija nema. Zadržite pokazivač na označenom retku da vidite što.</string>
     <string name="calendar_problem_missing_file">Datoteka nije pronađena — premještena ili preimenovana od planiranja</string>
     <string name="calendar_problem_missing_folder">Mapa nije pronađena — premještena ili preimenovana od planiranja</string>
+    <string name="calendar_problem_missing_audio">Zvučna datoteka nije pronađena — premještena je ili preimenovana nakon planiranja; slike će se ipak prikazivati</string>
     <string name="calendar_problem_song_missing">Više nije u knjižnici pjesama</string>
     <string name="calendar_problem_book_missing">Knjiga nije u glavnoj Bibliji</string>
     <string name="calendar_problem_chapter">Poglavlje nije u ovoj knjizi</string>

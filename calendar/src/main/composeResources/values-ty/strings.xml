@@ -291,6 +291,8 @@
     <string name="calendar_preview_timer_then">I muri iho: %1$s</string>
     <string name="calendar_preview_none">ʻAita e mea nō te hiʻo</string>
     <string name="calendar_preview_pictures">%1$d hōhoʻa</string>
+    <string name="calendar_preview_audio">ʻE te audio: %1$d piste</string>
+    <string name="calendar_preview_audio_fit">ʻE te audio: %1$d piste, ua ʻōperehia te mau hōhoʻa i nia iho</string>
     <string name="calendar_preview_pictures_cap">Te faʻaʻite ra i te %1$d hōhoʻa mātāmua i roto i te %2$d</string>
     <string name="calendar_preview_slides">%1$d diapositive</string>
     <string name="calendar_preview_slides_cap">Te faʻaʻite ra i te %1$d diapositive mātāmua i roto i te %2$d</string>
@@ -307,6 +309,7 @@
     <string name="calendar_needs_attention_tip">Ua mōʻe te tahi mea tā teie mau rēni e tohu ra — hōʻē fichier i faʻaneʻehia, hōʻē hīmene i haʻamoʻehia, hōʻē ʻirava ʻaita i roto i te Bibilia. Tuʻu i te mōrī i niʻa i te hōʻē rēni i tāpaʻohia nō te ʻite ē ʻo tei hea.</string>
     <string name="calendar_problem_missing_file">ʻAore i ʻitehia te fichier — ua faʻaneʻehia aore ra ua tauihia tōna iʻoa mai te faʻanahoraʻa mai</string>
     <string name="calendar_problem_missing_folder">ʻAore i ʻitehia te dossier — ua faʻaneʻehia aore ra ua tauihia tōna iʻoa mai te faʻanahoraʻa mai</string>
+    <string name="calendar_problem_missing_audio">ʻAita te fichier audio i ʻitehia: ua faʻanuʻuhia ʻaore rā ua tauihia te iʻoa. E faʻaʻite-noa-hia te mau hōhoʻa</string>
     <string name="calendar_problem_song_missing">ʻAita faʻahou i roto i te vairaʻa hīmene</string>
     <string name="calendar_problem_book_missing">ʻAita te buka i roto i te Bibilia mātāmua</string>
     <string name="calendar_problem_chapter">ʻAita te pene i roto i teie buka</string>

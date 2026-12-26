@@ -266,6 +266,8 @@
     <string name="calendar_preview_timer_then">その後: %1$s</string>
     <string name="calendar_preview_none">プレビューするものがありません</string>
     <string name="calendar_preview_pictures">%1$d 枚の画像</string>
+    <string name="calendar_preview_audio">音声あり：%1$d トラック</string>
+    <string name="calendar_preview_audio_fit">音声あり：%1$d トラック、全体に画像を配分</string>
     <string name="calendar_preview_pictures_cap">%2$d 枚のうち最初の %1$d 枚を表示</string>
     <string name="calendar_preview_slides">%1$d 枚のスライド</string>
     <string name="calendar_preview_slides_cap">%2$d 枚のうち最初の %1$d 枚を表示</string>
@@ -282,6 +284,7 @@
     <string name="calendar_needs_attention_tip">これらの行が指しているものが見つかりません — ファイルの移動、曲の削除、聖書にない節など。マークされた行にカーソルを合わせると詳細が表示されます。</string>
     <string name="calendar_problem_missing_file">ファイルが見つかりません — 計画後に移動または名前変更されました</string>
     <string name="calendar_problem_missing_folder">フォルダーが見つかりません — 計画後に移動または名前変更されました</string>
+    <string name="calendar_problem_missing_audio">音声ファイルが見つかりません。計画後に移動または名前が変更されました。画像は再生されます</string>
     <string name="calendar_problem_song_missing">曲ライブラリにはもうありません</string>
     <string name="calendar_problem_book_missing">主聖書にこの書がありません</string>
     <string name="calendar_problem_chapter">この書にこの章はありません</string>
