@@ -4076,6 +4076,7 @@
     <string name="signage_smugmug_picked">%1$d kuvaa · %2$d s kukin · valittu %3$s</string>
     <string name="signage_smugmug_failed">Uusia kuvia ei voitu valita (%1$s); toistetaan yhä nykyisiä %2$d</string>
     <string name="signage_smugmug_no_key">Tarvitsee SmugMug API -avaimen: lisää se muokkaamalla</string>
+    <string name="signage_smugmug_no_key_here">Tällä tietokoneella ei ole SmugMug API -avainta. Uudet kuvat valitsee vain tietokone, jolla avain on.</string>
     <string name="signage_message_button">Viesti</string>
     <string name="signage_message_title">Viesti näytöille</string>
     <string name="signage_message_text">Viesti</string>

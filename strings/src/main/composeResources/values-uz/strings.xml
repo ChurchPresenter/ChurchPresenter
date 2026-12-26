@@ -4076,6 +4076,7 @@
     <string name="signage_smugmug_picked">%1$d ta rasm · har biri %2$d son. · %3$s da tanlangan</string>
     <string name="signage_smugmug_failed">Yangi rasmlarni tanlab boʻlmadi (%1$s); mavjud %2$d tasi ijro etilmoqda</string>
     <string name="signage_smugmug_no_key">SmugMug API kaliti kerak: qoʻshish uchun tahrirlang</string>
+    <string name="signage_smugmug_no_key_here">Bu kompyuterda SmugMug API kaliti yo‘q. Yangi suratlarni faqat kaliti bor kompyuter tanlaydi.</string>
     <string name="signage_message_button">Xabar</string>
     <string name="signage_message_title">Ekranlarga xabar</string>
     <string name="signage_message_text">Xabar</string>

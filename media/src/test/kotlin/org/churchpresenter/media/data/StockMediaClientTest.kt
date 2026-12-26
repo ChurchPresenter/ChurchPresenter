@@ -228,14 +228,16 @@ class StockMediaClientTest {
     }
 
     @Test
-    fun `pixabay offers another page only when this one came back full`() {
-        // Pixabay has no next-page link, so a full page is the only signal there may be more.
-        val full = (1..24).joinToString(",") { """{"id":$it,"previewURL":"p$it","largeImageURL":"l$it"}""" }
-        respondWith("""{"hits":[$full]}""")
-        assertTrue(assertIs<StockMediaClient.SearchOutcome.Success>(search(pixabay, photo)).hasMore)
+    fun `pixabay offers another page only while results remain`() {
+        // Pixabay has no next-page link, and answers 400 to a page past totalHits.
+        fun hasMore(total: Int, page: Int): Boolean {
+            respondWith("""{"hits":[{"id":1,"previewURL":"p","largeImageURL":"l"}],"totalHits":$total}""")
+            return assertIs<StockMediaClient.SearchOutcome.Success>(search(pixabay, photo, page = page)).hasMore
+        }
 
-        respondWith("""{"hits":[{"id":1,"previewURL":"p","largeImageURL":"l"}]}""")
-        assertTrue(!assertIs<StockMediaClient.SearchOutcome.Success>(search(pixabay, photo)).hasMore)
+        assertTrue(hasMore(total = 25, page = 1))
+        assertTrue(!hasMore(total = 24, page = 1), "a full last page is still the last")
+        assertTrue(!hasMore(total = 48, page = 2))
     }
 
     // ── Pixabay videos ──────────────────────────────────────────────────────────
@@ -270,13 +272,14 @@ class StockMediaClientTest {
     }
 
     @Test
-    fun `pixabay offers another page of videos only when this one came back full`() {
-        val full = (1..24).joinToString(",") { """{"id":$it,"videos":{"small":{"url":"s$it"}}}""" }
-        respondWith("""{"hits":[$full]}""")
-        assertTrue(assertIs<StockMediaClient.SearchOutcome.Success>(search(pixabay, video)).hasMore)
+    fun `pixabay offers another page of videos only while results remain`() {
+        fun hasMore(total: Int): Boolean {
+            respondWith("""{"hits":[{"id":1,"videos":{"tiny":{"url":"u"}}}],"totalHits":$total}""")
+            return assertIs<StockMediaClient.SearchOutcome.Success>(search(pixabay, video)).hasMore
+        }
 
-        respondWith("""{"hits":[{"id":1,"videos":{"small":{"url":"s"}}}]}""")
-        assertTrue(!assertIs<StockMediaClient.SearchOutcome.Success>(search(pixabay, video)).hasMore)
+        assertTrue(hasMore(total = 25))
+        assertTrue(!hasMore(total = 24))
     }
 
     @Test

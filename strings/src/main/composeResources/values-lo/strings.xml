@@ -4075,6 +4075,7 @@
     <string name="signage_smugmug_picked">%1$d ຮູບ · ຮູບລະ %2$d ວິ · ເລືອກເມື່ອ %3$s</string>
     <string name="signage_smugmug_failed">ເລືອກຮູບໃໝ່ບໍ່ໄດ້ (%1$s); ຍັງຫຼິ້ນ %2$d ຮູບທີ່ມີຢູ່</string>
     <string name="signage_smugmug_no_key">ຕ້ອງມີ API ຄີ SmugMug: ແກ້ໄຂເພື່ອເພີ່ມ</string>
+    <string name="signage_smugmug_no_key_here">ຄອມພິວເຕີນີ້ບໍ່ມີ API ຄີ SmugMug. ມີແຕ່ຄອມພິວເຕີທີ່ມີຄີເທົ່ານັ້ນທີ່ເລືອກຮູບໃໝ່.</string>
     <string name="signage_message_button">ຂໍ້ຄວາມ</string>
     <string name="signage_message_title">ຂໍ້ຄວາມເຖິງຈໍ</string>
     <string name="signage_message_text">ຂໍ້ຄວາມ</string>

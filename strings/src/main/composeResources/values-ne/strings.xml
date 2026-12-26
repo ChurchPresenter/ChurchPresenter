@@ -4076,6 +4076,7 @@
     <string name="signage_smugmug_picked">%1$d तस्बिर · हरेक %2$d सेकेन्ड · %3$s मा छानियो</string>
     <string name="signage_smugmug_failed">नयाँ तस्बिर छान्न सकिएन (%1$s); भइरहेका %2$d वटा नै चलाउँदैछ</string>
     <string name="signage_smugmug_no_key">SmugMug API कुञ्जी चाहिन्छ: थप्न सम्पादन गर्नुहोस्</string>
+    <string name="signage_smugmug_no_key_here">यस कम्प्युटरमा SmugMug API कुञ्जी छैन। नयाँ फोटोहरू कुञ्जी भएको कम्प्युटरले मात्र छान्छ।</string>
     <string name="signage_message_button">सन्देश</string>
     <string name="signage_message_title">पर्दाहरूलाई सन्देश</string>
     <string name="signage_message_text">सन्देश</string>

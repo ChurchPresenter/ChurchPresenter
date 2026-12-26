@@ -4076,6 +4076,7 @@
     <string name="signage_smugmug_picked">%1$d foton · %2$d s vardera · valda %3$s</string>
     <string name="signage_smugmug_failed">Kunde inte välja nya foton (%1$s); spelar fortfarande de %2$d som finns</string>
     <string name="signage_smugmug_no_key">Behöver en SmugMug API-nyckel: redigera för att lägga till en</string>
+    <string name="signage_smugmug_no_key_here">Den här datorn har ingen SmugMug API-nyckel. Nya foton väljs bara av en dator som har en.</string>
     <string name="signage_message_button">Meddelande</string>
     <string name="signage_message_title">Meddelande till skärmar</string>
     <string name="signage_message_text">Meddelande</string>

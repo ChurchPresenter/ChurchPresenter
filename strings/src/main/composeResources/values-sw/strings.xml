@@ -4076,6 +4076,7 @@
     <string name="signage_smugmug_picked">Picha %1$d · sek %2$d kila moja · zilichaguliwa %3$s</string>
     <string name="signage_smugmug_failed">Imeshindwa kuchagua picha mpya (%1$s); bado inacheza %2$d ilizonazo</string>
     <string name="signage_smugmug_no_key">Inahitaji API key ya SmugMug: hariri ili kuongeza</string>
+    <string name="signage_smugmug_no_key_here">Hakuna API key ya SmugMug kwenye kompyuta hii. Picha mpya huchaguliwa tu na kompyuta iliyo nayo.</string>
     <string name="signage_message_button">Ujumbe</string>
     <string name="signage_message_title">Ujumbe kwa skrini</string>
     <string name="signage_message_text">Ujumbe</string>

@@ -165,7 +165,7 @@ object StockMediaClient {
                 StockSource.PIXABAY -> when (mediaType) {
                     StockMediaType.PHOTO -> http.get("https://pixabay.com/api/") {
                         parameter("key", apiKey)
-                        parameter("q", query)
+                        parameter("q", query.take(PIXABAY_QUERY_LIMIT))
                         parameter("image_type", "photo")
                         parameter("orientation", "horizontal")
                         parameter("per_page", PER_PAGE)
@@ -173,7 +173,7 @@ object StockMediaClient {
                     }
                     StockMediaType.VIDEO -> http.get("https://pixabay.com/api/videos/") {
                         parameter("key", apiKey)
-                        parameter("q", query)
+                        parameter("q", query.take(PIXABAY_QUERY_LIMIT))
                         parameter("orientation", "horizontal")
                         parameter("per_page", PER_PAGE)
                         parameter("page", page)
@@ -199,7 +199,7 @@ object StockMediaClient {
                 return@withContext SearchOutcome.Failure
             }
 
-            parseSearchResponse(source, mediaType, response)
+            parseSearchResponse(source, mediaType, page, response)
         } catch (e: IOException) {
             // Ktor's connect and request timeouts are IOExceptions too.
             searchFailed(source, mediaType, e)
@@ -216,6 +216,7 @@ object StockMediaClient {
     private suspend fun parseSearchResponse(
         source: StockSource,
         mediaType: StockMediaType,
+        page: Int,
         response: HttpResponse,
     ): SearchOutcome {
         val body: String = response.body()
@@ -270,7 +271,7 @@ object StockMediaClient {
                                 downloadUrl = it.largeImageURL,
                             )
                         },
-                        hasMore = parsed.hits.size >= PER_PAGE,
+                        hasMore = pixabayHasMore(page, parsed.totalHits),
                     )
                 }
                 StockMediaType.VIDEO -> {
@@ -289,12 +290,18 @@ object StockMediaClient {
                                 )
                             }
                         },
-                        hasMore = parsed.hits.size >= PER_PAGE,
+                        hasMore = pixabayHasMore(page, parsed.totalHits),
                     )
                 }
             }
         }
     }
+
+    /**
+     * Whether Pixabay has a page after [page]. It sends no link to one, and answers 400 to a page past
+     * [totalHits] (the results it will serve), so a full last page is not enough to go by.
+     */
+    private fun pixabayHasMore(page: Int, totalHits: Int): Boolean = page * PER_PAGE < totalHits
 
     /** Fetches raw bytes for a thumbnail preview; returns null on any failure. */
     suspend fun fetchThumbnailBytes(
@@ -368,6 +375,9 @@ object StockMediaClient {
     }
 
     private const val PER_PAGE = 24
+
+    /** Pixabay answers 400 to a longer search. */
+    private const val PIXABAY_QUERY_LIMIT = 100
     private const val DOWNLOAD_TIMEOUT_MS = 300_000L
     private const val DOWNLOAD_IDLE_TIMEOUT_MS = 30_000L
 }
