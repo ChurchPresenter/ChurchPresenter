@@ -2687,6 +2687,7 @@
     <string name="contact_type_bug">Bug Report</string>
     <string name="contact_name_label">Name</string>
     <string name="contact_email_label">Email (optional)</string>
+    <string name="contact_email_invalid">Enter a valid email address, like name@example.com</string>
     <string name="contact_message_label">Message</string>
     <string name="contact_send">Send</string>
     <string name="contact_sending">Sending…</string>

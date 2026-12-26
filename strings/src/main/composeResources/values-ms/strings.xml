@@ -2074,6 +2074,7 @@
     <string name="contact_type_bug">Laporan Pepijat</string>
     <string name="contact_name_label">Nama</string>
     <string name="contact_email_label">E-mel (pilihan)</string>
+    <string name="contact_email_invalid">Masukkan alamat e-mel yang sah, seperti name@example.com</string>
     <string name="contact_message_label">Mesej</string>
     <string name="contact_send">Hantar</string>
     <string name="contact_sending">Menghantar…</string>

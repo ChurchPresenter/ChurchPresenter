@@ -2075,6 +2075,7 @@
     <string name="contact_type_bug">त्रुटि प्रतिवेदन</string>
     <string name="contact_name_label">नाम</string>
     <string name="contact_email_label">इमेल (वैकल्पिक)</string>
+    <string name="contact_email_invalid">मान्य इमेल ठेगाना लेख्नुहोस्, जस्तै name@example.com</string>
     <string name="contact_message_label">सन्देश</string>
     <string name="contact_send">पठाउनुहोस्</string>
     <string name="contact_sending">पठाउँदै…</string>

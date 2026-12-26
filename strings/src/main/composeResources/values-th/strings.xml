@@ -2074,6 +2074,7 @@
     <string name="contact_type_bug">แจ้งข้อบกพร่อง</string>
     <string name="contact_name_label">ชื่อ</string>
     <string name="contact_email_label">อีเมล (ไม่บังคับ)</string>
+    <string name="contact_email_invalid">ป้อนที่อยู่อีเมลที่ถูกต้อง เช่น name@example.com</string>
     <string name="contact_message_label">ข้อความ</string>
     <string name="contact_send">ส่ง</string>
     <string name="contact_sending">กำลังส่ง…</string>

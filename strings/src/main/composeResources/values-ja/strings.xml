@@ -2074,6 +2074,7 @@
     <string name="contact_type_bug">不具合の報告</string>
     <string name="contact_name_label">お名前</string>
     <string name="contact_email_label">メールアドレス（任意）</string>
+    <string name="contact_email_invalid">有効なメールアドレスを入力してください（例：name@example.com）</string>
     <string name="contact_message_label">メッセージ</string>
     <string name="contact_send">送信</string>
     <string name="contact_sending">送信中…</string>

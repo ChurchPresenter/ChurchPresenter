@@ -2075,6 +2075,7 @@
     <string name="contact_type_bug">Ripoti ya hitilafu</string>
     <string name="contact_name_label">Jina</string>
     <string name="contact_email_label">Barua pepe (si lazima)</string>
+    <string name="contact_email_invalid">Weka anwani halali ya barua pepe, kama name@example.com</string>
     <string name="contact_message_label">Ujumbe</string>
     <string name="contact_send">Tuma</string>
     <string name="contact_sending">Inatuma…</string>

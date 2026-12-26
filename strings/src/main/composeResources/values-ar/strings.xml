@@ -2079,6 +2079,7 @@
     <string name="contact_type_bug">بلاغ عن خلل</string>
     <string name="contact_name_label">الاسم</string>
     <string name="contact_email_label">البريد الإلكتروني (اختياري)</string>
+    <string name="contact_email_invalid">أدخل عنوان بريد إلكتروني صالحًا، مثل name@example.com</string>
     <string name="contact_message_label">الرسالة</string>
     <string name="contact_send">إرسال</string>
     <string name="contact_sending">جارٍ الإرسال…</string>

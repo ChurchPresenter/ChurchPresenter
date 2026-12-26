@@ -2075,6 +2075,7 @@
     <string name="contact_type_bug">Feilrapport</string>
     <string name="contact_name_label">Navn</string>
     <string name="contact_email_label">E-post (valgfritt)</string>
+    <string name="contact_email_invalid">Skriv inn en gyldig e-postadresse, for eksempel name@example.com</string>
     <string name="contact_message_label">Melding</string>
     <string name="contact_send">Send</string>
     <string name="contact_sending">Sender …</string>

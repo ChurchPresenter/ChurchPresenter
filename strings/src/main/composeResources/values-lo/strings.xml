@@ -2074,6 +2074,7 @@
     <string name="contact_type_bug">ລາຍງານຂໍ້ຜິດພາດ</string>
     <string name="contact_name_label">ຊື່</string>
     <string name="contact_email_label">ອີເມວ (ບໍ່ບັງຄັບ)</string>
+    <string name="contact_email_invalid">ກະລຸນາໃສ່ທີ່ຢູ່ອີເມວທີ່ຖືກຕ້ອງ ເຊັ່ນ name@example.com</string>
     <string name="contact_message_label">ຂໍ້ຄວາມ</string>
     <string name="contact_send">ສົ່ງ</string>
     <string name="contact_sending">ກຳລັງສົ່ງ…</string>

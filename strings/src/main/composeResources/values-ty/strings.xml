@@ -2566,6 +2566,7 @@
     <string name="contact_type_bug">Faʻaʻite i te hoʻe hape</string>
     <string name="contact_name_label">Iʻoa</string>
     <string name="contact_email_label">Rata uira (ʻeiaha e titauhia)</string>
+    <string name="contact_email_invalid">A pāpaʻi i te hōʻē rata uira tiʻa, mai teie: name@example.com</string>
     <string name="contact_message_label">Poroʻi</string>
     <string name="contact_send">Hāpono</string>
     <string name="contact_sending">Te hāpono nei…</string>

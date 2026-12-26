@@ -2075,6 +2075,7 @@
     <string name="contact_type_bug">گزارش ایراد</string>
     <string name="contact_name_label">نام</string>
     <string name="contact_email_label">رایانامه (اختیاری)</string>
+    <string name="contact_email_invalid">یک نشانی رایانامهٔ معتبر وارد کنید، مانند name@example.com</string>
     <string name="contact_message_label">پیام</string>
     <string name="contact_send">فرستادن</string>
     <string name="contact_sending">در حال فرستادن…</string>

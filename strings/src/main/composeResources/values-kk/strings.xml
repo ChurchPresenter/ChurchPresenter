@@ -1819,6 +1819,7 @@
     <string name="contact_type_bug">Қате туралы есеп</string>
     <string name="contact_name_label">Аты</string>
     <string name="contact_email_label">Электрондық пошта (міндетті емес)</string>
+    <string name="contact_email_invalid">Жарамды электрондық пошта мекенжайын енгізіңіз, мысалы name@example.com</string>
     <string name="contact_message_label">Хабарлама</string>
     <string name="contact_send">Жіберу</string>
     <string name="contact_sending">Жіберілуде…</string>

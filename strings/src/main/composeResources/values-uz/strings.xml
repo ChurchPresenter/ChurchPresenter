@@ -2075,6 +2075,7 @@
     <string name="contact_type_bug">Xato haqida xabar</string>
     <string name="contact_name_label">Ism</string>
     <string name="contact_email_label">Elektron pochta (ixtiyoriy)</string>
+    <string name="contact_email_invalid">Haqiqiy elektron pochta manzilini kiriting, masalan name@example.com</string>
     <string name="contact_message_label">Xabar</string>
     <string name="contact_send">Yuborish</string>
     <string name="contact_sending">Yuborilmoqda…</string>

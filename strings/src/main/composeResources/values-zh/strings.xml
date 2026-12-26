@@ -2074,6 +2074,7 @@
     <string name="contact_type_bug">问题报告</string>
     <string name="contact_name_label">姓名</string>
     <string name="contact_email_label">电子邮件（可选）</string>
+    <string name="contact_email_invalid">请输入有效的电子邮箱地址，例如 name@example.com</string>
     <string name="contact_message_label">留言</string>
     <string name="contact_send">发送</string>
     <string name="contact_sending">正在发送…</string>

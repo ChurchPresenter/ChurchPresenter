@@ -16,6 +16,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runComposeUiTest
 import io.mockk.coEvery
 import io.mockk.mockkObject
@@ -26,9 +27,11 @@ import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
+private const val EMAIL_INVALID = "Enter a valid email address, like name@example.com"
 private val TEXTS = ContactFailureTexts(error = "error", network = "network", rateLimited = "rate limited")
 
 class ContactUsContentTest {
@@ -96,6 +99,7 @@ class ContactUsContentTest {
     }
 
     private fun ComposeUiTest.nameField(): SemanticsNodeInteraction = onAllNodes(hasSetTextAction())[0]
+    private fun ComposeUiTest.emailField(): SemanticsNodeInteraction = onAllNodes(hasSetTextAction())[1]
     private fun ComposeUiTest.messageField(): SemanticsNodeInteraction = onAllNodes(hasSetTextAction())[2]
 
     @Test
@@ -136,6 +140,41 @@ class ContactUsContentTest {
         onNodeWithText("Send").performClick()
 
         assertEquals(Triple("featureRequest", "A Church", "Loving the app!"), result.sentWith)
+    }
+
+    @Test
+    fun `an email that is not an address is marked on leaving the field, and not before`() = dialog {
+        emailField().performTextInput("pastor@church")
+        onNodeWithText(EMAIL_INVALID).assertDoesNotExist()
+
+        messageField().performClick()
+        onNodeWithText(EMAIL_INVALID).assertExists()
+
+        emailField().performTextReplacement("pastor@church.org")
+        onNodeWithText(EMAIL_INVALID).assertDoesNotExist()
+    }
+
+    @Test
+    fun `Send with a bad email says so and sends nothing until it is fixed or removed`() = dialog { result ->
+        nameField().performTextInput("A Church")
+        messageField().performTextInput("Loving the app!")
+        emailField().performTextInput("pastor@")
+        onNodeWithText("Send").performClick()
+
+        onNodeWithText(EMAIL_INVALID).assertExists()
+        assertNull(result.sentWith)
+
+        emailField().performTextReplacement("")
+        onNodeWithText("Send").performClick()
+        assertEquals("A Church", result.sentWith?.second)
+    }
+
+    @Test
+    fun `a blank email or a well-formed address is acceptable, and nothing else is`() {
+        listOf("", "  ", "pastor@church.org", " pastor@church.org ", "first.last+tag@mail.church.co.uk")
+            .forEach { assertTrue(isAcceptableContactEmail(it), it) }
+        listOf("pastor", "pastor@", "pastor@church", "@church.org", "a b@church.org", "a@b@church.org", "a@church..org")
+            .forEach { assertFalse(isAcceptableContactEmail(it), it) }
     }
 
     @Test
