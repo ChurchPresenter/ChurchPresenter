@@ -14,6 +14,7 @@ import io.sentry.protocol.User
 import java.awt.GraphicsEnvironment
 import java.awt.Window
 import java.io.File
+import java.io.IOException
 import java.io.PrintWriter
 import java.io.StringWriter
 import java.time.LocalDateTime
@@ -66,6 +67,13 @@ private const val METAL_SURFACE_DATA = "sun.java2d.metal.MTLSurfaceData"
 
 /** An NIO selector's close, which on Windows wakes the selector through a loopback connection. */
 private const val SELECTOR_CLOSE = "java.nio.channels.spi.AbstractSelector"
+
+private const val SELECTOR_OPEN = "sun.nio.ch.PipeImpl"
+
+private const val KTOR_SELECTOR = "io.ktor.network.selector."
+
+private const val ACCESSIBLE_EDITABLE_TEXT =
+    "androidx.compose.ui.platform.a11y.ComposeAccessible\$ComposeAccessibleComponent\$ComposeAccessibleEditableText"
 
 private const val DISPLAYS_CONTEXT = "displays"
 
@@ -924,6 +932,15 @@ object CrashReporter {
      * passes through code of ours that could catch it. Only that selector's close is cut short, and
      * the thread was a pooled worker or one already on its way out.
      *
+     * The sixth is the same loopback connection refused while Ktor opens its selector, thrown as an
+     * `IOException` in the engine's own coroutine. Only that client or server has no network
+     * (Sentry CHURCH-PRESENTER-DESKTOP-AT).
+     *
+     * The seventh is Compose's accessibility bridge editing an empty text field for an assistive
+     * tool: `replaceText` asks for the text up to `length - 1` and throws before it changes the
+     * field. An exception from a text field's own callback has this app's frames above the bridge's
+     * and stays fatal (Sentry CHURCH-PRESENTER-DESKTOP-1YE).
+     *
      * Widen this only for something with the same two properties: a named platform condition, and
      * a thread that demonstrably survives it.
      *
@@ -939,7 +956,20 @@ object CrashReporter {
             (throwable is InternalError && throwable.thrownFrom { it.startsWith(WINDOWS_SHELL_FOLDER) }) ||
             (throwable is NullPointerException && throwable.thrownFrom { it.startsWith(FILE_CHOOSER_PANE) }) ||
             (throwable is ArithmeticException && throwable.thrownFrom { it == METAL_GRAPHICS_CONFIG }) ||
-            (throwable is InternalError && throwable.thrownFrom { it == SELECTOR_CLOSE })
+            (throwable is InternalError && throwable.thrownFrom { it == SELECTOR_CLOSE }) ||
+            isKtorSelectorRefused(throwable) ||
+            isAccessibleEditRefused(throwable)
+
+    private fun isKtorSelectorRefused(throwable: Throwable): Boolean =
+        throwable is IOException &&
+            throwable.thrownFrom { it.startsWith(SELECTOR_OPEN) } &&
+            throwable.thrownFrom { it.startsWith(KTOR_SELECTOR) }
+
+    private fun isAccessibleEditRefused(throwable: Throwable): Boolean =
+        throwable is IllegalArgumentException &&
+            throwable.thrownFrom { it == ACCESSIBLE_EDITABLE_TEXT } &&
+            throwable.stackTrace.takeWhile { it.className != ACCESSIBLE_EDITABLE_TEXT }
+                .none { it.className.startsWith(APP_PACKAGE) }
 
     /**
      * The JDK's macOS Metal pipeline refusing a window's back buffer: `MTLLayer.replaceSurfaceData`

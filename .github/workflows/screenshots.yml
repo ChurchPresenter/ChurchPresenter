@@ -515,6 +515,26 @@ jobs:
           # the collapse-reg-actions job in .github/workflows/cleanup.yml.
           retention-days: 14
 
+      # Lists what changed in the tests comment, each image linked to its delta. The images are the ones
+      # the step above pushed to `reg_actions`; the folder there starts with the date it ran on.
+      - name: Add the changed screenshots to the tests comment
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        # A fork's pull request gets a read-only token and cannot be commented on.
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          RENDER: ${{ steps.render.outcome }}
+          REPORT: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          folder=$(gh api "repos/${GITHUB_REPOSITORY}/git/trees/reg_actions" \
+                     --jq ".tree[].path | select(endswith(\"_${GITHUB_RUN_ID}_reg\"))" | tail -1)
+          export IMAGES="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/blob/reg_actions/$folder"
+          python3 .github/ci/screenshot_table.py > screenshots.md
+          cat screenshots.md >> "$GITHUB_STEP_SUMMARY"
+          python3 .github/ci/pr_comment.py --marker test-table --part screenshots screenshots.md
+
       # The render step is allowed to fail so the steps above still run; this is where its failure
       # counts. Nothing here blocks a merge: this workflow is advisory.
       - name: Fail the job if a module did not render

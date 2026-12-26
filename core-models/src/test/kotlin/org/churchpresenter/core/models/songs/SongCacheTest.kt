@@ -38,6 +38,16 @@ class SongCacheTest {
     }
 
     @Test
+    fun `titles outside ASCII survive the cache`() {
+        val titles = listOf("Великий Бог", "Größer als alles", "主は素晴らしい", "Joy 🎵")
+        val songs = titles.mapIndexed { i, title -> cachedSong(title, "/library/$i.song") }
+
+        SongFileParser.saveSongCache("/library", songs)
+
+        assertEquals(songs, SongFileParser.readSongCache("/library")?.cachedSongs)
+    }
+
+    @Test
     fun `a cache written for another directory is not offered`() {
         SongFileParser.saveSongCache("/library", listOf(cachedSong("Amazing Grace", "/library/a.song")))
 

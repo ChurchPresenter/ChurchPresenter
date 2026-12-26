@@ -44,8 +44,8 @@ env:
 
 permissions:
   contents: read
-  # The JUnit reporter near the end of this job writes the failing tests into the pull request as a
-  # comment and as inline annotations. Checks for the annotations, pull-requests for the comment;
+  # The JUnit reporter near the end of `test` annotates the failing lines (checks), and the test and
+  # coverage tables are comments on the pull request (pull-requests);
   # `contents` deliberately stays read-only.
   checks: write
   pull-requests: write
@@ -231,7 +231,16 @@ jobs:
           exit 1
       - name: Detekt
         # Every module that applies detekt (cp.detekt), the app included -- a new one is in by default.
-        run: ./gradlew detekt
+        # `--continue` so one module's findings do not hide the next one's.
+        run: ./gradlew detekt --continue
+      - name: Keep the findings for the report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: results-detekt
+          if-no-files-found: ignore
+          retention-days: 7
+          path: "*/build/reports/detekt/detekt.xml"
       - name: Module layers
         # Which modules may depend on which: AGENT.md, "Layers".
         run: ./gradlew checkModuleLayers
@@ -579,8 +588,8 @@ jobs:
           name: app-results
           path: composeApp/build/
 
-      # Puts the failure message and stack trace of every failed test in the pull request itself, and
-      # annotates the failing line. Only modules that ran in this build are listed (plan_ci.py
+      # Puts the failure message and stack trace of every failed test in the run's checks, and annotates
+      # the failing line in the pull request. Only modules that ran in this build are listed (plan_ci.py
       # report-inputs). It never fails the job on its own: the suites already decided that.
       - name: Which test results to report
         id: junit_inputs
@@ -598,108 +607,32 @@ jobs:
           include_passed: false
           verbose_summary: false
           fail_on_failure: false
-          comment: true
-          updateComment: true
+          # The test table's comment lists the failures; this only annotates the failing lines.
+          comment: false
 
-      - name: Coverage table
-        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+      # What the tests and the coverage came to: on the run's summary page, and on a pull request as one
+      # comment each. A fork's pull request gets a read-only token and so only the summary; that must
+      # not fail the required check.
+      - name: Test and coverage tables
+        if: ${{ !cancelled() }}
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR: ${{ github.event.pull_request.number }}
+          RESULTS: ${{ toJson(needs) }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
+          python3 .github/ci/test_table.py > tests.md
+          cat tests.md >> "$GITHUB_STEP_SUMMARY"
+          [ -n "$PR" ] || exit 0
+
           ./gradlew coverageFloors -q > floors.csv || true
-          python3 - <<'PY' > coverage.md
-          import glob, os, xml.etree.ElementTree as ET
-
-          COUNTERS = ["INSTRUCTION", "BRANCH", "LINE", "COMPLEXITY", "METHOD", "CLASS"]
-          PATTERNS = [
-              "*/build/reports/jacoco/*/*.xml",
-          ]
-
-          # The floor as the verification task itself has it, so the cap reported is the cap enforced.
-          floors = {}
-          if os.path.exists("floors.csv"):
-              for line in open("floors.csv"):
-                  parts = line.strip().split(",")
-                  if len(parts) == 4 and parts[0] == "FLOOR":
-                      floors.setdefault(parts[1], {})[parts[2]] = float(parts[3]) * 100
-
-          # Each report's own totals. composeApp's report is built over exactly the classes its floor
-          # is (coverableAppClasses() in build-logic's cp.app-coverage), so these are the gated numbers.
-          def totals(root):
-              """Covered/total per counter, from the report's own totals."""
-              sums = {}
-              for c in root.findall("counter"):
-                  missed, covered = int(c.get("missed")), int(c.get("covered"))
-                  sums[c.get("type")] = (missed, covered)
-              return {t: 100 * k / (m + k) for t, (m, k) in sums.items() if m + k}
-
-          # Only modules that actually produced a report in THIS run. The sub-builds are gated on
-          # their own directories, so a run that skipped them simply has no section for them.
-          found = {}
-          for pattern in PATTERNS:
-              for path in glob.glob(pattern):
-                  module = os.path.basename(path.split("/build/reports/jacoco/")[0])
-                  try:
-                      root = ET.parse(path).getroot()
-                  except ET.ParseError:
-                      continue
-                  ratios = totals(root)
-                  if ratios:
-                      found[module] = ratios
-
-          def under(module, counter):
-              floor = floors.get(module, {}).get(counter)
-              if floor is None or module not in found or counter not in found[module]:
-                  return None
-              gap = floor - found[module][counter]
-              return gap if gap > 0 else None
-
-          breached = {
-              module: [c for c in COUNTERS if under(module, c) is not None]
-              for module in found
-          }
-          total_breached = sum(len(v) for v in breached.values())
-
-          print("<!-- coverage-table -->")
-          print("## Coverage")
-          if not found:
-              print()
-              print("No JaCoCo reports were produced in this run.")
-          elif total_breached:
-              print()
-              modules = ", ".join(f"`{m}`" for m in sorted(breached) if breached[m])
-              print(f":warning: **{total_breached} counter(s) below floor** in {modules}.")
-          for module in sorted(found, key=lambda m: (m != "composeApp", m)):
-              ratios = found[module]
-              print()
-              print(f"### {module}" + (" :warning:" if breached.get(module) else ""))
-              print()
-              print("| Counter | Floor | Actual |")
-              print("|---|---|---|")
-              for counter in COUNTERS:
-                  if counter not in ratios:
-                      continue
-                  floor = floors.get(module, {}).get(counter)
-                  cap = "" if floor is None else f"{floor:.0f}%"
-                  gap = under(module, counter)
-                  mark = "" if gap is None else f" :warning: -{gap:.2f}pt"
-                  print(f"| {counter.title()} | {cap} | {ratios[counter]:.2f}%{mark} |")
-          if found:
-              print()
-              print("Modules whose tests did not run in this build are not listed. The floors are")
-              print("enforced by the `jacocoTestCoverageVerification` steps, not by this table.")
-          PY
-
-          # Upsert: one comment per pull request, found by the marker on its first line.
-          id=$(gh api "repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" --paginate \
-                 --jq '.[] | select(.body | startswith("<!-- coverage-table -->")) | .id' | head -1)
-          if [ -n "$id" ]; then
-            gh api -X PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/$id" -F body=@coverage.md >/dev/null
-          else
-            gh api -X POST "repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" -F body=@coverage.md >/dev/null
-          fi
+          python3 .github/ci/coverage_table.py floors.csv > coverage.md
           cat coverage.md >> "$GITHUB_STEP_SUMMARY"
+
+          # The Screenshots workflow adds its part to the tests comment when it finishes.
+          python3 .github/ci/pr_comment.py --marker test-table --part tests tests.md
+          python3 .github/ci/pr_comment.py --marker coverage-table coverage.md
 
       - name: Upload test reports
         if: ${{ !cancelled() && (needs.app.result == 'failure' || needs.modules.result == 'failure' || needs.changed-tests.result == 'failure') }}

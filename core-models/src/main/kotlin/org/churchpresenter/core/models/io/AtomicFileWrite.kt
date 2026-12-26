@@ -2,6 +2,7 @@ package org.churchpresenter.core.models.io
 
 import java.io.File
 import java.io.FileNotFoundException
+import java.io.OutputStream
 import java.nio.charset.Charset
 import java.nio.file.AtomicMoveNotSupportedException
 import java.nio.file.Files
@@ -30,19 +31,22 @@ fun File.writeTextAtomically(text: String, charset: Charset = Charsets.UTF_8) =
     writeBytesAtomically(text.toByteArray(charset))
 
 /** [writeTextAtomically]'s binary twin. */
-fun File.writeBytesAtomically(bytes: ByteArray) {
+fun File.writeBytesAtomically(bytes: ByteArray) = writeStreamAtomically { it.write(bytes) }
+
+fun File.writeStreamAtomically(write: (OutputStream) -> Unit) {
     parentFile?.mkdirs()
     val scratch = scratchFor(this)
     try {
-        try {
-            scratch.writeBytes(bytes)
+        val out = try {
+            scratch.outputStream()
         } catch (_: FileNotFoundException) {
             // The folder lets this file be written but no new one be made beside it -- a Google
             // Drive shortcut folder does this. Writing in place is what the file had before atomic
             // writes; a failure here is the caller's, as it always was.
-            writeBytes(bytes)
+            outputStream().use(write)
             return
         }
+        out.use(write)
         try {
             Files.move(
                 scratch.toPath(),
