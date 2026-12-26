@@ -1848,6 +1848,7 @@
     <string name="contact_type_bug">Informe de error</string>
     <string name="contact_name_label">Nombre</string>
     <string name="contact_email_label">Correo electrónico (opcional)</string>
+    <string name="contact_email_invalid">Introduce un correo electrónico válido, como name@example.com</string>
     <string name="contact_message_label">Mensaje</string>
     <string name="contact_send">Enviar</string>
     <string name="contact_sending">Enviando…</string>

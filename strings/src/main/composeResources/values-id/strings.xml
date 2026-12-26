@@ -2074,6 +2074,7 @@
     <string name="contact_type_bug">Laporan bug</string>
     <string name="contact_name_label">Nama</string>
     <string name="contact_email_label">Email (opsional)</string>
+    <string name="contact_email_invalid">Masukkan alamat email yang valid, seperti name@example.com</string>
     <string name="contact_message_label">Pesan</string>
     <string name="contact_send">Kirim</string>
     <string name="contact_sending">Mengirim…</string>

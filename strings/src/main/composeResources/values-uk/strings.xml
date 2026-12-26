@@ -1821,6 +1821,7 @@
     <string name="contact_type_bug">Звіт про помилку</string>
     <string name="contact_name_label">Ім'я</string>
     <string name="contact_email_label">Ел. пошта (необов'язково)</string>
+    <string name="contact_email_invalid">Введіть дійсну адресу ел. пошти, наприклад name@example.com</string>
     <string name="contact_message_label">Повідомлення</string>
     <string name="contact_send">Надіслати</string>
     <string name="contact_sending">Надсилання…</string>

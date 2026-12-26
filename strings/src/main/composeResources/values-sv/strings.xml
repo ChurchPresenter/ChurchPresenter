@@ -2075,6 +2075,7 @@
     <string name="contact_type_bug">Felrapport</string>
     <string name="contact_name_label">Namn</string>
     <string name="contact_email_label">E-post (valfritt)</string>
+    <string name="contact_email_invalid">Ange en giltig e-postadress, till exempel name@example.com</string>
     <string name="contact_message_label">Meddelande</string>
     <string name="contact_send">Skicka</string>
     <string name="contact_sending">Skickar…</string>

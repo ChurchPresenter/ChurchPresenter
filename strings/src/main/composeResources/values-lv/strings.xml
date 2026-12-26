@@ -2076,6 +2076,7 @@
     <string name="contact_type_bug">Kļūdas ziņojums</string>
     <string name="contact_name_label">Vārds</string>
     <string name="contact_email_label">E-pasts (nav obligāts)</string>
+    <string name="contact_email_invalid">Ievadiet derīgu e-pasta adresi, piemēram, name@example.com</string>
     <string name="contact_message_label">Ziņojums</string>
     <string name="contact_send">Sūtīt</string>
     <string name="contact_sending">Sūta…</string>

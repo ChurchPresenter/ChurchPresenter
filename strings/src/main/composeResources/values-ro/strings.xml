@@ -1850,6 +1850,7 @@
     <string name="contact_type_bug">Raport de eroare</string>
     <string name="contact_name_label">Nume</string>
     <string name="contact_email_label">E-mail (opțional)</string>
+    <string name="contact_email_invalid">Introdu o adresă de e-mail validă, de exemplu name@example.com</string>
     <string name="contact_message_label">Mesaj</string>
     <string name="contact_send">Trimite</string>
     <string name="contact_sending">Se trimite…</string>

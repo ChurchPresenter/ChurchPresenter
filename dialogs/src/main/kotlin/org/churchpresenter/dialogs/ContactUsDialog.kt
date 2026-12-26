@@ -17,6 +17,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -30,6 +31,7 @@ import org.churchpresenter.sharedui.utils.SystemClipboard
 import org.churchpresenter.sharedui.utils.UrlOpener
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.contact_email_invalid
 import org.churchpresenter.strings.generated.resources.contact_email_label
 import org.churchpresenter.strings.generated.resources.contact_error
 import org.churchpresenter.strings.generated.resources.contact_message_label
@@ -52,6 +54,13 @@ import org.jetbrains.compose.resources.stringResource
 private const val SENT_CONFIRMATION_MS = 1500L
 
 const val CONTACT_TYPE_TESTIMONIAL = "testimonial"
+
+/** The shape the website and the mobile app check too, so change all three together. */
+private val EMAIL_PATTERN = Regex("""[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[^\s@.]{2,}""")
+
+/** Whether [email] may stand in the optional email field: blank, or a well-formed address. */
+internal fun isAcceptableContactEmail(email: String): Boolean =
+    email.isBlank() || EMAIL_PATTERN.matches(email.trim())
 
 internal fun initialContactType(
     types: List<Pair<String, String>>,
@@ -215,6 +224,9 @@ fun ContactUsDialogContent(
     // Same reason as openUrl: a test watches the copy instead of taking the real clipboard.
     copyText: (String) -> Unit = { SystemClipboard.copy(it) },
 ) {
+    // Set once the address has been finished with, so nobody is told it is wrong while typing it.
+    var emailChecked by remember { mutableStateOf(false) }
+
     Panel(
         modifier = Modifier.fillMaxWidth(),
         color = AppTheme.colors.surface,
@@ -261,12 +273,7 @@ fun ContactUsDialogContent(
                     label = stringResource(Res.string.contact_name_label),
                 )
 
-                TextField(
-                    value = email,
-                    onValueChange = onEmailChange,
-                    modifier = Modifier.fillMaxWidth(),
-                    label = stringResource(Res.string.contact_email_label),
-                )
+                EmailField(email, onEmailChange, checked = emailChecked, onLeft = { emailChecked = true })
 
                 TextField(
                     value = message,
@@ -288,10 +295,23 @@ fun ContactUsDialogContent(
                 onOpenInBrowser = { runCatching { openUrl(ContactReporter.WEB_CONTACT_URL) } },
                 onCopyLink = copyText,
                 onDismiss = onDismiss,
-                onSend = onSend,
+                onSend = { if (isAcceptableContactEmail(email)) onSend() else emailChecked = true },
             )
         }
     }
+}
+
+/** The optional address. Once [checked], one that is not well formed is marked until it is put right. */
+@Composable
+private fun EmailField(email: String, onEmailChange: (String) -> Unit, checked: Boolean, onLeft: () -> Unit) {
+    TextField(
+        value = email,
+        onValueChange = onEmailChange,
+        modifier = Modifier.fillMaxWidth().onFocusChanged { if (!it.hasFocus && email.isNotBlank()) onLeft() },
+        label = stringResource(Res.string.contact_email_label),
+        error = stringResource(Res.string.contact_email_invalid)
+            .takeIf { checked && !isAcceptableContactEmail(email) },
+    )
 }
 
 @Composable

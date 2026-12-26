@@ -1819,6 +1819,7 @@
     <string name="contact_type_bug">Fehlerbericht</string>
     <string name="contact_name_label">Name</string>
     <string name="contact_email_label">E-Mail (optional)</string>
+    <string name="contact_email_invalid">Geben Sie eine gültige E-Mail-Adresse ein, z. B. name@example.com</string>
     <string name="contact_message_label">Nachricht</string>
     <string name="contact_send">Senden</string>
     <string name="contact_sending">Wird gesendet…</string>
