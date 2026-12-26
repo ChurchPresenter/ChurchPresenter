@@ -601,6 +601,29 @@ jobs:
           comment: true
           updateComment: true
 
+      # Per module, how many unit and screenshot tests ran: on the run's summary page always, and as
+      # one comment on a pull request. A fork's pull request gets a read-only token and so only the
+      # summary; that must not fail the required check.
+      - name: Test table
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          python3 .github/ci/test_table.py > tests.md
+          cat tests.md >> "$GITHUB_STEP_SUMMARY"
+          [ -n "$PR" ] || exit 0
+
+          # Upsert: one comment per pull request, found by the marker on its first line.
+          id=$(gh api "repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" --paginate \
+                 --jq '.[] | select(.body | startswith("<!-- test-table -->")) | .id' | head -1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/$id" -F body=@tests.md >/dev/null
+          else
+            gh api -X POST "repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" -F body=@tests.md >/dev/null
+          fi
+
       - name: Coverage table
         if: ${{ !cancelled() && github.event_name == 'pull_request' }}
         env:
