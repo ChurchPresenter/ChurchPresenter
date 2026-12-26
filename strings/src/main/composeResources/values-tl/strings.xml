@@ -4076,6 +4076,7 @@
     <string name="signage_smugmug_picked">%1$d larawan · %2$d seg bawat isa · pinili %3$s</string>
     <string name="signage_smugmug_failed">Hindi makapili ng bagong larawan (%1$s); pine-play pa rin ang %2$d na mayroon ito</string>
     <string name="signage_smugmug_no_key">Kailangan ng SmugMug API key: i-edit ito para magdagdag</string>
+    <string name="signage_smugmug_no_key_here">Walang SmugMug API key sa computer na ito. Tanging computer na mayroon nito ang pumipili ng mga bagong larawan.</string>
     <string name="signage_message_button">Mensahe</string>
     <string name="signage_message_title">Mensahe sa mga screen</string>
     <string name="signage_message_text">Mensahe</string>

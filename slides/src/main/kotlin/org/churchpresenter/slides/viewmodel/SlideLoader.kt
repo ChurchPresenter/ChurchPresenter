@@ -153,6 +153,7 @@ internal class SlideLoader(
             val cacheWriter = diskCache.beginWrite(file, deck.format, renderWidth)
             writer = cacheWriter
             var reportedSlideFailure = false
+            var failedSlides = 0
             DeckRasterizer(deck, renderWidth, onDegraded = ::reportDegradedSlide).use { rasterizer ->
                 for (slide in deck.slides) {
                     try {
@@ -186,6 +187,7 @@ internal class SlideLoader(
                         // the first failure is reported: whatever breaks one slide (a full or
                         // read-only cache dir) breaks every slide after it, and forty identical
                         // events say nothing the first one didn't.
+                        failedSlides++
                         if (!reportedSlideFailure) {
                             reportedSlideFailure = true
                             CrashReporter.reportException(e, "Rendering slide ${slide.index} of ${file.name}")
@@ -206,6 +208,7 @@ internal class SlideLoader(
                         "file.type" to file.extension.lowercase(),
                         "failure.reason" to (state.loadError.value?.name?.lowercase() ?: "unknown"),
                     ),
+                    extras = mapOf("slides.total" to "${deck.slides.size}", "slides.failed" to "$failedSlides"),
                 )
             }
         } catch (e: CancellationException) {

@@ -4061,6 +4061,7 @@
     <string name="signage_smugmug_picked">%1$d fotos · %2$d s cada · escolhidas %3$s</string>
     <string name="signage_smugmug_failed">Não foi possível escolher novas fotos (%1$s); continua com as %2$d que tem</string>
     <string name="signage_smugmug_no_key">Precisa de uma chave de API do SmugMug: edite para adicionar</string>
+    <string name="signage_smugmug_no_key_here">Este computador não tem chave de API do SmugMug. Só um computador que a tenha escolhe fotos novas.</string>
     <string name="signage_message_button">Mensagem</string>
     <string name="signage_message_title">Mensagem para as telas</string>
     <string name="signage_message_text">Mensagem</string>

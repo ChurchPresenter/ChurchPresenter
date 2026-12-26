@@ -4194,6 +4194,7 @@
     <string name="signage_smugmug_picked">%1$d hōhoʻa · %2$d tetoni tātaʻitahi · māʻitihia %3$s</string>
     <string name="signage_smugmug_failed">ʻAita i noaʻa i te māʻiti i te mau hōhoʻa ʻāpī (%1$s); te haʻuti noa nei i te %2$d e vai ra</string>
     <string name="signage_smugmug_no_key">E titauhia te hōʻē tāviri API SmugMug: taui nō te tuʻu i te hōʻē</string>
+    <string name="signage_smugmug_no_key_here">Aita e tāviri API SmugMug i nia i teie matini roro uira. E mā\'iti te tahi noa matini roro uira e tāviri ta\'na i te mau hōho\'a \'āpī.</string>
     <string name="signage_message_button">Poroʻi</string>
     <string name="signage_message_title">Poroʻi i te mau paruru</string>
     <string name="signage_message_text">Poroʻi</string>

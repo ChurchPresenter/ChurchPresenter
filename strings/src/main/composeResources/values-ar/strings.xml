@@ -4080,6 +4080,7 @@
     <string name="signage_smugmug_picked">%1$d صورة · %2$d ث لكل منها · اختيرت %3$s</string>
     <string name="signage_smugmug_failed">تعذّر اختيار صور جديدة (%1$s)؛ لا يزال يعرض الـ %2$d الموجودة لديه</string>
     <string name="signage_smugmug_no_key">يحتاج إلى مفتاح API لـ SmugMug: حرّره لإضافته</string>
+    <string name="signage_smugmug_no_key_here">لا يوجد مفتاح API لـ SmugMug على هذا الحاسوب. لا يختار الصور الجديدة إلا حاسوب لديه المفتاح.</string>
     <string name="signage_message_button">رسالة</string>
     <string name="signage_message_title">رسالة إلى الشاشات</string>
     <string name="signage_message_text">الرسالة</string>

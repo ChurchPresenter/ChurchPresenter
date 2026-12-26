@@ -4076,6 +4076,7 @@
     <string name="signage_smugmug_picked">%1$d फ़ोटो · हर एक %2$d s · %3$s को चुनी गईं</string>
     <string name="signage_smugmug_failed">नई फ़ोटो नहीं चुन सके (%1$s); मौजूदा %2$d ही चल रही हैं</string>
     <string name="signage_smugmug_no_key">SmugMug API की चाहिए: जोड़ने के लिए इसे संपादित करें</string>
+    <string name="signage_smugmug_no_key_here">इस कंप्यूटर पर SmugMug API की नहीं है। नई फ़ोटो केवल वही कंप्यूटर चुनता है जिसके पास की हो।</string>
     <string name="signage_message_button">संदेश</string>
     <string name="signage_message_title">स्क्रीनों के लिए संदेश</string>
     <string name="signage_message_text">संदेश</string>

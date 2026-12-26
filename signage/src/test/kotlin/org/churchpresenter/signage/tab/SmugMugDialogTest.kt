@@ -241,7 +241,11 @@ class SmugMugDialogTest {
                 Surface(color = MaterialTheme.colorScheme.background) {
                     SignageFolderPanel(
                         state,
-                        FolderActions(desktop = FakeDesktop().desktop, onPickNewPhotos = { picks += it }),
+                        FolderActions(
+                            desktop = FakeDesktop().desktop,
+                            onPickNewPhotos = { picks += it },
+                            smugMug = SmugMugAccess(apiKey = "a-key"),
+                        ),
                         Modifier,
                     )
                 }

@@ -138,6 +138,7 @@ private fun PlaylistList(state: SignageFolderState, actions: FolderActions, modi
                     onLocate = { locate(playlist.id) },
                     onPickNew = { actions.onPickNewPhotos(playlist.id) },
                     clock = actions.clock,
+                    hasKey = actions.smugMug.apiKey.isNotBlank(),
                 )
             }
         }
@@ -214,6 +215,7 @@ private fun PlaylistRow(
     onPickNew: () -> Unit = {},
     clock: Clock = Clock.systemDefaultZone(),
     progress: SmugMugProgress? = null,
+    hasKey: Boolean = true,
 ) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(start = 10.dp, end = 4.dp, top = 7.dp, bottom = 7.dp),
@@ -225,12 +227,16 @@ private fun PlaylistRow(
         )
         Spacer(Modifier.width(12.dp))
         if (playlist.kind == SourceKind.SMUGMUG) {
-            SlideshowText(playlist, slideshow, picking, clock, Modifier.weight(1f), progress)
+            Column(Modifier.weight(1f)) {
+                SlideshowText(playlist, slideshow, picking, clock, Modifier.fillMaxWidth(), progress)
+                // Without a pick yet, the line above already asks for a key.
+                if (!hasKey && !picking && slideshow?.error != SmugMugSync.NO_KEY) NoKeyHere(onRename)
+            }
             TooltipIconButton(
                 painter = rememberVectorPainter(Icons.Filled.Refresh),
                 text = stringResource(Res.string.signage_smugmug_pick_now),
                 onClick = onPickNew,
-                enabled = !picking,
+                enabled = !picking && hasKey,
             )
         } else {
             PlaylistText(playlist, Modifier.weight(1f))
