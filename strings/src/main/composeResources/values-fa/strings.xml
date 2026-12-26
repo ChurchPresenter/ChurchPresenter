@@ -4076,6 +4076,7 @@
     <string name="signage_smugmug_picked">%1$d عکس · هر کدام %2$d ثانیه · انتخاب‌شده %3$s</string>
     <string name="signage_smugmug_failed">انتخاب عکس‌های تازه ممکن نشد (%1$s)؛ همان %2$d عکس قبلی پخش می‌شود</string>
     <string name="signage_smugmug_no_key">به کلید API برای SmugMug نیاز دارد: برای افزودن آن ویرایشش کنید</string>
+    <string name="signage_smugmug_no_key_here">کلید API برای SmugMug روی این رایانه نیست. عکس‌های تازه را فقط رایانه‌ای انتخاب می‌کند که کلید داشته باشد.</string>
     <string name="signage_message_button">پیام</string>
     <string name="signage_message_title">پیام به نمایشگرها</string>
     <string name="signage_message_text">پیام</string>

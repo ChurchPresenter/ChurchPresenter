@@ -4075,6 +4075,7 @@
     <string name="signage_smugmug_picked">写真 %1$d 枚 · 各 %2$d 秒 · %3$s に選択</string>
     <string name="signage_smugmug_failed">新しい写真を選べませんでした（%1$s）。手元の %2$d 枚を再生し続けます</string>
     <string name="signage_smugmug_no_key">SmugMug API キーが必要です。編集して追加してください</string>
+    <string name="signage_smugmug_no_key_here">このコンピューターには SmugMug API キーがありません。新しい写真を選ぶのは、キーのあるコンピューターだけです。</string>
     <string name="signage_message_button">メッセージ</string>
     <string name="signage_message_title">画面へのメッセージ</string>
     <string name="signage_message_text">メッセージ</string>

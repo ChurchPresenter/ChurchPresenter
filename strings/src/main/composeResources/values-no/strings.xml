@@ -4076,6 +4076,7 @@
     <string name="signage_smugmug_picked">%1$d bilder · %2$d s hver · valgt %3$s</string>
     <string name="signage_smugmug_failed">Kunne ikke velge nye bilder (%1$s); spiller fortsatt de %2$d den har</string>
     <string name="signage_smugmug_no_key">Trenger en SmugMug-API-nøkkel: rediger for å legge til en</string>
+    <string name="signage_smugmug_no_key_here">Denne datamaskinen har ingen SmugMug-API-nøkkel. Bare en datamaskin som har en, velger nye bilder.</string>
     <string name="signage_message_button">Melding</string>
     <string name="signage_message_title">Melding til skjermer</string>
     <string name="signage_message_text">Melding</string>

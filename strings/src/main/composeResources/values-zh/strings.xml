@@ -4075,6 +4075,7 @@
     <string name="signage_smugmug_picked">%1$d 张照片 · 每张 %2$d 秒 · 挑选于 %3$s</string>
     <string name="signage_smugmug_failed">无法挑选新照片（%1$s）；仍在播放已有的 %2$d 张</string>
     <string name="signage_smugmug_no_key">需要 SmugMug API 密钥：请编辑以添加</string>
+    <string name="signage_smugmug_no_key_here">此电脑上没有 SmugMug API 密钥。只有填有密钥的电脑才会挑选新照片。</string>
     <string name="signage_message_button">消息</string>
     <string name="signage_message_title">发送到屏幕的消息</string>
     <string name="signage_message_text">消息</string>

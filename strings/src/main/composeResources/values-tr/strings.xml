@@ -4076,6 +4076,7 @@
     <string name="signage_smugmug_picked">%1$d fotoğraf · her biri %2$d sn · seçildi: %3$s</string>
     <string name="signage_smugmug_failed">Yeni fotoğraflar seçilemedi (%1$s); eldeki %2$d fotoğraf oynatılmaya devam ediyor</string>
     <string name="signage_smugmug_no_key">SmugMug API anahtarı gerekli: eklemek için düzenleyin</string>
+    <string name="signage_smugmug_no_key_here">Bu bilgisayarda SmugMug API anahtarı yok. Yeni fotoğrafları yalnızca anahtarı olan bir bilgisayar seçer.</string>
     <string name="signage_message_button">Mesaj</string>
     <string name="signage_message_title">Ekranlara mesaj</string>
     <string name="signage_message_text">Mesaj</string>

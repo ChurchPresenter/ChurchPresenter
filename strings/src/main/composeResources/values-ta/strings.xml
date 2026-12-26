@@ -4082,6 +4082,7 @@
     <string name="signage_smugmug_picked">%1$d படங்கள் · ஒவ்வொன்றும் %2$d வி · %3$s அன்று தேர்ந்தது</string>
     <string name="signage_smugmug_failed">புதிய படங்களைத் தேர்ந்தெடுக்க முடியவில்லை (%1$s); உள்ள %2$d படங்களையே இயக்குகிறது</string>
     <string name="signage_smugmug_no_key">SmugMug API விசை தேவை: சேர்க்க இதைத் திருத்தவும்</string>
+    <string name="signage_smugmug_no_key_here">இந்தக் கணினியில் SmugMug API விசை இல்லை. விசை உள்ள கணினி மட்டுமே புதிய படங்களைத் தேர்ந்தெடுக்கும்.</string>
     <string name="signage_message_button">செய்தி</string>
     <string name="signage_message_title">திரைகளுக்குச் செய்தி</string>
     <string name="signage_message_text">செய்தி</string>

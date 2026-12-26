@@ -4062,6 +4062,7 @@
     <string name="signage_smugmug_picked">%1$d fotografii · %2$d s fiecare · alese %3$s</string>
     <string name="signage_smugmug_failed">Nu s-au putut alege fotografii noi (%1$s); se redau în continuare cele %2$d existente</string>
     <string name="signage_smugmug_no_key">Necesită o cheie API SmugMug: editați pentru a adăuga una</string>
+    <string name="signage_smugmug_no_key_here">Pe acest computer nu există o cheie API SmugMug. Fotografiile noi le alege doar un computer care are una.</string>
     <string name="signage_message_button">Mesaj</string>
     <string name="signage_message_title">Mesaj către ecrane</string>
     <string name="signage_message_text">Mesaj</string>

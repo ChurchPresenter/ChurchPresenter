@@ -9,7 +9,6 @@ import org.churchpresenter.signage.core.Features
 import org.churchpresenter.signage.core.MediaKind
 import org.churchpresenter.signage.core.Platform
 import org.churchpresenter.signage.hub.PairedScreen
-import org.churchpresenter.signage.smugmug.SmugMugSync
 import java.nio.file.Path
 import kotlin.io.path.Path
 import kotlin.io.path.exists
@@ -95,12 +94,12 @@ class SmugMugSlideshowTest {
     }
 
     @Test
-    fun `without a key it says so, and a key typed in is tried at once`() = runBlocking {
+    fun `without a key nothing is picked, and a key typed in is used at once`() = runBlocking {
         world.smugMugKey.value = ""
         controller.start()
         controller.slideshows.save(show)
-        val waiting = picked { it.slideshows[show.id]?.error != null }
-        assertEquals(SmugMugSync.NO_KEY, waiting.slideshows.getValue(show.id).error)
+        val waiting = picked { show.id in it.slideshows }
+        assertNull(waiting.slideshows.getValue(show.id).error)
         world.smugMugKey.value = "KEY"
         assertNull(picked { it.photosOf(show.id) == 3 }.slideshows.getValue(show.id).error)
     }

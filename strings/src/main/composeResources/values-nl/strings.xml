@@ -4059,6 +4059,7 @@
     <string name="signage_smugmug_picked">%1$d foto's · elk %2$d s · gekozen %3$s</string>
     <string name="signage_smugmug_failed">Kon geen nieuwe foto's kiezen (%1$s); de %2$d die er zijn, blijven spelen</string>
     <string name="signage_smugmug_no_key">Een SmugMug-API-sleutel is nodig: bewerk om er een toe te voegen</string>
+    <string name="signage_smugmug_no_key_here">Deze computer heeft geen SmugMug-API-sleutel. Alleen een computer met een sleutel kiest nieuwe foto’s.</string>
     <string name="signage_message_button">Bericht</string>
     <string name="signage_message_title">Bericht naar schermen</string>
     <string name="signage_message_text">Bericht</string>

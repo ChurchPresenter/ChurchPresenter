@@ -4075,6 +4075,7 @@
     <string name="signage_smugmug_picked">%1$d รูป · รูปละ %2$d วิ · เลือกเมื่อ %3$s</string>
     <string name="signage_smugmug_failed">เลือกรูปใหม่ไม่ได้ (%1$s); ยังคงเล่น %2$d รูปที่มีอยู่</string>
     <string name="signage_smugmug_no_key">ต้องใช้คีย์ API ของ SmugMug: แก้ไขเพื่อเพิ่มคีย์</string>
+    <string name="signage_smugmug_no_key_here">คอมพิวเตอร์เครื่องนี้ไม่มีคีย์ API ของ SmugMug เฉพาะเครื่องที่มีคีย์เท่านั้นที่เลือกรูปใหม่</string>
     <string name="signage_message_button">ข้อความ</string>
     <string name="signage_message_title">ข้อความถึงจอ</string>
     <string name="signage_message_text">ข้อความ</string>

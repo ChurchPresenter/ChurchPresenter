@@ -4077,6 +4077,7 @@
     <string name="signage_smugmug_picked">%1$d fotografija · po %2$d s · odabrano %3$s</string>
     <string name="signage_smugmug_failed">Nije moguće odabrati nove fotografije (%1$s); i dalje se prikazuje postojećih %2$d</string>
     <string name="signage_smugmug_no_key">Potreban je SmugMug API ključ: uredite je da ga dodate</string>
+    <string name="signage_smugmug_no_key_here">Na ovom računalu nema SmugMug API ključa. Nove fotografije bira samo računalo koje ga ima.</string>
     <string name="signage_message_button">Poruka</string>
     <string name="signage_message_title">Poruka zaslonima</string>
     <string name="signage_message_text">Poruka</string>

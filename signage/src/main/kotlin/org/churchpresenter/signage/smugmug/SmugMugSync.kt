@@ -64,8 +64,8 @@ class SmugMugSync(
     /**
      * Whether [playlist] should pick a new set now: its settings changed since its last try (at once,
      * even just after a failure), it never picked one, or its time is up; a failed try waits
-     * [RETRY_MS] before the same one is tried again. A computer without a key leaves a set another
-     * picked to the computers that have one, and the lack of a key holds none of them back.
+     * [RETRY_MS] before the same one is tried again. A computer without a key is never due: that is
+     * left to the computers that have one.
      */
     fun isDue(playlist: SmugMugPlaylist): Boolean {
         val state = state(playlist)
@@ -74,7 +74,7 @@ class SmugMugSync(
         val failed = state.error != null && state.error != NO_KEY
         val waiting = failed && state.triedAtMs != null && t - state.triedAtMs < RETRY_MS
         return when {
-            apiKey().isBlank() && picked != null -> false
+            apiKey().isBlank() -> false
             state.settingsKey != keyOf(playlist) -> true
             waiting -> false
             picked == null -> true
@@ -113,9 +113,10 @@ class SmugMugSync(
         onProgress: (SmugMugProgress) -> Unit,
     ): SmugMugState {
         val before = state(playlist)
+        val key = apiKey().trim()
+        // The record is shared, so a computer without a key writes nothing in it.
+        if (key.isEmpty()) return before.copy(error = NO_KEY)
         val after = try {
-            val key = apiKey().trim()
-            if (key.isEmpty()) throw IOException(NO_KEY)
             fill(playlist, dir, before, SmugMugClient(http, key), onProgress)
         } catch (e: IOException) {
             Log.warn(TAG, "SmugMug slideshow ${playlist.name} could not pick new photos: ${e.message}")

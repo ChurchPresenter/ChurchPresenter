@@ -4033,6 +4033,7 @@
     <string name="signage_smugmug_picked">Zdjęcia: %1$d · po %2$d s · wybrane %3$s</string>
     <string name="signage_smugmug_failed">Nie można wybrać nowych zdjęć (%1$s); nadal odtwarzane są posiadane zdjęcia (%2$d)</string>
     <string name="signage_smugmug_no_key">Wymaga klucza API SmugMug: edytuj, aby go dodać</string>
+    <string name="signage_smugmug_no_key_here">Na tym komputerze nie ma klucza API SmugMug. Nowe zdjęcia wybiera tylko komputer, który go ma.</string>
     <string name="signage_message_button">Komunikat</string>
     <string name="signage_message_title">Komunikat na ekrany</string>
     <string name="signage_message_text">Komunikat</string>

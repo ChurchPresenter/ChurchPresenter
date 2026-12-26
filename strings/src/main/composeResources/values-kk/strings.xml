@@ -4032,6 +4032,7 @@
     <string name="signage_smugmug_picked">%1$d фото · әрқайсысы %2$d с · таңдалды %3$s</string>
     <string name="signage_smugmug_failed">Жаңа фотоларды таңдау мүмкін болмады (%1$s); бар %2$d фото ойнай береді</string>
     <string name="signage_smugmug_no_key">SmugMug API кілті керек: қосу үшін өңдеңіз</string>
+    <string name="signage_smugmug_no_key_here">Бұл компьютерде SmugMug API кілті жоқ. Жаңа фотоларды кілті бар компьютер ғана таңдайды.</string>
     <string name="signage_message_button">Хабар</string>
     <string name="signage_message_title">Экрандарға хабар</string>
     <string name="signage_message_text">Хабар</string>

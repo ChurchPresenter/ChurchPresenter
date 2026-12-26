@@ -4077,6 +4077,7 @@
     <string name="signage_smugmug_picked">%1$d fotogrāfijas · %2$d s katra · izvēlētas %3$s</string>
     <string name="signage_smugmug_failed">Neizdevās izvēlēties jaunas fotogrāfijas (%1$s); joprojām rāda esošās %2$d</string>
     <string name="signage_smugmug_no_key">Vajag SmugMug API atslēgu: rediģējiet, lai to pievienotu</string>
+    <string name="signage_smugmug_no_key_here">Šajā datorā nav SmugMug API atslēgas. Jaunus fotoattēlus atlasa tikai dators, kuram tā ir.</string>
     <string name="signage_message_button">Ziņojums</string>
     <string name="signage_message_title">Ziņojums ekrāniem</string>
     <string name="signage_message_text">Ziņojums</string>
