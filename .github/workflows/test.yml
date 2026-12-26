@@ -620,6 +620,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR: ${{ github.event.pull_request.number }}
           RESULTS: ${{ toJson(needs) }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           python3 .github/ci/test_table.py > tests.md
           cat tests.md >> "$GITHUB_STEP_SUMMARY"
@@ -629,18 +630,9 @@ jobs:
           python3 .github/ci/coverage_table.py floors.csv > coverage.md
           cat coverage.md >> "$GITHUB_STEP_SUMMARY"
 
-          # Upsert: one comment of each kind per pull request, found by the marker on its first line.
-          upsert() {
-            id=$(gh api "repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" --paginate \
-                   --jq ".[] | select(.body | startswith(\"<!-- $1 -->\")) | .id" | head -1)
-            if [ -n "$id" ]; then
-              gh api -X PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/$id" -F body=@"$2" >/dev/null
-            else
-              gh api -X POST "repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" -F body=@"$2" >/dev/null
-            fi
-          }
-          upsert test-table tests.md
-          upsert coverage-table coverage.md
+          # The Screenshots workflow adds its part to the tests comment when it finishes.
+          python3 .github/ci/pr_comment.py --marker test-table --part tests tests.md
+          python3 .github/ci/pr_comment.py --marker coverage-table coverage.md
 
       - name: Upload test reports
         if: ${{ !cancelled() && (needs.app.result == 'failure' || needs.modules.result == 'failure' || needs.changed-tests.result == 'failure') }}
