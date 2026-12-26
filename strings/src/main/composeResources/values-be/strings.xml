@@ -4033,6 +4033,7 @@
     <string name="signage_smugmug_picked">Фота: %1$d · па %2$d с · выбраны %3$s</string>
     <string name="signage_smugmug_failed">Не ўдалося выбраць новыя фота (%1$s); паказваюцца ранейшыя %2$d</string>
     <string name="signage_smugmug_no_key">Патрэбны API-ключ SmugMug: дадайце яго ў рэдагаванні</string>
+    <string name="signage_smugmug_no_key_here">На гэтым камп’ютары няма API-ключа SmugMug. Новыя фота выбірае толькі камп’ютар, на якім ён ёсць.</string>
     <string name="signage_message_button">Паведамленне</string>
     <string name="signage_message_title">Паведамленне на экраны</string>
     <string name="signage_message_text">Паведамленне</string>

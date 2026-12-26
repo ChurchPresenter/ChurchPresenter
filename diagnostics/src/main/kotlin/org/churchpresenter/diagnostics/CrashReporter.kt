@@ -169,6 +169,9 @@ object CrashReporter {
      */
     private val appDir: File get() = File(System.getProperty("user.home"), ".churchpresenter")
     private val crashDir: File get() = File(appDir, "crash-reports")
+    private const val BREADCRUMB_TRAIL_FILE = "breadcrumbs.trail"
+
+    @Volatile private var breadcrumbTrail: BreadcrumbTrail? = null
     private val runningFile: File get() = File(appDir, ".running")
     private val crashCountFile: File get() = File(appDir, ".crash_count")
     private val crashKindFile: File get() = File(appDir, ".crash_kind")
@@ -239,6 +242,11 @@ object CrashReporter {
         build = buildIdentity
         crashDir.mkdirs()
 
+        // Taken before anything of this run can write over it.
+        val trail = BreadcrumbTrail(File(crashDir, BREADCRUMB_TRAIL_FILE))
+        val previousTrail = trail.takePrevious()
+        breadcrumbTrail = trail
+
         // [telemetryOff] is read here rather than inside [initSentry] because this is where
         // "should telemetry run at all" is already decided, and because a branch inside initSentry
         // is one no test can reach — that function ends in Sentry.init. Both it and the init step
@@ -294,7 +302,7 @@ object CrashReporter {
         // Only a packaged build's: a developer's run stopped from the IDE ends the same way, and was
         // the one sender of "Previous run ended without closing" from a local build.
         if (previousStartMs != null && lastKind == null && analyticsReportingEnabled) {
-            if (build.isRelease) reportUncleanExit(previousStartMs)
+            if (build.isRelease) reportUncleanExit(previousStartMs, previousTrail)
         }
         consecutiveCrashes = count
         writeCrashCount(count)
@@ -388,6 +396,7 @@ object CrashReporter {
      */
     internal fun reportUncleanExit(
         previousStartMs: Long,
+        previousTrail: String = "",
         crashFileFolders: List<File> = listOfNotNull(
             crashDir,
             System.getProperty("user.dir")?.let(::File),
@@ -409,7 +418,7 @@ object CrashReporter {
         reportWarning(
             UncleanExit.TITLE,
             tags = tags,
-            extras = summary,
+            extras = if (previousTrail.isBlank()) summary else summary + ("previous.trail" to previousTrail),
             fingerprint = UncleanExit.fingerprint(kind, cause),
         )
     }
@@ -1029,7 +1038,10 @@ object CrashReporter {
      * before [scrubEvent] walks it on the way out.
      */
     internal fun scrubbingBeforeBreadcrumb() = SentryOptions.BeforeBreadcrumbCallback { crumb, _ ->
-        try { crumb.message = scrubPii(crumb.message) } catch (_: Exception) { /* never drop a crumb */ }
+        try {
+            crumb.message = scrubPii(crumb.message)
+            crumb.message?.let { breadcrumbTrail?.add("${crumb.category.orEmpty()}: $it") }
+        } catch (_: Exception) { /* never drop a crumb */ }
         crumb
     }
 

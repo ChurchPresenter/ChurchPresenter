@@ -4043,6 +4043,7 @@
     <string name="signage_smugmug_picked">Fotek: %1$d · %2$d s každá · vybráno %3$s</string>
     <string name="signage_smugmug_failed">Nové fotky se nepodařilo vybrat (%1$s); dál se přehrává stávajících %2$d</string>
     <string name="signage_smugmug_no_key">Potřebuje API klíč SmugMug: přidejte ho v úpravách</string>
+    <string name="signage_smugmug_no_key_here">V tomto počítači není API klíč SmugMug. Nové fotky vybírá jen počítač, který ho má.</string>
     <string name="signage_message_button">Zpráva</string>
     <string name="signage_message_title">Zpráva na obrazovky</string>
     <string name="signage_message_text">Zpráva</string>

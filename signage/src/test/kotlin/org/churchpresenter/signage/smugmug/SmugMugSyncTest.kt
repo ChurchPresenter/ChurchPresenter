@@ -176,9 +176,19 @@ class SmugMugSyncTest {
     }
 
     @Test
-    fun `one computer's missing key holds no other back`() = runTest {
+    fun `picking without a key leaves another computer's record of its set as it was`() = runTest {
+        val picked = sync.pick(show)
         key = ""
+        assertEquals(SmugMugSync.NO_KEY, sync.pick(show).error)
+        assertEquals(picked, sync.state(show))
+    }
+
+    @Test
+    fun `a computer without a key writes nothing and is never due`() = runTest {
+        key = ""
+        assertFalse(sync.isDue(show))
         sync.pick(show)
+        assertEquals(SmugMugState(), sync.state(show))
         key = "KEY"
         assertTrue(sync.isDue(show))
     }

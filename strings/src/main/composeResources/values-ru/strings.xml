@@ -4036,6 +4036,7 @@
     <string name="signage_smugmug_picked">Фото: %1$d · по %2$d с · выбраны %3$s</string>
     <string name="signage_smugmug_failed">Не удалось выбрать новые фотографии (%1$s); продолжают показываться имеющиеся (%2$d)</string>
     <string name="signage_smugmug_no_key">Нужен API-ключ SmugMug: измените слайд-шоу, чтобы добавить его</string>
+    <string name="signage_smugmug_no_key_here">На этом компьютере нет API-ключа SmugMug. Новые фото выбирает только компьютер, на котором он есть.</string>
     <string name="signage_message_button">Сообщение</string>
     <string name="signage_message_title">Сообщение на экраны</string>
     <string name="signage_message_text">Сообщение</string>

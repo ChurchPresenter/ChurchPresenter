@@ -4064,6 +4064,7 @@
     <string name="signage_smugmug_picked">%1$d fotot · igaüks %2$d s · valitud %3$s</string>
     <string name="signage_smugmug_failed">Uusi fotosid ei saanud valida (%1$s); esitatakse edasi olemasolevat %2$d</string>
     <string name="signage_smugmug_no_key">Vajab SmugMugi API-võtit: muuda, et see lisada</string>
+    <string name="signage_smugmug_no_key_here">Selles arvutis pole SmugMugi API-võtit. Uusi fotosid valib ainult arvuti, millel see on.</string>
     <string name="signage_message_button">Teade</string>
     <string name="signage_message_title">Teade ekraanidele</string>
     <string name="signage_message_text">Teade</string>

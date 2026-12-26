@@ -4075,6 +4075,7 @@
     <string name="signage_smugmug_picked">%1$d foto · %2$d saat setiap satu · dipilih %3$s</string>
     <string name="signage_smugmug_failed">Tidak dapat memilih foto baharu (%1$s); masih memainkan %2$d foto yang ada</string>
     <string name="signage_smugmug_no_key">Perlukan kunci API SmugMug: edit untuk menambahnya</string>
+    <string name="signage_smugmug_no_key_here">Tiada kunci API SmugMug pada komputer ini. Foto baharu hanya dipilih oleh komputer yang mempunyainya.</string>
     <string name="signage_message_button">Mesej</string>
     <string name="signage_message_title">Mesej ke skrin</string>
     <string name="signage_message_text">Mesej</string>
