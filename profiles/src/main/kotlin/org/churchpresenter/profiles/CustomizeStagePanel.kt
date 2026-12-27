@@ -63,6 +63,7 @@ internal fun CustomizeStagePanel(
             CustomizePane.BIBLE -> BibleStage(settings, profile, output, lowerThird, slot, backgroundMode)
             CustomizePane.SONGS -> SongStage(settings, profile, output, lowerThird, slot, element, backgroundMode)
             CustomizePane.BACKGROUND -> BackgroundStage(settings, output, element, lowerThird, backgroundMode)
+            CustomizePane.SLIDES -> SlidesStage(settings, profile, output, lowerThird, backgroundMode)
             CustomizePane.CAPTIONS,
             CustomizePane.SUBTITLES,
             CustomizePane.QA,
@@ -242,7 +243,7 @@ private fun BackgroundStage(
 
 /** The plate the two hand-built stages sit on, matching the two presenter-backed panels' frame. */
 @Composable
-private fun StageFrame(output: PreviewOutputSize, content: @Composable () -> Unit) {
+internal fun StageFrame(output: PreviewOutputSize, content: @Composable () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxWidth()

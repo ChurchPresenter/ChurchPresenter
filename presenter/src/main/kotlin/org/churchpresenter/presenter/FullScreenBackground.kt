@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.Dp
+import org.churchpresenter.settings.ContentRegion
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.utils.rememberFileExists
 
@@ -73,48 +74,103 @@ internal fun FullScreenBackdropBox(
     }
 }
 
-/** A background as it is drawn: resolved, and its picture decoded when it has one. */
-private data class ShownBackground(val background: ResolvedBackground, val bitmap: ImageBitmap?)
+/**
+ * The background an output draws below its content, as the content on air asks for it.
+ *
+ * [region] is the part of the output it fills, null for all of it. [fadeInMs] is its fade when nothing
+ * was behind the content before, 0 for none; [changeMs] the crossfade into it from another.
+ */
+data class OutputBackdrop(
+    val background: ResolvedBackground,
+    val region: ContentRegion? = null,
+    val alpha: Float = 1f,
+    val fadeInMs: Int = 0,
+    val changeMs: Int = 0,
+)
+
+/** A background as it is drawn: resolved, placed, and its picture decoded when it has one. */
+private data class ShownBackground(
+    val background: ResolvedBackground,
+    val region: ContentRegion?,
+    val bitmap: ImageBitmap?,
+)
 
 /**
- * [background] on a layer of its own, which stays put while it does not change.
+ * [backdrop] on a layer of its own, which stays put while its background does not change -- whatever
+ * else about the content does. That is what keeps a clip playing from a song into a slide.
  *
- * A new background crossfades in over [changeMs] -- but only once it can be drawn: a picture is
- * decoded off the UI thread, and crossfading into it before that would fade through black. Until
- * then the old one stays up. A picture that no longer exists is drawn as [backgroundModifier] draws
- * one, black, rather than waited for.
+ * A new background crossfades in -- over [modeChangeMs] when the content changed kind with it (0 cuts),
+ * else over its own [OutputBackdrop.changeMs] -- but only once it can be drawn: a picture is decoded
+ * off the UI thread, and crossfading into it before that would fade through black. Until then the old
+ * one stays up. A picture that no longer exists is drawn as [backgroundModifier] draws one, black,
+ * rather than waited for. [contentKind] is what tells a change of kind from a change within one.
  */
 @Composable
-internal fun PersistentBackground(
-    background: ResolvedBackground,
-    modifier: Modifier,
-    alpha: () -> Float,
-    changeMs: Int,
-) {
+fun OutputBackground(backdrop: OutputBackdrop?, contentKind: Any? = null, modeChangeMs: Int = 0) {
+    val lastKind = remember { arrayOf(contentKind) }
+    val kindChanged = lastKind[0] != contentKind
+    lastKind[0] = contentKind
+    val target = shownBackground(backdrop)
+    val changeMs = if (kindChanged) modeChangeMs else backdrop?.changeMs ?: 0
+    val enterAlpha = rememberAppearAlpha(backdrop != null, backdrop?.fadeInMs ?: 0)
+    // One on its way out keeps the alpha it had: after a faded clear that is 0, and starting again
+    // from 1 would flash it back for a frame.
+    val lastAlpha = remember { floatArrayOf(1f) }
+    if (backdrop != null) lastAlpha[0] = backdrop.alpha
+    val alpha = lastAlpha[0]
+    Crossfade(
+        targetState = target,
+        animationSpec = if (changeMs > 0) tween(changeMs) else snap(),
+    ) { shown ->
+        if (shown != null) {
+            FullScreenBackdropBox(
+                modifier = shown.region?.let { Modifier.contentRegion(it) } ?: Modifier,
+                alpha = { alpha * enterAlpha.value },
+                backdrop = PresenterBackdrop(shown.background, shown.bitmap),
+                isLowerThird = false,
+                drawsBackground = true,
+            )
+        }
+    }
+}
+
+/** What to draw for [backdrop] now: itself once it is ready, and until then the last that was. */
+@Composable
+private fun shownBackground(backdrop: OutputBackdrop?): ShownBackground? {
+    // The last background that was ready, held in a plain box rather than state: it only ever
+    // changes on a composition that is already happening, and reading it must not schedule another.
+    val lastReady = remember { arrayOfNulls<ShownBackground>(1) }
+    if (backdrop == null) {
+        lastReady[0] = null
+        return null
+    }
+    val background = backdrop.background
     val bitmap = rememberBackgroundBitmap(background, isLowerThird = false)
     // The disk is asked in the background, so the picture is not ready until that has answered.
     val isPicture = background.type == Constants.BACKGROUND_IMAGE
     val pictureExists = rememberFileExists(background.imagePath.takeIf { isPicture })
     val pictureMissing = isPicture && pictureExists == false
-    val ready = background.type != Constants.BACKGROUND_IMAGE || bitmap != null || pictureMissing
-    // The last background that was ready, held in a plain box rather than state: it only ever
-    // changes on a composition that is already happening, and reading it must not schedule another.
-    val lastReady = remember { arrayOfNulls<ShownBackground>(1) }
-    val target = if (ready) {
-        ShownBackground(background, bitmap).also { lastReady[0] = it }
+    val target = ShownBackground(background, backdrop.region, bitmap)
+    return if (!isPicture || bitmap != null || pictureMissing) {
+        target.also { lastReady[0] = it }
     } else {
-        lastReady[0] ?: ShownBackground(background, null)
+        lastReady[0] ?: target
     }
-    Crossfade(
-        targetState = target,
-        animationSpec = if (changeMs > 0) tween(changeMs) else snap(),
-    ) { shown ->
-        FullScreenBackdropBox(
-            modifier = modifier,
-            alpha = alpha,
-            backdrop = PresenterBackdrop(shown.background, shown.bitmap),
-            isLowerThird = false,
-            drawsBackground = true,
-        )
+}
+
+/**
+ * The fade-in of a background that comes up where there was none: 0 to 1 over [fadeInMs] each time
+ * [visible] turns true, and 1 otherwise.
+ */
+@Composable
+private fun rememberAppearAlpha(visible: Boolean, fadeInMs: Int): State<Float> {
+    val fades = visible && fadeInMs > 0
+    val enterAlpha = remember(visible) { mutableFloatStateOf(if (fades) 0f else 1f) }
+    LaunchedEffect(visible) {
+        if (fades) {
+            Animatable(0f).animateTo(1f, tween(durationMillis = fadeInMs)) { enterAlpha.floatValue = value }
+            enterAlpha.floatValue = 1f
+        }
     }
+    return enterAlpha
 }

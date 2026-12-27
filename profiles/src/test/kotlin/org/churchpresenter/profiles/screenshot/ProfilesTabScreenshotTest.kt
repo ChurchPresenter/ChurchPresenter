@@ -55,14 +55,21 @@ import org.churchpresenter.profiles.songLanguageTag
 import org.churchpresenter.profiles.toggleCheckbox
 import org.churchpresenter.profiles.translationChipTag
 import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.BackgroundConfig
 import org.churchpresenter.settings.BackgroundLook
 import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.BibleTranslationSettings
+import org.churchpresenter.settings.ColorKey
+import org.churchpresenter.settings.LowerThirdPlacement
 import org.churchpresenter.settings.MediaLook
 import org.churchpresenter.settings.OutputLook
 import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.PlaceableContent
 import org.churchpresenter.settings.ProjectionSettings
 import org.churchpresenter.settings.ScreenAssignment
+import org.churchpresenter.settings.SlideBackdrop
+import org.churchpresenter.settings.SlideBackdrops
+import org.churchpresenter.settings.SlideBackgroundSource
 import org.churchpresenter.settings.SlideLook
 import org.churchpresenter.settings.TextBox
 import org.churchpresenter.settings.utils.Constants
@@ -164,6 +171,44 @@ class ProfilesTabScreenshotTest {
 
     @Test
     fun `the Background tab`() = shoot("style_background") { tab(CustomizePane.BACKGROUND) }
+
+    @Test
+    fun `the Pictures & Slides page, with no background`() = shoot("slides_none") { tab(CustomizePane.SLIDES) }
+
+    @Test
+    fun `the Pictures & Slides page, over the profile's default`() = shoot(
+        "slides_profile_default",
+        settings = library(slidesOver(SlideBackdrop(SlideBackgroundSource.PROFILE_DEFAULT, key = ColorKey(true)))),
+    ) { tab(CustomizePane.SLIDES) }
+
+    @Test
+    fun `pictures and slides set apart`() = shoot(
+        "slides_apart",
+        settings = library(
+            OutputProfile(slideBackdrops = SlideBackdrops(false, SlideBackdrop(), ownSlideBackground())),
+        ),
+    ) { tab(CustomizePane.SLIDES) }
+
+    @Test
+    fun `the Pictures & Slides page of a lower third`() = shoot(
+        "slides_lower_third",
+        settings = library(
+            slidesOver(ownSlideBackground()).copy(
+                displayMode = Constants.DISPLAY_MODE_LOWER_THIRD_HORIZONTAL,
+                lowerThirdPlacements = PlaceableContent.entries.associateWith { LowerThirdPlacement.IN_BAND },
+            ),
+        ),
+    ) { tab(CustomizePane.SLIDES) }
+
+    private fun slidesOver(backdrop: SlideBackdrop) =
+        OutputProfile(slideBackdrops = SlideBackdrops(pictures = backdrop))
+
+    /** A blue of its own, showing through the slide's black. */
+    private fun ownSlideBackground() = SlideBackdrop(
+        SlideBackgroundSource.OWN_BACKGROUND,
+        BackgroundConfig(backgroundType = Constants.BACKGROUND_COLOR, backgroundColor = "#22557A"),
+        ColorKey(keyEnabled = true),
+    )
 
     @Test
     fun `the STT tab`() = shoot("style_stt") { tab(CustomizePane.CAPTIONS) }

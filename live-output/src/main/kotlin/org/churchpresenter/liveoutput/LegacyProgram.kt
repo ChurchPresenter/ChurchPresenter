@@ -9,7 +9,7 @@ import org.churchpresenter.sharedui.models.Presenting
 /**
  * The layer map today's single live mode amounts to: one cue for any mode but [Presenting.NONE], on
  * the layer the mode's content belongs to, built from what the outputs draw rather than what the
- * operator chose -- and for Bible and songs, their background on the background layer.
+ * operator chose -- and for Bible, songs, pictures and slides, their background on the background layer.
  *
  * A mode always has its cue, even before its content arrives (no picture yet, no scene chosen):
  * the outputs drew that mode's presenter regardless, and a picture fading out still needs it.
@@ -21,9 +21,11 @@ internal fun legacyProgram(mode: Presenting, live: PresenterManager): Map<Layer,
     listOfNotNull(legacyBackground(mode, live), legacyCue(mode, live)).associateBy { it.layer }
 
 /** The content types with a background setting of their own put it up with them. */
-private fun legacyBackground(mode: Presenting, live: PresenterManager): Cue? = when (mode) {
+internal fun legacyBackground(mode: Presenting, live: PresenterManager): Cue.Background? = when (mode) {
     Presenting.BIBLE -> Cue.Background(BackgroundSource.BIBLE)
     Presenting.LYRICS -> Cue.Background(BackgroundSource.SONGS, live.displayedLyricSection.value.background)
+    Presenting.PICTURES -> Cue.Background(BackgroundSource.PICTURES)
+    Presenting.PRESENTATION -> Cue.Background(BackgroundSource.PRESENTATION)
     else -> null
 }
 

@@ -5,12 +5,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import org.churchpresenter.announcements.presenter.AnnouncementsPresenter
 import org.churchpresenter.dictionary.presenter.DictionaryPresenter
-import org.churchpresenter.liveshow.BackgroundSource
 import org.churchpresenter.liveshow.Cue
 import org.churchpresenter.presenter.BiblePresenter
-import org.churchpresenter.presenter.BibleSlideBackground
 import org.churchpresenter.presenter.SongPresenter
-import org.churchpresenter.presenter.SongSlideBackground
 import org.churchpresenter.presenter.contentRegion
 import org.churchpresenter.presenter.textOnly
 import org.churchpresenter.presenter.wholeOutputRegion
@@ -76,43 +73,6 @@ internal fun SongCue(surface: OutputSurface) {
 }
 
 /**
- * The background a Bible or song slide puts up with it, on the background layer, drawn by the
- * presenter's own background-only twin so it covers exactly what the presenter's box did.
- */
-@Composable
-internal fun BackgroundCue(cue: Cue.Background, surface: OutputSurface) {
-    val profile = surface.profile
-    val appSettings = surface.appSettings
-    val presenterManager = surface.presenterManager
-    when (cue.source) {
-        BackgroundSource.BIBLE -> if (profile.showBible) {
-            BibleSlideBackground(
-                modifier = surface.slideModifier(appSettings.bibleSettings.contentRegion),
-                selectedVerses = presenterManager.displayedVerses.value,
-                appSettings = appSettings,
-                isLowerThird = profile.isLowerThird,
-                outputRole = surface.outputRole,
-                transitionAlpha = presenterManager.bibleTransitionAlpha.value,
-                clearing = presenterManager.clearDisplayRequested.value,
-                showBackground = surface.showsBackground(profile.look.background.bible),
-                bibleTranslations = profile.bibleTranslations,
-            )
-        }
-        BackgroundSource.SONGS -> if (profile.showSongs) {
-            SongSlideBackground(
-                modifier = surface.slideModifier(appSettings.songSettings.layoutExtras.contentRegion),
-                lyricSection = presenterManager.displayedLyricSection.value,
-                appSettings = appSettings,
-                isLowerThird = profile.isLowerThird,
-                transitionAlpha = presenterManager.songTransitionAlpha.value,
-                clearing = presenterManager.clearDisplayRequested.value,
-                showBackground = surface.showsBackground(profile.look.background.songs),
-            )
-        }
-    }
-}
-
-/**
  * The box a Bible or song slide, and its background, take on this output: the whole output (with
  * the text placed in [region]) on a real output, the region itself on a preview tile, and the
  * band's own placement on a lower third.
@@ -124,7 +84,7 @@ private fun OutputSurface.slideModifier(region: ContentRegion): Modifier = when 
 }
 
 /** Whether a slide's background shows here, given the profile's switch for that content type. */
-private fun OutputSurface.showsBackground(contentTypeShows: Boolean): Boolean =
+internal fun OutputSurface.showsBackground(contentTypeShows: Boolean): Boolean =
     showBackgroundOverride ?: (showBg && contentTypeShows)
 
 @Composable

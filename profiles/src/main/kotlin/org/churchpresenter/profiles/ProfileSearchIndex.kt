@@ -89,6 +89,11 @@ import org.churchpresenter.strings.generated.resources.profile_word_wrap
 import org.churchpresenter.strings.generated.resources.profile_x_offset
 import org.churchpresenter.strings.generated.resources.profile_y_offset
 import org.churchpresenter.strings.generated.resources.projection_content_web
+import org.churchpresenter.strings.generated.resources.slide_bg_shared
+import org.churchpresenter.strings.generated.resources.slide_key_color
+import org.churchpresenter.strings.generated.resources.slide_key_softness
+import org.churchpresenter.strings.generated.resources.slide_key_switch
+import org.churchpresenter.strings.generated.resources.slide_key_threshold
 import org.churchpresenter.strings.generated.resources.song_background_blur
 import org.churchpresenter.strings.generated.resources.song_background_dim
 import org.churchpresenter.strings.generated.resources.songs
@@ -159,6 +164,12 @@ private fun ProfilePage.searchTerms(): List<StringResource> = when (this) {
             Res.string.customize_background_opacity,
             Res.string.song_background_blur,
             Res.string.background_above_band_caption,
+        )
+        CustomizePane.SLIDES -> listOf(
+            Res.string.profile_bg_row, Res.string.slide_bg_shared, Res.string.slide_key_switch,
+            Res.string.slide_key_color, Res.string.slide_key_threshold, Res.string.slide_key_softness,
+            Res.string.customize_background_type, Res.string.song_background_dim,
+            Res.string.customize_background_opacity, Res.string.song_background_blur,
         )
         CustomizePane.CAPTIONS -> listOf(
             Res.string.profile_group_reading, Res.string.profile_caption_style,

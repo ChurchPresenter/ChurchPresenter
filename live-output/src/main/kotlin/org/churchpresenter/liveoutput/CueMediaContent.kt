@@ -23,11 +23,13 @@ import io.github.alexzhirkevich.compottie.rememberLottieComposition
 import org.churchpresenter.lowerthird.presenter.LowerThirdPresenter
 import org.churchpresenter.media.presenter.MediaPresenter
 import org.churchpresenter.presenter.LocalInMergedTile
+import org.churchpresenter.settings.SlideBackdrop
 import org.churchpresenter.settings.WebPageView
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.utils.contentScale
 import org.churchpresenter.slides.presenter.PicturePresenter
 import org.churchpresenter.slides.presenter.PresentationPresenter
+import org.churchpresenter.slides.presenter.SlideGround
 import org.churchpresenter.web.offscreen.OffscreenWebView
 import org.churchpresenter.web.presenter.WebsitePresenter
 
@@ -45,6 +47,7 @@ internal fun PictureCue(surface: OutputSurface) {
         slideOffset = presenterManager.pictureSlideOffset.value,
         animationType = presenterManager.animationType.value,
         contentScale = surface.appSettings.pictureSettings.scaleMode.contentScale,
+        ground = surface.profile.slideBackdrops.forPictures.ground(),
     )
 }
 
@@ -90,8 +93,13 @@ internal fun PresentationCue(surface: OutputSurface) {
         slideOffset = presenterManager.slideSlideOffset.value,
         animationType = presenterManager.animationType.value,
         frozen = presenterManager.slideFrozen.value,
+        ground = surface.profile.slideBackdrops.forPresentation.ground(),
     )
 }
+
+/** What the slide itself paints: black with no background, otherwise nothing over the one below it. */
+private fun SlideBackdrop.ground(): SlideGround =
+    if (config == null) SlideGround() else SlideGround(behind = Color.Transparent, key = activeKey)
 
 @Composable
 internal fun MediaCue(surface: OutputSurface) {

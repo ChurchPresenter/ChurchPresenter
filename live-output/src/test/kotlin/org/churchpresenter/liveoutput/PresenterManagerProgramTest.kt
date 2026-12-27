@@ -72,27 +72,45 @@ class PresenterManagerProgramTest {
     @Test
     fun `a picture goes on the media layer`() {
         assertEquals(
-            mapOf(Layer.MEDIA to Cue.Picture("/pics/a.jpg")),
+            mapOf(
+                Layer.BACKGROUND to Cue.Background(BackgroundSource.PICTURES),
+                Layer.MEDIA to Cue.Picture("/pics/a.jpg"),
+            ),
             live(Presenting.PICTURES) { setDisplayedImagePath("/pics/a.jpg") },
         )
     }
 
     @Test
     fun `pictures with none displayed yet still hold the media layer`() {
-        assertEquals(mapOf(Layer.MEDIA to Cue.Picture(null)), live(Presenting.PICTURES))
+        assertEquals(
+            mapOf(
+                Layer.BACKGROUND to Cue.Background(BackgroundSource.PICTURES),
+                Layer.MEDIA to Cue.Picture(null),
+            ),
+            live(Presenting.PICTURES),
+        )
     }
 
     @Test
     fun `a presentation slide goes on the slide layer`() {
         assertEquals(
-            mapOf(Layer.SLIDE to Cue.PresentationSlide("deck.pptx", 4)),
+            mapOf(
+                Layer.BACKGROUND to Cue.Background(BackgroundSource.PRESENTATION),
+                Layer.SLIDE to Cue.PresentationSlide("deck.pptx", 4),
+            ),
             live(Presenting.PRESENTATION) { setLiveSlide("deck.pptx", 4) },
         )
     }
 
     @Test
     fun `a presentation with no live slide still holds the slide layer`() {
-        assertEquals(mapOf(Layer.SLIDE to Cue.PresentationSlide(null, -1)), live(Presenting.PRESENTATION))
+        assertEquals(
+            mapOf(
+                Layer.BACKGROUND to Cue.Background(BackgroundSource.PRESENTATION),
+                Layer.SLIDE to Cue.PresentationSlide(null, -1),
+            ),
+            live(Presenting.PRESENTATION),
+        )
     }
 
     @Test
@@ -193,12 +211,12 @@ class PresenterManagerProgramTest {
     }
 
     @Test
-    fun `only Bible and songs put a background up`() {
+    fun `only Bible, songs, pictures and slides put a background up`() {
         // Messages and props are no slide content; they go up whole, through their own calls.
         Presenting.entries.filter { it != Presenting.MESSAGE && it != Presenting.PROPS }.forEach { mode ->
             val expected = when (mode) {
                 Presenting.NONE -> 0
-                Presenting.BIBLE, Presenting.LYRICS -> 2
+                Presenting.BIBLE, Presenting.LYRICS, Presenting.PICTURES, Presenting.PRESENTATION -> 2
                 else -> 1
             }
             assertEquals(expected, live(mode).size, "$mode")

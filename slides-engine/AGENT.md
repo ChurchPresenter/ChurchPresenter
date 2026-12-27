@@ -6,7 +6,9 @@ Rules, structure and commands for this module only. The repo-wide rules are in t
 
 **What the picture and presentation outputs draw, without the tabs**: `PicturePresenter` (a picture
 with its transition), `PresentationPresenter` (a deck's animated `PresentationFrame`, which is
-`:output-api`'s), `PictureDecoder` (what Skia refuses, through ImageIO -- HEIC, CMYK JPEGs, PSDs)
+`:output-api`'s), `SlideGround` (what is behind a slide and its transparent color; `KeyedImages` works
+that out once per still slide, because the live shader costs an off-screen output most of a frame),
+`PictureDecoder` (what Skia refuses, through ImageIO -- HEIC, CMYK JPEGs, PSDs)
 and `reportDegradedSlide`.
 
 An engine-layer module (root AGENT.md, "Layers"): `:slides` (the tabs, with `api`), `:presenter`,

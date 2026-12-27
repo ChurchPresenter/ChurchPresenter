@@ -46,6 +46,7 @@ internal enum class CustomizeElement {
  */
 internal fun customizeElements(pane: CustomizePane): List<CustomizeElement> = when (pane) {
     CustomizePane.STAGE_MONITOR,
+    CustomizePane.SLIDES,
     CustomizePane.CAPTIONS,
     CustomizePane.SUBTITLES,
     CustomizePane.QA,

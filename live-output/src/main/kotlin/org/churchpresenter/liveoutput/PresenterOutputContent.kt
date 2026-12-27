@@ -81,7 +81,6 @@ fun PresenterOutputContent(
     // Remembered: a profile is merged into the document and decoded, which is real work to repeat
     // on every recomposition. Keyed on both sides, so it is redone exactly when one changes.
     val outputSettings = remember(appSettings, profile) { appSettings.resolvedFor(profile) }
-    val modeCrossfadeDuration = modeCrossfadeDuration(outputSettings.bibleSettings, outputSettings.songSettings)
     val displayedVerses by presenterManager.displayedVerses
     val nextVerses by presenterManager.nextVerses
     val displayedLyricSection by presenterManager.displayedLyricSection
@@ -132,8 +131,7 @@ fun PresenterOutputContent(
                 showBackground = showBg,
             ) {
                 Box(
-                    modifier = Modifier
-                        .fillMaxSize()
+                    modifier = Modifier.fillMaxSize()
                         .onPreviewKeyEvent { keyEvent ->
                             if (keyEvent.type == KeyEventType.KeyDown && keyEvent.key == Key.Escape) {
                                 mediaViewModel.pause()
@@ -142,14 +140,7 @@ fun PresenterOutputContent(
                             } else { false }
                         },
                 ) {
-                    var prevEffectiveMode by remember { mutableStateOf(effectiveMode) }
-                    val screenCrossfadeActive = isScreenCrossfadeActive(
-                        outputSettings.bibleSettings,
-                        outputSettings.songSettings,
-                        effectiveMode,
-                        prevEffectiveMode,
-                    )
-                    if (effectiveMode != prevEffectiveMode) prevEffectiveMode = effectiveMode
+                    val crossfadeMs = rememberWindowCrossfadeMs(outputSettings, effectiveMode)
                     val modeContent: @Composable (Presenting) -> Unit = { mode ->
                         PresenterModeContent(
                             mode = mode,
@@ -164,11 +155,20 @@ fun PresenterOutputContent(
                             clearAnnouncementOnFinish = clearAnnouncementOnFinish,
                             outputRole = primaryRole,
                             showBg = showBg,
+                            backgroundBelow = true,
                         )
                     }
+                    WindowBackground(
+                        effectiveMode,
+                        profile,
+                        outputSettings,
+                        presenterManager,
+                        primaryRole,
+                        crossfadeMs,
+                    )
                     Crossfade(
                         targetState = effectiveMode,
-                        animationSpec = if (screenCrossfadeActive) tween(modeCrossfadeDuration) else snap(),
+                        animationSpec = if (crossfadeMs > 0) tween(crossfadeMs) else snap(),
                     ) { mode -> modeContent(mode) }
                     OverlayModes(presenterManager, profile, effectiveMode, modeContent)
 
@@ -179,6 +179,42 @@ fun PresenterOutputContent(
             }
         }
     }
+}
+
+/** The background under everything a window's [mode] draws, carried across a change of mode. */
+@Composable
+private fun WindowBackground(
+    mode: Presenting,
+    profile: OutputProfile,
+    outputSettings: AppSettings,
+    presenterManager: PresenterManager,
+    outputRole: String,
+    changeMs: Int,
+) = OutputBackgroundLayer(
+    mode = mode,
+    surface = OutputSurface(
+        kind = OutputSurfaceKind.WINDOW,
+        profile = profile,
+        appSettings = outputSettings,
+        presenterManager = presenterManager,
+        outputRole = outputRole,
+        showBg = showsOutputBackground(profile),
+    ),
+    modeChangeMs = changeMs,
+)
+
+/** How long the change into [effectiveMode] crossfades, 0 when it cuts; see [isScreenCrossfadeActive]. */
+@Composable
+private fun rememberWindowCrossfadeMs(outputSettings: AppSettings, effectiveMode: Presenting): Int {
+    var prevEffectiveMode by remember { mutableStateOf(effectiveMode) }
+    val active = isScreenCrossfadeActive(
+        outputSettings.bibleSettings,
+        outputSettings.songSettings,
+        effectiveMode,
+        prevEffectiveMode,
+    )
+    if (effectiveMode != prevEffectiveMode) prevEffectiveMode = effectiveMode
+    return if (active) modeCrossfadeDuration(outputSettings.bibleSettings, outputSettings.songSettings) else 0
 }
 
 /** Drops the live browser reference once the slide is no longer a web page. */

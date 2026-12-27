@@ -2,11 +2,13 @@
 
 package org.churchpresenter.liveoutput.screenshot
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Paint
@@ -40,6 +42,7 @@ import org.churchpresenter.settings.BackgroundConfig
 import org.churchpresenter.settings.BackgroundSettings
 import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.BibleTranslationSettings
+import org.churchpresenter.settings.ColorKey
 import org.churchpresenter.settings.DictionarySettings
 import org.churchpresenter.settings.QASettings
 import org.churchpresenter.settings.SongCreditStyle
@@ -51,6 +54,8 @@ import org.churchpresenter.sharedui.screenshot.SCREENSHOT_ROOT
 import org.churchpresenter.sharedui.screenshot.captureTo
 import org.churchpresenter.slides.presenter.PicturePresenter
 import org.churchpresenter.slides.presenter.PresentationPresenter
+import org.churchpresenter.slides.presenter.SlideGround
+import org.churchpresenter.slides.presenter.isKeyed
 import java.awt.Color
 import java.awt.GradientPaint
 import java.awt.image.BufferedImage
@@ -1126,6 +1131,42 @@ class PresenterFullScreenScreenshotTest {
     @Test
     fun `a slide`() = shoot("presentation_slide") {
         PresentationPresenter(frame = null, slide = slideBitmap())
+    }
+
+    /** A slide drawn on black, over a song's kind of background: its black is the transparent color. */
+    @Test
+    fun `a slide over a background, its black transparent`() = runComposeUiTest {
+        val slide = blackSlideBitmap()
+        val key = ColorKey(keyEnabled = true)
+        setContent {
+            PinnedFonts {
+                MaterialTheme {
+                    Box(screen.background(ComposeColor(0xFF22557A))) {
+                        PresentationPresenter(
+                            frame = null,
+                            slide = slide,
+                            ground = SlideGround(behind = ComposeColor.Transparent, key = key),
+                        )
+                    }
+                }
+            }
+        }
+        // The keyed copy is worked out off the UI thread; the picture is of that, not of the wait.
+        waitUntil(timeoutMillis = 5_000) { isKeyed(slide, key) }
+        waitForIdle()
+        capture("presentation_over_background")
+    }
+
+    /** White and amber shapes on black, as a slide meant to sit over a background is drawn. */
+    private fun blackSlideBitmap(): ImageBitmap {
+        val bitmap = ImageBitmap(1920, 1080)
+        val canvas = Canvas(bitmap)
+        fun paint(color: ComposeColor) = Paint().apply { this.color = color }
+        canvas.drawRect(0f, 0f, 1920f, 1080f, paint(ComposeColor.Black))
+        canvas.drawCircle(Offset(620f, 480f), 220f, paint(ComposeColor.White))
+        canvas.drawRect(960f, 380f, 1500f, 580f, paint(ComposeColor(0xFFE8B04B)))
+        canvas.drawRect(420f, 800f, 1500f, 840f, paint(ComposeColor(0xFF1B3F8B)))
+        return bitmap
     }
 
     @Test

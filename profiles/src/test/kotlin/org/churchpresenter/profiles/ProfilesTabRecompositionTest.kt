@@ -73,7 +73,7 @@ class ProfilesTabRecompositionTest {
         swappableTab(document(Constants.DISPLAY_MODE_FULLSCREEN, advanced = true)) { get, set ->
             val before = get()
             val visited = visitEveryPage(Constants.DISPLAY_MODE_FULLSCREEN, get, set)
-            assertEquals(10, visited.size)
+            assertEquals(11, visited.size)
             assertEquals(before.projectionSettings, get().projectionSettings)
         }
 
@@ -114,7 +114,7 @@ class ProfilesTabRecompositionTest {
             onNodeWithTag(profileRowTag(PROFILE_ID)).performClick()
             waitForIdle()
             val visited = visitEveryPage(Constants.DISPLAY_MODE_FULLSCREEN, get, set)
-            assertEquals(10, visited.size)
+            assertEquals(11, visited.size)
         }
     }
 

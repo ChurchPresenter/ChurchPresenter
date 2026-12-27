@@ -8,6 +8,7 @@ import org.churchpresenter.settings.CAPTION_STYLE_POP_ON
 import org.churchpresenter.settings.CAPTION_STYLE_ROLL_UP
 import org.churchpresenter.settings.CAPTION_STYLE_RSVP
 import org.churchpresenter.settings.CAPTION_STYLE_TICKER
+import org.churchpresenter.settings.SlideBackgroundSource
 import org.churchpresenter.settings.TextBoxOverflow
 import org.churchpresenter.settings.WebPageView
 import org.churchpresenter.settings.utils.Constants
@@ -48,6 +49,9 @@ import org.churchpresenter.strings.generated.resources.media_subtitles
 import org.churchpresenter.strings.generated.resources.middle
 import org.churchpresenter.strings.generated.resources.mobile_view
 import org.churchpresenter.strings.generated.resources.pictures
+import org.churchpresenter.strings.generated.resources.profile_bg_own
+import org.churchpresenter.strings.generated.resources.profile_bg_profile_default
+import org.churchpresenter.strings.generated.resources.profile_bg_row
 import org.churchpresenter.strings.generated.resources.profile_box_area_margins
 import org.churchpresenter.strings.generated.resources.profile_box_overflow_cut
 import org.churchpresenter.strings.generated.resources.profile_box_overflow_shrink
@@ -103,6 +107,12 @@ import org.churchpresenter.strings.generated.resources.qa_qr_message_label
 import org.churchpresenter.strings.generated.resources.qa_voting_enabled
 import org.churchpresenter.strings.generated.resources.right
 import org.churchpresenter.strings.generated.resources.server_url_label
+import org.churchpresenter.strings.generated.resources.slide_bg_none
+import org.churchpresenter.strings.generated.resources.slide_bg_shared
+import org.churchpresenter.strings.generated.resources.slide_key_color
+import org.churchpresenter.strings.generated.resources.slide_key_softness
+import org.churchpresenter.strings.generated.resources.slide_key_switch
+import org.churchpresenter.strings.generated.resources.slide_key_threshold
 import org.churchpresenter.strings.generated.resources.song_background_blur
 import org.churchpresenter.strings.generated.resources.song_background_dim
 import org.churchpresenter.strings.generated.resources.song_number_corner
@@ -127,6 +137,7 @@ internal val SETTING_FIELD_STRINGS: Map<String, StringResource> = mapOf(
     "announcements" to Res.string.announcements,
     "backgroundColor" to Res.string.canvas_text_bg_color,
     "backgroundOpacity" to Res.string.background_opacity,
+    "backgroundSource" to Res.string.profile_bg_row,
     "bible" to Res.string.bible,
     "bibleTranslations" to Res.string.profile_source_bible,
     "bionicReading" to Res.string.profile_caption_bionic,
@@ -152,6 +163,10 @@ internal val SETTING_FIELD_STRINGS: Map<String, StringResource> = mapOf(
     "fullScreen" to Res.string.profile_mode_full,
     "insideMargins" to Res.string.profile_box_area_margins,
     "italic" to Res.string.tooltip_italic,
+    "keyColor" to Res.string.slide_key_color,
+    "keyEnabled" to Res.string.slide_key_switch,
+    "keySoftness" to Res.string.slide_key_softness,
+    "keyThreshold" to Res.string.slide_key_threshold,
     "layout" to Res.string.profile_layout,
     "letterSpacing" to Res.string.bible_letter_spacing,
     "lineSpacing" to Res.string.profile_line_spacing,
@@ -167,6 +182,7 @@ internal val SETTING_FIELD_STRINGS: Map<String, StringResource> = mapOf(
     "readingSpeedLimit" to Res.string.profile_caption_reading_speed,
     "referenceColor" to Res.string.canvas_bible_ref_color,
     "referenceFontSize" to Res.string.canvas_bible_ref_font_size,
+    "sameForBoth" to Res.string.slide_bg_shared,
     "secondVoiceColor" to Res.string.profile_second_voice_color,
     "serverUrl" to Res.string.server_url_label,
     "shadow" to Res.string.profile_text_shadow,
@@ -196,6 +212,9 @@ internal val SETTING_FIELD_STRINGS: Map<String, StringResource> = mapOf(
 
 /** Stored values by the label their own row gives them. "none" and "both" mean different things per field. */
 internal val SETTING_VALUE_STRINGS: Map<String, StringResource> = mapOf(
+    SlideBackgroundSource.NO_BACKGROUND.name to Res.string.slide_bg_none,
+    SlideBackgroundSource.PROFILE_DEFAULT.name to Res.string.profile_bg_profile_default,
+    SlideBackgroundSource.OWN_BACKGROUND.name to Res.string.profile_bg_own,
     Constants.BILINGUAL_SIDE_BY_SIDE to Res.string.profile_layout_side_by_side,
     Constants.BILINGUAL_TOP_BOTTOM to Res.string.profile_layout_stacked,
     Constants.BILINGUAL_GRID_1X3 to Res.string.bilingual_grid_1x3,

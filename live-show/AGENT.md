@@ -20,9 +20,9 @@ resolves it against its own.
 
 Steps 1 to 3 of the note's migration. `PresenterManager.program` is **derived** from the single live
 mode by `legacyProgram` in `:live-output`: one content layer for any mode but none, plus the
-background layer under Bible and songs. Every output (windows, NDI/OMT/Browser Source, preview
+background layer under Bible, songs, pictures and slides. Every output (windows, NDI/OMT/Browser Source, preview
 tiles) draws it through `:live-output`'s `OutputLayers` and `CueContent`; the full-screen background
-is drawn by the presenters' background-only twins (`SlideBackgrounds.kt`), and a lower third's band
+is drawn by `:live-output`'s `OutputBackgroundLayer` from the presenters' backdrops (`SlideBackgrounds.kt`), and a lower third's band
 stays with its slide. `LiveShow` itself is not wired in until the content setters write cues.
 
 ## Package

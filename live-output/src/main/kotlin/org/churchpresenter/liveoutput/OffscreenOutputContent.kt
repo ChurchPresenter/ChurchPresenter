@@ -141,6 +141,7 @@ fun OffscreenOutputContent(
                             appSettings.songSettings.transitionDuration.toInt(),
                         )
                         val screenCrossfadeActive = rememberScreenCrossfadeActive(appSettings, effectiveMode)
+                        val surface = offscreenSurface(context, profile, appSettings, outputRole, showBg)
                         val modeContent: @Composable (Presenting) -> Unit = { mode ->
                             val showsContent = showsContentFor(mode, profile)
                             if (mode != Presenting.NONE && showsContent) {
@@ -153,25 +154,17 @@ fun OffscreenOutputContent(
                                     LowerThirdLayout(mode, profile, appSettings, showBg) {
                                         OutputLayers(
                                             mode = mode,
-                                            surface = OutputSurface(
-                                                kind = OutputSurfaceKind.OFFSCREEN,
-                                                profile = profile,
-                                                appSettings = appSettings,
-                                                presenterManager = presenterManager,
-                                                outputRole = outputRole,
-                                                showBg = showBg,
-                                                mediaViewModel = mediaViewModel,
-                                                sttManager = context.sttManager,
-                                                qrCodeUrl = qaQrCodeUrl(
-                                                    context.qaDisplayUrlState?.value.orEmpty(),
-                                                    context.serverUrlState?.value.orEmpty(),
-                                                ),
-                                            ),
+                                            surface = surface,
                                         )
                                     }
                                 }
                             }
                         }
+                        OutputBackgroundLayer(
+                            mode = effectiveMode,
+                            surface = surface,
+                            modeChangeMs = if (screenCrossfadeActive) modeCrossfadeDuration else 0,
+                        )
                         Crossfade(
                             targetState = effectiveMode,
                             animationSpec = if (screenCrossfadeActive) tween(modeCrossfadeDuration) else snap(),
@@ -183,6 +176,29 @@ fun OffscreenOutputContent(
         }
     }
 }
+
+/** What an off-screen output's layers are drawn on. */
+private fun offscreenSurface(
+    context: OffscreenOutputContext,
+    profile: OutputProfile,
+    appSettings: AppSettings,
+    outputRole: String,
+    showBg: Boolean,
+) = OutputSurface(
+    kind = OutputSurfaceKind.OFFSCREEN,
+    profile = profile,
+    appSettings = appSettings,
+    presenterManager = context.presenterManager,
+    outputRole = outputRole,
+    showBg = showBg,
+    mediaViewModel = context.mediaViewModel,
+    sttManager = context.sttManager,
+    qrCodeUrl = qaQrCodeUrl(
+        context.qaDisplayUrlState?.value.orEmpty(),
+        context.serverUrlState?.value.orEmpty(),
+    ),
+    backgroundBelow = true,
+)
 
 /**
  * Whether the change into [effectiveMode] crossfades: only when Bible or song crossfade is on and

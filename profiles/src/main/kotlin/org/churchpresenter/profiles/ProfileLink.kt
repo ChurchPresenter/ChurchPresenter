@@ -108,6 +108,7 @@ internal fun CustomizePane.section(): ProfileSection = when (this) {
     CustomizePane.BIBLE -> ProfileSection.BIBLE
     CustomizePane.SONGS -> ProfileSection.SONGS
     CustomizePane.BACKGROUND -> ProfileSection.BACKGROUND
+    CustomizePane.SLIDES -> ProfileSection.SLIDES
     CustomizePane.CAPTIONS -> ProfileSection.CAPTIONS
     CustomizePane.SUBTITLES -> ProfileSection.SUBTITLES
     CustomizePane.QA -> ProfileSection.QA

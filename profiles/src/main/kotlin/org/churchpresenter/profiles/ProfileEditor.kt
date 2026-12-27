@@ -335,6 +335,8 @@ private fun ColumnScope.PageBody(
                 ProfileBackgroundPage(draft, profile, onProfileChange, onDraftSettingsChange, onOpenPage)
             CustomizePane.DICTIONARY -> ProfileDictionaryPage(draft, onDraftSettingsChange)
             CustomizePane.STAGE_MONITOR -> ProfileStagePage(draft, onDraftSettingsChange)
+            CustomizePane.SLIDES ->
+                ProfileSlidesPage(draft, profile, onProfileChange, onDraftSettingsChange, onOpenPage)
             CustomizePane.CAPTIONS -> ProfileCaptionsPage(draft, onDraftSettingsChange)
             CustomizePane.SUBTITLES -> ProfileSubtitlesPage(draft, onDraftSettingsChange)
             CustomizePane.QA -> ProfileQaPage(draft, onDraftSettingsChange)

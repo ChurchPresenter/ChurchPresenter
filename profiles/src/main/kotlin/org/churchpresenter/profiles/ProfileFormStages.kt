@@ -68,7 +68,12 @@ internal fun ProfileFormStage(
                 dictionarySettings = settings.dictionarySettings,
             )
             // Not whole-form stages; [CustomizeStagePanel] draws these.
-            CustomizePane.STAGE_MONITOR, CustomizePane.BIBLE, CustomizePane.SONGS, CustomizePane.BACKGROUND -> Unit
+            CustomizePane.STAGE_MONITOR,
+            CustomizePane.BIBLE,
+            CustomizePane.SONGS,
+            CustomizePane.BACKGROUND,
+            CustomizePane.SLIDES,
+            -> Unit
         }
     }
 }

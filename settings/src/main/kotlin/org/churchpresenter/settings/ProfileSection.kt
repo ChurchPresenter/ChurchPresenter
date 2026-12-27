@@ -19,6 +19,7 @@ enum class ProfileSection(val id: String, val prefixes: List<String>) {
     // The background fields the Bible and Songs pages edit are still the background's, as their
     // paths say: a band's look is one thing wherever it is edited from.
     BACKGROUND("background", listOf("backgroundSettings", "backgroundOverrides")),
+    SLIDES("slides", listOf("slideBackdrops")),
     CAPTIONS("captions", listOf("sttSettings")),
     SUBTITLES("subtitles", listOf("mediaSettings")),
     QA("qa", listOf("qaSettings")),

@@ -25,7 +25,7 @@ import org.churchpresenter.stt.STTManager
  * in [outputRole] and whether backgrounds are drawn. [showBackgroundOverride] exists because the
  * key and DeckLink paths historically omitted `showBackground` and so took the presenters' `true`
  * default; passing `true` there keeps that exact behaviour rather than quietly changing what those
- * outputs render.
+ * outputs render. [backgroundBelow] is set by an output that draws [OutputBackgroundLayer] itself.
  */
 @Composable
 fun PresenterModeContent(
@@ -42,6 +42,7 @@ fun PresenterModeContent(
     outputRole: String,
     showBg: Boolean,
     showBackgroundOverride: Boolean? = null,
+    backgroundBelow: Boolean = false,
 ) {
     val bandSongLineIndex by presenterManager.bandSongLineIndex
     val bandOutgoing by presenterManager.bandOutgoing
@@ -74,6 +75,7 @@ fun PresenterModeContent(
                     showBackgroundOverride = showBackgroundOverride,
                     lottieComposition = lottieComposition,
                     onAnnouncementFinished = clearAnnouncementOnFinish,
+                    backgroundBelow = backgroundBelow,
                 ),
             )
         }
