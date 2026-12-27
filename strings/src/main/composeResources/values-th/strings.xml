@@ -536,6 +536,7 @@
     <string name="language_tagalog">ตากาล็อก</string>
     <string name="language_swahili">สวาฮีลี</string>
     <string name="language_tahitian">ภาษาตาฮิติ</string>
+    <string name="language_italian">อิตาลี</string>
 
     <!-- Search Results -->
     <string name="no_results_found">ไม่พบผลลัพธ์สำหรับ "%1$s"</string>

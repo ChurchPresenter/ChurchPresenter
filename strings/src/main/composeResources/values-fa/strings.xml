@@ -536,6 +536,7 @@
     <string name="language_tagalog">تاگالوگ</string>
     <string name="language_swahili">سواحیلی</string>
     <string name="language_tahitian">تاهیتیایی</string>
+    <string name="language_italian">ایتالیایی</string>
 
     <!-- Search Results -->
     <string name="no_results_found">نتیجه‌ای برای «%1$s» یافت نشد</string>

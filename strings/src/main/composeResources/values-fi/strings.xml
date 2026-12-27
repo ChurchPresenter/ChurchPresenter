@@ -536,6 +536,7 @@
     <string name="language_tagalog">Tagalog</string>
     <string name="language_swahili">Swahili</string>
     <string name="language_tahitian">Tahiti</string>
+    <string name="language_italian">Italia</string>
 
     <!-- Search Results -->
     <string name="no_results_found">Haulle "%1$s" ei löytynyt tuloksia</string>

@@ -536,6 +536,7 @@
     <string name="language_tagalog">塔加洛语</string>
     <string name="language_swahili">斯瓦希里语</string>
     <string name="language_tahitian">塔希提语</string>
+    <string name="language_italian">意大利语</string>
 
     <!-- Search Results -->
     <string name="no_results_found">未找到“%1$s”的结果</string>

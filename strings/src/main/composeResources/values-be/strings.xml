@@ -296,6 +296,7 @@
     <string name="language_tagalog">Тагальская</string>
     <string name="language_swahili">Суахілі</string>
     <string name="language_tahitian">Таіцянская</string>
+    <string name="language_italian">Італьянская</string>
 
     <!-- Search Results -->
     <string name="no_results_found">Вынікі не знойдзены для "%1$s"</string>

@@ -536,6 +536,7 @@
     <string name="language_tagalog">Tagalu</string>
     <string name="language_swahili">Svahili</string>
     <string name="language_tahitian">Taitiešu</string>
+    <string name="language_italian">Itāļu</string>
 
     <!-- Search Results -->
     <string name="no_results_found">Vaicājumam "%1$s" nav rezultātu</string>

@@ -536,6 +536,7 @@
     <string name="language_tagalog">タガログ語</string>
     <string name="language_swahili">スワヒリ語</string>
     <string name="language_tahitian">タヒチ語</string>
+    <string name="language_italian">イタリア語</string>
 
     <!-- Search Results -->
     <string name="no_results_found">「%1$s」に一致する結果はありません</string>

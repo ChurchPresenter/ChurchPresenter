@@ -536,6 +536,7 @@
     <string name="language_tagalog">التاغالوغية</string>
     <string name="language_swahili">السواحيلية</string>
     <string name="language_tahitian">التاهيتية</string>
+    <string name="language_italian">الإيطالية</string>
 
     <!-- Search Results -->
     <string name="no_results_found">لا توجد نتائج لـ "%1$s"</string>

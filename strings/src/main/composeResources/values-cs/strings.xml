@@ -172,6 +172,7 @@
     <string name="language_tagalog">Tagalog</string>
     <string name="language_swahili">Svahilština</string>
     <string name="language_tahitian">Tahitština</string>
+    <string name="language_italian">Italština</string>
 
     <!-- Search Results -->
     <string name="no_results_found">Pro "%1$s" nebyly nalezeny žádné výsledky</string>
