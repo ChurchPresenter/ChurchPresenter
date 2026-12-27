@@ -8,7 +8,7 @@ import kotlin.test.assertTrue
 class StringsAccessorsTest {
 
     private val languages = listOf(
-        "en", "ar", "be", "cs", "de", "es", "et", "fa", "fi", "fr", "hi", "hr", "id", "ja", "kk", "lo",
+        "en", "ar", "be", "cs", "de", "es", "et", "fa", "fi", "fr", "hi", "hr", "id", "it", "ja", "kk", "lo",
         "lv", "ms", "ne", "nl", "no", "pl", "pt", "ro", "ru", "sk", "sv", "sw", "ta", "th", "tl",
         "tr", "ty", "uk", "uz", "zh",
     )

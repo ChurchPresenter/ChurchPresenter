@@ -23,7 +23,7 @@ class StringBundleTest {
 
     /** Every language the app itself offers, which is what the converter window has to answer in. */
     private val locales = listOf(
-        "ar", "be", "cs", "de", "es", "et", "fa", "fi", "fr", "hi", "hr", "id", "ja", "kk", "lo",
+        "ar", "be", "cs", "de", "es", "et", "fa", "fi", "fr", "hi", "hr", "id", "it", "ja", "kk", "lo",
         "lv", "ms", "ne", "nl", "no", "pl", "pt", "ro", "ru", "sk", "sv", "sw", "ta", "th", "tl",
         "tr", "ty", "uk", "uz", "zh",
     )

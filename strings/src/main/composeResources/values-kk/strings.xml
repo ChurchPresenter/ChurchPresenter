@@ -296,6 +296,7 @@
     <string name="language_tagalog">Тагал</string>
     <string name="language_swahili">Суахили</string>
     <string name="language_tahitian">Таити тілі</string>
+    <string name="language_italian">Итальян</string>
 
     <!-- Search Results -->
     <string name="no_results_found">"%1$s" үшін нәтижелер табылмады</string>

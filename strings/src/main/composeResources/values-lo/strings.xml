@@ -536,6 +536,7 @@
     <string name="language_tagalog">ຕາການລອກ</string>
     <string name="language_swahili">ສະວາຮີລີ</string>
     <string name="language_tahitian">ພາສາຕາຮີຕີ</string>
+    <string name="language_italian">ອີຕາລີ</string>
 
     <!-- Search Results -->
     <string name="no_results_found">ບໍ່ພົບຜົນລັບສຳລັບ "%1$s"</string>

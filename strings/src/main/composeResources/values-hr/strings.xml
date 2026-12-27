@@ -536,6 +536,7 @@
     <string name="language_tagalog">Tagaloški</string>
     <string name="language_swahili">Svahili</string>
     <string name="language_tahitian">Tahićanski</string>
+    <string name="language_italian">Talijanski</string>
 
     <!-- Search Results -->
     <string name="no_results_found">Nema rezultata za "%1$s"</string>

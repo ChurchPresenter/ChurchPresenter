@@ -441,6 +441,7 @@ class NavigationTopBarTest {
             "Tagalog" to Language.TAGALOG,
             "Swahili" to Language.SWAHILI,
             "Tahitian" to Language.TAHITIAN,
+            "Italian" to Language.ITALIAN,
         )
         val invoked = mutableListOf<Language>()
         navigationTopBar(onLanguageChange = { invoked.add(it) }) {

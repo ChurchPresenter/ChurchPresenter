@@ -296,6 +296,7 @@
     <string name="language_tagalog">Tagalog</string>
     <string name="language_swahili">Suaheli</string>
     <string name="language_tahitian">Tahitisch</string>
+    <string name="language_italian">Italienisch</string>
 
     <!-- Search Results -->
     <string name="no_results_found">Keine Ergebnisse gefunden für "%1$s"</string>

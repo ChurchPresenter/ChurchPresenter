@@ -668,6 +668,7 @@
     <string name="language_tagalog">reo Tagalog</string>
     <string name="language_swahili">reo Swahili</string>
     <string name="language_tahitian">reo Tahiti</string>
+    <string name="language_italian">reo Itāria</string>
 
     <!-- Search Results -->
     <string name="no_results_found">ʻAita e hotu i ʻitehia nō "%1$s"</string>

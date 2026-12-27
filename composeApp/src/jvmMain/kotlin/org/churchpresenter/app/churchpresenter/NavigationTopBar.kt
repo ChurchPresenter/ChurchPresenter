@@ -24,6 +24,7 @@ import org.churchpresenter.strings.generated.resources.language_french
 import org.churchpresenter.strings.generated.resources.language_german
 import org.churchpresenter.strings.generated.resources.language_hindi
 import org.churchpresenter.strings.generated.resources.language_indonesian
+import org.churchpresenter.strings.generated.resources.language_italian
 import org.churchpresenter.strings.generated.resources.language_japanese
 import org.churchpresenter.strings.generated.resources.language_kazakh
 import org.churchpresenter.strings.generated.resources.language_lao
@@ -408,7 +409,7 @@ private data class LanguageEntry(val flag: String, val label: StringResource, va
 /**
  * The languages the app offers, in the order the menu lists them.
  *
- * A table rather than 34 near-identical `Item` blocks: adding a language is a line here, and the
+ * A table rather than near-identical `Item` blocks: adding a language is a line here, and the
  * menu cannot drift out of step with itself.
  */
 private val LANGUAGES = listOf(
@@ -448,6 +449,7 @@ private val LANGUAGES = listOf(
     LanguageEntry("🇵🇭", Res.string.language_tagalog, Language.TAGALOG),
     LanguageEntry("🇹🇿", Res.string.language_swahili, Language.SWAHILI),
     LanguageEntry("🇵🇫", Res.string.language_tahitian, Language.TAHITIAN),
+    LanguageEntry("🇮🇹", Res.string.language_italian, Language.ITALIAN),
 )
 
 @Composable

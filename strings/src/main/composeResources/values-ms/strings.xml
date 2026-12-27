@@ -536,6 +536,7 @@
     <string name="language_tagalog">Tagalog</string>
     <string name="language_swahili">Swahili</string>
     <string name="language_tahitian">Tahiti</string>
+    <string name="language_italian">Itali</string>
 
     <!-- Search Results -->
     <string name="no_results_found">Tiada hasil ditemui untuk "%1$s"</string>
