@@ -750,9 +750,6 @@ class CompanionServer(
             }
         }
         routing {
-            // Outside the API key check — devices must be able to fetch the CA cert first.
-            certificateRoutes()
-
             // ── API endpoints (require API key when enabled) ────────────────────────────
             infoAndSongRoutes(this@CompanionServer, json, scope)
             scheduleRoutes(this@CompanionServer, _schedule, json, scope)
