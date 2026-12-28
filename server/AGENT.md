@@ -10,7 +10,7 @@ tablets, Bitfocus Companion and other ChurchPresenter instances talk to. Also he
 - its routes and DTOs;
 - the browser-source hub;
 - the ATEM bridge;
-- the Cloudflare tunnel and the self-signed SSL certificate;
+- the Cloudflare tunnel and the signage players' encrypted link;
 - calendar sync through the relay;
 - the Instance Link client, its view model and its log (`InstanceLinkLogger`);
 - the remote-event types the approval dialog shows.
