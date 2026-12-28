@@ -1,11 +1,11 @@
 package org.churchpresenter.converter.song
 
 import org.churchpresenter.converter.library.RtfText
+import org.churchpresenter.converter.openSourceDatabase
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.nio.file.Files
 import java.sql.Connection
-import java.sql.DriverManager
 import java.sql.ResultSet
 import java.util.zip.ZipException
 import java.util.zip.ZipInputStream
@@ -287,8 +287,5 @@ object EasyWorshipConverter {
         )
     }
 
-    private fun connect(file: File): Connection {
-        Class.forName("org.sqlite.JDBC")
-        return DriverManager.getConnection("jdbc:sqlite:${file.absolutePath}")
-    }
+    private fun connect(file: File): Connection = openSourceDatabase(file)
 }
