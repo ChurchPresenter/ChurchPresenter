@@ -74,7 +74,7 @@ class CatalogSyncTest {
         val pushedAgain = CatalogSync(store, client, fresh, { songs }, seconds, { today }, { now }).push("desk-token")
 
         assertEquals(2, pushedAgain, "the new instance's relay holds none of them")
-        assertEquals("inst-new", store.load().instanceId)
+        assertEquals(2, store.load("inst-new")?.pushed?.size)
     }
 
     @Test
@@ -134,9 +134,8 @@ class CatalogSyncTest {
     @Test
     fun `the memory of what was pushed survives on disk and starts empty when unreadable`() {
         sync().push("desk-token")
-        assertEquals(2, store.load().pushed.size)
-        store.file.writeText("{ not json")
-        assertEquals(0, store.load().pushed.size)
-        assertNull(store.load().pushed["catalog:Hymnal-cf49adf4"])
+        assertEquals(2, store.load("inst")?.pushed?.size)
+        store.file("inst").writeText("{ not json")
+        assertNull(store.load("inst"))
     }
 }

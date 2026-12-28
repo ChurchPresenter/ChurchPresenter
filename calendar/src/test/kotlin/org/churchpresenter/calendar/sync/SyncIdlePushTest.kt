@@ -11,6 +11,7 @@ import java.time.LocalDate
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 
 class SyncIdlePushTest {
 
@@ -132,7 +133,8 @@ class SyncIdlePushTest {
         val token = registered()
         store.save(CalendarDocument(services = listOf(service("s1", "Sunday"))))
         val first = coordinator().sync(token, cursor = 0)
-        pushedStore.save(pushedStore.load().copy(at = "sometime"))
+        val hash = pushedStore.load("inst")?.hash.orEmpty()
+        pushedStore.save(PushedState(instanceId = "inst", hash = hash, at = "sometime"))
 
         coordinator().sync(token, first.cursor)
 
@@ -141,8 +143,8 @@ class SyncIdlePushTest {
 
     @Test
     fun `a state file that cannot be read is no memory at all`() {
-        pushedStore.file.writeText("{ not json")
-        assertEquals(PushedState(), pushedStore.load())
+        pushedStore.file("inst").writeText("{ not json")
+        assertNull(pushedStore.load("inst"))
     }
 
     @Test
