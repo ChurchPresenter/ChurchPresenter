@@ -62,6 +62,8 @@ internal suspend fun CompanionServer.checkPresentationRemoteConnect(call: Applic
     val approved = pending.decision.await()
     if (!approved) {
         call.respond(HttpStatusCode.Forbidden, """{"error":"connection denied"}""")
+    } else if (clientId.isNotBlank()) {
+        presentationRemoteDevices.add(clientId)
     }
     return approved
 }

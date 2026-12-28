@@ -75,6 +75,8 @@ class CompanionServerRemoteControlTest {
     private val json = Json { ignoreUnknownKeys = true }
 
     companion object {
+        private const val SPEAKER = "approved-speaker"
+
         private lateinit var server: CompanionServer
         private var port: Int = 0
 
@@ -112,6 +114,9 @@ class CompanionServerRemoteControlTest {
         server.updateSongs(emptyList())
         server.updateSchedule(emptyList())
         server.blockedClientIds = emptySet()
+        server.devicePermissions = emptyMap()
+        server.presentationRemoteDevices.clear()
+        server.presentationRemoteDevices.add(SPEAKER)
     }
 
     @AfterTest
@@ -1295,8 +1300,13 @@ class CompanionServerRemoteControlTest {
      * password, and a one-time approval prompt when a device first authenticates. Every one of
      * those is the only thing standing between a visitor on the church wifi and the sermon slides.
      */
-    private fun remotePost(path: String, password: String? = null): HttpResponse = runBlocking {
+    private fun remotePost(
+        path: String,
+        password: String? = null,
+        device: String = SPEAKER,
+    ): HttpResponse = runBlocking {
         client.post(url("/api/presentation-remote/$path")) {
+            header(Constants.HEADER_DEVICE_ID, device)
             password?.let { header(Constants.HEADER_PRESENTATION_PASSWORD, it) }
         }
     }
@@ -1329,7 +1339,11 @@ class CompanionServerRemoteControlTest {
         server.presentationRemoteEnabled = true
         server.presentationRemotePassword = "sermon"
 
-        val response = runBlocking { client.post(url("/api/presentation-remote/next?password=sermon")) }
+        val response = runBlocking {
+            client.post(url("/api/presentation-remote/next?password=sermon")) {
+                header(Constants.HEADER_DEVICE_ID, SPEAKER)
+            }
+        }
 
         assertEquals(HttpStatusCode.OK, response.status, "the speaker is sent a link, not asked to type a header")
     }
@@ -1376,6 +1390,55 @@ class CompanionServerRemoteControlTest {
         assertEquals("4", status.str("index"), "the speaker's phone shows 'slide 5 of 12' from this")
         assertEquals("12", status.str("total"))
         assertEquals("true", status.str("isPlaying"))
+    }
+
+    private val commands = listOf("next", "previous", "goto/3", "freeze", "play-pause", "loop", "go-live", "upload")
+
+    @Test
+    fun `a device the desk has not approved cannot command the remote`() {
+        server.presentationRemoteEnabled = true
+
+        commands.forEach { command ->
+            assertEquals(HttpStatusCode.Forbidden, remotePost(command, device = "stranger").status, command)
+            assertEquals(HttpStatusCode.Forbidden, remotePost(command, device = "").status, command)
+        }
+    }
+
+    @Test
+    fun `approval at auth lets that device command the remote`() {
+        server.presentationRemoteEnabled = true
+        collecting(server.onPresentationRemoteConnect) { it.decision.complete(true) }
+        assertEquals(HttpStatusCode.Forbidden, remotePost("next", device = "new-phone").status)
+
+        remotePost("auth", device = "new-phone")
+
+        assertEquals(HttpStatusCode.OK, remotePost("next", device = "new-phone").status)
+    }
+
+    @Test
+    fun `a device blocked after approval cannot command the remote`() {
+        server.presentationRemoteEnabled = true
+        server.blockedClientIds = setOf(SPEAKER)
+
+        commands.forEach { command ->
+            val response = remotePost(command)
+            assertEquals(HttpStatusCode.Forbidden, response.status, command)
+            assertEquals("blocked", response.obj().str("reason"), command)
+        }
+    }
+
+    @Test
+    fun `switching a permission off stops the commands it covers and no others`() {
+        server.presentationRemoteEnabled = true
+        server.devicePermissions = mapOf(SPEAKER to DevicePermissions(setOf(DevicePermission.GO_LIVE)))
+
+        assertEquals(HttpStatusCode.Forbidden, remotePost("go-live").status)
+        assertEquals(HttpStatusCode.OK, remotePost("next").status)
+
+        server.devicePermissions = mapOf(SPEAKER to DevicePermissions(setOf(DevicePermission.CONTROL_OUTPUT)))
+
+        assertEquals(HttpStatusCode.Forbidden, remotePost("next").status)
+        assertEquals(HttpStatusCode.OK, remotePost("go-live").status)
     }
 
     @Test

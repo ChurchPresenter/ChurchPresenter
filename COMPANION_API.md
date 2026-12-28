@@ -60,11 +60,11 @@ for its permissions. Read `GET /api/status`'s `permissions` to hide what would b
 
 | Permission | What it gates |
 |------------|---------------|
-| Control the screen | `POST /api/songs/{number}/select`, `/api/bible/select`, `/api/presentations/{id}/select`, `/api/pictures/select`, `/api/clear`, `/api/take`, `/api/lowerthirds/…`, `/api/atem/…`, `/api/message`, `/api/props/…`, `/api/macro/…`; every WebSocket command that changes the screen (`select_*`, `next_*`, `previous_*`, `media_*`, `clear`, `take`, `bible_hold`, `message`, `prop`, `macro`) |
+| Control the screen | `POST /api/songs/{number}/select`, `/api/bible/select`, `/api/presentations/{id}/select`, `/api/pictures/select`, `/api/clear`, `/api/take`, `/api/lowerthirds/…`, `/api/atem/…`, `/api/message`, `/api/props/…`, `/api/macro/…`, `/api/presentation-remote/` `next`, `previous`, `goto`, `freeze`, `play-pause`, `loop`; every WebSocket command that changes the screen (`select_*`, `next_*`, `previous_*`, `media_*`, `clear`, `take`, `bible_hold`, `message`, `prop`, `macro`) |
 | Add to the schedule | `POST /api/schedule/add`, `/api/schedule/add-batch`; WS `add_to_schedule`, `add_batch_to_schedule` |
 | Remove from the schedule | WS `remove_from_schedule` |
-| Go live | `POST /api/project`, `/api/drawing/frame`, `/api/drawing/end`; WS `project` |
-| Upload files | `POST /api/presentations/upload`, `/api/pictures/upload`, `/api/media/upload` |
+| Go live | `POST /api/project`, `/api/drawing/frame`, `/api/drawing/end`, `/api/presentation-remote/go-live`; WS `project` |
+| Upload files | `POST /api/presentations/upload`, `/api/pictures/upload`, `/api/media/upload`, `/api/presentation-remote/upload` |
 | Plan calendar | `POST /api/planner/edit` |
 
 A sixth switch, *Show activity notifications*, refuses nothing: it decides whether what the device
@@ -167,14 +167,14 @@ registers them; `{name}` is a path parameter.
 | `GET /presentation-remote` | Open | — | The remote's web page |
 | `GET /api/presentation-remote/status` | Open | — | |
 | `POST /api/presentation-remote/auth` | Presentation password | — | *approval* (once per device) |
-| `POST /api/presentation-remote/next` | Presentation password | — | |
-| `POST /api/presentation-remote/previous` | Presentation password | — | |
-| `POST /api/presentation-remote/goto/{index}` | Presentation password | — | |
-| `POST /api/presentation-remote/freeze` | Presentation password | — | |
-| `POST /api/presentation-remote/play-pause` | Presentation password | — | |
-| `POST /api/presentation-remote/loop` | Presentation password | — | |
-| `POST /api/presentation-remote/go-live` | Presentation password | — | |
-| `POST /api/presentation-remote/upload` | Presentation password | — | |
+| `POST /api/presentation-remote/next` | Presentation password | Control the screen | Approved device only |
+| `POST /api/presentation-remote/previous` | Presentation password | Control the screen | Approved device only |
+| `POST /api/presentation-remote/goto/{index}` | Presentation password | Control the screen | Approved device only |
+| `POST /api/presentation-remote/freeze` | Presentation password | Control the screen | Approved device only |
+| `POST /api/presentation-remote/play-pause` | Presentation password | Control the screen | Approved device only |
+| `POST /api/presentation-remote/loop` | Presentation password | Control the screen | Approved device only |
+| `POST /api/presentation-remote/go-live` | Presentation password | Go live | Approved device only |
+| `POST /api/presentation-remote/upload` | Presentation password | Upload files | Approved device only |
 
 ### Q&A
 
@@ -1587,6 +1587,10 @@ Each answers `{"ok":true}`.
 | `POST /api/presentation-remote/loop` | Toggles looping |
 | `POST /api/presentation-remote/go-live` | Sends the presentation to the output |
 | `POST /api/presentation-remote/upload` | Uploads a deck, same body and answer as `POST /api/presentations/upload` |
+
+Every command after `auth` needs the `X-Device-Id` of a device the operator has approved since the app
+started, or it answers `403 {"error":"device not approved"}`: call `auth` again. A blocked device, or one
+without the permission, gets `403 {"ok":false,"reason":"blocked"}` or `"not_permitted"`.
 
 The remote follows the desktop through the `presentation_*` WebSocket events.
 
