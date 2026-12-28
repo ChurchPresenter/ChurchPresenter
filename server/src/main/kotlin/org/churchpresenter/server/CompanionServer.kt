@@ -1,8 +1,5 @@
 package org.churchpresenter.server
 
-import io.ktor.http.ContentType
-import io.ktor.http.HttpHeaders
-import io.ktor.http.HttpMethod
 import io.ktor.serialization.kotlinx.json.json
 import io.ktor.server.application.Application
 import io.ktor.server.application.install
@@ -13,7 +10,6 @@ import io.ktor.server.engine.embeddedServer
 import io.ktor.server.netty.Netty
 import io.ktor.server.netty.NettyApplicationEngine
 import io.ktor.server.plugins.contentnegotiation.ContentNegotiation
-import io.ktor.server.plugins.cors.routing.CORS
 import io.ktor.server.plugins.partialcontent.PartialContent
 import io.ktor.server.plugins.statuspages.StatusPages
 import io.ktor.server.response.respondText
@@ -740,20 +736,7 @@ class CompanionServer(
             timeoutMillis = WEBSOCKET_TIMEOUT_MS
         }
         install(PartialContent)
-        install(CORS) {
-            allowMethod(HttpMethod.Get)
-            allowMethod(HttpMethod.Post)
-            allowMethod(HttpMethod.Delete)
-            allowHeader(HttpHeaders.ContentType)
-            allowHeader(Constants.HEADER_API_KEY)
-            allowHeader(Constants.HEADER_DEVICE_ID)
-            allowHeader(Constants.HEADER_APP_VERSION)
-            allowHeader(Constants.HEADER_CLIENT_ROLE)
-            allowHeader("X-QA-Password")
-            allowHeader(Constants.HEADER_PRESENTATION_PASSWORD)
-            exposeHeader(Constants.HEADER_SERVER_VERSION)
-            anyHost()
-        }
+        install(SameOriginOnly)
         install(StatusPages) {
             exception<Throwable> { call, cause ->
                 cause.printStackTrace()

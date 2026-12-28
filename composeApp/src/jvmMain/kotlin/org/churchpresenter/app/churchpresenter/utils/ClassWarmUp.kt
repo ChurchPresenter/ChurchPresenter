@@ -135,8 +135,7 @@ internal val WARM_CLASSES = listOf(
     "org.churchpresenter.songs.EditSongLookKt",
     "org.churchpresenter.sharedui.composables.FontSettingsDropdownKt",
     // The plugins the companion server installs as it starts.
-    "io.ktor.server.plugins.cors.routing.CORSKt",
-    "io.ktor.server.plugins.cors.CORSConfig",
+    "org.churchpresenter.server.SameOriginOnlyKt",
     "io.ktor.server.plugins.contentnegotiation.ContentNegotiationKt",
     "io.ktor.server.plugins.statuspages.StatusPagesKt",
     "io.ktor.server.plugins.partialcontent.PartialContentKt",
