@@ -271,7 +271,10 @@ class PresentationPlayer(
             (mediaSpec.contentRectPt.w * scalePxPerPt).toInt().coerceAtLeast(1),
             (mediaSpec.contentRectPt.h * scalePxPerPt).toInt().coerceAtLeast(1),
         )
-        movieDecoder = EmbeddedVideoDecoder(videoFile, poster, contentRectPx).also { it.start() }
+        val decoder = EmbeddedVideoDecoder(videoFile, poster, contentRectPx)
+        movieDecoder = decoder
+        // Opening VLC takes long enough to stall the outputs; the poster stands in until it has a frame.
+        offEventThread("presentation-video-open") { decoder.start() }
     }
 
     // ── Rasterization ─────────────────────────────────────────────────────────
