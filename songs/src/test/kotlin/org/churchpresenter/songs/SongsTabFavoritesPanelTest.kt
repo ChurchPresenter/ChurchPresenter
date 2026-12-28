@@ -2,10 +2,15 @@
 
 package org.churchpresenter.songs
 
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -76,6 +81,24 @@ class SongsTabFavoritesPanelTest {
                     .fetchSemanticsNodes(atLeastOneRootRequired = false).isEmpty(),
             )
         }
+
+    @Test
+    fun `a screen reader can close the favorites panel and open it again`() = songsTab { vm, _ ->
+        vm.toggleFavorite(vm.filteredSongItems.value.first { it.title == "Amazing Grace" }.songId)
+        waitForIdle()
+        val rows = { onAllNodesWithText("1. Amazing Grace").fetchSemanticsNodes().size }
+        assertEquals(1, rows(), "open to begin with")
+
+        onNode(hasText("Favorites") and SemanticsMatcher.keyIsDefined(SemanticsActions.Collapse))
+            .performSemanticsAction(SemanticsActions.Collapse)
+        waitForIdle()
+        assertEquals(0, rows())
+
+        onNode(hasText("Favorites") and SemanticsMatcher.keyIsDefined(SemanticsActions.Expand))
+            .performSemanticsAction(SemanticsActions.Expand)
+        waitForIdle()
+        assertEquals(1, rows())
+    }
 
     @Test
     fun `clearing favorites empties the panel and the model`() = songsTab { vm, reports ->
