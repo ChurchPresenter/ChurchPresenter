@@ -9,12 +9,14 @@ REST + WebSocket API exposed by the desktop app for the mobile companion.
 | Protocol | Address | Notes |
 |----------|---------|-------|
 | HTTP | `http://<desktop-ip>:<port>` | Default port **8765** — used by all devices |
-| HTTP  | `http://127.0.0.1:<port+1>` | e.g. `8766` — localhost only (embedded WebView) |
 
 The server displays its full URL in **Settings → Server**.  
 Replace `http://192.168.1.10:8765` with the URL shown there in every sample below.
 
-> **No SSL certificate required** — the server uses plain HTTP and plain WebSocket (`ws://`) over the local network.
+> **Plain HTTP only.** The server answers `http://` and `ws://` on this port, not `https://`, so there is no
+> certificate to install and no reason to turn off certificate checks in a client. Nothing sent this way is
+> encrypted, the API key included: use it on a network you trust. Through the Cloudflare tunnel the address is
+> `https://` with a public certificate, which clients accept as they are.
 
 ---
 
@@ -84,7 +86,7 @@ activity toasts, and it is what the operator allows, blocks and sets [permission
 for. Keep it the same across launches.
 
 ```bash
-curl -k -X POST https://192.168.1.10:8765/api/schedule/add \
+curl -X POST http://192.168.1.10:8765/api/schedule/add \
   -H "X-Device-Id: MyiPhone" \
   -H "Content-Type: application/json" \
   -d '{"item":{"songNumber":42,"title":"Great Is Thy Faithfulness","songbook":"Hymns"}}'
@@ -267,7 +269,7 @@ settings, and to anything arriving through the tunnel. See [Web Planner](#web-pl
 Returns app name, version, and active port.
 
 ```bash
-curl -k https://192.168.1.10:8765/api/info
+curl http://192.168.1.10:8765/api/info
 ```
 
 ```json
@@ -335,13 +337,13 @@ The response also carries the `X-Server-Version` header.
 Returns the full song catalog grouped by songbook.
 
 ```bash
-curl -k https://192.168.1.10:8765/api/songs
+curl http://192.168.1.10:8765/api/songs
 ```
 
 **Optional query param** — filter to one songbook:
 
 ```bash
-curl -k "https://192.168.1.10:8765/api/songs?songbook=Hymns"
+curl "http://192.168.1.10:8765/api/songs?songbook=Hymns"
 ```
 
 ```json
@@ -384,13 +386,13 @@ The `lines` are the words as sung: a song's voice markup (`2>`, `2>(…)`, `3>`,
 instead, which is what an Instance Link follower asks for.
 
 ```bash
-curl -k https://192.168.1.10:8765/api/songs/42
+curl http://192.168.1.10:8765/api/songs/42
 ```
 
 **Optional query param** — disambiguate when the same number exists in multiple songbooks:
 
 ```bash
-curl -k "https://192.168.1.10:8765/api/songs/42?songbook=Hymns"
+curl "http://192.168.1.10:8765/api/songs/42?songbook=Hymns"
 ```
 
 ```json
@@ -461,7 +463,7 @@ The existing `/api/bible/file` and `/api/bible/file/secondary` routes remain ava
 followers.
 
 ```bash
-curl -k https://192.168.1.10:8765/api/bible
+curl http://192.168.1.10:8765/api/bible
 ```
 
 ```json
@@ -496,10 +498,10 @@ curl -k https://192.168.1.10:8765/api/bible
 
 ```bash
 # Filter to one book by name
-curl -k "https://192.168.1.10:8765/api/bible?book=John"
+curl "http://192.168.1.10:8765/api/bible?book=John"
 
 # Filter to one book by numeric id
-curl -k "https://192.168.1.10:8765/api/bible?book=43"
+curl "http://192.168.1.10:8765/api/bible?book=43"
 ```
 
 ---
@@ -510,7 +512,7 @@ Returns a **full chapter** with verse text.
 `book` must be the numeric `book-id` from the catalog.
 
 ```bash
-curl -k "https://192.168.1.10:8765/api/bible?book=43&chapter=3"
+curl "http://192.168.1.10:8765/api/bible?book=43&chapter=3"
 ```
 
 ```json
@@ -535,7 +537,7 @@ curl -k "https://192.168.1.10:8765/api/bible?book=43&chapter=3"
 Returns the current schedule as an ordered list of items.
 
 ```bash
-curl -k https://192.168.1.10:8765/api/schedule
+curl http://192.168.1.10:8765/api/schedule
 ```
 
 ```json
@@ -592,7 +594,7 @@ curl -k https://192.168.1.10:8765/api/schedule
 Returns loaded presentation metadata (slides are fetched individually).
 
 ```bash
-curl -k https://192.168.1.10:8765/api/presentations
+curl http://192.168.1.10:8765/api/presentations
 ```
 
 ```json
@@ -620,13 +622,13 @@ curl -k https://192.168.1.10:8765/api/presentations
 Returns a single slide as a **JPEG image**.
 
 ```bash
-curl -k -o slide0.jpg \
-  https://192.168.1.10:8765/api/presentations/uuid-1234/slides/0
+curl -o slide0.jpg \
+  http://192.168.1.10:8765/api/presentations/uuid-1234/slides/0
 ```
 
 ```swift
 // Swift / iOS
-let url = URL(string: "https://192.168.1.10:8765/api/presentations/uuid-1234/slides/0")!
+let url = URL(string: "http://192.168.1.10:8765/api/presentations/uuid-1234/slides/0")!
 let (data, _) = try await URLSession.shared.data(from: url)
 let image = UIImage(data: data)
 ```
@@ -643,7 +645,7 @@ The `{id}` is either:
 
 ```bash
 # Using a schedule item id directly
-curl -k https://192.168.1.10:8765/api/presentations/550e8400-e29b-41d4-a716-446655440000
+curl http://192.168.1.10:8765/api/presentations/550e8400-e29b-41d4-a716-446655440000
 ```
 
 ```json
@@ -669,7 +671,7 @@ curl -k https://192.168.1.10:8765/api/presentations/550e8400-e29b-41d4-a716-4466
 Returns the loaded picture folder metadata.
 
 ```bash
-curl -k https://192.168.1.10:8765/api/pictures
+curl http://192.168.1.10:8765/api/pictures
 ```
 
 ```json
@@ -693,8 +695,8 @@ curl -k https://192.168.1.10:8765/api/pictures
 Returns a single picture as a **JPEG/PNG image**.
 
 ```bash
-curl -k -o img001.jpg \
-  https://192.168.1.10:8765/api/pictures/a1b2c3d4/images/0
+curl -o img001.jpg \
+  http://192.168.1.10:8765/api/pictures/a1b2c3d4/images/0
 ```
 
 ---
@@ -709,7 +711,7 @@ The `{id}` is either:
 
 ```bash
 # Using a schedule item id directly
-curl -k https://192.168.1.10:8765/api/pictures/56337f54-3b4f-4b05-92d2-c99ea2b2a50b
+curl http://192.168.1.10:8765/api/pictures/56337f54-3b4f-4b05-92d2-c99ea2b2a50b
 ```
 
 ```json
@@ -822,27 +824,27 @@ Requests to add a **single item** to the schedule.
 
 ```bash
 # Bible verse — single
-curl -k -X POST https://192.168.1.10:8765/api/schedule/add \
+curl -X POST http://192.168.1.10:8765/api/schedule/add \
   -H "Content-Type: application/json" \
   -d '{"item":{"bookName":"John","chapter":3,"verseNumber":16,"verseText":"For God so loved the world…"}}'
 
 # Bible verse — multi-verse range (Genesis 1:1-3)
-curl -k -X POST https://192.168.1.10:8765/api/schedule/add \
+curl -X POST http://192.168.1.10:8765/api/schedule/add \
   -H "Content-Type: application/json" \
   -d '{"item":{"bookName":"Genesis","chapter":1,"verseNumber":1,"verseText":"In the beginning…","verseRange":"1-3"}}'
 
 # Song
-curl -k -X POST https://192.168.1.10:8765/api/schedule/add \
+curl -X POST http://192.168.1.10:8765/api/schedule/add \
   -H "Content-Type: application/json" \
   -d '{"item":{"songNumber":42,"title":"Great Is Thy Faithfulness","songbook":"Hymns"}}'
 
 # Presentation
-curl -k -X POST https://192.168.1.10:8765/api/schedule/add \
+curl -X POST http://192.168.1.10:8765/api/schedule/add \
   -H "Content-Type: application/json" \
   -d '{"item":{"filePath":"/Users/…/sermon.pptx","fileName":"sermon.pptx","slideCount":5,"fileType":"pptx"}}'
 
 # Media
-curl -k -X POST https://192.168.1.10:8765/api/schedule/add \
+curl -X POST http://192.168.1.10:8765/api/schedule/add \
   -H "Content-Type: application/json" \
   -d '{"item":{"mediaUrl":"/Users/…/worship.mp4","mediaTitle":"Worship Loop","mediaType":"local"}}'
 ```
@@ -873,7 +875,7 @@ The desktop shows **one permission dialog** covering all items. On Allow, every 
 
 ```bash
 # Multiple Bible verses
-curl -k -X POST https://192.168.1.10:8765/api/schedule/add-batch \
+curl -X POST http://192.168.1.10:8765/api/schedule/add-batch \
   -H "Content-Type: application/json" \
   -d '{
     "items": [
@@ -900,7 +902,7 @@ struct BatchRequest: Encodable {
 let verses = (16...18).map { v in
     BibleVerseItem(bookName: "John", chapter: 3, verseNumber: v, verseText: "…")
 }
-var request = URLRequest(url: URL(string: "https://192.168.1.10:8765/api/schedule/add-batch")!)
+var request = URLRequest(url: URL(string: "http://192.168.1.10:8765/api/schedule/add-batch")!)
 request.httpMethod = "POST"
 request.setValue("application/json", forHTTPHeaderField: "Content-Type")
 request.httpBody = try JSONEncoder().encode(BatchRequest(items: verses))
@@ -921,7 +923,7 @@ val json = Json.encodeToString(BatchRequest(listOf(
     BibleVerseItem("John", 3, 16, "For God so loved the world…"),
     BibleVerseItem("John", 3, 17, "For God sent not his Son to condemn…")
 )))
-val response = client.post("https://192.168.1.10:8765/api/schedule/add-batch") {
+val response = client.post("http://192.168.1.10:8765/api/schedule/add-batch") {
     contentType(ContentType.Application.Json)
     setBody(json)
 }
@@ -951,17 +953,17 @@ service order should send the row's own `id`, so projecting from it never duplic
 
 ```bash
 # Project a Bible verse immediately
-curl -k -X POST https://192.168.1.10:8765/api/project \
+curl -X POST http://192.168.1.10:8765/api/project \
   -H "Content-Type: application/json" \
   -d '{"item":{"bookName":"Psalm","chapter":23,"verseNumber":1,"verseText":"The Lord is my shepherd…"}}'
 
 # Project a song
-curl -k -X POST https://192.168.1.10:8765/api/project \
+curl -X POST http://192.168.1.10:8765/api/project \
   -H "Content-Type: application/json" \
   -d '{"item":{"songNumber":85,"title":"How Great Thou Art","songbook":"Hymns"}}'
 
 # Put a song that is already in the schedule live, without adding it again
-curl -k -X POST https://192.168.1.10:8765/api/project \
+curl -X POST http://192.168.1.10:8765/api/project \
   -H "Content-Type: application/json" \
   -d '{"item":{"id":"a1b2c3","songNumber":42,"title":"Great Is Thy Faithfulness","songbook":"Hymns"}}'
 ```
@@ -978,7 +980,7 @@ curl -k -X POST https://192.168.1.10:8765/api/project \
 Selects a picture image by index (triggers display on the presentation output).
 
 ```bash
-curl -k -X POST https://192.168.1.10:8765/api/pictures/select \
+curl -X POST http://192.168.1.10:8765/api/pictures/select \
   -H "Content-Type: application/json" \
   -d '{"folder-id":"a1b2c3d4","index":2}'
 ```
@@ -997,12 +999,12 @@ Navigates the live presenter to a specific **section** (0-based index) of the cu
 
 ```bash
 # Navigate to section 2 via JSON body
-curl -k -X POST https://192.168.1.10:8765/api/songs/42/select \
+curl -X POST http://192.168.1.10:8765/api/songs/42/select \
   -H "Content-Type: application/json" \
   -d '{"section":2}'
 
 # Or via query param
-curl -k -X POST "https://192.168.1.10:8765/api/songs/42/select?section=2"
+curl -X POST "http://192.168.1.10:8765/api/songs/42/select?section=2"
 ```
 
 **Success:**
@@ -1023,7 +1025,7 @@ HTTP 400
 Instantly hides the projection display (equivalent to pressing **Clear** in the app). No body or approval required.
 
 ```bash
-curl -k -X POST https://192.168.1.10:8765/api/clear
+curl -X POST http://192.168.1.10:8765/api/clear
 ```
 
 ```json
@@ -1036,7 +1038,7 @@ a presentation, a web page, a scene, Q&A or the dictionary), `media` (a video or
 their features are). A layer with nothing on it is left as it is, and an unknown name clears nothing.
 
 ```bash
-curl -k -X POST "https://192.168.1.10:8765/api/clear?layer=lowerthird"
+curl -X POST "http://192.168.1.10:8765/api/clear?layer=lowerthird"
 ```
 
 Over the WebSocket, `clear` takes the same `{"layer": "..."}` in its payload.
@@ -1047,7 +1049,7 @@ answers `404 {"ok":false,"reason":"no such clear group"}`. Over the WebSocket, `
 `{"group": "..."}`, acked with `ok:false` and `no_such_group` for an unknown one.
 
 ```bash
-curl -k -X POST "https://192.168.1.10:8765/api/clear?group=Clear%20text"
+curl -X POST "http://192.168.1.10:8765/api/clear?group=Clear%20text"
 ```
 
 `GET /api/clear-groups` lists them, with the layers each clears:
@@ -1067,7 +1069,7 @@ preview mode is on (Settings → System) and something is cued. No body or appro
 Over the WebSocket, the command is `take`.
 
 ```bash
-curl -k -X POST https://192.168.1.10:8765/api/take
+curl -X POST http://192.168.1.10:8765/api/take
 ```
 
 ```json
@@ -1096,7 +1098,7 @@ Over the WebSocket, the command is `message` with the same body as its payload.
 | `durationSeconds` | int | How long it stays up; the saved message's when left out, else until cleared. |
 
 ```bash
-curl -k -X POST https://192.168.1.10:8765/api/message \
+curl -X POST http://192.168.1.10:8765/api/message \
   -H "Content-Type: application/json" \
   -d '{"template": "Nursery", "tokens": {"number": "42"}}'
 ```
@@ -1125,7 +1127,7 @@ that has a merged picture. A test card is never saved: it is gone the next time 
 | `blank` | bool | `true` draws the tile black; `false` brings it back. |
 
 ```bash
-curl -k -X POST https://192.168.1.10:8765/api/wall \
+curl -X POST http://192.168.1.10:8765/api/wall \
   -H "Content-Type: application/json" \
   -d '{"testPattern": "GRID"}'
 ```
@@ -1153,7 +1155,7 @@ All and a message take them down. No approval required.
 case). An unknown prop is answered `404`, an unknown action `400`.
 
 ```bash
-curl -k -X POST https://192.168.1.10:8765/api/props/Logo/toggle
+curl -X POST http://192.168.1.10:8765/api/props/Logo/toggle
 ```
 
 Over the WebSocket, the command is `prop` with `{"id": "...", "on": true}` -- `false` takes it down,
@@ -1176,7 +1178,7 @@ OBS scene, a wait, another macro. No approval required.
 is still going starts it over. An unknown macro is answered `404`.
 
 ```bash
-curl -k -X POST https://192.168.1.10:8765/api/macro/Walk%20in
+curl -X POST http://192.168.1.10:8765/api/macro/Walk%20in
 ```
 
 Over the WebSocket, the command is `macro` with `{"name": "Walk in"}`; an unknown macro is acked
@@ -1224,7 +1226,7 @@ Query parameters (all optional):
 | `pauseDurationMs` | `2000` | how long to hold when `pause=true` |
 
 ```bash
-curl -k -X POST "https://192.168.1.10:8765/api/lowerthirds/Pastor%20John/run?me=1&key=1"
+curl -X POST "http://192.168.1.10:8765/api/lowerthirds/Pastor%20John/run?me=1&key=1"
 ```
 
 ```json
@@ -1252,7 +1254,7 @@ Ends the running sequence immediately: key off, lower third cleared.
 
 Use the **Generic HTTP** connection:
 
-1. Add a connection: *Generic: HTTP Requests*, base URL `https://<app-ip>:8765`.
+1. Add a connection: *Generic: HTTP Requests*, base URL `http://<app-ip>:8765`.
 2. Button action: *HTTP POST* with URL `/api/lowerthirds/Pastor%20John/run`.
 3. If the API key is enabled in Settings → Server, add header
    `X-Api-Key: <your key>`.
@@ -1293,12 +1295,12 @@ Instantly displays a Bible verse on the projection output. **No approval dialog*
 Fetch the verse text first with `GET /api/bible?book={id}&chapter={num}`, then send the verse data here.
 
 ```bash
-curl -k -X POST https://192.168.1.10:8765/api/bible/select \
+curl -X POST http://192.168.1.10:8765/api/bible/select \
   -H "Content-Type: application/json" \
   -d '{"bookName":"John","chapter":3,"verseNumber":16,"verseText":"For God so loved the world…"}'
 
 # Multi-verse range
-curl -k -X POST https://192.168.1.10:8765/api/bible/select \
+curl -X POST http://192.168.1.10:8765/api/bible/select \
   -H "Content-Type: application/json" \
   -d '{"bookName":"Genesis","chapter":1,"verseNumber":1,"verseText":"In the beginning…","verseRange":"1-3"}'
 ```
@@ -1332,12 +1334,12 @@ Instantly navigates the live presentation to a specific slide. **No approval dia
 
 ```bash
 # JSON body
-curl -k -X POST https://192.168.1.10:8765/api/presentations/abc123/select \
+curl -X POST http://192.168.1.10:8765/api/presentations/abc123/select \
   -H "Content-Type: application/json" \
   -d '{"index":2}'
 
 # Or via query param
-curl -k -X POST "https://192.168.1.10:8765/api/presentations/abc123/select?index=2"
+curl -X POST "http://192.168.1.10:8765/api/presentations/abc123/select?index=2"
 ```
 
 **Success:**
@@ -1495,7 +1497,7 @@ operator's prompt.
   the page is dropped and the next Go Live asks again.
 
 ```bash
-curl -k -X POST "https://192.168.1.10:8765/api/drawing/frame?takeOver=true&paper=%231B1D26&title=Sermon" \
+curl -X POST "http://192.168.1.10:8765/api/drawing/frame?takeOver=true&paper=%231B1D26&title=Sermon" \
   -H "X-Device-Id: tablet-1" -H "Content-Type: image/png" --data-binary @page.png
 ```
 
@@ -1694,9 +1696,8 @@ or `{"reset":true}` from an approved device (`403 {"error":"device not approved"
 ## CA Certificate
 
 `GET /ca.crt` (DER, `application/x-x509-ca-cert`) and `GET /ca.pem` (PEM) download the CA certificate
-of the server's own certificate authority, for a device to install before talking HTTPS to it. Both
-are open — a device needs them before it can make any other call — and answer `404` while the server
-runs plain HTTP.
+an earlier version made for serving HTTPS. Both are open. This API is plain HTTP and does not use that
+certificate, so do not install it: both answer `404` on a computer that never had one.
 
 ---
 
@@ -2174,13 +2175,13 @@ Complete step-by-step flows for the most common mobile use cases.
 
 ```javascript
 // 1. Load chapter
-const chapResp = await fetch('https://host:8765/api/bible?book=43&chapter=3');
+const chapResp = await fetch('http://host:8765/api/bible?book=43&chapter=3');
 const chapter = await chapResp.json();
 // chapter.verses = [ { verse: 1, text: "…" }, … ]
 
 // 2. User picks verse 16 — display it instantly
 const verse = chapter.verses.find(v => v.verse === 16);
-await fetch('https://host:8765/api/bible/select', {
+await fetch('http://host:8765/api/bible/select', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({
@@ -2210,19 +2211,19 @@ await fetch('https://host:8765/api/bible/select', {
 
 ```javascript
 // 1. Get schedule, find a picture item
-const schedResp = await fetch('https://host:8765/api/schedule');
+const schedResp = await fetch('http://host:8765/api/schedule');
 const { items } = await schedResp.json();
 const picItem = items.find(i => i.type === 'picture');
 
 // 2. Load the folder catalog
-const catResp = await fetch(`https://host:8765/api/pictures/${picItem.id}`);
+const catResp = await fetch(`http://host:8765/api/pictures/${picItem.id}`);
 const catalog = await catResp.json();
 // catalog.images = [ { index: 0, "file-name": "…", "thumbnail-url": "…" }, … ]
 
 // 3. User browses thumbnails: fetch each via catalog.images[n]["thumbnail-url"]
 
 // 4. User picks index 3 — show it live
-await fetch('https://host:8765/api/pictures/select', {
+await fetch('http://host:8765/api/pictures/select', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({ 'folder-id': picItem.id, index: 3 })
@@ -2247,20 +2248,20 @@ await fetch('https://host:8765/api/pictures/select', {
 
 ```javascript
 // 1. Find presentation in schedule
-const schedResp = await fetch('https://host:8765/api/schedule');
+const schedResp = await fetch('http://host:8765/api/schedule');
 const { items } = await schedResp.json();
 const presItem = items.find(i => i.type === 'presentation');
 
 // 2. Load slide catalog
-const presResp = await fetch(`https://host:8765/api/presentations/${presItem.id}`);
+const presResp = await fetch(`http://host:8765/api/presentations/${presItem.id}`);
 const pres = await presResp.json();
 // pres.slides = [ { "slide-index": 0, "thumbnail-url": "/api/presentations/…/slides/0" }, … ]
 
 // 3. User browses slides: each thumbnail-url returns a JPEG
-//    e.g. fetch(`https://host:8765${pres.slides[0]["thumbnail-url"]}`)
+//    e.g. fetch(`http://host:8765${pres.slides[0]["thumbnail-url"]}`)
 
 // 4. User picks slide 2 — switch live
-await fetch(`https://host:8765/api/presentations/${presItem.id}/select`, {
+await fetch(`http://host:8765/api/presentations/${presItem.id}/select`, {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({ index: 2 })
