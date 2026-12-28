@@ -221,12 +221,12 @@ object UpdateChecker {
      * LiveMapReporter uses for ?src=dev.
      */
     fun reportDownloadStarted(version: String) {
-        if (countsDownloads) reportDownloadStarted(version, identity)
+        reportDownloadStarted(version, identity)
     }
 
     /**
      * [reportDownloadStarted] with what it reads handed in: the build, where the beacon goes and the
-     * pause between attempts. Returns the sending job, or null for a dev build, so a test can wait
+     * pause between attempts. Returns the sending job, or null when nothing is counted, so a test can wait
      * for the attempts to finish rather than for a clock.
      */
     internal fun reportDownloadStarted(
@@ -235,7 +235,7 @@ object UpdateChecker {
         beaconUrl: String = DOWNLOAD_BEACON_URL,
         retryDelay: Duration = QUICK_RETRY_DELAY,
     ): Job? {
-        if (!identity.isRelease) return null
+        if (!identity.isRelease || !countsDownloads) return null
         return beaconScope.launch {
             // True once the server answered at all — any HTTP status counts,
             // since a 4xx/5xx means the request arrived and a retry won't help.
