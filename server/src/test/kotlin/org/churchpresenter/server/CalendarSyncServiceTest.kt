@@ -235,6 +235,25 @@ class CalendarSyncServiceTest {
     }
 
     @Test
+    fun `a songbook added while the app runs reaches the relay without a restart`() = runBlocking<Unit> {
+        val root = songFolder()
+        val service = service(songFolder = root)
+        service.syncOnStartup()
+        service.pushCatalog()
+        File(root, "Chorus Book").mkdirs()
+        SongFileParser().writeSongFile(
+            SongItem(number = "1", title = "Shout", songbook = "Chorus Book", lyrics = listOf("Shout to the Lord")),
+            File(root, "Chorus Book/0001 - Shout.song").path,
+        )
+
+        val loop = launch { service.run(pullIntervalMs = 5) }
+        withTimeout(5_000) { while (relay.catalogPuts.size < 2) delay(10) }
+        loop.cancelAndJoin()
+
+        assertTrue(relay.catalogPuts.last().startsWith("catalog:Chorus_Book-"))
+    }
+
+    @Test
     fun `the songbooks are not pushed while sync is off or the desktop is unpaired`() = runBlocking<Unit> {
         val service = service(songFolder = songFolder())
         assertEquals(0, service.pushCatalog())

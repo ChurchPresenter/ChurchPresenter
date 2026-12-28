@@ -208,8 +208,8 @@ class SyncCoordinator(
 
     /** Whether [hash] went to this instance within the last day. */
     private fun alreadyPushed(hash: String, at: Instant): Boolean {
-        val last = pushed?.load() ?: return false
-        if (last.instanceId != sealing.instanceId || last.hash != hash) return false
+        val last = pushed?.load(sealing.instanceId) ?: return false
+        if (last.hash != hash) return false
         val lastAt = runCatching { Instant.parse(last.at) }.getOrNull() ?: return false
         return lastAt.plusMillis(REPUSH_AFTER_MS) > at
     }

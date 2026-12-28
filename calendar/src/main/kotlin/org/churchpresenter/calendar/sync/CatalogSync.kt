@@ -2,7 +2,6 @@ package org.churchpresenter.calendar.sync
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-import org.churchpresenter.core.models.io.writeTextAtomically
 import org.churchpresenter.core.models.songs.SongItem
 import java.io.File
 import java.security.MessageDigest
@@ -22,29 +21,16 @@ data class PushedCatalogPart(val hash: String, val at: String, val keepUntil: St
 @Serializable
 data class CatalogSyncState(val instanceId: String = "", val pushed: Map<String, PushedCatalogPart> = emptyMap())
 
-/** `catalog-sync.json` beside `calendar.json`: the memory that keeps an unchanged library costing nothing. */
-class CatalogSyncStore(private val folder: File) {
-    private val json = Json {
-        ignoreUnknownKeys = true
-        encodeDefaults = true
-        prettyPrint = true
-    }
-    internal val file: File = File(folder, CATALOG_SYNC_FILE)
+/** `catalog-sync-<instance>.json` beside `calendar.json`: what keeps an unchanged library costing nothing. */
+class CatalogSyncStore(folder: File) {
+    private val memory = SyncMemory(folder, "catalog-sync", CatalogSyncState.serializer(), CatalogSyncState::instanceId)
 
-    fun load(): CatalogSyncState {
-        if (!file.isFile) return CatalogSyncState()
-        return runCatching { json.decodeFromString(CatalogSyncState.serializer(), file.readText()) }
-            .getOrDefault(CatalogSyncState())
-    }
+    internal fun file(instanceId: String): File = memory.file(instanceId)
 
-    fun save(state: CatalogSyncState) {
-        folder.mkdirs()
-        file.writeTextAtomically(json.encodeToString(CatalogSyncState.serializer(), state))
-    }
+    /** What was pushed to [instanceId]; null when nothing is remembered. */
+    fun load(instanceId: String): CatalogSyncState? = memory.load(instanceId)
 
-    private companion object {
-        const val CATALOG_SYNC_FILE = "catalog-sync.json"
-    }
+    fun save(state: CatalogSyncState) = memory.save(state)
 }
 
 /**
@@ -77,27 +63,30 @@ class CatalogSync(
         val library = songs()
         if (library.isEmpty()) return 0
         val records = Projection.catalog(library, seconds)
-        val loaded = store.load()
-        val state = loaded.takeIf { it.instanceId == sealing.instanceId } ?: CatalogSyncState(sealing.instanceId)
+        val loaded = store.load(sealing.instanceId)
+        val state = loaded ?: CatalogSyncState(sealing.instanceId)
         val next = state.pushed.toMutableMap()
         val at = now()
         var changed = 0
 
-        for ((id, record) in records) {
-            val hash = sha256(json.encodeToString(CatalogRecord.serializer(), record))
-            if (!due(state.pushed[id], hash, at)) continue
-            val sealed = sealing.sealCatalog(id, record, today())
-            client.putRecord(token, sealed, ifRev = 0)
-            next[id] = PushedCatalogPart(hash = hash, at = at.toString(), keepUntil = sealed.keepUntil)
-            changed++
-        }
-        for (gone in state.pushed.keys - records.keys) {
-            client.deleteRecord(token, gone)
-            next.remove(gone)
-            changed++
-        }
-        if (next != state.pushed || loaded.instanceId != sealing.instanceId) {
-            store.save(CatalogSyncState(sealing.instanceId, next))
+        try {
+            for ((id, record) in records) {
+                val hash = sha256(json.encodeToString(CatalogRecord.serializer(), record))
+                if (!due(state.pushed[id], hash, at)) continue
+                val sealed = sealing.sealCatalog(id, record, today())
+                client.putRecord(token, sealed, ifRev = 0)
+                next[id] = PushedCatalogPart(hash = hash, at = at.toString(), keepUntil = sealed.keepUntil)
+                changed++
+            }
+            for (gone in state.pushed.keys - records.keys) {
+                client.deleteRecord(token, gone)
+                next.remove(gone)
+                changed++
+            }
+        } finally {
+            // Also when the relay stopped the pass part-way: a library of more books than it takes in
+            // a minute carries on from here next round, where it once started over every time.
+            if (next != state.pushed || loaded == null) store.save(CatalogSyncState(sealing.instanceId, next))
         }
         return changed
     }

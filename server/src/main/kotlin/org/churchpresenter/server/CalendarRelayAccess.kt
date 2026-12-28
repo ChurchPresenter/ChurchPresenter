@@ -15,7 +15,6 @@ import org.churchpresenter.calendar.sync.SyncCoordinator
 import org.churchpresenter.calendar.sync.SyncRole
 import org.churchpresenter.calendar.sync.fetchClientKey
 import org.churchpresenter.core.models.songs.SongItem
-import org.churchpresenter.core.models.songs.SongLibrary
 import org.churchpresenter.settings.CalendarSyncSettings
 import java.io.File
 import java.security.MessageDigest
@@ -29,7 +28,7 @@ import java.util.UUID
  */
 internal class CalendarRelayAccess(
     private val folder: File,
-    private val songFolder: File?,
+    private val songs: CalendarSongs,
     val settings: () -> CalendarSyncSettings,
     val saveSettings: (CalendarSyncSettings) -> Unit,
     private val transport: RelayTransport,
@@ -108,7 +107,7 @@ internal class CalendarRelayAccess(
         client = client(),
         sealing = sealing(),
         installId = installId(),
-        songs = ::songs,
+        songs = songs::all,
         onSaved = onSaved,
         pushed = PushedStateStore(folder),
         role = settings().syncRole,
@@ -116,7 +115,7 @@ internal class CalendarRelayAccess(
     )
 
     /** The songbooks kept on the relay for the phones -- pushed on its own, after a round. */
-    fun catalog(): CatalogSync = CatalogSync(CatalogSyncStore(folder), client(), sealing(), ::songs, typicalSeconds)
+    fun catalog(): CatalogSync = CatalogSync(CatalogSyncStore(folder), client(), sealing(), songs::all, typicalSeconds)
 
     fun sealing(): Sealing {
         val current = settings()
@@ -134,17 +133,6 @@ internal class CalendarRelayAccess(
 
     val token: String get() = settings().token
     val cursor: Long get() = settings().cursor
-
-    @Volatile
-    private var songCache: List<SongItem>? = null
-
-    /** The library, read once per process: a phone names songs by id and title, and both come from here. */
-    private fun songs(): List<SongItem> {
-        songCache?.let { return it }
-        val loaded = songFolder?.let { runCatching { SongLibrary(it).load() }.getOrDefault(emptyList()) }.orEmpty()
-        songCache = loaded
-        return loaded
-    }
 
     companion object {
         private val random = SecureRandom()
