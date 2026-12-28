@@ -10,7 +10,7 @@ What the song and Bible outputs draw:
   (`SongElementStyle`, `BibleElementStyle` and the per-language, visibility, number-corner and
   title-slide-offset access beside them);
 - the backgrounds (`PresenterBackground`, `LoopingVideoBackground`), the slide backgrounds an
-  output's background layer draws on their own (`bibleBackdrop`, `songBackdrop` and `slideBackdrop`,
+  output's background layer draws on their own (`BibleBackdrop`, `SongBackdrop` and `SlideContentBackdrop`,
   drawn by the one `OutputBackground` an output keeps across content), and the lower-third layout;
 - the Lottie bands (`BibleLottieBand`, `BibleLottieTemplate`, `SongLottieBand` and their slots,
   text fitting and clock);

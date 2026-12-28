@@ -6,12 +6,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import org.churchpresenter.liveshow.BackgroundSource
 import org.churchpresenter.liveshow.Cue
+import org.churchpresenter.presenter.BibleBackdrop
 import org.churchpresenter.presenter.OutputBackdrop
 import org.churchpresenter.presenter.OutputBackground
-import org.churchpresenter.presenter.bibleBackdrop
+import org.churchpresenter.presenter.SlideContentBackdrop
+import org.churchpresenter.presenter.SongBackdrop
 import org.churchpresenter.presenter.contentRegion
-import org.churchpresenter.presenter.slideBackdrop
-import org.churchpresenter.presenter.songBackdrop
 import org.churchpresenter.settings.ContentRegion
 import org.churchpresenter.settings.SlideBackdrop
 import org.churchpresenter.sharedui.models.Presenting
@@ -46,7 +46,7 @@ private fun backdropFor(cue: Cue.Background, surface: OutputSurface): OutputBack
         BackgroundSource.BIBLE -> if (!profile.showBible) {
             null
         } else {
-            bibleBackdrop(
+            BibleBackdrop(
                 region = surface.backgroundRegion(appSettings.bibleSettings.contentRegion),
                 selectedVerses = presenterManager.displayedVerses.value,
                 appSettings = appSettings,
@@ -61,7 +61,7 @@ private fun backdropFor(cue: Cue.Background, surface: OutputSurface): OutputBack
         BackgroundSource.SONGS -> if (!profile.showSongs) {
             null
         } else {
-            songBackdrop(
+            SongBackdrop(
                 region = surface.backgroundRegion(appSettings.songSettings.layoutExtras.contentRegion),
                 lyricSection = presenterManager.displayedLyricSection.value,
                 appSettings = appSettings,
@@ -71,15 +71,15 @@ private fun backdropFor(cue: Cue.Background, surface: OutputSurface): OutputBack
                 showBackground = surface.showsBackground(profile.look.background.songs),
             )
         }
-        BackgroundSource.PICTURES -> surface.slideBackdrop(profile.slideBackdrops.forPictures)
-        BackgroundSource.PRESENTATION -> surface.slideBackdrop(profile.slideBackdrops.forPresentation)
+        BackgroundSource.PICTURES -> surface.SlideContentBackdrop(profile.slideBackdrops.forPictures)
+        BackgroundSource.PRESENTATION -> surface.SlideContentBackdrop(profile.slideBackdrops.forPresentation)
     }
 }
 
 @Composable
-private fun OutputSurface.slideBackdrop(backdrop: SlideBackdrop): OutputBackdrop? =
+private fun OutputSurface.SlideContentBackdrop(backdrop: SlideBackdrop): OutputBackdrop? =
     if (profile.look.media.pictures) {
-        slideBackdrop(backdrop, appSettings, profile.isLowerThird, showsBackground(contentTypeShows = true))
+        SlideContentBackdrop(backdrop, appSettings, profile.isLowerThird, showsBackground(contentTypeShows = true))
     } else {
         null
     }

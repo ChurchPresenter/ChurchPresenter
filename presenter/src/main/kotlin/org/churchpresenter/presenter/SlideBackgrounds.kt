@@ -27,7 +27,7 @@ import org.churchpresenter.sharedui.models.Presenting
  * until a verse this output shows is up.
  */
 @Composable
-fun bibleBackdrop(
+fun BibleBackdrop(
     region: ContentRegion?,
     selectedVerses: List<SelectedVerse>,
     appSettings: AppSettings,
@@ -80,7 +80,7 @@ internal fun rememberBibleEnterAlpha(appSettings: AppSettings) = rememberEnterAl
  * background, resolved exactly as the presenter resolves it.
  */
 @Composable
-fun songBackdrop(
+fun SongBackdrop(
     region: ContentRegion?,
     lyricSection: LyricSection,
     appSettings: AppSettings,
@@ -120,7 +120,7 @@ internal fun rememberSongEnterAlpha(appSettings: AppSettings) = rememberEnterAlp
  * the band's, or the whole output's, whichever the content is placed in.
  */
 @Composable
-fun slideBackdrop(
+fun SlideContentBackdrop(
     backdrop: SlideBackdrop,
     appSettings: AppSettings,
     isLowerThird: Boolean,

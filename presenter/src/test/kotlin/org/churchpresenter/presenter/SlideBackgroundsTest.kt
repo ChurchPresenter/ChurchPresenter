@@ -106,7 +106,7 @@ class SlideBackgroundsTest {
         alpha: Float = 1f,
         clearing: Boolean = false,
     ) = OutputBackground(
-        bibleBackdrop(
+        BibleBackdrop(
             region = null,
             selectedVerses = verses,
             appSettings = appSettings,
@@ -126,7 +126,7 @@ class SlideBackgroundsTest {
         appSettings: AppSettings = settings(),
     ) =
         OutputBackground(
-            songBackdrop(
+            SongBackdrop(
                 region = null,
                 lyricSection = section,
                 appSettings = appSettings,
@@ -272,7 +272,7 @@ class SlideBackgroundsTest {
             )
         }
         OutputBackground(
-            slideBackdrop(SlideBackdrop(source, colour("#336699")), redDefault, isLowerThird, showBackground),
+            SlideContentBackdrop(SlideBackdrop(source, colour("#336699")), redDefault, isLowerThird, showBackground),
         )
     }
 
