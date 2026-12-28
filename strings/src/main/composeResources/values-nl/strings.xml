@@ -4130,6 +4130,7 @@
     <string name="signage_looking">Zoeken…</string>
     <string name="signage_last_seen">laatst gezien %1$s</string>
     <string name="signage_last_seen_at">laatst gezien %1$s om %2$s</string>
+    <string name="signage_not_encrypted">De verbinding is niet versleuteld. Werk de speler van dit scherm bij.</string>
     <string name="signage_waiting_hint">Controleer of het scherm aanstaat en op hetzelfde netwerk zit als deze computer.</string>
     <string name="signage_age_now">zojuist</string>
     <string name="signage_age_minutes">%1$d min geleden</string>

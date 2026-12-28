@@ -4133,6 +4133,7 @@
     <string name="signage_looking">Se caută…</string>
     <string name="signage_last_seen">văzut ultima dată %1$s</string>
     <string name="signage_last_seen_at">văzut ultima dată %1$s la %2$s</string>
+    <string name="signage_not_encrypted">Conexiunea sa nu este criptată. Actualizați playerul său.</string>
     <string name="signage_waiting_hint">Verificați că ecranul este pornit și în aceeași rețea cu acest computer.</string>
     <string name="signage_age_now">chiar acum</string>
     <string name="signage_age_minutes">acum %1$d min</string>

@@ -4151,6 +4151,7 @@
     <string name="signage_looking">جارٍ البحث عنها…</string>
     <string name="signage_last_seen">آخر ظهور %1$s</string>
     <string name="signage_last_seen_at">آخر ظهور %1$s في %2$s</string>
+    <string name="signage_not_encrypted">اتصالها غير مشفّر. حدّث المشغّل الخاص بها.</string>
     <string name="signage_waiting_hint">تأكد من أن الشاشة قيد التشغيل وعلى الشبكة نفسها مع هذا الكمبيوتر.</string>
     <string name="signage_age_now">الآن</string>
     <string name="signage_age_minutes">قبل %1$d د</string>

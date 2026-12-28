@@ -27,6 +27,7 @@ import org.churchpresenter.signage.core.sha256Hex
 import org.churchpresenter.signage.hub.AgentUpdates
 import org.churchpresenter.signage.hub.PendingScreen
 import org.churchpresenter.signage.hub.SignageHub
+import org.churchpresenter.signage.hub.connectedSecurely
 import org.churchpresenter.signage.smugmug.FakeAlbum
 import org.churchpresenter.signage.smugmug.FakeSmugMug
 import java.io.IOException
@@ -131,7 +132,12 @@ class SignageWorld(
     ) {
         if (load) hub.registry.load()
         hub.links.opened(id, "10.0.0.5", null, features)
-        hub.registry.pair(PendingScreen(id, "4821", Platform.LINUX_X64, version, 1920, 1080, "10.0.0.5"), "Lobby")
+        val token = hub.registry.pair(
+            PendingScreen(id, "4821", Platform.LINUX_X64, version, 1920, 1080, "10.0.0.5"),
+            "Lobby",
+        )
+        // As a screen on a current player is.
+        hub.registry.connectedSecurely(id, token)
     }
 
     /**

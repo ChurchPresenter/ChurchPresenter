@@ -4103,6 +4103,7 @@
     <string name="signage_looking">Wird gesucht…</string>
     <string name="signage_last_seen">zuletzt gesehen %1$s</string>
     <string name="signage_last_seen_at">zuletzt gesehen %1$s um %2$s</string>
+    <string name="signage_not_encrypted">Seine Verbindung ist nicht verschlüsselt. Aktualisieren Sie seinen Player.</string>
     <string name="signage_waiting_hint">Prüfen Sie, ob der Bildschirm eingeschaltet und im selben Netzwerk wie dieser Computer ist.</string>
     <string name="signage_age_now">gerade eben</string>
     <string name="signage_age_minutes">vor %1$d Min.</string>

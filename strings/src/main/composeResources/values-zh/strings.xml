@@ -4146,6 +4146,7 @@
     <string name="signage_looking">正在查找…</string>
     <string name="signage_last_seen">最后在线 %1$s</string>
     <string name="signage_last_seen_at">最后在线 %1$s %2$s</string>
+    <string name="signage_not_encrypted">它的连接未加密。请更新它的播放器。</string>
     <string name="signage_waiting_hint">请检查屏幕已开启，并与这台电脑处于同一网络。</string>
     <string name="signage_age_now">刚刚</string>
     <string name="signage_age_minutes">%1$d 分钟前</string>

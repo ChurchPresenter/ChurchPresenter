@@ -2,7 +2,6 @@ package org.churchpresenter.bibleformats
 
 import java.io.File
 import java.io.Writer
-import javax.xml.parsers.DocumentBuilderFactory
 
 data class BibleBook(
     val number: Int,
@@ -131,10 +130,7 @@ object XmlToSpbConverter {
     fun parse(xmlFile: File): ParsedBible {
         if (BebliaParser.looksLikeBeblia(xmlFile)) return BebliaParser.parse(xmlFile)
 
-        val factory = DocumentBuilderFactory.newInstance()
-        factory.isNamespaceAware = false
-        val builder = factory.newDocumentBuilder()
-        val doc = builder.parse(xmlFile)
+        val doc = safeDocumentBuilder().parse(xmlFile)
         return parseZefania(doc.documentElement, xmlFile)
     }
 

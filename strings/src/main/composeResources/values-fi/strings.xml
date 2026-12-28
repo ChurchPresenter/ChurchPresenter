@@ -4147,6 +4147,7 @@
     <string name="signage_looking">Etsitään…</string>
     <string name="signage_last_seen">nähty viimeksi %1$s</string>
     <string name="signage_last_seen_at">nähty viimeksi %1$s klo %2$s</string>
+    <string name="signage_not_encrypted">Sen yhteyttä ei ole salattu. Päivitä sen soitin.</string>
     <string name="signage_waiting_hint">Tarkista, että näyttö on päällä ja samassa verkossa kuin tämä tietokone.</string>
     <string name="signage_age_now">juuri nyt</string>
     <string name="signage_age_minutes">%1$d min sitten</string>

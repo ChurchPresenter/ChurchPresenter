@@ -4114,6 +4114,7 @@
     <string name="signage_looking">Hledání…</string>
     <string name="signage_last_seen">naposledy %1$s</string>
     <string name="signage_last_seen_at">naposledy %1$s v %2$s</string>
+    <string name="signage_not_encrypted">Její připojení není šifrované. Aktualizujte její přehrávač.</string>
     <string name="signage_waiting_hint">Zkontrolujte, že je obrazovka zapnutá a ve stejné síti jako tento počítač.</string>
     <string name="signage_age_now">právě teď</string>
     <string name="signage_age_minutes">před %1$d min</string>

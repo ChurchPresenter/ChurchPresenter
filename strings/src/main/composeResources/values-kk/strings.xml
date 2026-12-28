@@ -4103,6 +4103,7 @@
     <string name="signage_looking">Ізделуде…</string>
     <string name="signage_last_seen">соңғы рет %1$s</string>
     <string name="signage_last_seen_at">соңғы рет %1$s, %2$s</string>
+    <string name="signage_not_encrypted">Оның қосылымы шифрланбаған. Ойнатқышын жаңартыңыз.</string>
     <string name="signage_waiting_hint">Экран қосулы және осы компьютермен бір желіде екенін тексеріңіз.</string>
     <string name="signage_age_now">жаңа ғана</string>
     <string name="signage_age_minutes">%1$d мин бұрын</string>

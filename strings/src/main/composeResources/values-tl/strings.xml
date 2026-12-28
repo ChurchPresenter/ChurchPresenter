@@ -4147,6 +4147,7 @@
     <string name="signage_looking">Hinahanap…</string>
     <string name="signage_last_seen">huling nakita %1$s</string>
     <string name="signage_last_seen_at">huling nakita %1$s nang %2$s</string>
+    <string name="signage_not_encrypted">Hindi naka-encrypt ang koneksyon nito. I-update ang player nito.</string>
     <string name="signage_waiting_hint">Tiyaking naka-on ang screen at nasa parehong network ng computer na ito.</string>
     <string name="signage_age_now">ngayon lang</string>
     <string name="signage_age_minutes">%1$d min ang nakalipas</string>

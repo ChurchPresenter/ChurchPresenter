@@ -4147,6 +4147,7 @@
     <string name="signage_looking">Letar efter den…</string>
     <string name="signage_last_seen">senast sedd %1$s</string>
     <string name="signage_last_seen_at">senast sedd %1$s kl. %2$s</string>
+    <string name="signage_not_encrypted">Anslutningen är inte krypterad. Uppdatera spelaren.</string>
     <string name="signage_waiting_hint">Kontrollera att skärmen är på och i samma nätverk som den här datorn.</string>
     <string name="signage_age_now">nyss</string>
     <string name="signage_age_minutes">för %1$d min sedan</string>

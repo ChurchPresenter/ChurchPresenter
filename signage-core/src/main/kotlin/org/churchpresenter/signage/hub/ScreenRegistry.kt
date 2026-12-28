@@ -41,14 +41,34 @@ data class PairedScreen(
     val lastAddress: String? = null,
     /** When it was last connected: when it connected, or when it went away. */
     val lastSeenAtMs: Long? = null,
-)
+    /** True once it has connected over the encrypted link; its token is then refused on the plain one. */
+    val secure: Boolean = false,
+    /** The token it had before the one it was just sent, accepted until the new one is used. */
+    val previousTokenSha256: String? = null,
+) {
+    /** The hashes of the tokens it may show: its own, and the one being replaced. */
+    val tokenHashes: List<String> get() = listOfNotNull(tokenSha256, previousTokenSha256)
+}
 
 /**
  * A screen removed from here, kept for [ScreenRegistry.REMOVED_KEEP_MS] so that, if it was away when
  * it was removed, it is recognised by its old token when it comes back and held back then.
  */
 @Serializable
-data class RemovedScreen(val id: String, val name: String, val tokenSha256: String, val removedAtMs: Long)
+data class RemovedScreen(
+    val id: String,
+    val name: String,
+    val tokenSha256: String,
+    val removedAtMs: Long,
+    val previousTokenSha256: String? = null,
+    /**
+     * Kept past [ScreenRegistry.REMOVED_KEEP_MS]: a player on the encrypted link trusts only a
+     * ChurchPresenter that still knows its token, so this is the only way it can be told it was removed.
+     */
+    val secure: Boolean = false,
+) {
+    val tokenHashes: List<String> get() = listOfNotNull(tokenSha256, previousTokenSha256)
+}
 
 @Serializable
 internal data class RegistryFile(
@@ -135,14 +155,18 @@ class ScreenRegistry(
 
     /** The screen whose token is [token], compared in constant time. */
     fun byToken(token: String): PairedScreen? {
-        val hash = sha256Hex(token.toByteArray()).toByteArray()
-        return _screens.value.firstOrNull { MessageDigest.isEqual(it.tokenSha256.toByteArray(), hash) }
+        val hash = sha256Hex(token.toByteArray())
+        return _screens.value.firstOrNull { screen -> screen.tokenHashes.any { sameHash(it, hash) } }
+    }
+
+    /** A screen's next token: random, and safe to carry in a header. */
+    internal val newToken: () -> String = {
+        Base64.getUrlEncoder().withoutPadding().encodeToString(ByteArray(TOKEN_BYTES).also(random::nextBytes))
     }
 
     /** Pairs [player] (again, if it was paired before) under [name] and returns its new token. */
     fun pair(player: PendingScreen, name: String): String {
-        val bytes = ByteArray(TOKEN_BYTES).also(random::nextBytes)
-        val token = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes)
+        val token = newToken()
         val screen = PairedScreen(
             id = player.playerId,
             name = screen(player.playerId)?.name ?: name,
@@ -191,7 +215,9 @@ class ScreenRegistry(
     fun remove(id: String) {
         val old = screen(id)
         _screens.update { list -> list.filterNot { it.id == id } }
-        val entry = old?.let { RemovedScreen(it.id, it.name, it.tokenSha256, clock()) }
+        val entry = old?.let {
+            RemovedScreen(it.id, it.name, it.tokenSha256, clock(), it.previousTokenSha256, it.secure)
+        }
         if (entry != null) removed.list.update { list -> list.filterNot { it.id == id } + entry }
         save { stored ->
             stored.copy(
@@ -201,7 +227,7 @@ class ScreenRegistry(
         }
     }
 
-    private fun replace(screen: PairedScreen) {
+    internal fun replace(screen: PairedScreen) {
         _screens.update { list -> list.map { if (it.id == screen.id) screen else it } }
         save { stored -> stored.copy(screens = stored.screens.map { if (it.id == screen.id) screen else it }) }
     }
@@ -240,8 +266,8 @@ class RemovedScreens internal constructor(private val clock: () -> Long, private
      * taken: it is recognised once. Null when there is none, or it is past its keeping.
      */
     fun take(token: String): RemovedScreen? {
-        val hash = sha256Hex(token.toByteArray()).toByteArray()
-        val found = kept().firstOrNull { MessageDigest.isEqual(it.tokenSha256.toByteArray(), hash) } ?: return null
+        val hash = sha256Hex(token.toByteArray())
+        val found = kept().firstOrNull { screen -> screen.tokenHashes.any { sameHash(it, hash) } } ?: return null
         list.update { all -> all.filterNot { it.id == found.id } }
         taken(found.id)
         return found
@@ -249,9 +275,12 @@ class RemovedScreens internal constructor(private val clock: () -> Long, private
 
     internal fun kept(): List<RemovedScreen> {
         val since = clock() - ScreenRegistry.REMOVED_KEEP_MS
-        return list.value.filter { it.removedAtMs > since }
+        return list.value.filter { it.secure || it.removedAtMs > since }
     }
 }
+
+/** Compared in constant time, as a token's hash is. */
+internal fun sameHash(a: String, b: String): Boolean = MessageDigest.isEqual(a.toByteArray(), b.toByteArray())
 
 /**
  * How many of the screens in [file] are on each platform; empty when there is no file or it cannot

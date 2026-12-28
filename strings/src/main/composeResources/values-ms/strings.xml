@@ -4146,6 +4146,7 @@
     <string name="signage_looking">Mencarinya…</string>
     <string name="signage_last_seen">kali terakhir dilihat %1$s</string>
     <string name="signage_last_seen_at">kali terakhir dilihat %1$s pada %2$s</string>
+    <string name="signage_not_encrypted">Sambungannya tidak disulitkan. Kemas kini pemainnya.</string>
     <string name="signage_waiting_hint">Pastikan skrin dihidupkan dan berada pada rangkaian yang sama dengan komputer ini.</string>
     <string name="signage_age_now">sebentar tadi</string>
     <string name="signage_age_minutes">%1$d min lalu</string>

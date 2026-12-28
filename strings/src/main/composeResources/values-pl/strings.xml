@@ -4104,6 +4104,7 @@
     <string name="signage_looking">Wyszukiwanie…</string>
     <string name="signage_last_seen">ostatnio widziany %1$s</string>
     <string name="signage_last_seen_at">ostatnio widziany %1$s o %2$s</string>
+    <string name="signage_not_encrypted">Jego połączenie nie jest szyfrowane. Zaktualizuj jego odtwarzacz.</string>
     <string name="signage_waiting_hint">Sprawdź, czy ekran jest włączony i w tej samej sieci co ten komputer.</string>
     <string name="signage_age_now">przed chwilą</string>
     <string name="signage_age_minutes">%1$d min temu</string>

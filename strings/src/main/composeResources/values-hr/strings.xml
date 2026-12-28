@@ -4148,6 +4148,7 @@
     <string name="signage_looking">Traženje…</string>
     <string name="signage_last_seen">zadnji put viđen %1$s</string>
     <string name="signage_last_seen_at">zadnji put viđen %1$s u %2$s</string>
+    <string name="signage_not_encrypted">Njegova veza nije šifrirana. Ažurirajte njegov player.</string>
     <string name="signage_waiting_hint">Provjerite je li zaslon uključen i na istoj mreži kao ovo računalo.</string>
     <string name="signage_age_now">upravo sada</string>
     <string name="signage_age_minutes">prije %1$d min</string>

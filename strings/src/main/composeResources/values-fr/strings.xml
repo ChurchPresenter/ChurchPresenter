@@ -4131,6 +4131,7 @@
     <string name="signage_looking">Recherche…</string>
     <string name="signage_last_seen">vu %1$s</string>
     <string name="signage_last_seen_at">vu %1$s à %2$s</string>
+    <string name="signage_not_encrypted">Sa connexion n'est pas chiffrée. Mettez à jour son lecteur.</string>
     <string name="signage_waiting_hint">Vérifiez que l'écran est allumé et sur le même réseau que cet ordinateur.</string>
     <string name="signage_age_now">à l'instant</string>
     <string name="signage_age_minutes">il y a %1$d min</string>

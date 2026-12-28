@@ -4146,6 +4146,7 @@
     <string name="signage_looking">探しています…</string>
     <string name="signage_last_seen">最終確認 %1$s</string>
     <string name="signage_last_seen_at">最終確認 %1$s %2$s</string>
+    <string name="signage_not_encrypted">この画面の接続は暗号化されていません。プレーヤーを更新してください。</string>
     <string name="signage_waiting_hint">画面の電源が入っていて、このコンピューターと同じネットワークにあるか確認してください。</string>
     <string name="signage_age_now">たった今</string>
     <string name="signage_age_minutes">%1$d 分前</string>

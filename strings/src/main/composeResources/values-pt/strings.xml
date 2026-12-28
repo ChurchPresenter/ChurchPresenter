@@ -4132,6 +4132,7 @@
     <string name="signage_looking">Procurando…</string>
     <string name="signage_last_seen">vista por último %1$s</string>
     <string name="signage_last_seen_at">vista por último %1$s às %2$s</string>
+    <string name="signage_not_encrypted">A conexão não é criptografada. Atualize o player dela.</string>
     <string name="signage_waiting_hint">Verifique se a tela está ligada e na mesma rede que este computador.</string>
     <string name="signage_age_now">agora mesmo</string>
     <string name="signage_age_minutes">há %1$d min</string>

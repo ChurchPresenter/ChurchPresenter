@@ -4147,6 +4147,7 @@
     <string name="signage_looking">Qidirilmoqda…</string>
     <string name="signage_last_seen">oxirgi marta %1$s</string>
     <string name="signage_last_seen_at">oxirgi marta %1$s, %2$s da</string>
+    <string name="signage_not_encrypted">Uning ulanishi shifrlanmagan. Pleyerini yangilang.</string>
     <string name="signage_waiting_hint">Ekran yoqilganini va shu kompyuter bilan bir tarmoqda ekanini tekshiring.</string>
     <string name="signage_age_now">hozirgina</string>
     <string name="signage_age_minutes">%1$d daq. oldin</string>

@@ -4265,6 +4265,7 @@
     <string name="signage_looking">Te ʻimi nei…</string>
     <string name="signage_last_seen">ʻitehia hopeʻa %1$s</string>
     <string name="signage_last_seen_at">ʻitehia hopeʻa %1$s i te %2$s</string>
+    <string name="signage_not_encrypted">Aita tāna taamuraʻa i tāpōʻihia. A faʻaʻāpī i tāna mātaʻitaʻi.</string>
     <string name="signage_waiting_hint">A hiʻo e ua faʻaʻamahia te paruru ʻe tei niʻa ʻoia i te réseau hōʻē ā e teie roro uira.</string>
     <string name="signage_age_now">i teie nei</string>
     <string name="signage_age_minutes">%1$d min i maʻiri</string>

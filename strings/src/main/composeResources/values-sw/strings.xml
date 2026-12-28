@@ -4147,6 +4147,7 @@
     <string name="signage_looking">Inaitafuta…</string>
     <string name="signage_last_seen">ilionekana mwisho %1$s</string>
     <string name="signage_last_seen_at">ilionekana mwisho %1$s saa %2$s</string>
+    <string name="signage_not_encrypted">Muunganisho wake haujasimbwa. Sasisha kichezaji chake.</string>
     <string name="signage_waiting_hint">Hakikisha skrini imewashwa na iko kwenye mtandao mmoja na kompyuta hii.</string>
     <string name="signage_age_now">sasa hivi</string>
     <string name="signage_age_minutes">dakika %1$d zilizopita</string>

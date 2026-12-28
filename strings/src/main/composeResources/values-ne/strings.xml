@@ -4147,6 +4147,7 @@
     <string name="signage_looking">खोज्दै…</string>
     <string name="signage_last_seen">अन्तिम पटक %1$s देखियो</string>
     <string name="signage_last_seen_at">अन्तिम पटक %1$s %2$s मा देखियो</string>
+    <string name="signage_not_encrypted">यसको जडान इन्क्रिप्ट गरिएको छैन। यसको प्लेयर अपडेट गर्नुहोस्।</string>
     <string name="signage_waiting_hint">पर्दा खुला छ र यो कम्प्युटरकै नेटवर्कमा छ कि जाँच्नुहोस्।</string>
     <string name="signage_age_now">भर्खरै</string>
     <string name="signage_age_minutes">%1$d मिनेट अघि</string>

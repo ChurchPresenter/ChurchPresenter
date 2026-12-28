@@ -128,14 +128,3 @@ internal fun shouldShowDeveloperMenu(
     forceDevWindow: Boolean,
     unlocked: Boolean,
 ): Boolean = !isRelease || forceDevWindow || unlocked
-
-/**
- * The identifier the open-ping carries, or none.
- *
- * An opted-out install still pings — the count of churches opening the app is what the map is for —
- * but carries nothing that follows it between launches. Taken as a function rather than a value
- * because minting the id writes it to disk: computing one for an opted-out install and discarding
- * it would leave the very identifier that was opted out of sitting in their home directory.
- */
-internal fun analyticsInstallId(enabled: Boolean, installId: () -> String): String? =
-    if (enabled) installId() else null

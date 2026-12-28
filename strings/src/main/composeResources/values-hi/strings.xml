@@ -4147,6 +4147,7 @@
     <string name="signage_looking">खोजी जा रही है…</string>
     <string name="signage_last_seen">आख़िरी बार %1$s देखी गई</string>
     <string name="signage_last_seen_at">आख़िरी बार %1$s को %2$s बजे देखी गई</string>
+    <string name="signage_not_encrypted">इसका कनेक्शन एन्क्रिप्टेड नहीं है। इसका प्लेयर अपडेट करें।</string>
     <string name="signage_waiting_hint">जाँचें कि स्क्रीन चालू है और इस कंप्यूटर वाले नेटवर्क पर ही है।</string>
     <string name="signage_age_now">अभी-अभी</string>
     <string name="signage_age_minutes">%1$d मिनट पहले</string>

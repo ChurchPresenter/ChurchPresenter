@@ -4104,6 +4104,7 @@
     <string name="signage_looking">Пошук…</string>
     <string name="signage_last_seen">апошні раз %1$s</string>
     <string name="signage_last_seen_at">апошні раз %1$s у %2$s</string>
+    <string name="signage_not_encrypted">Злучэнне не зашыфравана. Абнавіце прайгравальнік экрана.</string>
     <string name="signage_waiting_hint">Праверце, што экран уключаны і ў той жа сетцы, што і гэты камп’ютар.</string>
     <string name="signage_age_now">толькі што</string>
     <string name="signage_age_minutes">%1$d хв таму</string>

@@ -4147,6 +4147,7 @@
     <string name="signage_looking">Leter etter den…</string>
     <string name="signage_last_seen">sist sett %1$s</string>
     <string name="signage_last_seen_at">sist sett %1$s kl. %2$s</string>
+    <string name="signage_not_encrypted">Tilkoblingen er ikke kryptert. Oppdater spilleren.</string>
     <string name="signage_waiting_hint">Sjekk at skjermen er på og på samme nettverk som denne datamaskinen.</string>
     <string name="signage_age_now">akkurat nå</string>
     <string name="signage_age_minutes">for %1$d min siden</string>
