@@ -18,6 +18,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.toComposeImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
@@ -59,7 +60,12 @@ internal fun PreviewThumbnail(
             .clip(shape)
             // The TV's own black, in either theme: this is a picture of the screen.
             .background(AppTheme.colors.projector)
-            .clickable(enabled = bitmap != null, onClickLabel = description, onClick = onOpen),
+            .clickable(
+                enabled = bitmap != null,
+                onClickLabel = description,
+                role = Role.Button,
+                onClick = onOpen,
+            ),
         contentAlignment = Alignment.Center,
     ) {
         if (bitmap != null) {
