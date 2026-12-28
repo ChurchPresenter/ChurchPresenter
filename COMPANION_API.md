@@ -188,7 +188,7 @@ registers them; `{name}` is a path parameter.
 | `GET /api/qa/approved` | Open | — | Voting must be enabled |
 | `POST /api/qa/vote` | Open | — | Voting must be enabled |
 | `POST /api/qa/auth` | Q&A admin password | — | *approval* (once per device) |
-| `GET /api/qa/questions` | Q&A admin password | — | |
+| `GET /api/qa/questions` | Q&A admin password | — | With no password set, only a device approved through `/api/qa/auth` |
 | `POST /api/qa/questions/{id}/approve` | Q&A admin password | — | *approval* |
 | `POST /api/qa/questions/{id}/edit` | Q&A admin password | — | *approval* |
 | `POST /api/qa/questions/{id}/deny` | Q&A admin password | — | *approval* |
@@ -1614,6 +1614,9 @@ socket's address). `X-Device-Id` is recorded with a submission when sent.
 Every route here takes the admin password (`X-QA-Password` or `?password=`). All but
 `questions` also wait for the operator to allow the action on the desktop, answering
 `403 {"error":"denied by operator"}` if refused. `{id}` is the question's id.
+
+With no password set, `GET /api/qa/questions` answers `403 {"error":"device not approved"}` unless the
+request's `X-Device-Id` has been approved through `POST /api/qa/auth` since the app started.
 
 | Route | Body | Does |
 |-------|------|------|
