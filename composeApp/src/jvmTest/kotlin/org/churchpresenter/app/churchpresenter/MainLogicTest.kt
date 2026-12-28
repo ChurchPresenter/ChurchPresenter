@@ -24,7 +24,10 @@ import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.language.Language
 import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.utils.UsageEvent
+import org.churchpresenter.sharedui.utils.UsageEventStore
 import org.churchpresenter.sharedui.utils.simulatedOutputCount
+import org.churchpresenter.updater.UpdateChecker
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.Test
@@ -1007,21 +1010,27 @@ class MainLogicTest {
     // ── The open ping ───────────────────────────────────────────────────────────
 
     @Test
-    fun `an opted-in install is identified across launches`() {
-        assertEquals("install-abc", analyticsInstallId(enabled = true) { "install-abc" })
-    }
+    fun `turning analytics off stops the counts and drops what was waiting`() {
+        val folder = Files.createTempDirectory("usage-events-test").toFile()
+        val event = UsageEvent.entries.first()
+        val countedBefore = UpdateChecker.countsDownloads
+        try {
+            val events = UsageEventStore { File(folder, "usage.json") }
+            events.record(event)
 
-    @Test
-    fun `an opted-out install is never given an id to mint`() {
-        // Minting one writes it to disk, so the very id opted out of must not be computed at all.
-        var minted = false
-        assertNull(
-            analyticsInstallId(enabled = false) {
-                minted = true
-                "install-abc"
-            },
-        )
-        assertFalse(minted, "the id must not be created only to be thrown away")
+            applyAnalyticsSharing(sharing = false, events)
+            events.record(event)
+            assertTrue(events.unreported().isEmpty())
+            assertFalse(UpdateChecker.countsDownloads)
+
+            applyAnalyticsSharing(sharing = true, events)
+            events.record(event)
+            assertEquals(mapOf(event to 1), events.unreported(), "only what happened after sharing came back")
+            assertTrue(UpdateChecker.countsDownloads)
+        } finally {
+            UpdateChecker.countsDownloads = countedBefore
+            folder.deleteRecursively()
+        }
     }
 
     // ── Counting the outputs ────────────────────────────────────────────────────

@@ -100,4 +100,17 @@ class DownloadBeaconTest {
         assertNull(UpdateChecker.reportDownloadStarted("26.9.2", devBuild, url, Duration.ZERO))
         assertEquals(0, hits.size)
     }
+
+    @Test
+    fun `a download is not counted when the user does not share analytics`() {
+        val hits = CopyOnWriteArrayList<Hit>()
+        val url = start(200, hits)
+        UpdateChecker.countsDownloads = false
+        try {
+            assertNull(UpdateChecker.reportDownloadStarted("26.9.2", release, url, Duration.ZERO))
+            assertEquals(0, hits.size)
+        } finally {
+            UpdateChecker.countsDownloads = true
+        }
+    }
 }

@@ -1,6 +1,8 @@
 package org.churchpresenter.presentationengine
 
 import org.churchpresenter.presentationengine.keynote.ApxlManifest
+import java.io.File
+import java.nio.file.Files
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -50,5 +52,35 @@ class ApxlManifestTest {
     fun `malformed xml yields nothing rather than throwing`() {
         assertTrue(ApxlManifest.parseThumbnails("<key:slide>").isEmpty())
         assertTrue(ApxlManifest.parseNotes("not xml at all").isEmpty())
+    }
+
+    private fun notesWith(doctype: String): List<String> =
+        ApxlManifest.parseNotes(doctype + document("<key:slide><key:notes>Welcome &extra;</key:notes></key:slide>"))
+
+    @Test
+    fun `notes hold only the text in the manifest itself`() {
+        val temp = Files.createTempDirectory("apxl-doctype-test").toFile()
+        try {
+            val note = File(temp, "note.txt").apply { writeText("outside") }.toURI()
+            val dtd = File(temp, "book.dtd").apply { writeText("<!ENTITY extra 'outside'>") }.toURI()
+            val missing = File(temp, "missing.dtd").toURI()
+
+            assertEquals(listOf("Welcome"), notesWith("""<!DOCTYPE p [<!ENTITY extra SYSTEM "$note">]>"""))
+            assertEquals(listOf("Welcome"), notesWith("""<!DOCTYPE p SYSTEM "$dtd">"""))
+            assertEquals(listOf("Welcome"), notesWith("""<!DOCTYPE p SYSTEM "$missing">"""))
+            assertTrue(notesWith("""<!DOCTYPE p [<!ENTITY % shared SYSTEM "$dtd"> %shared;]>""").isEmpty())
+        } finally {
+            temp.deleteRecursively()
+        }
+    }
+
+    @Test
+    fun `an entity expands but deeply nested ones yield nothing`() {
+        assertEquals(listOf("Welcome all"), notesWith("""<!DOCTYPE p [<!ENTITY extra "all">]>"""))
+
+        val levels = (1..9).joinToString("") { level ->
+            "<!ENTITY e$level \"${"&e${level - 1};".repeat(10)}\">"
+        }
+        assertTrue(notesWith("""<!DOCTYPE p [<!ENTITY e0 "x">$levels<!ENTITY extra "&e9;">]>""").isEmpty())
     }
 }
