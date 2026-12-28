@@ -112,7 +112,6 @@ object SwingFileChooser : FileChooser() {
             null
         }
 
-    @Suppress("BlockingMethodInNonBlockingContext")
     override suspend fun chooseImpl(
         path: Path,
         filters: List<FileNameExtensionFilter>,
@@ -126,7 +125,6 @@ object SwingFileChooser : FileChooser() {
         }
     }
 
-    @Suppress("BlockingMethodInNonBlockingContext")
     override suspend fun saveImpl(
         location: Path,
         suggestedName: String,

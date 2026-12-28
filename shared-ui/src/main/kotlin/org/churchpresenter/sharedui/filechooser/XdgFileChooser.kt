@@ -205,7 +205,6 @@ object XdgFileChooser : FileChooser() {
      * Object used to pass file filter information to the portal via DBus options.
      * See https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.FileChooser.html for details.
      */
-    @Suppress("unused")
     internal class DBusFilter(
         @Position(0) val name: String,
         @Position(1) val patterns: Array<Pattern>,
