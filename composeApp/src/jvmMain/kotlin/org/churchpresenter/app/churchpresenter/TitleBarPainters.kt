@@ -13,7 +13,7 @@ internal fun titleBarPainter(osName: String): ((Window, TitleBarStyle) -> Unit)?
     val os = osName.lowercase()
     return when {
         os.contains("win") -> ::paintWindowsTitleBar
-        os.contains("mac") -> { _, style -> MacAppearance.paint(style) }
+        os.contains("mac") -> MacAppearance::paint
         os.contains("linux") -> ::paintGtkTitleBar
         else -> null
     }
@@ -142,7 +142,8 @@ private object MacAppearance {
     private var applied: String? = null
     private val objc by lazy { NativeLibrary.getInstance("objc") }
 
-    fun paint(style: TitleBarStyle) {
+    @Suppress("UnusedParameter")
+    fun paint(window: Window, style: TitleBarStyle) {
         val name = macAppearanceName(style)
         if (name == applied) return
         applied = name
