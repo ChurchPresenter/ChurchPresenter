@@ -50,9 +50,7 @@ import kotlin.test.assertTrue
  * and "no directory was created" assertions both depend on. The server starts once per class for
  * the usual reason: a start/stop pair costs about as much as everything else here put together.
  *
- * Not covered: the 200 MB `Content-Length` refusal, which needs a request that actually declares
- * that length — a smaller body under a forged header just stalls the client waiting to finish
- * sending.
+ * The size limit is [UploadLimitsTest]'s.
  */
 class CompanionServerPresentationRemoteUploadTest {
 
