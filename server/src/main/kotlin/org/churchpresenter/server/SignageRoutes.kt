@@ -38,6 +38,7 @@ import org.churchpresenter.signage.core.supportsProtocol
 import org.churchpresenter.signage.hub.PairedScreen
 import org.churchpresenter.signage.hub.PairingDecision
 import org.churchpresenter.signage.hub.SignageHub
+import org.churchpresenter.signage.hub.connectedSecurely
 import java.nio.file.Files
 
 private const val SIGNAGE_ROOT = "/api/signage"
@@ -49,9 +50,13 @@ private const val TAG = "Signage"
  * token rather than the API key. An unpaired player may open the control channel without one, to ask
  * to be paired.
  */
-internal fun Route.signageRoutes(server: CompanionServer) {
+internal fun Route.signageRoutes(server: CompanionServer, certificateSha256: String? = null) {
     route(SIGNAGE_ROOT) {
-        install(SignageGate) { this.server = server }
+        install(SignageGate) {
+            this.server = server
+            encrypted = certificateSha256 != null
+        }
+        if (certificateSha256 == null) securePortRoute(server) else proveRoute(server, certificateSha256)
         // A player connected to another computer sharing this setup asks, to tell the two apart.
         get("/instance") {
             call.signageScreen(server) ?: return@get
@@ -98,7 +103,7 @@ internal fun Route.signageRoutes(server: CompanionServer) {
                 close(CloseReason(CloseReason.Codes.GOING_AWAY, "signage moved or turned off"))
             }
             try {
-                serve(server, hub)
+                serve(server, hub, encrypted = certificateSha256 != null)
             } finally {
                 dropper.cancel()
             }
@@ -107,7 +112,11 @@ internal fun Route.signageRoutes(server: CompanionServer) {
 }
 
 /** One player's connection to [hub], from its hello until either side closes. */
-private suspend fun DefaultWebSocketServerSession.serve(server: CompanionServer, hub: SignageHub) {
+private suspend fun DefaultWebSocketServerSession.serve(
+    server: CompanionServer,
+    hub: SignageHub,
+    encrypted: Boolean,
+) {
     val hello = receiveHello() ?: return
     if (!supportsProtocol(hello.protocolMin, hello.protocolMax)) {
         sendSignage(ServerMessage.Unsupported(PROTOCOL_VERSION))
@@ -116,11 +125,17 @@ private suspend fun DefaultWebSocketServerSession.serve(server: CompanionServer,
     }
     val screen = call.signageScreen(server, respond = false)
     val address = call.request.origin.remoteAddress
-    if (screen != null && screen.id == hello.playerId) {
-        runPairedSession(hub, hello, address)
-    } else {
+    if (screen == null || screen.id != hello.playerId) {
         runPairing(hub, hello, address)
+        return
     }
+    val replacement = if (encrypted) hub.registry.connectedSecurely(screen.id, call.bearerToken().orEmpty()) else null
+    if (replacement != null) {
+        sendSignage(ServerMessage.NewToken(replacement))
+        close(CloseReason(CloseReason.Codes.GOING_AWAY, "new token"))
+        return
+    }
+    runPairedSession(hub, hello, address)
 }
 
 /**
@@ -129,6 +144,7 @@ private suspend fun DefaultWebSocketServerSession.serve(server: CompanionServer,
  */
 private val SignageGate = createRouteScopedPlugin("SignageGate", ::SignageGateConfig) {
     val server = pluginConfig.server
+    val encrypted = pluginConfig.encrypted
     onCall { call ->
         when {
             !server.signageEnabled || server.signage == null ->
@@ -140,12 +156,16 @@ private val SignageGate = createRouteScopedPlugin("SignageGate", ::SignageGateCo
                 server.signage?.refusedToken(call.bearerToken().orEmpty(), call.request.origin.remoteAddress)
                 call.respond(HttpStatusCode.Unauthorized, """{"ok":false,"reason":"unknown screen"}""")
             }
+            // Never 401: that unpairs a player, and this one is only on the wrong port.
+            !encrypted && call.signageScreen(server, respond = false)?.secure == true ->
+                call.respond(HttpStatusCode.Forbidden, """{"ok":false,"reason":"use the encrypted link"}""")
         }
     }
 }
 
 private class SignageGateConfig {
     lateinit var server: CompanionServer
+    var encrypted = false
 }
 
 private fun ApplicationCall.bearerToken(): String? =

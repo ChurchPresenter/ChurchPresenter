@@ -239,6 +239,15 @@ sealed interface ServerMessage {
     @SerialName("pairing_rejected")
     data object PairingRejected : ServerMessage
 
+    /**
+     * Replaces the token of a screen that was paired before the encrypted link, whose token has
+     * crossed the network in the clear. Sent only over that link; the connection then closes, and the
+     * player comes back with [token].
+     */
+    @Serializable
+    @SerialName("new_token")
+    data class NewToken(val token: String) : ServerMessage
+
     /** Revoked or released: the player forgets its owner and goes back to waiting for pairing. */
     @Serializable
     @SerialName("released")

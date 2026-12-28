@@ -517,6 +517,7 @@ class CompanionServer(
         set(value) {
             field = value
             if (!value) signage?.disconnectAll()
+            signageLink.refresh()
             signageAdvert.refresh()
             signageNudger.refresh()
         }
@@ -530,9 +531,13 @@ class CompanionServer(
             // A player left on the old hub would never be seen by the new one.
             if (field !== value) field?.disconnectAll()
             field = value
+            signageLink.refresh()
             signageAdvert.refresh()
             signageNudger.refresh()
         }
+
+    /** The encrypted port the signage players connect to, open while signage is on. */
+    internal val signageLink = SignageSecureLink(this) { _isRunning.value && signageEnabled && signage != null }
 
     /**
      * Advertised whenever the server runs, not only with signage on: a TV running the mobile app finds
@@ -700,6 +705,7 @@ class CompanionServer(
             server?.start(wait = false)
             _isRunning.value = true
             _serverUrl.value = "http://$displayHost:$port"
+            signageLink.refresh()
             signageAdvert.refresh()
             signageNudger.refresh()
             CrashReporter.breadcrumb("Server started on port $port", category = "server")
@@ -803,6 +809,7 @@ class CompanionServer(
         scope.coroutineContext[Job]?.cancelChildren()
         _isRunning.value = false
         _serverUrl.value = ""
+        signageLink.stop()
         signageAdvert.refresh()
         signageNudger.refresh()
         CrashReporter.breadcrumb("Server stopped", category = "server")

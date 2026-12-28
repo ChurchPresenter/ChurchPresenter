@@ -61,7 +61,7 @@ class SignageRotationScreenshotTest {
         settings = SignageSettings(screens = mapOf("p" to ScreenPlan("folder:", schedule)), added = listOf(rotation)),
         ready = true,
     )
-    private val screen = PairedScreen("p", "Lobby", "h", Platform.LINUX_ARM64, "26.0.32", 1920, 1080, 0)
+    private val screen = PairedScreen("p", "Lobby", "h", Platform.LINUX_ARM64, "26.0.32", 1920, 1080, 0, secure = true)
     private val status = PlayerMessage.Status(
         showingPlaylistId = "folder:",
         cec = CecState.WORKING,

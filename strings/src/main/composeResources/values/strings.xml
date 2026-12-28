@@ -4936,6 +4936,7 @@
     <string name="signage_looking">Looking for it…</string>
     <string name="signage_last_seen">last seen %1$s</string>
     <string name="signage_last_seen_at">last seen %1$s at %2$s</string>
+    <string name="signage_not_encrypted">Its connection isn't encrypted. Update its player.</string>
     <string name="signage_waiting_hint">Check the screen is on and on the same network as this computer.</string>
     <string name="signage_age_now">just now</string>
     <string name="signage_age_minutes">%1$d min ago</string>

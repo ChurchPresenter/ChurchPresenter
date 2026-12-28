@@ -4133,6 +4133,7 @@
     <string name="signage_looking">Mencarinya…</string>
     <string name="signage_last_seen">terakhir terlihat %1$s</string>
     <string name="signage_last_seen_at">terakhir terlihat %1$s pukul %2$s</string>
+    <string name="signage_not_encrypted">Koneksinya tidak dienkripsi. Perbarui pemutarnya.</string>
     <string name="signage_waiting_hint">Pastikan layar menyala dan berada di jaringan yang sama dengan komputer ini.</string>
     <string name="signage_age_now">baru saja</string>
     <string name="signage_age_minutes">%1$d menit lalu</string>

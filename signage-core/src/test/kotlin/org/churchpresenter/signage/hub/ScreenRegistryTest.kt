@@ -4,6 +4,8 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
 import org.churchpresenter.signage.core.Platform
+import org.churchpresenter.signage.core.serverProof
+import org.churchpresenter.signage.core.sha256Hex
 import java.security.SecureRandom
 import kotlin.io.path.ExperimentalPathApi
 import kotlin.io.path.createDirectory
@@ -17,6 +19,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -49,6 +52,39 @@ class ScreenRegistryTest {
         assertTrue(here.reloadIfChanged())
         assertEquals(listOf("Hall"), here.screens.value.map { it.name })
         assertFalse(here.reloadIfChanged())
+    }
+
+    @Test
+    fun aScreenMovedToTheEncryptedLinkGetsANewTokenOnceItIsTaken() = runTest {
+        val registry = registry().also { it.load() }
+        val old = registry.pair(pending(), "Lobby")
+        val first = assertNotNull(registry.connectedSecurely("player-1", old))
+        assertEquals("Lobby", registry.byToken(old)?.name, "still accepted until the new one is used")
+        assertEquals(2, registry.proofs("player-1", "n", "c").size)
+        val again = assertNotNull(registry.connectedSecurely("player-1", old), "the first was lost on the way")
+        assertNull(registry.byToken(first))
+        assertNull(registry.connectedSecurely("player-1", again))
+        assertNull(registry.byToken(old))
+        assertNull(registry.connectedSecurely("player-1", again), "nothing more to send")
+        assertNull(registry.connectedSecurely("player-1", "not-it"))
+        assertNull(registry.connectedSecurely("nobody", again))
+        val expected = serverProof(sha256Hex(again.toByteArray()), "player-1", "n", "c")
+        assertEquals(listOf(expected), registry.proofs("player-1", "n", "c"))
+        scope.settle()
+        assertTrue(registry().also { it.load() }.screen("player-1")?.secure == true)
+    }
+
+    @Test
+    fun aRemovedScreenFromTheEncryptedLinkIsRememberedPastTheUsualTime() = runTest {
+        var now = 1_000L
+        val registry = ScreenRegistry(file, scope, clock = { now }, random = SecureRandom()).also { it.load() }
+        val token = registry.pair(pending(), "Lobby")
+        val fresh = assertNotNull(registry.connectedSecurely("player-1", token))
+        registry.remove("player-1")
+        now += ScreenRegistry.REMOVED_KEEP_MS * 2
+        assertTrue(registry.proofs("player-1", "n", "c").isNotEmpty())
+        assertEquals("Lobby", registry.removed.take(fresh)?.name)
+        assertEquals(emptyList(), registry.proofs("player-1", "n", "c"))
     }
 
     @Test

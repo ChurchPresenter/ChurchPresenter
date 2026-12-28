@@ -4661,6 +4661,7 @@
     <string name="signage_looking">Ricerca in corso…</string>
     <string name="signage_last_seen">visto l'ultima volta %1$s</string>
     <string name="signage_last_seen_at">visto l'ultima volta %1$s su %2$s</string>
+    <string name="signage_not_encrypted">La sua connessione non è crittografata. Aggiorna il suo player.</string>
     <string name="signage_waiting_hint">Controlla che lo schermo sia acceso e sulla stessa rete di questo computer.</string>
     <string name="signage_age_now">adesso</string>
     <string name="signage_age_minutes">%1$d min fa</string>

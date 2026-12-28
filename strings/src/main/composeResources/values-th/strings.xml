@@ -4133,6 +4133,7 @@
     <string name="signage_looking">กำลังค้นหา…</string>
     <string name="signage_last_seen">เห็นล่าสุด %1$s</string>
     <string name="signage_last_seen_at">เห็นล่าสุด %1$s เวลา %2$s</string>
+    <string name="signage_not_encrypted">การเชื่อมต่อของจอนี้ไม่ได้เข้ารหัส โปรดอัปเดตเครื่องเล่น</string>
     <string name="signage_waiting_hint">ตรวจสอบว่าจอเปิดอยู่และอยู่ในเครือข่ายเดียวกับคอมพิวเตอร์นี้</string>
     <string name="signage_age_now">เมื่อสักครู่</string>
     <string name="signage_age_minutes">%1$d นาทีที่แล้ว</string>

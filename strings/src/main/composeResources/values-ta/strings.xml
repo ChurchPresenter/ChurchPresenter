@@ -4140,6 +4140,7 @@
     <string name="signage_looking">தேடுகிறது…</string>
     <string name="signage_last_seen">கடைசியாகக் கண்டது %1$s</string>
     <string name="signage_last_seen_at">கடைசியாகக் கண்டது %1$s, %2$s மணிக்கு</string>
+    <string name="signage_not_encrypted">அதன் இணைப்பு மறையாக்கப்படவில்லை. அதன் பிளேயரைப் புதுப்பிக்கவும்.</string>
     <string name="signage_waiting_hint">திரை இயங்குகிறதா, இந்தக் கணினியின் அதே நெட்வொர்க்கில் உள்ளதா எனச் சரிபார்க்கவும்.</string>
     <string name="signage_age_now">இப்போதுதான்</string>
     <string name="signage_age_minutes">%1$d நிமி. முன்</string>

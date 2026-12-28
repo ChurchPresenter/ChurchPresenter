@@ -4134,6 +4134,7 @@
     <string name="signage_looking">در حال جست‌وجو…</string>
     <string name="signage_last_seen">آخرین بار %1$s</string>
     <string name="signage_last_seen_at">آخرین بار %1$s ساعت %2$s</string>
+    <string name="signage_not_encrypted">اتصال آن رمزگذاری نشده است. پخش‌کننده آن را به‌روزرسانی کنید.</string>
     <string name="signage_waiting_hint">بررسی کنید نمایشگر روشن باشد و در همان شبکه این رایانه باشد.</string>
     <string name="signage_age_now">همین الان</string>
     <string name="signage_age_minutes">%1$d دقیقه پیش</string>

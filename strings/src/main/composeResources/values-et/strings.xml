@@ -4122,6 +4122,7 @@
     <string name="signage_looking">Otsin…</string>
     <string name="signage_last_seen">viimati nähtud %1$s</string>
     <string name="signage_last_seen_at">viimati nähtud %1$s kell %2$s</string>
+    <string name="signage_not_encrypted">Selle ühendus pole krüptitud. Uuenda selle mängijat.</string>
     <string name="signage_waiting_hint">Kontrolli, et ekraan on sees ja samas võrgus kui see arvuti.</string>
     <string name="signage_age_now">just praegu</string>
     <string name="signage_age_minutes">%1$d min tagasi</string>
