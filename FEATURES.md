@@ -344,7 +344,7 @@
 
 **Source locations:**
 - `:server`'s `CompanionServer.kt` — Ktor REST + WebSocket server
-- `:server`'s `SslCertificateManager.kt`, `:server`'s `TunnelManager.kt`
+- `:server`'s `TunnelManager.kt`, `SignageSecureLink.kt`
 - `server-ui/…/RemoteClientManager.kt`, `server-ui/…/ClientPermissions.kt`; `:server`'s `DevicePermissions.kt` — what each trusted device may do, enforced on every REST route and WebSocket command it gates
 - `data/settings/ServerSettings.kt`
 - `server-ui/…/ServerSettingsTab.kt`
