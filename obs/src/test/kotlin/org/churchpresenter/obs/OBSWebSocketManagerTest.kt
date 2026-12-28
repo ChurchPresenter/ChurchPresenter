@@ -548,8 +548,7 @@ class OBSWebSocketManagerTest {
         val lines = LinkedBlockingQueue<String>()
         val manager = OBSWebSocketManager(Logger(sink = { lines.add(it) }, trail = { _, _, _ -> }))
             .also { managers.add(it) }
-        manager.connect("127.0.0.1", obs.port, "")
-        assertTrue(obs.received.poll(5, TimeUnit.SECONDS) != null, "never identified")
+        manager.connectTo(obs)
 
         obs.say(response(result = false))
 
