@@ -312,9 +312,9 @@ class RemoteCommandFlowLifecycleTest {
             media = later(ScheduleItem.MediaItem(id = "m", mediaUrl = "u", mediaTitle = "t", mediaType = "local")),
         )
         compose({ wired }, resolve = { _, _ -> null })
-        waitUntil { tabs.size == 4 && pushes == 2 }
+        waitUntil { tabs.size == 5 && pushes == 2 }
 
-        assertEquals(listOf(Tabs.SONGS, Tabs.PICTURES, Tabs.PRESENTATION, Tabs.MEDIA), tabs)
+        assertEquals(listOf(Tabs.BIBLE, Tabs.SONGS, Tabs.PICTURES, Tabs.PRESENTATION, Tabs.MEDIA), tabs)
         assertEquals(Presenting.BIBLE, presenter.slideContent.value)
         assertEquals(presentations.isLooping, settings.presentationSettings.isLooping)
     }

@@ -28,6 +28,7 @@ import org.churchpresenter.bibletab.bibleSearch
 import org.churchpresenter.bibletab.bibleTab
 import org.churchpresenter.bibletab.ctrlClickVerse
 import org.churchpresenter.bibletab.cycleSearchMode
+import org.churchpresenter.bibletab.followRemoteVerse
 import org.churchpresenter.bibletab.onEngineScripture
 import org.churchpresenter.bibletab.searchInEnglish
 import org.churchpresenter.bibletab.searchInPrimary
@@ -103,12 +104,14 @@ class BibleTabScreenshotTest {
         offerFix: Boolean = false,
         /** Non-null gives the tab something live to read, which is what the split mark needs. */
         presenter: (() -> FakeBibleOutput)? = null,
+        isPresenting: Boolean = false,
         drive: ComposeUiTest.(BibleViewModel) -> Unit = {},
     ) = bothThemes(SECTION, name) { mode, file ->
         bibleTab(
             settings = settings, width = width, stt = stt, themeMode = mode,
             crossReferences = crossReferences, extraModules = extraModules, modules = modules,
             content = content, presenter = presenter?.invoke(), offerFix = offerFix,
+            isPresenting = isPresenting,
         ) { vm, _ ->
             drive(vm)
             captureTo(file, rootIndex)
@@ -524,6 +527,20 @@ class BibleTabScreenshotTest {
         presenter = { showing(splitIntoPages(longVerse, 3)[1]) },
     ) { vm ->
         vm.selectVerse(1)
+        waitForIdle()
+    }
+
+    @Test
+    fun `the tab follows a phone to the last page of a long verse`() = shoot(
+        "split_verse_from_phone",
+        settings = { app ->
+            app.withBibleEverywhere(app.bibleSettings.copy(splitLongVerses = true, longVerseWordCount = 25))
+        },
+        content = longVerseFixture(),
+        presenter = { showing(splitIntoPages(longVerse, 3)[2]) },
+        isPresenting = true,
+    ) { vm ->
+        runOnIdle { vm.followRemoteVerse(0, chapter = 1, verseNumber = 2, verseRange = "", page = 2) }
         waitForIdle()
     }
 

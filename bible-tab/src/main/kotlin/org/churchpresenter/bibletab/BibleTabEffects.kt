@@ -185,6 +185,7 @@ internal fun BibleTabScope.BibleSelectionEffects(viewModel: BibleViewModel) {
         }
         if (viewModel.multiVerseEnabled.value && currentIsPresenting) return@LaunchedEffect
         if (verseSelectionToken == tokenOnEntry && currentIsPresenting) return@LaunchedEffect
+        if (verseSelectionToken == viewModel.remoteSelectionToken && currentIsPresenting) return@LaunchedEffect
         // A change to the stack is not a change of selection. What is on air follows it from what is
         // on air (BibleOnAirFollowsStack); the selection browsed may be another verse, and sending it
         // would put a verse nobody picked on the output. Held, it is only staged, as it always was.

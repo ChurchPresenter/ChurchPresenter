@@ -194,6 +194,9 @@ class BibleViewModel(
      */
     internal var stackChangeToken = -1
 
+    /** The [verseSelectionToken] a remote's verse was selected with; see [followRemoteVerse]. */
+    internal var remoteSelectionToken = -1
+
     val verseSelectionToken: State<Int> = _verseSelectionToken
 
     internal val _multiVerseEnabled = mutableStateOf(false)

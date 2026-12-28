@@ -1288,7 +1288,7 @@ already exist and fire instantly (no approval dialog):
 
 ### `POST /api/bible/select`
 
-Instantly displays a Bible verse on the projection output. **No approval dialog** — fires immediately like `select_picture`.
+Instantly displays a Bible verse on the projection output. **No approval dialog** — fires immediately like `select_picture`. The desktop opens its Bible tab on the verse.
 
 Fetch the verse text first with `GET /api/bible?book={id}&chapter={num}`, then send the verse data here.
 
@@ -1310,6 +1310,7 @@ curl -X POST http://192.168.1.10:8765/api/bible/select \
 | **`verseNumber`** | `Int` | ✅ |
 | `verseText` | `String` | optional — displayed text (fetch from `GET /api/bible?book=…&chapter=…`) |
 | `verseRange` | `String` | optional — e.g. `"1-3"` for multi-verse |
+| `page` | `Int` | optional — which page of a long verse to show, from `0`, when `verse_split_changed` says verses are split. Without it the verse is shown whole |
 
 **Success:**
 ```json
@@ -1767,6 +1768,7 @@ On connect the server immediately pushes the current state as a burst, in this o
 | `backgrounds_updated` | Always (empty payload — an invalidation signal) |
 | `secondary_bible_updated` | Always (empty payload — an invalidation signal) |
 | `presentation_slide_changed` | Always — the current presentation position |
+| `verse_split_changed` | Always |
 | `live_state_changed` | If anything has gone live since the server started |
 
 Broadcasts that happen while the burst is being written are held and delivered after it.
@@ -1828,6 +1830,7 @@ also as `schedule_updated`.
 | `presentation_looping_changed` | `{"looping":true}` | Looping was switched |
 | `live_state_changed` | `LiveStateDto`: `contentType` plus the fields of what is live (verse, song section — with `sectionLabel`, the live section's header such as `"Chorus 1"`, and `songAlias`, what the output shows in place of the number such as `"Ch 25"` — picture, media, announcement, website, scene, Q&A, dictionary, lower third), `liveSlide`, `overlays`, `message`, `messageDurationSeconds`, `props` | On connect (if any) + whenever what is on air changes |
 | `media_state_changed` | `{"isLive","isLoaded","isPlaying","title","positionMs","durationMs","volume","muted","mediaType","source"}` | Sent by the desktop on a fixed cadence, so the position ticks |
+| `verse_split_changed` | `{"wordsPerPage":45}` — the most words one page of a long verse holds, or `0` when verses are shown whole | On connect + whenever the setting changes |
 | `command_ack` | `{"commandId","ok","reason"}` | In answer to a command that carried a `commandId` |
 
 ```javascript

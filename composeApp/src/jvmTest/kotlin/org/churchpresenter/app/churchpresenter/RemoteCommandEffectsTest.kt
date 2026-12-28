@@ -9,9 +9,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.runBlocking
 import org.churchpresenter.app.churchpresenter.remote.RemoteSongSelection
+import org.churchpresenter.app.churchpresenter.utils.withBibleEverywhere
 import org.churchpresenter.bible.SpbFixture
 import org.churchpresenter.bibletab.BibleViewModel
 import org.churchpresenter.bibletab.bibleFixture
+import org.churchpresenter.bibletab.getSelectedVerses
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.liveoutput.PresenterManager
@@ -691,5 +693,96 @@ class RemoteCommandEffectsTest {
                 assertEquals(listOf(3), statistics.getAllVersesInRange(0L, Long.MAX_VALUE).map { it.verseNumber })
             }
         }
+    }
+
+    // ── A long verse, split into pages here ────────────────────────────────────
+
+    private val longVerse = (1..25).joinToString(" ") { "word$it" }
+
+    /** What is on screen after a phone asks for [page] of a verse three ten-word pages long. */
+    private fun shownFor(page: Int?, phoneText: String? = null): String {
+        TestSingletons.latchToTestHome()
+        SpbFixture.spbFile(
+            dir,
+            content = SpbFixture.buildContent(
+                title = "Split Bible",
+                books = listOf(SpbFixture.Book(17, "Esther", 1)),
+                verses = listOf(SpbFixture.Verse(17, 1, 1, longVerse)),
+            ),
+        )
+        val split = BibleSettings(
+            storageDirectory = dir.absolutePath,
+            primaryBible = "test.spb",
+            translations = listOf(BibleTranslationSettings(fileName = "test.spb")),
+            splitLongVerses = true,
+            longVerseWordCount = 10,
+        )
+        val loaded = AppSettings(bibleSettings = split).withBibleEverywhere(split)
+        runCatching { bible.dispose() }
+        bible = BibleViewModel(loaded, dispatcher = Dispatchers.Unconfined, ioDispatcher = Dispatchers.Unconfined)
+        settings = loaded
+        var shown = ""
+        runComposeUiTest {
+            val flows = Flows()
+            effects(flows)
+            emit(
+                flows.selectVerse,
+                SelectBibleVerseRequest(
+                    bookName = "Esther",
+                    chapter = 1,
+                    verseNumber = 1,
+                    verseText = phoneText.orEmpty(),
+                    useClientText = phoneText != null,
+                    page = page,
+                ),
+            )
+            shown = presenter.selectedVerses.value.single().verseText
+        }
+        return shown
+    }
+
+    @Test
+    fun `a phone that names no page gets the whole of a long verse`() {
+        assertEquals(longVerse, shownFor(page = null))
+    }
+
+    @Test
+    fun `a phone gets the page of a long verse it asks for`() {
+        val pages = (0..2).map { shownFor(page = it) }
+
+        assertEquals(longVerse, pages.joinToString(" "))
+        assertTrue(pages.all { it.split(" ").size <= 10 }, "$pages")
+    }
+
+    @Test
+    fun `the phone's own text is split as this machine splits its own`() {
+        assertEquals(shownFor(page = 1), shownFor(page = 1, phoneText = longVerse))
+    }
+
+    @Test
+    fun `a remote verse opens the Bible tab on that verse and page`() {
+        shownFor(page = 2)
+
+        assertEquals(listOf(Tabs.BIBLE), selectedTabs)
+        assertEquals(1, bible.selectedChapter.value)
+        assertEquals(0, bible.selectedVerseIndex.value)
+        assertTrue(bible.getSelectedVerses().single().verseText.endsWith("word25"), "the tab is on the last page")
+    }
+
+    @Test
+    fun `a remote verse this Bible lacks opens the tab without moving its selection`() {
+        loadBible()
+        val before = bible.selectedBookIndex.value to bible.selectedChapter.value
+        runComposeUiTest {
+            val flows = Flows()
+            effects(flows)
+            emit(
+                flows.selectVerse,
+                SelectBibleVerseRequest(bookName = "Jude", chapter = 1, verseNumber = 3, verseText = "Contend"),
+            )
+        }
+
+        assertEquals(listOf(Tabs.BIBLE), selectedTabs)
+        assertEquals(before, bible.selectedBookIndex.value to bible.selectedChapter.value)
     }
 }
