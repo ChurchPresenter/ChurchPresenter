@@ -30,6 +30,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -539,6 +541,7 @@ private fun QaAdminPasswordField(
             color = AppTheme.colors.onSurface,
         )
         Spacer(Modifier.height(4.dp))
+        val passwordLabel = stringResource(Res.string.qa_admin_password_label)
         TextField(
             value = password,
             onValueChange = { pw ->
@@ -546,6 +549,8 @@ private fun QaAdminPasswordField(
                 onSettingsChange { s -> s.copy(qaSettings = s.qaSettings.copy(adminPassword = pw)) }
             },
             modifier = Modifier.fillMaxWidth(),
+            // Named by the label above it, which is a separate node to a screen reader.
+            inputModifier = Modifier.semantics { contentDescription = passwordLabel },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
             visualTransformation = if (shown) VisualTransformation.None else PasswordVisualTransformation(),
             trailing = {

@@ -19,6 +19,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -119,7 +122,8 @@ private fun NavItem(
             .height(34.dp)
             .clip(AppTheme.shapes.control)
             .background(if (selected) scheme.primaryContainer else scheme.primaryContainer.copy(alpha = 0f))
-            .rowClick(onClick = onClick)
+            .rowClick(role = Role.Tab, onClick = onClick)
+            .semantics { this.selected = selected }
             .testTag(page.navTag())
             .then(page.guideTarget()?.let { Modifier.guideTarget(it) } ?: Modifier)
             .padding(horizontal = 10.dp),

@@ -55,6 +55,9 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
@@ -365,7 +368,8 @@ private fun ProfileListRow(
                         else -> false
                     }
                 }
-                .rowClick(onClick = onSelect)
+                .rowClick(role = Role.Tab, onClick = onSelect)
+                .semantics { this.selected = selected }
                 .testTag(profileRowTag(profile.id))
                 .padding(start = 4.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
             verticalAlignment = Alignment.CenterVertically,

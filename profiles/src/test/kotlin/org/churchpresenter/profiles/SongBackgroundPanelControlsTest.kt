@@ -9,12 +9,14 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import org.churchpresenter.core.models.songs.SongBackground
 import org.churchpresenter.core.models.songs.SongBackgroundType
+import org.churchpresenter.sharedui.composables.RecentColors
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -26,6 +28,7 @@ class SongBackgroundPanelControlsTest {
 
     private fun panel(
         scopes: List<String> = emptyList(),
+        start: SongBackground = custom,
         body: ComposeUiTest.(full: List<SongBackground>, lower: List<SongBackground>) -> Unit,
     ) = runComposeUiTest {
         val full = mutableListOf<SongBackground>()
@@ -34,7 +37,7 @@ class SongBackgroundPanelControlsTest {
             MaterialTheme {
                 Box(Modifier.size(SONG_BACKGROUND_PANEL_WIDTH, SONG_BACKGROUND_PANEL_HEIGHT)) {
                     SongBackgroundPanel(
-                        background = custom,
+                        background = start,
                         lowerThirdBackground = custom,
                         onBackgroundChange = { full += it },
                         onLowerThirdBackgroundChange = { lower += it },
@@ -48,6 +51,19 @@ class SongBackgroundPanelControlsTest {
         }
         waitForIdle()
         body(full, lower)
+    }
+
+    @Test
+    fun `a colour swatch is named by its colour and sets it`() = panel(
+        // Not one of the named solids, so the hex field and its swatches show.
+        start = SongBackground(type = SongBackgroundType.COLOR, color = "#123456"),
+    ) { full, _ ->
+        val hex = backgroundSwatches(RecentColors.colors).first()
+
+        onNodeWithContentDescription(hex).performClick()
+        waitForIdle()
+
+        assertEquals(hex, full.last().color)
     }
 
     @Test

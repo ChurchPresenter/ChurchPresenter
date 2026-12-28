@@ -34,6 +34,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
@@ -241,7 +242,7 @@ private fun QuickBackgroundStripTile(
                     .fillMaxWidth()
                     .aspectRatio(tileAspect)
                     .clip(AppTheme.shapes.tile)
-                    .clickable { onOpenChange(!open) }
+                    .clickable(role = Role.Button) { onOpenChange(!open) }
                     .border(
                         width = 2.dp,
                         color = when {
@@ -355,7 +356,7 @@ private fun QuickBackgroundAddTile(tileAspect: Float, onClick: () -> Unit) {
                 .clip(AppTheme.shapes.tile)
                 .background(AppTheme.colors.surfaceVariant)
                 .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.tile)
-                .clickable(onClick = onClick)
+                .clickable(role = Role.Button, onClick = onClick)
                 .testTag(QUICK_BACKGROUND_ADD_TAG),
             contentAlignment = Alignment.Center,
         ) {

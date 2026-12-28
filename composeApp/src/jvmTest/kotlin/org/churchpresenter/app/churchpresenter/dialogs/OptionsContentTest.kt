@@ -69,6 +69,8 @@ class OptionsContentTest {
         home.deleteRecursively()
     }
 
+    private val SETTINGS_PAGES = 10
+
     /** Narrow enough that the tab strip always overflows, whatever the tab count. */
     private val OVERFLOWING_STRIP_WIDTH = 500.dp
 
@@ -116,6 +118,22 @@ class OptionsContentTest {
      * Only the tab itself is selectable.
      */
     private fun ComposeUiTest.tab(label: String) = onNode(hasText(label) and isSelectable())
+
+    /** One per page: a screen reader has to be able to name and describe what the mouse can press. */
+    @Test
+    fun `every control on every settings page is named and described`() {
+        val problems = mutableListOf<String>()
+        // With OBS connected the strip has its most pages, the last of them Companion Satellite.
+        repeat(SETTINGS_PAGES) { page ->
+            dialog(initialTab = page, obsManager = OBSWebSocketManager()) {
+                waitForIdle()
+                val found = onAllNodes(hasClickAction()).fetchSemanticsNodes()
+                assertTrue(found.isNotEmpty(), "page $page showed nothing to check")
+                problems += found.mapNotNull { it.accessibilityProblem() }.map { "page $page: $it" }
+            }
+        }
+        assertTrue(problems.isEmpty(), "${problems.size} problems:\n${problems.distinct().joinToString("\n")}")
+    }
 
     @Test
     fun `every settings tab is shown without an OBS connection`() = dialog {

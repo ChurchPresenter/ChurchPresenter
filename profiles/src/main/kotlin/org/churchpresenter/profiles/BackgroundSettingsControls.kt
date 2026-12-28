@@ -31,6 +31,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -330,7 +334,11 @@ internal fun BackgroundColorPicker(
                             },
                             AppTheme.shapes.chip,
                         )
-                        .clickable { onColorChange(hex) },
+                        .clickable(role = Role.RadioButton) { onColorChange(hex) }
+                        .semantics {
+                            contentDescription = hex
+                            this.selected = selected
+                        },
                 )
             }
         }

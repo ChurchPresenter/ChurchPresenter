@@ -19,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
@@ -293,7 +294,11 @@ internal fun LinkText(text: String, onClick: () -> Unit, modifier: Modifier = Mo
         fontSize = AppTheme.typography.captionSmall.fontSize,
         color = AppTheme.colors.primary,
         textDecoration = TextDecoration.Underline,
-        modifier = modifier.clip(AppTheme.shapes.tag).linkClick(onClick = onClick).testTag(linkTag(text)).padding(2.dp),
+        modifier = modifier
+            .clip(AppTheme.shapes.tag)
+            .linkClick(role = Role.Button, onClick = onClick)
+            .testTag(linkTag(text))
+            .padding(2.dp),
     )
 }
 

@@ -25,6 +25,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.songs.SONG_BACKGROUND_MAX_BLUR
@@ -211,8 +215,12 @@ private fun YourColor(background: SongBackground, onChange: (SongBackground) -> 
                             },
                             AppTheme.shapes.tag,
                         )
-                        .clickable {
+                        .clickable(role = Role.RadioButton) {
                             onChange(background.copy(type = SongBackgroundType.COLOR, color = hex))
+                        }
+                        .semantics {
+                            contentDescription = hex
+                            this.selected = selected
                         },
                 )
             }
