@@ -21,12 +21,11 @@ import kotlin.test.assertTrue
 class AppThemeTest {
 
     private fun <T> underTheme(mode: ThemeMode, capture: @Composable () -> T): T {
-        var captured: T? = null
+        val captured = mutableListOf<T>()
         runComposeUiTest {
-            setContent { ChurchPresenterTheme(themeMode = mode) { captured = capture() } }
+            setContent { ChurchPresenterTheme(themeMode = mode) { captured += capture() } }
         }
-        @Suppress("UNCHECKED_CAST")
-        return captured as T
+        return captured.last()
     }
 
     @Test
