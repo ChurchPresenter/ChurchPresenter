@@ -33,6 +33,12 @@ Every route checks one of six things, named in the **Auth** column of the [route
 
 If the API key is wrong the server responds `HTTP 401 Unauthorized`.
 
+**Browser pages from elsewhere are refused.** A request whose `Origin` header names a host other than
+the one it was sent to gets `403 {"error":"cross-origin requests are not allowed"}`, on every route and
+WebSocket. So a web page can only use this API when this server served it. Apps, Bitfocus Companion,
+scripts and other instances send no `Origin` and are not affected. A reverse proxy in front of the
+server must pass the `Host` header through.
+
 **Dev mode only.** Routes marked *dev* in the index answer `403 {"ok":false,"reason":"dev mode only"}`
 while the desktop is not in dev mode (WebSocket commands are acked `ok:false`, reason
 `dev_mode_only`). They are features not yet approved for production.
