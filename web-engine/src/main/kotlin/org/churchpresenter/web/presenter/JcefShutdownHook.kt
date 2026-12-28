@@ -30,11 +30,10 @@ internal object JcefShutdownHook {
     }
 
     /** The JVM's registered shutdown hooks, or null when the JDK's table cannot be read. */
-    @Suppress("UNCHECKED_CAST")
     internal fun registeredHooks(): Set<Thread>? = runCatching {
         val table = Class.forName("java.lang.ApplicationShutdownHooks")
         val hooks = table.getDeclaredField("hooks").apply { isAccessible = true }
-        synchronized(table) { (hooks.get(null) as Map<Thread, Thread>).keys.toSet() }
+        synchronized(table) { (hooks.get(null) as Map<*, *>).keys.filterIsInstance<Thread>().toSet() }
     }.getOrNull()
 
     /** Whether [hook]'s task is a lambda of jcefmaven's, read from the thread's `holder.task`. */

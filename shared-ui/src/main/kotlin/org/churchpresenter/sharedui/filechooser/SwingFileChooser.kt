@@ -245,10 +245,9 @@ internal fun saveResult(returnCode: Int, chooser: JFileChooser): Path? =
  * EDT itself is an error — both are `invokeAndWait`'s own behaviour, unchanged.
  */
 internal fun <T> onEventDispatchThread(block: () -> T): T {
-    var result: T? = null
-    SwingUtilities.invokeAndWait { result = block() }
-    @Suppress("UNCHECKED_CAST")
-    return result as T
+    val result = ArrayList<T>(1)
+    SwingUtilities.invokeAndWait { result.add(block()) }
+    return result.single()
 }
 
 /**

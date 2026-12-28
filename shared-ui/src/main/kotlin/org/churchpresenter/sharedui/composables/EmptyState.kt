@@ -278,11 +278,11 @@ class FileDrop(private val onFiles: (List<File>) -> Unit) : DragAndDropTarget {
     }
 }
 
-@Suppress("UNCHECKED_CAST")
 private fun Transferable.droppedFiles(): List<File>? =
     takeIf { it.isDataFlavorSupported(DataFlavor.javaFileListFlavor) }
         ?.getTransferData(DataFlavor.javaFileListFlavor)
-        ?.let { it as? List<File> }
+        ?.let { it as? List<*> }
+        ?.filterIsInstance<File>()
         ?.takeIf { it.isNotEmpty() }
 
 @OptIn(ExperimentalComposeUiApi::class)
