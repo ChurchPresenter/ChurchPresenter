@@ -569,7 +569,9 @@ class CompanionServerQaModerationTest {
     @Test
     fun `the queue is an empty list rather than an error with no session open`() {
         // The moderator's page polls this on a timer. Between services it must render as empty.
-        assertEquals("[]", get("/api/qa/questions").text())
+        server.qaAdminPassword = "let-me-in"
+
+        assertEquals("[]", get("/api/qa/questions", password = "let-me-in").text())
     }
     // ── The password guard ──────────────────────────────────────────────────────
 
