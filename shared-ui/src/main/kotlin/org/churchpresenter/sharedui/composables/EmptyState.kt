@@ -289,7 +289,7 @@ private fun Transferable.droppedFiles(): List<File>? =
 private fun DragAndDropEvent.transferableOrNull(): Transferable? = readOrNull { awtTransferable }
 
 /** A drag whose data cannot be read is one this panel does not take. */
-@Suppress("SwallowedException", "TooGenericExceptionCaught")
+@Suppress("TooGenericExceptionCaught")
 private inline fun <T> readOrNull(read: () -> T?): T? = try {
     read()
 } catch (_: Exception) {
