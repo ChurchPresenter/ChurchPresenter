@@ -47,7 +47,7 @@ class SttSocketClient(
         // Both streams feed ONE utterance ("live") so the detector sees the transcript AND its
         // translation together (cross-language corroboration + shared sticky context). Using two ids
         // here previously split them into independent states that never combined.
-        // Payload parsing/windowing lives in SttPayload.kt, shared with the replay harness.
+        // Payload parsing/windowing lives in SttUpdate.kt, shared with the replay harness.
         socket.on("transcription_update") { args ->
             val payload = args.firstOrNull() as? JSONObject ?: return@on
             transcriptionUpdate(payload)?.let { u ->
