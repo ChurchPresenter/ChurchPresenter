@@ -19,7 +19,6 @@ import kotlinx.coroutines.runBlocking
 import org.churchpresenter.app.churchpresenter.ui.theme.themeCustomizationFrom
 import org.churchpresenter.app.churchpresenter.utils.AppWindowIcons
 import org.churchpresenter.app.churchpresenter.utils.WebEngineUse
-import org.churchpresenter.app.churchpresenter.utils.appTelemetryIdentity
 import org.churchpresenter.app.churchpresenter.utils.toleratingDisposedOwnerRace
 import org.churchpresenter.appsettings.AutoStartManager
 import org.churchpresenter.canvas.NetworkInputs
@@ -47,7 +46,6 @@ import org.churchpresenter.server.CalendarSyncService
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.SettingsManager
 import org.churchpresenter.settings.calendarFolder
-import org.churchpresenter.settings.signageFolder
 import org.churchpresenter.settings.utils.AppDataDir
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.settings.withBundledBible
@@ -55,12 +53,9 @@ import org.churchpresenter.sharedui.utils.DevFlags
 import org.churchpresenter.sharedui.utils.FfmpegBinary
 import org.churchpresenter.sharedui.utils.LocalSimulateMissingOutputs
 import org.churchpresenter.sharedui.utils.SystemFonts
-import org.churchpresenter.sharedui.utils.UsageEvents
-import org.churchpresenter.signage.hub.SignageHub
 import org.churchpresenter.statistics.asDurationRow
 import org.churchpresenter.telemetry.GpuInfo
 import org.churchpresenter.telemetry.LibraryTally
-import org.churchpresenter.telemetry.LiveMapReporter
 import org.churchpresenter.theme.LocalThemeCustomization
 import org.churchpresenter.theme.ThemeCustomization
 import org.churchpresenter.updater.StorePackage
@@ -292,6 +287,7 @@ fun main(args: Array<String>) {
     val offscreenWeb = startupSettings.projectionSettings.offscreenWebEnabled
     if (offscreenWeb) turnOffLinuxVsync()
     startCrashReporting(startupSettings.analyticsReportingEnabled)
+    applyAnalyticsSharing(startupSettings.analyticsReportingEnabled)
     reportIfInstallDamaged()
     StartupTimeline.mark("crash reporting started, install checked")
     // Every build says where the UI thread was stuck whenever it stops answering, and a release
@@ -319,35 +315,8 @@ fun main(args: Array<String>) {
     if (shouldBundleDefaultBible(startupSettings.bibleSettings)) bundleDefaultBible(startupSettings)
     StartupTimeline.mark("default Bible checked")
 
-    val unreportedEvents = UsageEvents.unreported()
-    val pendingUsageEvents = LiveMapReporter.eventsToReport(startupSettings, unreportedEvents)
-    val previousRun = UsageEvents.lastRun()
     val libraryTally = LibraryTally()
-    LiveMapReporter.pingOnOpen(
-        identity = appTelemetryIdentity,
-        installId = analyticsInstallId(startupSettings.analyticsReportingEnabled) { CrashReporter.installId() },
-        updateCheckInterval = startupSettings.updateCheckInterval,
-        setup = {
-            val library = launchLibrary(startupSettings, libraryTally)
-            LiveMapReporter.setupFacts(
-                startupSettings,
-                screenCount = library.screens,
-                songCounts = library.songs,
-                loadedBibles = library.bibles,
-                sessionMinutes = previousRun.sessionMinutes,
-                liveMinutes = previousRun.liveMinutes,
-                liveStalls = previousRun.liveStalls,
-                signageScreens = SignageHub.pairedScreensByPlatform(startupSettings.signageFolder().toPath()),
-            )
-        },
-        events = pendingUsageEvents,
-        onDelivered = {
-            // Everything that was waiting, not only what was sent: a linked instance leaves out the
-            // primary's share (see eventsToReport), and that share must not pile up for later.
-            UsageEvents.markReported(unreportedEvents)
-            if (!previousRun.isEmpty) UsageEvents.clearLastRun()
-        },
-    )
+    if (startupSettings.analyticsReportingEnabled) pingLiveMap(startupSettings, libraryTally)
 
     // One camera enumeration at startup, so a capture that fails before any picker has been opened
     // can still report what the machine had. A fifth of camera reports arrived carrying
@@ -494,6 +463,7 @@ private fun ApplicationScope.ChurchPresenterApp(
         VirtualOutputs(effectiveAppSettings)
         StartupEffect()
         SignageEffect()
+        AnalyticsSharingEffect()
         // The saved Simulate Missing Outputs tick counts only while dev mode is on.
         CompositionLocalProvider(
             LocalSimulateMissingOutputs provides (devMode && appSettings.projectionSettings.simulateMissingOutputs),
