@@ -3,7 +3,6 @@ package org.churchpresenter.bibleformats
 import org.w3c.dom.Element
 import org.w3c.dom.Node
 import java.io.File
-import javax.xml.parsers.DocumentBuilderFactory
 
 /**
  * Reads USFX — the XML scripture format published by eBible.org — into the same [ParsedBible] the
@@ -63,9 +62,7 @@ object UsfxToSpbConverter {
         rights: String = "",
         source: String = "",
     ): ParsedBible {
-        val factory = DocumentBuilderFactory.newInstance()
-        factory.isNamespaceAware = false
-        val doc = factory.newDocumentBuilder().parse(usfxFile)
+        val doc = safeDocumentBuilder().parse(usfxFile)
 
         val names = bookNamesFile?.takeIf { it.isFile }?.let { parseBookNames(it) } ?: emptyMap()
         val books = mutableListOf<BibleBook>()
@@ -86,9 +83,7 @@ object UsfxToSpbConverter {
 
     /** `<book code="GEN" abbr="Genesis" short="Genesis" long="Genesis"/>` → `GEN` to `Genesis`. */
     internal fun parseBookNames(file: File): Map<String, String> {
-        val factory = DocumentBuilderFactory.newInstance()
-        factory.isNamespaceAware = false
-        val doc = factory.newDocumentBuilder().parse(file)
+        val doc = safeDocumentBuilder().parse(file)
         val nodes = doc.getElementsByTagName("book")
         return (0 until nodes.length)
             .mapNotNull { nodes.item(it) as? Element }
