@@ -7,8 +7,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -30,11 +35,32 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
+/** What is wrong with a control for someone who cannot see it, or null: no name, no role, or no state. */
+private fun SemanticsNode.accessibilityProblem(): String? {
+    val description = config.getOrNull(SemanticsProperties.ContentDescription).orEmpty().joinToString(" ")
+    val text = config.getOrNull(SemanticsProperties.Text).orEmpty().joinToString(" ") { it.text }
+    val editable = config.getOrNull(SemanticsProperties.EditableText)
+    val name = listOf(description, text, editable?.text.orEmpty()).joinToString(" ").trim()
+    val role = config.getOrNull(SemanticsProperties.Role)
+    val toggled = config.getOrNull(SemanticsProperties.ToggleableState) != null
+    val selected = config.getOrNull(SemanticsProperties.Selected) != null
+    val problem = when {
+        name.isBlank() -> "no name"
+        role == null -> if (toggled || selected || editable != null) null else "no role"
+        role in setOf(Role.Checkbox, Role.Switch) && !toggled -> "a $role with no on or off state"
+        role in setOf(Role.RadioButton, Role.Tab) && !selected && !toggled -> "a $role not saying if chosen"
+        else -> null
+    }
+    return problem?.let { "'${name.take(60)}' at $boundsInRoot: $it" }
+}
+
 /**
  * Every dialog opened through the frame it is given: the window it asks for, and that closing that
  * window runs the dialog's own dismiss. The frame here draws the content in place and records what
  * was asked for -- a headless test cannot open the real `DialogWindow` -- and the dialogs' bodies
  * have suites of their own; this is the part around them.
+ *
+ * Each is also checked, as it opens, for controls a screen reader could not name or describe.
  */
 class DialogFramesTest {
 
@@ -58,6 +84,8 @@ class DialogFramesTest {
             val spec = frames.only()
             assertEquals(title, spec.title)
             resizable?.let { assertEquals(it, spec.resizable) }
+            val problems = onAllNodes(hasClickAction()).fetchSemanticsNodes().mapNotNull { it.accessibilityProblem() }
+            assertTrue(problems.isEmpty(), "$title:\n${problems.joinToString("\n")}")
             spec.onClose()
             waitForIdle()
             assertEquals(1, frames.dismissed, "closing the window dismisses the dialog")

@@ -33,6 +33,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -81,7 +84,8 @@ internal fun Segment(label: String, selected: Boolean, enabled: Boolean = true, 
             .alpha(if (enabled) 1f else DISABLED_SEGMENT_ALPHA)
             .clip(AppTheme.shapes.chip)
             .background(if (selected) AppTheme.colors.primary else Color.Transparent)
-            .tabClick(enabled = enabled, onClick = onClick)
+            .tabClick(enabled = enabled, role = Role.Tab, onClick = onClick)
+            .semantics { this.selected = selected }
             .padding(horizontal = 11.dp),
         contentAlignment = Alignment.Center,
     ) {
@@ -121,7 +125,8 @@ internal fun CategoryPill(label: String, selected: Boolean, onClick: () -> Unit)
                 if (selected) AppTheme.colors.primary else AppTheme.colors.outlineVariant,
                 AppTheme.shapes.tile,
             )
-            .chipClick(onClick = onClick)
+            .chipClick(role = Role.Tab, onClick = onClick)
+            .semantics { this.selected = selected }
             .padding(horizontal = 9.dp),
         contentAlignment = Alignment.Center,
     ) {
@@ -158,7 +163,8 @@ internal fun PresetButton(label: String, selected: Boolean, modifier: Modifier =
                 if (selected) AppTheme.colors.primary else AppTheme.colors.outlineVariant,
                 AppTheme.shapes.chip,
             )
-            .buttonClick(onClick = onClick),
+            .buttonClick(role = Role.RadioButton, onClick = onClick)
+            .semantics { this.selected = selected },
         contentAlignment = Alignment.Center,
     ) {
         Text(
@@ -202,7 +208,8 @@ internal fun SwatchTile(
                     if (selected) AppTheme.colors.primary else Color.Transparent,
                     AppTheme.shapes.control,
                 )
-                .clickable(onClick = onClick),
+                .clickable(role = Role.RadioButton, onClick = onClick)
+                .semantics { this.selected = selected },
             contentAlignment = Alignment.Center,
         ) {
             fill()

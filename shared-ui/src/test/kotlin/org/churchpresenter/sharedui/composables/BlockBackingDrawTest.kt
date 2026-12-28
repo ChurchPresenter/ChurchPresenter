@@ -63,6 +63,32 @@ class BlockBackingDrawTest {
     }
 
     @Test
+    fun `a plate with width but no height paints nothing`() {
+        val flat = TextBackdrop(lineBackground = true, lineBackgroundColor = red, borderPadding = 0)
+        val image = draw(Rect(30f, 50f, 70f, 50f), flat)
+        assertEquals(0f, image.at(50, 50).alpha)
+    }
+
+    @Test
+    fun `a filled and bordered plate paints both`() {
+        val image = draw(
+            Rect(20f, 20f, 80f, 80f),
+            TextBackdrop(
+                lineBackground = true,
+                lineBackgroundColor = red,
+                lineBackgroundOpacity = 100,
+                border = true,
+                borderColor = red,
+                borderOpacity = 100,
+                borderWidth = 4,
+                borderPadding = 0,
+            ),
+        )
+        assertEquals(Color.Red, image.at(50, 50))
+        assertTrue(image.at(19, 50).red > 0.9f)
+    }
+
+    @Test
     fun `a border too thick for its plate draws no stroke`() {
         val image = draw(
             Rect(50f, 50f, 51f, 51f),

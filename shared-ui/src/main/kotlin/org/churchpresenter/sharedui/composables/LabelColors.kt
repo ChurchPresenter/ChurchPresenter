@@ -19,6 +19,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -191,7 +194,8 @@ private fun LabelColorColumn(
                         .background(background)
                         .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.swatch)
                         .testTag("${tagPrefix}_$index")
-                        .clickable { onPick(pair) },
+                        .clickable(role = Role.Button) { onPick(pair) }
+                        .semantics { contentDescription = pair.background },
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(

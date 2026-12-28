@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -230,7 +231,7 @@ private fun OutputTileCard(
             .clip(shape)
             .background(if (mine) scheme.surfaceContainerHigh else palette.card)
             .border(if (mine) 2.dp else 1.dp, if (mine) scheme.primary else palette.cardBorder, shape)
-            .clickable(enabled = !tile.notUsed, onClick = onClick)
+            .clickable(enabled = !tile.notUsed, role = Role.Button, onClick = onClick)
             .testTag(outputTileTag(tile.kind, tile.index))
             .padding(12.dp),
         verticalAlignment = Alignment.CenterVertically,
