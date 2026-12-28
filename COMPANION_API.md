@@ -218,6 +218,7 @@ registers them; `{name}` is a path parameter.
 
 | Route | Auth | Dev mode | Notes |
 |-------|------|----------|-------|
+| `GET /api/signage/secure-port` | — | dev | The port of the encrypted signage link |
 | `WS /api/signage/ws` | Player token | dev | The player's control channel; see [Signage Players](#signage-players) |
 | `GET /api/signage/instance` | Player token | dev | Which computer this is, as plain text, to a player connected to several |
 | `GET /api/signage/manifest` | Player token | dev | Its manifest; version in `ETag` |
@@ -1702,6 +1703,11 @@ on while the desktop's Signage tab is shown (it starts hidden). The server adver
 the mobile app, finds it without an address. A player that reaches it with signage off is answered
 as below.
 
+- `GET /api/signage/secure-port` — the port, as text, on which the routes below are also served over
+  TLS; `404` while that link is closed. A player with a token asks `POST /api/signage/prove` there
+  first, without the token (`{"playerId","nonce"}`, answered `{"proofs":[…]}`), to check this computer
+  knows its screen. A screen that has connected that way is refused here with `403`. The signage repo's
+  `docs/PROTOCOL.md` describes the proof and the `new_token` message.
 - `WS /api/signage/ws` — the player's first message is `hello`. An unpaired player is answered
   `pairing_pending` and listed in the Signage tab with the code its TV shows; on approval it is sent
   `paired` with its token and reconnects with it. A paired player is sent `manifest_changed`,

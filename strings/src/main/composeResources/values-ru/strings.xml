@@ -4094,6 +4094,7 @@
     <string name="signage_looking">Поиск…</string>
     <string name="signage_last_seen">был в сети %1$s</string>
     <string name="signage_last_seen_at">был в сети %1$s в %2$s</string>
+    <string name="signage_not_encrypted">Соединение не зашифровано. Обновите плеер этого экрана.</string>
     <string name="signage_waiting_hint">Проверьте, что экран включён и находится в той же сети, что и этот компьютер.</string>
     <string name="signage_age_now">только что</string>
     <string name="signage_age_minutes">%1$d мин назад</string>

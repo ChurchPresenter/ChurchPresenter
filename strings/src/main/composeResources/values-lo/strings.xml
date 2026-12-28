@@ -4133,6 +4133,7 @@
     <string name="signage_looking">ກຳລັງຊອກຫາ…</string>
     <string name="signage_last_seen">ເຫັນຄັ້ງສຸດທ້າຍ %1$s</string>
     <string name="signage_last_seen_at">ເຫັນຄັ້ງສຸດທ້າຍ %1$s ເວລາ %2$s</string>
+    <string name="signage_not_encrypted">ການເຊື່ອມຕໍ່ຂອງມັນບໍ່ໄດ້ເຂົ້າລະຫັດ. ອັບເດດເຄື່ອງຫຼິ້ນຂອງມັນ.</string>
     <string name="signage_waiting_hint">ກວດເບິ່ງວ່າຈໍເປີດຢູ່ ແລະ ຢູ່ໃນເຄືອຂ່າຍດຽວກັນກັບຄອມພິວເຕີນີ້.</string>
     <string name="signage_age_now">ຫາກໍ່ນີ້</string>
     <string name="signage_age_minutes">%1$d ນາທີກ່ອນ</string>

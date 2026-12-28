@@ -53,7 +53,7 @@ class SignageLinksScreenshotTest {
         ready = true,
         copying = listOf("Easter"),
     )
-    private val screen = PairedScreen("p", "Lobby", "h", Platform.LINUX_ARM64, "26.0.31", 1920, 1080, 0)
+    private val screen = PairedScreen("p", "Lobby", "h", Platform.LINUX_ARM64, "26.0.31", 1920, 1080, 0, secure = true)
     private val link = ScreenLink(
         "192.168.2.78",
         0,
@@ -69,13 +69,19 @@ class SignageLinksScreenshotTest {
     }
 
     @Composable
-    private fun Card(link: ScreenLink) = Box(Modifier.width(CARD_WIDTH.dp)) {
-        ScreenCard(ScreenRowState(screen, link, folder), ScreenActions({ _, _ -> }, {}, { _, _ -> }, {}))
+    private fun Card(link: ScreenLink, shown: PairedScreen = screen) = Box(Modifier.width(CARD_WIDTH.dp)) {
+        ScreenCard(ScreenRowState(shown, link, folder), ScreenActions({ _, _ -> }, {}, { _, _ -> }, {}))
     }
 
     private fun result(at15: Double, at30: Double, cpu: Double, temp: Double?) = PlayerMessage.WebTestResult(
         listOf(WebTestRun(15, at15, cpu * HALF, temp), WebTestRun(30, at30, cpu, temp)),
     )
+
+    /** A player from before the encrypted link: the card says so. */
+    @Test
+    fun `a screen still on the plain link`() = captureComponent(SECTION, "card_not_encrypted") {
+        Card(link, screen.copy(secure = false))
+    }
 
     @Test
     fun `every kind of playlist`() = captureComponent(SECTION, "playlists") { Panel() }

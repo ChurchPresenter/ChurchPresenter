@@ -318,6 +318,7 @@ private fun RowScope.ScreenDetails(
         UpdateLine(row)
         WebTestLine(row)
         UnplayableLine(row)
+        NotEncryptedLine(row)
         Spacer(Modifier.height(2.dp))
         // Side by side where the card is wide enough; the button moves under the picker where it is not.
         FlowRow(

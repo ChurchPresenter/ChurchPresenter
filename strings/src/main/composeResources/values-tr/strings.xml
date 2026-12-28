@@ -4134,6 +4134,7 @@
     <string name="signage_looking">Aranıyor…</string>
     <string name="signage_last_seen">son görülme %1$s</string>
     <string name="signage_last_seen_at">son görülme %1$s, %2$s</string>
+    <string name="signage_not_encrypted">Bağlantısı şifreli değil. Oynatıcısını güncelleyin.</string>
     <string name="signage_waiting_hint">Ekranın açık ve bu bilgisayarla aynı ağda olduğunu kontrol edin.</string>
     <string name="signage_age_now">az önce</string>
     <string name="signage_age_minutes">%1$d dk önce</string>

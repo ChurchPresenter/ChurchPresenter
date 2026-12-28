@@ -4135,6 +4135,7 @@
     <string name="signage_looking">Meklē…</string>
     <string name="signage_last_seen">pēdējoreiz redzēts %1$s</string>
     <string name="signage_last_seen_at">pēdējoreiz redzēts %1$s plkst. %2$s</string>
+    <string name="signage_not_encrypted">Tā savienojums nav šifrēts. Atjauniniet tā atskaņotāju.</string>
     <string name="signage_waiting_hint">Pārbaudiet, vai ekrāns ir ieslēgts un tajā pašā tīklā, kur šis dators.</string>
     <string name="signage_age_now">tikko</string>
     <string name="signage_age_minutes">pirms %1$d min</string>

@@ -4118,6 +4118,7 @@
     <string name="signage_looking">Buscándola…</string>
     <string name="signage_last_seen">vista por última vez %1$s</string>
     <string name="signage_last_seen_at">vista por última vez %1$s a las %2$s</string>
+    <string name="signage_not_encrypted">Su conexión no está cifrada. Actualice su reproductor.</string>
     <string name="signage_waiting_hint">Compruebe que la pantalla está encendida y en la misma red que este equipo.</string>
     <string name="signage_age_now">ahora mismo</string>
     <string name="signage_age_minutes">hace %1$d min</string>
