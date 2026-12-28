@@ -84,7 +84,7 @@ sealed class CalendarSyncStatus {
  */
 class CalendarSyncService(
     private val folder: File,
-    private val songFolder: File?,
+    songFolder: File?,
     private val settings: () -> CalendarSyncSettings,
     private val saveSettings: (CalendarSyncSettings) -> Unit,
     private val transport: RelayTransport = HttpRelayTransport(),
@@ -113,10 +113,11 @@ class CalendarSyncService(
 
     private val watcher = CalendarFileWatcher(folder, io)
     private val lock = Mutex()
+    private val songs = CalendarSongs(songFolder)
     private val relay =
         CalendarRelayAccess(
             folder,
-            songFolder,
+            songs,
             settings,
             saveSettings,
             transport,
@@ -167,6 +168,7 @@ class CalendarSyncService(
                 while (coroutineContext.isActive) {
                     _nextPullAt.value = now().plusMillis(pullIntervalMs)
                     delay(pullIntervalMs)
+                    withContext(io) { songs.refresh() }
                     if (registerIfNeeded()) {
                         syncNow()
                         pushCatalog()

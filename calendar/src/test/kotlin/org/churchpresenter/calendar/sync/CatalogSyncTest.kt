@@ -9,6 +9,7 @@ import java.time.LocalDate
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -119,6 +120,24 @@ class CatalogSyncTest {
 
         assertEquals(2, sync().push("desk-token"))
         assertTrue(relay.records.getValue("catalog:Hymnal-cf49adf4").keepUntil > before)
+    }
+
+    @Test
+    fun `a library the relay takes only part of is finished on the next pass, not started over`() {
+        songs = List(5) { SongItem(number = "1", title = "Song $it", songbook = "Book $it") }
+        var allowed = 3
+        val limited = RelayTransport { method, url, headers, body ->
+            if (allowed-- > 0) relay.send(method, url, headers, body) else RelayReply(429, "{}")
+        }
+        val limitedClient = RelayClient("https://relay.example", "inst", "install-A", limited)
+        val pass = CatalogSync(store, limitedClient, sealing, { songs }, seconds, { today }, { now })
+
+        assertFailsWith<RelayFailure.Rejected> { pass.push("desk-token") }
+        assertEquals(3, relay.records.size)
+
+        allowed = 3
+        assertEquals(2, pass.push("desk-token"))
+        assertEquals(5, relay.records.size)
     }
 
     @Test

@@ -69,21 +69,24 @@ class CatalogSync(
         val at = now()
         var changed = 0
 
-        for ((id, record) in records) {
-            val hash = sha256(json.encodeToString(CatalogRecord.serializer(), record))
-            if (!due(state.pushed[id], hash, at)) continue
-            val sealed = sealing.sealCatalog(id, record, today())
-            client.putRecord(token, sealed, ifRev = 0)
-            next[id] = PushedCatalogPart(hash = hash, at = at.toString(), keepUntil = sealed.keepUntil)
-            changed++
-        }
-        for (gone in state.pushed.keys - records.keys) {
-            client.deleteRecord(token, gone)
-            next.remove(gone)
-            changed++
-        }
-        if (next != state.pushed || loaded == null) {
-            store.save(CatalogSyncState(sealing.instanceId, next))
+        try {
+            for ((id, record) in records) {
+                val hash = sha256(json.encodeToString(CatalogRecord.serializer(), record))
+                if (!due(state.pushed[id], hash, at)) continue
+                val sealed = sealing.sealCatalog(id, record, today())
+                client.putRecord(token, sealed, ifRev = 0)
+                next[id] = PushedCatalogPart(hash = hash, at = at.toString(), keepUntil = sealed.keepUntil)
+                changed++
+            }
+            for (gone in state.pushed.keys - records.keys) {
+                client.deleteRecord(token, gone)
+                next.remove(gone)
+                changed++
+            }
+        } finally {
+            // Also when the relay stopped the pass part-way: a library of more books than it takes in
+            // a minute carries on from here next round, where it once started over every time.
+            if (next != state.pushed || loaded == null) store.save(CatalogSyncState(sealing.instanceId, next))
         }
         return changed
     }
