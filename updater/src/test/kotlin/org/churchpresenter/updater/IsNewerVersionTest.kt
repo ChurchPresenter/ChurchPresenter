@@ -1,7 +1,3 @@
-// The file is named for the class under test, UpdateChecker; UpdateCheckIntervalTest moved to
-// :settings with the enum, leaving one declaration whose name no longer matches the file.
-@file:Suppress("MatchingDeclarationName")
-
 package org.churchpresenter.updater
 
 import kotlin.test.Test

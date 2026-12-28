@@ -22,7 +22,7 @@ import kotlin.math.roundToInt
  *
  * Text shaping mirrors the live socket path exactly: both tracks are windowed with
  * [org.churchpresenter.bibleengine.socket.windowedText] (last two finalized rows + in-progress), the same function
- * `SttSocketClient` uses via SttPayload.kt.
+ * `SttSocketClient` uses via SttUpdate.kt.
  *
  * NOTE on fidelity: the db stores finalized rows (plus optionally in-progress snapshots via
  * `is_final = 0`); the live session also saw transient partials that were never persisted, so a
