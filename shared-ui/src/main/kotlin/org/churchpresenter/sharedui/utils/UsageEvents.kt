@@ -212,6 +212,23 @@ open class UsageEventStore(private val fileProvider: () -> File) {
 
     private val lock = Any()
 
+    /** Set once counting has been off in this run, whose length would otherwise include that time. */
+    @Volatile
+    private var stoppedThisRun = false
+
+    /** Whether anything is counted. Turning it off writes off everything not reported yet. */
+    @Volatile
+    var counting: Boolean = true
+        set(enabled) {
+            field = enabled
+            if (enabled) return
+            stoppedThisRun = true
+            write { log ->
+                log.markingReported(log.unreported())
+                    .copy(lastSessionMinutes = 0, lastLiveMinutes = 0, lastLiveStalls = 0)
+            }
+        }
+
     /**
      * Applies [change] to the file on the store's writer thread.
      *
@@ -241,7 +258,7 @@ open class UsageEventStore(private val fileProvider: () -> File) {
 
     /** Records one occurrence of [event]. */
     fun record(event: UsageEvent, times: Int = 1) {
-        if (times > 0) write { it.recording(event, times) }
+        if (counting && times > 0) write { it.recording(event, times) }
     }
 
     /**
@@ -253,6 +270,7 @@ open class UsageEventStore(private val fileProvider: () -> File) {
      * "services where this was connected", which is the question actually being asked.
      */
     fun recordOncePerRun(event: UsageEvent) {
+        if (!counting) return
         val first = synchronized(recordedThisRun) { recordedThisRun.add(event) }
         if (first) write { it.recording(event) }
     }
@@ -266,6 +284,7 @@ open class UsageEventStore(private val fileProvider: () -> File) {
      * the count is meaningless and only the first time says anything.
      */
     fun recordOncePerInstall(event: UsageEvent) {
+        if (!counting) return
         write { log -> if ((log.total[event.name] ?: 0) == 0) log.recording(event) else null }
     }
 
@@ -275,7 +294,7 @@ open class UsageEventStore(private val fileProvider: () -> File) {
      * minute, nothing live -- leaves the last one's record waiting.
      */
     fun recordRun(run: RunRecord) {
-        if (run.isEmpty) return
+        if (run.isEmpty || stoppedThisRun) return
         write {
             it.copy(
                 lastSessionMinutes = run.sessionMinutes,

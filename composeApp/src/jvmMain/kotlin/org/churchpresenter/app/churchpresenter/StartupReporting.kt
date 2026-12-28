@@ -1,13 +1,21 @@
 package org.churchpresenter.app.churchpresenter
 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import org.churchpresenter.app.churchpresenter.utils.appTelemetryIdentity
 import org.churchpresenter.diagnostics.BuildIdentity
 import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.signageFolder
+import org.churchpresenter.sharedui.utils.UsageEventStore
+import org.churchpresenter.sharedui.utils.UsageEvents
+import org.churchpresenter.signage.hub.SignageHub
 import org.churchpresenter.songs.bundledSongCount
 import org.churchpresenter.telemetry.LibraryTally
 import org.churchpresenter.telemetry.LiveMapReporter
 import org.churchpresenter.telemetry.mostSongs
+import org.churchpresenter.updater.UpdateChecker
 import java.io.File
 
 /*
@@ -58,6 +66,51 @@ internal suspend fun launchLibrary(settings: AppSettings, tally: LibraryTally): 
     Log.info("Startup", line)
     CrashReporter.breadcrumb(line, category = "lifecycle")
     return library
+}
+
+/** Follows the user's analytics setting: with sharing off nothing is counted and nothing is sent. */
+internal fun applyAnalyticsSharing(sharing: Boolean, events: UsageEventStore = UsageEvents) {
+    events.counting = sharing
+    UpdateChecker.countsDownloads = sharing
+    if (!sharing) LiveMapReporter.cancelPending()
+}
+
+/** Keeps [applyAnalyticsSharing] current while the app runs. */
+@Composable
+internal fun AppRootState.AnalyticsSharingEffect() {
+    val sharing = appSettings.analyticsReportingEnabled
+    LaunchedEffect(sharing) { applyAnalyticsSharing(sharing) }
+}
+
+/** Sends the launch ping to the live map, with the setup facts and the usage events not yet reported. */
+internal fun pingLiveMap(settings: AppSettings, libraryTally: LibraryTally) {
+    val unreportedEvents = UsageEvents.unreported()
+    val previousRun = UsageEvents.lastRun()
+    LiveMapReporter.pingOnOpen(
+        identity = appTelemetryIdentity,
+        installId = CrashReporter.installId(),
+        updateCheckInterval = settings.updateCheckInterval,
+        setup = {
+            val library = launchLibrary(settings, libraryTally)
+            LiveMapReporter.setupFacts(
+                settings,
+                screenCount = library.screens,
+                songCounts = library.songs,
+                loadedBibles = library.bibles,
+                sessionMinutes = previousRun.sessionMinutes,
+                liveMinutes = previousRun.liveMinutes,
+                liveStalls = previousRun.liveStalls,
+                signageScreens = SignageHub.pairedScreensByPlatform(settings.signageFolder().toPath()),
+            )
+        },
+        events = LiveMapReporter.eventsToReport(settings, unreportedEvents),
+        onDelivered = {
+            // Everything that was waiting, not only what was sent: a linked instance leaves out the
+            // primary's share (see eventsToReport), and that share must not pile up for later.
+            UsageEvents.markReported(unreportedEvents)
+            if (!previousRun.isEmpty) UsageEvents.clearLastRun()
+        },
+    )
 }
 
 /**

@@ -79,6 +79,10 @@ object UpdateChecker {
     @Volatile
     private var identity = UpdaterIdentity()
 
+    /** Whether a started download is counted on the website; follows the user's analytics setting. */
+    @Volatile
+    var countsDownloads: Boolean = true
+
     /** Tells the updater which build is running. `Main.kt` calls it once, before any check. */
     fun initialize(identity: UpdaterIdentity) {
         this.identity = identity
@@ -217,7 +221,7 @@ object UpdateChecker {
      * LiveMapReporter uses for ?src=dev.
      */
     fun reportDownloadStarted(version: String) {
-        reportDownloadStarted(version, identity)
+        if (countsDownloads) reportDownloadStarted(version, identity)
     }
 
     /**

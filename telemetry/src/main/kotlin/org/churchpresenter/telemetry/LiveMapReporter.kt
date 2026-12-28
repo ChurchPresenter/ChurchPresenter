@@ -8,6 +8,7 @@ import io.ktor.client.request.header
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.churchpresenter.profiles.FileManager
@@ -255,15 +256,12 @@ object LiveMapReporter {
 
     /**
      * @param installId Stable anonymous install id, sent as the X-Install-Id
-     * header so the server dedupes repeat launches to one row per install. Pass
-     * null (the default) to opt out — the server then falls back to a coarse
-     * geo-grid dedupe. Callers should only pass an id when analytics is enabled.
+     * header so the server dedupes repeat launches to one row per install. With
+     * null (the default) the server falls back to a coarse geo-grid dedupe.
+     * The app calls this only when the user shares analytics.
      * @param updateCheckInterval The user's configured UpdateCheckInterval
-     * setting (see UpdateChecker.kt), sent as-is — this is informational only,
-     * not tied to analytics opt-in/out.
-     * @param setup Anonymous counts and booleans describing the setup — see [SetupFacts]. Like
-     * [updateCheckInterval] this carries nothing that identifies an install, so it is not tied to
-     * the analytics opt-in either; the install id above still is.
+     * setting (see UpdateChecker.kt), sent as-is — this is informational only.
+     * @param setup Anonymous counts and booleans describing the setup — see [SetupFacts].
      * @param events [UsageEvent] counts that have happened since the last delivered ping — see
      * [UsageEventStore]. The ping itself is the record that a session started; these are the record
      * of what was done in the sessions before it.
@@ -296,6 +294,11 @@ object LiveMapReporter {
             )
             if (send(url, installId)) onDelivered()
         }
+    }
+
+    /** Drops a ping that has not gone out yet, retries included. */
+    fun cancelPending() {
+        scope.coroutineContext.cancelChildren()
     }
 
     /** @return true once the server has taken the ping, false if every attempt failed. */
