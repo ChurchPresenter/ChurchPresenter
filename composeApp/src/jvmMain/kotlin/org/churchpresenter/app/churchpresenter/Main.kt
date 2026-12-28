@@ -43,6 +43,7 @@ import org.churchpresenter.outputguard.runOutputGuard
 import org.churchpresenter.presentationengine.fonts.SlideFontRegistry
 import org.churchpresenter.profiles.LocalDevelopmentBuild
 import org.churchpresenter.server.CalendarSyncService
+import org.churchpresenter.server.deleteOldCertificateFiles
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.SettingsManager
 import org.churchpresenter.settings.calendarFolder
@@ -207,11 +208,12 @@ private fun setLatchedSystemProperties() {
 }
 
 /**
- * Work that only saves a first use some time, each on its own daemon thread so none of it is on the
- * path that opens the window: the login-item registration, and the font stack.
+ * Work that nothing waits on, each on its own daemon thread so none of it is on the path that opens
+ * the window: the login-item registration, clearing out old certificate files, and the font stack.
  */
 private fun startBackgroundWarmups() {
     Thread { AutoStartManager.syncRegistration() }.apply { isDaemon = true }.start()
+    Thread { deleteOldCertificateFiles() }.apply { isDaemon = true }.start()
 
     // Warm-up only, and the whole of it is optional: what it saves is the first font picker
     // enumerating the machine's fonts on the UI thread. It is wrapped because everything in it goes

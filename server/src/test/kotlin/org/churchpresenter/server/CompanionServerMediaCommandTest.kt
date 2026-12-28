@@ -5,8 +5,6 @@ import io.ktor.client.engine.cio.CIO
 import io.ktor.client.plugins.websocket.WebSockets
 import io.ktor.client.plugins.websocket.webSocket
 import io.ktor.client.request.get
-import io.ktor.client.statement.HttpResponse
-import io.ktor.http.HttpStatusCode
 import io.ktor.websocket.Frame
 import io.ktor.websocket.readText
 import kotlinx.coroutines.CoroutineScope
@@ -218,25 +216,5 @@ class CompanionServerMediaCommandTest {
         server.updatePresentationRemoteSettings(PresentationRemoteSettings(remoteControlEnabled = true), "b")
         server.updatePresentationRemoteSettings(PresentationRemoteSettings(remoteControlEnabled = false), "")
         // Asserted by not throwing: only the on-to-off edge does any work.
-    }
-
-    // ── CA certificate ────────────────────────────────────────────────────────
-
-    @Test
-    fun `the CA certificate endpoints answer, or say why they cannot`() {
-        // In plain-HTTP fallback there is no certificate to serve, and the 404 carries the reason
-        // so a phone that cannot install it is not left guessing.
-        for (path in listOf("/ca.crt", "/ca.pem")) {
-            val client = HttpClient(CIO)
-            val response: HttpResponse = try {
-                runBlocking { client.get("http://127.0.0.1:$port$path") }
-            } finally {
-                client.close()
-            }
-            assertTrue(
-                response.status == HttpStatusCode.OK || response.status == HttpStatusCode.NotFound,
-                "$path answered ${response.status}",
-            )
-        }
     }
 }
