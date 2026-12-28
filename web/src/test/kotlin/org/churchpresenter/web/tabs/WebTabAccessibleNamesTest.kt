@@ -2,6 +2,7 @@
 
 package org.churchpresenter.web.tabs
 
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -23,6 +24,20 @@ class WebTabAccessibleNamesTest {
         config.getOrNull(SemanticsProperties.EditableText)?.text,
     ).joinToString(" ").trim()
 
+    /** What is wrong with a control's role, or null: none at all, or one that says on or off and no state to say. */
+    private fun SemanticsNode.roleProblem(): String? {
+        val role = config.getOrNull(SemanticsProperties.Role)
+        val toggled = config.getOrNull(SemanticsProperties.ToggleableState) != null
+        val selected = config.getOrNull(SemanticsProperties.Selected) != null
+        val field = config.getOrNull(SemanticsProperties.EditableText) != null
+        return when {
+            role == null -> if (toggled || selected || field) null else "no role"
+            role in setOf(Role.Checkbox, Role.Switch) && !toggled -> "a $role with no on or off state"
+            role in setOf(Role.RadioButton, Role.Tab) && !selected && !toggled -> "a $role not saying if chosen"
+            else -> null
+        }
+    }
+
     private fun ComposeUiTest.assertEveryControlNamed() {
         val unnamed = onAllNodes(hasClickAction()).fetchSemanticsNodes()
             .filter { it.name().isBlank() }
@@ -31,6 +46,9 @@ class WebTabAccessibleNamesTest {
             unnamed.isEmpty(),
             "${unnamed.size} controls have no accessible name:\n${unnamed.joinToString("\n")}",
         )
+        val wrong = onAllNodes(hasClickAction()).fetchSemanticsNodes()
+            .mapNotNull { node -> node.roleProblem()?.let { "${node.name()}: $it" } }
+        assertTrue(wrong.isEmpty(), wrong.joinToString("\n"))
     }
 
     @Test

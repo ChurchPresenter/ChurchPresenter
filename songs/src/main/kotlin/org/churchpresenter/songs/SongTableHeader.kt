@@ -38,6 +38,7 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.isSecondary
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
@@ -203,7 +204,7 @@ private fun SongListScope.SongActionHeaderCell(
             .background(cellBg, shape = AppTheme.shapes.xs)
             .then(
                 if (isSortable) {
-                    Modifier.keyboardFocusRing(AppTheme.shapes.xs).clickable { onSortChange(sk) }
+                    Modifier.keyboardFocusRing(AppTheme.shapes.xs).clickable(role = Role.Button) { onSortChange(sk) }
                 } else {
                     Modifier
                 },
@@ -264,7 +265,7 @@ private fun SongListScope.SongDataHeaderCell(
             .background(cellBg, shape = AppTheme.shapes.xs)
             .then(
                 if (isSortable) {
-                    Modifier.keyboardFocusRing(AppTheme.shapes.xs).clickable { onSortChange(sk) }
+                    Modifier.keyboardFocusRing(AppTheme.shapes.xs).clickable(role = Role.Button) { onSortChange(sk) }
                 } else {
                     Modifier
                 },
