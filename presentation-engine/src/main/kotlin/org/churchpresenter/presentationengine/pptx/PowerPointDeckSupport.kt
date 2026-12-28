@@ -75,16 +75,14 @@ internal object PowerPointDeckSupport {
             pkg.parts.asSequence()
                 .filter { it.contentType.contains("font", ignoreCase = true) }
                 .forEach { registerFontPart(it) }
-        } catch (_: Exception) {
-        }
+        } catch (_: Exception) { /* Without its embedded fonts the deck is drawn with substitutes. */ }
     }
 
     /** One embedded font; a payload that cannot be read is skipped rather than failing the deck. */
     private fun registerFontPart(part: PackagePart) {
         try {
             SlideFontRegistry.registerFontStream(part.inputStream)
-        } catch (_: Exception) {
-        }
+        } catch (_: Exception) { /* This font is substituted; the rest of the deck is unaffected. */ }
     }
 
     fun readMetadata(file: File): PowerPointMetadataResult {

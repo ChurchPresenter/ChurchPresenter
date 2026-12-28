@@ -8,6 +8,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.utils.folderStamps
 import org.churchpresenter.sharedui.utils.pollForChanges
@@ -87,6 +88,7 @@ class SongFolderWatcher(
                         StandardWatchEventKinds.ENTRY_MODIFY,
                     )
                 } catch (_: Exception) {
+                    Log.warn("songs", "Could not watch a song folder; its changes will not be picked up")
                 }
                 val subdirs = dir.listFiles { file -> file.isDirectory } ?: emptyArray()
                 for (subdir in subdirs) {

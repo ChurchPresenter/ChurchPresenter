@@ -212,8 +212,7 @@ object CrashReporter {
             addShutdownHook = {
                 try {
                     Runtime.getRuntime().addShutdownHook(Thread(it))
-                } catch (_: IllegalStateException) {
-                }
+                } catch (_: IllegalStateException) { /* The JVM is already shutting down. */ }
             },
         )
 
@@ -312,10 +311,12 @@ object CrashReporter {
         try {
             runningFile.parentFile?.mkdirs()
             runningFile.createNewFile()
-        } catch (_: Exception) {}
+        } catch (_: Exception) { /* Crash bookkeeping is best effort. */ }
 
         // Delete lock file on clean exit
-        addShutdownHook { try { runningFile.delete() } catch (_: Exception) {} }
+        addShutdownHook {
+            try { runningFile.delete() } catch (_: Exception) { /* Crash bookkeeping is best effort. */ }
+        }
     }
 
     /** Puts a crash the process is about to end on on record, delivered before the caller exits. */
@@ -325,7 +326,7 @@ object CrashReporter {
         writeCrashKind(classifyCrash(throwable))
         writeCrashLog(throwable, context, fatal = true)
         // Flush Sentry synchronously so the event is delivered before the JVM exits
-        try { Sentry.flush(FLUSH_TIMEOUT_MS) } catch (_: Exception) {}
+        try { Sentry.flush(FLUSH_TIMEOUT_MS) } catch (_: Exception) { /* Reporting must never break the app. */ }
     }
 
     /**
@@ -367,7 +368,7 @@ object CrashReporter {
                 if (fingerprint.isNotEmpty()) fingerprints = fingerprint
             }
             Sentry.captureEvent(event)
-        } catch (_: Exception) {}
+        } catch (_: Exception) { /* Reporting must never break the app. */ }
     }
 
     /**
@@ -386,7 +387,7 @@ object CrashReporter {
                 extras.forEach { (k, v) -> setExtra(k, v) }
             }
             Sentry.captureEvent(event)
-        } catch (_: Exception) {}
+        } catch (_: Exception) { /* Reporting must never break the app. */ }
     }
 
     /**
@@ -406,7 +407,9 @@ object CrashReporter {
         val file = UncleanExit.newestCrashFile(crashFileFolders, previousStartMs)
         val summary = file?.let(UncleanExit::read)?.let(UncleanExit::summary).orEmpty()
         if (file != null && file.parentFile != crashDir) {
-            try { file.copyTo(File(crashDir, file.name), overwrite = true) } catch (_: Exception) {}
+            try { file.copyTo(File(crashDir, file.name), overwrite = true) } catch (_: Exception) {
+                // Only a copy; the original stays.
+            }
         }
         val kind = if (file != null) UncleanExit.NATIVE_CRASH else UncleanExit.NO_CRASH_FILE
         val cause = UncleanExit.cause(summary)
@@ -511,7 +514,7 @@ object CrashReporter {
     internal fun writeCrashCount(count: Int) = try {
         crashCountFile.parentFile?.mkdirs()
         crashCountFile.writeText(count.toString())
-    } catch (_: Exception) { }
+    } catch (_: Exception) { /* Crash bookkeeping is best effort. */ }
 
     /**
      * Reads the kind the previous run recorded and clears it, so a kind is consumed exactly once
@@ -527,7 +530,7 @@ object CrashReporter {
     internal fun writeCrashKind(kind: CrashKind) = try {
         crashKindFile.parentFile?.mkdirs()
         crashKindFile.writeText(kind.name)
-    } catch (_: Exception) { }
+    } catch (_: Exception) { /* Crash bookkeeping is best effort. */ }
 
     /**
      * Anonymous, stable per-install ID, creating it on first access. Exposed so
@@ -556,7 +559,7 @@ object CrashReporter {
         try {
             if (!Sentry.isEnabled()) return
             Sentry.setUser(User().apply { this.id = id })
-        } catch (_: Exception) {}
+        } catch (_: Exception) { /* Reporting must never break the app. */ }
     }
 
     /**
@@ -572,7 +575,7 @@ object CrashReporter {
             } else if (Sentry.isEnabled()) {
                 Sentry.close()
             }
-        } catch (_: Exception) {}
+        } catch (_: Exception) { /* Reporting must never break the app. */ }
     }
 
     /** DSN from sentry.properties with the secret key partially masked. Empty when not configured. */
@@ -620,12 +623,14 @@ object CrashReporter {
                     this.level = level
                 },
             )
-        } catch (_: Exception) {}
+        } catch (_: Exception) { /* Reporting must never break the app. */ }
     }
 
     /** Sets a searchable tag on all subsequent events (e.g. active tab, screen count). */
     fun setTag(key: String, value: String) {
-        try { if (Sentry.isEnabled()) Sentry.setTag(key, value) } catch (_: Exception) {}
+        try { if (Sentry.isEnabled()) Sentry.setTag(key, value) } catch (_: Exception) {
+            // Reporting must never break the app.
+        }
     }
 
     /**
@@ -639,7 +644,9 @@ object CrashReporter {
 
     /** Attaches a structured context block (a named group of key/value data) to events. */
     fun setContext(name: String, data: Map<String, Any>) {
-        try { if (Sentry.isEnabled()) Sentry.configureScope { it.setContexts(name, data) } } catch (_: Exception) {}
+        try { if (Sentry.isEnabled()) Sentry.configureScope { it.setContexts(name, data) } } catch (_: Exception) {
+            // Reporting must never break the app.
+        }
     }
 
     /**
@@ -670,7 +677,7 @@ object CrashReporter {
             transaction.throwable = failure
             transaction.status = SpanStatus.INTERNAL_ERROR
         }
-        try { transaction.finish() } catch (_: Exception) {}
+        try { transaction.finish() } catch (_: Exception) { /* Reporting must never break the app. */ }
     }
 
     /** Sends user-provided feedback (e.g. after a crash) as a Sentry event + user feedback. */
@@ -690,7 +697,7 @@ object CrashReporter {
                 },
             )
             Sentry.flush(FLUSH_TIMEOUT_MS)
-        } catch (_: Exception) {}
+        } catch (_: Exception) { /* Reporting must never break the app. */ }
     }
 
     /** Most recently written local crash-report file, if any (used for event attachments). */
@@ -728,15 +735,19 @@ object CrashReporter {
                 msg.formatted = scrubPii(msg.formatted)
                 msg.message = scrubPii(msg.message)
             }
-        } catch (_: Exception) {}
-        try { event.exceptions?.forEach { it.value = scrubPii(it.value) } } catch (_: Exception) {}
+        } catch (_: Exception) { /* Scrub the rest of the event anyway. */ }
+        try { event.exceptions?.forEach { it.value = scrubPii(it.value) } } catch (_: Exception) {
+            // Scrub the rest of the event anyway.
+        }
         try {
             event.extras?.keys?.toList()?.forEach { key ->
                 val value = event.getExtra(key)
                 if (value is String) event.setExtra(key, scrubPii(value) ?: "")
             }
-        } catch (_: Exception) {}
-        try { event.breadcrumbs?.forEach { it.message = scrubPii(it.message) } } catch (_: Exception) {}
+        } catch (_: Exception) { /* Scrub the rest of the event anyway. */ }
+        try { event.breadcrumbs?.forEach { it.message = scrubPii(it.message) } } catch (_: Exception) {
+            // Scrub the rest of the event anyway.
+        }
         try {
             val contexts = event.contexts
             // Sentry 8's Contexts is no longer a Map: keys() is an Enumeration and put() replaces.
@@ -749,7 +760,7 @@ object CrashReporter {
                     contexts.put(key, scrubbed)
                 }
             }
-        } catch (_: Exception) {}
+        } catch (_: Exception) { /* Scrub the rest of the event anyway. */ }
     }
 
     // ── Sentry ────────────────────────────────────────────────────────────────

@@ -259,7 +259,7 @@ private suspend fun DefaultWebSocketServerSession.scheduleCommand(
 private suspend fun DefaultWebSocketServerSession.replyWithDecision(decision: CompletableDeferred<Boolean>) {
     val allowed = try { decision.await() } catch (_: Exception) { false }
     val response = if (allowed) """{"ok":true}""" else """{"ok":false,"reason":"denied"}"""
-    try { send(Frame.Text(response)) } catch (_: Exception) { }
+    try { send(Frame.Text(response)) } catch (_: Exception) { /* The client has gone; there is nobody to answer. */ }
 }
 
 /** The `layer` a WebSocket `clear` names in its payload, or null for a clear of everything. */

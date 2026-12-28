@@ -238,7 +238,11 @@ private fun WatchLowerThirdFolder(lottieFolder: String, ui: LowerThirdUiState) {
                 } finally {
                     watchService.close()
                 }
-            } catch (_: java.nio.file.ClosedWatchServiceException) {} catch (_: InterruptedException) {}
+            } catch (_: java.nio.file.ClosedWatchServiceException) {
+                // Closing the watcher is how watching stops.
+            } catch (_: InterruptedException) {
+                // So is cancelling it.
+            }
         }
     }
 }

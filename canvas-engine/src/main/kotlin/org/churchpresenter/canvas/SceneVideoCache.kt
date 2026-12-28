@@ -16,6 +16,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.churchpresenter.diagnostics.CrashReporter
+import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.media.composables.isVlcAvailable
 import uk.co.caprica.vlcj.factory.MediaPlayerFactory
 import uk.co.caprica.vlcj.media.TrackType
@@ -225,7 +226,9 @@ private fun newVlcPlayer(): Pair<MediaPlayerFactory, EmbeddedMediaPlayer>? {
     val player = try {
         factory.mediaPlayers().newEmbeddedMediaPlayer()
     } catch (_: Throwable) {
-        try { factory.release() } catch (_: Throwable) { }
+        try { factory.release() } catch (_: Throwable) {
+            // The player already failed to start; this only frees what it can.
+        }
         null
     } ?: return null
 
@@ -262,7 +265,7 @@ internal fun openVlcSceneVideo(spec: SceneVideoSpec): SceneVideoHandle? {
         try {
             player.audio().isMute = percent == 0
             player.audio().setVolume(percent)
-        } catch (_: Throwable) { }
+        } catch (_: Throwable) { /* Applied again on the next playback event. */ }
     }
     player.events().addMediaPlayerEventListener(object : MediaPlayerEventAdapter() {
         override fun playing(mediaPlayer: MediaPlayer) = volume.applyNow()
@@ -284,7 +287,9 @@ internal fun openVlcSceneVideo(spec: SceneVideoSpec): SceneVideoHandle? {
         } else {
             player.media().play(file.absolutePath, VLC_OPT_SOFTWARE_CODEC, VLC_OPT_FAST_DECODE, VLC_OPT_TIGHT_CLOCK)
         }
-    } catch (_: Throwable) { }
+    } catch (_: Throwable) {
+        Log.warn("video", "Could not start a scene video")
+    }
 
     return object : SceneVideoHandle {
         override val frameVersion: Long get() = sink.frameVersion
@@ -295,7 +300,7 @@ internal fun openVlcSceneVideo(spec: SceneVideoSpec): SceneVideoHandle? {
                 player.controls().stop()
                 player.release()
                 factory.release()
-            } catch (_: Throwable) { }
+            } catch (_: Throwable) { /* Teardown: there is nothing left to do with it. */ }
         }
     }
 }
@@ -327,7 +332,7 @@ internal class VlcFrameSink {
             buf.rewind()
             buf.asIntBuffer().get(pixels, 0, pixels.size.coerceAtMost(buf.remaining() / BYTES_PER_PIXEL))
             version.incrementAndGet()
-        } catch (_: Throwable) { }
+        } catch (_: Throwable) { /* A frame that cannot be copied is dropped; the next one follows. */ }
     }
 }
 

@@ -185,21 +185,18 @@ class DeckRasterizer(
     override fun close() {
         try {
             pdfDocument?.close()
-        } catch (_: Exception) {
-        }
+        } catch (_: Exception) { /* Teardown: there is nothing left to do with it. */ }
         pdfDocument = null
         pdfRenderer = null
         try {
             slideShow?.close()
-        } catch (_: Exception) {
-        }
+        } catch (_: Exception) { /* Teardown: there is nothing left to do with it. */ }
         slideShow = null
         keynoteTempPdf?.delete()
         keynoteTempPdf = null
         try {
             keynoteSceneRasterizer?.close()
-        } catch (_: Exception) {
-        }
+        } catch (_: Exception) { /* Teardown: there is nothing left to do with it. */ }
         keynoteSceneRasterizer = null
         pptxExtractedTempFiles.values.forEach { it?.delete() }
         pptxExtractedTempFiles.clear()

@@ -169,7 +169,9 @@ object SharedBrowserFrameCache {
                         },
                     )
                 }
-            } catch (_: Exception) {}
+            } catch (_: Exception) {
+                Log.warn("browser", "Could not reset the page background")
+            }
         }
     }
 
@@ -222,7 +224,9 @@ object SharedBrowserFrameCache {
                         },
                     )
                 }
-            } catch (_: Exception) {}
+            } catch (_: Exception) {
+                Log.warn("browser", "Could not add the custom CSS to the page")
+            }
         }
     }
 
@@ -301,7 +305,7 @@ object SharedBrowserFrameCache {
                 process.inputStream.bufferedReader().useLines { lines ->
                     lines.forEach { /* discard */ }
                 }
-            } catch (_: Throwable) {}
+            } catch (_: Throwable) { /* The stream ends with the browser. */ }
         }
 
         val cdp = CdpPages.connectCdp(entry, port)
@@ -347,7 +351,9 @@ object SharedBrowserFrameCache {
         entry.captureJob?.cancel()
         entry.captureJob = null
 
-        try { entry.cdpConnection?.close() } catch (_: Throwable) {}
+        try { entry.cdpConnection?.close() } catch (_: Throwable) {
+            // Teardown: there is nothing left to do with it.
+        }
         entry.cdpConnection = null
 
         val process = entry.browserProcess
@@ -362,7 +368,9 @@ object SharedBrowserFrameCache {
         if (process != null || dataDir != null) {
             runInBackground("browser-stop") {
                 process?.let(BrowserProcesses::killProcess)
-                try { dataDir?.deleteRecursively() } catch (_: Throwable) {}
+                try { dataDir?.deleteRecursively() } catch (_: Throwable) {
+                    // A leftover temporary profile is harmless.
+                }
             }
         }
     }
@@ -518,7 +526,7 @@ object SharedBrowserFrameCache {
         fun close() {
             try {
                 ws?.sendClose(WebSocket.NORMAL_CLOSURE, "done")
-            } catch (_: Throwable) {}
+            } catch (_: Throwable) { /* The socket is being dropped anyway. */ }
             pending.values.forEach { it.complete(null) }
             pending.clear()
             ws = null

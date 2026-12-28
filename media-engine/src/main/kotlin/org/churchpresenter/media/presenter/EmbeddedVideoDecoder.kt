@@ -75,8 +75,7 @@ internal class DecodedFrames {
         try {
             copyFrameBytes(buf, pixelData)
             version++
-        } catch (_: Throwable) {
-        }
+        } catch (_: Throwable) { /* A frame that cannot be copied is dropped; the next one follows. */ }
     }
 }
 
@@ -250,7 +249,6 @@ class EmbeddedVideoDecoder internal constructor(
         try {
             mp?.controls()?.stop()
             release?.invoke()
-        } catch (_: Throwable) {
-        }
+        } catch (_: Throwable) { /* Teardown: there is nothing left to do with it. */ }
     }
 }

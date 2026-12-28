@@ -244,7 +244,7 @@ class LottieGenViewModel(
                     } while (file.exists())
                     file.writeText(jsonString)
                     count++
-                } catch (_: Exception) {}
+                } catch (_: Exception) { /* Left out of the saved count shown below. */ }
             }
             statusText = "Saved $count files"
             onFileSaved?.invoke()

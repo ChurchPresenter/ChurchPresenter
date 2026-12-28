@@ -4,6 +4,7 @@ import androidx.compose.runtime.mutableStateListOf
 import kotlinx.serialization.json.Json
 import org.churchpresenter.core.models.io.LatestWriteQueue
 import org.churchpresenter.core.models.io.writeTextAtomically
+import org.churchpresenter.diagnostics.Log
 import java.io.File
 
 /**
@@ -59,7 +60,9 @@ internal object RecentPictureFolders {
                 folders.clear()
                 folders.addAll(list.take(MAX))
             }
-        } catch (_: Exception) {}
+        } catch (_: Exception) {
+            Log.warn("pictures", "Could not read the recent folders list")
+        }
         try {
             if (pinnedFile.exists()) {
                 val json = Json { ignoreUnknownKeys = true }
@@ -67,7 +70,9 @@ internal object RecentPictureFolders {
                 pinned.clear()
                 pinned.addAll(list)
             }
-        } catch (_: Exception) {}
+        } catch (_: Exception) {
+            Log.warn("pictures", "Could not read the pinned folders list")
+        }
     }
 
     private fun save() = persist(file, folders.toList())
@@ -81,6 +86,7 @@ internal object RecentPictureFolders {
                 target.parentFile?.mkdirs()
                 target.writeTextAtomically(Json { encodeDefaults = true }.encodeToString(items))
             } catch (_: Exception) {
+                Log.warn("pictures", "Could not save a recent or pinned folders list")
             }
         }
     }

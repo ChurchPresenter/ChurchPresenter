@@ -27,6 +27,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import org.churchpresenter.core.models.io.LatestWriteQueue
 import org.churchpresenter.core.models.io.writeTextAtomically
+import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.sharedui.utils.Utils
 import org.churchpresenter.sharedui.utils.Utils.parseHexColor
@@ -125,7 +126,9 @@ object RecentLabelColors {
             try {
                 f.parentFile?.mkdirs()
                 f.writeTextAtomically(Json.encodeToString(snapshot))
-            } catch (_: Exception) {}
+            } catch (_: Exception) {
+                Log.warn("label-colors", "Could not save the label colour history")
+            }
         }
     }
 }
