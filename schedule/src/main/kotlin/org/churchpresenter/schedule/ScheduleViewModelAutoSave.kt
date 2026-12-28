@@ -55,5 +55,5 @@ fun ScheduleViewModel.restoreAutoSave(): Boolean {
 }
 
 fun ScheduleViewModel.clearAutoSave() {
-    try { autoSaveFile.delete() } catch (_: Exception) {}
+    try { autoSaveFile.delete() } catch (_: Exception) { /* A leftover auto-save is only offered again. */ }
 }

@@ -24,6 +24,7 @@ import org.cef.CefClient
 import org.cef.browser.CefBrowser
 import org.cef.browser.CefFrame
 import org.cef.network.CefRequest
+import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.composables.LocalOutputCursorHidden
 import org.churchpresenter.sharedui.composables.outputCursorScript
@@ -500,6 +501,7 @@ object CefManager {
                     .redirectErrorStream(true).start().waitFor()
             }
         } catch (_: Exception) {
+            Log.warn("web", "Could not move the page audio to the chosen device")
         }
     }
 }
@@ -708,7 +710,7 @@ internal fun EmbeddedBrowser(
                 val comp = browser.getUIComponent()
                 comp.isVisible = false
                 comp.parent?.remove(comp)
-            } catch (_: Exception) {}
+            } catch (_: Exception) { /* The browser is closed below either way. */ }
             // JCEF tears its native context down from its own shutdown hook, which races composable
             // disposal on the way out of the app: both of these then throw
             // `IllegalStateException: CefApp was terminated` out of onDispose. There is nothing left

@@ -429,7 +429,7 @@ private fun CoroutineScope.startStderrDrain(process: Process): StderrDrain {
                     }
                 }
             }
-        } catch (_: Throwable) {}
+        } catch (_: Throwable) { /* The stream ends with ffmpeg. */ }
     }
     return StderrDrain(job, lines, videoDims)
 }
@@ -615,7 +615,7 @@ fun killFfmpegProcess(process: Process) {
                 ProcessBuilder("taskkill", "/F", "/T", "/PID", pid.toString())
                     .redirectErrorStream(true).start()
                     .waitFor(PROCESS_KILL_TIMEOUT_S, java.util.concurrent.TimeUnit.SECONDS)
-            } catch (_: Throwable) {}
+            } catch (_: Throwable) { /* The process is destroyed directly below. */ }
         } else {
             process.destroyForcibly()
         }

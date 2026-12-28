@@ -184,7 +184,7 @@ open class DeckLinkBridge internal constructor(
                 }
                 settle()
                 natives.nativeClose(deviceIndex)
-            } catch (_: Throwable) {}
+            } catch (_: Throwable) { /* The device is being closed; it is forgotten either way. */ }
             outputDevices.remove(deviceIndex)
         }
     }
@@ -360,7 +360,9 @@ open class DeckLinkBridge internal constructor(
 
     fun disableAudioOutput(deviceIndex: Int) {
         if (!isAvailable()) return
-        try { natives.nativeDisableAudioOutput(deviceIndex) } catch (_: Throwable) {}
+        try { natives.nativeDisableAudioOutput(deviceIndex) } catch (_: Throwable) {
+            // Teardown: the device may already be gone.
+        }
     }
 
     // ── Keyer API ──────────────────────────────────────────────────────
@@ -378,24 +380,32 @@ open class DeckLinkBridge internal constructor(
     /** Set keyer opacity level (0 = fully transparent, 255 = fully opaque). */
     fun setKeyerLevel(deviceIndex: Int, level: Int) {
         if (!isAvailable()) return
-        try { natives.nativeSetKeyerLevel(deviceIndex, level) } catch (_: Throwable) {}
+        try { natives.nativeSetKeyerLevel(deviceIndex, level) } catch (_: Throwable) {
+            // Sent on every slider step; the next step tries again.
+        }
     }
 
     /** Smoothly ramp the keyer overlay up over the given number of frames. */
     fun keyerRampUp(deviceIndex: Int, frames: Int = 30) {
         if (!isAvailable()) return
-        try { natives.nativeKeyerRampUp(deviceIndex, frames) } catch (_: Throwable) {}
+        try { natives.nativeKeyerRampUp(deviceIndex, frames) } catch (_: Throwable) {
+            Log.warn("decklink", "Keyer ramp up failed")
+        }
     }
 
     /** Smoothly ramp the keyer overlay down over the given number of frames. */
     fun keyerRampDown(deviceIndex: Int, frames: Int = 30) {
         if (!isAvailable()) return
-        try { natives.nativeKeyerRampDown(deviceIndex, frames) } catch (_: Throwable) {}
+        try { natives.nativeKeyerRampDown(deviceIndex, frames) } catch (_: Throwable) {
+            Log.warn("decklink", "Keyer ramp down failed")
+        }
     }
 
     fun disableKeyer(deviceIndex: Int) {
         if (!isAvailable()) return
-        try { natives.nativeDisableKeyer(deviceIndex) } catch (_: Throwable) {}
+        try { natives.nativeDisableKeyer(deviceIndex) } catch (_: Throwable) {
+            // Teardown: the device may already be gone.
+        }
     }
 
     // ── Output connection API ──────────────────────────────────────────

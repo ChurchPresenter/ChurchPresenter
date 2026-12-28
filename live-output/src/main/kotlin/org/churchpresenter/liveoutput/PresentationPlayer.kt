@@ -252,8 +252,7 @@ class PresentationPlayer(
             synchronized(rasterLock) {
                 try {
                     rasterizer.close()
-                } catch (_: Exception) {
-                }
+                } catch (_: Exception) { /* Teardown: there is nothing left to do with it. */ }
             }
         }
     }

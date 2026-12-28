@@ -14,6 +14,7 @@ import org.churchpresenter.core.models.io.writeTextAtomically
 import org.churchpresenter.core.models.qa.Question
 import org.churchpresenter.core.models.qa.QuestionDto
 import org.churchpresenter.core.models.qa.toDto
+import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.sharedui.utils.UsageEventStore
 import java.io.File
 import java.util.UUID
@@ -111,7 +112,9 @@ internal class QAStore(val usage: UsageEventStore) {
             try {
                 stateFile.parentFile?.mkdirs()
                 stateFile.writeTextAtomically(json.encodeToString(QAState.serializer(), state))
-            } catch (_: Exception) { }
+            } catch (_: Exception) {
+                Log.warn("qa", "Could not save the questions")
+            }
         }
         // Only clear the chain head when it is still the job we put there, so a save started on
         // another thread in the meantime keeps its place in the order.
@@ -166,7 +169,9 @@ internal class QAStore(val usage: UsageEventStore) {
                 map.putAll(ipMap)
                 votedIps[qId] = map
             }
-        } catch (_: Exception) { }
+        } catch (_: Exception) {
+            Log.warn("qa", "Could not load the saved questions")
+        }
     }
 }
 

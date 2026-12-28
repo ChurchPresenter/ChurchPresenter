@@ -6,6 +6,7 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import org.churchpresenter.core.models.io.LatestWriteQueue
 import org.churchpresenter.core.models.io.writeTextAtomically
+import org.churchpresenter.diagnostics.Log
 import java.io.File
 
 // ── Aggregate statistics (existing, all-time) ─────────────────────────────────
@@ -341,10 +342,14 @@ private class StatisticsFiles(private val writer: LatestWriteQueue = LatestWrite
      */
     fun save(statistics: DisplayStatistics, eventLog: PlayEventLog) {
         writer.submit(statsFile) {
-            try { statsFile.writeTextAtomically(jsonFormat.encodeToString(statistics)) } catch (_: Exception) {}
+            try { statsFile.writeTextAtomically(jsonFormat.encodeToString(statistics)) } catch (_: Exception) {
+                Log.warn("statistics", "Could not save the statistics")
+            }
         }
         writer.submit(logFile) {
-            try { logFile.writeTextAtomically(jsonFormat.encodeToString(eventLog)) } catch (_: Exception) {}
+            try { logFile.writeTextAtomically(jsonFormat.encodeToString(eventLog)) } catch (_: Exception) {
+                Log.warn("statistics", "Could not save the play log")
+            }
         }
     }
 

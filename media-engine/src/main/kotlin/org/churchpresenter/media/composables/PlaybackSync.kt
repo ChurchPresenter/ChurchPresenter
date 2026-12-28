@@ -73,7 +73,7 @@ internal fun stopAndRelease(
             try {
                 mp.controls().stop()
                 release()
-            } catch (_: Throwable) { }
+            } catch (_: Throwable) { /* Teardown: there is nothing left to do with it. */ }
         },
     )
 }
@@ -89,7 +89,7 @@ internal suspend fun awaitOnPlayerThread(on: (Runnable) -> Unit = PlayerReleaseT
             Runnable {
                 try {
                     block()
-                } catch (_: Throwable) { }
+                } catch (_: Throwable) { /* The caller only needs to know the player thread has finished. */ }
                 done.resume(Unit)
             },
         )

@@ -59,7 +59,7 @@ private fun applyHighlight(hw: HighlightedWord, fullText: String, colors: Array<
         java.util.regex.Pattern.compile(rawPattern, flags).toRegex().findAll(fullText).forEach { match ->
             for (j in match.range) colors[j] = highlightColor
         }
-    } catch (_: Exception) {}
+    } catch (_: Exception) { /* A highlight pattern that does not compile highlights nothing. */ }
 }
 
 /**

@@ -150,7 +150,7 @@ internal fun configureOwnerFrame(frame: JFrame) {
     frame.setLocationRelativeTo(null)
     try {
         frame.iconImage = loadAppIcon()
-    } catch (_: Exception) {}
+    } catch (_: Exception) { /* The dialog only goes without its icon. */ }
 }
 
 /** Loads the app icon from appResources (packaged) or the source tree (IDE run). */

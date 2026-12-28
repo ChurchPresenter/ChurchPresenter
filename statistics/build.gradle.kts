@@ -9,6 +9,7 @@ plugins {
 }
 
 dependencies {
+    implementation(project(":diagnostics"))
     implementation(project(":shared-ui"))
     implementation(project(":strings"))
     implementation(project(":icons"))

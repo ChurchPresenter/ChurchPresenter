@@ -3,6 +3,7 @@ package org.churchpresenter.sharedui.composables
 import androidx.compose.runtime.mutableStateListOf
 import kotlinx.serialization.json.Json
 import org.churchpresenter.core.models.io.writeTextAtomically
+import org.churchpresenter.diagnostics.Log
 
 /** Stores recently used colors across all color picker instances, persisted to disk. */
 object RecentColors {
@@ -28,7 +29,9 @@ object RecentColors {
                 colors.clear()
                 colors.addAll(list.take(MAX))
             }
-        } catch (_: Exception) {}
+        } catch (_: Exception) {
+            Log.warn("recent-colors", "Could not read the recent colours")
+        }
     }
 
     private fun save() {
@@ -36,6 +39,8 @@ object RecentColors {
             file.parentFile?.mkdirs()
             val json = Json { encodeDefaults = true }
             file.writeTextAtomically(json.encodeToString(colors.toList()))
-        } catch (_: Exception) {}
+        } catch (_: Exception) {
+            Log.warn("recent-colors", "Could not save the recent colours")
+        }
     }
 }

@@ -15,6 +15,7 @@ import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.core.models.songs.CachedSong
 import org.churchpresenter.core.models.songs.SongFileParser
 import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.utils.Constants
 import java.io.File
@@ -290,6 +291,7 @@ class SongsViewModel(
                         try {
                             s.loadFromSps(Constants.FALLBACK_SONG_RESOURCE)
                         } catch (_: Exception) {
+                            Log.warn("songs", "Could not load the built-in songs")
                         }
                     }
                     Pair(s, cachedSongsList)

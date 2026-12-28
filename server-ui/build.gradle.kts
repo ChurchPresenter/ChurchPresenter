@@ -8,6 +8,7 @@ plugins {
 }
 
 dependencies {
+    implementation(project(":diagnostics"))
     implementation(project(":core-models"))
     implementation(project(":server"))
     implementation(project(":shared-ui"))

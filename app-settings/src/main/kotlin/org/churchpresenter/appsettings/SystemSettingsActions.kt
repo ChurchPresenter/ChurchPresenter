@@ -6,6 +6,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
+import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.server.CompanionServer
 import org.churchpresenter.server.requestStop
 import org.churchpresenter.settings.AppSettings
@@ -143,7 +144,9 @@ internal object SwingSettingsActionUi : SettingsActionUi {
         SettingsManager.flushAllSaves()
         try {
             ProcessBuilder(relaunchCommand()).start()
-        } catch (_: Exception) {}
+        } catch (_: Exception) {
+            Log.warn("settings", "Could not start the new process; the app will close without restarting")
+        }
         Runtime.getRuntime().exit(0)
     }
 }

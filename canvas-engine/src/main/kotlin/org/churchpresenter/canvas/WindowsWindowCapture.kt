@@ -6,6 +6,7 @@ import com.sun.jna.platform.win32.GDI32
 import com.sun.jna.platform.win32.User32
 import com.sun.jna.platform.win32.WinDef
 import com.sun.jna.platform.win32.WinGDI
+import org.churchpresenter.diagnostics.Log
 import java.awt.Rectangle
 import java.awt.image.BufferedImage
 
@@ -60,7 +61,9 @@ object WindowsWindowCapture {
                 }
                 true // continue enumeration
             }, null)
-        } catch (_: Throwable) {}
+        } catch (_: Throwable) {
+            Log.warn("window-capture", "Could not list the open windows")
+        }
         return windows
     }
 
