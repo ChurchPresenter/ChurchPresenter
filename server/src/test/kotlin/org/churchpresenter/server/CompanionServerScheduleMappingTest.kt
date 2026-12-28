@@ -317,13 +317,10 @@ class CompanionServerScheduleMappingTest {
             // The registration happens off the calling thread, so wait for the effect itself.
             val served = runBlocking {
                 withTimeoutOrNull(5_000) {
-                    while (true) {
-                        val response = getting("${Constants.ENDPOINT_PICTURES}/p1/images/0")
-                        if (response.status == HttpStatusCode.OK) return@withTimeoutOrNull true
+                    while (getting("${Constants.ENDPOINT_PICTURES}/p1/images/0").status != HttpStatusCode.OK) {
                         kotlinx.coroutines.delay(20)
                     }
-                    @Suppress("UNREACHABLE_CODE")
-                    false
+                    true
                 }
             }
             assertTrue(served == true, "the folder's first image should become fetchable")

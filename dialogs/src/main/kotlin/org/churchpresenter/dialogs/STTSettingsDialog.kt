@@ -191,7 +191,6 @@ private fun ColumnScope.BibleEngineFields(
         )
         // Toggle hidden for now — engine always runs locally (runLocal defaults true).
         // Flip to true to expose the local/remote choice again.
-        @Suppress("KotlinConstantConditions")
         val showRunEngineLocallyToggle = false
         if (showRunEngineLocallyToggle) {
             Spacer(Modifier.weight(1f))
