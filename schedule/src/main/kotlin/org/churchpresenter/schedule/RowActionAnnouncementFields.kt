@@ -66,7 +66,6 @@ import org.jetbrains.compose.resources.stringResource
 
 /** The fields of an Announcement step: its text, a color, where it sits, how it moves, or its font. */
 @Composable
-@Suppress("CyclomaticComplexMethod") // One branch per announcement step, by design.
 internal fun AnnouncementFields(action: Action, onChange: (Action) -> Unit) {
     when (action) {
         is Action.ShowAnnouncement ->
