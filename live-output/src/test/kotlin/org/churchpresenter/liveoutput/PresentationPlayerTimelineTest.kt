@@ -1,7 +1,10 @@
 package org.churchpresenter.liveoutput
 
+import io.mockk.every
+import io.mockk.mockk
 import org.apache.pdfbox.pdmodel.PDDocument
 import org.apache.pdfbox.pdmodel.PDPage
+import org.churchpresenter.media.presenter.EmbeddedVideoDecoder
 import org.churchpresenter.presentationengine.model.Deck
 import org.churchpresenter.presentationengine.model.EffectInterval
 import org.churchpresenter.presentationengine.model.EffectSpec
@@ -15,8 +18,11 @@ import org.churchpresenter.presentationengine.model.Timeline
 import org.churchpresenter.presentationengine.model.TransitionType
 import org.churchpresenter.presentationengine.model.pdfDeck
 import org.churchpresenter.slides.presenter.PresentationFrame
+import java.awt.EventQueue
 import java.io.File
 import java.nio.file.Files
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -196,6 +202,34 @@ class PresentationPlayerTimelineTest {
             p.close()
             players.remove(p)
         }
+    }
+
+    @Test
+    fun `leaving a video slide closes its decoder away from the event thread`() {
+        val movie = LayerSpec.Media(
+            id = "movie",
+            zIndex = 0,
+            boundsPt = bounds,
+            shapeIndex = 0,
+            contentRectPt = bounds,
+            mediaFile = null,
+        )
+        val p = player(deck(slide(0, layers = listOf(movie)), slide(1)))
+        p.showSlide(0)
+        val closed = CountDownLatch(1)
+        var closedOnEventThread = true
+        val decoder = mockk<EmbeddedVideoDecoder>(relaxed = true)
+        every { decoder.close() } answers {
+            closedOnEventThread = EventQueue.isDispatchThread()
+            closed.countDown()
+        }
+        p.movieDecoder = decoder
+
+        EventQueue.invokeAndWait { p.showSlide(1) }
+
+        assertTrue(closed.await(5, TimeUnit.SECONDS), "the decoder was never closed")
+        assertFalse(closedOnEventThread)
+        assertNull(p.movieDecoder)
     }
 
     @Test
