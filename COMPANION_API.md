@@ -1610,8 +1610,10 @@ from an admin page. Pages: `GET /qa` (submit), `GET /qa/vote` (vote) and `GET /q
 | `GET /api/qa/approved` | — | `[{"id":"…","text":"…","voteCount":3,"voted":"up"}]` (`voted` is this client's vote or `null`); `403` when voting is off |
 | `POST /api/qa/vote` | `{"questionId":"…","direction":"up"}` (`up` or `down`) | `{"ok":true,"voted":"up"}`; voting again the same way takes the vote back |
 
-Submissions and votes are keyed by client IP (`CF-Connecting-IP`, then `X-Forwarded-For`, then the
-socket's address). `X-Device-Id` is recorded with a submission when sent.
+Submissions and votes are keyed by client IP: the socket's address, or, on a connection from the
+desktop's own computer (the tunnel, or a reverse proxy running there), `CF-Connecting-IP`, then the first
+address in `X-Forwarded-For`. From anywhere else those headers are ignored. `X-Device-Id` is recorded with
+a submission when sent.
 
 ### Moderation
 
