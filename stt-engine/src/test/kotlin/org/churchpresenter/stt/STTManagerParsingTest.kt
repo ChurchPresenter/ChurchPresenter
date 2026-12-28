@@ -243,12 +243,12 @@ class STTManagerParsingTest {
     }
 
     @Test
-    @Suppress("MaxLineLength")
     fun `words in a disabled colour group are dropped`() {
         val stt = manager()
 
         stt.highlighting(
-            """{"words":[{"word":"keep","color":"#00ff00"},{"word":"drop","color":"#ff0000"}],"disabled_colors":["#ff0000"]}""",
+            """{"words":[{"word":"keep","color":"#00ff00"},{"word":"drop","color":"#ff0000"}],
+                "disabled_colors":["#ff0000"]}""",
         )
 
         assertEquals(listOf("keep"), stt.highlightedWords.map { it.word }, "a disabled colour group is filtered out")

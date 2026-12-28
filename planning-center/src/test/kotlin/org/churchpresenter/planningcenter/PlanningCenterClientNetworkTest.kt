@@ -322,10 +322,10 @@ class PlanningCenterClientNetworkTest {
     // ── Upcoming plans ──────────────────────────────────────────────────────────
 
     @Test
-    @Suppress("MaxLineLength")
     fun `a plan's title comes from the title attribute when present`() {
         respondWith(
-            """{"data":[{"id":"9","attributes":{"title":"Easter Sunday","dates":"April 12, 2026","series_title":"Easter"}}]}""",
+            """{"data":[{"id":"9","attributes":{"title":"Easter Sunday","dates":"April 12, 2026",
+                "series_title":"Easter"}}]}""",
         )
 
         val plans = assertIs<PlanningCenterClient.PlansOutcome.Success>(
@@ -392,7 +392,8 @@ class PlanningCenterClientNetworkTest {
             """{
                 "data":[{
                     "id":"item-1",
-                    "attributes":{"title":"Amazing Grace","description":"desc","html_details":"<p>hi</p>","item_type":"song","sequence":2},
+                    "attributes":{"title":"Amazing Grace","description":"desc","html_details":"<p>hi</p>",
+                    "item_type":"song","sequence":2},
                     "relationships":{
                         "song":{"data":{"type":"Song","id":"song-1"}},
                         "arrangement":{"data":{"type":"Arrangement","id":"arr-1"}}
@@ -500,10 +501,10 @@ class PlanningCenterClientNetworkTest {
     // ── Arrangement lyrics ──────────────────────────────────────────────────────
 
     @Test
-    @Suppress("MaxLineLength")
     fun `pco's own lyrics attribute is preferred over locally stripping the chord chart`() {
         respondWith(
-            """{"data":{"attributes":{"chord_chart":"[G]Amazing [C]grace","lyrics":"Amazing grace (server stripped)"}}}""",
+            """{"data":{"attributes":{"chord_chart":"[G]Amazing [C]grace",
+                "lyrics":"Amazing grace (server stripped)"}}}""",
         )
 
         val detail = assertIs<PlanningCenterClient.ArrangementOutcome.Success>(
@@ -566,10 +567,10 @@ class PlanningCenterClientNetworkTest {
     // ── Item attachments ────────────────────────────────────────────────────────
 
     @Test
-    @Suppress("MaxLineLength")
     fun `an attachment is read with its thumbnail when one is present`() {
         respondWith(
-            """{"data":[{"id":"att-1","attributes":{"filename":"slides.pdf","thumbnail_url":"https://s3/thumb.jpg"}}]}""",
+            """{"data":[{"id":"att-1","attributes":{"filename":"slides.pdf",
+                "thumbnail_url":"https://s3/thumb.jpg"}}]}""",
         )
 
         val attachment = assertIs<PlanningCenterClient.AttachmentsOutcome.Success>(
