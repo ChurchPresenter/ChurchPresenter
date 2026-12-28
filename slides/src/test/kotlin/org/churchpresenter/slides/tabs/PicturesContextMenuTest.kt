@@ -80,7 +80,7 @@ class PicturesContextMenuTest {
                         )
                     }
                 }
-                waitUntil("the thumbnails drawn", 5_000) { drawnThumbnails().size >= 2 }
+                waitUntil("the thumbnails drawn", 5_000) { drawnThumbnails().size >= 3 }
                 block(vm, calls, output)
             }
         } finally {
