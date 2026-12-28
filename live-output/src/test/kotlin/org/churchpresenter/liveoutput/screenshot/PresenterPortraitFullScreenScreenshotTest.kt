@@ -2,7 +2,6 @@
 
 package org.churchpresenter.liveoutput.screenshot
 
-import androidx.compose.foundation.layout.size
 import org.churchpresenter.core.models.songs.SectionTranslation
 import org.churchpresenter.presenter.BiblePresenter
 import org.churchpresenter.presenter.SongPresenter

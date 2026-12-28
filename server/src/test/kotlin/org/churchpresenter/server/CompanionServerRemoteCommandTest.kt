@@ -1,10 +1,7 @@
 package org.churchpresenter.server
 
-import io.ktor.client.request.header
 import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeoutOrNull
 import org.churchpresenter.core.models.schedule.ScheduleItem

@@ -91,7 +91,6 @@ private val NAME_FIELD_WIDTH = 150.dp
 private val PATH_FIELD_WIDTH = 320.dp
 private val OMT_FRAME_RATES = listOf(24, 25, 30, 50, 60)
 
-
 /**
  * The "OMT outputs" card of the Projection settings tab, beside the NDI one and in its shape.
  *

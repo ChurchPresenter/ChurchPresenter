@@ -169,11 +169,21 @@ object DbReplay {
                 val windowed = window.with(ev.text, row.isFinal) ?: continue
                 val emitted = if (ev.isTranslation) {
                     engine.processTranslation(
-                        "live", windowed, row.speechType, row.segmentId, row.startTime, row.sessionId,
+                        "live",
+                        windowed,
+                        row.speechType,
+                        row.segmentId,
+                        row.startTime,
+                        row.sessionId,
                     )
                 } else {
                     engine.processTranscription(
-                        "live", windowed, row.speechType, row.segmentId, row.startTime, row.sessionId,
+                        "live",
+                        windowed,
+                        row.speechType,
+                        row.segmentId,
+                        row.startTime,
+                        row.sessionId,
                     )
                 }
                 for (e in emitted) {

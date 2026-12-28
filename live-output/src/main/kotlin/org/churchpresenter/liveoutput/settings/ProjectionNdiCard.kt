@@ -91,7 +91,6 @@ private val NAME_FIELD_WIDTH = 150.dp
 private val PATH_FIELD_WIDTH = 320.dp
 private val NDI_FRAME_RATES = listOf(24, 25, 30, 50, 60)
 
-
 /** Where the runtime is downloaded from. Shown to the operator, and opened by the install button. */
 internal const val NDI_RUNTIME_URL = "https://ndi.video/download-ndi-sdk/"
 

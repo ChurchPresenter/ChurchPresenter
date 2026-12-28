@@ -2,8 +2,6 @@
 
 package org.churchpresenter.liveoutput.screenshot
 
-import androidx.compose.foundation.layout.size
-import androidx.compose.ui.graphics.Canvas
 import org.churchpresenter.announcements.presenter.AnnouncementsPresenter
 import org.churchpresenter.canvas.ScenePresenter
 import org.churchpresenter.core.models.presentation.AnimationType

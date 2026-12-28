@@ -2,16 +2,13 @@
 
 package org.churchpresenter.liveoutput.screenshot
 
-import androidx.compose.foundation.layout.size
 import org.churchpresenter.core.models.songs.SectionTranslation
-import org.churchpresenter.core.models.text.TextBackdrop
 import org.churchpresenter.core.models.text.TextOutline
 import org.churchpresenter.presenter.BiblePresenter
 import org.churchpresenter.presenter.SongPresenter
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BackgroundConfig
 import org.churchpresenter.settings.BackgroundSettings
-import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.SongCreditStyle
 import org.churchpresenter.settings.SongSectionLabel
 import org.churchpresenter.settings.SongSettings
