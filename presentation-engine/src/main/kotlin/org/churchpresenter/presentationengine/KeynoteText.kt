@@ -58,7 +58,7 @@ object KeynoteText {
     // The parser reaches into an archive written by another program, and the contract above is that
     // an unreadable deck is an empty result rather than a thrown exception. Naming the types a
     // hand-rolled protobuf reader can raise on malformed bytes would be naming most of them.
-    @Suppress("TooGenericExceptionCaught", "SwallowedException")
+    @Suppress("TooGenericExceptionCaught")
     private fun nativeSlideTexts(file: File): List<String> =
         try {
             KeynoteDeckParser.parse(file)?.slides?.map { slideText(it) } ?: emptyList()
@@ -129,7 +129,7 @@ object KeynoteText {
     // A temp file the JVM refuses to create (a full or read-only temp dir) is the same outcome as a
     // deck with no preview in it: no text, and no exception out of a function documented not to
     // throw one.
-    @Suppress("TooGenericExceptionCaught", "SwallowedException")
+    @Suppress("TooGenericExceptionCaught")
     private fun createTempPdf(): File? =
         try {
             File.createTempFile("keynote-preview", ".pdf")
@@ -139,7 +139,7 @@ object KeynoteText {
 
     // PDFBox raises unchecked exceptions of its own for a truncated or encrypted document, and a
     // preview that will not open is a deck with no readable text rather than a failure to report.
-    @Suppress("TooGenericExceptionCaught", "SwallowedException")
+    @Suppress("TooGenericExceptionCaught")
     private fun pdfPageTexts(pdf: File): List<String> =
         try {
             PDDocument.load(pdf).use { document ->
