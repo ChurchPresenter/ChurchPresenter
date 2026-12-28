@@ -207,7 +207,7 @@ private fun Route.qaModerationRoutes(
 
     // Admin: list questions
     get("/api/qa/questions") {
-        if (!server.checkQaAdmin(call)) return@get
+        if (!server.checkQaAdminList(call)) return@get
         val qa = server.qaManager ?: run {
             call.respondText("[]", ContentType.Application.Json)
             return@get
