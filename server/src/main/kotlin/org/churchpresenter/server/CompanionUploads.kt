@@ -5,7 +5,6 @@ import io.ktor.http.HttpStatusCode
 import io.ktor.serialization.kotlinx.json.json
 import io.ktor.server.application.Application
 import io.ktor.server.application.ApplicationCall
-import io.ktor.server.request.receiveText
 import io.ktor.server.response.respond
 import io.ktor.server.response.respondText
 import io.ktor.server.routing.get
@@ -21,8 +20,6 @@ import java.io.File
 import java.io.IOException
 import java.util.Base64
 
-private const val MAX_UPLOAD_MB = 200
-private const val BYTES_PER_MB = 1024 * 1024
 private val UPLOADABLE_EXTENSIONS = PresentationLoader.SUPPORTED_EXTENSIONS
 
 /*
@@ -89,12 +86,8 @@ private fun CompanionServer.presentationItemFor(dto: RemoteItemDto): ScheduleIte
 
 /** The uploaded file's safe name and bytes, or null once the rejection has been responded with. */
 private suspend fun CompanionServer.receiveUploadedFile(call: ApplicationCall): Pair<String, ByteArray>? {
-    val contentLength = call.request.headers["Content-Length"]?.toLongOrNull() ?: 0L
-    if (contentLength > MAX_UPLOAD_MB * BYTES_PER_MB) {
-        call.respond(HttpStatusCode.PayloadTooLarge, """{"error":"file too large (max 200 MB)"}""")
-        return null
-    }
-    val parsed = json.parseToJsonElement(call.receiveText()) as? JsonObject
+    val body = call.receiveUploadBody(maxInlineUploadBytes) ?: return null
+    val parsed = json.parseToJsonElement(body) as? JsonObject
     val name = (parsed?.get("name") as? JsonPrimitive)?.content
     val data = (parsed?.get("data") as? JsonPrimitive)?.content
     if (name.isNullOrBlank() || data.isNullOrBlank()) {

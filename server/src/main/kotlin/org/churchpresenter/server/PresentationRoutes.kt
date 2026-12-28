@@ -4,7 +4,6 @@ import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
 import io.ktor.serialization.kotlinx.json.json
 import io.ktor.server.application.ApplicationCall
-import io.ktor.server.request.receiveStream
 import io.ktor.server.request.receiveText
 import io.ktor.server.response.respond
 import io.ktor.server.response.respondBytes
@@ -13,9 +12,7 @@ import io.ktor.server.routing.Route
 import io.ktor.server.routing.get
 import io.ktor.server.routing.post
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -25,8 +22,6 @@ import java.io.File
 import java.io.IOException
 import java.util.Base64
 
-private const val MAX_UPLOAD_MB = 200
-private const val BYTES_PER_MB = 1024 * 1024
 private val UPLOADABLE_DECK_EXTENSIONS = PresentationLoader.SUPPORTED_EXTENSIONS
 
 /**
@@ -225,13 +220,9 @@ private fun Route.mediaUploadRoutes(
             return@post
         }
         try {
-            val maxBytes = server._maxMediaUploadMb.value.toLong() * 1024 * 1024
-            val contentLength = call.request.headers["Content-Length"]?.toLongOrNull() ?: 0L
-            if (contentLength > maxBytes) {
-                call.respond(
-                    HttpStatusCode.PayloadTooLarge,
-                    """{"error":"file too large (max ${server._maxMediaUploadMb.value} MB)"}""",
-                )
+            val maxBytes = server._maxMediaUploadMb.value.toLong() * BYTES_PER_MB
+            if (call.declaresMoreThan(maxBytes)) {
+                call.respondTooLarge(maxBytes)
                 return@post
             }
             val rawName = call.request.queryParameters["name"]
@@ -261,12 +252,7 @@ private fun Route.mediaUploadRoutes(
                 safeName
             }
             val file = File(uploadDir, uniqueName)
-            // Stream the request body to disk with a fixed buffer (constant memory).
-            val written = withContext(Dispatchers.IO) {
-                call.receiveStream().use { input ->
-                    file.outputStream().use { out -> input.copyTo(out, bufferSize = 1 shl 20) }
-                }
-            }
+            val written = call.receiveIntoFile(file, maxBytes) ?: return@post
             val mediaType = if (
                 ext in Constants.AUDIO_EXTENSIONS
             ) {
@@ -312,7 +298,7 @@ private suspend fun storeUploadedPresentation(
     scope: CoroutineScope,
 ) {
     try {
-        val (safeName, fileBytes) = receiveUploadedDeck(call, json) ?: return
+        val (safeName, fileBytes) = receiveUploadedDeck(call, json, maxInlineUploadBytes) ?: return
         val ext = safeName.substringAfterLast('.', "").lowercase()
         val uploadDir = deviceUploadDir.also { it.mkdirs() }
         val uniqueName = if (File(uploadDir, safeName).exists()) {
@@ -362,13 +348,13 @@ internal suspend fun ApplicationCall.respondUploadFailed(e: Exception) {
 }
 
 /** The deck's safe name and bytes, or null once the rejection has been responded with. */
-private suspend fun receiveUploadedDeck(call: ApplicationCall, json: Json): Pair<String, ByteArray>? {
-    val contentLength = call.request.headers["Content-Length"]?.toLongOrNull() ?: 0L
-    if (contentLength > MAX_UPLOAD_MB * BYTES_PER_MB) {
-        call.respond(HttpStatusCode.PayloadTooLarge, """{"error":"file too large (max 200 MB)"}""")
-        return null
-    }
-    val parsed = json.parseToJsonElement(call.receiveText()) as? JsonObject
+private suspend fun receiveUploadedDeck(
+    call: ApplicationCall,
+    json: Json,
+    maxBytes: Int,
+): Pair<String, ByteArray>? {
+    val body = call.receiveUploadBody(maxBytes) ?: return null
+    val parsed = json.parseToJsonElement(body) as? JsonObject
     val name = (parsed?.get("name") as? JsonPrimitive)?.content
     val data = (parsed?.get("data") as? JsonPrimitive)?.content
     if (name.isNullOrBlank() || data.isNullOrBlank()) {
