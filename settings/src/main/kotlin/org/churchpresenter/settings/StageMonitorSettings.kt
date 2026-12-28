@@ -52,7 +52,6 @@ data class StageMonitorRow(val weight: Float, val cells: List<StageMonitorCell>)
  * FULL_SCREEN is never a layout slot — it is the override that replaces the whole grid — which
  * `StageMonitorLayoutTest` holds the layouts to.
  */
-@Suppress("MagicNumber")
 enum class StageMonitorLayout(val rows: List<StageMonitorRow>) {
     TOP_BOTTOM(listOf(row(2f, StageMonitorStyleZone.A), row(1f, StageMonitorStyleZone.B))),
     LEFT_RIGHT(listOf(row(1f, StageMonitorStyleZone.A, StageMonitorStyleZone.B))),
@@ -247,7 +246,6 @@ data class StageMonitorSettings(
                 StageMonitorContentType.ANNOUNCEMENT_TEXT to StageMonitorZone.C,
             )
 
-        @Suppress("MagicNumber")
         fun defaultZoneStyles(): Map<StageMonitorStyleZone, StageMonitorZoneStyle> = mapOf(
             StageMonitorStyleZone.A to StageMonitorZoneStyle(
                 fontSize = 35, color = "#FFFFFF", bgColor = "#000000", shadow = true,
