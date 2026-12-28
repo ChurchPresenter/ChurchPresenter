@@ -143,6 +143,9 @@ class CompanionServer(
     /** Devices the desk has let into the Q&A admin page since the app started. */
     internal val qaApprovedDevices: MutableSet<String> = ConcurrentHashMap.newKeySet()
 
+    /** Devices the desk has let into the presentation remote since the app started. */
+    internal val presentationRemoteDevices: MutableSet<String> = ConcurrentHashMap.newKeySet()
+
     @Volatile var qaCooldownSeconds: Int = 30
 
     @Volatile var qaVotingEnabled: Boolean = false
