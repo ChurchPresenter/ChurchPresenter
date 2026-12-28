@@ -22,6 +22,7 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.int
@@ -30,6 +31,8 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 import org.churchpresenter.diagnostics.CrashReporter
+import org.churchpresenter.diagnostics.Log
+import org.churchpresenter.diagnostics.Logger
 import java.io.IOException
 import java.security.MessageDigest
 import java.util.Base64
@@ -39,6 +42,7 @@ private const val OP_REQUEST = 6
 private const val OP_EVENT = 5
 private const val OP_REQUEST_RESPONSE = 7
 private const val GET_SCENE_LIST = "GetSceneList"
+private const val LOG_TAG = "OBS"
 
 /** The events after which OBS's scene list is not what it was. */
 private val SCENE_LIST_EVENTS = setOf("SceneCreated", "SceneRemoved", "SceneNameChanged", "SceneListChanged")
@@ -69,6 +73,19 @@ internal fun outputRequestType(stream: Boolean, on: Boolean?): String {
 internal fun changesSceneList(frame: String): Boolean =
     obsFrame(frame, OP_EVENT)?.get("eventType")?.jsonPrimitive?.contentOrNull in SCENE_LIST_EVENTS
 
+/**
+ * What to log if [frame] is OBS saying no to a request, naming the request and OBS's status code;
+ * null for anything else. OBS's own comment is left out, as it can quote scene names.
+ */
+internal fun refusedRequestIn(frame: String): String? {
+    val d = obsFrame(frame, OP_REQUEST_RESPONSE) ?: return null
+    val status = d["requestStatus"] as? JsonObject ?: return null
+    if ((status["result"] as? JsonPrimitive)?.booleanOrNull != false) return null
+    val type = (d["requestType"] as? JsonPrimitive)?.contentOrNull ?: "request"
+    val code = (status["code"] as? JsonPrimitive)?.intOrNull
+    return "$type was refused (code $code)"
+}
+
 /** The data of [frame] when it is an obs-websocket message with opcode [op]; null for anything else. */
 private fun obsFrame(frame: String, op: Int): JsonObject? {
     val obj = runCatching { Json.parseToJsonElement(frame) }.getOrNull() as? JsonObject ?: return null
@@ -76,7 +93,13 @@ private fun obsFrame(frame: String, op: Int): JsonObject? {
     return obj["d"] as? JsonObject
 }
 
-class OBSWebSocketManager {
+private fun Logger.sendFailed(type: String, e: Exception) {
+    warn(LOG_TAG, "$type was not sent: ${e.javaClass.simpleName}")
+}
+
+class OBSWebSocketManager internal constructor(private val log: Logger) {
+
+    constructor() : this(Log)
 
     enum class ConnectionStatus { DISCONNECTED, CONNECTING, CONNECTED, ERROR }
 
@@ -203,6 +226,7 @@ class OBSWebSocketManager {
 
     /** What OBS sent after the handshake: the scene list asked for, or word that it changed. */
     private suspend fun onFrame(text: String) {
+        refusedRequestIn(text)?.let { log.warn(LOG_TAG, it) }
         sceneListIn(text)?.let { names -> withContext(Dispatchers.Main) { _scenes.value = names } }
         if (scenesWanted && changesSceneList(text)) sendRequest(GET_SCENE_LIST)
     }
@@ -224,7 +248,12 @@ class OBSWebSocketManager {
                         )
                     }.toString(),
                 )
-            } catch (_: Exception) { }
+            } catch (e: IOException) {
+                log.sendFailed(type, e)
+            } catch (e: IllegalStateException) {
+                // A session that has closed, or whose send was cancelled.
+                log.sendFailed(type, e)
+            }
         }
     }
 
