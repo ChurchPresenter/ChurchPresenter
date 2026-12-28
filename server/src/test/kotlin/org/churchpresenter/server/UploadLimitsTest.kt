@@ -2,6 +2,7 @@ package org.churchpresenter.server
 
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.cio.CIO
+import io.ktor.client.request.header
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.client.statement.HttpResponse
@@ -31,6 +32,8 @@ import kotlin.test.assertTrue
 class UploadLimitsTest {
 
     companion object {
+        private const val DEVICE = "approved-device"
+
         private const val INLINE_LIMIT = 1024 * 1024
         private lateinit var server: CompanionServer
         private lateinit var client: HttpClient
@@ -84,7 +87,10 @@ class UploadLimitsTest {
     }
 
     private fun send(path: String, bytes: ByteArray): HttpResponse = runBlocking {
-        client.post("$base$path") { setBody(Unsized(bytes)) }
+        client.post("$base$path") {
+            header(Constants.HEADER_DEVICE_ID, DEVICE)
+            setBody(Unsized(bytes))
+        }
     }
 
     private fun inlineUpload(name: String, size: Int): ByteArray {
@@ -108,6 +114,7 @@ class UploadLimitsTest {
         assertRefused("${Constants.ENDPOINT_PRESENTATIONS}/upload", inlineUpload("deck.pdf", tooBig))
         assertRefused("${Constants.ENDPOINT_PICTURES}/upload", inlineUpload("photo.jpg", tooBig))
         server.presentationRemoteEnabled = true
+        server.presentationRemoteDevices.add(DEVICE)
         assertRefused("/api/presentation-remote/upload", inlineUpload("deck.pdf", tooBig))
     }
 

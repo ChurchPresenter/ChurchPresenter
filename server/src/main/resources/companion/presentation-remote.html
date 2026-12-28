@@ -246,7 +246,13 @@ async function doLogin(){
     errEl.style.display='block';
   }finally{btn.disabled=false;btn.textContent='Connect';}
 }
-async function post(path){try{return await fetch(path,{method:'POST',headers});}catch(e){return null;}}
+// The app forgets approved devices when it restarts: reloading asks to be let in again.
+async function reapproveIfForgotten(r){
+  if(r.status!==403)return;
+  const d=await r.clone().json().catch(()=>({}));
+  if(d.error==='device not approved')location.reload();
+}
+async function post(path){try{const r=await fetch(path,{method:'POST',headers});await reapproveIfForgotten(r);return r;}catch(e){return null;}}
 function toggleBlank(){state.frozen=!state.frozen;updateUI();post('/api/presentation-remote/freeze');}
 function togglePlay(){post('/api/presentation-remote/play-pause');}
 function toggleLoop(){post('/api/presentation-remote/loop');}
@@ -259,6 +265,7 @@ document.getElementById('upload-input').addEventListener('change',async function
   reader.onload=async function(e){
     try{
       const r=await fetch('/api/presentation-remote/upload',{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({name:file.name,data:e.target.result})});
+      await reapproveIfForgotten(r);
       if(r.ok){status.textContent='✓ Loaded — slides will appear shortly';}
       else{const d=await r.json().catch(()=>({}));status.textContent='✗ '+(d.error||'Upload failed');}
     }catch(err){status.textContent='✗ Network error';}
