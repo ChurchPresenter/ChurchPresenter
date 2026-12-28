@@ -207,7 +207,6 @@ class RemoteItemDtoTest {
     }
 
     @Test
-    @Suppress("MaxLineLength")
     fun `the routing order is fixed`() {
         // Each of these carries the fields of the type named AND of every type tested after it.
         val laterFields = """"folderPath":"/p","filePath":"/d","mediaUrl":"/m","strongsNumber":"G1",
@@ -221,7 +220,8 @@ class RemoteItemDtoTest {
         )
         assertIs<ScheduleItem.PictureItem>(
             parse(
-                """{"folderPath":"/p","filePath":"/d","mediaUrl":"/m","strongsNumber":"G1","announcementText":"x","url":"u"}""",
+                """{"folderPath":"/p","filePath":"/d","mediaUrl":"/m","strongsNumber":"G1","announcementText":"x",
+                    "url":"u"}""",
             ),
         )
         assertIs<ScheduleItem.PresentationItem>(

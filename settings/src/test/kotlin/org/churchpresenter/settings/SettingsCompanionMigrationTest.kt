@@ -142,12 +142,12 @@ class SettingsCompanionMigrationTest {
     }
 
     @Test
-    @Suppress("MaxLineLength")
     fun `each placement's range is converted separately`() {
         val migrated = connection(
             """{"tabStartRow":0,"tabEndRow":1,"tabStartColumn":0,"tabEndColumn":2,
                 "leftSidebarStartRow":0,"leftSidebarEndRow":5,"leftSidebarStartColumn":0,"leftSidebarEndColumn":1,
-                "rightSidebarStartRow":0,"rightSidebarEndRow":2,"rightSidebarStartColumn":0,"rightSidebarEndColumn":3}""",
+                "rightSidebarStartRow":0,"rightSidebarEndRow":2,
+                "rightSidebarStartColumn":0,"rightSidebarEndColumn":3}""",
         )
 
         assertEquals(2 to 3, migrated.tabRows to migrated.tabColumns)
