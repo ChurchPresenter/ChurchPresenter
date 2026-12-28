@@ -134,6 +134,7 @@ class BibleCatalogBrowserContentTest {
             source,
             dir.absolutePath,
             dispatcher = Dispatchers.Unconfined,
+            ioDispatcher = Dispatchers.Unconfined,
         ).also { created.add(it) }
         var dismissed = 0
         var installedFileName: String? = null
@@ -167,6 +168,7 @@ class BibleCatalogBrowserContentTest {
             FakeSource(outcome, writesInstalledFile = true),
             dir.absolutePath,
             dispatcher = Dispatchers.Unconfined,
+            ioDispatcher = Dispatchers.Unconfined,
         ).also { created.add(it) }
 
         val models = listOf(vm(firstTab), vm(secondTab))
@@ -359,11 +361,13 @@ class BibleCatalogBrowserContentTest {
             ebible,
             dir.absolutePath,
             dispatcher = Dispatchers.Unconfined,
+            ioDispatcher = Dispatchers.Unconfined,
         ).also { created.add(it) }
         val vm2 = BibleCatalogViewModel(
             zefania,
             dir.absolutePath,
             dispatcher = Dispatchers.Unconfined,
+            ioDispatcher = Dispatchers.Unconfined,
         ).also { created.add(it) }
         runComposeUiTest {
             setContent {
@@ -716,6 +720,7 @@ class BibleCatalogBrowserContentTest {
             FakeSource(outcome, writesInstalledFile = true),
             dir.absolutePath,
             dispatcher = Dispatchers.Unconfined,
+            ioDispatcher = Dispatchers.Unconfined,
         ).also { created.add(it) }
 
         val models = listOf(

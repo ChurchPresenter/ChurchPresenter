@@ -191,8 +191,12 @@ class BibleCatalogBrowserScreenshotTest {
             parkedInstall = if (parkInstall) CompletableDeferred() else null,
             emitProgress = progress,
         )
-        val vm = BibleCatalogViewModel(source, dir.absolutePath, dispatcher = Dispatchers.Unconfined)
-            .also { created += it }
+        val vm = BibleCatalogViewModel(
+            source,
+            dir.absolutePath,
+            dispatcher = Dispatchers.Unconfined,
+            ioDispatcher = Dispatchers.Unconfined,
+        ).also { created += it }
         render(listOf(vm), listOf(EBIBLE), mode, file, drive)
     }
 
@@ -204,6 +208,7 @@ class BibleCatalogBrowserScreenshotTest {
                     FakeSource(catalogOutcome = BibleCatalogOutcome.Success(modules)),
                     dir.absolutePath,
                     dispatcher = Dispatchers.Unconfined,
+                    ioDispatcher = Dispatchers.Unconfined,
                 ).also { created += it }
             }
             render(models, listOf(EBIBLE, ZEFANIA), mode, file, drive)
