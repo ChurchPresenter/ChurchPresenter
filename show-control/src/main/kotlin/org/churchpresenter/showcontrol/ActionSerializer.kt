@@ -154,7 +154,7 @@ object ActionSerializer : KSerializer<Action> {
         val obj = when (value) {
             is Action.Unknown -> value.json
             else -> {
-                @Suppress("UNCHECKED_CAST")
+                @Suppress("UNCHECKED_CAST") // `known` pairs each class with its own serializer
                 val serializer = known.getValue(value::class) as KSerializer<Action>
                 val fields = json.encodeToJsonElement(serializer, value).jsonObject
                 JsonObject(mapOf(TYPE to JsonPrimitive(serializer.descriptor.serialName)) + fields)

@@ -11,9 +11,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import org.churchpresenter.bibleformats.BibleCatalogNaming
 import org.churchpresenter.bibleformats.UsfxToSpbConverter
-import org.churchpresenter.bibleformats.XmlToSpbConverter
 import org.churchpresenter.diagnostics.CrashReporter
-import org.xml.sax.SAXException
 import java.io.File
 import java.io.IOException
 import java.nio.channels.UnresolvedAddressException
@@ -257,8 +255,6 @@ object EBibleSource : BibleSource {
     ): BibleInstallOutcome =
         installEBible(module, targetDir, BibleInstallSupport.defaultHttp, onProgress = onProgress)
 
-    @Suppress("LongMethod") // download -> convert -> install is one pipeline; a split buys no seam
-
     internal suspend fun installEBible(
         module: BibleModule,
         targetDir: File,
@@ -270,56 +266,14 @@ object EBibleSource : BibleSource {
             ?: return@withContext BibleInstallOutcome.NoDirectory
 
         try {
+            val install = ModuleInstall("eBible", module, onProgress)
             val zipFile = File(scratch, "module.zip")
             val spbPart = BibleInstallSupport.partFileIn(scratch, module.fileName)
+            val url = downloadUrlFor(module.downloadKey)
 
-            val result = try {
-                BibleInstallSupport.downloadTo(
-                    url = downloadUrlFor(module.downloadKey),
-                    destination = zipFile,
-                    http = http,
-                    expectedBytes = module.sizeBytes,
-                    retryFloorMs = retryFloorMs,
-                ) { onProgress(InstallProgress(InstallPhase.DOWNLOADING, it)) }
-            } catch (e: CancellationException) {
-                // Closing the dialog cancels the install. That is the user's doing, not a fault.
-                throw e
-            } catch (e: BibleInstallSupport.DownloadStalledException) {
-                return@withContext BibleInstallSupport.reportedStall(
-                    "eBible download stalled",
-                    e,
-                    mapOf(
-                        "subsystem" to "bible_install",
-                        "module" to module.fileStem,
-                        "reason" to "stalled",
-                        "attempts" to e.attempts.toString(),
-                        "bytes_written" to e.bytesWritten.toString(),
-                        "expected_bytes" to module.sizeBytes.toString(),
-                    ),
-                    BibleInstallOutcome.DownloadStalled,
-                )
-            } catch (e: IOException) {
-                return@withContext BibleInstallSupport.reported(
-                    "eBible download failed (${module.fileStem})",
-                    e,
-                    mapOf("subsystem" to "bible_install", "module" to module.fileStem),
-                    BibleInstallOutcome.NetworkError,
-                )
-            } catch (e: UnresolvedAddressException) {
-                return@withContext BibleInstallSupport.reported(
-                    "eBible download failed (${module.fileStem})",
-                    e,
-                    mapOf("subsystem" to "bible_install", "module" to module.fileStem),
-                    BibleInstallOutcome.NetworkError,
-                )
-            }
-
-            if (result.status !in 200..299) {
-                CrashReporter.reportWarning(
-                    "eBible download returned HTTP ${result.status} (${module.fileStem})",
-                    tags = mapOf("subsystem" to "bible_install", "module" to module.fileStem),
-                )
-                return@withContext BibleInstallOutcome.HttpError(result.status)
+            when (val step = install.download(url, zipFile, http, retryFloorMs)) {
+                is InstallStep.Stopped -> return@withContext step.outcome
+                is InstallStep.Done -> step.value
             }
 
             onProgress(InstallProgress(InstallPhase.EXTRACTING, BibleInstallSupport.DOWNLOAD_END))
@@ -332,73 +286,21 @@ object EBibleSource : BibleSource {
             val bookNames = entries.entries.firstOrNull { it.key.equals("BookNames.xml", ignoreCase = true) }?.value
             onProgress(InstallProgress(InstallPhase.EXTRACTING, BibleInstallSupport.EXTRACT_END))
 
-            val parsed = try {
+            val parsing = install.parse {
                 UsfxToSpbConverter.parse(
                     usfxFile = usfx,
                     bookNamesFile = bookNames,
                     name = module.displayName,
                     language = module.language,
                     rights = module.copyright,
-                    source = downloadUrlFor(module.downloadKey),
-                )
-            } catch (e: IOException) {
-                return@withContext BibleInstallSupport.reported(
-                    "eBible module could not be parsed (${module.fileStem})",
-                    e,
-                    mapOf("subsystem" to "bible_install", "module" to module.fileStem),
-                    BibleInstallOutcome.ConversionFailed,
-                )
-            } catch (e: SAXException) {
-                return@withContext BibleInstallSupport.reported(
-                    "eBible module could not be parsed (${module.fileStem})",
-                    e,
-                    mapOf("subsystem" to "bible_install", "module" to module.fileStem),
-                    BibleInstallOutcome.ConversionFailed,
-                )
-            } catch (e: IllegalArgumentException) {
-                return@withContext BibleInstallSupport.reported(
-                    "eBible module could not be parsed (${module.fileStem})",
-                    e,
-                    mapOf("subsystem" to "bible_install", "module" to module.fileStem),
-                    BibleInstallOutcome.ConversionFailed,
+                    source = url,
                 )
             }
-            if (!parsed.hasVerses) {
-                return@withContext BibleInstallOutcome.ConversionFailed
+            when (parsing) {
+                is InstallStep.Stopped -> parsing.outcome
+                is InstallStep.Done ->
+                    install.convertIntoPlace(parsing.value, spbPart, targetDir, from = BibleInstallSupport.EXTRACT_END)
             }
-
-            XmlToSpbConverter.write(parsed, spbPart) { fraction ->
-                onProgress(
-                    InstallProgress(
-                        InstallPhase.CONVERTING,
-                        BibleInstallSupport.EXTRACT_END +
-                            (BibleInstallSupport.CONVERT_END - BibleInstallSupport.EXTRACT_END) * fraction,
-                    ),
-                )
-            }
-            if (!BibleInstallSupport.looksLikeModule(spbPart)) return@withContext BibleInstallOutcome.ConversionFailed
-
-            onProgress(InstallProgress(InstallPhase.INSTALLING, BibleInstallSupport.CONVERT_END))
-            val destination = File(targetDir, module.fileName)
-            try {
-                BibleInstallSupport.moveIntoPlace(spbPart, destination)
-            } catch (e: IOException) {
-                return@withContext BibleInstallSupport.reported(
-                    "Could not write Bible into place (${module.fileStem})",
-                    e,
-                    mapOf("subsystem" to "bible_install", "module" to module.fileStem),
-                    BibleInstallOutcome.WriteFailed,
-                )
-            } catch (e: SecurityException) {
-                return@withContext BibleInstallSupport.reported(
-                    "Could not write Bible into place (${module.fileStem})",
-                    e,
-                    mapOf("subsystem" to "bible_install", "module" to module.fileStem),
-                    BibleInstallOutcome.WriteFailed,
-                )
-            }
-            onProgress(InstallProgress(InstallPhase.INSTALLING, 1f))
-            BibleInstallOutcome.Success(destination, parsed.name, parsed.books.size, parsed.rights)
         } finally {
             scratch.deleteRecursively()
         }

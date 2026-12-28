@@ -172,9 +172,11 @@ internal fun unit(v: FloatArray): FloatArray {
     return v
 }
 
+/** How many sums [dot4] keeps side by side, and the offset of the last of them. */
+private const val LANES = 4
+private const val LAST_LANE = LANES - 1
+
 /** [a] (from 0) times [b] (from [bOffset]) over [length] floats, summed four ways; [length] is a multiple of 4. */
-// The offsets 1 to 3 and the step of 4 are the four-way unrolling itself.
-@Suppress("MagicNumber")
 internal fun dot4(a: FloatArray, b: FloatArray, bOffset: Int, length: Int): Float {
     var s0 = 0f
     var s1 = 0f
@@ -185,8 +187,8 @@ internal fun dot4(a: FloatArray, b: FloatArray, bOffset: Int, length: Int): Floa
         s0 += a[i] * b[bOffset + i]
         s1 += a[i + 1] * b[bOffset + i + 1]
         s2 += a[i + 2] * b[bOffset + i + 2]
-        s3 += a[i + 3] * b[bOffset + i + 3]
-        i += 4
+        s3 += a[i + LAST_LANE] * b[bOffset + i + LAST_LANE]
+        i += LANES
     }
     return (s0 + s1) + (s2 + s3)
 }
@@ -205,7 +207,6 @@ private const val HALF = 0.5f
 private const val SQRT_2 = 1.4142135f
 
 /** The error function, to within about 1e-7 (Abramowitz & Stegun 7.1.26) — far below float noise here. */
-@Suppress("MagicNumber")
 internal fun erf(x: Float): Float {
     val t = 1.0 / (1.0 + 0.3275911 * abs(x))
     val y = 1.0 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) *

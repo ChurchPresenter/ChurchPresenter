@@ -101,7 +101,7 @@ internal class ScheduleFileDrop(
  * Data that cannot be read is data this panel does not take, and there is nothing to tell the
  * operator at that point -- so a read that throws answers null.
  */
-@Suppress("SwallowedException", "TooGenericExceptionCaught")
+@Suppress("TooGenericExceptionCaught")
 private inline fun <T> readOrNull(read: () -> T?): T? = try {
     read()
 } catch (_: Exception) {

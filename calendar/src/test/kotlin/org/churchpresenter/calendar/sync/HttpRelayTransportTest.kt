@@ -24,7 +24,7 @@ class HttpRelayTransportTest {
     private class StandIn(private val status: Int) : HttpClient() {
         val sent = mutableListOf<HttpRequest>()
 
-        @Suppress("UNCHECKED_CAST")
+        @Suppress("UNCHECKED_CAST") // T is whatever the caller's handler reads; the replies here are text
         override fun <T> send(request: HttpRequest, handler: HttpResponse.BodyHandler<T>): HttpResponse<T> {
             sent += request
             return Reply(request, status, "ok") as HttpResponse<T>

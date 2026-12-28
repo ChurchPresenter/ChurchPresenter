@@ -225,13 +225,13 @@ class BibleEngineClientMessageTest {
     }
 
     @Test
-    @Suppress("MaxLineLength")
     fun `an explicitly null canonical end code is null`() {
         val c = client()
         c.receive(
             detection(
                 reference =
-                """{"bookId":43,"chapter":3,"verseStart":16,"canonicalCodeStart":"B043C003V016","canonicalCodeEnd":null}""",
+                """{"bookId":43,"chapter":3,"verseStart":16,"canonicalCodeStart":"B043C003V016",
+                    "canonicalCodeEnd":null}""",
             ),
         )
         assertEquals("B043C003V016", detections.single().canonicalCodeStart)

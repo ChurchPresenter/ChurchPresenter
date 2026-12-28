@@ -95,27 +95,20 @@ class BannerStyleTest {
     private fun restFrame(json: JsonObject): Double = json["op"]!!.jsonPrimitive.double / 2
 
     /** Vertical span of every full-canvas-width rect at rest, as (top, bottom) pixel pairs. */
-    @Suppress("NestedBlockDepth", "LoopWithTooManyJumpStatements") // Walks the Lottie shape tree.
     private fun bandSpans(json: JsonObject): List<Pair<Double, Double>> {
         val rest = restFrame(json)
         val canvasW = json["w"]!!.jsonPrimitive.double
-        val spans = mutableListOf<Pair<Double, Double>>()
-        for (layer in layers(json)) {
-            if (layer["ty"]!!.jsonPrimitive.int != 4) continue
+        return layers(json).filter { it["ty"]!!.jsonPrimitive.int == 4 }.flatMap { layer ->
             val centerY = sample(transform(layer, "p"), rest)[1]
             val scaleY = sample(transform(layer, "s"), rest)[1] / 100.0
-            for (group in layer["shapes"]!!.jsonArray) {
-                for (item in group.jsonObject["it"]?.jsonArray.orEmpty()) {
-                    val shape = item.jsonObject
-                    if (shape["ty"]?.jsonPrimitive?.content != "rc") continue
-                    val size = sample(shape["s"]!!.jsonObject, rest)
-                    if (size[0] < canvasW) continue
-                    val half = size[1] * scaleY / 2
-                    spans.add(centerY - half to centerY + half)
-                }
-            }
+            layer["shapes"]!!.jsonArray
+                .flatMap { it.jsonObject["it"]?.jsonArray.orEmpty() }
+                .map { it.jsonObject }
+                .filter { it["ty"]?.jsonPrimitive?.content == "rc" }
+                .map { sample(it["s"]!!.jsonObject, rest) }
+                .filter { it[0] >= canvasW }
+                .map { size -> (size[1] * scaleY / 2).let { half -> centerY - half to centerY + half } }
         }
-        return spans
     }
 
     /**
@@ -124,22 +117,15 @@ class BannerStyleTest {
      * (Ghost Layer) or hang a second tier off it (Deck Banner) form one visual mass, and
      * the text has to be judged against that, not against a single rect.
      */
-    @Suppress("NestedBlockDepth") // Scans spans against a scanline; flattening it hides the intent.
     private fun bannerMass(spans: List<Pair<Double, Double>>, y: Double): Pair<Double, Double>? {
         var mass = spans.firstOrNull { y >= it.first && y <= it.second } ?: return null
-        var grew = true
-        while (grew) {
-            grew = false
-            for (span in spans) {
-                if (span.first <= mass.second && span.second >= mass.first) {
-                    val merged = minOf(mass.first, span.first) to maxOf(mass.second, span.second)
-                    if (merged != mass) {
-                        mass = merged
-                        grew = true
-                    }
-                }
+        do {
+            val before = mass
+            mass = spans.fold(mass) { m, span ->
+                val overlaps = span.first <= m.second && span.second >= m.first
+                if (overlaps) minOf(m.first, span.first) to maxOf(m.second, span.second) else m
             }
-        }
+        } while (mass != before)
         return mass
     }
 

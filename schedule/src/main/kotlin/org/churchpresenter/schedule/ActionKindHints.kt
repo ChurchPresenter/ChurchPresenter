@@ -134,7 +134,6 @@ import org.churchpresenter.strings.generated.resources.action_hint_wait_until
 import org.jetbrains.compose.resources.StringResource
 
 /** What a step of this kind does, in a sentence -- the action library's tooltip. */
-@Suppress("CyclomaticComplexMethod", "LongMethod") // One branch per kind of action, by design.
 val ActionKind.hint: StringResource
     get() = when (this) {
         ActionKind.OBS_SCENE -> Res.string.action_hint_obs_scene

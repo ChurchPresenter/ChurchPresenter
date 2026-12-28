@@ -13,7 +13,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -24,7 +23,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -34,7 +32,6 @@ import org.churchpresenter.hosanna.composables.field.MenuItem
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.surface.AlertDialog
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.liveoutput.NdiManager
 import org.churchpresenter.liveoutput.NdiVideoRenderer
@@ -45,9 +42,7 @@ import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.addNdiOutput
-import org.churchpresenter.settings.mergingProfileOf
 import org.churchpresenter.settings.removeNdiOutput
-import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.settings.withNdiOutput
 import org.churchpresenter.sharedui.composables.CopyLinkIconButton
 import org.churchpresenter.sharedui.composables.LabeledSwitch
@@ -59,10 +54,7 @@ import org.churchpresenter.sharedui.utils.UrlOpener
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.add_ndi_output
 import org.churchpresenter.strings.generated.resources.apply
-import org.churchpresenter.strings.generated.resources.cancel
-import org.churchpresenter.strings.generated.resources.confirm_delete
 import org.churchpresenter.strings.generated.resources.identify_screen
-import org.churchpresenter.strings.generated.resources.ndi_confirm_remove_message
 import org.churchpresenter.strings.generated.resources.ndi_enabled
 import org.churchpresenter.strings.generated.resources.ndi_fps
 import org.churchpresenter.strings.generated.resources.ndi_mode
@@ -73,11 +65,9 @@ import org.churchpresenter.strings.generated.resources.ndi_mode_fill_help
 import org.churchpresenter.strings.generated.resources.ndi_mode_fill_key
 import org.churchpresenter.strings.generated.resources.ndi_mode_fill_key_help
 import org.churchpresenter.strings.generated.resources.ndi_name_tooltip
-import org.churchpresenter.strings.generated.resources.ndi_no_receivers
 import org.churchpresenter.strings.generated.resources.ndi_output_numbered
 import org.churchpresenter.strings.generated.resources.ndi_outputs
 import org.churchpresenter.strings.generated.resources.ndi_outputs_help
-import org.churchpresenter.strings.generated.resources.ndi_receivers
 import org.churchpresenter.strings.generated.resources.ndi_resolution
 import org.churchpresenter.strings.generated.resources.ndi_runtime_browse
 import org.churchpresenter.strings.generated.resources.ndi_runtime_check_again
@@ -90,7 +80,6 @@ import org.churchpresenter.strings.generated.resources.ndi_runtime_path_help
 import org.churchpresenter.strings.generated.resources.ndi_runtime_ready
 import org.churchpresenter.strings.generated.resources.ndi_runtime_unsupported_cpu
 import org.churchpresenter.strings.generated.resources.ndi_trademark
-import org.churchpresenter.strings.generated.resources.output_profile_picker_tooltip
 import org.churchpresenter.strings.generated.resources.remove
 import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
@@ -102,14 +91,6 @@ private val NAME_FIELD_WIDTH = 150.dp
 private val PATH_FIELD_WIDTH = 320.dp
 private val NDI_FRAME_RATES = listOf(24, 25, 30, 50, 60)
 
-/**
- * How often the card re-asks the runtime how many receivers an output has.
- *
- * A second is far below what an operator notices and far above what the call costs — it is a
- * non-blocking read of a counter the runtime already maintains (`NDIlib_send_get_no_connections`
- * with a zero timeout).
- */
-private const val RECEIVER_POLL_MS = 1_000L
 
 /** Where the runtime is downloaded from. Shown to the operator, and opened by the install button. */
 internal const val NDI_RUNTIME_URL = "https://ndi.video/download-ndi-sdk/"
@@ -314,7 +295,6 @@ private fun NdiRuntimeMessage(status: NdiRuntimeStatus) {
 
 /** One configured NDI output: its name, mode, size, rate and per-content-type toggles. */
 @Composable
-@Suppress("LongMethod") // One card row, in the shape the sibling Browser Source card established.
 private fun NdiOutputRow(
     index: Int,
     output: ScreenAssignment,
@@ -384,29 +364,7 @@ private fun NdiOutputRow(
                     onClick = { update(output.copy(ndiName = draftName)) },
                     enabled = nameChanged,
                 )
-                // An NDI source nobody has subscribed to looks exactly like a broken one without
-                // this, which is why the count is worth the space.
-                //
-                // Polled rather than read once: the count lives in the NDI runtime, not in Compose
-                // state, so nothing invalidates this composition when someone attaches a receiver.
-                // Read inline it froze at whatever it was when the card opened — reported from a
-                // real install as "No receivers" with a receiver attached. The effect is keyed on
-                // the output and dies with the card, so it is bounded by the dialog being open.
-                val receivers by produceState(receiverCount(index), index) {
-                    while (true) {
-                        value = receiverCount(index)
-                        delay(RECEIVER_POLL_MS)
-                    }
-                }
-                Text(
-                    text = if (receivers > 0) {
-                        stringResource(Res.string.ndi_receivers, receivers)
-                    } else {
-                        stringResource(Res.string.ndi_no_receivers)
-                    },
-                    style = AppTheme.typography.caption,
-                    color = AppTheme.colors.onSurfaceVariant,
-                )
+                ReceiverCountText(index, receiverCount)
             }
             // Flashes this output's name into the feed itself, the way the Browser Source card
             // does. Worth having even though an NDI source is named in the receiver's list: with
@@ -423,30 +381,9 @@ private fun NdiOutputRow(
         }
 
         if (showRemoveConfirm) {
-            AlertDialog(
-                onDismissRequest = { showRemoveConfirm = false },
-                title = { Text(stringResource(Res.string.confirm_delete)) },
-                text = { Text(stringResource(Res.string.ndi_confirm_remove_message, outputLabel)) },
-                confirmButton = {
-                    StandardButton(
-                        text = stringResource(Res.string.remove),
-                        onClick = {
-                            showRemoveConfirm = false
-                            onSettingsChange { s ->
-                                s.copy(projectionSettings = s.projectionSettings.removeNdiOutput(index))
-                            }
-                        },
-                        hierarchy = ButtonHierarchy.Tertiary,
-                    )
-                },
-                dismissButton = {
-                    StandardButton(
-                        text = stringResource(Res.string.cancel),
-                        onClick = { showRemoveConfirm = false },
-                        hierarchy = ButtonHierarchy.Tertiary,
-                    )
-                },
-            )
+            RemoveOutputDialog(outputLabel, onDismiss = { showRemoveConfirm = false }) {
+                onSettingsChange { s -> s.copy(projectionSettings = s.projectionSettings.removeNdiOutput(index)) }
+            }
         }
 
         // Dimmed rather than disabled while the output is off, as the Browser Source card does: it
@@ -461,28 +398,13 @@ private fun NdiOutputRow(
                 ) {
                     update(output.copy(ndiMode = it))
                 }
-                Column(modifier = Modifier.width(OUTPUT_PROFILE_PICKER_WIDTH)) {
-                    Box(
-                        modifier = Modifier.fillMaxWidth().height(labelHeight),
-                        contentAlignment = Alignment.BottomStart,
-                    ) {
-                        Text(
-                            text = stringResource(Res.string.output_profile_picker_tooltip),
-                            style = AppTheme.typography.caption,
-                            color = AppTheme.colors.primary,
-                        )
-                    }
-                    OutputProfilePicker(
-                        profiles = outputProfiles,
-                        activeProfileId = output.activeProfileId,
-                        mergedBy = outputProfiles.mergingProfileOf(
-                            Constants.previewOutputKey(Constants.PREVIEW_OUTPUT_NDI, index),
-                            output.activeProfileId,
-                        ),
-                        onPick = { pickedId -> update(output.copy(activeProfileId = pickedId)) },
-                        modifier = Modifier.guideTarget(GuideTargets.outputProfilePicker("ndi", index)),
-                    )
-                }
+                OutputProfileCell(
+                    kind = NetworkOutputKind.NDI,
+                    index = index,
+                    activeProfileId = output.activeProfileId,
+                    outputProfiles = outputProfiles,
+                    labelHeight = labelHeight,
+                ) { pickedId -> update(output.copy(activeProfileId = pickedId)) }
                 ResolutionPicker(
                     label = stringResource(Res.string.ndi_resolution),
                     width = output.ndiWidth,

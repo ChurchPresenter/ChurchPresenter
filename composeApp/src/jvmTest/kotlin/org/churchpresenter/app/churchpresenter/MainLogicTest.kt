@@ -39,7 +39,6 @@ import kotlin.test.assertTrue
 /**
  * The rules the entry point applies at startup, checked without starting one.
  */
-@Suppress("LargeClass")
 class MainLogicTest {
 
     // ── Renderer ────────────────────────────────────────────────────────────────

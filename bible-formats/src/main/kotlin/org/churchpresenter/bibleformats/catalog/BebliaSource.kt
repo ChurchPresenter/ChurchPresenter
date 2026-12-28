@@ -1,16 +1,13 @@
 package org.churchpresenter.bibleformats.catalog
 
 import io.ktor.client.HttpClient
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.churchpresenter.bibleformats.BookNames
+import org.churchpresenter.bibleformats.ParsedBible
 import org.churchpresenter.bibleformats.XmlToSpbConverter
 import org.churchpresenter.diagnostics.CrashReporter
-import org.xml.sax.SAXException
 import java.io.File
-import java.io.IOException
-import java.nio.channels.UnresolvedAddressException
 import javax.xml.stream.XMLStreamException
 
 /**
@@ -90,8 +87,6 @@ object BebliaSource : BibleSource {
     ): BibleInstallOutcome =
         installBeblia(module, targetDir, BibleInstallSupport.defaultHttp, onProgress = onProgress)
 
-    @Suppress("LongMethod") // download -> convert -> install is one pipeline; a split buys no seam
-
     internal suspend fun installBeblia(
         module: BibleModule,
         targetDir: File,
@@ -104,89 +99,24 @@ object BebliaSource : BibleSource {
             ?: return@withContext BibleInstallOutcome.NoDirectory
 
         try {
+            val install = ModuleInstall("Holy Bible XML", module, onProgress)
             val xmlFile = File(scratch, "module.xml")
             val spbPart = BibleInstallSupport.partFileIn(scratch, module.fileName)
+            val url = BebliaCatalogIndex.rawUrlFor(
+                module.downloadKey.substringBefore('/'),
+                module.downloadKey.substringAfter('/'),
+            )
 
-            val commit = module.downloadKey.substringBefore('/')
-            val file = module.downloadKey.substringAfter('/')
-
-            val result = try {
-                BibleInstallSupport.downloadTo(
-                    url = BebliaCatalogIndex.rawUrlFor(commit, file),
-                    destination = xmlFile,
-                    http = http,
-                    expectedBytes = module.sizeBytes,
-                    retryFloorMs = retryFloorMs,
-                ) { onProgress(InstallProgress(InstallPhase.DOWNLOADING, it)) }
-            } catch (e: CancellationException) {
-                // Closing the dialog cancels the install. That is the user's doing, not a fault.
-                throw e
-            } catch (e: BibleInstallSupport.DownloadStalledException) {
-                return@withContext BibleInstallSupport.reportedStall(
-                    "Holy Bible XML download stalled",
-                    e,
-                    mapOf(
-                        "subsystem" to "bible_install",
-                        "module" to module.fileStem,
-                        "reason" to "stalled",
-                        "attempts" to e.attempts.toString(),
-                        "bytes_written" to e.bytesWritten.toString(),
-                        "expected_bytes" to module.sizeBytes.toString(),
-                    ),
-                    BibleInstallOutcome.DownloadStalled,
-                )
-            } catch (e: IOException) {
-                return@withContext BibleInstallSupport.reported(
-                    "Holy Bible XML download failed (${module.fileStem})",
-                    e,
-                    mapOf("subsystem" to "bible_install", "module" to module.fileStem),
-                    BibleInstallOutcome.NetworkError,
-                )
-            } catch (e: UnresolvedAddressException) {
-                return@withContext BibleInstallSupport.reported(
-                    "Holy Bible XML download failed (${module.fileStem})",
-                    e,
-                    mapOf("subsystem" to "bible_install", "module" to module.fileStem),
-                    BibleInstallOutcome.NetworkError,
-                )
+            val downloaded = when (val step = install.download(url, xmlFile, http, retryFloorMs)) {
+                is InstallStep.Stopped -> return@withContext step.outcome
+                is InstallStep.Done -> step.value
             }
-
-            if (result.status !in 200..299) {
-                CrashReporter.reportWarning(
-                    "Holy Bible XML download returned HTTP ${result.status} (${module.fileStem})",
-                    tags = mapOf("subsystem" to "bible_install", "module" to module.fileStem),
-                )
-                return@withContext BibleInstallOutcome.HttpError(result.status)
-            }
-            if (module.sizeBytes > 0 && result.bytesWritten != module.sizeBytes) {
-                return@withContext BibleInstallOutcome.ChecksumMismatch
-            }
-            // The git blob hash comes free with the manifest, so integrity is checked end to end
-            // against a hash the archive itself published — and it rejects the two bodies a file host
-            // hands back instead of a module, a 404 page and an LFS pointer.
-            if (module.checksum.isNotBlank() &&
-                !BibleInstallSupport.gitBlobSha1(xmlFile).equals(module.checksum, ignoreCase = true)
-            ) {
+            if (!install.isAsListed(xmlFile, downloaded.bytesWritten)) {
                 return@withContext BibleInstallOutcome.ChecksumMismatch
             }
 
-            val parsed = try {
-                XmlToSpbConverter.parseBeblia(
-                    xmlFile = xmlFile,
-                    language = module.language,
-                    name = module.displayName,
-                    rights = module.copyright,
-                    source = BebliaCatalogIndex.rawUrlFor(commit, file),
-                    identifier = module.identifier,
-                ) { fraction ->
-                    onProgress(
-                        InstallProgress(
-                            InstallPhase.CONVERTING,
-                            BibleInstallSupport.DOWNLOAD_END +
-                                (BibleInstallSupport.PARSE_END - BibleInstallSupport.DOWNLOAD_END) * fraction,
-                        ),
-                    )
-                }
+            val parsing = try {
+                install.parse { parseModule(xmlFile, module, url, onProgress) }
             } catch (e: XMLStreamException) {
                 // Not XML at all: a captive portal's login page, or a truncated body that still
                 // matched no published size. "Damaged download" is the useful thing to say.
@@ -195,67 +125,38 @@ object BebliaSource : BibleSource {
                     throwable = e,
                     tags = mapOf("subsystem" to "bible_install", "module" to module.fileStem),
                 )
-                return@withContext BibleInstallOutcome.CorruptArchive
-            } catch (e: IOException) {
-                return@withContext BibleInstallSupport.reported(
-                    "Holy Bible XML module could not be parsed (${module.fileStem})",
-                    e,
-                    mapOf("subsystem" to "bible_install", "module" to module.fileStem),
-                    BibleInstallOutcome.ConversionFailed,
-                )
-            } catch (e: SAXException) {
-                return@withContext BibleInstallSupport.reported(
-                    "Holy Bible XML module could not be parsed (${module.fileStem})",
-                    e,
-                    mapOf("subsystem" to "bible_install", "module" to module.fileStem),
-                    BibleInstallOutcome.ConversionFailed,
-                )
-            } catch (e: IllegalArgumentException) {
-                return@withContext BibleInstallSupport.reported(
-                    "Holy Bible XML module could not be parsed (${module.fileStem})",
-                    e,
-                    mapOf("subsystem" to "bible_install", "module" to module.fileStem),
-                    BibleInstallOutcome.ConversionFailed,
-                )
+                InstallStep.Stopped(BibleInstallOutcome.CorruptArchive)
             }
-            if (!parsed.hasVerses) {
-                return@withContext BibleInstallOutcome.ConversionFailed
+            when (parsing) {
+                is InstallStep.Stopped -> parsing.outcome
+                is InstallStep.Done ->
+                    install.convertIntoPlace(parsing.value, spbPart, targetDir, from = BibleInstallSupport.PARSE_END)
             }
-
-            XmlToSpbConverter.write(parsed, spbPart) { fraction ->
-                onProgress(
-                    InstallProgress(
-                        InstallPhase.CONVERTING,
-                        BibleInstallSupport.PARSE_END +
-                            (BibleInstallSupport.CONVERT_END - BibleInstallSupport.PARSE_END) * fraction,
-                    ),
-                )
-            }
-            if (!BibleInstallSupport.looksLikeModule(spbPart)) return@withContext BibleInstallOutcome.ConversionFailed
-
-            onProgress(InstallProgress(InstallPhase.INSTALLING, BibleInstallSupport.CONVERT_END))
-            val destination = File(targetDir, module.fileName)
-            try {
-                BibleInstallSupport.moveIntoPlace(spbPart, destination)
-            } catch (e: IOException) {
-                return@withContext BibleInstallSupport.reported(
-                    "Could not write Bible into place (${module.fileStem})",
-                    e,
-                    mapOf("subsystem" to "bible_install", "module" to module.fileStem),
-                    BibleInstallOutcome.WriteFailed,
-                )
-            } catch (e: SecurityException) {
-                return@withContext BibleInstallSupport.reported(
-                    "Could not write Bible into place (${module.fileStem})",
-                    e,
-                    mapOf("subsystem" to "bible_install", "module" to module.fileStem),
-                    BibleInstallOutcome.WriteFailed,
-                )
-            }
-            onProgress(InstallProgress(InstallPhase.INSTALLING, 1f))
-            BibleInstallOutcome.Success(destination, parsed.name, parsed.books.size, parsed.rights)
         } finally {
             scratch.deleteRecursively()
         }
+    }
+
+    /** Reads the whole module as it goes, so parsing is a stretch of the progress bar of its own. */
+    private fun parseModule(
+        xmlFile: File,
+        module: BibleModule,
+        url: String,
+        onProgress: (InstallProgress) -> Unit,
+    ): ParsedBible = XmlToSpbConverter.parseBeblia(
+        xmlFile = xmlFile,
+        language = module.language,
+        name = module.displayName,
+        rights = module.copyright,
+        source = url,
+        identifier = module.identifier,
+    ) { fraction ->
+        onProgress(
+            InstallProgress(
+                InstallPhase.CONVERTING,
+                BibleInstallSupport.DOWNLOAD_END +
+                    (BibleInstallSupport.PARSE_END - BibleInstallSupport.DOWNLOAD_END) * fraction,
+            ),
+        )
     }
 }

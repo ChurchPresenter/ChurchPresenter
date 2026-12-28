@@ -24,32 +24,31 @@ class RegistryStyleEntranceTest {
     /** A mask-slide must clear the text plus the mask's padding to actually hide it. */
     private val minMaskClearance = 1.15
 
-    @Suppress("ReturnCount") // One early return per "not an entrance" shape; a single exit is worse.
-    private fun ElementSpec.startsFromNothing(): Boolean {
-        for (t in tracks) {
-            val first = t.keyframes.minByOrNull { it.pct } ?: continue
-            val v = first.values
-            when (t.property) {
-                AnimProperty.OPACITY -> if (v.firstOrNull() == 0.0) return true
-                AnimProperty.SCALE, AnimProperty.RECT_SIZE -> if (v.any { it == 0.0 }) return true
-                AnimProperty.TRIM -> if (v.getOrNull(1) == 0.0) return true
-                else -> Unit
-            }
-        }
-        // NOTE: a per-character animator is deliberately NOT accepted here. It hides the
-        // characters via a text range selector, which leaves the layer itself at full
-        // opacity — a renderer that does not implement range selectors paints the entire
-        // string on frame 0. Styles using an animator must still carry their own ramp.
+    private fun ElementSpec.startsFromNothing(): Boolean =
+        tracks.any { it.startsFromNothing() } || startsBehindItsMask()
 
-        // A text element hidden by its own reveal mask: slid at least fully out of it.
-        if (this is TextElement && maskReveal != null) {
-            val slide = tracks.firstOrNull {
-                it.property == AnimProperty.POSITION_OFFSET && it.offsetUnit == OffsetUnit.ELEMENT_WIDTH
-            }
-            val dx = slide?.keyframes?.minByOrNull { it.pct }?.values?.firstOrNull()
-            if (dx != null && kotlin.math.abs(dx) >= minMaskClearance) return true
+    // NOTE: a per-character animator is deliberately NOT accepted here. It hides the
+    // characters via a text range selector, which leaves the layer itself at full
+    // opacity — a renderer that does not implement range selectors paints the entire
+    // string on frame 0. Styles using an animator must still carry their own ramp.
+    private fun AnimTrack.startsFromNothing(): Boolean {
+        val first = keyframes.minByOrNull { it.pct }?.values ?: return false
+        return when (property) {
+            AnimProperty.OPACITY -> first.firstOrNull() == 0.0
+            AnimProperty.SCALE, AnimProperty.RECT_SIZE -> first.any { it == 0.0 }
+            AnimProperty.TRIM -> first.getOrNull(1) == 0.0
+            else -> false
         }
-        return false
+    }
+
+    /** A text element hidden by its own reveal mask: slid at least fully out of it. */
+    private fun ElementSpec.startsBehindItsMask(): Boolean {
+        if (this !is TextElement || maskReveal == null) return false
+        val slide = tracks.firstOrNull {
+            it.property == AnimProperty.POSITION_OFFSET && it.offsetUnit == OffsetUnit.ELEMENT_WIDTH
+        }
+        val dx = slide?.keyframes?.minByOrNull { it.pct }?.values?.firstOrNull()
+        return dx != null && kotlin.math.abs(dx) >= minMaskClearance
     }
 
     @Test

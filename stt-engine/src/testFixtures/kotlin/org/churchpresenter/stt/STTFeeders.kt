@@ -33,10 +33,10 @@ val SILENT_STT_URL: String
 // ── Feeding the manager what the STT server would send ──────────────────────────────────────────
 
 /** One completed transcription segment, as `transcription_update` delivers it. */
-@Suppress("MaxLineLength")
 fun STTManager.transcribe(vararg texts: String) {
     val segments = texts.mapIndexed { index, text ->
-        """{"id":$index,"timestamp":"00:0$index","text":"$text","start":$index.0,"end":${index + 1}.0,"completed":true}"""
+        """{"id":$index,"timestamp":"00:0$index","text":"$text","start":$index.0,"end":${index + 1}.0,
+            "completed":true}"""
     }
     transcript.handleTranscriptionUpdate(JSONObject("""{"segments":[${segments.joinToString(",")}]}"""))
 }
@@ -54,10 +54,10 @@ fun STTManager.transcribeInProgress(text: String) {
     transcript.handleTranscriptionUpdate(JSONObject("""{"in_progress":"$text"}"""))
 }
 
-@Suppress("MaxLineLength")
 fun STTManager.translate(vararg texts: String) {
     val segments = texts.mapIndexed { index, text ->
-        """{"id":$index,"timestamp":"00:0$index","translated_text":"$text","start":$index.0,"end":${index + 1}.0,"completed":true}"""
+        """{"id":$index,"timestamp":"00:0$index","translated_text":"$text","start":$index.0,"end":${index + 1}.0,
+            "completed":true}"""
     }
     transcript.handleTranslationUpdate(JSONObject("""{"segments":[${segments.joinToString(",")}]}"""))
 }
@@ -67,7 +67,6 @@ fun STTManager.translate(vararg texts: String) {
  * of appends, front trims and in-place corrections looks like to the client. With [sessionId] the
  * payload names its STT session, as the server's do.
  */
-@Suppress("MaxLineLength")
 fun STTManager.translateWindow(vararg entries: Pair<Int, String>, sessionId: String? = null) {
     val segments = entries.map { (id, text) ->
         """{"id":$id,"timestamp":"","translated_text":"$text","start":$id.0,"end":${id + 1}.0,"completed":true}"""

@@ -36,8 +36,8 @@ class PlayerReleaseGateTest {
 
     // The production failure is a bare java.lang.Error out of libvlc; throwing anything narrower
     // here would not exercise the case that a catch (_: Exception) misses.
-    @Suppress("TooGenericExceptionThrown")
     @Test
+    @Suppress("TooGenericExceptionThrown")
     fun `swallows an Error thrown by a native call`() {
         // catch (_: Exception) would let this straight through; the crash was an Error.
         val gate = PlayerReleaseGate()

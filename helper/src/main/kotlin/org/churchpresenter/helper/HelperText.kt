@@ -30,8 +30,6 @@ fun helperText(res: StringResource, vararg args: Any): HelperText =
     HelperText.Res(res, args.map { if (it is HelperText) it else HelperText.Plain(it.toString()) })
 
 /** This line in the operator's language. */
-// stringResource takes its arguments as a vararg, and they are only known here as a list.
-@Suppress("SpreadOperator")
 @Composable
 fun HelperText.resolve(): String = when (this) {
     is HelperText.Plain -> text
@@ -39,6 +37,6 @@ fun HelperText.resolve(): String = when (this) {
     is HelperText.Joined -> parts.map { it.resolve() }.joinToString(separator)
     is HelperText.Res -> {
         val resolved = args.map { it.resolve() }
-        stringResource(res, *resolved.toTypedArray())
+        stringResource(res, formatArgs = resolved.toTypedArray())
     }
 }

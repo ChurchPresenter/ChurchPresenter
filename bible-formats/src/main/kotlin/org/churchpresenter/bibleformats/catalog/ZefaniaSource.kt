@@ -1,16 +1,10 @@
 package org.churchpresenter.bibleformats.catalog
 
 import io.ktor.client.HttpClient
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import org.churchpresenter.bibleformats.ParsedBible
 import org.churchpresenter.bibleformats.XmlToSpbConverter
-import org.churchpresenter.diagnostics.CrashReporter
-import org.xml.sax.SAXException
 import java.io.File
-import java.io.IOException
-import java.nio.channels.UnresolvedAddressException
 
 /**
  * The Zefania XML archive: a preservation mirror of the SourceForge Zefania project.
@@ -21,40 +15,6 @@ import java.nio.channels.UnresolvedAddressException
  * install rather than in the list.
  */
 object ZefaniaSource : BibleSource {
-
-    /**
-     * The conversion step's failure mapping, kept out of the pipeline above so its clauses are not
-     * counted against a function that is already one long sequence. Null means "reported and
-     * handled": the caller turns it into [BibleInstallOutcome.ConversionFailed].
-     */
-    private fun parseModule(xmlFile: File, module: BibleModule): ParsedBible? = try {
-        XmlToSpbConverter.parse(xmlFile)
-    } catch (e: IOException) {
-        BibleInstallSupport.reported(
-            "Zefania module could not be parsed (${module.fileStem})",
-            e,
-            installTags(module),
-            null,
-        )
-    } catch (e: SAXException) {
-        BibleInstallSupport.reported(
-            "Zefania module could not be parsed (${module.fileStem})",
-            e,
-            installTags(module),
-            null,
-        )
-    } catch (e: IllegalArgumentException) {
-        BibleInstallSupport.reported(
-            "Zefania module could not be parsed (${module.fileStem})",
-            e,
-            installTags(module),
-            null,
-        )
-    }
-
-    /** Every install warning from this source carries the same two tags. */
-    private fun installTags(module: BibleModule) =
-        mapOf("subsystem" to "bible_install", "module" to module.fileStem)
 
     override val sourceId = BibleSourceId.ZEFANIA
 
@@ -97,8 +57,6 @@ object ZefaniaSource : BibleSource {
     ): BibleInstallOutcome =
         installZefania(module, targetDir, BibleInstallSupport.defaultHttp, onProgress = onProgress)
 
-    @Suppress("LongMethod") // download -> convert -> install is one pipeline; a split buys no seam
-
     internal suspend fun installZefania(
         module: BibleModule,
         targetDir: File,
@@ -110,66 +68,16 @@ object ZefaniaSource : BibleSource {
             ?: return@withContext BibleInstallOutcome.NoDirectory
 
         try {
+            val install = ModuleInstall("Zefania", module, onProgress)
             val zipFile = File(scratch, "module.zip")
             val spbPart = BibleInstallSupport.partFileIn(scratch, module.fileName)
 
-            val result = try {
-                BibleInstallSupport.downloadTo(
-                    url = ZefaniaRepositoryIndex.rawUrlFor(module.downloadKey),
-                    destination = zipFile,
-                    http = http,
-                    expectedBytes = module.sizeBytes,
-                    retryFloorMs = retryFloorMs,
-                ) { onProgress(InstallProgress(InstallPhase.DOWNLOADING, it)) }
-            } catch (e: CancellationException) {
-                // Closing the dialog cancels the install. That is the user's doing, not a fault.
-                throw e
-            } catch (e: BibleInstallSupport.DownloadStalledException) {
-                return@withContext BibleInstallSupport.reportedStall(
-                    "Zefania download stalled",
-                    e,
-                    mapOf(
-                        "subsystem" to "bible_install",
-                        "module" to module.fileStem,
-                        "reason" to "stalled",
-                        "attempts" to e.attempts.toString(),
-                        "bytes_written" to e.bytesWritten.toString(),
-                        "expected_bytes" to module.sizeBytes.toString(),
-                    ),
-                    BibleInstallOutcome.DownloadStalled,
-                )
-            } catch (e: IOException) {
-                return@withContext BibleInstallSupport.reported(
-                    "Zefania download failed (${module.fileStem})",
-                    e,
-                    mapOf("subsystem" to "bible_install", "module" to module.fileStem),
-                    BibleInstallOutcome.NetworkError,
-                )
-            } catch (e: UnresolvedAddressException) {
-                return@withContext BibleInstallSupport.reported(
-                    "Zefania download failed (${module.fileStem})",
-                    e,
-                    mapOf("subsystem" to "bible_install", "module" to module.fileStem),
-                    BibleInstallOutcome.NetworkError,
-                )
+            val url = ZefaniaRepositoryIndex.rawUrlFor(module.downloadKey)
+            val downloaded = when (val step = install.download(url, zipFile, http, retryFloorMs)) {
+                is InstallStep.Stopped -> return@withContext step.outcome
+                is InstallStep.Done -> step.value
             }
-
-            if (result.status !in 200..299) {
-                CrashReporter.reportWarning(
-                    "Zefania download returned HTTP ${result.status} (${module.fileStem})",
-                    tags = mapOf("subsystem" to "bible_install", "module" to module.fileStem),
-                )
-                return@withContext BibleInstallOutcome.HttpError(result.status)
-            }
-            if (module.sizeBytes > 0 && result.bytesWritten != module.sizeBytes) {
-                return@withContext BibleInstallOutcome.ChecksumMismatch
-            }
-            // The git blob hash comes free with the tree listing, so integrity is checked end to
-            // end without the archive publishing a checksum of its own. It also rejects the two
-            // bodies a file host hands back instead of a module — a 404 page and an LFS pointer.
-            if (module.checksum.isNotBlank() &&
-                !BibleInstallSupport.gitBlobSha1(zipFile).equals(module.checksum, ignoreCase = true)
-            ) {
+            if (!install.isAsListed(zipFile, downloaded.bytesWritten)) {
                 return@withContext BibleInstallOutcome.ChecksumMismatch
             }
 
@@ -180,48 +88,12 @@ object ZefaniaSource : BibleSource {
                 ?: return@withContext BibleInstallOutcome.CorruptArchive
             onProgress(InstallProgress(InstallPhase.EXTRACTING, BibleInstallSupport.EXTRACT_END))
 
-            val parsed = parseModule(xmlFile, module) ?: return@withContext BibleInstallOutcome.ConversionFailed
-            if (!parsed.hasVerses) {
-                return@withContext BibleInstallOutcome.ConversionFailed
+            val parsing = install.parse { XmlToSpbConverter.parse(xmlFile) }
+            when (parsing) {
+                is InstallStep.Stopped -> parsing.outcome
+                is InstallStep.Done ->
+                    install.convertIntoPlace(parsing.value, spbPart, targetDir, from = BibleInstallSupport.EXTRACT_END)
             }
-
-            XmlToSpbConverter.write(parsed, spbPart) { fraction ->
-                onProgress(
-                    InstallProgress(
-                        InstallPhase.CONVERTING,
-                        BibleInstallSupport.EXTRACT_END +
-                            (BibleInstallSupport.CONVERT_END - BibleInstallSupport.EXTRACT_END) * fraction,
-                    ),
-                )
-            }
-            if (!BibleInstallSupport.looksLikeModule(spbPart)) return@withContext BibleInstallOutcome.ConversionFailed
-
-            onProgress(InstallProgress(InstallPhase.INSTALLING, BibleInstallSupport.CONVERT_END))
-            val destination = File(targetDir, module.fileName)
-            try {
-                BibleInstallSupport.moveIntoPlace(spbPart, destination)
-            } catch (e: IOException) {
-                return@withContext BibleInstallSupport.reported(
-                    "Could not write Bible into place (${module.fileStem})",
-                    e,
-                    mapOf("subsystem" to "bible_install", "module" to module.fileStem),
-                    BibleInstallOutcome.WriteFailed,
-                )
-            } catch (e: SecurityException) {
-                return@withContext BibleInstallSupport.reported(
-                    "Could not write Bible into place (${module.fileStem})",
-                    e,
-                    mapOf("subsystem" to "bible_install", "module" to module.fileStem),
-                    BibleInstallOutcome.WriteFailed,
-                )
-            }
-            onProgress(InstallProgress(InstallPhase.INSTALLING, 1f))
-            return@withContext BibleInstallOutcome.Success(
-                destination,
-                parsed.name,
-                parsed.books.size,
-                parsed.rights,
-            )
         } finally {
             scratch.deleteRecursively()
         }

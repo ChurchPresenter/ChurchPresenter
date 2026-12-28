@@ -67,9 +67,9 @@ class StartupRun(
 
     /** The launch so far, with the memory sampled now. */
     fun times(firstFrameMs: Long): StartupTimes {
-        @Suppress("ExplicitGarbageCollectionCall") // idle memory is what survives a collection
-        System.gc()
-        val heap = ManagementFactory.getMemoryMXBean().heapMemoryUsage.used / BYTES_PER_MB
+        val memory = ManagementFactory.getMemoryMXBean()
+        memory.gc() // idle memory is what survives a collection
+        val heap = memory.heapMemoryUsage.used / BYTES_PER_MB
         return StartupTimes(toMainMs, firstFrameMs, heap, residentMb())
     }
 

@@ -114,7 +114,6 @@ class RegistryStyleSmokeTest {
     }
 
     @Test
-    @Suppress("NestedBlockDepth") // Every style x every config axis; the nesting is the matrix.
     fun everyRegisteredStyleGeneratesCleanlyAcrossTheConfigMatrix() {
         for (entry in registry) {
             val stream = assertNotNull(
@@ -125,55 +124,49 @@ class RegistryStyleSmokeTest {
             assertEquals(entry.id, spec.id, "${entry.resource}: spec id must match its registry id")
             assertTrue(spec.elements.isNotEmpty(), "${entry.resource} has no elements")
 
-            for (align in listOf("left", "center", "right")) {
-                for (logo in listOf(false, true)) {
-                    for (bg in listOf(true, false)) {
-                        val generator = SpecStyleGenerator(spec)
-                        val json = LottieGenerator.generate(
-                            LottieGenConfig(
-                                style = entry.id,
-                                align = align,
-                                logoEnabled = logo,
-                                bgEnabled = bg,
-                                // Without data the logo layer is skipped entirely, which
-                                // would make the logo=true half of this matrix vacuous.
-                                logoData = if (logo) STUB_LOGO else null,
-                                logoW = if (logo) 64 else 0,
-                                logoH = if (logo) 64 else 0,
-                            ),
-                            generator,
-                        )
-                        val where = "${entry.resource} [align=$align logo=$logo bg=$bg]"
-                        assertTrue(json["layers"]!!.jsonArray.isNotEmpty(), "$where produced no layers")
-                        assertTrue(generator.lastWarnings.isEmpty(), "$where warned: ${generator.lastWarnings}")
-                    }
-                }
+            for ((align, logo, bg) in layoutMatrix) {
+                val config = LottieGenConfig(
+                    style = entry.id,
+                    align = align,
+                    logoEnabled = logo,
+                    bgEnabled = bg,
+                    // Without data the logo layer is skipped entirely, which
+                    // would make the logo=true half of this matrix vacuous.
+                    logoData = if (logo) STUB_LOGO else null,
+                    logoW = if (logo) 64 else 0,
+                    logoH = if (logo) 64 else 0,
+                )
+                assertGeneratesCleanly(spec, config, "${entry.resource} [align=$align logo=$logo bg=$bg]")
             }
 
             // Hiding any line must not break layout or drop the composition.
             for ((hideName, hideInfo) in listOf(true to false, false to true)) {
-                val generator = SpecStyleGenerator(spec)
-                val json = LottieGenerator.generate(
+                assertGeneratesCleanly(
+                    spec,
                     LottieGenConfig(style = entry.id, hideName = hideName, hideInfo = hideInfo),
-                    generator,
+                    "${entry.resource} [hideName=$hideName hideInfo=$hideInfo]",
                 )
-                val where = "${entry.resource} [hideName=$hideName hideInfo=$hideInfo]"
-                assertTrue(json["layers"]!!.jsonArray.isNotEmpty(), "$where produced no layers")
-                assertTrue(generator.lastWarnings.isEmpty(), "$where warned: ${generator.lastWarnings}")
             }
 
             // The optional third line, on: must not break layout or drop the composition,
             // whether or not the style's own spec actually places a detail element.
-            run {
-                val generator = SpecStyleGenerator(spec)
-                val json = LottieGenerator.generate(
-                    LottieGenConfig(style = entry.id, hideDetail = false, detailText = "Detail line"),
-                    generator,
-                )
-                val where = "${entry.resource} [hideDetail=false]"
-                assertTrue(json["layers"]!!.jsonArray.isNotEmpty(), "$where produced no layers")
-                assertTrue(generator.lastWarnings.isEmpty(), "$where warned: ${generator.lastWarnings}")
-            }
+            assertGeneratesCleanly(
+                spec,
+                LottieGenConfig(style = entry.id, hideDetail = false, detailText = "Detail line"),
+                "${entry.resource} [hideDetail=false]",
+            )
         }
+    }
+
+    /** Every alignment, with and without a logo, with and without a background. */
+    private val layoutMatrix = listOf("left", "center", "right").flatMap { align ->
+        listOf(false, true).flatMap { logo -> listOf(true, false).map { bg -> Triple(align, logo, bg) } }
+    }
+
+    private fun assertGeneratesCleanly(spec: StyleSpec, config: LottieGenConfig, where: String) {
+        val generator = SpecStyleGenerator(spec)
+        val json = LottieGenerator.generate(config, generator)
+        assertTrue(json["layers"]!!.jsonArray.isNotEmpty(), "$where produced no layers")
+        assertTrue(generator.lastWarnings.isEmpty(), "$where warned: ${generator.lastWarnings}")
     }
 }

@@ -1,7 +1,6 @@
 package org.churchpresenter.liveoutput.settings
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -13,7 +12,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -22,14 +20,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.surface.AlertDialog
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.liveoutput.OmtManager
 import org.churchpresenter.liveoutput.OmtVideoRenderer
@@ -40,9 +36,7 @@ import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.addOmtOutput
-import org.churchpresenter.settings.mergingProfileOf
 import org.churchpresenter.settings.removeOmtOutput
-import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.settings.withOmtOutput
 import org.churchpresenter.sharedui.composables.LabeledSwitch
 import org.churchpresenter.sharedui.composables.SettingsSection
@@ -51,19 +45,14 @@ import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.add_omt_output
 import org.churchpresenter.strings.generated.resources.apply
-import org.churchpresenter.strings.generated.resources.cancel
-import org.churchpresenter.strings.generated.resources.confirm_delete
 import org.churchpresenter.strings.generated.resources.ffmpeg_clear
 import org.churchpresenter.strings.generated.resources.identify_screen
-import org.churchpresenter.strings.generated.resources.ndi_confirm_remove_message
 import org.churchpresenter.strings.generated.resources.ndi_enabled
 import org.churchpresenter.strings.generated.resources.ndi_fps
 import org.churchpresenter.strings.generated.resources.ndi_mode
 import org.churchpresenter.strings.generated.resources.ndi_mode_alpha
 import org.churchpresenter.strings.generated.resources.ndi_mode_fill
 import org.churchpresenter.strings.generated.resources.ndi_name_tooltip
-import org.churchpresenter.strings.generated.resources.ndi_no_receivers
-import org.churchpresenter.strings.generated.resources.ndi_receivers
 import org.churchpresenter.strings.generated.resources.ndi_resolution
 import org.churchpresenter.strings.generated.resources.ndi_runtime_browse
 import org.churchpresenter.strings.generated.resources.ndi_runtime_check_again
@@ -91,7 +80,6 @@ import org.churchpresenter.strings.generated.resources.omt_quality_fixed_help
 import org.churchpresenter.strings.generated.resources.omt_quality_high
 import org.churchpresenter.strings.generated.resources.omt_quality_low
 import org.churchpresenter.strings.generated.resources.omt_quality_medium
-import org.churchpresenter.strings.generated.resources.output_profile_picker_tooltip
 import org.churchpresenter.strings.generated.resources.remove
 import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
@@ -103,8 +91,6 @@ private val NAME_FIELD_WIDTH = 150.dp
 private val PATH_FIELD_WIDTH = 320.dp
 private val OMT_FRAME_RATES = listOf(24, 25, 30, 50, 60)
 
-/** How often the card re-asks how many receivers an output has — a counter read, as NDI's is. */
-private const val RECEIVER_POLL_MS = 1_000L
 
 /**
  * The "OMT outputs" card of the Projection settings tab, beside the NDI one and in its shape.
@@ -337,7 +323,7 @@ private fun OmtDiscoveryServerRow(
 
 /** One configured OMT output: its name, mode, quality, size, rate and profile. */
 @Composable
-@Suppress("LongMethod", "LongParameterList") // One card row, in the shape the NDI card established.
+@Suppress("LongParameterList") // One card row, in the shape the NDI card established.
 private fun OmtOutputRow(
     index: Int,
     output: ScreenAssignment,
@@ -349,8 +335,6 @@ private fun OmtOutputRow(
 ) {
     val defaultLabel = stringResource(Res.string.omt_output_numbered, index + 1)
     val outputLabel = output.omtLabelOr(defaultLabel)
-    val cellWidth = 95.dp
-    val labelHeight = 32.dp
     var showRemoveConfirm by remember { mutableStateOf(false) }
 
     // Committed by Apply, never per keystroke: OMT cannot rename a source in place either, so each
@@ -394,23 +378,7 @@ private fun OmtOutputRow(
                     onClick = { update(output.copy(omtName = draftName)) },
                     enabled = nameChanged,
                 )
-                // Polled, for the reason the NDI card gives: the count lives in the library, not in
-                // Compose state. Bounded by the dialog being open.
-                val receivers by produceState(receiverCount(index), index) {
-                    while (true) {
-                        value = receiverCount(index)
-                        delay(RECEIVER_POLL_MS)
-                    }
-                }
-                Text(
-                    text = if (receivers > 0) {
-                        stringResource(Res.string.ndi_receivers, receivers)
-                    } else {
-                        stringResource(Res.string.ndi_no_receivers)
-                    },
-                    style = AppTheme.typography.caption,
-                    color = AppTheme.colors.onSurfaceVariant,
-                )
+                ReceiverCountText(index, receiverCount)
             }
             StandardButton(
                 text = stringResource(Res.string.identify_screen),
@@ -430,12 +398,7 @@ private fun OmtOutputRow(
         // Polled like the receiver count, not read once: a rename replaces the sender, and the new
         // one registers after this card has already recomposed with the old name — read once, the
         // caption stayed on the old name until the dialog was reopened (found testing on Windows).
-        val address by produceState(addressOf(index), index) {
-            while (true) {
-                value = addressOf(index)
-                delay(RECEIVER_POLL_MS)
-            }
-        }
+        val address by polledFromSender(index, addressOf)
         if (address.isNotBlank()) {
             Text(
                 text = stringResource(Res.string.omt_address, address),
@@ -445,95 +408,72 @@ private fun OmtOutputRow(
         }
 
         if (showRemoveConfirm) {
-            AlertDialog(
-                onDismissRequest = { showRemoveConfirm = false },
-                title = { Text(stringResource(Res.string.confirm_delete)) },
-                text = { Text(stringResource(Res.string.ndi_confirm_remove_message, outputLabel)) },
-                confirmButton = {
-                    StandardButton(
-                        text = stringResource(Res.string.remove),
-                        onClick = {
-                            showRemoveConfirm = false
-                            onSettingsChange { s ->
-                                s.copy(projectionSettings = s.projectionSettings.removeOmtOutput(index))
-                            }
-                        },
-                        hierarchy = ButtonHierarchy.Tertiary,
-                    )
-                },
-                dismissButton = {
-                    StandardButton(
-                        text = stringResource(Res.string.cancel),
-                        onClick = { showRemoveConfirm = false },
-                        hierarchy = ButtonHierarchy.Tertiary,
-                    )
-                },
-            )
+            RemoveOutputDialog(outputLabel, onDismiss = { showRemoveConfirm = false }) {
+                onSettingsChange { s -> s.copy(projectionSettings = s.projectionSettings.removeOmtOutput(index)) }
+            }
         }
 
-        // Dimmed rather than disabled while the output is off, as the NDI card does.
-        Column(modifier = Modifier.alpha(if (output.omtEnabled) 1f else DISABLED_ALPHA)) {
-            Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                val mode = OmtVideoRenderer.modeOf(output)
-                LabeledDropdownCell(
-                    label = stringResource(Res.string.ndi_mode),
-                    value = omtModeLabel(mode),
-                    options = OmtOutputMode.entries.map { omtModeLabel(it) to OmtVideoRenderer.storedModeOf(it) },
-                    cellWidth = cellWidth,
-                    labelHeight = labelHeight,
-                    help = omtModeHelp(mode),
-                ) { update(output.copy(omtMode = it)) }
-                Column(modifier = Modifier.width(OUTPUT_PROFILE_PICKER_WIDTH)) {
-                    Box(
-                        modifier = Modifier.fillMaxWidth().height(labelHeight),
-                        contentAlignment = Alignment.BottomStart,
-                    ) {
-                        Text(
-                            text = stringResource(Res.string.output_profile_picker_tooltip),
-                            style = AppTheme.typography.caption,
-                            color = AppTheme.colors.primary,
-                        )
-                    }
-                    OutputProfilePicker(
-                        profiles = outputProfiles,
-                        activeProfileId = output.activeProfileId,
-                        mergedBy = outputProfiles.mergingProfileOf(
-                            Constants.previewOutputKey(Constants.PREVIEW_OUTPUT_OMT, index),
-                            output.activeProfileId,
-                        ),
-                        onPick = { pickedId -> update(output.copy(activeProfileId = pickedId)) },
-                        modifier = Modifier.guideTarget(GuideTargets.outputProfilePicker("omt", index)),
-                    )
-                }
-                ResolutionPicker(
-                    label = stringResource(Res.string.ndi_resolution),
-                    width = output.omtWidth,
-                    height = output.omtHeight,
-                    cellWidth = cellWidth,
-                    labelHeight = labelHeight,
-                    onChange = { w, h -> update(output.copy(omtWidth = w, omtHeight = h)) },
-                )
-                LabeledDropdownCell(
-                    label = stringResource(Res.string.ndi_fps),
-                    value = output.omtFps.toString(),
-                    options = OMT_FRAME_RATES.map { it.toString() to it.toString() },
-                    cellWidth = cellWidth,
-                    labelHeight = labelHeight,
-                ) { update(output.copy(omtFps = it.toInt())) }
-                val quality = OmtVideoRenderer.qualityOf(output)
-                LabeledDropdownCell(
-                    label = stringResource(Res.string.omt_quality),
-                    value = omtQualityLabel(quality),
-                    options = OmtQuality.entries.map { omtQualityLabel(it) to OmtVideoRenderer.storedQualityOf(it) },
-                    cellWidth = cellWidth,
-                    labelHeight = labelHeight,
-                    help = if (quality == OmtQuality.DEFAULT) {
-                        stringResource(Res.string.omt_quality_default_help)
-                    } else {
-                        stringResource(Res.string.omt_quality_fixed_help)
-                    },
-                ) { update(output.copy(omtQuality = it)) }
-            }
+        OmtOutputSettings(index, output, outputProfiles, ::update)
+    }
+}
+
+/** What the output sends: its mode, profile, size, rate and quality. */
+@Composable
+private fun OmtOutputSettings(
+    index: Int,
+    output: ScreenAssignment,
+    outputProfiles: List<OutputProfile>,
+    update: (ScreenAssignment) -> Unit,
+) {
+    val cellWidth = 95.dp
+    val labelHeight = 32.dp
+    // Dimmed rather than disabled while the output is off, as the NDI card does.
+    Column(modifier = Modifier.alpha(if (output.omtEnabled) 1f else DISABLED_ALPHA)) {
+        Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            val mode = OmtVideoRenderer.modeOf(output)
+            LabeledDropdownCell(
+                label = stringResource(Res.string.ndi_mode),
+                value = omtModeLabel(mode),
+                options = OmtOutputMode.entries.map { omtModeLabel(it) to OmtVideoRenderer.storedModeOf(it) },
+                cellWidth = cellWidth,
+                labelHeight = labelHeight,
+                help = omtModeHelp(mode),
+            ) { update(output.copy(omtMode = it)) }
+            OutputProfileCell(
+                kind = NetworkOutputKind.OMT,
+                index = index,
+                activeProfileId = output.activeProfileId,
+                outputProfiles = outputProfiles,
+                labelHeight = labelHeight,
+            ) { pickedId -> update(output.copy(activeProfileId = pickedId)) }
+            ResolutionPicker(
+                label = stringResource(Res.string.ndi_resolution),
+                width = output.omtWidth,
+                height = output.omtHeight,
+                cellWidth = cellWidth,
+                labelHeight = labelHeight,
+                onChange = { w, h -> update(output.copy(omtWidth = w, omtHeight = h)) },
+            )
+            LabeledDropdownCell(
+                label = stringResource(Res.string.ndi_fps),
+                value = output.omtFps.toString(),
+                options = OMT_FRAME_RATES.map { it.toString() to it.toString() },
+                cellWidth = cellWidth,
+                labelHeight = labelHeight,
+            ) { update(output.copy(omtFps = it.toInt())) }
+            val quality = OmtVideoRenderer.qualityOf(output)
+            LabeledDropdownCell(
+                label = stringResource(Res.string.omt_quality),
+                value = omtQualityLabel(quality),
+                options = OmtQuality.entries.map { omtQualityLabel(it) to OmtVideoRenderer.storedQualityOf(it) },
+                cellWidth = cellWidth,
+                labelHeight = labelHeight,
+                help = if (quality == OmtQuality.DEFAULT) {
+                    stringResource(Res.string.omt_quality_default_help)
+                } else {
+                    stringResource(Res.string.omt_quality_fixed_help)
+                },
+            ) { update(output.copy(omtQuality = it)) }
         }
     }
 }

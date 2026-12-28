@@ -18,9 +18,8 @@ import org.churchpresenter.theme.ThemeMode
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-// `{ gen }` is not dead code: capturing the generation makes every recomposition hand the child a
-// new lambda, which is what forces it to recompose with the flipped state.
-@Suppress("UNUSED_EXPRESSION")
+// `{ check(gen >= 0) }` is not dead code: capturing the generation makes every recomposition hand
+// the child a new lambda, which is what forces it to recompose with the flipped state.
 @OptIn(ExperimentalTestApi::class)
 class SharedRecomposeTest {
 
@@ -50,19 +49,24 @@ class SharedRecomposeTest {
                     GoLiveButton(
                         onClick = {
                             lives++
-                            gen
+                            check(gen >= 0)
                         },
                         tooltipText = "Go Live",
                         enabled = f.enabled,
                         dimmed = f.on,
                     )
                     AddToScheduleButton(
-                        onClick = { gen },
+                        onClick = { check(gen >= 0) },
                         tooltipText = "Add",
                         enabled = f.enabled,
                         modifier = Modifier,
                     )
-                    SavePresetButton(onClick = { gen }, tooltipText = "Save", enabled = f.enabled, modifier = Modifier)
+                    SavePresetButton(
+                        onClick = { check(gen >= 0) },
+                        tooltipText = "Save",
+                        enabled = f.enabled,
+                        modifier = Modifier,
+                    )
                 }
             }
         }
@@ -91,7 +95,7 @@ class SharedRecomposeTest {
                         checked = f.on,
                         onCheckedChange = {
                             f.on = it
-                            gen
+                            check(gen >= 0)
                         },
                         label = "Box",
                         enabled = f.enabled,
@@ -99,14 +103,14 @@ class SharedRecomposeTest {
                     )
                     LabeledRadioButton(
                         selected = f.on,
-                        onClick = { gen },
+                        onClick = { check(gen >= 0) },
                         label = "Radio",
                         enabled = f.enabled,
                         supporting = if (f.atEnd) "help" else null,
                     )
                     LabeledSwitch(
                         checked = f.on,
-                        onCheckedChange = { gen },
+                        onCheckedChange = { check(gen >= 0) },
                         label = "Switch",
                         enabled = f.enabled,
                         supporting = if (f.atEnd) "help" else null,
@@ -131,15 +135,15 @@ class SharedRecomposeTest {
                 val gen = f.generation
                 TextStyleButtons(
                     bold = f.on, italic = !f.on, underline = f.on, shadow = !f.on,
-                    onBoldChange = { gen }, onItalicChange = { gen },
-                    onUnderlineChange = { gen }, onShadowChange = { gen },
+                    onBoldChange = { check(gen >= 0) }, onItalicChange = { check(gen >= 0) },
+                    onUnderlineChange = { check(gen >= 0) }, onShadowChange = { check(gen >= 0) },
                     buttonSize = if (f.on) 30.dp else 28.dp,
                     strikethrough = f.on,
-                    onStrikethroughChange = if (f.atEnd) { { gen } } else null,
+                    onStrikethroughChange = if (f.atEnd) { { check(gen >= 0) } } else null,
                     showShadow = !f.atEnd,
                     showUnderline = f.atEnd,
                     outline = TextOutline(enabled = f.on),
-                    onOutlineChange = { gen },
+                    onOutlineChange = { check(gen >= 0) },
                 )
             }
         }
@@ -161,10 +165,19 @@ class SharedRecomposeTest {
                         title = "Section $gen",
                         collapsible = f.atEnd,
                         expanded = f.on,
-                        onExpandedChange = { gen },
-                    ) { DropdownSettingsField("One", listOf("One", "Two"), { gen }, label = if (f.on) "L" else "") }
-                    SettingRow("Row", width = if (f.on) 100.dp else 120.dp) { ColorPickerField("#FF0000", { gen }) }
-                    SettingSwitchRow("Switch", f.on, { gen })
+                        onExpandedChange = { check(gen >= 0) },
+                    ) {
+                        DropdownSettingsField(
+                            "One",
+                            listOf("One", "Two"),
+                            { check(gen >= 0) },
+                            label = if (f.on) "L" else "",
+                        )
+                    }
+                    SettingRow("Row", width = if (f.on) 100.dp else 120.dp) {
+                        ColorPickerField("#FF0000", { check(gen >= 0) })
+                    }
+                    SettingSwitchRow("Switch", f.on, { check(gen >= 0) })
                     NumberSettingsTextField(label = "N", initialText = gen, range = 0..100, onValueChange = {})
                 }
             }

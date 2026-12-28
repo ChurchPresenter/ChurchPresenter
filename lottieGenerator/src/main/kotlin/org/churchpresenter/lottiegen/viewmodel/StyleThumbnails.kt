@@ -107,7 +107,6 @@ class StyleThumbnails(
 
     // A style that cannot be drawn -- a composition that never loads -- simply has no picture: the
     // menu still lists it by name, and picking it shows the real error in the preview.
-    @Suppress("SwallowedException")
     private suspend fun drawOne(config: LottieGenConfig): ImageBitmap? {
         val picture = try {
             val lottie = withContext(Dispatchers.Default) {
@@ -132,13 +131,12 @@ class StyleThumbnails(
     // drawn yet; the second attempt is warm. Without this the style being edited could stay blank
     // until the config next changed. A style drawn at the middle of its hold is never meant to be
     // empty, so a blank still is tried once more like a timed-out one.
-    @Suppress("SwallowedException")
     private suspend fun renderWithRetry(lottie: String, config: LottieGenConfig): ImageBitmap? {
         val first = try {
             render(lottie, config)
         } catch (e: CancellationException) {
             throw e
-        } catch (e: IllegalStateException) {
+        } catch (_: IllegalStateException) {
             return retry(lottie, config, ThumbnailDiagnostics.Outcome.DRAWN_ON_RETRY)
         }
         return first?.also { diagnostics.record(config.style, ThumbnailDiagnostics.Outcome.DRAWN) }

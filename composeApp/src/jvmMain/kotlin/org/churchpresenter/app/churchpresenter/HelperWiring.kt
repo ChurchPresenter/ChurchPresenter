@@ -270,7 +270,6 @@ internal fun ScreenAssignment.isOn(x: Int, y: Int, w: Int, h: Int): Boolean =
  */
 internal class AppHelperExecutor(private val root: AppRootState) : HelperActionExecutor {
 
-    @Suppress("CyclomaticComplexMethod")
     override fun execute(action: HelperAction): ActionOutcome = when (action) {
         is HelperAction.ShowBibleVerse -> {
             // Through the Bible tab, as its search box would take it: the book in whatever language the

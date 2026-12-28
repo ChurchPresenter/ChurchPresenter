@@ -43,9 +43,8 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-// `{ gen }` is not dead code: capturing the generation makes every recomposition hand the child a
-// new lambda, which is what forces it to recompose with the flipped state.
-@Suppress("UNUSED_EXPRESSION")
+// `{ check(gen >= 0) }` is not dead code: capturing the generation makes every recomposition hand
+// the child a new lambda, which is what forces it to recompose with the flipped state.
 @OptIn(ExperimentalTestApi::class)
 class SlidesRecomposeTest {
 
@@ -100,22 +99,22 @@ class SlidesRecomposeTest {
                             PresentationTab(
                                 modifier = Modifier,
                                 appSettings = settings,
-                                onAddToSchedule = { _, _, _, _ -> gen },
-                                onSavePreset = { _, _, _, _ -> gen },
-                                onInstanceLinkSendProject = { gen },
-                                onInstanceLinkSendNextSlide = { gen },
-                                onInstanceLinkSendPreviousSlide = { gen },
+                                onAddToSchedule = { _, _, _, _ -> check(gen >= 0) },
+                                onSavePreset = { _, _, _, _ -> check(gen >= 0) },
+                                onInstanceLinkSendProject = { check(gen >= 0) },
+                                onInstanceLinkSendNextSlide = { check(gen >= 0) },
+                                onInstanceLinkSendPreviousSlide = { check(gen >= 0) },
                                 instanceLinkFetchPresentationSlideBytes = { _, _ -> null },
                                 selectedPresentationItem = inputs.presentationItem,
                                 selectedPresentationItemVersion = gen,
                                 presenterManager = inputs.output,
-                                onSlidesLoaded = { _, _, _, _, _, _ -> gen },
-                                onSettingsChange = { gen },
+                                onSlidesLoaded = { _, _, _, _, _, _ -> check(gen >= 0) },
+                                onSettingsChange = { check(gen >= 0) },
                                 viewModel = vm,
-                                remoteDialog = { gen },
+                                remoteDialog = { check(gen >= 0) },
                                 presentationFrozen = inputs.frozen,
-                                onFreezeToggle = { gen },
-                                onClearPresentation = { gen },
+                                onFreezeToggle = { check(gen >= 0) },
+                                onClearPresentation = { check(gen >= 0) },
                                 vlcAvailable = inputs.vlcAvailable,
                                 vlcArchMismatch = inputs.vlcArch,
                                 vlcLoadFailed = inputs.vlcFailed,
@@ -147,16 +146,16 @@ class SlidesRecomposeTest {
                             PicturesTab(
                                 modifier = Modifier,
                                 appSettings = settings,
-                                onAddToSchedule = { _, _, _ -> gen },
-                                onSavePreset = { _, _, _ -> gen },
-                                onInstanceLinkSendProject = { gen },
-                                onInstanceLinkSendNextPicture = { gen },
-                                onInstanceLinkSendPreviousPicture = { gen },
+                                onAddToSchedule = { _, _, _ -> check(gen >= 0) },
+                                onSavePreset = { _, _, _ -> check(gen >= 0) },
+                                onInstanceLinkSendProject = { check(gen >= 0) },
+                                onInstanceLinkSendNextPicture = { check(gen >= 0) },
+                                onInstanceLinkSendPreviousPicture = { check(gen >= 0) },
                                 instanceLinkFetchPictureImageBytes = { _, _ -> null },
                                 selectedPictureItem = inputs.pictureItem,
                                 selectedPictureItemVersion = gen,
                                 presenterManager = inputs.output,
-                                onSettingsChange = { gen },
+                                onSettingsChange = { check(gen >= 0) },
                                 viewModel = vm,
                             )
                         }

@@ -96,7 +96,7 @@ class InstanceLinkViewModelTest {
         val clientField = InstanceLinkViewModel::class.java.getDeclaredField("client").apply { isAccessible = true }
         val client = clientField.get(vm)
         val field = InstanceLinkClient::class.java.getDeclaredField(name).apply { isAccessible = true }
-        @Suppress("UNCHECKED_CAST")
+        @Suppress("UNCHECKED_CAST") // a function type is erased, so no cast to one can be checked
         return field.get(client) as T
     }
 

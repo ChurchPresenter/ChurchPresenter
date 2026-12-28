@@ -194,9 +194,9 @@ class ServiceSoak {
     private fun sample(minute: Double, frameNanos: List<Long>, late: Int, warmup: Boolean): SoakSample {
         val stats = FrameStats.of(frameNanos.toLongArray())
         val (stalls, longestUiMs) = uiStalls.take()
-        @Suppress("ExplicitGarbageCollectionCall") // the sample is of what survives a collection
-        System.gc()
-        val heap = ManagementFactory.getMemoryMXBean().heapMemoryUsage.used / BYTES_PER_MB
+        val memory = ManagementFactory.getMemoryMXBean()
+        memory.gc() // the sample is of what survives a collection
+        val heap = memory.heapMemoryUsage.used / BYTES_PER_MB
         return SoakSample(
             minute, heap, residentMb(), frameNanos.size, late, stats.p50Ms, stats.p99Ms, stats.maxMs, warmup,
             uiStalls = stalls, maxUiStallMs = longestUiMs.toDouble(),

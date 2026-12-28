@@ -9,6 +9,8 @@ import org.churchpresenter.bibleengine.engine.DetectionLogger
 import org.churchpresenter.bibleengine.engine.ScriptureEvent
 import org.churchpresenter.bibleengine.socket.windowedText
 import java.sql.DriverManager
+import java.sql.ResultSet
+import java.sql.Statement
 import kotlin.math.roundToInt
 
 /**
@@ -22,7 +24,7 @@ import kotlin.math.roundToInt
  *
  * Text shaping mirrors the live socket path exactly: both tracks are windowed with
  * [org.churchpresenter.bibleengine.socket.windowedText] (last two finalized rows + in-progress), the same function
- * `SttSocketClient` uses via SttPayload.kt.
+ * `SttSocketClient` uses via SttUpdate.kt.
  *
  * NOTE on fidelity: the db stores finalized rows (plus optionally in-progress snapshots via
  * `is_final = 0`); the live session also saw transient partials that were never persisted, so a
@@ -62,65 +64,91 @@ object DbReplay {
         return if (bibleFiles.isEmpty()) SpbLoader.loadDefaults() else SpbLoader.loadSelected(bibleFiles)
     }
 
-    // Reading a session database whose schema changed over time: the nesting is one column-presence
-    // check inside the row loop, and flattening it would mean querying the schema twice.
-    @Suppress("NestedBlockDepth")
-    fun readRows(dbPath: String, includeDenied: Boolean = false): List<Row> {
-        val rows = ArrayList<Row>(1024)
+    /** The rows of a session database, whose schema grew a `translation_ts_ms` column over time. */
+    fun readRows(dbPath: String, includeDenied: Boolean = false): List<Row> =
         DriverManager.getConnection("jdbc:sqlite:$dbPath").use { conn ->
-            // Optional column on newer STT servers — select it only when the schema has it, so
-            // older dbs keep loading (and replaying byte-identically).
-            val hasTranslationTs = conn.createStatement().use { st ->
-                val info = st.executeQuery("PRAGMA table_info(transcriptions)")
-                var found = false
-                while (info.next()) if (info.getString("name") == "translation_ts_ms") found = true
-                found
-            }
             conn.createStatement().use { st ->
+                // Optional column on newer STT servers — select it only when the schema has it, so
+                // older dbs keep loading (and replaying byte-identically).
+                val hasTranslationTs = hasTranslationTs(st)
                 val translationTsCol = if (hasTranslationTs) ", translation_ts_ms" else ""
                 val rs = st.executeQuery(
                     "SELECT id, ts_ms, text, translated_text, speech_type, segment_id, session_id, " +
                         "start_time, is_final, denied$translationTsCol FROM transcriptions ORDER BY ts_ms, id",
                 )
-                var lastTs = 0L
-                while (rs.next()) {
-                    val denied = rs.getInt("denied") == 1
-                    if (denied && !includeDenied) continue
-                    var ts = rs.getLong("ts_ms")
-                    // Old rows may predate the ts_ms column — keep time monotonic so TTL gates
-                    // still behave sensibly.
-                    if (rs.wasNull() || ts <= 0L) ts = lastTs + 1_000
-                    lastTs = ts
-                    rows.add(
-                        Row(
-                            id = rs.getLong("id"),
-                            tsMs = ts,
-                            text = rs.getString("text")?.trim()?.takeIf { it.isNotEmpty() },
-                            translated = rs.getString("translated_text")?.trim()?.takeIf { it.isNotEmpty() },
-                            speechType = rs.getString("speech_type")?.trim()?.takeIf { it.isNotEmpty() },
-                            segmentId = rs.getString("segment_id")?.trim()?.takeIf { it.isNotEmpty() }
-                                ?: rs.getLong("id").toString(),
-                            sessionId = rs.getString("session_id")?.trim()?.takeIf { it.isNotEmpty() },
-                            startTime = rs.getDouble("start_time").takeIf { !rs.wasNull() },
-                            isFinal = rs.getInt("is_final") != 0,
-                            denied = denied,
-                            translationTsMs = if (hasTranslationTs) {
-                                rs.getLong("translation_ts_ms").takeIf { !rs.wasNull() && it > 0L }
-                            } else {
-                                null
-                            },
-                        ),
-                    )
-                }
+                readRows(rs, hasTranslationTs, includeDenied)
             }
+        }
+
+    private fun hasTranslationTs(st: Statement): Boolean {
+        val info = st.executeQuery("PRAGMA table_info(transcriptions)")
+        return generateSequence { if (info.next()) info.getString("name") else null }.toList()
+            .contains("translation_ts_ms")
+    }
+
+    private fun readRows(rs: ResultSet, hasTranslationTs: Boolean, includeDenied: Boolean): List<Row> {
+        val rows = ArrayList<Row>(1024)
+        var lastTs = 0L
+        while (rs.next()) {
+            if (rs.getInt("denied") == 1 && !includeDenied) continue
+            var ts = rs.getLong("ts_ms")
+            // Old rows may predate the ts_ms column — keep time monotonic so TTL gates
+            // still behave sensibly.
+            if (rs.wasNull() || ts <= 0L) ts = lastTs + 1_000
+            lastTs = ts
+            rows.add(rowAt(rs, ts, hasTranslationTs))
         }
         return rows
     }
 
-    // The replay loop is a state machine over one ordered feed -- transcript and translation events
-    // interleaved -- and every branch is a case of that order. Splitting it would spread one
-    // sequence across several functions without removing a single decision.
-    @Suppress("NestedBlockDepth", "CyclomaticComplexMethod", "LoopWithTooManyJumpStatements")
+    private fun rowAt(rs: ResultSet, ts: Long, hasTranslationTs: Boolean) = Row(
+        id = rs.getLong("id"),
+        tsMs = ts,
+        text = rs.textOrNull("text"),
+        translated = rs.textOrNull("translated_text"),
+        speechType = rs.textOrNull("speech_type"),
+        segmentId = rs.textOrNull("segment_id") ?: rs.getLong("id").toString(),
+        sessionId = rs.textOrNull("session_id"),
+        startTime = rs.getDouble("start_time").takeIf { !rs.wasNull() },
+        isFinal = rs.getInt("is_final") != 0,
+        denied = rs.getInt("denied") == 1,
+        translationTsMs = if (hasTranslationTs) {
+            rs.getLong("translation_ts_ms").takeIf { !rs.wasNull() && it > 0L }
+        } else {
+            null
+        },
+    )
+
+    private fun ResultSet.textOrNull(column: String): String? =
+        getString(column)?.trim()?.takeIf { it.isNotEmpty() }
+
+    /** One arrival: the transcript of [row], or its translation, [text] either way. */
+    private data class FeedEvent(val row: Row, val text: String, val isTranslation: Boolean, val tsMs: Long)
+
+    /**
+     * [rows] in true arrival order: the transcript at the row's ts_ms, the translation at its own
+     * translation_ts_ms when the db records one (live, it IS a later event). Without the column both
+     * land at the row ts with transcript first, so pre-column dbs replay byte-identically.
+     */
+    private fun feedOf(rows: List<Row>): List<FeedEvent> = rows.flatMap { row ->
+        listOfNotNull(
+            row.text?.let { FeedEvent(row, it, isTranslation = false, tsMs = row.tsMs) },
+            row.translated?.let { FeedEvent(row, it, isTranslation = true, tsMs = row.translationTsMs ?: row.tsMs) },
+        )
+    }.sortedWith(compareBy({ it.tsMs }, { it.row.id }, { it.isTranslation }))
+
+    /** The last two finished texts of one track, and what the engine is shown of them. */
+    private class TrackWindow {
+        private val finished = ArrayDeque<String>()
+
+        fun with(text: String, isFinal: Boolean): String? {
+            if (!isFinal) return windowedText(finished.toList(), text)
+            finished.addLast(text)
+            while (finished.size > 2) finished.removeFirst()
+            return windowedText(finished.toList(), null)
+        }
+    }
+
     fun replay(rows: List<Row>, translations: List<EngineTranslation>, level: String): ReplayResult {
         Config.applyLevel(level)
         val previousLogPath = DetectionLogger.path
@@ -128,56 +156,23 @@ object DbReplay {
         try {
             var clockNow = rows.firstOrNull()?.tsMs ?: 0L
             val engine = DetectionEngine(translations, clock = { clockNow })
-
-            val txWindow = ArrayDeque<String>()
-            val trWindow = ArrayDeque<String>()
+            val transcripts = TrackWindow()
+            val translated = TrackWindow()
             val lines = ArrayList<String>()
             val events = ArrayList<ScriptureEvent>()
             val eventTs = ArrayList<Long>()
 
-            fun push(window: ArrayDeque<String>, text: String) {
-                window.addLast(text)
-                while (window.size > 2) window.removeFirst()
-            }
-
-            // Feed events in true arrival order: the transcript at the row's ts_ms, the
-            // translation at its own translation_ts_ms when the db records one (live, it IS a
-            // later event). Without the column both land at the row ts with transcript first —
-            // exactly the old per-row order, so pre-column dbs replay byte-identically.
-            data class FeedEvent(val row: Row, val isTranslation: Boolean, val tsMs: Long)
-            val feed = ArrayList<FeedEvent>(rows.size * 2)
-            for (row in rows) {
-                if (row.text != null) feed.add(FeedEvent(row, false, row.tsMs))
-                if (row.translated != null) {
-                    feed.add(FeedEvent(row, true, row.translationTsMs ?: row.tsMs))
-                }
-            }
-            feed.sortWith(compareBy({ it.tsMs }, { it.row.id }, { it.isTranslation }))
-
-            for (ev in feed) {
+            for (ev in feedOf(rows)) {
                 clockNow = ev.tsMs
                 val row = ev.row
-                val emitted: List<ScriptureEvent>
-                if (!ev.isTranslation) {
-                    val text = row.text ?: continue
-                    val windowed = if (row.isFinal) {
-                        push(txWindow, text)
-                        windowedText(txWindow.toList(), null)
-                    } else {
-                        windowedText(txWindow.toList(), text)
-                    } ?: continue
-                    emitted = engine.processTranscription(
+                val window = if (ev.isTranslation) translated else transcripts
+                val windowed = window.with(ev.text, row.isFinal) ?: continue
+                val emitted = if (ev.isTranslation) {
+                    engine.processTranslation(
                         "live", windowed, row.speechType, row.segmentId, row.startTime, row.sessionId,
                     )
                 } else {
-                    val text = row.translated ?: continue
-                    val windowed = if (row.isFinal) {
-                        push(trWindow, text)
-                        windowedText(trWindow.toList(), null)
-                    } else {
-                        windowedText(trWindow.toList(), text)
-                    } ?: continue
-                    emitted = engine.processTranslation(
+                    engine.processTranscription(
                         "live", windowed, row.speechType, row.segmentId, row.startTime, row.sessionId,
                     )
                 }

@@ -125,7 +125,6 @@ class SpecPort6Test {
     }
 
     @Test
-    @Suppress("NestedBlockDepth") // Compares two nested shape trees position by position.
     fun portMatchesCompiledStyle6AtRest() {
         for (cfg in configs()) {
             val expected = LottieGenerator.generate(cfg, Style6LineSplit())
@@ -144,37 +143,45 @@ class SpecPort6Test {
 
             val inFrames = (cfg.animDuration * 60).roundToInt()
             for ((exp, act) in expectedLayers.zip(actualLayers)) {
-                val layerLabel = "${exp.name()} [$label]"
-                assertEquals(exp["ty"]!!.jsonPrimitive.int, act["ty"]!!.jsonPrimitive.int, "layer type $layerLabel")
-                assertEquals(exp["td"]?.jsonPrimitive?.int, act["td"]?.jsonPrimitive?.int, "td $layerLabel")
-                assertEquals(exp["tt"]?.jsonPrimitive?.int, act["tt"]?.jsonPrimitive?.int, "tt $layerLabel")
+                assertSameLayer(exp, act, "${exp.name()} [$label]", inFrames, excludedAxes(cfg, exp.name()))
+            }
+        }
+    }
 
-                // Text layers that carry per-character animators in the compiled style
-                // must carry them in the port too.
-                if (exp["ty"]!!.jsonPrimitive.int == 5) {
-                    val expAnimators = exp["t"]!!.jsonObject["a"]!!.jsonArray
-                    val actAnimators = act["t"]!!.jsonObject["a"]!!.jsonArray
-                    if (expAnimators.isNotEmpty()) {
-                        assertTrue(actAnimators.isNotEmpty(), "text animators missing $layerLabel")
-                    }
-                    assertEquals(
-                        expAnimators.isEmpty(),
-                        actAnimators.isEmpty(),
-                        "text animator presence $layerLabel",
-                    )
-                }
+    private fun assertSameLayer(
+        exp: JsonObject,
+        act: JsonObject,
+        layerLabel: String,
+        inFrames: Int,
+        excluded: Set<Int>,
+    ) {
+        assertEquals(exp["ty"]!!.jsonPrimitive.int, act["ty"]!!.jsonPrimitive.int, "layer type $layerLabel")
+        assertEquals(exp["td"]?.jsonPrimitive?.int, act["td"]?.jsonPrimitive?.int, "td $layerLabel")
+        assertEquals(exp["tt"]?.jsonPrimitive?.int, act["tt"]?.jsonPrimitive?.int, "tt $layerLabel")
 
-                // Compare the shape-origin screen position (position minus anchor):
-                // equivalent encodings (edge anchor + static position vs. zero anchor +
-                // edge-grow position keyframes) must land on the same pixels.
-                val excluded = excludedAxes(cfg, exp.name())
-                val expOrigin = exp.restOrigin(inFrames)
-                val actOrigin = act.restOrigin(inFrames)
-                expOrigin.zip(actOrigin).forEachIndexed { i, (e, a) ->
-                    if (i !in excluded) {
-                        assertEquals(e, a, eps, "rest origin[$i] $layerLabel")
-                    }
-                }
+        // Text layers that carry per-character animators in the compiled style
+        // must carry them in the port too.
+        if (exp["ty"]!!.jsonPrimitive.int == 5) {
+            val expAnimators = exp["t"]!!.jsonObject["a"]!!.jsonArray
+            val actAnimators = act["t"]!!.jsonObject["a"]!!.jsonArray
+            if (expAnimators.isNotEmpty()) {
+                assertTrue(actAnimators.isNotEmpty(), "text animators missing $layerLabel")
+            }
+            assertEquals(
+                expAnimators.isEmpty(),
+                actAnimators.isEmpty(),
+                "text animator presence $layerLabel",
+            )
+        }
+
+        // Compare the shape-origin screen position (position minus anchor):
+        // equivalent encodings (edge anchor + static position vs. zero anchor +
+        // edge-grow position keyframes) must land on the same pixels.
+        val expOrigin = exp.restOrigin(inFrames)
+        val actOrigin = act.restOrigin(inFrames)
+        expOrigin.zip(actOrigin).forEachIndexed { i, (e, a) ->
+            if (i !in excluded) {
+                assertEquals(e, a, eps, "rest origin[$i] $layerLabel")
             }
         }
     }

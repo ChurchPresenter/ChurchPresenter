@@ -110,38 +110,25 @@ class CompanionSurfacePanelTest {
         error: String? = null,
     ) {
         connectAll(settings)
-        val clients = CompanionSatelliteViewModel::class.java
-            .getDeclaredField("clients").apply { isAccessible = true }
-            .get(this)
-
-        @Suppress("UNCHECKED_CAST")
-        val client = (clients as Map<CompanionSurfaceSlot, CompanionSatelliteClient>)[slot]
-            ?: error("no client registered for $slot")
-
-        @Suppress("UNCHECKED_CAST")
-        val callback = CompanionSatelliteClient::class.java
-            .getDeclaredField("onStatusChanged").apply { isAccessible = true }
-            .get(client) as (CompanionConnectionStatus, String?) -> Unit
-        callback(status, error)
+        callback<(CompanionConnectionStatus, String?) -> Unit>("onStatusChanged")(status, error)
     }
 
     /** Reports [percent] brightness for the slot as the client's own callback would — same two
      *  reflection hops as [reportStatus], for the sibling private field. */
     private fun CompanionSatelliteViewModel.reportBrightness(settings: CompanionSatelliteSettings, percent: Int) {
         connectAll(settings)
+        callback<(Int) -> Unit>("onBrightnessChanged")(percent)
+    }
+
+    /** The callback named [name] that the view model handed the slot's client. */
+    private fun <T> CompanionSatelliteViewModel.callback(name: String): T {
         val clients = CompanionSatelliteViewModel::class.java
             .getDeclaredField("clients").apply { isAccessible = true }
-            .get(this)
-
-        @Suppress("UNCHECKED_CAST")
-        val client = (clients as Map<CompanionSurfaceSlot, CompanionSatelliteClient>)[slot]
-            ?: error("no client registered for $slot")
-
-        @Suppress("UNCHECKED_CAST")
-        val callback = CompanionSatelliteClient::class.java
-            .getDeclaredField("onBrightnessChanged").apply { isAccessible = true }
-            .get(client) as (Int) -> Unit
-        callback(percent)
+            .get(this) as Map<*, *>
+        val client = clients[slot] ?: error("no client registered for $slot")
+        val field = CompanionSatelliteClient::class.java.getDeclaredField(name).apply { isAccessible = true }
+        @Suppress("UNCHECKED_CAST") // a function type is erased, so no cast to one can be checked
+        return field.get(client) as T
     }
 
     /** Composes the panel at a fixed size — a lazy grid needs bounds before it lays anything out. */

@@ -278,18 +278,18 @@ class FileDrop(private val onFiles: (List<File>) -> Unit) : DragAndDropTarget {
     }
 }
 
-@Suppress("UNCHECKED_CAST")
 private fun Transferable.droppedFiles(): List<File>? =
     takeIf { it.isDataFlavorSupported(DataFlavor.javaFileListFlavor) }
         ?.getTransferData(DataFlavor.javaFileListFlavor)
-        ?.let { it as? List<File> }
+        ?.let { it as? List<*> }
+        ?.filterIsInstance<File>()
         ?.takeIf { it.isNotEmpty() }
 
 @OptIn(ExperimentalComposeUiApi::class)
 private fun DragAndDropEvent.transferableOrNull(): Transferable? = readOrNull { awtTransferable }
 
 /** A drag whose data cannot be read is one this panel does not take. */
-@Suppress("SwallowedException", "TooGenericExceptionCaught")
+@Suppress("TooGenericExceptionCaught")
 private inline fun <T> readOrNull(read: () -> T?): T? = try {
     read()
 } catch (_: Exception) {
