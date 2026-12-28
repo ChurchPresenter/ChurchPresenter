@@ -31,7 +31,7 @@ Every route checks one of six things, named in the **Auth** column of the [route
 | **Presentation password** | Presentation remote only. The remote must be enabled (else `403 {"error":"remote control is disabled"}`); when a password is set, send `X-Presentation-Password: <pw>` or `?password=<pw>`. | `401 {"error":"Invalid password"}` |
 | **Q&A admin password** | Q&A moderation only. When an admin password is set, send `X-QA-Password: <pw>` or `?password=<pw>`. | `401 {"error":"Invalid admin password"}` |
 | **Player token** | Signage players only: `Authorization: Bearer <token>`, issued when the player is approved in the Signage tab. An unpaired player may open `WS /api/signage/ws` without one, to ask to be paired. | `401 {"ok":false,"reason":"unknown screen"}` (also before a WebSocket upgrade) |
-| **Open** | No check at all: the public Q&A and remote pages, and the CA certificate downloads. | — |
+| **Open** | No check at all: the public Q&A and remote pages. | — |
 
 If the API key is wrong the server responds `HTTP 401 Unauthorized`.
 
@@ -251,13 +251,11 @@ settings, and to anything arriving through the tunnel. See [Web Planner](#web-pl
 | `GET /api/planner/bible` | API key, connected device | — | A translation's books, or a chapter's verses |
 | `POST /api/planner/edit` | API key, connected device | — | One change to the calendar; needs *Plan calendar* |
 
-### Calendar, certificates and the WebSocket
+### Calendar and the WebSocket
 
 | Route | Auth | Dev mode | Notes |
 |-------|------|----------|-------|
 | `POST /api/calendar/enroll` | API key | — | *approval* |
-| `GET /ca.crt` | Open | — | DER CA certificate |
-| `GET /ca.pem` | Open | — | PEM CA certificate |
 | `WS /ws` | API key | — | The companion event/command stream |
 
 ---
@@ -1699,14 +1697,6 @@ The musicians' transpose buttons on a tablet showing the page. Only an output wh
 them accepts either (`403` otherwise). `auth` asks the operator to approve the device (send
 `X-Device-Id`) and answers `{"ok":true,"output":1}`. `transpose` takes `{"delta":1}`, `{"delta":-1}`
 or `{"reset":true}` from an approved device (`403 {"error":"device not approved"}` otherwise).
-
----
-
-## CA Certificate
-
-`GET /ca.crt` (DER, `application/x-x509-ca-cert`) and `GET /ca.pem` (PEM) download the CA certificate
-an earlier version made for serving HTTPS. Both are open. This API is plain HTTP and does not use that
-certificate, so do not install it: both answer `404` on a computer that never had one.
 
 ---
 
