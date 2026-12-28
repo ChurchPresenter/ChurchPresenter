@@ -82,7 +82,6 @@ class ModelInvariantsTest {
         return valueOfType(param.type, name, n, seed)
     }
 
-    @Suppress("ReturnCount")
     private fun valueOfType(type: KType, name: String, n: Long, seed: Int): Any? {
         val cls = type.classifier as? KClass<*> ?: fail("no classifier for $name")
         return when {
@@ -92,14 +91,14 @@ class ModelInvariantsTest {
             cls == Float::class -> (n + seed).toFloat()
             cls == Double::class -> (n + seed).toDouble()
             cls == Boolean::class -> (n + seed) % 2 == 0L
-            cls == List::class -> {
-                val arg = type.arguments.firstOrNull()?.type ?: return emptyList<Any>()
-                listOf(valueOfType(arg, name, n, seed))
-            }
+            cls == List::class -> type.arguments.mapNotNull { it.type }.map { valueOfType(it, name, n, seed) }
             cls == Map::class -> {
-                val key = type.arguments.getOrNull(0)?.type ?: return emptyMap<Any, Any>()
-                val value = type.arguments.getOrNull(1)?.type ?: return emptyMap<Any, Any>()
-                mapOf(valueOfType(key, name, n, seed) to valueOfType(value, name, n, seed))
+                val types = type.arguments.mapNotNull { it.type }
+                if (types.size == 2) {
+                    mapOf(valueOfType(types[0], name, n, seed) to valueOfType(types[1], name, n, seed))
+                } else {
+                    emptyMap()
+                }
             }
             cls.java.isEnum -> {
                 val constants = cls.java.enumConstants
