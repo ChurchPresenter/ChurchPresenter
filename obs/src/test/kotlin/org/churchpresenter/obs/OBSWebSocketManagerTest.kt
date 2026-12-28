@@ -16,6 +16,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.int
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import org.churchpresenter.diagnostics.Logger
 import java.net.ServerSocket
 import java.security.MessageDigest
 import java.util.Base64
@@ -521,5 +522,37 @@ class OBSWebSocketManagerTest {
     @Test
     fun `a stream request with no connection is dropped`() {
         manager().setOutput(stream = true, on = true)
+    }
+
+    // ── What OBS refuses ────────────────────────────────────────────────────────
+
+    private fun response(result: Boolean) =
+        """{"op":7,"d":{"requestType":"SetCurrentProgramScene",""" +
+            """"requestStatus":{"result":$result,"code":600,"comment":"No scene named Band"}}}"""
+
+    @Test
+    fun `a refused request is named with its code and without the comment`() {
+        assertEquals("SetCurrentProgramScene was refused (code 600)", refusedRequestIn(response(result = false)))
+    }
+
+    @Test
+    fun `an accepted request and an unrelated message are nothing to log`() {
+        assertNull(refusedRequestIn(response(result = true)))
+        assertNull(refusedRequestIn("""{"op":5,"d":{"eventType":"SceneCreated"}}"""))
+        assertNull(refusedRequestIn("not json"))
+    }
+
+    @Test
+    fun `a refusal from OBS reaches the log`() {
+        val obs = startObs()
+        val lines = LinkedBlockingQueue<String>()
+        val manager = OBSWebSocketManager(Logger(sink = { lines.add(it) }, trail = { _, _, _ -> }))
+            .also { managers.add(it) }
+        manager.connect("127.0.0.1", obs.port, "")
+        assertTrue(obs.received.poll(5, TimeUnit.SECONDS) != null, "never identified")
+
+        obs.say(response(result = false))
+
+        assertEquals("[OBS] SetCurrentProgramScene was refused (code 600)", lines.poll(5, TimeUnit.SECONDS))
     }
 }
