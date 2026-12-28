@@ -93,6 +93,10 @@ private fun obsFrame(frame: String, op: Int): JsonObject? {
     return obj["d"] as? JsonObject
 }
 
+private fun Logger.sendFailed(type: String, e: Exception) {
+    warn(LOG_TAG, "$type was not sent: ${e.javaClass.simpleName}")
+}
+
 class OBSWebSocketManager internal constructor(private val log: Logger) {
 
     constructor() : this(Log)
@@ -244,10 +248,11 @@ class OBSWebSocketManager internal constructor(private val log: Logger) {
                         )
                     }.toString(),
                 )
-            } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
-                // A closing socket throws more kinds of thing than can be listed; OBS is optional, so
-                // none of them may reach the app.
-                log.warn(LOG_TAG, "$type was not sent: ${e.javaClass.simpleName}")
+            } catch (e: IOException) {
+                log.sendFailed(type, e)
+            } catch (e: IllegalStateException) {
+                // A session that has closed, or whose send was cancelled.
+                log.sendFailed(type, e)
             }
         }
     }
