@@ -177,6 +177,20 @@ class EmbeddedVideoDecoderTest {
     }
 
     @Test
+    fun `a resume before the player is ready does not use up the unmute`() {
+        val mp = mockk<EmbeddedMediaPlayer>(relaxed = true)
+        val audio = mockk<AudioApi>(relaxed = true)
+        every { mp.audio() } returns audio
+        val target = decoder()
+
+        target.resume()
+        target.mp = mp
+        target.resume()
+
+        verify(exactly = 1) { audio.setVolume(100) }
+    }
+
+    @Test
     fun `resume and pause after close do nothing`() {
         val mp = mockk<EmbeddedMediaPlayer>(relaxed = true)
         val controls = mockk<ControlsApi>(relaxed = true)
