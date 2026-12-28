@@ -1,5 +1,6 @@
 package org.churchpresenter.converter.song
 
+import org.churchpresenter.bibleformats.safeDocumentBuilder
 import org.churchpresenter.converter.library.TextUtils
 import org.w3c.dom.Element
 import org.w3c.dom.Node
@@ -7,7 +8,6 @@ import org.xml.sax.InputSource
 import java.io.File
 import java.io.StringReader
 import java.nio.charset.Charset
-import javax.xml.parsers.DocumentBuilderFactory
 
 data class FreeWorshipSection(val label: String, val text: String)
 
@@ -38,11 +38,7 @@ object FreeWorshipConverter {
     private val trailingEmptyParens = Regex("""\s*\(\s*\)\s*$""")
 
     fun parse(file: File): FreeWorshipSong {
-        val factory = DocumentBuilderFactory.newInstance().apply {
-            isNamespaceAware = false
-            runCatching { setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false) }
-        }
-        val doc = factory.newDocumentBuilder().parse(InputSource(StringReader(readXml(file))))
+        val doc = safeDocumentBuilder().parse(InputSource(StringReader(readXml(file))))
 
         val root = doc.documentElement
             ?: throw IllegalArgumentException("Not an XML document")
