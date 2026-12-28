@@ -156,5 +156,5 @@ internal fun frameRenderCallback(
         displayHolder.value = pp.completeWrite()
         firstFrameCaptured.value = true
         frameVersion.value++ // signal new frame available, conversion happens off-thread
-    } catch (_: Throwable) { }
+    } catch (_: Throwable) { /* A frame that cannot be copied is dropped; the next one follows. */ }
 }

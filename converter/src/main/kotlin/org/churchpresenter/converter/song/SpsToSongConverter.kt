@@ -1,11 +1,11 @@
 package org.churchpresenter.converter.song
 
 import org.churchpresenter.converter.library.TextUtils
+import org.churchpresenter.converter.openSourceDatabase
 import java.io.File
 import java.nio.charset.StandardCharsets
 import java.nio.file.Files
 import java.sql.Connection
-import java.sql.DriverManager
 
 data class SpsSong(
     val number: String,
@@ -151,8 +151,7 @@ object SpsToSongConverter {
     // --- SQLite format parsing ---
 
     private fun parseSqlite(spsFile: File): SpsParseResult {
-        Class.forName("org.sqlite.JDBC")
-        val conn: Connection = DriverManager.getConnection("jdbc:sqlite:${spsFile.absolutePath}")
+        val conn: Connection = openSourceDatabase(spsFile)
         val songs = mutableListOf<SpsSong>()
 
         conn.use { c ->

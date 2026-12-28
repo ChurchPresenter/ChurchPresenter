@@ -56,6 +56,10 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.collapse
+import androidx.compose.ui.semantics.expand
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.songs.SongItem
@@ -480,7 +484,21 @@ private fun ColumnScope.SongFavoritesPanel(pane: SongListScope) {
 private fun SongListScope.SongFavoritesHeader() {
     Row(
         modifier = Modifier.fillMaxWidth()
-            .clickable { onFavoritesExpandedChange(!favoritesExpanded) }
+            .clickable(role = Role.Button) { onFavoritesExpandedChange(!favoritesExpanded) }
+            // Says whether the panel is open, which only the arrow's direction showed.
+            .semantics {
+                if (favoritesExpanded) {
+                    collapse {
+                        onFavoritesExpandedChange(false)
+                        true
+                    }
+                } else {
+                    expand {
+                        onFavoritesExpandedChange(true)
+                        true
+                    }
+                }
+            }
             .padding(horizontal = 8.dp, vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

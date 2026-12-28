@@ -16,6 +16,7 @@ import kotlinx.serialization.json.Json
 import org.churchpresenter.core.models.io.writeTextAtomically
 import org.churchpresenter.core.models.schedule.RowTiming
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.sharedui.utils.GuardedShutdownHook
 import org.churchpresenter.sharedui.utils.addGuardedShutdownHook
 import org.churchpresenter.showcontrol.Action
@@ -135,7 +136,9 @@ class ScheduleViewModel(
                         autoSaveFile.writeTextAtomically(encodedSchedule())
                         isDirty = false
                     } catch (_: Exception) {
+                        Log.warn("schedule", "Auto-save failed; it will be tried again")
                     } catch (_: LinkageError) {
+                        Log.warn("schedule", "Auto-save could not run; it will be tried again")
                     }
                 }
             }

@@ -1,8 +1,5 @@
 package org.churchpresenter.server
 
-import io.ktor.http.ContentType
-import io.ktor.http.HttpHeaders
-import io.ktor.http.HttpMethod
 import io.ktor.serialization.kotlinx.json.json
 import io.ktor.server.application.Application
 import io.ktor.server.application.install
@@ -13,7 +10,6 @@ import io.ktor.server.engine.embeddedServer
 import io.ktor.server.netty.Netty
 import io.ktor.server.netty.NettyApplicationEngine
 import io.ktor.server.plugins.contentnegotiation.ContentNegotiation
-import io.ktor.server.plugins.cors.routing.CORS
 import io.ktor.server.plugins.partialcontent.PartialContent
 import io.ktor.server.plugins.statuspages.StatusPages
 import io.ktor.server.response.respondText
@@ -144,6 +140,12 @@ class CompanionServer(
      */
     @Volatile var qaAdminPasswordTrusted: Boolean = false
 
+    /** Devices the desk has let into the Q&A admin page since the app started. */
+    internal val qaApprovedDevices: MutableSet<String> = ConcurrentHashMap.newKeySet()
+
+    /** Devices the desk has let into the presentation remote since the app started. */
+    internal val presentationRemoteDevices: MutableSet<String> = ConcurrentHashMap.newKeySet()
+
     @Volatile var qaCooldownSeconds: Int = 30
 
     @Volatile var qaVotingEnabled: Boolean = false
@@ -237,6 +239,10 @@ class CompanionServer(
      *  GET /api/backgrounds/asset/{slot} resolves the current path for a given slot on demand. */
     internal val _backgroundSettings = MutableStateFlow(BackgroundSettings())
     internal val _schedule = MutableStateFlow<List<ScheduleItemDto>>(emptyList())
+
+    /** How long verses are split here, for a phone to split them the same way — see [VerseSplitDto]. */
+    internal val _wordsPerVersePage = MutableStateFlow(0)
+    val wordsPerVersePage: StateFlow<Int> = _wordsPerVersePage.asStateFlow()
 
     /** Snapshot of whatever is currently live — see [LiveStateDto]. */
     internal val _liveState = MutableStateFlow<LiveStateDto?>(null)
@@ -740,20 +746,7 @@ class CompanionServer(
             timeoutMillis = WEBSOCKET_TIMEOUT_MS
         }
         install(PartialContent)
-        install(CORS) {
-            allowMethod(HttpMethod.Get)
-            allowMethod(HttpMethod.Post)
-            allowMethod(HttpMethod.Delete)
-            allowHeader(HttpHeaders.ContentType)
-            allowHeader(Constants.HEADER_API_KEY)
-            allowHeader(Constants.HEADER_DEVICE_ID)
-            allowHeader(Constants.HEADER_APP_VERSION)
-            allowHeader(Constants.HEADER_CLIENT_ROLE)
-            allowHeader("X-QA-Password")
-            allowHeader(Constants.HEADER_PRESENTATION_PASSWORD)
-            exposeHeader(Constants.HEADER_SERVER_VERSION)
-            anyHost()
-        }
+        install(SameOriginOnly)
         install(StatusPages) {
             exception<Throwable> { call, cause ->
                 cause.printStackTrace()
@@ -761,9 +754,6 @@ class CompanionServer(
             }
         }
         routing {
-            // Outside the API key check — devices must be able to fetch the CA cert first.
-            certificateRoutes()
-
             // ── API endpoints (require API key when enabled) ────────────────────────────
             infoAndSongRoutes(this@CompanionServer, json, scope)
             scheduleRoutes(this@CompanionServer, _schedule, json, scope)

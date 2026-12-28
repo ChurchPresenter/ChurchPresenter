@@ -112,7 +112,6 @@ object SwingFileChooser : FileChooser() {
             null
         }
 
-    @Suppress("BlockingMethodInNonBlockingContext")
     override suspend fun chooseImpl(
         path: Path,
         filters: List<FileNameExtensionFilter>,
@@ -126,7 +125,6 @@ object SwingFileChooser : FileChooser() {
         }
     }
 
-    @Suppress("BlockingMethodInNonBlockingContext")
     override suspend fun saveImpl(
         location: Path,
         suggestedName: String,
@@ -152,7 +150,7 @@ internal fun configureOwnerFrame(frame: JFrame) {
     frame.setLocationRelativeTo(null)
     try {
         frame.iconImage = loadAppIcon()
-    } catch (_: Exception) {}
+    } catch (_: Exception) { /* The dialog only goes without its icon. */ }
 }
 
 /** Loads the app icon from appResources (packaged) or the source tree (IDE run). */
@@ -245,10 +243,9 @@ internal fun saveResult(returnCode: Int, chooser: JFileChooser): Path? =
  * EDT itself is an error — both are `invokeAndWait`'s own behaviour, unchanged.
  */
 internal fun <T> onEventDispatchThread(block: () -> T): T {
-    var result: T? = null
-    SwingUtilities.invokeAndWait { result = block() }
-    @Suppress("UNCHECKED_CAST")
-    return result as T
+    val result = ArrayList<T>(1)
+    SwingUtilities.invokeAndWait { result.add(block()) }
+    return result.single()
 }
 
 /**

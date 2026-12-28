@@ -317,13 +317,10 @@ class CompanionServerScheduleMappingTest {
             // The registration happens off the calling thread, so wait for the effect itself.
             val served = runBlocking {
                 withTimeoutOrNull(5_000) {
-                    while (true) {
-                        val response = getting("${Constants.ENDPOINT_PICTURES}/p1/images/0")
-                        if (response.status == HttpStatusCode.OK) return@withTimeoutOrNull true
+                    while (getting("${Constants.ENDPOINT_PICTURES}/p1/images/0").status != HttpStatusCode.OK) {
                         kotlinx.coroutines.delay(20)
                     }
-                    @Suppress("UNREACHABLE_CODE")
-                    false
+                    true
                 }
             }
             assertTrue(served == true, "the folder's first image should become fetchable")
@@ -414,10 +411,10 @@ class CompanionServerScheduleMappingTest {
     }
 
     @Test
-    @Suppress("MaxLineLength")
     fun `a verse posted in the companion format arrives as a verse`() {
         val (status, item) = addAndApprove(
-            """{"item":{"type":"bible","bookName":"John","chapter":3,"verseNumber":16,"verseText":"For God so loved the world."}}""",
+            """{"item":{"type":"bible","bookName":"John","chapter":3,"verseNumber":16,
+                "verseText":"For God so loved the world."}}""",
         )
 
         assertEquals(HttpStatusCode.OK, status)
@@ -577,10 +574,10 @@ class CompanionServerScheduleMappingTest {
     }
 
     @Test
-    @Suppress("MaxLineLength")
     fun `a timer posted with its own values keeps them`() {
         val (_, item) = addAndApprove(
-            """{"item":{"type":"announcement","announcementText":"Countdown","isTimer":true,"timerHours":1,"timerMinutes":2,"timerSeconds":3,"timerExpiredText":"Time","liveClockFormat":"HH:mm"}}""",
+            """{"item":{"type":"announcement","announcementText":"Countdown","isTimer":true,"timerHours":1,
+                "timerMinutes":2,"timerSeconds":3,"timerExpiredText":"Time","liveClockFormat":"HH:mm"}}""",
         )
 
         val announcement = assertNotNull(item as? ScheduleItem.AnnouncementItem, "got $item")
@@ -601,7 +598,6 @@ class CompanionServerScheduleMappingTest {
     }
 
     @Test
-    @Suppress("MaxLineLength")
     fun `a picture carrying an explicit path is taken as sent, not looked up`() {
         val folder = java.nio.file.Files.createTempDirectory("cp-remote-pictures-explicit").toFile()
         try {
@@ -614,7 +610,8 @@ class CompanionServerScheduleMappingTest {
             // route answered 400 — a malformed request, not the mapping this test is about.
             val sentPath = elsewhere.absolutePath.replace("\\", "\\\\")
             val (status, item) = addAndApprove(
-                """{"item":{"type":"picture","folder-id":"folder-77","folderPath":"$sentPath","folderName":"Sent","imageCount":4}}""",
+                """{"item":{"type":"picture","folder-id":"folder-77","folderPath":"$sentPath","folderName":"Sent",
+                    "imageCount":4}}""",
             )
 
             assertEquals(HttpStatusCode.OK, status)
@@ -654,11 +651,11 @@ class CompanionServerScheduleMappingTest {
     }
 
     @Test
-    @Suppress("MaxLineLength")
     fun `a body in the legacy sealed-class format is still accepted`() {
         // Older clients send the discriminated form; they must keep working.
         val (status, item) = addAndApprove(
-            """{"item":{"type":"org.churchpresenter.app.churchpresenter.models.ScheduleItem.LabelItem","id":"legacy-1","text":"Offering","textColor":"#FFFFFF","backgroundColor":"#000000"}}""",
+            """{"item":{"type":"org.churchpresenter.app.churchpresenter.models.ScheduleItem.LabelItem",
+                "id":"legacy-1","text":"Offering","textColor":"#FFFFFF","backgroundColor":"#000000"}}""",
         )
 
         assertEquals(HttpStatusCode.OK, status)

@@ -35,8 +35,8 @@ import kotlin.test.assertTrue
  *
  * Each is checked for four refusals: the extension it cannot handle, a size past the operator's own
  * limit, a name it cannot use, and uploads being switched off. The size limit is the one an operator
- * actually tunes (`maxMediaUploadMb`), and it is honoured from `Content-Length` — before the body is
- * read, which is the whole point of checking it there.
+ * actually tunes (`maxMediaUploadMb`). A declared `Content-Length` over it is refused before the body
+ * is read; [UploadLimitsTest] covers a body that declares none.
  *
  * The media path also has to survive two phones sending the same file name: the second is renamed
  * rather than replacing the first, and a name carrying a path cannot escape the upload folder.

@@ -18,7 +18,6 @@ import kotlinx.serialization.builtins.serializer
 import org.churchpresenter.calendar.sync.Sanitize
 import java.time.LocalDate
 
-private const val TUNNEL_HEADER = "CF-Connecting-IP"
 private const val PAGE_POLICY = "default-src 'none'; script-src 'unsafe-inline'; " +
     "style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'"
 private const val MAX_DEVICE_NAME_CHARS = 80

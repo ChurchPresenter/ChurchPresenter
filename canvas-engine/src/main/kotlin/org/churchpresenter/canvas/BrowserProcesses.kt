@@ -123,7 +123,7 @@ internal object BrowserProcesses {
                     .redirectErrorStream(true).start()
                     .waitFor(PROCESS_KILL_TIMEOUT_S, java.util.concurrent.TimeUnit.SECONDS)
             }
-        } catch (_: Exception) {}
+        } catch (_: Exception) { /* Clearing out leftover browsers is best effort. */ }
     }
 
     internal suspend fun waitForCdpReady(port: Int, timeoutMs: Long): Boolean {
@@ -180,7 +180,7 @@ internal object BrowserProcesses {
                     ProcessBuilder("taskkill", "/F", "/T", "/PID", pid.toString())
                         .redirectErrorStream(true).start()
                         .waitFor(PROCESS_KILL_TIMEOUT_S, java.util.concurrent.TimeUnit.SECONDS)
-                } catch (_: Throwable) {}
+                } catch (_: Throwable) { /* The process is destroyed directly below. */ }
             } else {
                 process.destroyForcibly()
             }

@@ -122,7 +122,6 @@ private fun isPunctuation(c: Int): Boolean {
     }
 }
 
-@Suppress("MagicNumber")
 private fun isCjk(c: Int): Boolean =
     c in 0x4E00..0x9FFF || c in 0x3400..0x4DBF || c in 0x20000..0x2A6DF || c in 0x2A700..0x2B73F ||
         c in 0x2B740..0x2B81F || c in 0x2B820..0x2CEAF || c in 0xF900..0xFAFF || c in 0x2F800..0x2FA1F

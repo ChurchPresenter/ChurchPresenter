@@ -427,8 +427,7 @@ class SongFileParser {
             try {
                 val cache = SongCache(storageDirectory = storageDirectory, cachedSongs = cachedSongs)
                 cacheFile.writeStreamAtomically { out -> cacheJson.encodeToStream(cache, out) }
-            } catch (_: Exception) {
-            }
+            } catch (_: Exception) { /* Only a cache: it is rebuilt from the song files. */ }
         }
     }
 }

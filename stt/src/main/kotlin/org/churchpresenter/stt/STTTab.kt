@@ -135,5 +135,5 @@ private fun paintWord(hw: HighlightedWord, text: String, colors: Array<Color>) {
         java.util.regex.Pattern.compile(rawPattern, flags).toRegex().findAll(text).forEach { match ->
             for (j in match.range) colors[j] = highlightColor
         }
-    } catch (_: Exception) {}
+    } catch (_: Exception) { /* A highlight pattern that does not compile highlights nothing. */ }
 }

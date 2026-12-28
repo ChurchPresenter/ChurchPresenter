@@ -217,9 +217,7 @@ class LottieGenViewModel(
     }
 
     override fun batchDownloadAll(dir: File?) {
-        @Suppress("NAME_SHADOWING")
-        val dir = dir ?: outputDir
-        val targetDir = dir ?: return
+        val targetDir = dir ?: outputDir ?: return
         if (!targetDir.isDirectory) return
         scope.launch {
             var count = 0
@@ -246,7 +244,7 @@ class LottieGenViewModel(
                     } while (file.exists())
                     file.writeText(jsonString)
                     count++
-                } catch (_: Exception) {}
+                } catch (_: Exception) { /* Left out of the saved count shown below. */ }
             }
             statusText = "Saved $count files"
             onFileSaved?.invoke()

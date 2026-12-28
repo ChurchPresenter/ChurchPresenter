@@ -158,7 +158,6 @@ class ActionRunner(
 }
 
 /** Hands [action] -- one that is neither flow nor unknown -- to its call on [this]. */
-@Suppress("CyclomaticComplexMethod") // One branch per action, by design.
 internal suspend fun ShowHost.dispatch(action: Action) {
     when (action) {
         is Action.GoLive -> goLive(action)

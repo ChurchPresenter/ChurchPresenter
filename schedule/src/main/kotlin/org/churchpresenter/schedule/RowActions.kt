@@ -346,7 +346,6 @@ enum class ActionKind(val label: StringResource) {
 }
 
 /** A new action of [kind], aimed at the first thing [choices] and [rows] offer for it. */
-@Suppress("CyclomaticComplexMethod") // One branch per kind of action, by design.
 fun newAction(kind: ActionKind, choices: ActionChoices, rows: List<ScheduleItem>): Action = when (kind) {
     ActionKind.OBS_SCENE -> Action.ObsScene(choices.obsScenes.firstOrNull().orEmpty())
     ActionKind.ATEM_KEY -> Action.AtemKey(downstream = true)
@@ -487,7 +486,6 @@ private fun plainAction(kind: ActionKind): Action = when (kind) {
 }
 
 /** The kind of [this], or null for one from a newer build. */
-@Suppress("CyclomaticComplexMethod") // One branch per action, by design.
 val Action.kind: ActionKind?
     get() = when (this) {
         is Action.ObsScene -> ActionKind.OBS_SCENE

@@ -55,7 +55,7 @@ are likewise not packages and must not move.
 | `bible/` | `SpbLoader` (SPB parser + book-manifest scanner), `BibleIndex` (BM25 inverted index), `BibleModels` |
 | `detection/` | `ReferenceWatcher` (explicit + sticky references, evidence tiers), `BookResolver`, `NumberWords`, `ReverseLookup`, `ContinuationEngine` |
 | `engine/` | `DetectionEngine` (pipeline orchestration), `UtteranceState`, `AgreementScorer`, `Stabilizer`, `DetectionLogger` |
-| `socket/` | `SttSocketClient` (Socket.IO input), `SocketHandler` (Ktor WS route), `Broadcaster`, `SttPayload` |
+| `socket/` | `SttSocketClient` (Socket.IO input), `SocketHandler` (Ktor WS route), `Broadcaster`, `SttUpdate` |
 | `version/` | Translation detection — `VersionDetector`, `VersionScorer`, `SpbVersionIndex`/`SpbVersionCorpus` |
 | `tools/` | `StickyAudit` (the `stickyAudit` task); `tools/` alongside the source holds the Python correlation script |
 

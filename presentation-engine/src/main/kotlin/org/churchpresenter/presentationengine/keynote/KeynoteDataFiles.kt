@@ -62,8 +62,7 @@ internal class KeynoteDataFiles(private val bundle: File) : AutoCloseable {
     override fun close() {
         try {
             zipFile?.close()
-        } catch (_: Exception) {
-        }
+        } catch (_: Exception) { /* Teardown: there is nothing left to do with it. */ }
         zipFile = null
         imageCache.clear()
         extractedTempFiles.values.forEach { it?.delete() }

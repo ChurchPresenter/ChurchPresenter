@@ -8,6 +8,7 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import org.churchpresenter.core.models.io.LatestWriteQueue
 import org.churchpresenter.core.models.io.writeTextAtomically
+import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.server.DevicePermission
 import org.churchpresenter.server.DevicePermissions
 import java.io.File
@@ -147,7 +148,9 @@ private class RemoteClientsFile {
             try {
                 appDataDir.mkdirs()
                 clientsFile.writeTextAtomically(jsonFormat.encodeToString(lists))
-            } catch (_: Exception) {}
+            } catch (_: Exception) {
+                Log.warn("remote-clients", "Could not save the allowed and blocked devices")
+            }
         }
     }
 }

@@ -20,13 +20,12 @@ val isFilteredTestRun = gradle.startParameter.taskRequests.any { request ->
 
 // A module's `extra["coverageExcludes"]` and `extra["coverageFloors"]` are read when the coverage
 // tasks are configured, not now: the module sets them in its own script, after this has applied.
-@Suppress("UNCHECKED_CAST")
 fun excludes(): List<String> =
-    (findProperty("coverageExcludes") as? List<String>) ?: listOf("**/ComposableSingletons*")
+    (findProperty("coverageExcludes") as? List<*>)?.map { it.toString() } ?: listOf("**/ComposableSingletons*")
 
-@Suppress("UNCHECKED_CAST")
 fun floors(): Map<String, String> =
-    defaultCoverageFloors + (findProperty("coverageFloors") as? Map<String, String>).orEmpty()
+    defaultCoverageFloors +
+        (findProperty("coverageFloors") as? Map<*, *>).orEmpty().entries.associate { "${it.key}" to "${it.value}" }
 
 fun coveredClasses() = fileTree(layout.buildDirectory.dir("classes/kotlin/main")) {
     exclude(excludes())

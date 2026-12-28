@@ -55,11 +55,12 @@ class StatisticsFileFormatTest {
     // ── The all-time tally on disk ──────────────────────────────────────────────
 
     @Test
-    @Suppress("MaxLineLength")
     fun `a tally written by an older build is read`() {
         statsFile.writeText(
-            """{"songDisplayCounts":{"Hymnal::42":{"songNumber":42,"title":"Amazing Grace","songbook":"Hymnal","count":7}},
-                "verseDisplayCounts":{"KJV::John::3::16":{"bibleName":"KJV","bookName":"John","chapter":3,"verseNumber":16,"count":4}}}""",
+            """{"songDisplayCounts":{"Hymnal::42":{"songNumber":42,"title":"Amazing Grace","songbook":"Hymnal",
+                "count":7}},
+                "verseDisplayCounts":{"KJV::John::3::16":{"bibleName":"KJV","bookName":"John",
+                "chapter":3,"verseNumber":16,"count":4}}}""",
         )
 
         val stats = StatisticsManager()
@@ -136,7 +137,8 @@ class StatisticsFileFormatTest {
     @Test
     fun `a log written by an older build is reported on`() {
         logFile.writeText(
-            """{"songEvents":[{"songNumber":42,"title":"Amazing Grace","songbook":"Hymnal","author":"Newton","timestamp":1000}],
+            """{"songEvents":[{"songNumber":42,"title":"Amazing Grace","songbook":"Hymnal","author":"Newton",
+                "timestamp":1000}],
                 "verseEvents":[{"bibleName":"KJV","bookName":"John","chapter":3,"verseNumber":16,"timestamp":2000}]}""",
         )
 

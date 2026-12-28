@@ -19,11 +19,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import org.churchpresenter.core.models.io.LatestWriteQueue
 import org.churchpresenter.core.models.io.writeTextAtomically
+import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.sharedui.utils.Utils
 import org.churchpresenter.sharedui.utils.Utils.parseHexColor
@@ -122,7 +126,9 @@ object RecentLabelColors {
             try {
                 f.parentFile?.mkdirs()
                 f.writeTextAtomically(Json.encodeToString(snapshot))
-            } catch (_: Exception) {}
+            } catch (_: Exception) {
+                Log.warn("label-colors", "Could not save the label colour history")
+            }
         }
     }
 }
@@ -191,7 +197,8 @@ private fun LabelColorColumn(
                         .background(background)
                         .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.swatch)
                         .testTag("${tagPrefix}_$index")
-                        .clickable { onPick(pair) },
+                        .clickable(role = Role.Button) { onPick(pair) }
+                        .semantics { contentDescription = pair.background },
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(

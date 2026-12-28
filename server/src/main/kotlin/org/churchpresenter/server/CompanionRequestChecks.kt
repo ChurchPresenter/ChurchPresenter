@@ -62,6 +62,8 @@ internal suspend fun CompanionServer.checkPresentationRemoteConnect(call: Applic
     val approved = pending.decision.await()
     if (!approved) {
         call.respond(HttpStatusCode.Forbidden, """{"error":"connection denied"}""")
+    } else if (clientId.isNotBlank()) {
+        presentationRemoteDevices.add(clientId)
     }
     return approved
 }
@@ -82,6 +84,21 @@ internal suspend fun CompanionServer.checkQaAdmin(call: ApplicationCall): Boolea
 }
 
 /**
+ * Whether the request may read the whole question list. The list is read without asking the desk
+ * each time, so with no password it is for devices already approved at `/api/qa/auth`.
+ */
+internal suspend fun CompanionServer.checkQaAdminList(call: ApplicationCall): Boolean {
+    if (!checkQaAdmin(call)) return false
+    if (qaAdminPassword.isNotEmpty()) return true
+    val clientId = call.request.headers[Constants.HEADER_DEVICE_ID] ?: ""
+    val approved = clientId in qaApprovedDevices && !isClientBlocked(clientId)
+    if (!approved) {
+        call.respond(HttpStatusCode.Forbidden, """{"error":"device not approved"}""")
+    }
+    return approved
+}
+
+/**
  * Asks the desktop operator to approve/deny this device connecting to the Q&A admin panel,
  * exactly like the presentation remote's initial connection handshake.
  * Only called from the initial /api/qa/auth handshake — not on every subsequent action —
@@ -96,6 +113,8 @@ internal suspend fun CompanionServer.checkQaAdminConnect(call: ApplicationCall):
     val approved = pending.decision.await()
     if (!approved) {
         call.respond(HttpStatusCode.Forbidden, """{"error":"connection denied"}""")
+    } else if (clientId.isNotBlank()) {
+        qaApprovedDevices.add(clientId)
     }
     return approved
 }

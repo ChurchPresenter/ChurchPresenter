@@ -1,9 +1,9 @@
 package org.churchpresenter.converter.song
 
+import org.churchpresenter.converter.openSourceDatabase
 import java.io.File
 import java.io.IOException
 import java.sql.Connection
-import java.sql.DriverManager
 import java.sql.ResultSet
 
 data class OpenLpSong(
@@ -57,8 +57,7 @@ object OpenLpDatabaseConverter {
     }
 
     fun parse(file: File): List<OpenLpSong> {
-        Class.forName("org.sqlite.JDBC")
-        DriverManager.getConnection("jdbc:sqlite:${file.absolutePath}").use { connection ->
+        openSourceDatabase(file).use { connection ->
             val tables = tableNames(connection)
             require("songs" in tables) { "Not an OpenLP song database" }
             val authors = if ("authors_songs" in tables) authorsBySong(connection) else emptyMap()

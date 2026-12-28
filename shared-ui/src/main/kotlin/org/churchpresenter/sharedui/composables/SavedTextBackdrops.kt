@@ -4,6 +4,7 @@ import androidx.compose.runtime.mutableStateListOf
 import kotlinx.serialization.json.Json
 import org.churchpresenter.core.models.io.writeTextAtomically
 import org.churchpresenter.core.models.text.TextBackdrop
+import org.churchpresenter.diagnostics.Log
 
 /**
  * The looks this operator has actually used, newest first -- what the presets row offers.
@@ -54,6 +55,7 @@ internal object SavedTextBackdrops {
                 looks.addAll(stored.filterNot { it.isEmpty }.take(MAX))
             }
         } catch (_: Exception) {
+            Log.warn("text-backdrops", "Could not read the saved text backgrounds")
         }
     }
 
@@ -63,6 +65,7 @@ internal object SavedTextBackdrops {
             val json = Json { encodeDefaults = true }
             file.writeTextAtomically(json.encodeToString(looks.toList()))
         } catch (_: Exception) {
+            Log.warn("text-backdrops", "Could not save the text backgrounds")
         }
     }
 }

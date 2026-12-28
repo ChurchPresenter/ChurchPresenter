@@ -11,9 +11,6 @@ import io.ktor.server.routing.Route
 import io.ktor.server.routing.get
 import kotlinx.serialization.json.Json
 
-/** Cloudflare adds this to everything it forwards through a tunnel. */
-private const val TUNNEL_HEADER = "CF-Connecting-IP"
-
 private const val PAGE_POLICY = "default-src 'none'; script-src 'unsafe-inline'; " +
     "style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'"
 

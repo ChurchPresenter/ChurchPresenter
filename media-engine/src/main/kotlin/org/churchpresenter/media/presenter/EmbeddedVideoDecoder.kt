@@ -75,8 +75,7 @@ internal class DecodedFrames {
         try {
             copyFrameBytes(buf, pixelData)
             version++
-        } catch (_: Throwable) {
-        }
+        } catch (_: Throwable) { /* A frame that cannot be copied is dropped; the next one follows. */ }
     }
 }
 
@@ -86,6 +85,9 @@ internal class DecodedFrames {
  * `PresentationPresenter`'s layer draw needs no changes. A new instance per active video layer —
  * NOT the [org.churchpresenter.media.composables.SharedVideoOutput] singleton, which
  * stays scoped to the Media tab's one master video.
+ *
+ * [start] and [close] wait on VLC, so both are called away from the event thread; they take turns, and
+ * a decoder closed before or during its start is left released.
  *
  * Starts muted and paused; [resume] unmutes and plays, [pause] silences without releasing the
  * decoder (cheap to call every frame — libvlc play/pause on an already-playing/paused player is
@@ -112,7 +114,7 @@ class EmbeddedVideoDecoder internal constructor(
 
     // internal (not private): a MediaPlayer can't be constructed without a real libvlc native
     // handle, so tests inject a mock here to exercise resume()/pause()'s guard logic.
-    internal var mp: MediaPlayer? = null
+    @Volatile internal var mp: MediaPlayer? = null
     private var release: (() -> Unit)? = null
     internal val frames = DecodedFrames()
 
@@ -134,13 +136,15 @@ class EmbeddedVideoDecoder internal constructor(
 
     @Volatile internal var confirmedPaused = false
 
+    @Synchronized
     fun start() {
         if (closed) return
         val vlc = openVlc() ?: return
-        mp = vlc.mp
         release = vlc.release
         vlc.attachSurface(frames.bufferFormatCallback, frames.renderCallback)
         begin(vlc.mp)
+        // Last: [resume] and [pause] must not reach a player that is still being set up.
+        mp = vlc.mp
     }
 
     /** The player's events, as this decoder needs them. */
@@ -223,12 +227,13 @@ class EmbeddedVideoDecoder internal constructor(
      * [resumed] only gates the one-time volume change so unmuting doesn't repeat every frame.
      */
     fun resume() {
-        if (closed) return
+        val player = mp
+        if (closed || player == null) return
         if (!resumed) {
             resumed = true
-            mp?.audio()?.setVolume(FULL_VOLUME)
+            player.audio().setVolume(FULL_VOLUME)
         }
-        if (!confirmedPlaying) mp?.controls()?.play()
+        if (!confirmedPlaying) player.controls().play()
     }
 
     fun pause() {
@@ -237,13 +242,13 @@ class EmbeddedVideoDecoder internal constructor(
         if (!confirmedPaused) mp?.controls()?.pause()
     }
 
+    @Synchronized
     override fun close() {
         closed = true
         scope.cancel()
         try {
             mp?.controls()?.stop()
             release?.invoke()
-        } catch (_: Throwable) {
-        }
+        } catch (_: Throwable) { /* Teardown: there is nothing left to do with it. */ }
     }
 }

@@ -95,7 +95,8 @@ The rows below marked *core* are there; the rest are here.
 | `sync/SyncCoordinator.kt` | One round: pull → open → resolve → `mergedWith` → save → push authoritative |
 | `sync/FollowerPush.kt` | A computer that joined another's calendar: the services it changed, sent one record at a time, with every row it did not change going back exactly as it arrived (`follower-sync.json` keeps the copies) |
 | `sync/RelayComputerCalls.kt` | Adding, removing and promoting the other computers on an instance |
-| `sync/CatalogSync.kt` | The songbooks kept on the relay for the phones (`catalog:<songbook>` records, `CatalogRecord`), pushed only when a book's bytes changed; `catalog-sync.json` remembers what was pushed |
+| `sync/CatalogSync.kt` | The songbooks kept on the relay for the phones (`catalog:<songbook>` records, `CatalogRecord`), pushed only when a book's bytes changed; `catalog-sync-<instance>.json` remembers what was pushed |
+| `sync/SyncMemory.kt` | The files behind that memory and `PushedState`'s, one per instance, so two computers sharing a folder keep their own |
 
 ## Rules
 

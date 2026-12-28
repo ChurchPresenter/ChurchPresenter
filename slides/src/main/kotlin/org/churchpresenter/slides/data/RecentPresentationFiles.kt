@@ -5,6 +5,7 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import org.churchpresenter.core.models.io.LatestWriteQueue
 import org.churchpresenter.core.models.io.writeTextAtomically
+import org.churchpresenter.diagnostics.Log
 import java.io.File
 
 /**
@@ -63,7 +64,9 @@ object RecentPresentationFiles {
                 files.clear()
                 files.addAll(list.take(MAX))
             }
-        } catch (_: Exception) {}
+        } catch (_: Exception) {
+            Log.warn("presentations", "Could not read the recent presentations list")
+        }
         try {
             if (pinnedFile.exists()) {
                 val json = Json { ignoreUnknownKeys = true }
@@ -71,7 +74,9 @@ object RecentPresentationFiles {
                 pinned.clear()
                 pinned.addAll(list)
             }
-        } catch (_: Exception) {}
+        } catch (_: Exception) {
+            Log.warn("presentations", "Could not read the pinned presentations list")
+        }
     }
 
     private fun save() = persist(file, files.toList())
@@ -85,6 +90,7 @@ object RecentPresentationFiles {
                 target.parentFile?.mkdirs()
                 target.writeTextAtomically(Json { encodeDefaults = true }.encodeToString(items))
             } catch (_: Exception) {
+                Log.warn("presentations", "Could not save a recent or pinned presentations list")
             }
         }
     }

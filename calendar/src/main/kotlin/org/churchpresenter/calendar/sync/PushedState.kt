@@ -1,8 +1,6 @@
 package org.churchpresenter.calendar.sync
 
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.Json
-import org.churchpresenter.core.models.io.writeTextAtomically
 import java.io.File
 
 /**
@@ -13,27 +11,14 @@ import java.io.File
 @Serializable
 data class PushedState(val instanceId: String = "", val hash: String = "", val at: String = "")
 
-/** `state-sync.json` beside `calendar.json`: the memory that keeps an idle round from rewriting the relay. */
-class PushedStateStore(private val folder: File) {
-    private val json = Json {
-        ignoreUnknownKeys = true
-        encodeDefaults = true
-        prettyPrint = true
-    }
-    internal val file: File = File(folder, STATE_SYNC_FILE)
+/** `state-sync-<instance>.json` beside `calendar.json`: what keeps an idle round from rewriting the relay. */
+class PushedStateStore(folder: File) {
+    private val memory = SyncMemory(folder, "state-sync", PushedState.serializer(), PushedState::instanceId)
 
-    fun load(): PushedState {
-        if (!file.isFile) return PushedState()
-        return runCatching { json.decodeFromString(PushedState.serializer(), file.readText()) }
-            .getOrDefault(PushedState())
-    }
+    internal fun file(instanceId: String): File = memory.file(instanceId)
 
-    fun save(state: PushedState) {
-        folder.mkdirs()
-        file.writeTextAtomically(json.encodeToString(PushedState.serializer(), state))
-    }
+    /** What was last pushed to [instanceId]; null when nothing is remembered. */
+    fun load(instanceId: String): PushedState? = memory.load(instanceId)
 
-    private companion object {
-        const val STATE_SYNC_FILE = "state-sync.json"
-    }
+    fun save(state: PushedState) = memory.save(state)
 }

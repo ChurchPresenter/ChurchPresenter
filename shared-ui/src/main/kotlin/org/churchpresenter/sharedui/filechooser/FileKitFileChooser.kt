@@ -174,7 +174,7 @@ object FileKitFileChooser : FileChooser() {
         var window: java.awt.Window? = null
         try {
             SwingUtilities.invokeAndWait { window = resolveParentWindow() }
-        } catch (_: Exception) {}
+        } catch (_: Exception) { /* The dialog then opens without a parent window. */ }
         return window
     }
 

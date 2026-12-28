@@ -9,6 +9,7 @@ import java.time.LocalDate
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -74,7 +75,7 @@ class CatalogSyncTest {
         val pushedAgain = CatalogSync(store, client, fresh, { songs }, seconds, { today }, { now }).push("desk-token")
 
         assertEquals(2, pushedAgain, "the new instance's relay holds none of them")
-        assertEquals("inst-new", store.load().instanceId)
+        assertEquals(2, store.load("inst-new")?.pushed?.size)
     }
 
     @Test
@@ -122,6 +123,24 @@ class CatalogSyncTest {
     }
 
     @Test
+    fun `a library the relay takes only part of is finished on the next pass, not started over`() {
+        songs = List(5) { SongItem(number = "1", title = "Song $it", songbook = "Book $it") }
+        var allowed = 3
+        val limited = RelayTransport { method, url, headers, body ->
+            if (allowed-- > 0) relay.send(method, url, headers, body) else RelayReply(429, "{}")
+        }
+        val limitedClient = RelayClient("https://relay.example", "inst", "install-A", limited)
+        val pass = CatalogSync(store, limitedClient, sealing, { songs }, seconds, { today }, { now })
+
+        assertFailsWith<RelayFailure.Rejected> { pass.push("desk-token") }
+        assertEquals(3, relay.records.size)
+
+        allowed = 3
+        assertEquals(2, pass.push("desk-token"))
+        assertEquals(5, relay.records.size)
+    }
+
+    @Test
     fun `an empty library is never mistaken for a library with no songs`() {
         sync().push("desk-token")
         songs = emptyList()
@@ -134,9 +153,8 @@ class CatalogSyncTest {
     @Test
     fun `the memory of what was pushed survives on disk and starts empty when unreadable`() {
         sync().push("desk-token")
-        assertEquals(2, store.load().pushed.size)
-        store.file.writeText("{ not json")
-        assertEquals(0, store.load().pushed.size)
-        assertNull(store.load().pushed["catalog:Hymnal-cf49adf4"])
+        assertEquals(2, store.load("inst")?.pushed?.size)
+        store.file("inst").writeText("{ not json")
+        assertNull(store.load("inst"))
     }
 }

@@ -6,11 +6,11 @@ import org.churchpresenter.bibleformats.BibleVerse
 import org.churchpresenter.bibleformats.ParsedBible
 import org.churchpresenter.bibleformats.XmlToSpbConverter
 import org.churchpresenter.converter.library.RtfText
+import org.churchpresenter.converter.openSourceDatabase
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.sql.Connection
-import java.sql.DriverManager
 import java.util.zip.Inflater
 
 /**
@@ -46,7 +46,7 @@ object EasyWorshipBible {
     fun isEwb(file: File): Boolean = file.extension.equals(EXTENSION, ignoreCase = true)
 
     /** The Bible in [file], or an [IllegalArgumentException] saying why it cannot be read. */
-    fun parse(file: File): ParsedBible = DriverManager.getConnection("jdbc:sqlite:${file.absolutePath}").use { db ->
+    fun parse(file: File): ParsedBible = openSourceDatabase(file).use { db ->
         val header = readHeader(db)
         require(header.key == 0L) { "${file.name} is an encrypted EasyWorship Bible, which cannot be converted" }
         val books = readBooks(db)

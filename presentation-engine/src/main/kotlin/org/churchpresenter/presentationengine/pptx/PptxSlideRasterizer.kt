@@ -225,21 +225,18 @@ internal object PptxSlideRasterizer {
                 for (run in paragraph.textRuns) {
                     try {
                         RunFillGuard.hide(run.xmlObject)?.let { guards.add(it) }
-                    } catch (_: Exception) {
-                    }
+                    } catch (_: Exception) { /* This run stays visible in the layer; the rest are still hidden. */ }
                 }
                 try {
                     paragraphHasVisibleBullet(paragraph.xmlObject.pPr)?.let { guards.add(it) }
-                } catch (_: Exception) {
-                }
+                } catch (_: Exception) { /* This bullet stays visible in the layer; the rest are still hidden. */ }
             }
             block()
         } finally {
             for (guard in guards.asReversed()) {
                 try {
                     guard.restore()
-                } catch (_: Exception) {
-                }
+                } catch (_: Exception) { /* One guard failing must not stop the others being restored. */ }
             }
         }
     }

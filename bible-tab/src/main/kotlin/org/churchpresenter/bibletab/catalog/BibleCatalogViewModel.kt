@@ -58,6 +58,8 @@ class BibleCatalogViewModel(
     dispatcher: CoroutineDispatcher = Dispatchers.Main,
     /** Where a completed install is counted. Injected so a test reads its own file, not the install's. */
     private val usage: UsageEventStore = UsageEvents,
+    /** Where the Bible folder is listed. Injected, like [dispatcher], so a test has nothing to wait for. */
+    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) {
 
     /**
@@ -223,7 +225,7 @@ class BibleCatalogViewModel(
             return
         }
         val folder = File(storageDirectory)
-        installedFiles = withContext(Dispatchers.IO) {
+        installedFiles = withContext(ioDispatcher) {
             folder
                 .listFiles { file -> file.isFile && file.extension.equals(Constants.EXTENSION_SPB, ignoreCase = true) }
                 ?.map { it.name }

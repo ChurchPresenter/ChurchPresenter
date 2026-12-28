@@ -2,6 +2,7 @@
 
 package org.churchpresenter.app.churchpresenter
 
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -16,6 +17,8 @@ import kotlin.test.assertTrue
  * time, with no clickable node that carries neither a content description nor text of its own or
  * of what it merges. An icon-only button is the usual offender; it reads as "button" and nothing
  * else. On failure, each unnamed node's test tag and bounds say where to look.
+ *
+ * Each also says what it is, and a checkbox, switch, radio button or tab says which way it stands.
  */
 class AccessibleNamesTest : MainDesktopComposeHarness() {
 
@@ -25,6 +28,24 @@ class AccessibleNamesTest : MainDesktopComposeHarness() {
         val editable = config.getOrNull(SemanticsProperties.EditableText)?.text.orEmpty()
         return listOf(description, text, editable).joinToString(" ").trim()
     }
+
+    /** What is wrong with a control's role, or null: none at all, or one that says on or off and no state to say. */
+    private fun SemanticsNode.roleProblem(): String? {
+        val role = config.getOrNull(SemanticsProperties.Role)
+        val toggled = config.getOrNull(SemanticsProperties.ToggleableState) != null
+        val selected = config.getOrNull(SemanticsProperties.Selected) != null
+        val field = config.getOrNull(SemanticsProperties.EditableText) != null
+        return when {
+            role == null -> if (toggled || selected || field) null else "no role"
+            role in setOf(Role.Checkbox, Role.Switch) && !toggled -> "a $role with no on or off state"
+            role in setOf(Role.RadioButton, Role.Tab) && !selected && !toggled -> "a $role not saying if chosen"
+            else -> null
+        }
+    }
+
+    private fun ComposeUiTest.wronglyDescribedControls(): List<String> =
+        onAllNodes(hasClickAction(), useUnmergedTree = false).fetchSemanticsNodes()
+            .mapNotNull { node -> node.roleProblem()?.let { "${node.name()}: $it" } }
 
     private fun ComposeUiTest.unnamedControls(): List<String> =
         onAllNodes(hasClickAction(), useUnmergedTree = false).fetchSemanticsNodes()
@@ -41,6 +62,8 @@ class AccessibleNamesTest : MainDesktopComposeHarness() {
             unnamed.isEmpty(),
             "${unnamed.size} controls on $tab have no accessible name:\n${unnamed.joinToString("\n")}",
         )
+        val wrong = wronglyDescribedControls()
+        assertTrue(wrong.isEmpty(), "on $tab:\n${wrong.joinToString("\n")}")
     }
 
     /**

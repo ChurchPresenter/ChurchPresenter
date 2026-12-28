@@ -470,7 +470,7 @@ private fun Route.pictureSelectAndUploadRoutes(
             return@post
         }
         try {
-            val body = call.receiveText()
+            val body = call.receiveUploadBody(maxInlineUploadBytes) ?: return@post
             val parsed = json.parseToJsonElement(body) as? JsonObject
             val name = (parsed?.get("name") as? JsonPrimitive)?.content
             val data = (parsed?.get("data") as? JsonPrimitive)?.content

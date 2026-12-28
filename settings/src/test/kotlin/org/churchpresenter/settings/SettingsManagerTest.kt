@@ -357,10 +357,10 @@ class SettingsManagerTest {
     // ── Version 6: the bible translation stack ──────────────────────────────────
 
     @Test
-    @Suppress("MaxLineLength")
     fun `an older file's bible pair becomes the translation stack`() {
         val migrated = SettingsManager().migrateAndDecode(
-            """{"settingsVersion":5,"bibleSettings":{"primaryBible":"kjv.spb","secondaryBible":"rst.spb","primaryBibleColor":"#ABCDEF"}}""",
+            """{"settingsVersion":5,"bibleSettings":{"primaryBible":"kjv.spb","secondaryBible":"rst.spb",
+                "primaryBibleColor":"#ABCDEF"}}""",
         )
 
         assertEquals(
@@ -408,11 +408,11 @@ class SettingsManagerTest {
     // first stack edit rewrites the pair from a list that never held those bibles.
 
     @Test
-    @Suppress("MaxLineLength")
     fun `a current-version file whose stack never got filled is repaired on load`() {
         val current = AppSettings.CURRENT_SETTINGS_VERSION
         val loaded = SettingsManager().migrateAndDecode(
-            """{"settingsVersion":$current,"bibleSettings":{"primaryBible":"kjv.spb","secondaryBible":"rst.spb","translations":[]}}""",
+            """{"settingsVersion":$current,"bibleSettings":{"primaryBible":"kjv.spb","secondaryBible":"rst.spb",
+                "translations":[]}}""",
         )
 
         assertEquals(
@@ -423,14 +423,14 @@ class SettingsManagerTest {
     }
 
     @Test
-    @Suppress("MaxLineLength")
     fun `a stack emptied on purpose is not refilled`() {
         // The other half of the repair, and what stops it being wrong: clearing the last translation
         // goes through `withTranslations`, which clears the legacy pair with it. An empty stack
         // beside an empty pair is a deliberate state, not drift, and must survive a reload.
         val current = AppSettings.CURRENT_SETTINGS_VERSION
         val loaded = SettingsManager().migrateAndDecode(
-            """{"settingsVersion":$current,"bibleSettings":{"primaryBible":"","secondaryBible":"","translations":[]}}""",
+            """{"settingsVersion":$current,"bibleSettings":{"primaryBible":"","secondaryBible":"",
+                "translations":[]}}""",
         )
 
         assertTrue(

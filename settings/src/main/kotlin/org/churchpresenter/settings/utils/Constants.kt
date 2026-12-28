@@ -379,6 +379,7 @@ object Constants {
     const val WS_EVENT_PRESENTATION_LOOP_CHANGED = "presentation_looping_changed"
     const val WS_EVENT_LIVE_STATE_CHANGED = "live_state_changed"
     const val WS_EVENT_MEDIA_STATE_CHANGED = "media_state_changed"
+    const val WS_EVENT_VERSE_SPLIT_CHANGED = "verse_split_changed"
 
     // WebSocket command types (client → server)
     const val WS_CMD_SELECT_SONG = "select_song"
@@ -440,12 +441,6 @@ object Constants {
     const val QUERY_PARAM_MARKUP = "markup"
     const val QUERY_PARAM_BOOK = "book"
     const val QUERY_PARAM_CHAPTER = "chapter"
-
-    // SSL / TLS (self-signed cert for companion server)
-    const val SSL_KEYSTORE_TYPE = "JKS"
-    const val SSL_KEY_ALGORITHM = "RSA"
-    const val SSL_KEY_ALIAS = "churchpresenter"
-    const val SSL_KEYSTORE_PASSWORD = "churchpresenter_ssl"
 
     object DBus {
         const val DESKTOP_OBJECT_NAME = "org.freedesktop.portal.Desktop"

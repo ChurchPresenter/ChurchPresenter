@@ -30,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -300,7 +301,7 @@ private fun DictionaryEntryRow(
             // A click selects the entry and leaves the keyboard with the tab, where Enter goes live;
             // a focused row would take that Enter as another click instead.
             .focusProperties { canFocus = false }
-            .rowClick(interactionSource = hover, wash = false, onClick = onClick)
+            .rowClick(role = Role.Button, interactionSource = hover, wash = false, onClick = onClick)
             .padding(horizontal = rowPad(10.dp), vertical = rowPad(8.dp)),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),

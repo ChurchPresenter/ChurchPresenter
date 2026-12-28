@@ -75,7 +75,9 @@ class PresentationPlayer(
     private val posterCanvases = ConcurrentHashMap<Int, BufferedImage>()
 
     @Volatile private var movieLayerId: String? = null
-    private var movieDecoder: EmbeddedVideoDecoder? = null
+
+    // internal: lets tests stand in a decoder, which needs a real VLC to be built.
+    internal var movieDecoder: EmbeddedVideoDecoder? = null
 
     // The click step whose build targets movieLayerId — the poster is visible from slide entry
     // (not entrance-gated, matches both real Keynote and PowerPoint), but playback only starts
@@ -146,8 +148,10 @@ class PresentationPlayer(
         val slide = deck.slides.getOrNull(index)
         val newTarget = slide?.layers?.firstOrNull { it is LayerSpec.Media }?.id
         if (newTarget == movieLayerId) return
-        movieDecoder?.close()
+        val leaving = movieDecoder
         movieDecoder = null
+        // Closing waits on VLC, and this runs on the thread that draws the outputs.
+        if (leaving != null) offEventThread("presentation-video-close") { leaving.close() }
         movieLayerId = newTarget
         movieStepIndex = if (newTarget == null) {
             -1
@@ -248,8 +252,7 @@ class PresentationPlayer(
             synchronized(rasterLock) {
                 try {
                     rasterizer.close()
-                } catch (_: Exception) {
-                }
+                } catch (_: Exception) { /* Teardown: there is nothing left to do with it. */ }
             }
         }
     }
@@ -267,7 +270,10 @@ class PresentationPlayer(
             (mediaSpec.contentRectPt.w * scalePxPerPt).toInt().coerceAtLeast(1),
             (mediaSpec.contentRectPt.h * scalePxPerPt).toInt().coerceAtLeast(1),
         )
-        movieDecoder = EmbeddedVideoDecoder(videoFile, poster, contentRectPx).also { it.start() }
+        val decoder = EmbeddedVideoDecoder(videoFile, poster, contentRectPx)
+        movieDecoder = decoder
+        // Opening VLC takes long enough to stall the outputs; the poster stands in until it has a frame.
+        offEventThread("presentation-video-open") { decoder.start() }
     }
 
     // ── Rasterization ─────────────────────────────────────────────────────────

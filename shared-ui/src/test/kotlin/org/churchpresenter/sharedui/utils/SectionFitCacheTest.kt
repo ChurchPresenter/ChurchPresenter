@@ -1,10 +1,12 @@
 package org.churchpresenter.sharedui.utils
 
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.IntSize
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNotEquals
 import kotlin.test.assertNull
 
 /** A fitted size is remembered for the same section, style and room, and for nothing else. */
@@ -50,6 +52,19 @@ class SectionFitCacheTest {
         assertEquals(600, k.effectiveHeight)
         assertEquals(IntSize(10, 10), k.probe)
         assertEquals(false, k.softWrap)
+    }
+
+    @Test
+    fun `two tables with the same content are equal, and any difference tells them apart`() {
+        fun table(line: String = "a", unit: Int = 0, indicator: Int = -1) =
+            SectionFitLines(listOf(AnnotatedString(line)), listOf(intArrayOf(unit)), indicator)
+
+        assertEquals(table(), table())
+        assertEquals(table().hashCode(), table().hashCode())
+        assertNotEquals(table(), table(line = "b"))
+        assertNotEquals(table(), table(unit = 1))
+        assertNotEquals(table(), table(indicator = 0))
+        assertNotEquals<Any>(table(), "a")
     }
 
     @Test

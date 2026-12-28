@@ -29,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -81,7 +82,7 @@ internal fun PreviewHeader(
         modifier = Modifier
             .fillMaxWidth()
             .clip(AppTheme.shapes.badge)
-            .then(if (collapsible) Modifier.clickable(onClick = onToggle) else Modifier)
+            .then(if (collapsible) Modifier.clickable(role = Role.Button, onClick = onToggle) else Modifier)
             .padding(top = 4.dp, bottom = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),

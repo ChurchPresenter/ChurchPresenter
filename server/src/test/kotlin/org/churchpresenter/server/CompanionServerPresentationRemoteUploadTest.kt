@@ -50,9 +50,7 @@ import kotlin.test.assertTrue
  * and "no directory was created" assertions both depend on. The server starts once per class for
  * the usual reason: a start/stop pair costs about as much as everything else here put together.
  *
- * Not covered: the 200 MB `Content-Length` refusal, which needs a request that actually declares
- * that length — a smaller body under a forged header just stalls the client waiting to finish
- * sending.
+ * The size limit is [UploadLimitsTest]'s.
  */
 class CompanionServerPresentationRemoteUploadTest {
 
@@ -64,6 +62,8 @@ class CompanionServerPresentationRemoteUploadTest {
         get() = File(tempHome, ".churchpresenter/device_presentations")
 
     companion object {
+        private const val SPEAKER = "speaker-phone"
+
         private lateinit var server: CompanionServer
         private var port: Int = 0
         private var realHome: String? = null
@@ -104,6 +104,7 @@ class CompanionServerPresentationRemoteUploadTest {
         client = HttpClient(CIO)
         server.presentationRemoteEnabled = true
         server.presentationRemotePassword = ""
+        server.presentationRemoteDevices.add(SPEAKER)
     }
 
     @AfterTest
@@ -115,11 +116,11 @@ class CompanionServerPresentationRemoteUploadTest {
 
     // ── Driving the server ──────────────────────────────────────────────────────
 
-    private fun upload(body: String, password: String? = null, deviceId: String? = null): HttpResponse =
+    private fun upload(body: String, password: String? = null, deviceId: String = SPEAKER): HttpResponse =
         runBlocking {
             client.post("http://127.0.0.1:$port/api/presentation-remote/upload") {
                 password?.let { header(Constants.HEADER_PRESENTATION_PASSWORD, it) }
-                deviceId?.let { header(Constants.HEADER_DEVICE_ID, it) }
+                header(Constants.HEADER_DEVICE_ID, deviceId)
                 setBody(body)
             }
         }

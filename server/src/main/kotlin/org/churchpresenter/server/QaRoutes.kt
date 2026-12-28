@@ -87,9 +87,7 @@ private fun Route.qaPublicRoutes(
             call.respond(HttpStatusCode.BadRequest, """{"error":"question text is required"}""")
             return@post
         }
-        val clientIp = call.request.headers["CF-Connecting-IP"]
-            ?: call.request.headers["X-Forwarded-For"]?.split(",")?.first()?.trim()
-            ?: call.request.local.remoteAddress
+        val clientIp = call.clientAddress()
         val deviceId = call.request.headers[Constants.HEADER_DEVICE_ID] ?: ""
         val question = qa.submitQuestion(
             request.text,
@@ -139,9 +137,7 @@ private fun Route.qaVotingRoutes(
             return@get
         }
         val approved = qa.getApprovedQuestions()
-        val clientIp = call.request.headers["CF-Connecting-IP"]
-            ?: call.request.headers["X-Forwarded-For"]?.split(",")?.first()?.trim()
-            ?: call.request.local.remoteAddress
+        val clientIp = call.clientAddress()
         val dtos = approved.map {
             val dto = it.toDto()
             val textEsc = dto.text.replace("\\", "\\\\").replace("\"", "\\\"")
@@ -180,9 +176,7 @@ private fun Route.qaVotingRoutes(
             call.respond(HttpStatusCode.Forbidden, """{"error":"question is not available for voting"}""")
             return@post
         }
-        val clientIp = call.request.headers["CF-Connecting-IP"]
-            ?: call.request.headers["X-Forwarded-For"]?.split(",")?.first()?.trim()
-            ?: call.request.local.remoteAddress
+        val clientIp = call.clientAddress()
         val direction = if (request.direction == "down") "down" else "up"
         qa.voteForQuestion(request.questionId, clientIp, direction)
         val currentDir = qa.getVoteDirection(request.questionId, clientIp)
@@ -207,7 +201,7 @@ private fun Route.qaModerationRoutes(
 
     // Admin: list questions
     get("/api/qa/questions") {
-        if (!server.checkQaAdmin(call)) return@get
+        if (!server.checkQaAdminList(call)) return@get
         val qa = server.qaManager ?: run {
             call.respondText("[]", ContentType.Application.Json)
             return@get

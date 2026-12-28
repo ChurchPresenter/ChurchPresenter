@@ -12,6 +12,7 @@ plugins {
 }
 
 dependencies {
+    implementation(project(":diagnostics"))
     implementation(project(":shared-ui"))
     implementation(project(":core-models"))
     implementation(project(":strings"))

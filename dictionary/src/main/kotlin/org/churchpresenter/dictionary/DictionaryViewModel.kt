@@ -10,6 +10,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import org.churchpresenter.core.models.dictionary.StrongsEntry
+import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.dictionary.data.DictionaryFiles
 import org.churchpresenter.dictionary.data.InterlinearRepository
 import org.churchpresenter.dictionary.data.InterlinearVerse
@@ -141,6 +142,7 @@ class DictionaryViewModel private constructor(
                     state.pendingSelectionNumber = null
                 }
             } catch (_: Exception) {
+                Log.warn("dictionary", "Could not load the dictionary entries")
             } finally {
                 state.isLoading = false
             }
@@ -152,7 +154,9 @@ class DictionaryViewModel private constructor(
                     state.interlinear.ensureGreekLoaded()
                     state.interlinear.ensureHebrewLoaded()
                     state.isInterlinearDataLoaded = true
-                } catch (_: Exception) { }
+                } catch (_: Exception) {
+                    Log.warn("dictionary", "Could not load the interlinear data")
+                }
             }
         }
     }

@@ -4,6 +4,7 @@ import androidx.compose.runtime.mutableStateListOf
 import kotlinx.serialization.json.Json
 import org.churchpresenter.core.models.io.LatestWriteQueue
 import org.churchpresenter.core.models.io.writeTextAtomically
+import org.churchpresenter.diagnostics.Log
 
 /**
  * Recent media files, mirroring `RecentPictureFolders` in `PicturesTab.kt`.
@@ -57,7 +58,9 @@ object RecentMediaFiles {
                 paths.clear()
                 paths.addAll(list.take(MAX))
             }
-        } catch (_: Exception) {}
+        } catch (_: Exception) {
+            Log.warn("media", "Could not read the recent files list")
+        }
         try {
             if (pinnedFile.exists()) {
                 val json = Json { ignoreUnknownKeys = true }
@@ -65,7 +68,9 @@ object RecentMediaFiles {
                 pinned.clear()
                 pinned.addAll(list)
             }
-        } catch (_: Exception) {}
+        } catch (_: Exception) {
+            Log.warn("media", "Could not read the pinned files list")
+        }
     }
 
     private fun save() = persist(file, paths.toList())
@@ -79,6 +84,7 @@ object RecentMediaFiles {
                 target.parentFile?.mkdirs()
                 target.writeTextAtomically(Json { encodeDefaults = true }.encodeToString(items))
             } catch (_: Exception) {
+                Log.warn("media", "Could not save a recent or pinned files list")
             }
         }
     }
