@@ -4,6 +4,7 @@ package org.churchpresenter.converter.ui
 
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
+import kotlinx.coroutines.Dispatchers
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -26,7 +27,7 @@ class BulkRenameTabTest {
             song(dir, "03 - Peace.song")
             song(dir, "Peace.song")
             runComposeUiTest {
-                setConverterContent(FakePickers(directory = dir)) { BulkRenameTab() }
+                setConverterContent(FakePickers(directory = dir)) { BulkRenameTab(io = Dispatchers.Unconfined) }
 
                 click(Strings.selectFolder)
                 assertTrue(isShowing(dir.absolutePath))
@@ -51,7 +52,7 @@ class BulkRenameTabTest {
             song(dir, "07 - untitled.song", firstLine = "amazing grace: how sweet")
             song(dir, "hymn.song")
             runComposeUiTest {
-                setConverterContent(FakePickers(directory = dir)) { BulkRenameTab() }
+                setConverterContent(FakePickers(directory = dir)) { BulkRenameTab(io = Dispatchers.Unconfined) }
 
                 click(Strings.selectFolder)
                 click(Strings.renameFirstVerse)
@@ -80,7 +81,7 @@ class BulkRenameTabTest {
     fun `going back from a preview, and turning numbers off, leaves nothing to rename`() = withTempDir("rename-back") { dir ->
         song(dir, "05 - Joy.song")
         runComposeUiTest {
-            setConverterContent(FakePickers(directory = dir)) { BulkRenameTab() }
+            setConverterContent(FakePickers(directory = dir)) { BulkRenameTab(io = Dispatchers.Unconfined) }
             click(Strings.selectFolder)
             click(Strings.preview)
             click(Strings.back)
@@ -94,7 +95,7 @@ class BulkRenameTabTest {
     @Test
     fun `an empty folder previews nothing`() = withTempDir("rename-empty") { dir ->
         runComposeUiTest {
-            setConverterContent(FakePickers(directory = dir)) { BulkRenameTab() }
+            setConverterContent(FakePickers(directory = dir)) { BulkRenameTab(io = Dispatchers.Unconfined) }
             click(Strings.selectFolder)
             click(Strings.preview)
             assertTrue(isShowing(Strings.renameSummary(0, 0)))

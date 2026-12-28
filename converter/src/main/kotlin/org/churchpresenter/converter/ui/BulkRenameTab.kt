@@ -49,6 +49,8 @@ import androidx.compose.ui.unit.DpSize
 import org.churchpresenter.sharedui.utils.OwnedDialogWindow
 import androidx.compose.ui.window.rememberDialogState
 import org.churchpresenter.converter.library.DuplicateFinder
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import java.awt.Desktop
 import java.io.File
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -68,11 +70,12 @@ import org.churchpresenter.theme.AppTheme
 
 data class RenameEntry(val file: File, val newName: String, val conflict: Boolean)
 
+/** Renames the songs of a folder in one go; [io] is where the folder is read and the files are renamed. */
 @Composable
-fun BulkRenameTab() {
+fun BulkRenameTab(io: CoroutineDispatcher = Dispatchers.IO) {
     val pickers = LocalConverterPickers.current
     val scope = rememberCoroutineScope()
-    val model = remember { BulkRenameViewModel(scope) }
+    val model = remember { BulkRenameViewModel(scope, io) }
     val directory = model.directory
     val stripNumbers = model.stripNumbers
     val renameToFirstVerse = model.renameToFirstVerse
