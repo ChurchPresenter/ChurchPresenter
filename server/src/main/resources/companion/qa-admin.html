@@ -176,6 +176,8 @@ async function load(){
   try{
     const r=await fetch('/api/qa/questions',{headers});
     if(r.status===401){lockOut();return}
+    // The app has forgotten this device (it restarted): ask to be let in again.
+    if(r.status===403){authed=false;attemptAuth();return}
     if(r.ok)questions=await r.json();
     // Skip the full innerHTML rebuild when nothing relevant changed (prevents flicker/mis-taps).
     const sig=JSON.stringify(questions.map(q=>[q.id,q.status,q.text,q.upvotes,q.downvotes,q.submitterName]))+'|'+displayedId;

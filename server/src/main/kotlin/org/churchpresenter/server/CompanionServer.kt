@@ -140,6 +140,9 @@ class CompanionServer(
      */
     @Volatile var qaAdminPasswordTrusted: Boolean = false
 
+    /** Devices the desk has let into the Q&A admin page since the app started. */
+    internal val qaApprovedDevices: MutableSet<String> = ConcurrentHashMap.newKeySet()
+
     @Volatile var qaCooldownSeconds: Int = 30
 
     @Volatile var qaVotingEnabled: Boolean = false

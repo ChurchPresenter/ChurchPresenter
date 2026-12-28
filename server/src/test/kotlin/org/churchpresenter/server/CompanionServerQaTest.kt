@@ -29,6 +29,7 @@ import org.churchpresenter.settings.utils.Constants
 import org.junit.AfterClass
 import org.junit.BeforeClass
 import java.io.File
+import java.util.UUID
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -173,8 +174,11 @@ class CompanionServerQaTest {
 
     private var operatorScope: CoroutineScope? = null
 
-    private fun get(path: String, password: String? = null): HttpResponse = runBlocking {
-        client.get(url(path)) { password?.let { p -> header("X-QA-Password", p) } }
+    private fun get(path: String, password: String? = null, deviceId: String? = null): HttpResponse = runBlocking {
+        client.get(url(path)) {
+            password?.let { p -> header("X-QA-Password", p) }
+            deviceId?.let { d -> header(Constants.HEADER_DEVICE_ID, d) }
+        }
     }
 
     private fun post(
@@ -623,13 +627,50 @@ class CompanionServerQaTest {
 
     // ── The moderation queue ────────────────────────────────────────────────────
 
+    /** Takes a device through the desk's approval, as the admin page does when it opens. */
+    private fun approvedModerator(): String {
+        val device = UUID.randomUUID().toString()
+        playConnectOperator()
+        post("/api/qa/auth", deviceId = device)
+        return device
+    }
+
     @Test
-    fun `the queue is readable when no password has been set`() {
+    fun `with no password the queue is closed to a device the desk has not approved`() {
+        openSession()
+        server.qaAdminPassword = ""
+        submit("Where is the nursery?")
+
+        assertEquals(HttpStatusCode.Forbidden, get("/api/qa/questions").status)
+        assertEquals(HttpStatusCode.Forbidden, get("/api/qa/questions", deviceId = "stranger").status)
+    }
+
+    @Test
+    fun `a refused device cannot read the queue`() {
+        openSession()
+        playConnectOperator(allow = false)
+        post("/api/qa/auth", deviceId = "refused")
+
+        assertEquals(HttpStatusCode.Forbidden, get("/api/qa/questions", deviceId = "refused").status)
+    }
+
+    @Test
+    fun `a device blocked after approval cannot read the queue`() {
+        openSession()
+        val device = approvedModerator()
+        server.blockedClientIds = setOf(device)
+
+        assertEquals(HttpStatusCode.Forbidden, get("/api/qa/questions", deviceId = device).status)
+        server.blockedClientIds = emptySet()
+    }
+
+    @Test
+    fun `the queue is readable by an approved device when no password has been set`() {
         val qa = openSession()
         server.qaAdminPassword = ""
         submit("Where is the nursery?")
 
-        val queue = get("/api/qa/questions").array()
+        val queue = get("/api/qa/questions", deviceId = approvedModerator()).array()
 
         assertEquals(1, queue.size)
         assertEquals(qa.questions.single().id, queue.single().jsonObject.str("id"))
@@ -676,8 +717,9 @@ class CompanionServerQaTest {
         submit("Pending question")
         submit("Approved question").also { qa.approveQuestion(it.obj().str("id")) }
 
-        val approved = get("/api/qa/questions?status=approved").array()
-        val pending = get("/api/qa/questions?status=pending").array()
+        val device = approvedModerator()
+        val approved = get("/api/qa/questions?status=approved", deviceId = device).array()
+        val pending = get("/api/qa/questions?status=pending", deviceId = device).array()
 
         assertEquals(listOf("Approved question"), approved.map { it.jsonObject.str("text") })
         assertEquals(listOf("Pending question"), pending.map { it.jsonObject.str("text") })
@@ -690,7 +732,7 @@ class CompanionServerQaTest {
 
         assertEquals(
             1,
-            get("/api/qa/questions?status=not-a-status").array().size,
+            get("/api/qa/questions?status=not-a-status", deviceId = approvedModerator()).array().size,
             "a typo in a query parameter must not read as 'no questions have been asked'",
         )
     }
