@@ -1,10 +1,15 @@
 package org.churchpresenter.app.churchpresenter
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
+import org.churchpresenter.app.churchpresenter.utils.withBibleEverywhere
 import org.churchpresenter.server.CompanionServer
 import org.churchpresenter.server.browserSourceOutput
 import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.ProjectionSettings
 import org.churchpresenter.settings.ScreenAssignment
@@ -65,6 +70,22 @@ class LiveStatusWiringTest {
         setContent { LiveStatusWiring(AppSettings(), server, Presenting.NONE) }
         waitForIdle()
         assertNull(server.browserSourceOutput(0))
+    }
+
+    // ── How long verses are split, for phones to split them the same way ──────
+
+    @Test
+    fun `phones are told the operator's verse split, and when it changes`() = runComposeUiTest {
+        val server = CompanionServer(shutdownGraceMs = 0)
+        val split = BibleSettings(splitLongVerses = true, longVerseWordCount = 30)
+        var settings by mutableStateOf(AppSettings().withBibleEverywhere(split))
+        setContent { LiveStatusWiring(settings, server, Presenting.NONE) }
+        waitForIdle()
+        assertEquals(30, server.wordsPerVersePage.value)
+
+        settings = AppSettings().withBibleEverywhere(split.copy(splitLongVerses = false))
+        waitForIdle()
+        assertEquals(0, server.wordsPerVersePage.value)
     }
 
     // ── The musicians' transpose buttons (issue #649) ─────────────────────────

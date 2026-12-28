@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.Flow
 import org.churchpresenter.app.churchpresenter.remote.RemoteSongSelection
 import org.churchpresenter.bibletab.BibleViewModel
 import org.churchpresenter.bibletab.LiveReference
+import org.churchpresenter.bibletab.followRemoteVerse
 import org.churchpresenter.bibletab.getWholeVerses
 import org.churchpresenter.bibletab.logLiveReference
 import org.churchpresenter.bibletab.resolveBookIndex
@@ -96,6 +97,7 @@ internal fun RemoteCommandEffects(
         appSettings = appSettings,
         bibleViewModel = bibleViewModel,
         presenterManager = presenterManager,
+        onSelectTab = onSelectTab,
         selectBibleVerseFlow = selectBibleVerseFlow,
         statisticsManager = statisticsManager,
     )
@@ -251,6 +253,7 @@ private fun RemoteBibleEffects(
     appSettings: AppSettings,
     bibleViewModel: BibleViewModel,
     presenterManager: PresenterManager,
+    onSelectTab: (Tabs) -> Unit,
     selectBibleVerseFlow: Flow<SelectBibleVerseRequest>?,
     statisticsManager: StatisticsManager?,
 ) {
@@ -278,6 +281,17 @@ private fun RemoteBibleEffects(
             presenterManager.setSelectedVerses(verses)
             presenterManager.setPresentingMode(Presenting.BIBLE)
             presenterManager.setShowPresenterWindow(true)
+            // The tab goes to the verse too, unless this machine's Bible does not have it.
+            if (bookIndex >= 0 && resolved.isNotEmpty()) {
+                bibleViewModel.followRemoteVerse(
+                    bookIndex,
+                    req.chapter,
+                    req.verseNumber,
+                    req.verseRange,
+                    page = req.page ?: 0,
+                )
+            }
+            onSelectTab(Tabs.BIBLE)
             verses.firstOrNull()?.let { shown ->
                 for (number in remoteVerseNumbers(req)) {
                     statisticsManager?.recordVerseDisplay(shown.bibleName, shown.bookName, shown.chapter, number)

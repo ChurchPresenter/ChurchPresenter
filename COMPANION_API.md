@@ -1288,7 +1288,7 @@ already exist and fire instantly (no approval dialog):
 
 ### `POST /api/bible/select`
 
-Instantly displays a Bible verse on the projection output. **No approval dialog** — fires immediately like `select_picture`.
+Instantly displays a Bible verse on the projection output. **No approval dialog** — fires immediately like `select_picture`. The desktop opens its Bible tab on the verse.
 
 Fetch the verse text first with `GET /api/bible?book={id}&chapter={num}`, then send the verse data here.
 

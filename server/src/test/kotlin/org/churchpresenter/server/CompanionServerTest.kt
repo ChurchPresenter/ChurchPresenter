@@ -181,6 +181,8 @@ class CompanionServerTest {
             // no "nothing is loaded" case to withhold them for — a follower needs them on every
             // reconnect or it trusts a cache the primary may have changed while it was away.
             Constants.WS_EVENT_SECONDARY_BIBLE_UPDATED,
+            // A phone splits long verses by this; without it, it would show them whole.
+            Constants.WS_EVENT_VERSE_SPLIT_CHANGED,
         )) {
             assertTrue(expected in types, "connect snapshot is missing $expected; got $types")
         }

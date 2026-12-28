@@ -7,6 +7,7 @@ import org.churchpresenter.core.models.songs.SongItem
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class CompanionApiWireFormatTest {
@@ -493,6 +494,7 @@ class CompanionApiWireFormatTest {
         assertEquals(16, decoded.verseNumber)
         assertEquals("", decoded.verseText)
         assertEquals("", decoded.verseRange)
+        assertNull(decoded.page, "a client that knows nothing of pages gets the whole verse")
     }
 
     @Test

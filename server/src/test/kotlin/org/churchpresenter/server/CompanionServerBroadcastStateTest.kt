@@ -91,6 +91,21 @@ class CompanionServerBroadcastStateTest {
             if (payload.isBlank()) emptyMap() else json.parseToJsonElement(payload).jsonObject
         }
 
+    // ── The verse split ───────────────────────────────────────────────────────
+
+    @Test
+    fun `a new verse split reaches connected phones, once`() {
+        server.updateWordsPerVersePage(30)
+        server.updateWordsPerVersePage(30)
+
+        assertEquals("30", awaitPayload(Constants.WS_EVENT_VERSE_SPLIT_CHANGED)["wordsPerPage"]?.jsonPrimitive?.content)
+        server.updateWordsPerVersePage(0)
+        while (framesOf(Constants.WS_EVENT_VERSE_SPLIT_CHANGED).last()["wordsPerPage"]?.jsonPrimitive?.content != "0") {
+            Thread.onSpinWait()
+        }
+        assertEquals(2, framesOf(Constants.WS_EVENT_VERSE_SPLIT_CHANGED).size)
+    }
+
     // ── Auto-scroll interval ──────────────────────────────────────────────────
 
     @Test
