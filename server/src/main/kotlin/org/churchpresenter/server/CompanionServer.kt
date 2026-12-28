@@ -240,6 +240,10 @@ class CompanionServer(
     internal val _backgroundSettings = MutableStateFlow(BackgroundSettings())
     internal val _schedule = MutableStateFlow<List<ScheduleItemDto>>(emptyList())
 
+    /** How long verses are split here, for a phone to split them the same way — see [VerseSplitDto]. */
+    internal val _wordsPerVersePage = MutableStateFlow(0)
+    val wordsPerVersePage: StateFlow<Int> = _wordsPerVersePage.asStateFlow()
+
     /** Snapshot of whatever is currently live — see [LiveStateDto]. */
     internal val _liveState = MutableStateFlow<LiveStateDto?>(null)
     val liveState: StateFlow<LiveStateDto?> = _liveState.asStateFlow()

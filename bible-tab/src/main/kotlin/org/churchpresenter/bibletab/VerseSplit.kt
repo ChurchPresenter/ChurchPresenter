@@ -1,6 +1,7 @@
 package org.churchpresenter.bibletab
 
 import org.churchpresenter.core.models.bible.SelectedVerse
+import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.operatorBibleSettings
 import kotlin.math.roundToInt
 
@@ -96,6 +97,14 @@ internal val BibleViewModel.splitLongVersesEnabled: Boolean
 /** The word count a page holds at most -- likewise read where it is needed. */
 internal val BibleViewModel.longVerseWordCount: Int
     get() = appSettings.operatorBibleSettings().longVerseWordCount
+
+/** [verses] as their [page], when the settings split them; as they are otherwise. */
+fun BibleViewModel.versePageOf(verses: List<SelectedVerse>, page: Int): List<SelectedVerse> =
+    verses.versePage(page, splitLongVersesEnabled, longVerseWordCount)
+
+/** The most words a page holds with these settings, or 0 when long verses are not split. */
+fun BibleSettings.wordsPerVersePage(): Int =
+    if (splitLongVerses) longVerseWordCount.coerceIn(LONG_VERSE_WORDS_MIN, LONG_VERSE_WORDS_MAX) else 0
 
 /** How many pages [text] is shown as with the current settings: 1 when it is not split. */
 internal fun BibleViewModel.pagesOf(text: String): Int =

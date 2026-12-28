@@ -10,9 +10,10 @@ import kotlinx.coroutines.flow.Flow
 import org.churchpresenter.app.churchpresenter.remote.RemoteSongSelection
 import org.churchpresenter.bibletab.BibleViewModel
 import org.churchpresenter.bibletab.LiveReference
-import org.churchpresenter.bibletab.getVersesForDisplay
+import org.churchpresenter.bibletab.getWholeVerses
 import org.churchpresenter.bibletab.logLiveReference
 import org.churchpresenter.bibletab.resolveBookIndex
+import org.churchpresenter.bibletab.versePageOf
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.server.SelectBibleVerseRequest
@@ -263,14 +264,16 @@ private fun RemoteBibleEffects(
             // This machine's own name for the book, so the lookup below works in any language.
             val localBookName = bibleViewModel.books.value.getOrNull(bookIndex) ?: req.bookName
 
-            val resolved = bibleViewModel.getVersesForDisplay(localBookName, req.chapter, req.verseNumber)
-            val verses = remoteSelectedVerses(
+            val resolved = bibleViewModel.getWholeVerses(localBookName, req.chapter, req.verseNumber)
+            val whole = remoteSelectedVerses(
                 resolved = resolved,
                 request = req,
                 translationFileName = appSettings.bibleSettings.translationList().firstOrNull()?.fileName.orEmpty(),
                 bibleAbbreviation = primaryBible?.getBibleAbbreviation() ?: "",
                 bibleName = primaryBible?.getBibleTitle() ?: "",
             )
+            // A remote that names no page has no way to ask for the next one, so it gets the whole verse.
+            val verses = req.page?.let { bibleViewModel.versePageOf(whole, it) } ?: whole
 
             presenterManager.setSelectedVerses(verses)
             presenterManager.setPresentingMode(Presenting.BIBLE)

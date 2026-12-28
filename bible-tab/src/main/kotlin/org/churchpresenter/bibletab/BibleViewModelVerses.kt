@@ -6,7 +6,11 @@ import kotlinx.coroutines.withContext
 import org.churchpresenter.bibletab.BibleViewModel.Companion.CANONICAL_BOOK_COUNT
 import org.churchpresenter.core.models.bible.SelectedVerse
 
-suspend fun BibleViewModel.getVersesForDisplay(bookName: String, chapter: Int, verseNum: Int): List<SelectedVerse> {
+suspend fun BibleViewModel.getVersesForDisplay(bookName: String, chapter: Int, verseNum: Int): List<SelectedVerse> =
+    versePageOf(getWholeVerses(bookName, chapter, verseNum), currentVersePage())
+
+/** The verse in every loaded translation, before a long one is broken into pages. */
+suspend fun BibleViewModel.getWholeVerses(bookName: String, chapter: Int, verseNum: Int): List<SelectedVerse> {
     val primaryBible = _primaryBible.value ?: return emptyList()
     val bookIndex = _books.value.indexOfFirst { it.equals(bookName, ignoreCase = true) }
     if (bookIndex < 0) return emptyList()
@@ -35,7 +39,7 @@ suspend fun BibleViewModel.getVersesForDisplay(bookName: String, chapter: Int, v
             )
         }
         verseList += parallelVerses(codeIdsOf(primaryBible, bookId, chapter, listOf(verseNum)))
-        verseList.versePage(currentVersePage(), splitLongVersesEnabled, longVerseWordCount)
+        verseList
     }
 }
 

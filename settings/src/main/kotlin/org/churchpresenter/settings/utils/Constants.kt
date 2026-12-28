@@ -379,6 +379,7 @@ object Constants {
     const val WS_EVENT_PRESENTATION_LOOP_CHANGED = "presentation_looping_changed"
     const val WS_EVENT_LIVE_STATE_CHANGED = "live_state_changed"
     const val WS_EVENT_MEDIA_STATE_CHANGED = "media_state_changed"
+    const val WS_EVENT_VERSE_SPLIT_CHANGED = "verse_split_changed"
 
     // WebSocket command types (client → server)
     const val WS_CMD_SELECT_SONG = "select_song"

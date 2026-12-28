@@ -2,14 +2,17 @@ package org.churchpresenter.app.churchpresenter
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import org.churchpresenter.bibletab.wordsPerVersePage
 import org.churchpresenter.server.CompanionServer
 import org.churchpresenter.server.updateBackgroundSettings
 import org.churchpresenter.server.updateBrowserSourceOutputs
 import org.churchpresenter.server.updatePresentationLiveStatus
 import org.churchpresenter.server.updateTransposeControls
+import org.churchpresenter.server.updateWordsPerVersePage
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.ProjectionSettings
 import org.churchpresenter.settings.offersTranspose
+import org.churchpresenter.settings.operatorBibleSettings
 import org.churchpresenter.settings.profileFor
 import org.churchpresenter.sharedui.models.Presenting
 
@@ -50,5 +53,9 @@ internal fun LiveStatusWiring(
     }
     LaunchedEffect(appSettings.backgroundSettings) {
         companionServer.updateBackgroundSettings(appSettings.backgroundSettings)
+    }
+    val wordsPerVersePage = appSettings.operatorBibleSettings().wordsPerVersePage()
+    LaunchedEffect(wordsPerVersePage) {
+        companionServer.updateWordsPerVersePage(wordsPerVersePage)
     }
 }

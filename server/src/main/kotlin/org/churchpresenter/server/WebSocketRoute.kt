@@ -311,6 +311,7 @@ private suspend fun DefaultWebSocketServerSession.sendConnectSnapshot(
             ),
         ),
     )
+    send(Frame.Text(json.encodeToString(WebSocketMessage.serializer(), server.verseSplitMessage())))
     server._liveState.value?.let { state ->
         send(
             Frame.Text(

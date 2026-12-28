@@ -469,7 +469,16 @@ data class SelectBibleVerseRequest(
      * number matches whatever the language. 0 from clients that predate it.
      */
     val bookId: Int = 0,
+    /**
+     * Which page of a long verse to show, from 0, when the client splits verses as
+     * [VerseSplitDto] says this machine does. Null shows the verse whole.
+     */
+    val page: Int? = null,
 )
+
+/** Payload of `verse_split_changed`: the most words a page of a verse holds, or 0 when verses are not split. */
+@Serializable
+data class VerseSplitDto(val wordsPerPage: Int)
 
 /**
  * Payload for POST /api/songs/{number}/select and WS "select_song_section".
