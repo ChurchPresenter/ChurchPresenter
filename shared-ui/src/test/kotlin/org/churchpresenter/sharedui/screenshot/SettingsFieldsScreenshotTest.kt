@@ -15,7 +15,6 @@ import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.sharedui.composables.ColorPickerField
 import org.churchpresenter.sharedui.composables.DropdownSettingsField
 import org.churchpresenter.sharedui.composables.FontPreviewText
 import org.churchpresenter.sharedui.composables.FontSettingsDropdown
@@ -27,7 +26,7 @@ import kotlin.test.BeforeTest
 import kotlin.test.Test
 
 /**
- * The labelled settings fields the Announcements tab's bars are built from — a colour swatch, two
+ * The labelled settings fields the Announcements tab's bars are built from — two
  * flavours of dropdown, a number stepper, a slider, and the shadow row that combines three of them.
  *
  * Shot here rather than only through that tab: every one of them also appears in the settings
@@ -46,24 +45,6 @@ class SettingsFieldsScreenshotTest {
 
     private fun field(name: String, width: Dp = 220.dp, content: @Composable () -> Unit) =
         captureComponent(SECTION, name) { Box(Modifier.width(width)) { content() } }
-
-    // ── ColorPickerField ────────────────────────────────────────────────────────────────────────
-
-    @Test
-    fun `a colour chosen`() = field("color_picker") {
-        ColorPickerField(color = "#FFD54F", onColorChange = {}, label = "Text Color")
-    }
-
-    /** "transparent" and a fully-transparent hex both draw the chequerboard rather than a swatch. */
-    @Test
-    fun `a transparent colour`() = field("color_picker_transparent") {
-        ColorPickerField(color = "transparent", onColorChange = {}, label = "Background")
-    }
-
-    @Test
-    fun `a colour with no label`() = field("color_picker_no_label") {
-        ColorPickerField(color = "#1B2A5B", onColorChange = {})
-    }
 
     // ── DropdownSettingsField ───────────────────────────────────────────────────────────────────
 

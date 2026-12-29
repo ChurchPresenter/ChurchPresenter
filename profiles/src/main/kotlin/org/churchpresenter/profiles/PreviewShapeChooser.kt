@@ -33,8 +33,6 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.sharedui.composables.SegmentedButton
-import org.churchpresenter.sharedui.composables.SegmentedButtonItem
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.canvas_size_custom
 import org.churchpresenter.strings.generated.resources.output_profile_shape_height
@@ -48,8 +46,6 @@ import org.jetbrains.compose.resources.stringResource
 /** The value the Custom entry stands for among the preset names. */
 private const val CUSTOM = "CUSTOM"
 
-private val SHAPE_SEGMENT_HEIGHT = 28.dp
-private val MODE_SEGMENT_WIDTH = 82.dp
 private val FIELD_WIDTH = 86.dp
 
 /**
@@ -175,19 +171,17 @@ private fun CustomShapeRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        SegmentedButton(
-            items = listOf(
-                SegmentedButtonItem(CustomShapeMode.RATIO, stringResource(Res.string.output_profile_shape_ratio)),
-                SegmentedButtonItem(
+        RowSegmented(
+            options = listOf(
+                RowOption(CustomShapeMode.RATIO, stringResource(Res.string.output_profile_shape_ratio)),
+                RowOption(
                     CustomShapeMode.RESOLUTION,
                     stringResource(Res.string.output_profile_shape_resolution),
                 ),
             ),
-            selectedValue = mode,
-            onValueChange = onModeChange,
-            buttonWidth = MODE_SEGMENT_WIDTH,
-            buttonHeight = SHAPE_SEGMENT_HEIGHT,
-            fontSize = AppTheme.typography.captionSmall.fontSize,
+            selected = mode,
+            onSelect = onModeChange,
+            compact = true,
         )
         when (mode) {
             CustomShapeMode.RATIO -> {

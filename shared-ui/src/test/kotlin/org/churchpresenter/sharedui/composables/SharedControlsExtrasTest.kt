@@ -1,7 +1,6 @@
 package org.churchpresenter.sharedui.composables
 
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -15,7 +14,6 @@ import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.sharedui.utils.FontCategory
 import org.churchpresenter.sharedui.utils.FontFace
 import org.churchpresenter.sharedui.utils.highlightedText
@@ -141,30 +139,6 @@ class SharedControlsExtrasTest {
         onNodeWithText("OK").performClick()
         waitForIdle()
         assertTrue(picked.isEmpty())
-    }
-
-    @Test
-    fun `an accent segmented row wraps long labels when allowed`() = runComposeUiTest {
-        var value by mutableStateOf(1)
-        setContent {
-            ChurchPresenterTheme(themeMode = ThemeMode.LIGHT) {
-                CompositionLocalProvider(LocalSegmentedButtonTone provides SegmentedButtonTone.ACCENT) {
-                    SegmentedButton(
-                        items = listOf(
-                            SegmentedButtonItem(1, "First choice", width = 90.dp),
-                            SegmentedButtonItem(2, "Second choice"),
-                        ),
-                        selectedValue = value,
-                        onValueChange = { value = it },
-                        fontSize = 12.sp,
-                        maxLines = 2,
-                    )
-                }
-            }
-        }
-        onNodeWithText("Second choice").performClick()
-        waitForIdle()
-        assertEquals(2, value)
     }
 
     @Test

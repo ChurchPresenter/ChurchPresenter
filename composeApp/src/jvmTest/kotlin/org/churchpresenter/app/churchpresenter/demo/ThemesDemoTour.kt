@@ -15,7 +15,6 @@ import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.app.churchpresenter.ui.theme.themeChoiceFrom
 import org.churchpresenter.dialogs.CustomizeThemeDialog
-import org.churchpresenter.profiles.openColorField
 import org.churchpresenter.theme.ThemeMode
 import kotlin.test.Test
 
@@ -118,7 +117,8 @@ class ThemesDemoTour {
         // The field opens a colour dialog with a hex box; typed and confirmed off camera, so the next
         // picture is the dialog with its new accent.
         clearNote()
-        ui.openColorField(DEFAULT_ACCENT)
+        ui.onAllNodes(hasClickAction() and hasText(DEFAULT_ACCENT, ignoreCase = true))[0].performClick()
+        ui.waitForIdle()
         // The colour dialog is the newest pop-up, so its hex box and its OK are the last listed — the
         // Customize Theme window has an OK of its own.
         ui.onAllNodes(hasSetTextAction()).let { it[it.fetchSemanticsNodes().size - 1] }.performTextReplacement(ACCENT)

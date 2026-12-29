@@ -34,7 +34,6 @@ class ThemeDefaultsRecomposeTest {
             val gen = generation
             ChurchPresenterTheme(themeMode = mode) {
                 Column {
-                    SegmentedButton(listOf(SegmentedButtonItem(0, "Segment $gen")), 0, {})
                     MetronomeDot(bpm = gen, active = false, modifier = Modifier.testTag("dot"))
                     TextBackdropChip(TextBackdrop(), Color.Gray, Color.Black, label = "Chip $gen")
                 }
@@ -45,7 +44,6 @@ class ThemeDefaultsRecomposeTest {
             mode = if (mode == ThemeMode.LIGHT) ThemeMode.DARK else ThemeMode.LIGHT
             waitForIdle()
         }
-        onNodeWithText("Segment 3").assertExists()
         onNodeWithText("Chip 3").assertExists()
         onAllNodesWithTag("dot").assertCountEquals(1)
     }

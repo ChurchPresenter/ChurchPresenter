@@ -28,9 +28,12 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.button.FlatIconButton
+import org.churchpresenter.hosanna.composables.button.SegmentedButton
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.interaction.toggleRow
 import org.churchpresenter.hosanna.composables.model.IconTone
+import org.churchpresenter.hosanna.composables.model.SegmentedButtonSize
+import org.churchpresenter.hosanna.composables.model.SegmentedOption
 import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_add
@@ -44,8 +47,6 @@ import org.churchpresenter.icons.generated.resources.ic_zoom_in
 import org.churchpresenter.sharedui.composables.ContextMenu
 import org.churchpresenter.sharedui.composables.ContextMenuDivider
 import org.churchpresenter.sharedui.composables.ContextMenuItem
-import org.churchpresenter.sharedui.composables.SegmentedButton
-import org.churchpresenter.sharedui.composables.SegmentedButtonItem
 import org.churchpresenter.sharedui.composables.ToggleMenuHeader
 import org.churchpresenter.sharedui.composables.ToggleMenuItem
 import org.churchpresenter.sharedui.composables.ToggleMenuSectionLabel
@@ -84,9 +85,6 @@ private val OPTIONS_MENU_WIDTH = 300.dp
 
 /** Taller than the menu's whole list, so it scrolls only in a window too short for it. */
 private val OPTIONS_MENU_MAX_HEIGHT = 900.dp
-
-/** Three segments across the menu's inner width. */
-private val OPTION_SEGMENT_WIDTH = 90.dp
 
 /** The last button of each toolbar group: view, file, history, extras. */
 private val OPTIONS_GROUP_ENDS = setOf(
@@ -202,14 +200,12 @@ private fun ScheduleIconSizeSection(
     ) {
         ToggleMenuSectionLabel(stringResource(Res.string.schedule_option_icon_size))
         SegmentedButton(
-            items = ScheduleToolbarIconSize.entries.map { size ->
-                SegmentedButtonItem(size, scheduleToolbarIconSizeLabel(size), testTag = size.menuTag)
+            options = ScheduleToolbarIconSize.entries.map { size ->
+                SegmentedOption(scheduleToolbarIconSizeLabel(size), modifier = Modifier.testTag(size.menuTag))
             },
-            selectedValue = toolbarIconSize,
-            onValueChange = onToolbarIconSizeChange,
-            buttonWidth = OPTION_SEGMENT_WIDTH,
-            buttonHeight = 34.dp,
-            fontSize = AppTheme.typography.caption.fontSize,
+            selectedIndex = ScheduleToolbarIconSize.entries.indexOf(toolbarIconSize),
+            onSelectionChange = { onToolbarIconSizeChange(ScheduleToolbarIconSize.entries[it]) },
+            size = SegmentedButtonSize.Small,
         )
         switches()
     }
@@ -220,14 +216,12 @@ private fun ScheduleIconSizeSection(
 private fun ScheduleRowButtonsChoice(selected: ScheduleRowButtons, onSelect: (ScheduleRowButtons) -> Unit) {
     ToggleMenuSectionLabel(stringResource(Res.string.schedule_row_buttons))
     SegmentedButton(
-        items = ScheduleRowButtons.entries.map { choice ->
-            SegmentedButtonItem(choice, stringResource(choice.label()), testTag = choice.menuTag)
+        options = ScheduleRowButtons.entries.map { choice ->
+            SegmentedOption(stringResource(choice.label()), modifier = Modifier.testTag(choice.menuTag))
         },
-        selectedValue = selected,
-        onValueChange = onSelect,
-        buttonWidth = OPTION_SEGMENT_WIDTH,
-        buttonHeight = 34.dp,
-        fontSize = AppTheme.typography.caption.fontSize,
+        selectedIndex = ScheduleRowButtons.entries.indexOf(selected),
+        onSelectionChange = { onSelect(ScheduleRowButtons.entries[it]) },
+        size = SegmentedButtonSize.Small,
     )
 }
 

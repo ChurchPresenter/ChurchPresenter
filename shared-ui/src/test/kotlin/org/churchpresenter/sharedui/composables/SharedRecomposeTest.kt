@@ -133,7 +133,6 @@ class SharedRecomposeTest {
                     bold = f.on, italic = !f.on, underline = f.on, shadow = !f.on,
                     onBoldChange = { gen }, onItalicChange = { gen },
                     onUnderlineChange = { gen }, onShadowChange = { gen },
-                    buttonSize = if (f.on) 30.dp else 28.dp,
                     strikethrough = f.on,
                     onStrikethroughChange = if (f.atEnd) { { gen } } else null,
                     showShadow = !f.atEnd,
@@ -163,7 +162,7 @@ class SharedRecomposeTest {
                         expanded = f.on,
                         onExpandedChange = { gen },
                     ) { DropdownSettingsField("One", listOf("One", "Two"), { gen }, label = if (f.on) "L" else "") }
-                    SettingRow("Row", width = if (f.on) 100.dp else 120.dp) { ColorPickerField("#FF0000", { gen }) }
+                    SettingRow("Row", width = if (f.on) 100.dp else 120.dp) { HexColorField("", "#FF0000", { gen }) }
                     SettingSwitchRow("Switch", f.on, { gen })
                     NumberSettingsTextField(label = "N", initialText = gen, range = 0..100, onValueChange = {})
                 }

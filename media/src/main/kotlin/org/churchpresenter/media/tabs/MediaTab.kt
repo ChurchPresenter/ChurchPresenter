@@ -58,7 +58,6 @@ import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.composables.BackgroundTarget
 import org.churchpresenter.sharedui.composables.LocalWentLive
-import org.churchpresenter.sharedui.composables.SegmentedButtonItem
 import org.churchpresenter.sharedui.composables.bibleListCard
 import org.churchpresenter.sharedui.composables.handleGoLiveKey
 import org.churchpresenter.sharedui.filechooser.FileChooser
@@ -162,8 +161,8 @@ fun MediaTab(
     val networkUrlLabel = stringResource(Res.string.media_network_url)
     val sourceTypeItems = remember(localFileLabel, networkUrlLabel) {
         listOf(
-            SegmentedButtonItem(Constants.MEDIA_TYPE_LOCAL, localFileLabel),
-            SegmentedButtonItem(Constants.MEDIA_TYPE_URL, networkUrlLabel),
+            MediaSourceType(Constants.MEDIA_TYPE_LOCAL, localFileLabel),
+            MediaSourceType(Constants.MEDIA_TYPE_URL, networkUrlLabel),
         )
     }
     val state = remember { MediaTabState() }

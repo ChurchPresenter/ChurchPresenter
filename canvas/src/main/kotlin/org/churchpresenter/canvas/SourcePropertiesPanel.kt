@@ -3,7 +3,6 @@ package org.churchpresenter.canvas
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -25,14 +24,15 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.core.models.scene.SourceTransform
+import org.churchpresenter.hosanna.composables.button.SegmentedButton
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.SegmentedButtonSize
+import org.churchpresenter.hosanna.composables.model.SegmentedOption
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.sharedui.composables.PropertyTextField
-import org.churchpresenter.sharedui.composables.SegmentedButton
-import org.churchpresenter.sharedui.composables.SegmentedButtonItem
 import org.churchpresenter.sharedui.composables.updateName
 import org.churchpresenter.sharedui.composables.updateTransform
 import org.churchpresenter.sharedui.filechooser.FileChooser
@@ -252,26 +252,25 @@ private fun TransformSection(
  * stand. The main layout is the orientation the scene was made in, so either can be the second one.
  */
 @Composable
-private fun LayoutSwitch(layouts: SourceLayouts) = BoxWithConstraints(Modifier.fillMaxWidth()) {
+private fun LayoutSwitch(layouts: SourceLayouts) {
     // Half the panel each, so neither name is cut short however narrow the panel is.
+    val alternates = listOf(!layouts.mainIsLandscape, layouts.mainIsLandscape)
     SegmentedButton(
-        items = listOf(
-            SegmentedButtonItem(
-                value = !layouts.mainIsLandscape,
-                label = stringResource(Res.string.canvas_layout_landscape_short),
-                testTag = LAYOUT_LANDSCAPE_TAG,
+        options = listOf(
+            SegmentedOption(
+                stringResource(Res.string.canvas_layout_landscape_short),
+                modifier = Modifier.testTag(LAYOUT_LANDSCAPE_TAG),
             ),
-            SegmentedButtonItem(
-                value = layouts.mainIsLandscape,
-                label = stringResource(Res.string.canvas_layout_portrait_short),
-                testTag = LAYOUT_PORTRAIT_TAG,
+            SegmentedOption(
+                stringResource(Res.string.canvas_layout_portrait_short),
+                modifier = Modifier.testTag(LAYOUT_PORTRAIT_TAG),
             ),
         ),
-        selectedValue = layouts.editingAlternate,
-        onValueChange = layouts.actions.onEditLayout,
-        buttonWidth = maxWidth / 2,
-        buttonHeight = 28.dp,
-        fontSize = AppTheme.typography.caption.fontSize,
+        selectedIndex = alternates.indexOf(layouts.editingAlternate),
+        onSelectionChange = { layouts.actions.onEditLayout(alternates[it]) },
+        modifier = Modifier.fillMaxWidth(),
+        size = SegmentedButtonSize.Small,
+        fillWidth = true,
     )
 }
 

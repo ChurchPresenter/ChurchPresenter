@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -41,11 +40,10 @@ fun ShadowDetailRow(
         verticalArrangement = Arrangement.spacedBy(6.dp),
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
-        ColorPickerField(
+        HexColorField(
+            label = stringResource(Res.string.color).removeSuffix(":"),
             color = shadowColor,
             onColorChange = onColorChange,
-            label = stringResource(Res.string.color).removeSuffix(":"),
-            modifier = Modifier.widthIn(max = 150.dp),
         )
         NumberSettingsTextField(
             label = stringResource(Res.string.shadow_size),

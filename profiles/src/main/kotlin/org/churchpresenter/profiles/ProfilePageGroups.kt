@@ -125,15 +125,7 @@ internal fun PositionGroup(
                 paths = paths.vertical,
                 modifier = Modifier.guideTarget(GuideTargets.PROFILE_VERTICAL_ALIGNMENT),
             ) {
-                RowSegmented(
-                    options = listOf(
-                        RowOption(Constants.TOP, stringResource(Res.string.top)),
-                        RowOption(Constants.MIDDLE, stringResource(Res.string.middle)),
-                        RowOption(Constants.BOTTOM, stringResource(Res.string.bottom)),
-                    ),
-                    selected = verticalAlignment,
-                    onSelect = onVerticalAlignment,
-                )
+                RowVerticalAlignment(verticalAlignment, onVerticalAlignment)
             }
         }
         SettingsRow(

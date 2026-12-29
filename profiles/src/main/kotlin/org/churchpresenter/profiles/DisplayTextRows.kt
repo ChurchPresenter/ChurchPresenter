@@ -1,7 +1,6 @@
 package org.churchpresenter.profiles
 
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.composables.ScreenPositionPicker
@@ -9,8 +8,6 @@ import org.churchpresenter.sharedui.composables.ShadowDetailRow
 import org.churchpresenter.sharedui.composables.TextStyleButtons
 import org.churchpresenter.sharedui.utils.rememberSystemFonts
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.center
-import org.churchpresenter.strings.generated.resources.left
 import org.churchpresenter.strings.generated.resources.percent_suffix
 import org.churchpresenter.strings.generated.resources.profile_bg_row
 import org.churchpresenter.strings.generated.resources.profile_box_opacity
@@ -32,13 +29,11 @@ import org.churchpresenter.strings.generated.resources.profile_text_shadow
 import org.churchpresenter.strings.generated.resources.profile_text_size
 import org.churchpresenter.strings.generated.resources.profile_text_size_unit
 import org.churchpresenter.strings.generated.resources.profile_text_style
-import org.churchpresenter.strings.generated.resources.right
 import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 
 private val DISPLAY_FONT_SIZES = 8..200
 private const val DISPLAY_SIZE_STEP = 2
-private val DISPLAY_STYLE_BUTTON = 26.dp
 private val OPACITY_RANGE = 0..100
 private const val OPACITY_STEP = 5
 
@@ -92,7 +87,6 @@ internal fun DisplayTextRows(
             onUnderlineChange = { onChange(style.copy(underline = it)) },
             onShadowChange = { onChange(style.copy(shadow = it)) },
             showShadow = false,
-            buttonSize = DISPLAY_STYLE_BUTTON,
             outline = style.outline,
             onOutlineChange = { onChange(style.copy(outline = it)) },
             backdrop = style.backdrop,
@@ -194,15 +188,7 @@ private fun namedScreenPositions(): List<Pair<String, String>> = listOf(
 @Composable
 internal fun DisplayAlignmentRow(alignment: String, onAlignment: (String) -> Unit, prefix: String) {
     SettingsRow(Res.string.profile_text_alignment, paths = listOf("$prefix.horizontalAlignment")) {
-        RowSegmented(
-            options = listOf(
-                RowOption(Constants.LEFT, stringResource(Res.string.left)),
-                RowOption(Constants.CENTER, stringResource(Res.string.center)),
-                RowOption(Constants.RIGHT, stringResource(Res.string.right)),
-            ),
-            selected = alignment,
-            onSelect = onAlignment,
-        )
+        RowHorizontalAlignment(alignment, onAlignment)
     }
 }
 

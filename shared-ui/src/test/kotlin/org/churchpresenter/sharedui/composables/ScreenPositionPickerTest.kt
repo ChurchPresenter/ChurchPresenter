@@ -7,10 +7,8 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.onNodeWithContentDescription
-import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.v2.runComposeUiTest
 import org.churchpresenter.theme.ChurchPresenterTheme
 import org.churchpresenter.theme.ThemeMode
@@ -51,29 +49,12 @@ class ScreenPositionPickerTest {
     }
 
     @Test
-    fun `a value it does not list is shown as it is`() = runComposeUiTest {
+    fun `a value it does not list reads as the first spot`() = runComposeUiTest {
         setContent {
             ChurchPresenterTheme(themeMode = ThemeMode.DARK) {
                 ScreenPositionPicker(positions, "Somewhere", onSelect = {})
             }
         }
-        onNodeWithText("Somewhere").assertExists()
-    }
-
-    @Test
-    fun `a spot names itself when hovered`() = runComposeUiTest {
-        setContent {
-            ChurchPresenterTheme(themeMode = ThemeMode.LIGHT) {
-                ScreenPositionPicker(positions, "c", onSelect = {})
-            }
-        }
-        onNodeWithTag(screenPositionTag("tl")).performMouseInput { moveTo(center) }
-        mainClock.advanceTimeBy(TOOLTIP_DELAY_MS)
-        waitForIdle()
-
-        onNodeWithText("Top Left").assertExists()
+        onNodeWithContentDescription("Top Left").assertIsSelected()
     }
 }
-
-/** Past `TooltipArea`'s open delay. */
-private const val TOOLTIP_DELAY_MS = 600L

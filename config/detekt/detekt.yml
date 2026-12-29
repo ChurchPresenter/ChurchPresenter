@@ -236,7 +236,6 @@ theme-tokens:
       # Colors shown or computed as colors: pickers, contrast, previews of output text.
       - '**/ColorPickerDialog.kt'
       - '**/lottiegen/ui/components/ColorPickerRow.kt'
-      - '**/sharedui/composables/ColorPickerField.kt'
       - '**/sharedui/composables/TextBackdropChip.kt'
       - '**/sharedui/utils/Utils.kt'
       # Color-coded data in the lower third generator.

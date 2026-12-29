@@ -1,8 +1,12 @@
 package org.churchpresenter.profiles
 
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTextExactly
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -16,7 +20,6 @@ import org.churchpresenter.settings.QASettings
 import org.churchpresenter.settings.RSVP_FLASH_PHRASE
 import org.churchpresenter.settings.STTSettings
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.sharedui.composables.screenPositionTag
 import kotlin.math.roundToInt
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -120,8 +123,8 @@ class ProfileOverlayPagesTest {
         waitForIdle()
         toggleCheckbox("Shadow")
         stepUp("Opacity")
-        tap(screenPositionTag(Constants.TOP_LEFT))
-        segment("Right").performScrollTo().performClick()
+        spot("Top left")
+        onAllNodesWithContentDescription("Right")[0].performScrollTo().performClick()
         waitForIdle()
         val stt = get().profile().sttSettings
         val d = STTSettings()
@@ -144,7 +147,7 @@ class ProfileOverlayPagesTest {
             onNodeWithText("Applies to SRT/WebVTT subtitle files", substring = true).assertExists()
             stepUp("Size")
             stepUp("Opacity")
-            tap(screenPositionTag(Constants.TOP_CENTER))
+            spot("Top center")
             stepUp("Lines")
             stepUp("Line spacing")
             val media = get().profile().mediaSettings
@@ -161,8 +164,8 @@ class ProfileOverlayPagesTest {
         openCustomizePane(CustomizePane.QA)
         stepUp("Size")
         stepDown("Opacity")
-        tap(screenPositionTag(Constants.CENTER))
-        segment("Left").performScrollTo().performClick()
+        spot("Center")
+        onNodeWithContentDescription("Left").performScrollTo().performClick()
         waitForIdle()
         recolor(QASettings().qrForegroundColor, "#112233")
         stepDown("Opacity", times = 1)
@@ -233,4 +236,13 @@ class ProfileOverlayPagesTest {
         assertEquals(!d.fadeIn, ds.fadeIn)
         assertTrue(ds.transitionDuration > d.transitionDuration)
     }
+}
+
+/** Picks [name] on the page's position picker, which shares some names with the alignment buttons. */
+@OptIn(ExperimentalTestApi::class)
+private fun ComposeUiTest.spot(name: String) {
+    onNode(hasContentDescription(name) and hasAnyAncestor(hasContentDescription("Showing at")))
+        .performScrollTo()
+        .performClick()
+    waitForIdle()
 }

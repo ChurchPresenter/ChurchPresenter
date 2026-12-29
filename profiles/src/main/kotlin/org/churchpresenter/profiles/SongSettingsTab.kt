@@ -42,8 +42,6 @@ import org.churchpresenter.sharedui.composables.FontSettingsDropdown
 import org.churchpresenter.sharedui.composables.LabeledCheckbox
 import org.churchpresenter.sharedui.composables.LabeledControl
 import org.churchpresenter.sharedui.composables.NumberSettingsTextField
-import org.churchpresenter.sharedui.composables.SegmentedButton
-import org.churchpresenter.sharedui.composables.SegmentedButtonItem
 import org.churchpresenter.sharedui.utils.rememberSystemFonts
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.author
@@ -70,8 +68,6 @@ import org.churchpresenter.strings.generated.resources.song_title_credits_font
 import org.churchpresenter.strings.generated.resources.song_title_credits_size
 import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
-
-private val SCOPE_BUTTON_WIDTH = 82.dp
 
 /** Wide enough for "Bottom Right" and the chevron, so no corner reads ellipsized. */
 private val CORNER_DROPDOWN_WIDTH = 118.dp
@@ -132,18 +128,16 @@ internal fun SongElementOptions(
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         LabeledControl(stringResource(Res.string.song_chunk)) {
-            SegmentedButton(
-                items = listOf(
-                    SegmentedButtonItem(Constants.SONG_DISPLAY_MODE_VERSE, stringResource(Res.string.song_chunk_verse)),
-                    SegmentedButtonItem(Constants.SONG_DISPLAY_MODE_LINE, stringResource(Res.string.song_chunk_line)),
+            RowSegmented(
+                options = listOf(
+                    RowOption(Constants.SONG_DISPLAY_MODE_VERSE, stringResource(Res.string.song_chunk_verse)),
+                    RowOption(Constants.SONG_DISPLAY_MODE_LINE, stringResource(Res.string.song_chunk_line)),
                 ),
-                selectedValue = song.chunkFor(element, target),
-                onValueChange = { mode ->
+                selected = song.chunkFor(element, target),
+                onSelect = { mode ->
                     onSettingsChange { s -> s.copy(songSettings = s.songSettings.withChunk(element, target, mode)) }
                 },
-                buttonWidth = SCOPE_BUTTON_WIDTH,
-                buttonHeight = 30.dp,
-                fontSize = AppTheme.typography.captionSmall.fontSize,
+                compact = true,
             )
         }
         LabeledControl(stringResource(Res.string.song_language_scope)) {
@@ -321,22 +315,20 @@ private fun SongAppearanceRow(
                 if (element == SongStyleElement.NUMBER) Res.string.show_number else Res.string.show_title,
             ),
         ) {
-            SegmentedButton(
-                items = listOf(
-                    SegmentedButtonItem(Constants.NONE, stringResource(Res.string.none)),
-                    SegmentedButtonItem(Constants.FIRST_PAGE, stringResource(Res.string.first_page)),
-                    SegmentedButtonItem(Constants.EVERY_PAGE, stringResource(Res.string.every_page)),
+            RowSegmented(
+                options = listOf(
+                    RowOption(Constants.NONE, stringResource(Res.string.none)),
+                    RowOption(Constants.FIRST_PAGE, stringResource(Res.string.first_page)),
+                    RowOption(Constants.EVERY_PAGE, stringResource(Res.string.every_page)),
                 ),
-                selectedValue = show,
-                onValueChange = { value ->
+                selected = show,
+                onSelect = { value ->
                     onSettingsChange { s ->
                         s.copy(songSettings = s.songSettings.withShow(element, target, value))
                     }
                 },
-                buttonWidth = SCOPE_BUTTON_WIDTH,
-                buttonHeight = 30.dp,
-                fontSize = AppTheme.typography.captionSmall.fontSize,
                 modifier = Modifier.testTag("song_show_${element.name.lowercase()}"),
+                compact = true,
             )
         }
         // The number only. A corner takes it out of the row it shares with the title, so there is

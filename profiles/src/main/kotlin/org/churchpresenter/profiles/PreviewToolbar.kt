@@ -2,19 +2,18 @@ package org.churchpresenter.profiles
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.sharedui.composables.SegmentedButton
-import org.churchpresenter.sharedui.composables.SegmentedButtonItem
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.preview_background_actual
 import org.churchpresenter.strings.generated.resources.preview_background_checker
@@ -23,12 +22,7 @@ import org.churchpresenter.strings.generated.resources.preview_sample_medium
 import org.churchpresenter.strings.generated.resources.preview_sample_short
 import org.churchpresenter.strings.generated.resources.profile_preview_caption
 import org.churchpresenter.strings.generated.resources.profile_value_off
-import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
-
-private val MODE_SEGMENT_WIDTH = 64.dp
-private val SAMPLE_SEGMENT_WIDTH = 66.dp
-private val TOOLBAR_SEGMENT_HEIGHT = 28.dp
 
 /**
  * Everything that changes what the preview shows without changing the profile: the page it stands
@@ -44,6 +38,7 @@ private val TOOLBAR_SEGMENT_HEIGHT = 28.dp
  * [backgroundMode] null on one with no background to show; each choice is left out where it has
  * nothing to change.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun PreviewToolbar(
     pageLabel: String,
@@ -73,41 +68,43 @@ internal fun PreviewToolbar(
             PreviewCustomShapeFields(profile = profile, state = shapeState, onProfileChange = onProfileChange)
         }
         if (backgroundMode != null || slot != null) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            // Flowing: the two choices share a line where the column is wide enough and stack where not.
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+                itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
                 if (backgroundMode != null) {
-                    SegmentedButton(
-                        items = listOf(
-                            SegmentedButtonItem(
+                    RowSegmented(
+                        options = listOf(
+                            RowOption(
                                 PreviewBackgroundMode.ACTUAL,
                                 stringResource(Res.string.preview_background_actual),
                                 testTag = previewBackgroundTag(PreviewBackgroundMode.ACTUAL),
                             ),
-                            SegmentedButtonItem(
+                            RowOption(
                                 PreviewBackgroundMode.OFF,
                                 stringResource(Res.string.profile_value_off),
                                 testTag = previewBackgroundTag(PreviewBackgroundMode.OFF),
                             ),
-                            SegmentedButtonItem(
+                            RowOption(
                                 PreviewBackgroundMode.CHECKER,
                                 stringResource(Res.string.preview_background_checker),
                                 testTag = previewBackgroundTag(PreviewBackgroundMode.CHECKER),
                             ),
                         ),
-                        selectedValue = backgroundMode,
-                        onValueChange = onBackgroundModeChange,
-                        buttonWidth = MODE_SEGMENT_WIDTH,
-                        buttonHeight = TOOLBAR_SEGMENT_HEIGHT,
-                        fontSize = AppTheme.typography.captionSmall.fontSize,
+                        selected = backgroundMode,
+                        onSelect = onBackgroundModeChange,
+                        compact = true,
                     )
                 }
-                if (backgroundMode != null && slot != null) Spacer(modifier = Modifier.width(10.dp))
                 if (slot != null) {
                     // How much text the picture stands in for. A layout that reads perfectly against
                     // one verse can overflow against a long one, and this is the only way to check
                     // that without putting the real thing live.
-                    SegmentedButton(
-                        items = PreviewSampleSlot.entries.map { entry ->
-                            SegmentedButtonItem(
+                    RowSegmented(
+                        options = PreviewSampleSlot.entries.map { entry ->
+                            RowOption(
                                 entry,
                                 stringResource(
                                     when (entry) {
@@ -118,15 +115,12 @@ internal fun PreviewToolbar(
                                 ),
                             )
                         },
-                        selectedValue = slot,
-                        onValueChange = onSlotChange,
-                        buttonWidth = SAMPLE_SEGMENT_WIDTH,
-                        buttonHeight = TOOLBAR_SEGMENT_HEIGHT,
-                        fontSize = AppTheme.typography.captionSmall.fontSize,
+                        selected = slot,
+                        onSelect = onSlotChange,
                         modifier = Modifier.testTag(PREVIEW_SAMPLE_ROW_TAG),
+                        compact = true,
                     )
                 }
-                Spacer(modifier = Modifier.width(10.dp))
                 trailing()
             }
         }

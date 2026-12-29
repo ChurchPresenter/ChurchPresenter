@@ -3,6 +3,7 @@
 package org.churchpresenter.profiles
 
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -17,11 +18,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
-
-/*
- * Reaching a control by the row it sits in on the Profiles tab: its label and control share one line
- * (or the control wraps under it), so the control wanted is the one laid out beside the label.
- */
+import androidx.compose.ui.unit.toSize
 
 /** How far below its label a row's control may sit and still be that row's: a wrapped control. */
 private const val ROW_REACH_PX = 44f
@@ -38,12 +35,13 @@ internal fun ComposeUiTest.inRow(label: String, matcher: SemanticsMatcher, nth: 
     val candidates = onAllNodes(matcher, useUnmergedTree = true)
     val nodes = candidates.fetchSemanticsNodes()
     val onLine = nodes.indices.filter { i ->
-        val b = nodes[i].boundsInRoot
+        // Unclipped: a control wrapped below its caption may still be under the fold.
+        val b = Rect(nodes[i].positionInRoot, nodes[i].size.toSize())
         val middle = (b.top + b.bottom) / 2
         middle >= row.top - ROW_REACH_PX / 2 && middle <= row.bottom + ROW_REACH_PX && b.left >= row.left
     }
     check(onLine.size > nth) { "no control #$nth on the line of \"$label\" (found ${onLine.size})" }
-    return candidates[onLine[nth]]
+    return candidates[onLine[nth]].also { node -> runCatching { node.performScrollTo() } }
 }
 
 /** Presses the row's "+" key [times] times. */

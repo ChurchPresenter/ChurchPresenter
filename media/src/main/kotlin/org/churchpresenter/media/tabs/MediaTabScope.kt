@@ -20,13 +20,15 @@ import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BackgroundContent
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.composables.BackgroundTarget
-import org.churchpresenter.sharedui.composables.SegmentedButtonItem
 import org.churchpresenter.sharedui.filechooser.FileChooser
 import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.sharedui.utils.ShortcutMap
 import org.churchpresenter.strings.generated.resources.pause
 import java.io.File
+
+/** One choice of source: its stored [value] and the [label] it shows. */
+internal data class MediaSourceType(val value: String, val label: String)
 
 /** Which kind of source the tab is choosing, and the address typed for a network one. */
 @Stable
@@ -49,7 +51,7 @@ internal class MediaTabScope(
     val onInstanceLinkSendProject: ((ScheduleItem) -> Unit)?,
     val state: MediaTabState,
     val scope: CoroutineScope,
-    val sourceTypeItems: List<SegmentedButtonItem<String>>,
+    val sourceTypeItems: List<MediaSourceType>,
     val selectFileLabel: String,
     val mediaFilesLabel: String,
     val shortcuts: ShortcutMap,

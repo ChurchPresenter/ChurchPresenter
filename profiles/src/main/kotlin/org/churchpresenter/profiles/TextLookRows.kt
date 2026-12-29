@@ -2,7 +2,6 @@ package org.churchpresenter.profiles
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.composables.ShadowDetailRow
 import org.churchpresenter.sharedui.composables.TextStyleButtons
@@ -14,8 +13,6 @@ import org.churchpresenter.strings.generated.resources.bible_text_transform_capi
 import org.churchpresenter.strings.generated.resources.bible_text_transform_lowercase
 import org.churchpresenter.strings.generated.resources.bible_text_transform_uppercase
 import org.churchpresenter.strings.generated.resources.bible_word_spacing
-import org.churchpresenter.strings.generated.resources.center
-import org.churchpresenter.strings.generated.resources.left
 import org.churchpresenter.strings.generated.resources.pixels_short
 import org.churchpresenter.strings.generated.resources.profile_text_alignment
 import org.churchpresenter.strings.generated.resources.profile_text_as_typed
@@ -32,14 +29,12 @@ import org.churchpresenter.strings.generated.resources.profile_text_shadow
 import org.churchpresenter.strings.generated.resources.profile_text_size
 import org.churchpresenter.strings.generated.resources.profile_text_size_unit
 import org.churchpresenter.strings.generated.resources.profile_text_style
-import org.churchpresenter.strings.generated.resources.right
 import org.jetbrains.compose.resources.stringResource
 
 private val FONT_SIZE_RANGE = 8..200
 private val LETTER_SPACING_RANGE = -10..30
 private val WORD_SPACING_RANGE = 0..40
 private const val SIZE_STEP = 2
-private val STYLE_BUTTON = 26.dp
 
 /**
  * The Text group's rows: font, size, auto-fit, colour, style -- outline and highlight among its
@@ -120,7 +115,6 @@ internal fun TextLookRows(
             strikethrough = look.strikethrough,
             onStrikethroughChange = { onChange(look.copy(strikethrough = it)) },
             showShadow = false,
-            buttonSize = STYLE_BUTTON,
             outline = look.outline,
             onOutlineChange = { onChange(look.copy(outline = it)) },
             backdrop = look.backdrop,
@@ -132,15 +126,7 @@ internal fun TextLookRows(
         paths = paths[TextLookField.ALIGNMENT],
         modifier = Modifier.guideTarget(GuideTargets.PROFILE_TEXT_ALIGNMENT),
     ) {
-        RowSegmented(
-            options = listOf(
-                RowOption(Constants.LEFT, stringResource(Res.string.left)),
-                RowOption(Constants.CENTER, stringResource(Res.string.center)),
-                RowOption(Constants.RIGHT, stringResource(Res.string.right)),
-            ),
-            selected = look.alignment,
-            onSelect = { onChange(look.copy(alignment = it)) },
-        )
+        RowHorizontalAlignment(look.alignment, { onChange(look.copy(alignment = it)) })
     }
     extraBasic()
     CaseSpacingShadowRows(look, onChange, paths)

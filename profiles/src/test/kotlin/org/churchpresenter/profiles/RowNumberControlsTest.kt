@@ -45,7 +45,7 @@ class RowNumberControlsTest {
                 )
             }
         }
-        onNodeWithText("Top").assertExists()
+        onNodeWithText("TOP").assertExists()
         onNodeWithText("px").assertExists()
         onNodeWithTag("field").performTextReplacement("2a5")
         waitForIdle()

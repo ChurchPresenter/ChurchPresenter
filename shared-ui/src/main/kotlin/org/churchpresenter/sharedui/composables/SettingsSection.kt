@@ -111,7 +111,7 @@ fun SettingsSection(
 
 /**
  * Drop needed to sit a top-aligned label on the centre line of the first control beside it: half the
- * difference between the shared 42.dp field height ([DropdownSettingsField], [ColorPickerField]) and
+ * difference between the shared 42.dp field height ([DropdownSettingsField], the colour field) and
  * the 20.dp line box of `bodyMedium`.
  */
 val SettingRowFirstControlOffset: Dp = (42.dp - 20.dp) / 2
