@@ -108,7 +108,6 @@ internal val WARM_CLASSES = listOf(
     "org.churchpresenter.appsettings.SystemSettingsActionsKt",
     "org.churchpresenter.appsettings.SystemStorageCardKt",
     "org.churchpresenter.appsettings.SystemStorageDetailsKt",
-    "org.churchpresenter.theme.components.RaisedSelectionControlsKt",
     // Profiles: the settings row kit every page uses, the list, the editor and its pages.
     "org.churchpresenter.profiles.SettingsRowControlsKt",
     "org.churchpresenter.profiles.ProfilesSettingsTabKt",

@@ -1,8 +1,6 @@
 package org.churchpresenter.bibletab
 
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.TooltipArea
-import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -29,7 +27,6 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -209,13 +206,7 @@ internal fun BibleListHeaderLabel(text: String, modifier: Modifier = Modifier) {
 private fun CrossRefsPill(crossRefsDocked: Boolean, onCrossReferencesToggle: () -> Unit) {
     // The chip says "Refs"; its accessible name is the whole thing.
     val crossReferencesName = stringResource(Res.string.bible_cross_references)
-    TooltipArea(
-        tooltip = { HeaderTooltip(stringResource(Res.string.bible_cross_references)) },
-        tooltipPlacement = TooltipPlacement.ComponentRect(
-            anchor = Alignment.BottomCenter,
-            offset = DpOffset(0.dp, 4.dp),
-        ),
-    ) {
+    Tooltip(text = stringResource(Res.string.bible_cross_references)) {
         FilterChip(
             label = stringResource(Res.string.bible_cross_references_title),
             selected = crossRefsDocked,
@@ -236,13 +227,7 @@ private fun HoldLivePill(
     verseSelectionHint: String,
     onHoldLiveToggle: () -> Unit,
 ) {
-    TooltipArea(
-        tooltip = { HeaderTooltip(if (holdAvailable) holdLiveStr else verseSelectionHint) },
-        tooltipPlacement = TooltipPlacement.ComponentRect(
-            anchor = Alignment.BottomCenter,
-            offset = DpOffset(0.dp, 4.dp),
-        ),
-    ) {
+    Tooltip(text = if (holdAvailable) holdLiveStr else verseSelectionHint) {
         // Red while the hold is live. Where it cannot apply it is shown but not pressable -- its
         // tooltip then explains Ctrl/Shift selection instead.
         FilterChip(
@@ -316,18 +301,6 @@ private fun TranslationControls(
             modifier = Modifier
                 .widthIn(min = 127.dp, max = 210.dp)
                 .height(34.dp),
-        )
-    }
-}
-
-@Composable
-private fun HeaderTooltip(text: String) {
-    Panel(color = AppTheme.colors.inverseSurface, shape = AppTheme.shapes.xs) {
-        Text(
-            text,
-            color = AppTheme.colors.inverseOnSurface,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-            style = AppTheme.typography.caption,
         )
     }
 }

@@ -35,7 +35,10 @@ import org.churchpresenter.bibleeditor.Numbering
 import org.churchpresenter.bibleeditor.bookNameOf
 import org.churchpresenter.bibleeditor.isRestored
 import org.churchpresenter.bibleeditor.openMissing
+import org.churchpresenter.hosanna.composables.button.SegmentedButton
 import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.SegmentedButtonSize
+import org.churchpresenter.hosanna.composables.model.SegmentedOption
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_check
 import org.churchpresenter.icons.generated.resources.ic_close
@@ -130,16 +133,17 @@ internal fun MissingVersesDialog(state: BibleEditorState) {
                 )
             }
             MissingStats(open.size, restored.size, all.orEmpty().map { it.book to it.chapter }.toSet().size)
-            SegmentTrack(
-                listOf(
+            SegmentedButton(
+                options = listOf(
                     stringResource(Res.string.bible_editor_tab_missing, open.size),
                     stringResource(Res.string.bible_editor_tab_restored, restored.size),
                     stringResource(Res.string.bible_editor_tab_all, all.orEmpty().size),
-                ),
-                selected = state.missingTab.ordinal,
-                onSelect = { state.missingTab = MissingTab.entries[it] },
+                ).map { SegmentedOption(it) },
+                selectedIndex = state.missingTab.ordinal,
+                onSelectionChange = { state.missingTab = MissingTab.entries[it] },
                 modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 6.dp).fillMaxWidth(),
-                fontSize = AppTheme.typography.caption.fontSize,
+                size = SegmentedButtonSize.Small,
+                fillWidth = true,
             )
             Box(Modifier.weight(1f, fill = false)) {
                 if (shown.isEmpty()) MissingEmpty(all.isNullOrEmpty(), state.missingTab) else MissingList(state, shown)

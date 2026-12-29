@@ -8,10 +8,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.surface.AlertDialog
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.strings.generated.resources.Res
@@ -21,9 +22,6 @@ import org.churchpresenter.strings.generated.resources.schedule_media_close_mess
 import org.churchpresenter.strings.generated.resources.schedule_media_close_skip
 import org.churchpresenter.strings.generated.resources.schedule_media_close_title
 import org.churchpresenter.strings.generated.resources.schedule_media_copying
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.components.GhostButton
-import org.churchpresenter.theme.components.RaisedButton
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -44,34 +42,35 @@ internal fun ScheduleMediaOnCloseDialog(
         title = { Text(stringResource(Res.string.schedule_media_close_title)) },
         text = { Text(stringResource(Res.string.schedule_media_close_message, count)) },
         confirmButton = {
-            RaisedButton(
-                shape = AppTheme.shapes.s,
-                enabled = !copying,
+            StandardButton(
+                text = stringResource(
+                    if (copying) Res.string.schedule_media_copying else Res.string.schedule_media_close_copy,
+                ),
                 onClick = {
                     copying = true
                     onCopyAndClose()
                 },
-            ) {
-                if (copying) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        ProgressSpinner()
-                        Spacer(Modifier.width(8.dp))
-                        Text(stringResource(Res.string.schedule_media_copying))
-                    }
-                } else {
-                    Text(stringResource(Res.string.schedule_media_close_copy))
-                }
-            }
+                enabled = !copying,
+                loading = copying,
+            )
         },
         dismissButton = {
             Row {
-                GhostButton(shape = AppTheme.shapes.s, enabled = !copying, onClick = onCancel) {
-                    Text(stringResource(Res.string.cancel))
-                }
+                StandardButton(
+                    text = stringResource(Res.string.cancel),
+                    onClick = onCancel,
+                    hierarchy = ButtonHierarchy.Tertiary,
+                    intent = ButtonIntent.Neutral,
+                    enabled = !copying,
+                )
                 Spacer(Modifier.width(8.dp))
-                GhostButton(shape = AppTheme.shapes.s, enabled = !copying, onClick = onCloseWithoutCopying) {
-                    Text(stringResource(Res.string.schedule_media_close_skip))
-                }
+                StandardButton(
+                    text = stringResource(Res.string.schedule_media_close_skip),
+                    onClick = onCloseWithoutCopying,
+                    hierarchy = ButtonHierarchy.Tertiary,
+                    intent = ButtonIntent.Neutral,
+                    enabled = !copying,
+                )
             }
         },
     )

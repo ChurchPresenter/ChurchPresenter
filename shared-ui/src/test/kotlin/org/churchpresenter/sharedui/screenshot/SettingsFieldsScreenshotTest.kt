@@ -21,13 +21,12 @@ import org.churchpresenter.sharedui.composables.FontSettingsDropdown
 import org.churchpresenter.sharedui.composables.LocalFontPreviewFace
 import org.churchpresenter.sharedui.composables.NumberSettingsTextField
 import org.churchpresenter.sharedui.composables.ShadowDetailRow
-import org.churchpresenter.sharedui.composables.SlimSlider
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 
 /**
  * The labelled settings fields the Announcements tab's bars are built from — two
- * flavours of dropdown, a number stepper, a slider, and the shadow row that combines three of them.
+ * flavours of dropdown, a number stepper, and the shadow row that combines three of them.
  *
  * Shot here rather than only through that tab: every one of them also appears in the settings
  * dialog, the canvas source panel and the Bible/song settings, so one image per state beats the same
@@ -160,39 +159,6 @@ class SettingsFieldsScreenshotTest {
         Box(Modifier.width(140.dp)) {
             NumberSettingsTextField(label = "Font Size", initialText = 48, range = 8..200, onValueChange = {})
         }
-    }
-
-    // ── SlimSlider ──────────────────────────────────────────────────────────────────────────────
-
-    @Test
-    fun `a slider part way along`() = field("slider", width = 300.dp) {
-        SlimSlider(value = 12f, onValueChange = {}, valueRange = 0.5f..30f, trailingLabel = "12.0s")
-    }
-
-    @Test
-    fun `a slider at its minimum`() = field("slider_min", width = 300.dp) {
-        SlimSlider(value = 0.5f, onValueChange = {}, valueRange = 0.5f..30f, trailingLabel = "0.5s")
-    }
-
-    @Test
-    fun `a slider at its maximum`() = field("slider_max", width = 300.dp) {
-        SlimSlider(value = 30f, onValueChange = {}, valueRange = 0.5f..30f, trailingLabel = "30.0s")
-    }
-
-    @Test
-    fun `a slider with no value label`() = field("slider_no_label", width = 300.dp) {
-        SlimSlider(value = 12f, onValueChange = {}, valueRange = 0.5f..30f)
-    }
-
-    @Test
-    fun `a slider disabled`() = field("slider_disabled", width = 300.dp) {
-        SlimSlider(
-            value = 12f,
-            onValueChange = {},
-            valueRange = 0.5f..30f,
-            trailingLabel = "12.0s",
-            enabled = false,
-        )
     }
 
     // ── ShadowDetailRow ─────────────────────────────────────────────────────────────────────────

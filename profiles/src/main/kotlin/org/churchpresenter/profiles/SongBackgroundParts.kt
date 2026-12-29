@@ -7,14 +7,12 @@ package org.churchpresenter.profiles
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -25,14 +23,12 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -43,6 +39,8 @@ import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.interaction.buttonClick
 import org.churchpresenter.hosanna.composables.interaction.chipClick
 import org.churchpresenter.hosanna.composables.interaction.tabClick
+import org.churchpresenter.hosanna.composables.model.NumberRange
+import org.churchpresenter.hosanna.composables.selection.Slider
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.Res
 import org.churchpresenter.icons.generated.resources.ic_check
@@ -271,52 +269,19 @@ private fun GlyphBadge(glyph: ImageVector) {
     }
 }
 
-/**
- * The design's slider: a 4px track with a round knob, click anywhere to set. Not a Material Slider,
- * whose touch target is three times the height this panel has room for.
- */
+/** A caption over a kit slider from 0 to [max], with its [readout] beside the track. */
 @Composable
 internal fun PanelSlider(label: String, readout: String, value: Int, max: Int, onChange: (Int) -> Unit) {
-    // `pointerInput` keeps the block it was given until one of its keys changes, and `max` is a
-    // constant per slider — so without this the block would hold the lambda from the composition
-    // that created it, and that lambda closes over the whole background. Every drag would then
-    // write back the background as it stood when the panel opened: set the dim, then the blur, and
-    // the blur's write puts the old dim back. SlimSlider carries the same fix for the same reason.
-    val currentOnChange by rememberUpdatedState(onChange)
     Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            PanelCaption(label, Modifier.weight(1f))
-            Text(
-                text = readout,
-                style = AppTheme.typography.overlineBold,
-                color = AppTheme.colors.primary,
-            )
-        }
-        Box(
-            modifier = Modifier.fillMaxWidth().height(13.dp)
-                .pointerInput(max) {
-                    detectTapGestures { offset ->
-                        currentOnChange((offset.x / size.width * max).toInt().coerceIn(0, max))
-                    }
-                },
-            contentAlignment = Alignment.CenterStart,
-        ) {
-            Box(
-                Modifier.fillMaxWidth().height(4.dp).clip(CircleShape)
-                    .background(AppTheme.colors.surfaceContainerHighest),
-            )
-            val fraction = if (max == 0) 0f else value.toFloat() / max
-            Box(
-                Modifier.fillMaxWidth(fraction).height(4.dp).clip(CircleShape)
-                    .background(AppTheme.colors.primary),
-            )
-            Box(
-                Modifier.fillMaxWidth(fraction).fillMaxHeight(),
-                contentAlignment = Alignment.CenterEnd,
-            ) {
-                Box(Modifier.size(10.dp).clip(CircleShape).background(AppTheme.colors.onPrimary))
-            }
-        }
+        PanelCaption(label)
+        Slider(
+            value = value.toDouble(),
+            onValueChange = { onChange(it.toInt()) },
+            contentDescription = label,
+            modifier = Modifier.fillMaxWidth(),
+            range = NumberRange(0.0, max.toDouble()),
+            valueText = readout,
+        )
     }
 }
 
