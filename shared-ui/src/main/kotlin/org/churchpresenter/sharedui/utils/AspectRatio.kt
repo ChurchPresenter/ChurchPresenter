@@ -1,15 +1,8 @@
 package org.churchpresenter.sharedui.utils
 
-import java.awt.Rectangle
 import java.util.Locale
 
 private const val MAX_SIMPLE_RATIO_SIDE = 64
-
-/** Returns the aspect ratio of the presenter screen. */
-fun presenterAspectRatio(): Float = aspectRatioOf(presenterScreenBounds())
-
-internal fun aspectRatioOf(bounds: Rectangle): Float =
-    bounds.width.toFloat() / bounds.height.toFloat()
 
 /** Formats an aspect ratio as a common name (e.g. "16:9") or decimal fallback (e.g. "1.78:1"). */
 fun formatAspectRatio(width: Int, height: Int): String {

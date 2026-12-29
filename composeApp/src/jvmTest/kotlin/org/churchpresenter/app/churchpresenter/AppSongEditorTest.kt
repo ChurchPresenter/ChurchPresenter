@@ -6,6 +6,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
@@ -35,7 +36,7 @@ class AppSongEditorTest {
         var saved: SongItem? = null
     }
 
-    private fun editor(simple: Boolean, block: androidx.compose.ui.test.ComposeUiTest.(State) -> Unit) =
+    private fun editor(simple: Boolean, block: ComposeUiTest.(State) -> Unit) =
         runComposeUiTest {
             val state = State().apply { settings = AppSettings(simpleSongEditor = simple) }
             setContent {

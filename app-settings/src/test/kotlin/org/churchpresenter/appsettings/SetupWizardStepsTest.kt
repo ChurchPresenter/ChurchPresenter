@@ -1,5 +1,6 @@
 package org.churchpresenter.appsettings
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -167,7 +168,7 @@ class SetupWizardStepsTest {
     fun `the folder chip names every state a folder can be in`() = runComposeUiTest {
         setContent {
             MaterialTheme {
-                androidx.compose.foundation.layout.Column {
+                Column {
                     FolderStatusChip(DirStatus.READ_ONLY, null)
                     FolderStatusChip(DirStatus.INVALID, null)
                     FolderStatusChip(DirStatus.CHECKING, null)

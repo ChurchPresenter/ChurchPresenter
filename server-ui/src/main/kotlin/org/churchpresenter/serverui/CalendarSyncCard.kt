@@ -317,7 +317,7 @@ private fun PhonesCard(
                     val label = labelFor(device.id)
                     val shown = listOf(label, device.name).filter { it.isNotBlank() }.joinToString(" · ")
                         .ifBlank { device.id }
-                    ListRow(
+                    PairedDeviceRow(
                         dot = if (device.lastSeen.isBlank()) {
                             AppTheme.colors.outline
                         } else {

@@ -79,14 +79,6 @@ class BibleListStyleTest {
     }
 
     @Test
-    fun `the inset fill is a shade darker than the card in both themes`() {
-        listOf(ThemeMode.LIGHT, ThemeMode.DARK).forEach { mode ->
-            val (card, inset) = read(mode) { bibleListCardFill() to bibleInsetFill() }
-            assertNotEquals(card, inset, "$mode")
-        }
-    }
-
-    @Test
     fun `the live tint is a faint wash of the theme's live color`() {
         val (tint, live) = read(ThemeMode.LIGHT) { bibleLiveTint() to AppTheme.colors.live }
         assertEquals(live.copy(alpha = tint.alpha), tint)

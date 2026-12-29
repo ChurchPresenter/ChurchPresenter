@@ -24,7 +24,6 @@ import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.TypeSizes
-import org.churchpresenter.theme.components.ControlTooltip
 
 /** A stored `#RRGGBB` at a stored 0-100 opacity, as the renderers read the same pair. */
 internal fun String.backdropColor(opacity: Int): Color =
@@ -137,10 +136,6 @@ private val CHIP_STAGE = Color(0xFF7C848F)
 private const val CHIP_INK_LUMINANCE = 0.5f
 private val CHIP_BAR_WIDTH = 14.dp
 private val CHIP_BAR_HEIGHT = 2.5.dp
-
-/** The tooltip surface the style buttons and the preset swatches share. */
-@Composable
-internal fun BackdropTooltip(text: String) = ControlTooltip(text)
 
 /** Square where it meets its neighbour, rounded where it does not, so a strip reads as one shape. */
 internal fun segmentShape(index: Int, count: Int): RoundedCornerShape {

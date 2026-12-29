@@ -1,6 +1,5 @@
 package org.churchpresenter.profiles
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -20,10 +19,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.interaction.linkClick
 import org.churchpresenter.hosanna.composables.text.Text
-import org.churchpresenter.sharedui.composables.ConditionalTooltipArea
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.canvas_layer_placement_in
 import org.churchpresenter.strings.generated.resources.profile_inherited_tooltip
@@ -33,7 +32,6 @@ import org.churchpresenter.strings.generated.resources.profile_value_off
 import org.churchpresenter.strings.generated.resources.profile_value_on
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.DefaultAppShapes
-import org.churchpresenter.theme.components.ControlTooltip
 import org.jetbrains.compose.resources.stringResource
 
 private const val INHERITED_ALPHA = 0.75f
@@ -99,15 +97,10 @@ internal fun RevertLink(onClick: () -> Unit, modifier: Modifier = Modifier) {
  * The control of a value taken from the master of [paths]' section: framed in a dashed line with a
  * small link icon, and a tooltip saying where it comes from. Changing it makes it this profile's own.
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun InheritedFrame(link: ProfileLink, paths: List<String>, control: @Composable RowScope.() -> Unit) {
     val master = link.masterFor(paths)?.displayName().orEmpty()
-    ConditionalTooltipArea(
-        tooltip = {
-            ControlTooltip(stringResource(Res.string.profile_inherited_tooltip, master, link.profile.displayName()))
-        },
-    ) {
+    Tooltip(stringResource(Res.string.profile_inherited_tooltip, master, link.profile.displayName())) {
         Row(
             modifier = Modifier
                 .dashedBorder(AppTheme.colors.inherited.copy(alpha = INHERITED_ALPHA), DefaultAppShapes.control)

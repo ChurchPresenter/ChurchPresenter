@@ -3,6 +3,7 @@
 package org.churchpresenter.app.churchpresenter
 
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -19,7 +20,7 @@ class ScheduleMediaOnCloseDialogTest {
         var cancel = 0
     }
 
-    private fun dialog(count: Int = 3, block: androidx.compose.ui.test.ComposeUiTest.(Answers) -> Unit) =
+    private fun dialog(count: Int = 3, block: ComposeUiTest.(Answers) -> Unit) =
         runComposeUiTest {
             val answers = Answers()
             setContent {

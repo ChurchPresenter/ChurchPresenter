@@ -2,6 +2,7 @@
 
 package org.churchpresenter.bibletab
 
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.doubleClick
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
@@ -20,10 +21,10 @@ class BibleTabBiblesListTest {
 
     private val other = bibleFixture.replace("Test Bible", "Other Bible")
 
-    private fun androidx.compose.ui.test.ComposeUiTest.listed(text: String) =
+    private fun ComposeUiTest.listed(text: String) =
         onAllNodes(hasText(text)).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
 
-    private fun androidx.compose.ui.test.ComposeUiTest.clickWindow() {
+    private fun ComposeUiTest.clickWindow() {
         mainClock.advanceTimeBy(CLICK_WINDOW_MS)
         waitForIdle()
     }

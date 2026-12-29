@@ -21,10 +21,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.interaction.toggleRow
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.selection.SwitchControl
@@ -59,7 +61,6 @@ import org.churchpresenter.strings.generated.resources.qa_retry
 import org.churchpresenter.strings.generated.resources.qa_starting_tunnel
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.ProvideUiScale
-import org.churchpresenter.theme.components.toggleRow
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -181,7 +182,13 @@ internal fun PresentationRemoteDialogContent(
             }
             val remoteInteraction = remember { MutableInteractionSource() }
             Row(
-                modifier = Modifier.fillMaxWidth().toggleRow(remoteEnabled, setRemoteEnabled, remoteInteraction),
+                modifier = Modifier.fillMaxWidth().toggleRow(
+                    value = remoteEnabled,
+                    role = Role.Switch,
+                    interactionSource = remoteInteraction,
+                    wash = false,
+                    onValueChange = setRemoteEnabled,
+                ),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(

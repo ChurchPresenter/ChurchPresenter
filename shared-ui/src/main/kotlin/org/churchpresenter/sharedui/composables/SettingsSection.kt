@@ -20,9 +20,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.toggleRow
 import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import org.churchpresenter.hosanna.composables.selection.minimumTouchTarget
 import org.churchpresenter.hosanna.composables.text.Text
@@ -32,7 +34,6 @@ import org.churchpresenter.icons.generated.resources.ic_arrow_right
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.components.toggleRow
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -224,7 +225,13 @@ private fun SettingSwitchRowBody(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Row(
-            modifier = Modifier.toggleRow(checked, onCheckedChange, interaction),
+            modifier = Modifier.toggleRow(
+                value = checked,
+                role = Role.Switch,
+                interactionSource = interaction,
+                wash = false,
+                onValueChange = onCheckedChange,
+            ),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {

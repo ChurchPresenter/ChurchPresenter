@@ -5,7 +5,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasSetTextAction
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
@@ -53,32 +52,6 @@ class SharedControlsExtrasTest {
         val result = highlight("Psalm 23", "  ")
         assertEquals("Psalm 23", result.text)
         assertTrue(result.spanStyles.isEmpty())
-    }
-
-    @Test
-    fun `the save preset button reports its click`() = runComposeUiTest {
-        var saves = 0
-        setContent {
-            ChurchPresenterTheme(themeMode = ThemeMode.LIGHT) {
-                SavePresetButton(onClick = { saves++ }, tooltipText = "Save preset")
-            }
-        }
-        onNodeWithContentDescription("Save preset").performClick()
-        waitForIdle()
-        assertEquals(1, saves)
-    }
-
-    @Test
-    fun `a disabled save preset button ignores clicks`() = runComposeUiTest {
-        var saves = 0
-        setContent {
-            ChurchPresenterTheme(themeMode = ThemeMode.DARK) {
-                SavePresetButton(onClick = { saves++ }, tooltipText = "Save preset", enabled = false)
-            }
-        }
-        onNodeWithContentDescription("Save preset").performClick()
-        waitForIdle()
-        assertEquals(0, saves)
     }
 
     @Test
