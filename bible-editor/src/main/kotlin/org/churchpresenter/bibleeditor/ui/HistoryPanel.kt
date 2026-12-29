@@ -33,8 +33,10 @@ import org.churchpresenter.bibleeditor.visibleHistory
 import org.churchpresenter.bibleeditor.wordDiff
 import org.churchpresenter.bibleedits.EditEntry
 import org.churchpresenter.bibleedits.kind
+import org.churchpresenter.hosanna.composables.button.SegmentedButton
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.interaction.rowClick
+import org.churchpresenter.hosanna.composables.model.SegmentedOption
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_close
 import org.churchpresenter.icons.generated.resources.ic_undo
@@ -83,18 +85,19 @@ internal fun HistoryPanel(state: BibleEditorState, now: Long, modifier: Modifier
                     iconSize = 11.dp,
                 )
             }
-            SegmentTrack(
-                listOf(
+            SegmentedButton(
+                options = listOf(
                     stringResource(Res.string.bible_editor_scope_chapter),
                     stringResource(Res.string.bible_editor_scope_bible),
                     stringResource(Res.string.bible_editor_scope_all),
-                ),
-                selected = state.historyScope.ordinal,
-                onSelect = { index ->
+                ).map { SegmentedOption(it) },
+                selectedIndex = state.historyScope.ordinal,
+                onSelectionChange = { index ->
                     state.historyScope = HistoryScope.entries[index]
                     if (state.historyScope != HistoryScope.CHAPTER) state.historyVerse = null
                 },
                 modifier = Modifier.padding(top = 10.dp).fillMaxWidth(),
+                fillWidth = true,
             )
             // Switching scope clears it, so a verse is only ever set while the chapter is listed.
             state.historyVerse?.let { VerseFilter(state, it) }

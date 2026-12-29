@@ -34,7 +34,6 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.interaction.buttonClick
 import org.churchpresenter.hosanna.composables.interaction.iconClick
-import org.churchpresenter.hosanna.composables.interaction.tabSelect
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.DefaultAppShapes
@@ -212,49 +211,6 @@ internal fun Pill(text: String, background: Color, ink: Color, modifier: Modifie
             fontSize = AppTheme.typography.overline.fontSize,
             fontWeight = FontWeight.ExtraBold,
         )
-    }
-}
-
-/** A row of segments, one selected, on a sunken track. */
-@Composable
-internal fun SegmentTrack(
-    labels: List<String>,
-    selected: Int,
-    onSelect: (Int) -> Unit,
-    modifier: Modifier = Modifier,
-    fontSize: TextUnit = TypeSizes.caption,
-) {
-    val colors = editorColors()
-    Row(
-        modifier
-            .clip(ButtonShape)
-            .background(colors.well)
-            .padding(3.dp),
-        horizontalArrangement = Arrangement.spacedBy(2.dp),
-    ) {
-        labels.forEachIndexed { index, label ->
-            val on = index == selected
-            val shape = AppTheme.shapes.s
-            Box(
-                Modifier
-                    .weight(1f)
-                    .keyboardFocusRing(shape)
-                    .height(28.dp)
-                    .clip(shape)
-                    .background(if (on) colors.raise else Color.Transparent)
-                    .tabSelect(selected = on, role = Role.Tab) { onSelect(index) },
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    label,
-                    fontSize = fontSize,
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 1,
-                    color = if (on) colors.ink else colors.dim,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-        }
     }
 }
 

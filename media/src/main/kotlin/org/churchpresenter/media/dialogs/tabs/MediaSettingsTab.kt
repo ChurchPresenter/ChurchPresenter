@@ -23,12 +23,13 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.presentation.AnimationType
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.model.NumberRange
 import org.churchpresenter.hosanna.composables.selection.CheckboxControl
+import org.churchpresenter.hosanna.composables.selection.Slider
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.sharedui.composables.SlimSlider
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.animation_crossfade
 import org.churchpresenter.strings.generated.resources.animation_fade
@@ -46,6 +47,11 @@ import org.churchpresenter.strings.generated.resources.transition_settings
 import org.churchpresenter.strings.generated.resources.unit_ms
 import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
+
+private val AUTO_SCROLL_SECONDS = NumberRange(min = 1.0, max = 30.0)
+
+/** A transition's length, in 50 ms steps. */
+private val TRANSITION_MILLIS = NumberRange(min = 100.0, max = 2000.0, step = 50.0)
 
 @Composable
 fun MediaSettingsTab(
@@ -93,16 +99,17 @@ private fun ColumnScope.SlideshowSection(
             color = AppTheme.colors.onSurface,
             modifier = Modifier.width(140.dp),
         )
-        SlimSlider(
-            value = settings.pictureSettings.autoScrollInterval,
+        Slider(
+            value = settings.pictureSettings.autoScrollInterval.toDouble(),
             onValueChange = { value ->
                 onSettingsChange { s ->
-                    s.copy(pictureSettings = s.pictureSettings.copy(autoScrollInterval = value))
+                    s.copy(pictureSettings = s.pictureSettings.copy(autoScrollInterval = value.toFloat()))
                 }
             },
-            valueRange = 1f..30f,
+            contentDescription = stringResource(Res.string.auto_scroll_interval),
+            range = AUTO_SCROLL_SECONDS,
             modifier = Modifier.weight(1f),
-            trailingLabel = "${settings.pictureSettings.autoScrollInterval.toInt()}" +
+            valueText = "${settings.pictureSettings.autoScrollInterval.toInt()}" +
                 stringResource(Res.string.seconds_suffix),
         )
     }
@@ -157,18 +164,18 @@ private fun ColumnScope.TransitionSection(
             color = AppTheme.colors.onSurface,
             modifier = Modifier.width(140.dp),
         )
-        SlimSlider(
-            value = settings.pictureSettings.transitionDuration,
-            onValueChange = { rawValue ->
-                // Snap to 50ms increments
-                val snappedValue = (rawValue / 50f).toInt() * 50f
+        Slider(
+            value = settings.pictureSettings.transitionDuration.toDouble(),
+            onValueChange = { picked ->
+                val snappedValue = picked.toFloat()
                 onSettingsChange { s ->
                     s.copy(pictureSettings = s.pictureSettings.copy(transitionDuration = snappedValue))
                 }
             },
-            valueRange = 100f..2000f,
+            contentDescription = stringResource(Res.string.transition_duration),
+            range = TRANSITION_MILLIS,
             modifier = Modifier.weight(1f),
-            trailingLabel = settings.pictureSettings.transitionDuration.toInt().toString() +
+            valueText = settings.pictureSettings.transitionDuration.toInt().toString() +
                 stringResource(Res.string.unit_ms),
         )
     }

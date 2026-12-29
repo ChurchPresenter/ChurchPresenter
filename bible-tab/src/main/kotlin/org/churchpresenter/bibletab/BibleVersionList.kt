@@ -1,8 +1,6 @@
 package org.churchpresenter.bibletab
 
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.TooltipArea
-import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -38,11 +36,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.churchpresenter.bible.bibleTitles
+import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.model.ChipSize
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.settings.BibleTranslationSettings
@@ -64,7 +64,6 @@ import org.churchpresenter.strings.generated.resources.bible_list_target_primary
 import org.churchpresenter.strings.generated.resources.bible_list_target_secondary
 import org.churchpresenter.strings.generated.resources.bible_list_title
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.components.RaisedFilterChip
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -125,22 +124,18 @@ private fun placeLabel(place: Int): String = when (place) {
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun PlaceChips(placeCount: Int, target: Int, onTargetChange: (Int) -> Unit) {
-    TooltipArea(
-        tooltip = { ListTooltip(stringResource(Res.string.bible_list_target_hint)) },
-        tooltipPlacement = TooltipPlacement.ComponentRect(Alignment.BottomCenter, offset = DpOffset(0.dp, 4.dp)),
-    ) {
+    Tooltip(text = stringResource(Res.string.bible_list_target_hint)) {
         // Numbered, so every place fits on one line however many the stack has.
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp),
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             repeat(placeCount) { place ->
-                RaisedFilterChip(
+                FilterChip(
+                    label = (place + 1).toString(),
                     selected = place == target,
-                    onClick = { onTargetChange(place) },
-                    label = {
-                        Text((place + 1).toString(), style = AppTheme.typography.captionSmall)
-                    },
+                    onSelectedChange = { onTargetChange(place) },
+                    size = ChipSize.Small,
                 )
             }
         }
@@ -168,11 +163,7 @@ private fun BibleVersionRows(
                 val (hover, hovered) = rememberRowHover()
                 val inTarget = entry.place == target
                 val colors = bibleRowColors(selected = inTarget || entry.fileName == highlighted, hovered = hovered)
-                TooltipArea(
-                    tooltip = { ListTooltip(stringResource(Res.string.bible_list_row_hint, entry.name, targetLabel)) },
-                    delayMillis = TOOLTIP_DELAY_MS,
-                    tooltipPlacement = TooltipPlacement.CursorPoint(offset = DpOffset(0.dp, 16.dp)),
-                ) {
+                Tooltip(text = stringResource(Res.string.bible_list_row_hint, entry.name, targetLabel)) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -245,18 +236,6 @@ private fun ListNotice(text: String) {
     )
 }
 
-@Composable
-private fun ListTooltip(text: String) {
-    Panel(color = AppTheme.colors.inverseSurface, shape = AppTheme.shapes.xs) {
-        Text(
-            text,
-            color = AppTheme.colors.inverseOnSurface,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-            style = AppTheme.typography.caption,
-        )
-    }
-}
-
 /** The Bibles card's width, and the drag handle beside it, as the book card has. */
 @Composable
 internal fun BibleVersionsColumn(
@@ -277,7 +256,6 @@ internal fun BibleVersionsColumn(
     }
 }
 
-private const val TOOLTIP_DELAY_MS = 900
 private const val BIBLE_LIST_WIDTH_DP = 190f
 private const val BIBLE_LIST_MIN_DP = 120f
 private const val BIBLE_LIST_MAX_DP = 360f

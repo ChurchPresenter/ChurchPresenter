@@ -1,7 +1,6 @@
 package org.churchpresenter.bibletab
 
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -63,7 +62,6 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ChipSize
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_close
 import org.churchpresenter.sharedui.composables.finalPassCombinedClickable
@@ -525,7 +523,7 @@ private fun FlagPillButton(
         }
     }
 
-    TooltipArea(tooltip = { EngineTooltip(if (enabled) tooltip else (disabledTooltip ?: tooltip)) }) {
+    Tooltip(text = if (enabled) tooltip else (disabledTooltip ?: tooltip)) {
         // A key that fills for a moment when pressed. With nothing live to describe it is shown but not
         // pressable, rather than swallowing clicks.
         FilterChip(
@@ -554,7 +552,7 @@ private fun EngineChip(
     tooltip: String,
     onClick: () -> Unit,
 ) {
-    TooltipArea(tooltip = { EngineTooltip(tooltip) }) {
+    Tooltip(text = tooltip) {
         FilterChip(
             label = label,
             selected = selected,
@@ -562,12 +560,5 @@ private fun EngineChip(
             icon = rememberVectorPainter(icon),
             size = ChipSize.Small,
         )
-    }
-}
-
-@Composable
-private fun EngineTooltip(text: String) {
-    Panel(shadowElevation = 4.dp, color = AppTheme.colors.surfaceVariant) {
-        Text(text = text, style = AppTheme.typography.caption, modifier = Modifier.padding(8.dp))
     }
 }

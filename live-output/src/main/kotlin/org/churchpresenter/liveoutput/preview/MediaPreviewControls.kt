@@ -22,12 +22,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.NumberRange
+import org.churchpresenter.hosanna.composables.selection.Slider
 import org.churchpresenter.icons.generated.resources.ic_pause
 import org.churchpresenter.icons.generated.resources.ic_play
-import org.churchpresenter.sharedui.composables.SlimSlider
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.pause
 import org.churchpresenter.strings.generated.resources.play
+import org.churchpresenter.strings.generated.resources.position
 import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -36,6 +38,9 @@ import org.churchpresenter.icons.generated.resources.Res as IconRes
 // The media transport under a preview showing a video: play, pause, seek and the audio level.
 
 private const val AUDIO_LEVEL_COLOR = 0xFF4CAF50
+
+/** How far one arrow press seeks. */
+private const val SEEK_STEP_MS = 1000.0
 
 @Composable
 internal fun AnimatedEqualizer() {
@@ -96,12 +101,13 @@ internal fun MediaPreviewControls(
         )
 
         if (duration > 0) {
-            SlimSlider(
-                value = currentPosition.toFloat(),
+            Slider(
+                value = currentPosition.toDouble(),
                 onValueChange = { onSeekTo(it.toLong()) },
-                valueRange = 0f..duration.toFloat(),
+                contentDescription = stringResource(Res.string.position),
                 modifier = Modifier.weight(1f),
-                trailingLabel = formatTime(currentPosition),
+                range = NumberRange(0.0, duration.toDouble(), step = SEEK_STEP_MS),
+                valueText = formatTime(currentPosition),
             )
         } else {
             Spacer(modifier = Modifier.weight(1f))

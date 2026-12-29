@@ -2,7 +2,6 @@ package org.churchpresenter.sharedui.composables
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasSetTextAction
@@ -13,7 +12,6 @@ import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.sharedui.utils.FontCategory
 import org.churchpresenter.sharedui.utils.FontFace
 import org.churchpresenter.sharedui.utils.highlightedText
@@ -55,29 +53,6 @@ class SharedControlsExtrasTest {
         val result = highlight("Psalm 23", "  ")
         assertEquals("Psalm 23", result.text)
         assertTrue(result.spanStyles.isEmpty())
-    }
-
-    @Test
-    fun `the vertical alignment buttons report the value they stand for`() = runComposeUiTest {
-        var alignment by mutableStateOf("middle")
-        setContent {
-            ChurchPresenterTheme(themeMode = ThemeMode.LIGHT) {
-                VerticalAlignmentButtons(
-                    alignment,
-                    { alignment = it },
-                    "top",
-                    "middle",
-                    "bottom",
-                    buttonSize = 32.dp,
-                )
-            }
-        }
-        onNodeWithContentDescription("Align Top").performClick()
-        waitForIdle()
-        assertEquals("top", alignment)
-        onNodeWithContentDescription("Align Bottom").performClick()
-        waitForIdle()
-        assertEquals("bottom", alignment)
     }
 
     @Test

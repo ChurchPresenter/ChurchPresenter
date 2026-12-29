@@ -16,8 +16,8 @@ import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -199,24 +199,12 @@ class MediaSettingsTabTest {
 
     // ── Sliders ───────────────────────────────────────────────────────────────
 
-    /**
-     * Taps a slider track at [fraction] of its width.
-     *
-     * The track is a bare `Box` with pointer input and no semantics, so it cannot be matched. It sits
-     * between the row's fixed 140dp label and the value read-out at the trailing end, with
-     * `Arrangement.spacedBy(10.dp)` before that read-out — so both edges come from the measured
-     * bounds of those two text nodes rather than from a fixed coordinate.
-     */
-    private fun ComposeUiTest.tapSlider(rowLabel: String, valueLabel: String, fraction: Float) {
+    /** Taps the slider of [rowLabel] at [fraction] of its width. */
+    private fun ComposeUiTest.tapSlider(rowLabel: String, fraction: Float) {
         waitForIdle()
-        val label = onNodeWithText(rowLabel, substring = true).fetchSemanticsNode()
-        val readout = onNodeWithText(valueLabel).fetchSemanticsNode()
-        val left = label.boundsInRoot.right
-        val right = readout.boundsInRoot.left - 10f * label.layoutInfo.density.density
-        val y = readout.boundsInRoot.center.y
-        assertTrue(right > left, "the slider track must have measurable width (left=$left right=$right)")
-
-        onRoot().performTouchInput { click(Offset(left + (right - left) * fraction, y)) }
+        onNodeWithContentDescription(rowLabel).performTouchInput {
+            click(Offset(width * fraction.coerceIn(0f, 1f), center.y))
+        }
         waitForIdle()
     }
 
@@ -225,7 +213,7 @@ class MediaSettingsTabTest {
         val harness = showTab()
         val before = harness.current.pictureSettings
 
-        tapSlider("Auto-scroll interval:", "5s", fraction = 1f)
+        tapSlider("Auto-scroll interval:", fraction = 1f)
 
         assertEquals(30f, harness.current.pictureSettings.autoScrollInterval, "the range tops out at 30s")
         onNodeWithText("30s").assertExists("and the read-out follows immediately")
@@ -240,7 +228,7 @@ class MediaSettingsTabTest {
     fun `tapping the near end of the interval slider selects the shortest interval`() = runComposeUiTest {
         val harness = showTab(AppSettings(pictureSettings = PictureSettings(autoScrollInterval = 20f)))
 
-        tapSlider("Auto-scroll interval:", "20s", fraction = 0f)
+        tapSlider("Auto-scroll interval:", fraction = 0f)
 
         assertEquals(1f, harness.current.pictureSettings.autoScrollInterval, "the range starts at 1s")
         onNodeWithText("1s").assertExists()
@@ -250,7 +238,7 @@ class MediaSettingsTabTest {
     fun `tapping the middle of the interval slider lands between the ends`() = runComposeUiTest {
         val harness = showTab()
 
-        tapSlider("Auto-scroll interval:", "5s", fraction = 0.5f)
+        tapSlider("Auto-scroll interval:", fraction = 0.5f)
 
         val interval = harness.current.pictureSettings.autoScrollInterval
         assertTrue(interval > 1f && interval < 30f, "a mid-track tap lands inside the range, was $interval")
@@ -261,7 +249,7 @@ class MediaSettingsTabTest {
         val harness = showTab()
         val before = harness.current.pictureSettings
 
-        tapSlider("Transition Duration:", "500ms", fraction = 1f)
+        tapSlider("Transition Duration:", fraction = 1f)
 
         assertEquals(2000f, harness.current.pictureSettings.transitionDuration, "the range tops out at 2000ms")
         onNodeWithText("2000ms").assertExists()
@@ -276,7 +264,7 @@ class MediaSettingsTabTest {
     fun `tapping the near end of the transition slider selects the shortest duration`() = runComposeUiTest {
         val harness = showTab(AppSettings(pictureSettings = PictureSettings(transitionDuration = 1200f)))
 
-        tapSlider("Transition Duration:", "1200ms", fraction = 0f)
+        tapSlider("Transition Duration:", fraction = 0f)
 
         assertEquals(100f, harness.current.pictureSettings.transitionDuration, "the range starts at 100ms")
         onNodeWithText("100ms").assertExists()
@@ -287,7 +275,7 @@ class MediaSettingsTabTest {
         val harness = showTab()
 
         // A third of the way along the track is a raw value the snap has to round down.
-        tapSlider("Transition Duration:", "500ms", fraction = 1f / 3f)
+        tapSlider("Transition Duration:", fraction = 1f / 3f)
 
         val duration = harness.current.pictureSettings.transitionDuration
         assertEquals(0f, duration % 50f, "every duration the slider produces is a multiple of 50ms, was $duration")

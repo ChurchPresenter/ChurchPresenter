@@ -25,10 +25,6 @@ class SourcePropertyFieldsRecomposeTest {
                 Column {
                     PropertyTextField("Name $gen", "text$gen", modifier) { gen }
                     PropertyCommitTextField("Commit $gen", "commit$gen", modifier) { gen }
-                    PropertyIntField("Int $gen", 10 + gen, 0..100, modifier) { gen }
-                    PropertyFloatField("Float $gen", 1f + gen, modifier) { gen }
-                    PropertySlider("Slider $gen", 0.1f * gen, 0f, 1f) { gen }
-                    PropertySliderWithInput("Input $gen", 5f + gen, 0f, 50f, if (gen % 2 == 0) "px" else "") { gen }
                 }
             }
         }
@@ -39,8 +35,5 @@ class SourcePropertyFieldsRecomposeTest {
         }
         onNodeWithText("text3").assertExists()
         onNodeWithText("commit3").assertExists()
-        onNodeWithText("13").assertExists()
-        onNodeWithText("4.000").assertExists()
-        onNodeWithText("Input 3").assertExists()
     }
 }

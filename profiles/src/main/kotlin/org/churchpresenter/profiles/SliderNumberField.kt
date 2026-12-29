@@ -9,20 +9,22 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.model.NumberRange
+import org.churchpresenter.hosanna.composables.selection.Slider
 import org.churchpresenter.sharedui.composables.NumberSettingsTextField
-import org.churchpresenter.sharedui.composables.SlimSlider
 import kotlin.math.roundToInt
 
 private val DEFAULT_FIELD_WIDTH = 70.dp
 
 /**
- * A [SlimSlider] paired with a [NumberSettingsTextField] reading and writing the same value --
+ * A slider paired with a [NumberSettingsTextField] reading and writing the same value --
  * for a range (like a reference-pixel offset) where a plain text field alone hides that negative
  * values are allowed and how far the range actually reaches. The slider makes both visible at a
  * glance; the field stays for anyone who wants to type an exact number, including a negative one.
  */
 @Composable
 fun SliderNumberField(
+    name: String,
     value: Int,
     range: IntRange,
     onValueChange: (Int) -> Unit,
@@ -34,11 +36,14 @@ fun SliderNumberField(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        SlimSlider(
-            value = value.toFloat(),
+        Slider(
+            value = value.toDouble(),
             onValueChange = { onValueChange(it.roundToInt()) },
-            valueRange = range.first.toFloat()..range.last.toFloat(),
+            contentDescription = name,
             modifier = Modifier.weight(1f),
+            range = NumberRange(range.first.toDouble(), range.last.toDouble()),
+            // A range either side of zero fills from the middle.
+            centered = range.first < 0,
         )
         NumberSettingsTextField(
             modifier = Modifier.width(fieldWidth),

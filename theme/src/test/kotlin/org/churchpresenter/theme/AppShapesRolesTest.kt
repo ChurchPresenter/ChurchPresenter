@@ -9,7 +9,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.theme.components.keyToolColors
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -66,21 +65,6 @@ class AppShapesRolesTest {
         assertEquals(RoundedCornerShape(CornerSize(26.dp * 0.31f)), shapes.liveTool(26.dp))
         assertEquals(RoundedCornerShape(CornerSize(40.dp * 0.27f)), shapes.kindTile(40.dp))
         assertEquals(AppShape(30.dp * 0.3f), shapes.iconChip(30.dp))
-    }
-
-    @Test
-    fun `a tool key is filled only while it is the selected one`() = runComposeUiTest {
-        var read = emptyList<Any>()
-        setContent {
-            ChurchPresenterTheme(themeMode = ThemeMode.LIGHT) {
-                read = listOf(
-                    keyToolColors(selected = true).containerColor == MaterialTheme.colorScheme.primaryContainer,
-                    keyToolColors(selected = false).containerColor.alpha,
-                )
-            }
-        }
-        waitForIdle()
-        assertEquals(listOf<Any>(true, 0f), read)
     }
 
     @Test

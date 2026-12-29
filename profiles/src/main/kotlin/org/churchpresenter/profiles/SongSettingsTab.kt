@@ -254,6 +254,7 @@ private fun TitleSlideNumberPlacement(
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             ControlColumn(stringResource(Res.string.song_number_offset_x), Modifier.weight(1f)) {
                 SliderNumberField(
+                    name = stringResource(Res.string.song_number_offset_x),
                     value = offset.xPercent,
                     range = SongNumberOffset.PERCENT_RANGE,
                     onValueChange = { v ->
@@ -266,6 +267,7 @@ private fun TitleSlideNumberPlacement(
             }
             ControlColumn(stringResource(Res.string.song_number_offset_y), Modifier.weight(1f)) {
                 SliderNumberField(
+                    name = stringResource(Res.string.song_number_offset_y),
                     value = offset.yPercent,
                     range = SongNumberOffset.PERCENT_RANGE,
                     onValueChange = { v ->
@@ -456,6 +458,7 @@ private fun SongNumberOffsetControls(
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         ControlColumn(stringResource(Res.string.song_number_offset_x), Modifier.weight(1f)) {
             SliderNumberField(
+                name = stringResource(Res.string.song_number_offset_x),
                 value = offset.xPercent,
                 range = SongNumberOffset.PERCENT_RANGE,
                 onValueChange = { value ->
@@ -474,6 +477,7 @@ private fun SongNumberOffsetControls(
         }
         ControlColumn(stringResource(Res.string.song_number_offset_y), Modifier.weight(1f)) {
             SliderNumberField(
+                name = stringResource(Res.string.song_number_offset_y),
                 value = offset.yPercent,
                 range = SongNumberOffset.PERCENT_RANGE,
                 onValueChange = { value ->
