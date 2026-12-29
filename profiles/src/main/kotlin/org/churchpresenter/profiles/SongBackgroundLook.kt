@@ -78,7 +78,7 @@ internal fun SongBackgroundLookColumn(
                 )
                 Text(
                     text = songBackgroundMeta(background),
-                    fontSize = AppTheme.typography.micro.fontSize,
+                    style = AppTheme.typography.micro,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     color = AppTheme.colors.onSurfaceVariant,

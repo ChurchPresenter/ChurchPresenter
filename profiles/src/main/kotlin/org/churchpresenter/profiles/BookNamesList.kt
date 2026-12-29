@@ -113,7 +113,7 @@ internal fun BookList(
         Box(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
             Text(
                 stringResource(Res.string.book_names_no_match),
-                fontSize = AppTheme.typography.label.fontSize,
+                style = AppTheme.typography.body,
                 color = AppTheme.colors.onSurfaceVariant,
             )
         }
@@ -165,14 +165,14 @@ private fun BookRow(
         modifier = Modifier
             .fillMaxWidth()
             .background(if (overridden) accent.copy(alpha = OVERRIDDEN_ROW_ALPHA) else Color.Transparent, BUTTON_SHAPE)
-            .padding(horizontal = 8.dp, vertical = 3.dp),
+            .padding(horizontal = 8.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(COLUMN_GAP),
     ) {
         Text(
             id.toString(),
             modifier = Modifier.width(NUMBER_WIDTH),
-            fontSize = AppTheme.typography.caption.fontSize,
+            style = AppTheme.typography.caption,
             color = AppTheme.colors.onSurfaceVariant,
         )
         BookTitle(localizedName, englishName, Modifier.weight(SOURCE_WEIGHT))
@@ -202,7 +202,7 @@ private fun BookTitle(localizedName: String, englishName: String, modifier: Modi
     Column(modifier = modifier) {
         Text(
             localizedName,
-            fontSize = AppTheme.typography.label.fontSize,
+            style = AppTheme.typography.body,
             color = AppTheme.colors.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -210,7 +210,7 @@ private fun BookTitle(localizedName: String, englishName: String, modifier: Modi
         if (englishName != localizedName) {
             Text(
                 englishName,
-                fontSize = AppTheme.typography.captionSmall.fontSize,
+                style = AppTheme.typography.captionSmall,
                 color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
