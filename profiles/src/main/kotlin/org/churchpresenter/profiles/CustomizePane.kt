@@ -17,6 +17,7 @@ internal enum class CustomizePane {
     BIBLE,
     SONGS,
     BACKGROUND,
+    SLIDES,
     CAPTIONS,
     SUBTITLES,
     QA,
@@ -42,6 +43,7 @@ internal fun customizePanes(displayMode: String): List<CustomizePane> =
             CustomizePane.BIBLE,
             CustomizePane.SONGS,
             CustomizePane.BACKGROUND,
+            CustomizePane.SLIDES,
             CustomizePane.CAPTIONS,
             CustomizePane.SUBTITLES,
             CustomizePane.QA,
@@ -113,6 +115,7 @@ internal fun stylePanesFor(profile: OutputProfile): List<CustomizePane> =
             CustomizePane.BIBLE -> profile.showBible
             CustomizePane.SONGS -> profile.showSongs
             CustomizePane.BACKGROUND -> styleElementsFor(pane, profile).isNotEmpty()
+            CustomizePane.SLIDES -> profile.look.media.pictures
             CustomizePane.CAPTIONS -> profile.look.captions
             CustomizePane.SUBTITLES -> profile.look.media.subtitles
             CustomizePane.QA -> profile.look.slide.qa

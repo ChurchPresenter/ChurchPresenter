@@ -80,6 +80,10 @@ fun LowerThirdLayout(
             content()
         }
         placement == LowerThirdPlacement.IN_BAND -> Box(Modifier.fillMaxSize()) {
+            // A picture or slide with a background carries its wash above the band too, as a verse does.
+            profile.slideBackdropFor(mode)?.config?.let { config ->
+                AboveBandFill(resolveAboveBand(appSettings.backgroundSettings, config), bandFraction, showBackground)
+            }
             Box(
                 modifier = Modifier
                     .fillMaxWidth()

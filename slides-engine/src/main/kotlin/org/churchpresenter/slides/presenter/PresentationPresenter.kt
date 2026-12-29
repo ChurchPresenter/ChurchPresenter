@@ -1,25 +1,35 @@
 package org.churchpresenter.slides.presenter
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
 import org.churchpresenter.core.models.presentation.AnimationType
 import org.churchpresenter.presentationengine.model.Direction
 import org.churchpresenter.presentationengine.model.LayerState
 import org.churchpresenter.presentationengine.model.TransitionType
 import org.churchpresenter.settings.utils.Constants
+import androidx.compose.ui.graphics.Canvas as BitmapCanvas
 
+/** How long a frame stays up before it counts as settled, past the clock's own frame interval. */
+private const val FRAME_SETTLE_MS = 150L
 private const val REVEAL_RIGHT = 2
 private const val REVEAL_BOTTOM = 3
 private const val CENTER_FRACTION = 0.5f
@@ -41,6 +51,7 @@ fun PresentationPresenter(
     animationType: AnimationType = AnimationType.FADE,
     outputRole: String = Constants.OUTPUT_ROLE_NORMAL,
     frozen: Boolean = false,
+    ground: SlideGround = SlideGround(),
     modifier: Modifier = Modifier,
 ) {
     if (frame == null || frozen) {
@@ -52,6 +63,8 @@ fun PresentationPresenter(
             slideOffset = slideOffset,
             animationType = animationType,
             outputRole = outputRole,
+            // Blanked by the operator: black, over any background.
+            ground = if (frozen) SlideGround() else ground,
         )
         return
     }
@@ -62,9 +75,32 @@ fun PresentationPresenter(
         return
     }
 
-    Canvas(modifier = modifier.fillMaxSize().background(Color.Black)) {
+    val keyed = rememberKeyed(frame, ground.key, settleMs = FRAME_SETTLE_MS) { frame.toBitmap() }
+    if (keyed != null) {
+        Image(
+            bitmap = keyed,
+            contentDescription = null,
+            modifier = modifier.fillMaxSize().background(ground.behind),
+            contentScale = ContentScale.Fit,
+            filterQuality = FilterQuality.High,
+        )
+        return
+    }
+    Canvas(modifier = modifier.fillMaxSize().background(ground.behind).colorKey(ground.key)) {
         drawAnimatedFrame(frame)
     }
+}
+
+/** The frame as one picture, at its own size. */
+private fun PresentationFrame.toBitmap(): ImageBitmap {
+    val bitmap = ImageBitmap(frameWidthPx, frameHeightPx)
+    CanvasDrawScope().draw(
+        density = Density(1f),
+        layoutDirection = LayoutDirection.Ltr,
+        canvas = BitmapCanvas(bitmap),
+        size = Size(frameWidthPx.toFloat(), frameHeightPx.toFloat()),
+    ) { drawAnimatedFrame(this@toBitmap) }
+    return bitmap
 }
 
 private fun DrawScope.drawAnimatedFrame(frame: PresentationFrame) {

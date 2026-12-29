@@ -56,6 +56,7 @@ fun PicturePresenter(
     outputRole: String = Constants.OUTPUT_ROLE_NORMAL,
     /** How each picture meets the output -- `PictureSettings.scaleMode`, through `contentScale`. */
     contentScale: ContentScale = ContentScale.Fit,
+    ground: SlideGround = SlideGround(),
 ) {
     val isKey = outputRole == Constants.OUTPUT_ROLE_KEY
     val windowInfo = LocalWindowInfo.current
@@ -74,14 +75,14 @@ fun PicturePresenter(
         // Crossfade: both images visible simultaneously, old fades out as new fades in
         animationType == AnimationType.CROSSFADE && previousImagePath != null -> {
             Box(
-                modifier = modifier.fillMaxSize().background(Color.Black).clipToBounds(),
+                modifier = modifier.fillMaxSize().background(ground.behind).clipToBounds(),
                 contentAlignment = Alignment.Center,
             ) {
                 Box(modifier = Modifier.fillMaxSize().graphicsLayer { alpha = 1f - transitionAlpha }) {
-                    ImageContent(previousImagePath, contentScale)
+                    ImageContent(previousImagePath, contentScale, ground)
                 }
                 Box(modifier = Modifier.fillMaxSize().graphicsLayer { alpha = transitionAlpha }) {
-                    ImageContent(imagePath, contentScale)
+                    ImageContent(imagePath, contentScale, ground)
                 }
             }
         }
@@ -89,17 +90,17 @@ fun PicturePresenter(
         // Slide Left: new image slides in from the right, old slides out to the left
         animationType == AnimationType.SLIDE_LEFT && previousImagePath != null -> {
             Box(
-                modifier = modifier.fillMaxSize().background(Color.Black).clipToBounds(),
+                modifier = modifier.fillMaxSize().background(ground.behind).clipToBounds(),
                 contentAlignment = Alignment.Center,
             ) {
                 Box(modifier = Modifier.fillMaxSize().graphicsLayer { translationX = -slideOffset * screenWidthPx }) {
-                    ImageContent(previousImagePath, contentScale)
+                    ImageContent(previousImagePath, contentScale, ground)
                 }
                 Box(
                     modifier = Modifier.fillMaxSize()
                         .graphicsLayer { translationX = (1f - slideOffset) * screenWidthPx },
                 ) {
-                    ImageContent(imagePath, contentScale)
+                    ImageContent(imagePath, contentScale, ground)
                 }
             }
         }
@@ -107,17 +108,17 @@ fun PicturePresenter(
         // Slide Right: new image slides in from the left, old slides out to the right
         animationType == AnimationType.SLIDE_RIGHT && previousImagePath != null -> {
             Box(
-                modifier = modifier.fillMaxSize().background(Color.Black).clipToBounds(),
+                modifier = modifier.fillMaxSize().background(ground.behind).clipToBounds(),
                 contentAlignment = Alignment.Center,
             ) {
                 Box(modifier = Modifier.fillMaxSize().graphicsLayer { translationX = slideOffset * screenWidthPx }) {
-                    ImageContent(previousImagePath, contentScale)
+                    ImageContent(previousImagePath, contentScale, ground)
                 }
                 Box(
                     modifier = Modifier.fillMaxSize()
                         .graphicsLayer { translationX = -(1f - slideOffset) * screenWidthPx },
                 ) {
-                    ImageContent(imagePath, contentScale)
+                    ImageContent(imagePath, contentScale, ground)
                 }
             }
         }
@@ -127,18 +128,18 @@ fun PicturePresenter(
             Box(
                 modifier = modifier
                     .fillMaxSize()
-                    .background(Color.Black)
+                    .background(ground.behind)
                     .alpha(transitionAlpha),
                 contentAlignment = Alignment.Center,
             ) {
-                ImageContent(imagePath, contentScale)
+                ImageContent(imagePath, contentScale, ground)
             }
         }
     }
 }
 
 @Composable
-private fun ImageContent(currentImagePath: String?, contentScale: ContentScale) {
+private fun ImageContent(currentImagePath: String?, contentScale: ContentScale, ground: SlideGround) {
     if (currentImagePath != null) {
         // Use actual presenter window size so image is never loaded larger than what's displayed
         val windowInfo = LocalWindowInfo.current
@@ -151,14 +152,17 @@ private fun ImageContent(currentImagePath: String?, contentScale: ContentScale) 
         val loaded = rememberPicture(key)
 
         when (loaded) {
-            null -> Unit // still decoding: the black behind shows, never the failure text
-            is LoadedPicture.Decoded -> Image(
-                bitmap = loaded.bitmap,
-                contentDescription = stringResource(Res.string.presented_image),
-                modifier = Modifier.fillMaxSize(),
-                contentScale = contentScale,
-                colorFilter = null,
-            )
+            null -> Unit // still decoding: what is behind shows, never the failure text
+            is LoadedPicture.Decoded -> {
+                val keyed = rememberKeyed(loaded.bitmap, ground.key) { loaded.bitmap }
+                Image(
+                    bitmap = keyed ?: loaded.bitmap,
+                    contentDescription = stringResource(Res.string.presented_image),
+                    modifier = Modifier.fillMaxSize().colorKey(ground.key.takeIf { keyed == null }),
+                    contentScale = contentScale,
+                    colorFilter = null,
+                )
+            }
             LoadedPicture.Failed -> Text(
                 text = stringResource(Res.string.failed_to_load_image),
                 style = MaterialTheme.typography.headlineMedium,
@@ -261,6 +265,7 @@ fun SlidePresenter(
     slideOffset: Float = 1f,
     animationType: AnimationType = AnimationType.FADE,
     outputRole: String = Constants.OUTPUT_ROLE_NORMAL,
+    ground: SlideGround = SlideGround(),
 ) {
     val isKey = outputRole == Constants.OUTPUT_ROLE_KEY
     val windowInfo = LocalWindowInfo.current
@@ -277,48 +282,48 @@ fun SlidePresenter(
 
         animationType == AnimationType.CROSSFADE && previousSlide != null -> {
             Box(
-                modifier = modifier.fillMaxSize().background(Color.Black).clipToBounds(),
+                modifier = modifier.fillMaxSize().background(ground.behind).clipToBounds(),
                 contentAlignment = Alignment.Center,
             ) {
                 Box(modifier = Modifier.fillMaxSize().graphicsLayer { alpha = 1f - transitionAlpha }) {
-                    SlideBitmapContent(previousSlide)
+                    SlideBitmapContent(previousSlide, ground)
                 }
                 Box(modifier = Modifier.fillMaxSize().graphicsLayer { alpha = transitionAlpha }) {
-                    SlideBitmapContent(slide)
+                    SlideBitmapContent(slide, ground)
                 }
             }
         }
 
         animationType == AnimationType.SLIDE_LEFT && previousSlide != null -> {
             Box(
-                modifier = modifier.fillMaxSize().background(Color.Black).clipToBounds(),
+                modifier = modifier.fillMaxSize().background(ground.behind).clipToBounds(),
                 contentAlignment = Alignment.Center,
             ) {
                 Box(modifier = Modifier.fillMaxSize().graphicsLayer { translationX = -slideOffset * screenWidthPx }) {
-                    SlideBitmapContent(previousSlide)
+                    SlideBitmapContent(previousSlide, ground)
                 }
                 Box(
                     modifier = Modifier.fillMaxSize()
                         .graphicsLayer { translationX = (1f - slideOffset) * screenWidthPx },
                 ) {
-                    SlideBitmapContent(slide)
+                    SlideBitmapContent(slide, ground)
                 }
             }
         }
 
         animationType == AnimationType.SLIDE_RIGHT && previousSlide != null -> {
             Box(
-                modifier = modifier.fillMaxSize().background(Color.Black).clipToBounds(),
+                modifier = modifier.fillMaxSize().background(ground.behind).clipToBounds(),
                 contentAlignment = Alignment.Center,
             ) {
                 Box(modifier = Modifier.fillMaxSize().graphicsLayer { translationX = slideOffset * screenWidthPx }) {
-                    SlideBitmapContent(previousSlide)
+                    SlideBitmapContent(previousSlide, ground)
                 }
                 Box(
                     modifier = Modifier.fillMaxSize()
                         .graphicsLayer { translationX = -(1f - slideOffset) * screenWidthPx },
                 ) {
-                    SlideBitmapContent(slide)
+                    SlideBitmapContent(slide, ground)
                 }
             }
         }
@@ -327,30 +332,31 @@ fun SlidePresenter(
             Box(
                 modifier = modifier
                     .fillMaxSize()
-                    .background(Color.Black)
+                    .background(ground.behind)
                     .alpha(transitionAlpha),
                 contentAlignment = Alignment.Center,
             ) {
-                SlideBitmapContent(slide)
+                SlideBitmapContent(slide, ground)
             }
         }
     }
 }
 
 @Composable
-private fun SlideBitmapContent(slide: ImageBitmap?) {
+private fun SlideBitmapContent(slide: ImageBitmap?, ground: SlideGround) {
     if (slide != null) {
         // Get physical pixel dimensions of the presenter window
         val windowInfo = LocalWindowInfo.current
         val containerSize = windowInfo.containerSize
+        val keyed = rememberKeyed(slide, ground.key) { slide }
         Image(
-            bitmap = slide,
+            bitmap = keyed ?: slide,
             contentDescription = stringResource(Res.string.presented_slide),
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().colorKey(ground.key.takeIf { keyed == null }),
             contentScale = ContentScale.Fit,
             filterQuality = FilterQuality.High,
         )
     } else {
-        Box(modifier = Modifier.fillMaxSize().background(Color.Black))
+        Box(modifier = Modifier.fillMaxSize().background(ground.behind))
     }
 }

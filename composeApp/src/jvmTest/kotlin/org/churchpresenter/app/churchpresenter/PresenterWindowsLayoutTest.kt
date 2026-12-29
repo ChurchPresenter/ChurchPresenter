@@ -11,11 +11,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.WindowPosition
+import org.churchpresenter.core.models.bible.SelectedVerse
+import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.media.viewmodel.MediaViewModel
 import org.churchpresenter.settings.AppSettings
@@ -414,21 +419,48 @@ class PresenterWindowsLayoutTest {
             assertNull(rig.windows["Key Output 1"])
         }
 
-    @Test
-    fun `the key window follows the live mode with the crossfade on`() =
-        rig(
-            ProjectionSettings(
-                hideCursorOnOutputs = false,
-                screenAssignments = listOf(ScreenAssignment(targetDisplay = 1, keyTargetDisplay = 2)),
+    /** The key window's fade from a verse to a song, on a profile whose crossfade is [crossfade]. */
+    private fun keyFromVerseToSong(crossfade: Boolean, midway: ComposeUiTest.() -> Unit) = rig(
+        ProjectionSettings(
+            hideCursorOnOutputs = false,
+            outputProfiles = listOf(
+                OutputProfile(id = "main", bibleSettings = BibleSettings(crossfade = crossfade)),
             ),
-            base = AppSettings(bibleSettings = BibleSettings(crossfade = true)),
-        ) { rig ->
-            rig.manager.setPresentingMode(Presenting.BIBLE)
-            waitForIdle()
-            rig.manager.setPresentingMode(Presenting.LYRICS)
-            waitForIdle()
-            assertEquals(Presenting.LYRICS, rig.manager.slideContent.value)
-            onNodeWithTag("Key Output 1").assertExists()
+            screenAssignments = listOf(
+                ScreenAssignment(targetDisplay = 1, keyTargetDisplay = 2, activeProfileId = "main"),
+            ),
+        ),
+    ) { rig ->
+        rig.manager.setSelectedVerses(listOf(SelectedVerse(bookName = "John", chapter = 3, verseText = VERSE)))
+        rig.manager.setLyricSection(LyricSection(title = "Hymn", lines = listOf(LYRIC)))
+        rig.manager.setPresentingMode(Presenting.BIBLE)
+        waitForIdle()
+        onKey(VERSE).assertExists()
+        mainClock.autoAdvance = false
+        rig.manager.setPresentingMode(Presenting.LYRICS)
+        mainClock.advanceTimeBy(CROSSFADE_MIDWAY_MS)
+        midway()
+        mainClock.autoAdvance = true
+        waitForIdle()
+        onKey(VERSE).assertDoesNotExist()
+        onKey(LYRIC).assertExists()
+    }
+
+    private fun ComposeUiTest.onKey(text: String) =
+        onNode(hasText(text, substring = true) and hasAnyAncestor(hasTestTag("Key Output 1")), useUnmergedTree = true)
+
+    @Test
+    fun `the key window crossfades from a verse to a song when its profile does`() =
+        keyFromVerseToSong(crossfade = true) {
+            onKey(VERSE).assertExists()
+            onKey(LYRIC).assertExists()
+        }
+
+    @Test
+    fun `the key window cuts from a verse to a song when its profile does not crossfade`() =
+        keyFromVerseToSong(crossfade = false) {
+            onKey(VERSE).assertDoesNotExist()
+            onKey(LYRIC).assertExists()
         }
 
     @Test
@@ -448,3 +480,6 @@ class PresenterWindowsLayoutTest {
 }
 
 private const val SIMULATED_SAVE_WAIT_MS = 600L
+private const val CROSSFADE_MIDWAY_MS = 200L
+private const val VERSE = "For God so loved the world"
+private const val LYRIC = "Amazing grace"

@@ -57,6 +57,7 @@ dependencies {
     testImplementation(testFixtures(project(":omt")))
     // DeckLinkComposeOutputTest drives the output over a fake card.
     testImplementation(testFixtures(project(":canvas-engine")))
+    testImplementation(testFixtures(project(":slides-engine")))
     testImplementation(libs.compose.uiTestJunit4)
     testImplementation(libs.compose.uiTest)
     testImplementation(libs.kotlinx.coroutines.test)

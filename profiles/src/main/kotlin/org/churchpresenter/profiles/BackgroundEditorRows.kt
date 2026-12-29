@@ -73,6 +73,23 @@ internal fun BackgroundSurfaceRows(
     val onConfig: (BackgroundConfig) -> Unit = { updated ->
         onSettingsChange { s -> s.copy(backgroundSettings = s.backgroundSettings.withConfigFor(scope, updated)) }
     }
+    BackgroundConfigRows(scope, settings, config, onConfig, onSettingsChange, includeLottie, lottiePickerHere)
+}
+
+/**
+ * [BackgroundSurfaceRows] for a [config] kept anywhere, written back through [onConfig]. [scope] says
+ * only which types and rows its shape offers; [onSettingsChange] takes the stock photo keys.
+ */
+@Composable
+internal fun BackgroundConfigRows(
+    scope: BackgroundScope,
+    settings: AppSettings,
+    config: BackgroundConfig,
+    onConfig: (BackgroundConfig) -> Unit,
+    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
+    includeLottie: Boolean,
+    lottiePickerHere: Boolean,
+) {
     val types = scope.typeOptions().filter {
         // "Default" is the row above this one ([ContentBackgroundGroup]'s Profile default); the
         // default lower third's "Follow default" is a real choice of its own and stays.

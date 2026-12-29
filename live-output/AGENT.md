@@ -14,8 +14,9 @@ What is on air, and everything that puts it on a screen or a wire:
   (`showMessage`, `MessageExpiry`), `Props`, `ClearGroups` (with `clearFromOperator`) and
   `LayerClearing`, drawn by `MessageCue` and `PropsCue`;
 - the output windows' content (`PresenterScreen`, `PresenterOutputContent`, `PresenterModeContent`,
-  `OutputLayers`, `CueTextContent`/`CueMediaContent`) and the transitions that drive them
-  (`PresenterTransitionEffects`, `TransitionLogic`, `AnnouncementLogic`, `LottieBandEffects`, and
+  `OutputLayers`, `OutputBackgroundLayer` -- the full-screen background, drawn outside the crossfade
+  between content types so one both sides share plays on -- and `CueTextContent`/`CueMediaContent`)
+  and the transitions that drive them (`PresenterTransitionEffects`, `TransitionLogic`, `AnnouncementLogic`, `LottieBandEffects`, and
   `TitleSlideEffects` -- a song title slide's own Lottie on a clock of its own); `AnnouncementExpiry`
   (an announcement's Show For seconds) and `SongPage` (the next song page or verses on air takes
   the overlays over it down, as slide content going live does);

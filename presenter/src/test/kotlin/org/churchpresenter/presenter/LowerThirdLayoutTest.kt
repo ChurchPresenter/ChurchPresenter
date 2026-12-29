@@ -14,11 +14,15 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.BackgroundConfig
 import org.churchpresenter.settings.BackgroundSettings
 import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.LowerThirdPlacement
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.PlaceableContent
+import org.churchpresenter.settings.SlideBackdrop
+import org.churchpresenter.settings.SlideBackdrops
+import org.churchpresenter.settings.SlideBackgroundSource
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.models.Presenting
 import java.awt.image.BufferedImage
@@ -174,4 +178,36 @@ class LowerThirdLayoutTest {
         )
         assertRgb(Color.Yellow, above, "the picture must be drawn above the band")
     }
+
+    // ── The wash above a picture or slide in the band (#1264) ───────────────────────────────────
+
+    private fun inBand(backdrop: SlideBackdrop) = lowerThird.copy(
+        lowerThirdPlacements = PlaceableContent.entries.associateWith { LowerThirdPlacement.IN_BAND },
+        slideBackdrops = SlideBackdrops(pictures = backdrop),
+    )
+
+    private val washed = SlideBackdrop(
+        SlideBackgroundSource.OWN_BACKGROUND,
+        BackgroundConfig(aboveBandType = Constants.BACKGROUND_COLOR, aboveBandColor = "#0000FF"),
+    )
+
+    @Test
+    fun `a slide with its own background draws its wash above the band`() {
+        listOf(Presenting.PICTURES, Presenting.PRESENTATION).forEach { mode ->
+            assertEquals(Color.Blue to CONTENT, render(mode, inBand(washed)), "$mode")
+        }
+    }
+
+    @Test
+    fun `a slide with no background leaves the area above the band alone`() = assertEquals(
+        OUTSIDE to CONTENT,
+        render(
+            Presenting.PRESENTATION,
+            inBand(washed.copy(backgroundSource = SlideBackgroundSource.NO_BACKGROUND)),
+        ),
+    )
+
+    @Test
+    fun `other content in the band takes no wash from the slides`() =
+        assertEquals(OUTSIDE to CONTENT, render(Presenting.MEDIA, inBand(washed)))
 }

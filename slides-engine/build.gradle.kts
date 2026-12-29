@@ -25,6 +25,7 @@ dependencies {
     implementation(libs.compose.material3)
 
     testImplementation(kotlin("test"))
+    testFixturesImplementation(project(":settings"))
     testImplementation(testFixtures(project(":shared-ui")))
     testImplementation(testFixtures(project(":diagnostics")))
     testImplementation(testFixtures(project(":presentation-engine")))

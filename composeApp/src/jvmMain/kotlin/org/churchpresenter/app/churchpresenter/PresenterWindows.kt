@@ -48,6 +48,9 @@ import org.churchpresenter.liveoutput.DeckLinkComposeOutput
 import org.churchpresenter.liveoutput.HeldOutputFrame
 import org.churchpresenter.liveoutput.IdentifyScreenOverlay
 import org.churchpresenter.liveoutput.MessageExpiry
+import org.churchpresenter.liveoutput.OutputBackgroundLayer
+import org.churchpresenter.liveoutput.OutputSurface
+import org.churchpresenter.liveoutput.OutputSurfaceKind
 import org.churchpresenter.liveoutput.OverlayModes
 import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.liveoutput.PresenterModeContent
@@ -347,7 +350,7 @@ internal data class OutputEnvironment(
 /**
  * Crossfades [content] between modes as the real outputs do: only when the Bible or song settings
  * crossfade and neither side is NONE, over [crossfadeMs]; otherwise it cuts. The overlays are drawn
- * by [content] too, over it.
+ * by [content] too, over it. The background is drawn below, apart from the crossfade.
  */
 @Composable
 private fun CrossfadedOutput(
@@ -356,6 +359,8 @@ private fun CrossfadedOutput(
     effectiveMode: Presenting,
     crossfadeMs: Int,
     outputSettings: AppSettings,
+    outputRole: String,
+    showBg: Boolean,
     content: @Composable (Presenting) -> Unit,
 ) {
     var prevEffectiveMode by remember { mutableStateOf(effectiveMode) }
@@ -366,6 +371,19 @@ private fun CrossfadedOutput(
         prevEffectiveMode,
     )
     if (effectiveMode != prevEffectiveMode) prevEffectiveMode = effectiveMode
+    OutputBackgroundLayer(
+        mode = effectiveMode,
+        surface = OutputSurface(
+            kind = OutputSurfaceKind.WINDOW,
+            profile = profile,
+            appSettings = outputSettings,
+            presenterManager = presenterManager,
+            outputRole = outputRole,
+            showBg = showBg,
+            showBackgroundOverride = true,
+        ),
+        modeChangeMs = if (screenCrossfadeActive) crossfadeMs else 0,
+    )
     Crossfade(
         targetState = effectiveMode,
         animationSpec = if (screenCrossfadeActive) tween(crossfadeMs) else snap(),
@@ -397,6 +415,7 @@ private fun OutputModeContent(
         outputRole = outputRole,
         showBg = showBg,
         showBackgroundOverride = true,
+        backgroundBelow = true,
     )
 }
 
@@ -511,6 +530,8 @@ private fun DeckLinkOutputs(
                 slot.effectiveMode,
                 slot.crossfadeMs,
                 slot.outputSettings,
+                deckLinkRole,
+                showsOutputBackground(slot.profile),
             ) { mode ->
                 OutputModeContent(
                     mode,
@@ -538,6 +559,8 @@ private fun DeckLinkOutputs(
                 slot.effectiveMode,
                 slot.crossfadeMs,
                 slot.outputSettings,
+                Constants.OUTPUT_ROLE_KEY,
+                showsOutputBackground(slot.profile),
             ) { mode ->
                 OutputModeContent(
                     mode,
@@ -658,6 +681,8 @@ private fun ScreenOutputs(
                     slot.effectiveMode,
                     slot.crossfadeMs,
                     slot.outputSettings,
+                    primaryRole,
+                    showBg,
                 ) { mode ->
                     OutputModeContent(mode, slot.profile, slot.outputSettings, primaryRole, showBg, env)
                 }
@@ -738,6 +763,8 @@ private fun KeyOutputWindow(
                         slot.effectiveMode,
                         slot.crossfadeMs,
                         slot.outputSettings,
+                        Constants.OUTPUT_ROLE_KEY,
+                        showsOutputBackground(slot.profile),
                     ) { mode ->
                         OutputModeContent(
                             mode,

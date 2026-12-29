@@ -27,6 +27,7 @@ import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.liveoutput.OutputBackgroundLayer
 import org.churchpresenter.liveoutput.OutputLayers
 import org.churchpresenter.liveoutput.OutputSurface
 import org.churchpresenter.liveoutput.OutputSurfaceKind
@@ -137,6 +138,7 @@ internal fun PreviewMode(
             mediaViewModel = LocalMediaViewModel.current,
             sttManager = sttManager,
             qrCodeUrl = qaUrl,
+            backgroundBelow = true,
         ),
     )
 }
@@ -379,6 +381,20 @@ internal fun PreviewModeLayers(
                 )
             }
         }
+    }
+    if (drawsSlide) {
+        OutputBackgroundLayer(
+            mode = effectiveMode,
+            surface = OutputSurface(
+                kind = OutputSurfaceKind.PREVIEW,
+                profile = profile,
+                appSettings = outputSettings,
+                presenterManager = presenterManager,
+                outputRole = primaryRole,
+                showBg = showsBackground,
+            ),
+            modeChangeMs = previewCrossfadeMs(outputSettings),
+        )
     }
     if (drawsSlide && effectiveMode != Presenting.NONE && showsContent) {
         Crossfade(

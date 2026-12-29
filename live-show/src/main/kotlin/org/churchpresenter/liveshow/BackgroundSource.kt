@@ -4,4 +4,6 @@ package org.churchpresenter.liveshow
 enum class BackgroundSource {
     BIBLE,
     SONGS,
+    PICTURES,
+    PRESENTATION,
 }

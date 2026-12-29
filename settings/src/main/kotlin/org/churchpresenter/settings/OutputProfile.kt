@@ -111,6 +111,8 @@ data class OutputProfile(
     val pictureScaleMode: OutputScaleMode = OutputScaleMode.FIT,
     /** How a video meets this output's shape: fit, fill or stretch. */
     val mediaScaleMode: OutputScaleMode = OutputScaleMode.FIT,
+    /** What is behind pictures and presentation slides; none, so black, until one is chosen. */
+    val slideBackdrops: SlideBackdrops = SlideBackdrops(),
     /** Whether a website shows here in its desktop or mobile layout, or as the Web tab's button says. */
     val webPageView: WebPageView = WebPageView.FOLLOW_WEB_TAB,
     /**

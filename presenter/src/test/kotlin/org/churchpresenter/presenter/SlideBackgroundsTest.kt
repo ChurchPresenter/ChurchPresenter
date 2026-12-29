@@ -27,11 +27,19 @@ import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BackgroundConfig
 import org.churchpresenter.settings.BackgroundSettings
 import org.churchpresenter.settings.BibleSettings
+import org.churchpresenter.settings.ContentRegion
+import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.SlideBackdrop
+import org.churchpresenter.settings.SlideBackdrops
+import org.churchpresenter.settings.SlideBackgroundSource
 import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.settings.withTitleSlideBackground
+import org.churchpresenter.sharedui.models.Presenting
 import kotlin.math.abs
 import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /**
@@ -97,16 +105,18 @@ class SlideBackgroundsTest {
         isLowerThird: Boolean = false,
         alpha: Float = 1f,
         clearing: Boolean = false,
-    ) = BibleSlideBackground(
-        modifier = Modifier,
-        selectedVerses = verses,
-        appSettings = appSettings,
-        isLowerThird = isLowerThird,
-        outputRole = Constants.OUTPUT_ROLE_NORMAL,
-        transitionAlpha = alpha,
-        clearing = clearing,
-        showBackground = true,
-        bibleTranslations = emptyList(),
+    ) = OutputBackground(
+        BibleBackdrop(
+            region = null,
+            selectedVerses = verses,
+            appSettings = appSettings,
+            isLowerThird = isLowerThird,
+            outputRole = Constants.OUTPUT_ROLE_NORMAL,
+            transitionAlpha = alpha,
+            clearing = clearing,
+            showBackground = true,
+            bibleTranslations = emptyList(),
+        ),
     )
 
     @Composable
@@ -115,14 +125,16 @@ class SlideBackgroundsTest {
         isLowerThird: Boolean = false,
         appSettings: AppSettings = settings(),
     ) =
-        SongSlideBackground(
-            modifier = Modifier,
-            lyricSection = section,
-            appSettings = appSettings,
-            isLowerThird = isLowerThird,
-            transitionAlpha = 1f,
-            clearing = false,
-            showBackground = true,
+        OutputBackground(
+            SongBackdrop(
+                region = null,
+                lyricSection = section,
+                appSettings = appSettings,
+                isLowerThird = isLowerThird,
+                transitionAlpha = 1f,
+                clearing = false,
+                showBackground = true,
+            ),
         )
 
     // ── Bible ───────────────────────────────────────────────────────────────────────────────────
@@ -244,6 +256,91 @@ class SlideBackgroundsTest {
         }
         return corner
     }
+
+    // ── Pictures and slides (#1264) ─────────────────────────────────────────────────────────────
+
+    @Composable
+    private fun Slide(source: SlideBackgroundSource, isLowerThird: Boolean = false, showBackground: Boolean = true) {
+        val redDefault = settings().let {
+            it.copy(
+                backgroundSettings = it.backgroundSettings.copy(
+                    defaultBackgroundType = Constants.BACKGROUND_COLOR,
+                    defaultBackgroundColor = "#CC2200",
+                    defaultLowerThirdBackgroundType = Constants.BACKGROUND_COLOR,
+                    defaultLowerThirdBackgroundColor = "#CC2200",
+                ),
+            )
+        }
+        OutputBackground(
+            SlideContentBackdrop(SlideBackdrop(source, colour("#336699")), redDefault, isLowerThird, showBackground),
+        )
+    }
+
+    @Test
+    fun `a slide's background is the one chosen for it`() {
+        assertColour(under, drawn { Slide(SlideBackgroundSource.NO_BACKGROUND) }, "none")
+        assertColour(red, drawn { Slide(SlideBackgroundSource.PROFILE_DEFAULT) }, "the default")
+        assertColour(blue, drawn { Slide(SlideBackgroundSource.OWN_BACKGROUND) }, "its own")
+    }
+
+    @Test
+    fun `on a lower third the default is the lower third's`() =
+        assertColour(red, drawn { Slide(SlideBackgroundSource.PROFILE_DEFAULT, isLowerThird = true) }, "the default")
+
+    @Test
+    fun `an output that draws no backgrounds draws none behind a slide`() = assertColour(
+        Color.Black,
+        drawn { Slide(SlideBackgroundSource.OWN_BACKGROUND, showBackground = false) },
+        "backgrounds off",
+    )
+
+    @Test
+    fun `only pictures and slides have a backdrop of this kind`() {
+        val own = SlideBackdrop(SlideBackgroundSource.OWN_BACKGROUND)
+        val profile = OutputProfile(slideBackdrops = SlideBackdrops(false, SlideBackdrop(), own))
+        assertEquals(SlideBackdrop(), profile.slideBackdropFor(Presenting.PICTURES))
+        assertEquals(own, profile.slideBackdropFor(Presenting.PRESENTATION))
+        assertNull(profile.slideBackdropFor(Presenting.BIBLE))
+    }
+
+    // ── One background, kept or changed ─────────────────────────────────────────────────────────
+
+    @Test
+    fun `a change of content kind takes the new background over the time it is given`() {
+        listOf(0, 200).forEach { changeMs ->
+            var kind by mutableStateOf("song")
+            var shown by mutableStateOf(blue)
+            val corner = drawn(body = {
+                kind = "slide"
+                shown = red
+            }) {
+                OutputBackground(OutputBackdrop(solid(shown)), kind, changeMs)
+            }
+            assertColour(red, corner, "after $changeMs ms")
+        }
+    }
+
+    @Test
+    fun `one taken down leaves nothing, and one put up again is drawn`() {
+        var backdrop by mutableStateOf<OutputBackdrop?>(null)
+        val up = OutputBackdrop(solid(blue), fadeInMs = 100)
+        assertColour(blue, drawn(body = { backdrop = up }) { OutputBackground(backdrop) }, "put up")
+        assertColour(under, drawn(body = { backdrop = null }) { OutputBackground(backdrop) }, "taken down")
+    }
+
+    @Test
+    fun `one placed in part of the output leaves the rest alone`() {
+        val right = ContentRegion(xOffsetPercent = 50, widthPercent = 50)
+        val placed = OutputBackdrop(solid(blue), region = right)
+        assertColour(under, drawn { OutputBackground(placed) }, "outside its region")
+    }
+
+    private fun solid(color: Color) = ResolvedBackground(
+        type = Constants.BACKGROUND_COLOR,
+        imagePath = "",
+        videoPath = "",
+        color = color,
+    )
 
     // ── The presenters, over a background layer ─────────────────────────────────────────────────
 

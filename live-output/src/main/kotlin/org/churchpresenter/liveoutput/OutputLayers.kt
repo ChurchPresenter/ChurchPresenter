@@ -52,13 +52,15 @@ class OutputSurface(
     /** The lower third every window shares, parsed once; the other outputs parse their own. */
     val lottieComposition: LottieComposition? = null,
     val onAnnouncementFinished: () -> Unit = {},
+    /** Whether the output draws [OutputBackgroundLayer] itself, below what this surface draws. */
+    val backgroundBelow: Boolean = false,
 )
 
 /**
  * Draws the layers [mode] puts on air, bottom to top, each through [CueContent].
  *
  * Program is still derived from the single live mode ([legacyProgram]): one content layer, plus the
- * background layer under Bible and songs. The layers are emitted straight into the caller's
+ * background layer under Bible, songs, pictures and slides. The layers are emitted straight into the caller's
  * container -- a box in every output -- so they stack in [Layer] order, and a lone layer lays out
  * exactly as its presenter did on its own.
  */
@@ -69,6 +71,8 @@ fun OutputLayers(mode: Presenting, surface: OutputSurface) {
         derivedStateOf { legacyProgram(mode, presenterManager) }
     }
     Layer.entries.forEach { layer ->
+        // A lower third's background is always its own to draw: [OutputBackgroundLayer] leaves it alone.
+        if (layer == Layer.BACKGROUND && surface.backgroundBelow && !surface.profile.isLowerThird) return@forEach
         program[layer]?.let { cue -> key(layer) { CueContent(cue, surface) } }
     }
 }

@@ -7,6 +7,7 @@ import androidx.compose.material.icons.filled.ClosedCaption
 import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.Slideshow
 import androidx.compose.material.icons.filled.Subtitles
 import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material.icons.filled.Tune
@@ -28,6 +29,7 @@ import org.churchpresenter.strings.generated.resources.profile_nav_content
 import org.churchpresenter.strings.generated.resources.profile_nav_general
 import org.churchpresenter.strings.generated.resources.profile_nav_live_captions
 import org.churchpresenter.strings.generated.resources.profile_nav_profile
+import org.churchpresenter.strings.generated.resources.profile_nav_slides
 import org.churchpresenter.strings.generated.resources.profile_nav_stage_layout
 import org.churchpresenter.strings.generated.resources.profile_outputs_group
 import org.churchpresenter.strings.generated.resources.setup_rail_appearance
@@ -97,6 +99,7 @@ internal fun CustomizePane.navLabel(): String = when (this) {
     CustomizePane.BIBLE -> stringResource(Res.string.bible)
     CustomizePane.SONGS -> stringResource(Res.string.songs)
     CustomizePane.BACKGROUND -> stringResource(Res.string.background)
+    CustomizePane.SLIDES -> stringResource(Res.string.profile_nav_slides)
     CustomizePane.CAPTIONS -> stringResource(Res.string.profile_nav_live_captions)
     CustomizePane.SUBTITLES -> stringResource(Res.string.media_subtitles)
     CustomizePane.QA -> stringResource(Res.string.tab_qa)
@@ -114,6 +117,7 @@ internal val ProfilePage.icon: ImageVector
             CustomizePane.BIBLE -> Icons.AutoMirrored.Filled.MenuBook
             CustomizePane.SONGS -> Icons.Filled.MusicNote
             CustomizePane.BACKGROUND -> Icons.Filled.Wallpaper
+            CustomizePane.SLIDES -> Icons.Filled.Slideshow
             CustomizePane.CAPTIONS -> Icons.Filled.ClosedCaption
             CustomizePane.SUBTITLES -> Icons.Filled.Subtitles
             CustomizePane.QA -> Icons.Filled.Forum

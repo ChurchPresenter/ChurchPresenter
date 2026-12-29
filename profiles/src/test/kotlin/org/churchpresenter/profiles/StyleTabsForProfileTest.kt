@@ -25,6 +25,7 @@ class StyleTabsForProfileTest {
                 CustomizePane.BIBLE,
                 CustomizePane.SONGS,
                 CustomizePane.BACKGROUND,
+                CustomizePane.SLIDES,
                 CustomizePane.CAPTIONS,
                 CustomizePane.SUBTITLES,
                 CustomizePane.QA,
@@ -52,7 +53,7 @@ class StyleTabsForProfileTest {
                 captions = false,
             )
         }
-        assertEquals(listOf(CustomizePane.BACKGROUND), stylePanesFor(narrowed))
+        assertEquals(listOf(CustomizePane.BACKGROUND, CustomizePane.SLIDES), stylePanesFor(narrowed))
     }
 
     @Test
