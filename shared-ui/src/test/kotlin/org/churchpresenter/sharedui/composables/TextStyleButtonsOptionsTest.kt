@@ -7,7 +7,6 @@ import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
-import androidx.compose.ui.unit.dp
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -22,7 +21,7 @@ class TextStyleButtonsOptionsTest {
                 TextStyleButtons(
                     bold = false, italic = false, underline = false, shadow = false,
                     onBoldChange = {}, onItalicChange = {}, onUnderlineChange = {}, onShadowChange = {},
-                    modifier = Modifier, buttonSize = 32.dp,
+                    modifier = Modifier,
                     strikethrough = true, onStrikethroughChange = { changes += it },
                     showShadow = false, showUnderline = true,
                 )

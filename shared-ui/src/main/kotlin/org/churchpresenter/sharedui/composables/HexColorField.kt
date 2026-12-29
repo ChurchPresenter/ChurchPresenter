@@ -1,8 +1,14 @@
 package org.churchpresenter.sharedui.composables
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import kotlinx.coroutines.delay
 import org.churchpresenter.hosanna.composables.field.ColorField
 import org.churchpresenter.hosanna.composables.model.ColorFieldLabels
 import org.churchpresenter.settings.utils.Constants
@@ -35,9 +41,23 @@ fun HexColorField(
     modifier: Modifier = Modifier,
     allowOpacity: Boolean = false,
 ) {
+    // Dragging in the picker reports every color on the way; only the one it rests on is kept as recent.
+    var picked by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(picked) {
+        picked?.let {
+            delay(RECENT_SETTLE_MILLIS)
+            RecentColors.add(it)
+        }
+    }
     ColorField(
         color = hexFieldColor(color),
-        onColorChange = { picked -> picked?.let { onColorChange(hexFieldHex(it, allowOpacity)) } },
+        onColorChange = { chosen ->
+            chosen?.let {
+                val hex = hexFieldHex(it, allowOpacity)
+                picked = hex
+                onColorChange(hex)
+            }
+        },
         label = label,
         labels = ColorFieldLabels(
             pick = stringResource(Res.string.dialog_choose_color),
@@ -49,6 +69,7 @@ fun HexColorField(
         ),
         modifier = modifier,
         allowOpacity = allowOpacity,
+        recentColors = RecentColors.colors.mapNotNull(::cpTryParseHex),
     )
 }
 
@@ -67,5 +88,6 @@ internal fun hexFieldHex(color: Color, keepAlpha: Boolean): String {
     return if (!keepAlpha || alpha == MAX_CHANNEL) rgb else "#%02X".format(alpha) + rgb.removePrefix("#")
 }
 
+private const val RECENT_SETTLE_MILLIS = 800L
 private const val MAX_CHANNEL = 255
 private const val NO_OPACITY_BLACK = "#00000000"

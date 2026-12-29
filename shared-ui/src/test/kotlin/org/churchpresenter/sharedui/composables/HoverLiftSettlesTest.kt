@@ -6,14 +6,13 @@ import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.isSelectable
-import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.v2.runComposeUiTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
 /**
- * A segment that rises under the pointer rises where it is drawn, never where it is hit.
+ * An alignment button that rises under the pointer rises where it is drawn, never where it is hit.
  *
  * Done as a `graphicsLayer` translation, the rise moved the hit area with the picture, so a pointer
  * resting within the step of the bottom edge left the segment as it rose and was under it again as
@@ -44,19 +43,6 @@ class HoverLiftSettlesTest {
         }
     }
 
-    private fun ComposeUiTest.segments() = setContent {
-        MaterialTheme {
-            SegmentedButton(
-                items = listOf(
-                    SegmentedButtonItem("a", "A", testTag = CHOSEN),
-                    SegmentedButtonItem("b", "B", testTag = UNCHOSEN),
-                ),
-                selectedValue = "a",
-                onValueChange = {},
-            )
-        }
-    }
-
     private fun ComposeUiTest.alignment() = setContent {
         MaterialTheme {
             HorizontalAlignmentButtons(
@@ -67,18 +53,6 @@ class HoverLiftSettlesTest {
                 rightValue = "right",
             )
         }
-    }
-
-    @Test
-    fun `an unchosen segment rises where it is drawn, not where it is hit`() = runComposeUiTest {
-        segments()
-        assertHitAreaStaysPut { onNodeWithTag(UNCHOSEN) }
-    }
-
-    @Test
-    fun `the chosen segment rises where it is drawn, not where it is hit`() = runComposeUiTest {
-        segments()
-        assertHitAreaStaysPut { onNodeWithTag(CHOSEN) }
     }
 
     @Test
@@ -95,8 +69,6 @@ class HoverLiftSettlesTest {
     }
 
     private companion object {
-        const val CHOSEN = "chosen"
-        const val UNCHOSEN = "unchosen"
         const val LEFT = "left"
         const val HALF_PIXEL = 0.5f
         const val FRAMES = 6

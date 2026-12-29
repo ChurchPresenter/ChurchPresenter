@@ -51,4 +51,5 @@ class SegmentedOption(
     val iconOnly: Boolean = false,
     val enabled: Boolean = true,
     val modifier: Modifier = Modifier,
+    val tooltip: String? = null,
 )

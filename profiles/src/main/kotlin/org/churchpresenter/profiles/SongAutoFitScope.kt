@@ -3,15 +3,11 @@ package org.churchpresenter.profiles
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.settings.SongSettings
-import org.churchpresenter.sharedui.composables.SegmentedButton
-import org.churchpresenter.sharedui.composables.SegmentedButtonItem
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.auto_fit_scope
 import org.churchpresenter.strings.generated.resources.auto_fit_scope_slide
 import org.churchpresenter.strings.generated.resources.auto_fit_scope_song
-import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 
 /** Whether Auto fits each slide on its own on [lowerThird]'s output, rather than the whole song. */
@@ -38,19 +34,16 @@ internal const val AUTO_FIT_SCOPE_TAG = "song_auto_fit_scope"
 @Composable
 internal fun AutoFitScopeControl(eachSlide: Boolean, onEachSlideChange: (Boolean) -> Unit) =
     ControlColumn(stringResource(Res.string.auto_fit_scope), labelInsideControl = true) {
-        SegmentedButton(
-            items = listOf(
-                SegmentedButtonItem(false, stringResource(Res.string.auto_fit_scope_song)),
-                SegmentedButtonItem(true, stringResource(Res.string.auto_fit_scope_slide)),
+        RowSegmented(
+            options = listOf(
+                RowOption(false, stringResource(Res.string.auto_fit_scope_song)),
+                RowOption(true, stringResource(Res.string.auto_fit_scope_slide)),
             ),
-            selectedValue = eachSlide,
-            onValueChange = onEachSlideChange,
-            buttonWidth = SCOPE_BUTTON_WIDTH,
-            buttonHeight = 30.dp,
-            fontSize = AppTheme.typography.captionSmall.fontSize,
+            selected = eachSlide,
+            onSelect = onEachSlideChange,
             modifier = Modifier.testTag(AUTO_FIT_SCOPE_TAG),
+            compact = true,
         )
     }
 
 /** Wide enough for "Whole song" without an ellipsis. */
-private val SCOPE_BUTTON_WIDTH = 86.dp

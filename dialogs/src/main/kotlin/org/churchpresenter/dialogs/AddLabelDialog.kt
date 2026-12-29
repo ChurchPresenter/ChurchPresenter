@@ -22,7 +22,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
-import org.churchpresenter.sharedui.composables.ColorPickerField
+import org.churchpresenter.sharedui.composables.HexColorField
 import org.churchpresenter.sharedui.composables.LabelColorColumns
 import org.churchpresenter.sharedui.composables.LabelColors
 import org.churchpresenter.sharedui.composables.RecentLabelColors
@@ -232,6 +232,6 @@ private fun LabelColorRow(label: String, color: String, onColorChange: (String) 
             style = AppTheme.typography.body,
             color = AppTheme.colors.onSurface,
         )
-        ColorPickerField(color = color, onColorChange = onColorChange)
+        HexColorField(label = "", color = color, onColorChange = onColorChange)
     }
 }

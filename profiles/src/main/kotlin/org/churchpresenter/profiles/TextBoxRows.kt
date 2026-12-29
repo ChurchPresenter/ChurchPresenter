@@ -7,10 +7,7 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.settings.TextBox
 import org.churchpresenter.settings.TextBoxOptions
 import org.churchpresenter.settings.TextBoxOverflow
-import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.bottom
-import org.churchpresenter.strings.generated.resources.middle
 import org.churchpresenter.strings.generated.resources.output_profile_shape_height
 import org.churchpresenter.strings.generated.resources.output_profile_shape_width
 import org.churchpresenter.strings.generated.resources.percent_suffix
@@ -38,7 +35,6 @@ import org.churchpresenter.strings.generated.resources.profile_box_sub
 import org.churchpresenter.strings.generated.resources.profile_box_vertical
 import org.churchpresenter.strings.generated.resources.profile_box_x
 import org.churchpresenter.strings.generated.resources.profile_box_y
-import org.churchpresenter.strings.generated.resources.top
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
@@ -79,15 +75,7 @@ internal fun TextBoxRows(
     )
     if (!box.enabled) return
     SettingsRow(Res.string.profile_box_vertical, paths = boxPaths) {
-        RowSegmented(
-            options = listOf(
-                RowOption(Constants.TOP, stringResource(Res.string.top)),
-                RowOption(Constants.MIDDLE, stringResource(Res.string.middle)),
-                RowOption(Constants.BOTTOM, stringResource(Res.string.bottom)),
-            ),
-            selected = box.vertical,
-            onSelect = { onBox(box.copy(vertical = it)) },
-        )
+        RowVerticalAlignment(box.vertical, { onBox(box.copy(vertical = it)) })
     }
     SettingsRow(Res.string.profile_box_overflow, paths = boxPaths) {
         RowSegmented(

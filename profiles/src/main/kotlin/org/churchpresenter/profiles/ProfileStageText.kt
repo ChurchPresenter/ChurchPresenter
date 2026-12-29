@@ -2,21 +2,15 @@ package org.churchpresenter.profiles
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.settings.StageMonitorSettings
 import org.churchpresenter.settings.StageMonitorStyleZone
 import org.churchpresenter.settings.StageMonitorZoneStyle
 import org.churchpresenter.settings.toZone
-import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.composables.ShadowDetailRow
 import org.churchpresenter.sharedui.composables.TextStyleButtons
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.utils.rememberSystemFonts
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.bottom
-import org.churchpresenter.strings.generated.resources.center
-import org.churchpresenter.strings.generated.resources.left
-import org.churchpresenter.strings.generated.resources.middle
 import org.churchpresenter.strings.generated.resources.profile_group_text
 import org.churchpresenter.strings.generated.resources.profile_stage_zone_background
 import org.churchpresenter.strings.generated.resources.profile_text_alignment
@@ -28,13 +22,10 @@ import org.churchpresenter.strings.generated.resources.profile_text_size
 import org.churchpresenter.strings.generated.resources.profile_text_size_unit
 import org.churchpresenter.strings.generated.resources.profile_text_style
 import org.churchpresenter.strings.generated.resources.profile_vertical_alignment
-import org.churchpresenter.strings.generated.resources.right
-import org.churchpresenter.strings.generated.resources.top
 import org.jetbrains.compose.resources.stringResource
 
 private val STAGE_FONT_SIZES = 8..200
 private const val STAGE_SIZE_STEP = 2
-private val STAGE_STYLE_BUTTON = 26.dp
 
 /**
  * TEXT: how one zone's words look, picked on the strip above -- or by clicking the zone in the
@@ -125,7 +116,6 @@ private fun StageStyleRows(
             onUnderlineChange = { v -> write { copy(underline = v) } },
             onShadowChange = { v -> write { copy(shadow = v) } },
             showShadow = false,
-            buttonSize = STAGE_STYLE_BUTTON,
             outline = style.outline,
             onOutlineChange = { v -> write { copy(outline = v) } },
             backdrop = style.backdrop,
@@ -133,29 +123,13 @@ private fun StageStyleRows(
         )
     }
     SettingsRow(Res.string.profile_text_alignment, paths = path("horizontalAlignment")) {
-        RowSegmented(
-            options = listOf(
-                RowOption(Constants.LEFT, stringResource(Res.string.left)),
-                RowOption(Constants.CENTER, stringResource(Res.string.center)),
-                RowOption(Constants.RIGHT, stringResource(Res.string.right)),
-            ),
-            selected = style.horizontalAlignment,
-            onSelect = { v -> write { copy(horizontalAlignment = v) } },
-        )
+        RowHorizontalAlignment(style.horizontalAlignment, { v -> write { copy(horizontalAlignment = v) } })
     }
     SettingsRow(
         Res.string.profile_vertical_alignment,
         paths = path("verticalAlignment"),
     ) {
-        RowSegmented(
-            options = listOf(
-                RowOption(Constants.TOP, stringResource(Res.string.top)),
-                RowOption(Constants.MIDDLE, stringResource(Res.string.middle)),
-                RowOption(Constants.BOTTOM, stringResource(Res.string.bottom)),
-            ),
-            selected = style.verticalAlignment,
-            onSelect = { v -> write { copy(verticalAlignment = v) } },
-        )
+        RowVerticalAlignment(style.verticalAlignment, { v -> write { copy(verticalAlignment = v) } })
     }
     // Songs cannot be routed full screen, so only the layout's own zones can ever draw a chart.
     if (zone != StageMonitorStyleZone.FULL_SCREEN) {

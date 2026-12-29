@@ -13,10 +13,11 @@ import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.SkikoComposeUiTest
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.hasTextExactly
 import androidx.compose.ui.test.onAllNodesWithTag
-import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -209,7 +210,7 @@ internal fun SkikoComposeUiTest.followBackground() {
  * groups come first, so 0 is the Text group's where Position repeats the same words.
  */
 internal fun ComposeUiTest.segment(label: String, nth: Int = 0): SemanticsNodeInteraction =
-    onAllNodes(hasTextExactly(label) and hasClickAction())[nth]
+    onAllNodes((hasTextExactly(label) or hasContentDescription(label)) and hasClickAction())[nth]
 
 /** Opens [page] from the section list. */
 internal fun ComposeUiTest.openProfilePage(page: ProfilePage) {
@@ -262,7 +263,7 @@ internal fun AppSettings.overrides(scope: BackgroundScope, id: String = PROFILE_
  * `performScrollTo` fails outright on a node with no scrollable ancestor rather than doing nothing.
  */
 internal fun SkikoComposeUiTest.chooseSegment(option: String, scroll: Boolean = true, nth: Int = 0) {
-    val node = onAllNodesWithText(option)[nth]
+    val node = onAllNodes(hasText(option) or hasContentDescription(option))[nth]
     if (scroll) node.performScrollTo()
     node.performClick()
     waitForIdle()

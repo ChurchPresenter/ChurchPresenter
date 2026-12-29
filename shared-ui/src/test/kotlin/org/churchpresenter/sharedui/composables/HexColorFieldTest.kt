@@ -66,4 +66,20 @@ class HexColorFieldTest {
         waitForIdle()
         assertEquals("#80445566", stored)
     }
+
+    @Test
+    fun `a color settled on is remembered as recent`() = runComposeUiTest {
+        var stored by mutableStateOf("#112233")
+        setContent {
+            ChurchPresenterTheme(themeMode = ThemeMode.LIGHT) { HexColorField("Fill", stored, { stored = it }) }
+        }
+        onNode(hasSetTextAction() and hasText("#112233")).performTextReplacement("#0A1B2C")
+        mainClock.advanceTimeBy(RECENT_WAIT)
+        waitForIdle()
+        assertEquals("#0A1B2C", RecentColors.colors.first())
+    }
+
+    private companion object {
+        const val RECENT_WAIT = 2_000L
+    }
 }

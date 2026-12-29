@@ -37,10 +37,12 @@ import org.churchpresenter.hosanna.composables.model.TextAlignment
 import org.churchpresenter.hosanna.composables.model.TextStyleToggle
 import org.churchpresenter.icons.generated.resources.ic_playlist_add
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.BackingToggle
 import org.churchpresenter.sharedui.composables.DragHandle
 import org.churchpresenter.sharedui.composables.FontSettingsDropdown
 import org.churchpresenter.sharedui.composables.HexColorField
 import org.churchpresenter.sharedui.composables.NumberSettingsTextField
+import org.churchpresenter.sharedui.composables.OutlineToggle
 import org.churchpresenter.sharedui.composables.SettingsScrollbar
 import org.churchpresenter.sharedui.composables.SettingsScrollbarGutter
 import org.churchpresenter.sharedui.composables.bibleListCard
@@ -338,14 +340,14 @@ private fun AnnouncementsTabScope.AnnouncementsFormattingBar(viewModel: Announce
             contentDescription = { styleNames[it].orEmpty() },
             shown = ANNOUNCEMENT_TEXT_STYLES,
         )
-        AnnouncementOutlineToggle(
+        OutlineToggle(
             outline = viewModel.outline,
             onOutlineChange = { updated ->
                 viewModel.outline = updated
                 viewModel.saveToSettings(onSettingsChange)
             },
         )
-        AnnouncementBackingToggle(
+        BackingToggle(
             backdrop = viewModel.backdrop,
             onBackdropChange = { updated ->
                 viewModel.backdrop = updated

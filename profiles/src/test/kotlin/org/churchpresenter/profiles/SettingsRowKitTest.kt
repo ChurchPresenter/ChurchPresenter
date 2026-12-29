@@ -136,17 +136,6 @@ class SettingsRowKitTest {
     }
 
     @Test
-    fun `segments wrap onto as many lines as the room needs, and none make no lines`() {
-        assertEquals(emptyList(), segmentLines(emptyList(), 100.dp))
-        assertEquals(listOf(2, 1), segmentLines(listOf(40.dp, 40.dp, 40.dp), 100.dp))
-        assertEquals(
-            listOf(1, 1),
-            segmentLines(listOf(150.dp, 150.dp), 100.dp),
-            "a segment wider than the room still gets a line",
-        )
-    }
-
-    @Test
     fun `a compact segmented row picks its option, and one with no options draws nothing`() = runComposeUiTest {
         var picked by mutableStateOf("a")
         setContent {

@@ -1,17 +1,13 @@
 package org.churchpresenter.profiles
 
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.presenter.SongStyleTarget
 import org.churchpresenter.presenter.isLowerThird
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.sharedui.composables.SegmentedButton
-import org.churchpresenter.sharedui.composables.SegmentedButtonItem
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.song_language_both
-import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -75,9 +71,6 @@ private fun AppSettings.mapSongModes(
     ),
 )
 
-/** Wide enough for "Language 2" without an ellipsis. */
-private val LANGUAGE_BUTTON_WIDTH = 88.dp
-
 /** The All / Language 1-4 switch for [target]'s output, shared by both views of the tab. */
 @Composable
 internal fun SongLanguageScopeButtons(
@@ -99,24 +92,22 @@ internal fun SongLanguageScopeButtons(
     onOutputModeChange: ((String) -> Unit)? = null,
 ) {
     val song = settings.songSettings
-    SegmentedButton(
-        items = listOf(
-            SegmentedButtonItem(Constants.SONG_LANG_BOTH, stringResource(Res.string.song_language_both)),
-            SegmentedButtonItem(Constants.SONG_LANG_PRIMARY, SongStyleLanguage.PRIMARY.placeName(song)),
-            SegmentedButtonItem(Constants.SONG_LANG_SECONDARY, SongStyleLanguage.SECONDARY.placeName(song)),
-            SegmentedButtonItem(Constants.SONG_LANG_THIRD, SongStyleLanguage.THIRD.placeName(song)),
-            SegmentedButtonItem(Constants.SONG_LANG_FOURTH, SongStyleLanguage.FOURTH.placeName(song)),
+    RowSegmented(
+        options = listOf(
+            RowOption(Constants.SONG_LANG_BOTH, stringResource(Res.string.song_language_both)),
+            RowOption(Constants.SONG_LANG_PRIMARY, SongStyleLanguage.PRIMARY.placeName(song)),
+            RowOption(Constants.SONG_LANG_SECONDARY, SongStyleLanguage.SECONDARY.placeName(song)),
+            RowOption(Constants.SONG_LANG_THIRD, SongStyleLanguage.THIRD.placeName(song)),
+            RowOption(Constants.SONG_LANG_FOURTH, SongStyleLanguage.FOURTH.placeName(song)),
         ),
-        selectedValue = outputMode ?: settings.songLanguageFor(target),
-        onValueChange = { lang ->
+        selected = outputMode ?: settings.songLanguageFor(target),
+        onSelect = { lang ->
             if (onOutputModeChange != null) {
                 onOutputModeChange(lang)
             } else {
                 onSettingsChange { s -> s.withSongLanguage(target, lang) }
             }
         },
-        buttonWidth = LANGUAGE_BUTTON_WIDTH,
-        buttonHeight = 30.dp,
-        fontSize = AppTheme.typography.captionSmall.fontSize,
+        compact = true,
     )
 }

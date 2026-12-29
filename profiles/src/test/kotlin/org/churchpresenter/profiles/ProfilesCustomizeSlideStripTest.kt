@@ -3,6 +3,7 @@
 package org.churchpresenter.profiles
 
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onFirst
@@ -62,8 +63,8 @@ class ProfilesCustomizeSlideStripTest {
     fun `the lyric slides can be moved to the bottom of the screen`() {
         profilesTab(output()) { get ->
             openCustomizePane(CustomizePane.SONGS, CustomizeElement.SONG_LYRICS)
-            // The margins row has a "Bottom" field too; the alignment's is the one that is a button.
-            onAllNodes(hasText("Bottom") and hasClickAction() and !hasSetTextAction())
+            // The margins row has a "Bottom" field too; the alignment's is the button named so.
+            onAllNodes(hasContentDescription("Bottom") and hasClickAction())
                 .onFirst()
                 .performScrollTo()
                 .performClick()

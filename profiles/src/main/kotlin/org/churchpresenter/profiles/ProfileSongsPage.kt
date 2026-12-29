@@ -27,7 +27,6 @@ import org.churchpresenter.sharedui.utils.rememberSystemFonts
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bottom
 import org.churchpresenter.strings.generated.resources.content_bible_translations_all
-import org.churchpresenter.strings.generated.resources.middle
 import org.churchpresenter.strings.generated.resources.profile_box_languages
 import org.churchpresenter.strings.generated.resources.profile_end_marker
 import org.churchpresenter.strings.generated.resources.profile_end_marker_spacing
@@ -399,15 +398,9 @@ private fun SlidesGroup(song: SongSettings, lowerThird: Boolean, updateSong: ((S
                 advanced = true,
                 paths = listOf("songSettings.titleSlideVerticalAlignment"),
             ) {
-                RowSegmented(
-                    options = listOf(
-                        RowOption(Constants.TOP, stringResource(Res.string.top)),
-                        RowOption(Constants.MIDDLE, stringResource(Res.string.middle)),
-                        RowOption(Constants.BOTTOM, stringResource(Res.string.bottom)),
-                    ),
-                    selected = song.titleSlideVerticalAlignment,
-                    onSelect = { v -> updateSong { it.copy(titleSlideVerticalAlignment = v) } },
-                )
+                RowVerticalAlignment(song.titleSlideVerticalAlignment) { v ->
+                    updateSong { it.copy(titleSlideVerticalAlignment = v) }
+                }
             }
         }
         if (song.titleSlideEnabled) TitleSlideBackgroundRow(song, lowerThird, updateSong)

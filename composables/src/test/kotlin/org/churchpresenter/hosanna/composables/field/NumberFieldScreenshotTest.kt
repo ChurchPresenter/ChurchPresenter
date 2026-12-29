@@ -131,6 +131,14 @@ class NumberFieldScreenshotTest {
     ) { NumberField(24.0, {}, "Photos", NumberRange(1.0, 200.0), actions, width) }
 
     @Test
+    fun numberWithUnit() = hosannaComponent(section, "number_unit") {
+        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            NumberField(70.0, {}, "", NumberRange(8.0, 400.0), actions, width, unit = "pt")
+            NumberField(12.0, {}, "Top", NumberRange(0.0, 100.0), actions, width, unit = "%")
+        }
+    }
+
+    @Test
     fun unitRest() = hosannaComponent(section, "unit_rest") { Units() }
 
     @Test

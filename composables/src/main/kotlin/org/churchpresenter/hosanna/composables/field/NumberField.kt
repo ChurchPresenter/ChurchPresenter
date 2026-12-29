@@ -100,6 +100,8 @@ import org.jetbrains.compose.resources.painterResource
  * @param helper an optional line under the field.
  * @param rangeError shown when typed text falls outside [range].
  * @param enabled whether the field can be used.
+ * @param unit an optional unit shown after the number, such as "px".
+ * @param inputModifier applied to the typed input itself, such as for a test tag.
  */
 @Composable
 fun NumberField(
@@ -113,6 +115,8 @@ fun NumberField(
     helper: String? = null,
     rangeError: String? = null,
     enabled: Boolean = true,
+    unit: String? = null,
+    inputModifier: Modifier = Modifier,
 ) {
     var outOfRange by remember { mutableStateOf(false) }
     val colors = numberFieldColors(interactionSource, enabled, outOfRange)
@@ -142,14 +146,20 @@ fun NumberField(
                     BasicText(label.asOverline(), style = AppTheme.typography.overline.copy(color = colors.label))
                     Spacer(Modifier.height(FieldDefaults.LabelGap))
                 }
-                NumberInput(
-                    value, onValueChange, range, live = true, interactionSource, enabled,
-                    AppTheme.typography.bodySemiBold.tabular().copy(color = colors.value),
-                    colors.caret,
-                    Modifier.focusRequester(inputFocus),
-                    name = label,
-                    caretToEnd = caretToEnd,
-                ) { outOfRange = it }
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(NumberFieldDefaults.UnitGap),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    NumberInput(
+                        value, onValueChange, range, live = true, interactionSource, enabled,
+                        AppTheme.typography.bodySemiBold.tabular().copy(color = colors.value),
+                        colors.caret,
+                        inputModifier.weight(1f).focusRequester(inputFocus),
+                        name = label,
+                        caretToEnd = caretToEnd,
+                    ) { outOfRange = it }
+                    unit?.let { BasicText(it, style = AppTheme.typography.body.copy(color = colors.icon)) }
+                }
             }
             if (enabled) {
                 Column {

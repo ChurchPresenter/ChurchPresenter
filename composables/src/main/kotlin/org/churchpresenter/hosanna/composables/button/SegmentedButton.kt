@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -45,6 +46,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Constraints
 import org.churchpresenter.hosanna.composables.defaults.ButtonFoundationDefaults
 import org.churchpresenter.hosanna.composables.defaults.SegmentedButtonDefaults
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.foundation.ButtonColors
 import org.churchpresenter.hosanna.composables.foundation.ButtonIcon
 import org.churchpresenter.hosanna.composables.foundation.ButtonState
@@ -53,6 +55,7 @@ import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocus
 import org.churchpresenter.hosanna.composables.foundation.focusRing
 import org.churchpresenter.hosanna.composables.model.SegmentedButtonSize
 import org.churchpresenter.hosanna.composables.model.SegmentedOption
+import org.churchpresenter.hosanna.composables.model.segmentLines
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.ElevationLevel
 import org.churchpresenter.theme.StateAlpha
@@ -72,6 +75,7 @@ private val EaseOut = CubicBezierEasing(0f, 0f, 0.58f, 1f)
  * @param size the row's height.
  * @param fillWidth stretches the segments to fill the width.
  * @param enabled whether any segment can be picked.
+ * @param wrap continues the segments on further lines, inside the one track, when a line is too narrow.
  */
 @Composable
 fun SegmentedButton(
@@ -84,6 +88,7 @@ fun SegmentedButton(
     size: SegmentedButtonSize = SegmentedButtonSize.Default,
     fillWidth: Boolean = false,
     enabled: Boolean = true,
+    wrap: Boolean = false,
 ) {
     val requesters = remember(options.size) { List(options.size) { FocusRequester() } }
     var focusInside by remember { mutableStateOf(false) }
@@ -97,6 +102,7 @@ fun SegmentedButton(
     val trackShape = RoundedCornerShape(SegmentedButtonDefaults.TrackRadius)
     SegmentLayout(
         fillWidth = fillWidth,
+        wrap = wrap,
         modifier = modifier
             .onFocusChanged { focusInside = it.hasFocus }
             .onPreviewKeyEvent { event ->
@@ -114,17 +120,26 @@ fun SegmentedButton(
             .selectableGroup(),
     ) {
         options.forEachIndexed { index, option ->
-            Segment(
-                option = option,
-                selected = index == selectedIndex,
-                onClick = { onSelectionChange(index) },
-                interactionSource = interactionSources[index],
-                size = size,
-                enabled = enabledFlags[index],
-                controlEnabled = enabled,
-                focusable = index == focusIndex,
-                requester = requesters[index],
-            )
+            val segment: @Composable (Modifier) -> Unit = { stretch ->
+                Segment(
+                    option = option,
+                    selected = index == selectedIndex,
+                    onClick = { onSelectionChange(index) },
+                    interactionSource = interactionSources[index],
+                    size = size,
+                    enabled = enabledFlags[index],
+                    controlEnabled = enabled,
+                    focusable = index == focusIndex,
+                    requester = requesters[index],
+                    modifier = stretch,
+                )
+            }
+            // The tooltip's own box takes a filled row's share; the segment inside it has to fill that.
+            if (option.tooltip == null) {
+                segment(Modifier)
+            } else {
+                Tooltip(text = option.tooltip) { segment(Modifier.fillMaxWidth()) }
+            }
         }
     }
 }
@@ -193,6 +208,7 @@ private fun Segment(
     controlEnabled: Boolean,
     focusable: Boolean,
     requester: FocusRequester,
+    modifier: Modifier,
 ) {
     val metrics = SegmentedButtonDefaults.metrics(size)
     val hovered by interactionSource.collectIsHoveredAsState()
@@ -208,6 +224,7 @@ private fun Segment(
     val iconOnly = option.iconOnly && option.icon != null
     Box(
         modifier = option.modifier
+            .then(modifier)
             .focusRequester(requester)
             .focusProperties { canFocus = focusable }
             .elevationShadow(segmentLevel(selected, state), shape, AppTheme.elevation)
@@ -246,7 +263,7 @@ private fun Segment(
 }
 
 @Composable
-private fun SegmentLayout(fillWidth: Boolean, modifier: Modifier, content: @Composable () -> Unit) {
+private fun SegmentLayout(fillWidth: Boolean, wrap: Boolean, modifier: Modifier, content: @Composable () -> Unit) {
     Layout(content, modifier) { measurables, constraints ->
         val gap = SegmentedButtonDefaults.TrackGap.roundToPx()
         val share = if (fillWidth && constraints.hasBoundedWidth) {
@@ -257,14 +274,25 @@ private fun SegmentLayout(fillWidth: Boolean, modifier: Modifier, content: @Comp
         val placeables = measurables.map {
             it.measure(if (share != null) Constraints.fixedWidth(share) else Constraints())
         }
-        val hug = placeables.sumOf { it.width } + gap * (placeables.size - 1).coerceAtLeast(0)
+        val lineCounts = if (wrap && constraints.hasBoundedWidth) {
+            segmentLines(placeables.map { it.width }, gap, constraints.maxWidth)
+        } else {
+            listOf(placeables.size)
+        }
+        var next = 0
+        val lines = lineCounts.map { count -> placeables.subList(next, next + count).also { next += count } }
+        val hug = lines.maxOfOrNull { line -> line.sumOf { it.width } + gap * (line.size - 1).coerceAtLeast(0) } ?: 0
         val width = if (share != null) constraints.maxWidth else hug
-        val height = placeables.maxOfOrNull { it.height } ?: 0
+        val lineHeight = placeables.maxOfOrNull { it.height } ?: 0
+        val height = lineHeight * lines.size + gap * (lines.size - 1).coerceAtLeast(0)
         layout(width.coerceIn(constraints.minWidth, constraints.maxWidth), height) {
-            var x = 0
-            placeables.forEach {
-                it.placeRelative(x, (height - it.height) / 2)
-                x += it.width + gap
+            lines.forEachIndexed { row, line ->
+                var x = 0
+                val top = row * (lineHeight + gap)
+                line.forEach {
+                    it.placeRelative(x, top + (lineHeight - it.height) / 2)
+                    x += it.width + gap
+                }
             }
         }
     }

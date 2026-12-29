@@ -3,6 +3,7 @@ package org.churchpresenter.profiles
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SkikoComposeUiTest
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTextExactly
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -96,7 +97,7 @@ class ProfileGroupResetsTest {
     fun `the title slide sits where it is put`() =
         profilesTab(profileDocument(song = SongSettings(titleSlideEnabled = true))) { get ->
             openCustomizePane(CustomizePane.SONGS)
-            inRow("Title slide position", hasTextExactly("Top")).performClick()
+            inRow("Title slide position", hasContentDescription("Top")).performClick()
             waitForIdle()
             assertEquals(Constants.TOP, get().song().titleSlideVerticalAlignment)
         }

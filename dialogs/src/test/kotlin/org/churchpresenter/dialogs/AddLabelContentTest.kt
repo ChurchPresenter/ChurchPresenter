@@ -7,18 +7,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
-import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onFirst
-import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runComposeUiTest
-import org.churchpresenter.profiles.openColorField
 import org.churchpresenter.sharedui.composables.LABEL_PRESET_TAG
 import org.churchpresenter.sharedui.composables.LabelColors
 import org.churchpresenter.sharedui.composables.RecentLabelColors
@@ -38,12 +35,6 @@ import kotlin.test.assertNull
  * `AddLabelDialog` opens a `DialogWindow`, which cannot be composed headless, so the window's body
  * was lifted into `AddLabelDialogContent` — an extraction, no logic moved or changed — and that is
  * what these drive. The `DialogWindow` call and its sizing are what remain uncovered.
- *
- * The colour field opens the same `ColorPickerDialog` driven elsewhere by the settings tabs, but its
- * own helpers are not reused here: `openColorField` scrolls to the node first, which fails with no
- * scrollable parent to scroll, and `confirmColorDialogWith`'s `onNodeWithText("OK")` is ambiguous
- * here specifically because this dialog's own confirm button is *also* labelled "OK" — a collision
- * the tabs it was written for don't have, since their own confirm button says "Save".
  */
 class AddLabelContentTest {
 
@@ -52,22 +43,9 @@ class AddLabelContentTest {
         var dismissed = 0
     }
 
-    /** Clicks the colour field currently showing [showingHex], without the shared helper's scroll. */
-    private fun ComposeUiTest.openColorField(showingHex: String) {
-        onAllNodes(hasClickAction() and hasText(showingHex)).onFirst().performClick()
-        waitForIdle()
-    }
-
-    /**
-     * Types [hex] into the open colour picker's hex box and confirms it.
-     *
-     * The picker's own OK sits later in the tree than this dialog's OK, since it is the most
-     * recently opened popup, so [onLast] is what disambiguates the two "OK" buttons on screen.
-     */
-    private fun ComposeUiTest.confirmColorPickerWith(hex: String) {
-        onAllNodes(hasSetTextAction() and hasText("#", substring = true)).onLast().performTextReplacement(hex)
-        waitForIdle()
-        onAllNodes(hasText("OK") and hasClickAction()).onLast().performClick()
+    /** Types [hex] into the colour field showing [showingHex]. */
+    private fun ComposeUiTest.retypeColor(showingHex: String, hex: String) {
+        onAllNodes(hasSetTextAction() and hasText(showingHex, ignoreCase = true)).onFirst().performTextReplacement(hex)
         waitForIdle()
     }
 
@@ -263,8 +241,7 @@ class AddLabelContentTest {
         val defaults = Defaults()
         dialog(defaults = defaults) { result ->
             onNodeWithText("Enter label text...").performTextInput("Welcome")
-            openColorField(defaults.text)
-            confirmColorPickerWith("#123456")
+            retypeColor(defaults.text, "#123456")
 
             onNodeWithText("OK").performClick()
 
@@ -282,8 +259,7 @@ class AddLabelContentTest {
         val defaults = Defaults()
         dialog(defaults = defaults) { result ->
             onNodeWithText("Enter label text...").performTextInput("Welcome")
-            openColorField(defaults.background)
-            confirmColorPickerWith("#654321")
+            retypeColor(defaults.background, "#654321")
 
             onNodeWithText("OK").performClick()
 
@@ -301,10 +277,8 @@ class AddLabelContentTest {
         val defaults = Defaults()
         dialog(defaults = defaults) { result ->
             onNodeWithText("Enter label text...").performTextInput("Welcome")
-            openColorField(defaults.text)
-            confirmColorPickerWith("#111111")
-            openColorField(defaults.background)
-            confirmColorPickerWith("#222222")
+            retypeColor(defaults.text, "#111111")
+            retypeColor(defaults.background, "#222222")
 
             onNodeWithText("OK").performClick()
 
@@ -377,8 +351,7 @@ class AddLabelContentTest {
             // A colour of the user's own is the case the history exists for.
             dialog(defaults = defaults) { _ ->
                 onNodeWithText("Enter label text...").performTextInput("Welcome")
-                openColorField(defaults.background)
-                confirmColorPickerWith("#654321")
+                retypeColor(defaults.background, "#654321")
                 onNodeWithText("OK").performClick()
             }
 

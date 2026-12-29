@@ -13,9 +13,9 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.DictionarySettings
 import org.churchpresenter.settings.TextBox
+import org.churchpresenter.sharedui.composables.BackingToggle
+import org.churchpresenter.sharedui.composables.OutlineToggle
 import org.churchpresenter.sharedui.composables.ShadowDetailRow
-import org.churchpresenter.sharedui.composables.TextBackdropButton
-import org.churchpresenter.sharedui.composables.TextOutlineButton
 import org.churchpresenter.sharedui.composables.TextStyleButtons
 import org.churchpresenter.sharedui.utils.rememberSystemFonts
 import org.churchpresenter.strings.generated.resources.Res
@@ -41,7 +41,6 @@ import kotlin.math.roundToInt
 private const val DICT = "dictionarySettings"
 private val DICT_FONT_SIZES = 8..200
 private const val DICT_SIZE_STEP = 2
-private val DICT_STYLE_BUTTON = 26.dp
 private const val OPACITY_STEP = 5
 
 /**
@@ -169,7 +168,6 @@ private fun DictionaryStyleRow(
                 onShadowChange = {},
                 showShadow = false,
                 showUnderline = false,
-                buttonSize = DICT_STYLE_BUTTON,
                 outline = look.outline,
                 onOutlineChange = { onChange(look.copy(outline = it)) },
                 backdrop = look.backdrop,
@@ -179,10 +177,10 @@ private fun DictionaryStyleRow(
             // No weight to set: only the outline and highlight, spaced as the style buttons are.
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
                 look.outline?.let {
-                    TextOutlineButton(it, { v -> onChange(look.copy(outline = v)) }, DICT_STYLE_BUTTON)
+                    OutlineToggle(it, { v -> onChange(look.copy(outline = v)) })
                 }
                 look.backdrop?.let {
-                    TextBackdropButton(it, { v -> onChange(look.copy(backdrop = v)) }, DICT_STYLE_BUTTON)
+                    BackingToggle(it, { v -> onChange(look.copy(backdrop = v)) })
                 }
             }
         }

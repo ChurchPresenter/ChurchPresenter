@@ -6,6 +6,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.SkikoComposeUiTest
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.hasTextExactly
 import androidx.compose.ui.test.isSelectable
@@ -127,8 +128,7 @@ class ProfileEditorWriteBackTest {
      * version of this test did exactly that and passed against the bug it was written to catch; any
      * replacement control must likewise be moved to a value it does not already hold.
      *
-     * `hasClickAction()` as well as the description: the description belongs to the `Image` and the
-     * click to the `OutlinedButton` around it.
+     * The alignment buttons are icons, so the segment is matched by its description too.
      */
     private fun SkikoComposeUiTest.alignVerseBlockTop() =
         run {
@@ -174,4 +174,4 @@ class ProfileEditorWriteBackTest {
 }
 
 private fun SkikoComposeUiTest.segment(label: String): SemanticsNodeInteraction =
-    onAllNodes(hasTextExactly(label) and hasClickAction())[0]
+    onAllNodes((hasTextExactly(label) or hasContentDescription(label)) and hasClickAction())[0]

@@ -44,7 +44,7 @@ It takes `:shared-ui`, `:strings`, `:icons`, `:core-models`, `:settings`, `:them
 
 ## Test fixtures
 
-`src/testFixtures` holds the colour-field helpers (`ColorPickerFieldTestSupport`), the Lottie folder
+`src/testFixtures` holds the colour-field helpers (`ColorPickerFieldTestSupport`, which types into them), the Lottie folder
 helpers (`LottieFolderTestSupport`) and the settings control locators (`SettingsTabControlLocators`),
 which `:composeApp`'s dialog and settings suites use too (`testFixtures(project(":profiles"))`).
 

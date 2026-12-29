@@ -67,6 +67,17 @@ class SegmentedButtonScreenshotTest {
     }
 
     @Test
+    fun wrapped() = hosannaComponent(section, "wrapped") {
+        SegmentedButton(
+            listOf("Color", "Image", "Video", "Camera", "Transparent").map { SegmentedOption(it) },
+            1,
+            {},
+            Modifier.width(220.dp),
+            wrap = true,
+        )
+    }
+
+    @Test
     fun rest() = hosannaComponent(section, "rest") { Sheet() }
 
     @Test
