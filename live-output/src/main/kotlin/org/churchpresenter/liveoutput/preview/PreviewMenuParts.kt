@@ -24,18 +24,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.interaction.menuItemClick
+import org.churchpresenter.hosanna.composables.interaction.toggleRow
 import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.settings.PreviewArea
 import org.churchpresenter.settings.SPLIT_ACROSS
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.DefaultAppShapes
-import org.churchpresenter.theme.components.toggleRow
 import org.churchpresenter.theme.keyboardFocusRing
 
 internal val ROW_HEIGHT = 32.dp
@@ -153,7 +154,13 @@ internal fun SwitchRow(label: String, checked: Boolean, tag: String, onChange: (
             .keyboardFocusRing(ROW_SHAPE)
             .clip(ROW_SHAPE)
             .background(if (over) AppTheme.colors.onSurface.copy(alpha = HOVER_WASH) else Color.Transparent)
-            .toggleRow(checked, onChange, interaction)
+            .toggleRow(
+                value = checked,
+                role = Role.Switch,
+                interactionSource = interaction,
+                wash = false,
+                onValueChange = onChange,
+            )
             .padding(horizontal = 8.dp)
             .testTag(tag),
         verticalAlignment = Alignment.CenterVertically,

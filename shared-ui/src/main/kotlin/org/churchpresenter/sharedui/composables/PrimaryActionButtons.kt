@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.BookmarkAdd
 import androidx.compose.material.icons.filled.Tv
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -152,30 +151,6 @@ fun GoLiveButton(
         containerColor = AppTheme.colors.primary,
         contentColor = AppTheme.colors.onPrimary,
         modifier = if (dimmed) modifier.alpha(DIMMED_ALPHA) else modifier,
-    )
-}
-
-/**
- * **Save preset** — sits to the left of [AddToScheduleButton] on the tabs whose item can be saved
- * for later: pictures, presentation, media, announcements and canvas. What it saves is the same
- * item Add to Schedule would add, kept in `presets.json` for the Calendar Manager to pick up.
- */
-@Composable
-fun SavePresetButton(
-    onClick: () -> Unit,
-    tooltipText: String,
-    enabled: Boolean = true,
-    modifier: Modifier = Modifier,
-) {
-    ActionIconButton(
-        onClick = onClick,
-        tooltipText = tooltipText,
-        icon = Icons.Filled.BookmarkAdd,
-        enabled = enabled,
-        // Filled like its neighbours: surfaceVariant read as the disabled state next to them.
-        containerColor = AppTheme.colors.tertiary,
-        contentColor = AppTheme.colors.onTertiary,
-        modifier = modifier,
     )
 }
 

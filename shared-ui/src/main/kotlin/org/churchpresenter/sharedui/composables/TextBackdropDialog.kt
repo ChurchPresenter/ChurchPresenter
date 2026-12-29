@@ -1,8 +1,5 @@
 package org.churchpresenter.sharedui.composables
 
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.TooltipArea
-import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -36,6 +33,7 @@ import androidx.compose.ui.window.Dialog
 import org.churchpresenter.core.models.text.TextBackdrop
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.interaction.rowClick
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
@@ -248,7 +246,7 @@ private fun BackdropModeRow(backdrop: TextBackdrop, onModeChange: (TextBackdropM
  * keep off the end with the ones they were only trying. Saving one already stored would move it to
  * the front and nothing else, so the button says so and does nothing instead.
  */
-@OptIn(ExperimentalFoundationApi::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun BackdropPresetRow(current: TextBackdrop, onPick: (TextBackdrop) -> Unit) {
     val outline = AppTheme.colors.outline.copy(alpha = OUTLINE_ALPHA)
@@ -265,9 +263,8 @@ private fun BackdropPresetRow(current: TextBackdrop, onPick: (TextBackdrop) -> U
         ) {
             choices.forEach { choice ->
                 val name = choice.label?.let { stringResource(it) } ?: savedName
-                TooltipArea(
-                    tooltip = { BackdropTooltip(name) },
-                    tooltipPlacement = TooltipPlacement.ComponentRect(anchor = Alignment.BottomCenter),
+                Tooltip(
+                    text = name,
                     // Weighted against a fixed row of four rather than filling the line it lands on,
                     // so a second row holding one swatch draws it the size of the four above it.
                     modifier = Modifier.weight(1f),

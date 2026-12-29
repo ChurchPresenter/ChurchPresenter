@@ -79,23 +79,6 @@ class PresenterScreenBoundsTest {
     }
 
     @Test
-    fun `presenterAspectRatio divides the resolved presenter bounds`() {
-        val primary = screen(0, 0, 1920, 1080)
-        val projector = screen(1920, 0, 1280, 720)
-        withGraphicsEnvironment(arrayOf(primary, projector), primary) {
-            assertEquals(1280f / 720f, presenterAspectRatio(), 0.0001f)
-        }
-    }
-
-    @Test
-    fun `aspect ratio is width divided by height`() {
-        assertEquals(16f / 9f, aspectRatioOf(Rectangle(0, 0, 1920, 1080)), 0.0001f)
-        assertEquals(4f / 3f, aspectRatioOf(Rectangle(0, 0, 1024, 768)), 0.0001f)
-        assertEquals(1f, aspectRatioOf(Rectangle(0, 0, 1000, 1000)), 0.0001f, "a square screen is 1.0")
-        assertTrue(aspectRatioOf(Rectangle(0, 0, 1080, 1920)) < 1f, "portrait is narrower than tall")
-    }
-
-    @Test
     fun `the audio and video extension sets are populated and disjoint`() {
         assertTrue("mp3" in Constants.AUDIO_EXTENSIONS)
         assertTrue("opus" in Constants.AUDIO_EXTENSIONS)

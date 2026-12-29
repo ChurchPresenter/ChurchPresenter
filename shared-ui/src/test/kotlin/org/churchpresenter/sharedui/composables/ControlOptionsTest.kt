@@ -117,10 +117,4 @@ class ControlOptionsTest {
         waitForIdle()
         assertEquals(2, clicks)
     }
-
-    @Test
-    fun `a backdrop tooltip shows its text`() = runComposeUiTest {
-        setContent { MaterialTheme { BackdropTooltip("Line background") } }
-        onNodeWithText("Line background").assertExists()
-    }
 }

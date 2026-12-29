@@ -38,6 +38,7 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.interaction.rowClick
+import org.churchpresenter.hosanna.composables.interaction.toggleRow
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.MenuEntry
@@ -66,7 +67,6 @@ import org.churchpresenter.strings.generated.resources.planning_center_import_se
 import org.churchpresenter.strings.generated.resources.planning_center_import_service_type
 import org.churchpresenter.strings.generated.resources.planning_center_status_connected
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.components.toggleRow
 import org.jetbrains.compose.resources.stringResource
 
 /** The service type and plan pickers, and who is connected with a way to disconnect. */
@@ -140,11 +140,12 @@ internal fun PcoItemsHeader(viewModel: PlanningCenterImportViewModel) {
         val canSelect = viewModel.planItems.isNotEmpty()
         Row(
             modifier = Modifier.toggleRow(
-                checked = viewModel.allSelected,
-                onCheckedChange = { viewModel.setAllSelected(it) },
-                interaction = selectAllInteraction,
-                role = Role.Checkbox,
+                value = viewModel.allSelected,
                 enabled = canSelect,
+                role = Role.Checkbox,
+                interactionSource = selectAllInteraction,
+                wash = false,
+                onValueChange = { viewModel.setAllSelected(it) },
             ),
             verticalAlignment = Alignment.CenterVertically,
         ) {

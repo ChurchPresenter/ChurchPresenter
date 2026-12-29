@@ -31,13 +31,13 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.interaction.tabSelect
+import org.churchpresenter.hosanna.composables.interaction.toggleRow
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.components.toggleRow
 import org.churchpresenter.theme.keyboardFocusRing
 
 // The Server page's cards: one shell -- a tinted chip, the title, a line under it and the header's
@@ -112,7 +112,13 @@ internal fun ColumnScope.SwitchBlock(
     CardBlock(modifier) {
         val interaction = remember { MutableInteractionSource() }
         Row(
-            modifier = Modifier.fillMaxWidth().toggleRow(checked, onCheckedChange, interaction),
+            modifier = Modifier.fillMaxWidth().toggleRow(
+                value = checked,
+                role = Role.Switch,
+                interactionSource = interaction,
+                wash = false,
+                onValueChange = onCheckedChange,
+            ),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {

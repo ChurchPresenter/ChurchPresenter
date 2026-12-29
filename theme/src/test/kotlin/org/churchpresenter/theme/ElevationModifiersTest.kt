@@ -39,10 +39,6 @@ class ElevationModifiersTest {
                             Modifier.flatDisabled(shape, palette),
                             Modifier.sunken(shape, palette),
                             Modifier.sunken(shape, palette, fill = Color.Green, rim = Color.Red),
-                            Modifier.hoverOutline(shape),
-                            Modifier.hoverTint(shape),
-                            Modifier.dropdownField(shape),
-                            Modifier.dropdownField(shape, open = true),
                         )
                         Column {
                             surfaces.forEachIndexed { index, surface ->
@@ -61,6 +57,6 @@ class ElevationModifiersTest {
     }
 
     private companion object {
-        const val SURFACES = 12
+        const val SURFACES = 8
     }
 }
