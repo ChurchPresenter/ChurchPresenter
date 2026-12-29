@@ -349,6 +349,11 @@ class AppShowHostMoreStepsTest {
         assertEquals(0, get.bodyPublisher().get().contentLength())
         val text = httpRequestOf(Action.HttpRequest("http://x/a", "PUT", "plain"))
         assertFalse(text.headers().firstValue("Content-Type").isPresent)
+        val list = httpRequestOf(Action.HttpRequest("http://x/a", "PUT", " [1, 2]"))
+        assertEquals("application/json", list.headers().firstValue("Content-Type").orElse(""))
+        val empty = httpRequestOf(Action.HttpRequest("http://x/a", "DELETE", ""))
+        assertEquals("DELETE", empty.method())
+        assertEquals(0, empty.bodyPublisher().get().contentLength())
     }
 
     @Test
