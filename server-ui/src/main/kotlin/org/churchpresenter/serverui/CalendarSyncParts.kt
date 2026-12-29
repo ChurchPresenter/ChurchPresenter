@@ -117,7 +117,7 @@ internal fun SubCardHeader(
 
 /** One phone or computer in a sub-card's list. */
 @Composable
-internal fun PairedDeviceRow(
+internal fun ListRow(
     dot: Color,
     title: String,
     subtitle: String,

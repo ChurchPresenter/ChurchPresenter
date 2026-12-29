@@ -83,7 +83,7 @@ private fun ComputerRow(
     val viewer = computer.role == CalendarSyncSettings.ROLE_VIEWER
     val joined = computer.lastSeen.isNotBlank()
     val roleTint = if (viewer) AppTheme.colors.success else AppTheme.colors.info
-    PairedDeviceRow(
+    ListRow(
         dot = if (joined) AppTheme.colors.success else AppTheme.colors.outline,
         title = computer.name.ifBlank { computer.id },
         subtitle = if (joined) {
