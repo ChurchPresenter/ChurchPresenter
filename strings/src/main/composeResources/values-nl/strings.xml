@@ -5585,6 +5585,8 @@
     <string name="web_planner_title">Webplanner</string>
     <string name="web_planner_description">Een webpagina waarop een andere computer in je netwerk diensten in de agenda plant, met liedteksten, verzen en voorinstellingen in beeld. Elke computer wordt één keer goedgekeurd en om de API-sleutel gevraagd als die aanstaat. Niet beschikbaar via de tunnel.</string>
     <string name="web_planner_qr_title">Webplanner openen</string>
+    <string name="bible_xml_title">Bijbelvers-XML voor vMix</string>
+    <string name="bible_xml_description">Het vers op het scherm op een webadres op deze computer, om titelvelden in vMix te vullen vanuit een XML-gegevensbron. Werkt zonder internet. De tekst blijft staan tot het volgende vers live gaat. Er is geen API-sleutel nodig en het is niet beschikbaar via de tunnel.</string>
     <string name="planner_title">Webplanner</string>
     <string name="planner_connect_intro">Plan vanaf deze computer diensten in de agenda van ChurchPresenter. De eerste keer moet iemand bij ChurchPresenter deze computer goedkeuren.</string>
     <string name="planner_connect_name">Geef deze computer een naam</string>

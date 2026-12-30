@@ -114,9 +114,9 @@ class ServerClientPermissionsTest {
         const val ALL_ALLOWED = "All allowed"
 
         /**
-         * Enable Server, API Key Protection, Allow File Upload, Schedule view page and Web Planner, above
-         * the clients card.
+         * Enable Server, API Key Protection, Allow File Upload, Schedule view page, Web Planner and Bible
+         * verse XML, above the clients card.
          */
-        const val SERVER_SWITCHES = 5
+        const val SERVER_SWITCHES = 6
     }
 }

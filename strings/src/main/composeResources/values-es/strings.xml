@@ -5586,6 +5586,8 @@
     <string name="web_planner_title">Planificador web</string>
     <string name="web_planner_description">Una página web donde otro ordenador de su red planifica servicios del Calendario, con la letra, los versículos y los preajustes a la vista. Cada ordenador se aprueba una vez y debe dar la clave API si está activada. No disponible a través del túnel.</string>
     <string name="web_planner_qr_title">Abrir el planificador web</string>
+    <string name="bible_xml_title">XML del versículo bíblico para vMix</string>
+    <string name="bible_xml_description">El versículo en pantalla en una dirección web de este ordenador, para rellenar los campos de los títulos de vMix desde una fuente de datos XML. Funciona sin internet. El texto permanece hasta que se muestre el siguiente versículo. No necesita clave API y no está disponible a través del túnel.</string>
     <string name="planner_title">Planificador web</string>
     <string name="planner_connect_intro">Planifique servicios del Calendario de ChurchPresenter desde este ordenador. La primera vez, alguien debe aprobar este ordenador en ChurchPresenter.</string>
     <string name="planner_connect_name">Nombre de este ordenador</string>

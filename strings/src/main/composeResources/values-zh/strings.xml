@@ -5601,6 +5601,8 @@
     <string name="web_planner_title">网页规划工具</string>
     <string name="web_planner_description">一个网页，供网络中的其他电脑规划日历中的聚会，可同时查看歌词、经文和预设。每台电脑只需批准一次；启用 API 密钥时还需输入密钥。无法通过隧道使用。</string>
     <string name="web_planner_qr_title">打开网页规划工具</string>
+    <string name="bible_xml_title">供 vMix 使用的经文 XML</string>
+    <string name="bible_xml_description">通过本电脑上的网址提供屏幕上的经文，可用 XML 数据源填充 vMix 标题字段。无需互联网。文字会保留到下一节经文上屏。不需要 API 密钥，且无法通过隧道使用。</string>
     <string name="planner_title">网页规划工具</string>
     <string name="planner_connect_intro">在这台电脑上规划 ChurchPresenter 日历中的聚会。首次使用时，需由 ChurchPresenter 那边的人批准这台电脑。</string>
     <string name="planner_connect_name">为这台电脑命名</string>
