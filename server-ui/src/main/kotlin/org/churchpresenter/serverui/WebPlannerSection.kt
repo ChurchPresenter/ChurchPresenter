@@ -13,7 +13,7 @@ import org.churchpresenter.strings.generated.resources.web_planner_qr_title
 import org.churchpresenter.strings.generated.resources.web_planner_title
 import org.jetbrains.compose.resources.stringResource
 
-/** The two web pages the server can serve to the local network: the schedule view and the planner. */
+/** What the server can serve to the local network: the schedule view, the planner and the verse XML. */
 @Composable
 internal fun ColumnScope.WebPageSections(
     settings: AppSettings,
@@ -23,6 +23,7 @@ internal fun ColumnScope.WebPageSections(
 ) {
     ScheduleViewSection(settings, onSettingsChange, serverUrl, copyText)
     WebPlannerSection(settings, onSettingsChange, serverUrl, copyText)
+    BibleXmlSection(settings, onSettingsChange, serverUrl, copyText)
 }
 
 /** Where the web planner lives under the Server URL. */

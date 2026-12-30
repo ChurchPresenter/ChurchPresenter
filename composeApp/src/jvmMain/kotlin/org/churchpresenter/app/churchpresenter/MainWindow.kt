@@ -123,6 +123,7 @@ internal fun AppRootState.StartupEffect() {
             )
             companionServer.updateFileUploadEnabled(appSettings.serverSettings.fileUploadEnabled)
             companionServer.scheduleViewEnabled = appSettings.serverSettings.scheduleViewEnabled
+            companionServer.bibleXmlEnabled = appSettings.serverSettings.bibleXmlEnabled
             companionServer.updateMaxMediaUploadMb(appSettings.serverSettings.maxMediaUploadMb)
             companionServer.updateAtemConfig(
                 appSettings.atemSettings,

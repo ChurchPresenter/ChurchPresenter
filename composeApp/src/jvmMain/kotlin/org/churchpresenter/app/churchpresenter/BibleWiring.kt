@@ -73,6 +73,7 @@ internal fun MainDesktopScope.BibleWiring() {
         presenterManager.setNextVerses(nextVerses)
     }
 
+    BibleXmlWiring()
     AutoFollowWiring()
     ScheduleVerseWiring()
     BibleStackWiring()
