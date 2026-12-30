@@ -120,7 +120,7 @@ private const val CONTAINER_SATURATION_FACTOR = 0.6f
 private const val SECONDARY_HUE_SHIFT = 35f
 private const val TERTIARY_HUE_SHIFT = -60f
 private const val SECONDARY_SATURATION_FACTOR = 0.6f
-private const val MIN_TEXT_CONTRAST = 4.5
+internal const val MIN_TEXT_CONTRAST = 4.5
 private const val LUMINANCE_OFFSET = 0.05
 private const val LIGHTNESS_STEP = 0.02f
 private const val FULL_CIRCLE = 360f
@@ -289,7 +289,7 @@ private fun readableOn(picked: Color, backgrounds: List<Color>, lighten: Boolean
     return candidate
 }
 
-private fun contrast(a: Color, b: Color): Double {
+internal fun contrast(a: Color, b: Color): Double {
     val la = a.luminance() + LUMINANCE_OFFSET
     val lb = b.luminance() + LUMINANCE_OFFSET
     return maxOf(la, lb) / minOf(la, lb)
