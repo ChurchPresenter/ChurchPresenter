@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import org.churchpresenter.bibletab.BibleOnAirFollowsStack
 import org.churchpresenter.bibletab.EngineStart
 import org.churchpresenter.bibletab.LiveReference
@@ -73,7 +74,16 @@ internal fun MainDesktopScope.BibleWiring() {
         presenterManager.setNextVerses(nextVerses)
     }
 
-    BibleXmlWiring()
+    val publishLiveBible by rememberUpdatedState(publish.onLiveBibleChanged)
+    val bibleFolder by rememberUpdatedState(appSettings.bibleSettings.storageDirectory)
+    LaunchedEffect(presenterManager, bibleViewModel) {
+        presenterManager.publishVersesOnScreen(
+            bibles = { bibleViewModel.loadedTranslations.value.associate { it.fileName to it.bible } },
+            bibleFolder = { bibleFolder },
+            publish = { texts -> publishLiveBible?.invoke(texts) },
+        )
+    }
+
     AutoFollowWiring()
     ScheduleVerseWiring()
     BibleStackWiring()

@@ -20,7 +20,7 @@ import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-class BibleXmlWiringTest : MainDesktopComposeHarness() {
+class LiveBiblePublishingTest : MainDesktopComposeHarness() {
 
     private val verse = SelectedVerse(
         translationFileName = "test.spb",

@@ -1,9 +1,5 @@
 package org.churchpresenter.app.churchpresenter
 
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
@@ -20,23 +16,25 @@ import java.io.IOException
 private const val COPYRIGHT_HEADER = "##Copyright:"
 private const val HEADER_LINES = 20
 
-/** Hands the server the verse on screen for its XML address. A clear publishes nothing, so the last verse stays. */
-@Composable
-internal fun MainDesktopScope.BibleXmlWiring() {
-    val publishTexts by rememberUpdatedState(publish.onLiveBibleChanged)
-    val bibleFolder by rememberUpdatedState(appSettings.bibleSettings.storageDirectory)
-    LaunchedEffect(presenterManager, bibleViewModel) {
-        snapshotFlow { presenterManager.versesOnScreen() }
-            .filter { it.isNotEmpty() }
-            .collectLatest { verses ->
-                val bibles = bibleViewModel.loadedTranslations.value.associate { it.fileName to it.bible }
-                val folder = bibleFolder
-                val texts = withContext(Dispatchers.IO) {
-                    verses.map { verse -> liveBibleText(verse, bibles[verse.translationFileName], folder) }
-                }
-                publishTexts?.invoke(texts)
+/**
+ * Hands [publish] the verse on screen each time another one is shown, for the server's XML address.
+ * A clear publishes nothing, so the last verse stays.
+ */
+internal suspend fun PresenterManager.publishVersesOnScreen(
+    bibles: () -> Map<String, Bible>,
+    bibleFolder: () -> String,
+    publish: (List<LiveBibleText>) -> Unit,
+) {
+    snapshotFlow { versesOnScreen() }
+        .filter { it.isNotEmpty() }
+        .collectLatest { verses ->
+            val loaded = bibles()
+            val folder = bibleFolder()
+            val texts = withContext(Dispatchers.IO) {
+                verses.map { verse -> liveBibleText(verse, loaded[verse.translationFileName], folder) }
             }
-    }
+            publish(texts)
+        }
 }
 
 /** The verses the audience sees; none while the output is still moving to the chosen ones. */
