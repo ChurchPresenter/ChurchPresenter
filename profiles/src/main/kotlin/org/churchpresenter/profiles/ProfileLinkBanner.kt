@@ -188,7 +188,7 @@ private fun RowScope.BannerText(lead: String, rest: String) {
             append(" ")
             append(rest)
         },
-        fontSize = AppTheme.typography.caption.fontSize,
+        style = AppTheme.typography.caption,
         color = AppTheme.colors.onSurface,
         modifier = Modifier.weight(1f),
     )
@@ -207,7 +207,7 @@ private fun OnlyChangesSwitch(checked: Boolean, onChange: (Boolean) -> Unit) {
     ) {
         Text(
             stringResource(Res.string.profile_only_changes),
-            fontSize = AppTheme.typography.caption.fontSize,
+            style = AppTheme.typography.caption,
             color = AppTheme.colors.onSurface,
         )
         SwitchControl(checked = checked, onCheckedChange = null)

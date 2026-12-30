@@ -169,7 +169,7 @@ private fun DialogHeader(title: String, onClose: () -> Unit) {
             )
             Text(
                 title,
-                fontSize = AppTheme.typography.caption.fontSize,
+                style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -218,7 +218,7 @@ private fun SourceBanner(module: ModuleBookNames) {
             )
             Text(
                 text,
-                fontSize = AppTheme.typography.caption.fontSize,
+                style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurfaceVariant,
             )
         }
@@ -299,7 +299,7 @@ private fun DialogFooter(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Text(summary, fontSize = AppTheme.typography.caption.fontSize, color = AppTheme.colors.onSurfaceVariant)
+        Text(summary, style = AppTheme.typography.caption, color = AppTheme.colors.onSurfaceVariant)
         if (overrideCount > 0) {
             StandardButton(
                 text = stringResource(Res.string.book_names_clear),

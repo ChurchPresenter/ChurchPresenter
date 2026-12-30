@@ -118,7 +118,7 @@ fun SongBackgroundButton(
             )
             Text(
                 text = "⌄",
-                fontSize = AppTheme.typography.captionSmall.fontSize,
+                style = AppTheme.typography.captionSmall,
                 color = ink,
                 modifier = Modifier.rotate(caret),
             )

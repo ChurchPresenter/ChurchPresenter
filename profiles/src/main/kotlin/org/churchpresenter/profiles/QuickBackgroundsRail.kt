@@ -110,7 +110,7 @@ internal fun QuickBackgroundsRail(
         }
         Text(
             text = stringResource(Res.string.quick_backgrounds_help),
-            fontSize = AppTheme.typography.overline.fontSize,
+            style = AppTheme.typography.captionSmall,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             color = AppTheme.colors.onSurfaceVariant,

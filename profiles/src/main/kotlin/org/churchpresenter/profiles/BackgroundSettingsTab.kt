@@ -245,15 +245,14 @@ private fun BackgroundScopeRow(
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
             Text(
                 text = stringResource(backgroundScopeName(scope)),
-                style = AppTheme.typography.caption,
-                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                style = if (selected) AppTheme.typography.captionBold else AppTheme.typography.caption,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 color = AppTheme.colors.onSurface,
             )
             Text(
                 text = backgroundScopeMeta(scope, backgrounds),
-                fontSize = AppTheme.typography.overline.fontSize,
+                style = AppTheme.typography.captionSmall,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 color = AppTheme.colors.onSurfaceVariant,
@@ -316,7 +315,7 @@ private fun BackgroundEditorHeader(
                 } else {
                     stringResource(Res.string.background_set_explicitly)
                 },
-                fontSize = AppTheme.typography.overline.fontSize,
+                style = AppTheme.typography.captionSmall,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 color = AppTheme.colors.onSurfaceVariant,
