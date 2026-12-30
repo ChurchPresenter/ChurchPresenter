@@ -62,7 +62,6 @@ class SharedRecomposeTest {
                         enabled = f.enabled,
                         modifier = Modifier,
                     )
-                    SavePresetButton(onClick = { gen }, tooltipText = "Save", enabled = f.enabled, modifier = Modifier)
                 }
             }
         }

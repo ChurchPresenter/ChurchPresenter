@@ -23,7 +23,6 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.graphics.lerp
@@ -321,44 +320,6 @@ private const val HIGHLIGHT_TINT_DARK = 0.4f
 private const val HIGHLIGHT_TINT_LIGHT = 0.3f
 
 /**
- * A half-strength accent rim while the pointer is over the control -- how a sunken field that opens
- * something (a dropdown) says it can be clicked. Its own hover tracking, so a caller adds only this.
- */
-fun Modifier.hoverOutline(shape: Shape): Modifier = composed {
-    val interaction = remember { MutableInteractionSource() }
-    val hovered by interaction.collectIsHoveredAsState()
-    val rim = MaterialTheme.colorScheme.primary.copy(alpha = HOVER_RIM_ALPHA)
-    this
-        .hoverable(interaction)
-        .then(if (hovered) Modifier.border(1.dp, rim, shape) else Modifier)
-}
-
-private const val HOVER_RIM_ALPHA = 0.55f
-
-/**
- * Material's hover state layer over a sunken field -- the tint a plain `clickable` gives the
- * Pictures and Presentation interval boxes -- for fields whose click has no indication or that are
- * text inputs. Goes after [sunken], so it lies over the well and under the text.
- */
-fun Modifier.hoverTint(shape: Shape): Modifier = composed {
-    val interaction = remember { MutableInteractionSource() }
-    val hovered by interaction.collectIsHoveredAsState()
-    val tint = MaterialTheme.colorScheme.onSurface.copy(alpha = HOVER_TINT_ALPHA)
-    this
-        .hoverable(interaction)
-        .then(
-            if (hovered) {
-                Modifier.drawBehind { drawOutline(shape.createOutline(size, layoutDirection, this), tint) }
-            } else {
-                Modifier
-            },
-        )
-}
-
-/** How strong the hover state layer over a field is: Material's hovered state-layer opacity. */
-const val HOVER_TINT_ALPHA = 0.08f
-
-/**
  * [raised], tracking the pointer itself: for a hand-built button whose click handler does not share
  * an interaction source, so it still lifts under the pointer like every other button.
  */
@@ -374,16 +335,4 @@ fun Modifier.raisedHover(
     this
         .hoverable(interaction)
         .raised(shape, fill, palette, pressed = pressed, hovered = hovered, lift = lift)
-}
-
-/**
- * A dropdown's closed field: the same sunken well as the text fields, a half-strength accent rim
- * under the pointer and the full accent rim while its menu is [open].
- */
-fun Modifier.dropdownField(shape: Shape, open: Boolean = false): Modifier = composed {
-    val palette = elevationPalette()
-    this
-        .sunken(shape, palette, rim = if (open) MaterialTheme.colorScheme.primary else Color.Unspecified)
-        .hoverTint(shape)
-        .hoverOutline(shape)
 }

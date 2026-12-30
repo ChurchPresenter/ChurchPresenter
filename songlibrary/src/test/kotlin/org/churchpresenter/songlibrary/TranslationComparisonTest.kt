@@ -55,6 +55,13 @@ class TranslationComparisonTest {
         assertEquals(3, TranslationComparison.presentableLines(body))
     }
 
+    @Test
+    fun `an empty slide and a voice directive count for nothing`() {
+        val body = listOf("[---]", "One", "[voice: 2]", "Two", "[---]", "[---]", "Three", "[---]")
+
+        assertEquals(listOf(2, 1), TranslationComparison.slidesOf(body))
+    }
+
     // ── Status ────────────────────────────────────────────────────────────────
 
     @Test
@@ -140,6 +147,18 @@ class TranslationComparisonTest {
         )
 
         assertEquals(TranslationProblems(mismatchedSections = 1), problems)
+    }
+
+    @Test
+    fun `a section only the translation has is a mismatch too`() {
+        val problems = TranslationComparison.problemsOf(
+            song(
+                language("Grace", "[Verse 1]", "One"),
+                language("Благодать", "[Куплет 1]", "Один", "[Куплет 2]", "Два"),
+            ),
+        )
+
+        assertEquals(1, problems.mismatchedSections)
     }
 
     @Test

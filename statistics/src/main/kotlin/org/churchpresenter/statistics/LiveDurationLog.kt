@@ -5,6 +5,7 @@ import kotlinx.serialization.json.Json
 import org.churchpresenter.core.models.io.LatestWriteQueue
 import org.churchpresenter.core.models.io.writeTextAtomically
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.SongItem
 import java.io.File
 import java.time.Instant
 
@@ -185,7 +186,7 @@ class LiveDurationLog(
  * Only the identifying fields matter here -- [LiveDurationLog.durationKey] reads the songbook and
  * number, never the row id.
  */
-fun org.churchpresenter.core.models.songs.SongItem.asDurationRow(): ScheduleItem.SongItem =
+fun SongItem.asDurationRow(): ScheduleItem.SongItem =
     ScheduleItem.SongItem(
         id = songId,
         songNumber = number.toIntOrNull() ?: 0,

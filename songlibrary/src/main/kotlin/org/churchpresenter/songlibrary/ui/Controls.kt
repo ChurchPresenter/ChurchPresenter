@@ -99,16 +99,6 @@ fun LibraryPopup(width: Dp, maxHeight: Dp, onDismiss: () -> Unit, content: @Comp
     }
 }
 
-@Composable
-fun MenuDivider() {
-    Box(
-        Modifier.fillMaxWidth()
-            .padding(horizontal = 6.dp, vertical = 4.dp)
-            .height(1.dp)
-            .background(AppTheme.colors.outlineVariant),
-    )
-}
-
 /** The alphas the recessive chrome is built from, over whatever the scheme's own text colour is. */
 internal const val HAIRLINE_ALPHA = 0.07f
 internal const val FAINT_TEXT_ALPHA = 0.55f

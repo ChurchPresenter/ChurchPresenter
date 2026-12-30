@@ -113,4 +113,25 @@ class KeyboardFocusRingTest {
         onNodeWithTag("key").performClick()
         assertEquals(false, ringShowing(), "a pointer press puts the rings away again")
     }
+
+    @Test
+    fun `only Tab marks a window as used from the keyboard, and a window that keeps no mark is fine`() =
+        runComposeUiTest {
+            val window = FocusVisibility()
+            setContent {
+                Box(Modifier.noteTabNavigation(null)) {
+                    Box(Modifier.noteTabNavigation(window)) {
+                        Box(Modifier.size(40.dp).clickable {}.testTag("key"))
+                    }
+                }
+            }
+            onNodeWithTag("key").performClick()
+            onNodeWithTag("key").performKeyInput { pressKey(Key.DirectionDown) }
+            waitForIdle()
+            assertEquals(false, window.afterTab, "an arrow is not Tab")
+
+            onNodeWithTag("key").performKeyInput { pressKey(Key.Tab) }
+            waitForIdle()
+            assertEquals(true, window.afterTab)
+        }
 }
