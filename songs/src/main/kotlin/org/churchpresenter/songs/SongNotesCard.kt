@@ -46,7 +46,7 @@ const val SECTION_CUE_TAG = "songSectionCue:"
 
 /** How far a section the song leaves out is faded, unselected and selected. */
 internal const val SKIPPED_ALPHA = 0.45f
-internal const val SKIPPED_SELECTED_ALPHA = 0.8f
+internal const val SKIPPED_SELECTED_ALPHA = 0.85f
 
 private const val NOTES_FILL_ALPHA = 0.08f
 private const val NOTES_RING_ALPHA = 0.2f

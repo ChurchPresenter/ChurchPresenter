@@ -3,6 +3,7 @@ package org.churchpresenter.theme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 
 /** What the output shows behind content: black, whatever the app's theme, as a projector does. */
 private val OutputScreen = Color(0xFF0B0C0E)
@@ -15,6 +16,8 @@ private val DiffAddedFill = Color(0xFF1B3A2A)
 private val DiffAddedInk = Color(0xFF7EE2A8)
 private val DiffRemovedFill = Color(0xFF3A1B1B)
 private val DiffRemovedInk = Color(0xFFE27E7E)
+
+private const val SELECTED_ACCENT_TOWARD_TEXT = 0.35f
 
 private val TallyPreview = Color(0xFF00C853)
 
@@ -34,6 +37,13 @@ private val PaperMarkerContainer = Color(0xFFBBDEFB)
 class ThemeColors(private val scheme: ColorScheme, private val semantic: SemanticColors) {
     /** The Material scheme itself, for a tool that derives a palette of its own from it. */
     val materialScheme get() = scheme
+
+    val selectedAccent get() = lerp(primary, onSurface, SELECTED_ACCENT_TOWARD_TEXT)
+
+    fun selectedFill(hovered: Boolean = false): Color {
+        val base = if (isDark) StateAlpha.SELECTED_DARK else StateAlpha.SELECTED_LIGHT
+        return onSurface.copy(alpha = base + if (hovered) StateAlpha.SELECTED_HOVER else 0f)
+    }
 
     val primary get() = scheme.primary
     val onPrimary get() = scheme.onPrimary

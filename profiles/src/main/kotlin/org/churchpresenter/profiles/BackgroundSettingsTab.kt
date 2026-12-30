@@ -64,6 +64,7 @@ import org.churchpresenter.strings.generated.resources.display_lower_third
 import org.churchpresenter.strings.generated.resources.full_screen
 import org.churchpresenter.strings.generated.resources.song_background_sample_line
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.StateAlpha
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
 
@@ -474,7 +475,7 @@ private fun BackgroundStagePreview(
                     .align(Alignment.TopStart)
                     .padding(7.dp)
                     .clip(AppTheme.shapes.swatch)
-                    .background(AppTheme.colors.projector.copy(alpha = STAGE_BADGE_SCRIM_ALPHA))
+                    .background(AppTheme.colors.projector.copy(alpha = StateAlpha.OVERLAY_CHIP))
                     .padding(horizontal = 6.dp, vertical = 2.dp),
             )
         }
@@ -581,7 +582,6 @@ private val SAMPLE_FULL_SCREEN_SIZE = 70.sp
 private val SAMPLE_LOWER_THIRD_SIZE = 28.sp
 
 private const val STAGE_BADGE_ALPHA = 0.9f
-private const val STAGE_BADGE_SCRIM_ALPHA = 0.55f
 
 /** A percentage as a fraction. */
 private const val PERCENT = 100f

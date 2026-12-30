@@ -182,10 +182,10 @@ private fun CrossReferenceCard(
                 Text(
                     text = row.label,
                     style = AppTheme.typography.captionBold,
-                    color = if (row.available) {
-                        AppTheme.colors.primary
-                    } else {
-                        AppTheme.colors.onSurfaceVariant
+                    color = when {
+                        !row.available -> AppTheme.colors.onSurfaceVariant
+                        selected -> AppTheme.colors.selectedAccent
+                        else -> AppTheme.colors.primary
                     },
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

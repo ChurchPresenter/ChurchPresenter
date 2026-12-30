@@ -25,7 +25,6 @@ import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.unit.dp
@@ -37,10 +36,6 @@ internal val BibleListCardShape = DefaultAppShapes.feature
 val BibleListRowShape = DefaultAppShapes.row
 val BibleVerseRowShape = DefaultAppShapes.card
 
-private const val SELECTED_ALPHA_DARK = 0.18f
-private const val SELECTED_ALPHA_LIGHT = 0.10f
-private const val SELECTED_HOVER_EXTRA = 0.06f
-private const val SELECTED_INK_TOWARD_TEXT = 0.35f
 private const val ROW_HOVER_ALPHA = 0.05f
 private const val CARD_EDGE_ALPHA_DARK = 0.05f
 private const val CARD_EDGE_ALPHA_LIGHT = 0.07f
@@ -51,19 +46,6 @@ data class BibleRowColors(val background: Color, val ink: Color)
 
 @Composable
 @ReadOnlyComposable
-private fun selectedTint(hovered: Boolean): Color {
-    val scheme = AppTheme.colors
-    val base = if (scheme.isDark) SELECTED_ALPHA_DARK else SELECTED_ALPHA_LIGHT
-    return scheme.primary.copy(alpha = base + if (hovered) SELECTED_HOVER_EXTRA else 0f)
-}
-
-@Composable
-@ReadOnlyComposable
-internal fun bibleSelectedInk(): Color =
-    lerp(AppTheme.colors.primary, AppTheme.colors.onSurface, SELECTED_INK_TOWARD_TEXT)
-
-@Composable
-@ReadOnlyComposable
 fun bibleLiveTint(): Color = AppTheme.colors.live.copy(alpha = LIVE_TINT_ALPHA)
 
 @Composable
@@ -71,7 +53,7 @@ fun bibleLiveTint(): Color = AppTheme.colors.live.copy(alpha = LIVE_TINT_ALPHA)
 fun bibleRowColors(selected: Boolean, hovered: Boolean): BibleRowColors {
     val scheme = AppTheme.colors
     return when {
-        selected -> BibleRowColors(selectedTint(hovered), bibleSelectedInk())
+        selected -> BibleRowColors(scheme.selectedFill(hovered), scheme.onSurface)
         hovered -> BibleRowColors(scheme.onSurface.copy(alpha = ROW_HOVER_ALPHA), scheme.onSurface)
         else -> BibleRowColors(Color.Transparent, scheme.onSurfaceVariant)
     }

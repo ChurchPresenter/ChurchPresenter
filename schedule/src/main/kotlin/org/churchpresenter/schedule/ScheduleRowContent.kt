@@ -69,7 +69,7 @@ internal fun ScheduleRowTitleLine(
             Text(
                 text = item.songNumber.toString(),
                 style = AppTheme.typography.captionBold,
-                color = AppTheme.colors.primary,
+                color = if (isSelected) AppTheme.colors.selectedAccent else AppTheme.colors.primary,
             )
         }
         Text(
