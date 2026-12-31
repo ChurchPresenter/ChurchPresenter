@@ -38,7 +38,7 @@ import androidx.compose.ui.unit.sp
 import org.churchpresenter.canvas.ScenePresenter
 import org.churchpresenter.dictionary.presenter.DictionaryPresenter
 import org.churchpresenter.hosanna.composables.text.Text
-import org.churchpresenter.media.composables.SoftwareVideoPlayer
+import org.churchpresenter.media.composables.SharedVideoOutputDisplay
 import org.churchpresenter.media.viewmodel.MediaViewModel
 import org.churchpresenter.presenter.ChordChart
 import org.churchpresenter.qa.presenter.QAPresenter
@@ -206,14 +206,9 @@ internal fun ZoneContent(
         StageMonitorContentType.PICTURES -> SlideContent(data.currentImageBitmap)
         StageMonitorContentType.MEDIA -> {
             if (mediaViewModel != null && mediaViewModel.isLoaded && !mediaViewModel.isAudioFile) {
-                SoftwareVideoPlayer(
-                    viewModel = mediaViewModel,
-                    modifier = Modifier.fillMaxSize(),
-                    audioEnabled = false, // audio is handled by the main output
-                    // A mirror of the main output, so it must not report the end of the file
-                    // as well -- with looping armed that would spend two repeats per play.
-                    reportsPlaybackEnd = false,
-                )
+                // The one decoded frame every output draws. A player of its own here ran at its own
+                // position and published into that same frame, so every output jumped between the two.
+                SharedVideoOutputDisplay(modifier = Modifier.fillMaxSize())
             }
         }
         StageMonitorContentType.CLOCK -> CenteredText(data.clockText, style)

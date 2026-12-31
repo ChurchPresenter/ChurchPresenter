@@ -6,19 +6,39 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Canvas
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Paint
+import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.media.composables.SharedVideoOutput
+import org.churchpresenter.media.viewmodel.MediaViewModel
 import org.churchpresenter.settings.DictionarySettings
 import org.churchpresenter.settings.QASettings
 import org.churchpresenter.settings.StageMonitorContentType
 import org.churchpresenter.settings.StageMonitorSettings
 import org.churchpresenter.settings.StageMonitorZoneStyle
+import org.churchpresenter.settings.utils.Constants
+import kotlin.test.AfterTest
 import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertSame
 import kotlin.test.assertTrue
 
 class StageZoneContentRenderTest {
+
+    @AfterTest
+    fun clearSharedFrame() {
+        SharedVideoOutput.frame.value = null
+    }
 
     private fun data(
         current: String = "",
@@ -123,5 +143,30 @@ class StageZoneContentRenderTest {
                 assertTrue(onAllNodesWithText("10:30").fetchSemanticsNodes().isEmpty(), "$type draws no clock")
             }
         }
+    }
+
+    @Test
+    fun `a media zone draws the frame every output shares, and leaves it alone`() = runComposeUiTest {
+        val frame = ImageBitmap(4, 4)
+        Canvas(frame).drawRect(Rect(0f, 0f, 4f, 4f), Paint().apply { color = Color.Green })
+        SharedVideoOutput.frame.value = frame
+        val playing = MediaViewModel().apply {
+            loadMedia("file:///tmp/clip.mp4", Constants.MEDIA_TYPE_LOCAL)
+            play()
+        }
+        setContent {
+            Box(Modifier.testTag("zone").size(40.dp)) {
+                ZoneContent(
+                    StageMonitorSettings(),
+                    StageMonitorContentType.MEDIA,
+                    StageMonitorZoneStyle(),
+                    data(),
+                    mediaViewModel = playing,
+                )
+            }
+        }
+        waitForIdle()
+        assertEquals(Color.Green, onNodeWithTag("zone").captureToImage().toPixelMap()[20, 20])
+        assertSame(frame, SharedVideoOutput.frame.value, "a player of the zone's own would replace it")
     }
 }

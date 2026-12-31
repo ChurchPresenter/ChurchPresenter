@@ -105,7 +105,11 @@ private fun SongsViewModel.writeEditedSong(oldSong: SongItem, newSong: SongItem,
     // every song file to find the one just written -- seconds to minutes on a large library.
     // The folder watcher still notices the write and checks the folder behind it.
     val edited = songsDataState.value
-    viewModelScope.launch { applySongList(edited.getSongs(), edited) }
+    viewModelScope.launch {
+        val lyrics = lyricsForSearch(edited.getSongs())
+        // The library was read again, or another shown, while the lyrics were built: that one stays.
+        if (songsDataState.value === edited) applySongList(edited.getSongs(), edited, lyrics)
+    }
     return true
 }
 

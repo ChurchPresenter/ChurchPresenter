@@ -10,7 +10,6 @@ import org.churchpresenter.media.viewmodel.MediaViewModel
 import uk.co.caprica.vlcj.player.base.MediaPlayer
 import java.io.File
 import java.util.concurrent.Executors
-import javax.swing.SwingUtilities
 import kotlin.coroutines.resume
 
 /** What VLC is asked to open: a file that exists by its absolute path, anything else as given. */
@@ -38,6 +37,13 @@ internal fun MediaPlayer.applyPlaying(playing: Boolean, audioEnabled: Boolean) {
         if (audioEnabled) audio().setMute(true)
         controls().pause()
     }
+}
+
+/** Ends the load's grace window: paused at the start, unless playback was asked for meanwhile. */
+internal fun MediaPlayer.pauseAtStart(viewModel: MediaViewModel) {
+    if (viewModel.isPlaying) return
+    controls().pause()
+    controls().setTime(0)
 }
 
 /** One poll of the position and, as a fallback, the length (in case lengthChanged fired too early). */
@@ -95,7 +101,10 @@ internal suspend fun awaitOnPlayerThread(on: (Runnable) -> Unit = PlayerReleaseT
         )
     }
 
-/** The one thread callback players are stopped and released on, in the order they were left. */
+/**
+ * The one thread VLC calls that can block run on, in the order they were asked for: opening, playing
+ * and pausing any player, and stopping and releasing a callback player.
+ */
 internal object PlayerReleaseThread : (Runnable) -> Unit {
     private val executor = Executors.newSingleThreadExecutor { task ->
         Thread(task, "vlc-release").apply { isDaemon = true }
@@ -121,17 +130,22 @@ internal fun AudioOutputDevice(mp: MediaPlayer, audioDeviceId: String) {
  * transport shows.
  */
 @Composable
-internal fun PlaybackSync(viewModel: MediaViewModel, mp: MediaPlayer, gate: PlayerReleaseGate, audioEnabled: Boolean) {
+internal fun PlaybackSync(
+    viewModel: MediaViewModel,
+    mp: MediaPlayer,
+    gate: PlayerReleaseGate,
+    audioEnabled: Boolean,
+    commandOn: (Runnable) -> Unit = PlayerReleaseThread,
+) {
     // We always send the command unconditionally: mp.status().isPlaying() can return a stale
     // value on the EDT (VLC may be buffering/transitioning) and guard-skipping the call is what
     // causes the button to get stuck. libvlc play/pause on an already-playing/paused player
     // is a documented no-op, so this is safe.
     // Behind the gate: the queued call can run after this composable was disposed and the player
     // released, and pausing a released player is a native invalid memory access.
+    // On [commandOn], not the event thread: VLC can take seconds to answer either one.
     LaunchedEffect(viewModel.isPlaying) {
-        SwingUtilities.invokeLater {
-            gate.ifLive { mp.applyPlaying(viewModel.isPlaying, audioEnabled) }
-        }
+        commandOn(Runnable { gate.ifLive { mp.applyPlaying(viewModel.isPlaying, audioEnabled) } })
     }
 
     LaunchedEffect(viewModel.effectiveVolume) {

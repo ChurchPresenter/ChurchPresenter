@@ -9,13 +9,13 @@ import androidx.compose.ui.test.v2.runComposeUiTest
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
+import kotlinx.coroutines.runBlocking
 import org.churchpresenter.media.viewmodel.MediaViewModel
 import uk.co.caprica.vlcj.player.base.ControlsApi
 import uk.co.caprica.vlcj.player.base.MediaPlayer
 import uk.co.caprica.vlcj.player.base.StatusApi
 import java.io.File
 import java.nio.file.Files
-import javax.swing.SwingUtilities
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -33,7 +33,7 @@ class PlaybackSyncTest {
 
     private fun loaded() = MediaViewModel().apply { loadMedia("https://example.org/clip.mp4", "url") }
 
-    private fun flushSwing() = SwingUtilities.invokeAndWait { }
+    private fun flushPlayerThread() = runBlocking { awaitOnPlayerThread { } }
 
     @Test
     fun `a file that exists is opened by its absolute path`() {
@@ -170,11 +170,11 @@ class PlaybackSyncTest {
         val mp = mockk<MediaPlayer>(relaxed = true)
         setContent { PlaybackSync(vm, mp, PlayerReleaseGate(), audioEnabled = false) }
         waitForIdle()
-        flushSwing()
+        flushPlayerThread()
         verify { mp.controls().pause() }
         vm.play()
         waitForIdle()
-        flushSwing()
+        flushPlayerThread()
         verify { mp.controls().play() }
     }
 
@@ -187,7 +187,7 @@ class PlaybackSyncTest {
         val gate = PlayerReleaseGate().apply { release() }
         setContent { PlaybackSync(vm, mp, gate, audioEnabled = false) }
         waitForIdle()
-        flushSwing()
+        flushPlayerThread()
         verify(exactly = 0) { controls.play() }
         verify(exactly = 0) { controls.pause() }
     }
