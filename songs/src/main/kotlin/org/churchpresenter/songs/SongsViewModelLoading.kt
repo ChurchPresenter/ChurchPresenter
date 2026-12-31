@@ -4,6 +4,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.settings.utils.Constants
 import java.util.IdentityHashMap
 
 internal fun SongsViewModel.fetchRemoteDetailIfNeeded(index: Int) {
@@ -40,7 +41,12 @@ internal fun SongsViewModel.fetchRemoteDetailIfNeeded(index: Int) {
 /** How the song book list names the songs at the top of the songs folder, which have no song book. */
 internal const val ROOT_SONGBOOK = "/"
 
-internal fun SongsViewModel.applySongList(songItems: List<SongItem>, songsObj: Songs? = null) {
+/** Shows [songItems] as the library; [lyrics] is their search text where [lyricsForSearch] built it. */
+internal fun SongsViewModel.applySongList(
+    songItems: List<SongItem>,
+    songsObj: Songs? = null,
+    lyrics: Map<SongItem, String>? = null,
+) {
     val songs = songsObj ?: Songs().also { it.addSongs(songItems) }
     songsDataState.value = songs
 
@@ -64,10 +70,40 @@ internal fun SongsViewModel.applySongList(songItems: List<SongItem>, songsObj: S
     songbooksState.value = allPaths.sorted()
 
     allSongItemsState.value = songItems
+    if (lyrics != null) keepLyricSearch(songItems, lyrics)
     applyFilters()
-    warmLyricSearch(songItems)
+    if (lyrics == null) warmLyricSearch(songItems)
 
     onSongsLoaded?.invoke(songItems)
+}
+
+/**
+ * The lyric search's text for [songItems], built off the event thread -- or null when nothing is
+ * being searched for in the lyrics, and the list can be shown without waiting for it.
+ *
+ * With a search in the box, showing a list searches it at once, and building the text there strips
+ * the chords of the whole library on the event thread (CHURCH-PRESENTER-DESKTOP-1V8, -19J).
+ */
+internal suspend fun SongsViewModel.lyricsForSearch(songItems: List<SongItem>): Map<SongItem, String>? {
+    if (!searchesLyrics()) return null
+    return withContext(ioDispatcher) { lyricSearchTextsOf(songItems) }
+}
+
+/** Whether [applyFilters] would look in the songs' lyrics for what is in the search box now. */
+private fun SongsViewModel.searchesLyrics(): Boolean {
+    val query = searchQueryState.value.trim()
+    return query.isNotEmpty() && !isNumberQuery(query) && filterTypeState.value == Constants.CONTAINS
+}
+
+private fun lyricSearchTextsOf(songItems: List<SongItem>): Map<SongItem, String> =
+    songItems.associateWithTo(IdentityHashMap()) { lyricSearchTextOf(it) }
+
+private fun SongsViewModel.keepLyricSearch(songItems: List<SongItem>, lyrics: Map<SongItem, String>) {
+    if (lyricSearchTextFor !== songItems) {
+        lyricSearchText.clear()
+        lyricSearchTextFor = songItems
+    }
+    lyricSearchText.putAll(lyrics)
 }
 
 /**
@@ -77,14 +113,7 @@ internal fun SongsViewModel.applySongList(songItems: List<SongItem>, songsObj: S
  */
 internal fun SongsViewModel.warmLyricSearch(songItems: List<SongItem>) {
     viewModelScope.launch {
-        val built = withContext(Dispatchers.Default) {
-            songItems.associateWithTo(IdentityHashMap()) { lyricSearchTextOf(it) }
-        }
-        if (allSongItemsState.value !== songItems) return@launch
-        if (lyricSearchTextFor !== songItems) {
-            lyricSearchText.clear()
-            lyricSearchTextFor = songItems
-        }
-        lyricSearchText.putAll(built)
+        val built = withContext(Dispatchers.Default) { lyricSearchTextsOf(songItems) }
+        if (allSongItemsState.value === songItems) keepLyricSearch(songItems, built)
     }
 }
