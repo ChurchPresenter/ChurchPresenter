@@ -117,10 +117,10 @@ for MOD in "${MODULES[@]}"; do
                 | grep -vE '^\S*:\s*(\*|//|/\*)' \
                 | grep -cv '"androidx\.' | tr -d ' ')
     (( CURR_MOD_CRITICAL = M_WILD + M_M2 )) || true
-    (( CUR_MOD_WARNINGS = M_PRINT + M_FQN )) || true
+    (( CURR_MOD_WARNINGS = M_PRINT + M_FQN )) || true
     (( MOD_CRITICAL += CURR_MOD_CRITICAL )) || true
-    (( MOD_WARNINGS += CUR_MOD_WARNINGS )) || true
-    if (( (CURR_MOD_CRITICAL + CUR_MOD_WARNINGS) > 0 )); then
+    (( MOD_WARNINGS += CURR_MOD_WARNINGS )) || true
+    if (( (CURR_MOD_CRITICAL + CURR_MOD_WARNINGS) > 0 )); then
         (( MOD_DIRTY++ )) || true
         printf "   ❌ %-22s wildcard %s · Material 2 %s · prints %s · FQN %s\n" "$MOD" "$M_WILD" "$M_M2" "$M_PRINT" "$M_FQN"
     fi
