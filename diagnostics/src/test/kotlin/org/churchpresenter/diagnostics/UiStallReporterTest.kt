@@ -131,6 +131,23 @@ class UiStallReporterTest {
     }
 
     @Test
+    fun `a stall grouped by its kind names the app code it was in, and one grouped by that code does not`() {
+        val inApp = Stall(1_000, 100, listOf(jdkFrame, appFrame))
+        val outsideApp = Stall(1_000, 100, listOf(jdkFrame))
+
+        val software = stallEvent(inApp, live = false, renderApi = "SOFTWARE_FAST", osFamily = "windows")
+        val noAppCode = stallEvent(outsideApp, live = false, renderApi = "SOFTWARE_FAST", osFamily = "windows")
+        val byCode = stallEvent(inApp, live = false, renderApi = "METAL", osFamily = "macos")
+
+        assertEquals("${appFrame.className}.${appFrame.methodName}", software?.tags?.get("stall.frame"))
+        assertEquals(listOf("ui-stall", STALL_CAUSE_SOFTWARE), software?.fingerprint, "still one issue")
+        assertEquals(STALL_CAUSE_SOFTWARE, noAppCode?.tags?.get("stall.cause"))
+        assertEquals(null, noAppCode?.tags?.get("stall.frame"))
+        assertEquals(listOf("ui-stall", "${appFrame.className}.${appFrame.methodName}"), byCode?.fingerprint)
+        assertEquals(null, byCode?.tags?.get("stall.frame"))
+    }
+
+    @Test
     fun `a stall loading code or a string for the first time groups as one issue`() {
         val classLoad = StackTraceElement("java.lang.ClassLoader", "defineClass1", null, -2)
         val resource = StackTraceElement(
