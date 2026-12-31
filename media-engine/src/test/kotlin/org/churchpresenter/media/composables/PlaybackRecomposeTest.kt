@@ -8,9 +8,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.v2.runComposeUiTest
 import io.mockk.mockk
 import io.mockk.verify
+import kotlinx.coroutines.runBlocking
 import org.churchpresenter.media.viewmodel.MediaViewModel
 import uk.co.caprica.vlcj.player.base.MediaPlayer
-import javax.swing.SwingUtilities
 import kotlin.test.Test
 
 class PlaybackRecomposeTest {
@@ -19,7 +19,7 @@ class PlaybackRecomposeTest {
 
     private fun loaded() = MediaViewModel().apply { loadMedia(url, "url") }
 
-    private fun flushSwing() = SwingUtilities.invokeAndWait { }
+    private fun flushPlayerThread() = runBlocking { awaitOnPlayerThread { } }
 
     @Test
     fun `a player swapped in takes the next play`() = runComposeUiTest {
@@ -47,7 +47,7 @@ class PlaybackRecomposeTest {
         vm.position.setDuration(10_000L)
         vm.position.seekTo(3_000L)
         waitForIdle()
-        flushSwing()
+        flushPlayerThread()
         verify { second.controls().play() }
         verify { second.audio().setVolume(60) }
         verify { second.audio().setOutputDevice(null, "usb") }

@@ -12,6 +12,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.job
 import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.media.viewmodel.MediaViewModel
 import org.churchpresenter.sharedui.utils.DevFlags
@@ -32,6 +34,7 @@ internal fun softwarePlayerEvents(
     gate: PlayerReleaseGate,
     pauseTimer: MutableState<javax.swing.Timer?>,
     reportsPlaybackEnd: Boolean,
+    commandOn: (Runnable) -> Unit = PlayerReleaseThread,
 ) = object : MediaPlayerEventAdapter() {
     override fun lengthChanged(mediaPlayer: MediaPlayer, newLength: Long) {
         if (newLength > 0) viewModel.position.setDuration(newLength)
@@ -59,25 +62,18 @@ internal fun softwarePlayerEvents(
             // embedded player above.
             pauseTimer.value?.stop()
             pauseTimer.value = javax.swing.Timer(POSITION_POLL_MS) {
-                gate.ifLive {
-                    if (!viewModel.isPlaying) {
-                        mediaPlayer.controls().pause()
-                        // Rewinds to the start of the file this load-grace decode ran ahead
-                        // into, so the first real Go Live resumes from an explicit seek --
-                        // exactly what Stop does before a second Play -- rather than from
-                        // wherever those ~200ms of decode happened to land. An operator-
-                        // initiated pause mid-playback never reaches this branch
-                        // (firstFrameCaptured is already true by then), so nothing here
-                        // touches a real pause.
-                        mediaPlayer.controls().setTime(0)
-                    }
-                }
+                // Rewinds to the start of the file this load-grace decode ran ahead into, so the
+                // first real Go Live resumes from an explicit seek -- exactly what Stop does before
+                // a second Play -- rather than from wherever those ~200ms of decode happened to
+                // land. An operator-initiated pause mid-playback never reaches this branch
+                // (firstFrameCaptured is already true by then), so nothing here touches a real pause.
+                commandOn(Runnable { gate.ifLive { mediaPlayer.pauseAtStart(viewModel) } })
             }.also {
                 it.isRepeats = false
                 it.start()
             }
         } else {
-            SwingUtilities.invokeLater { gate.ifLive { mediaPlayer.controls().pause() } }
+            commandOn(Runnable { gate.ifLive { mediaPlayer.controls().pause() } })
         }
     }
 
@@ -242,7 +238,7 @@ internal fun SoftwarePlayback(
     audioDeviceId: String = "",
     reportsPlaybackEnd: Boolean = true,
     release: () -> Unit = {},
-    /** Where the player is stopped and released when it leaves -- see [stopAndRelease]. */
+    /** Where the player is opened, played, paused, stopped and released -- see [PlayerReleaseThread]. */
     stopOn: (Runnable) -> Unit = PlayerReleaseThread,
 ) {
     // What the load effect below last opened it for, so it can tell a genuinely new file or a loop
@@ -256,7 +252,7 @@ internal fun SoftwarePlayback(
 
     DisposableEffect(Unit) {
         mp.events().addMediaPlayerEventListener(
-            softwarePlayerEvents(viewModel, firstFrameCaptured, gate, pauseTimer, reportsPlaybackEnd),
+            softwarePlayerEvents(viewModel, firstFrameCaptured, gate, pauseTimer, reportsPlaybackEnd, stopOn),
         )
         onDispose { stopAndRelease(gate, pauseTimer, mp, release, stopOn) }
     }
@@ -267,7 +263,7 @@ internal fun SoftwarePlayback(
 
     SubtitleTrackSync(viewModel, mp, gate)
 
-    PlaybackSync(viewModel, mp, gate, audioEnabled)
+    PlaybackSync(viewModel, mp, gate, audioEnabled, stopOn)
 }
 
 /**
@@ -303,40 +299,41 @@ private fun SoftwareMediaLoad(
         loadedLoopVersion.intValue = viewModel.loopRestartVersion
         firstFrameCaptured.value = false // reset so next file gets the 200 ms grace window
         SharedVideoOutput.frame.value = null // clear stale frame while new media loads
-        // VLC's stop waits for its decoder threads. This player draws through callbacks, so it is
-        // stopped on the thread that also releases it, and the load waits for that without
-        // holding the event thread.
-        awaitOnPlayerThread(stopOn) { mp.controls().stop() }
-        if (url.isBlank()) return@LaunchedEffect
-
-        val mrl = mediaResourceLocator(url)
-
-        // Stay muted until playback is actually requested. Loading always briefly starts the
-        // VLC pipeline to capture a first frame (see playing() below), and without this guard
-        // that grace window would be audible even though the video is meant to load paused.
-        //
-        // Muted, not silenced by volume: the real volume is set here too, so libVLC's audio
-        // output device is asked to exist -- and negotiate with the OS -- during this load
-        // grace window rather than for the first time at Go Live. That negotiation is the
-        // asynchronous part the comment below already flags; setting volume 0 at load and only
-        // setting the real volume once Go Live is pressed meant Go Live was the first moment
-        // that device was ever actually needed, which is a plausible stall of its own layered
-        // on top of decode ramping up -- the isPlaying effect below only ever lifts a mute now,
-        // it does not ask for a device for the first time.
-        if (audioEnabled) mp.applyVolume(viewModel.effectiveVolume)
-        mp.audio().setMute(!audioEnabled || !viewModel.isPlaying)
-
-        // :codec=avcodec forces FFmpeg software decoding, bypassing VideoToolbox.
-        // Required for Dolby Vision HEVC / 10-bit files where VideoToolbox outputs zero-copy
-        // GPU CVPX buffers that the callback video surface cannot read (black frame).
-        // :avcodec-fast reduces per-frame overhead; :clock-jitter=0 tightens frame scheduling.
-        // When the caller has determined this instance must never produce audio (e.g. a
-        // background decoder mounted only to keep rendering a paused frame), :no-audio
-        // disables the audio track outright.
-        mp.playSoftware(mrl, audioEnabled, viewModel.subtitleUrl, viewModel.appDrawsSubtitles)
-        // Auto-pause is handled by the playing() event listener above.
-        if (resumeAtMs > 0) mp.controls().setTime(resumeAtMs)
+        // Stopping waits for VLC's decoder threads and opening reads the disk, so both run on the
+        // thread that also releases this player, in one step: a play or pause asked for meanwhile
+        // queues behind the whole load rather than landing on the file being replaced.
+        val load = currentCoroutineContext().job
+        awaitOnPlayerThread(stopOn) {
+            mp.controls().stop()
+            // Another file was chosen, or the player left, while this one waited its turn.
+            if (url.isNotBlank() && load.isActive) mp.openSoftware(url, viewModel, audioEnabled, resumeAtMs)
+        }
     }
+}
+
+/**
+ * Opens [url] in the stopped player, muted until playback is asked for, at [resumeAtMs].
+ *
+ * Loading always briefly starts the VLC pipeline to capture a first frame (see `playing()` in
+ * [softwarePlayerEvents], which also pauses it again), and without the mute that grace window would
+ * be audible even though the video is meant to load paused.
+ *
+ * Muted, not silenced by volume: the real volume is set here too, so libVLC's audio output device is
+ * asked to exist -- and negotiate with the OS -- during this load rather than for the first time at
+ * Go Live. [applyPlaying] only ever lifts the mute.
+ */
+private fun MediaPlayer.openSoftware(url: String, viewModel: MediaViewModel, audioEnabled: Boolean, resumeAtMs: Long) {
+    if (audioEnabled) applyVolume(viewModel.effectiveVolume)
+    audio().setMute(!audioEnabled || !viewModel.isPlaying)
+    // :codec=avcodec forces FFmpeg software decoding, bypassing VideoToolbox.
+    // Required for Dolby Vision HEVC / 10-bit files where VideoToolbox outputs zero-copy
+    // GPU CVPX buffers that the callback video surface cannot read (black frame).
+    // :avcodec-fast reduces per-frame overhead; :clock-jitter=0 tightens frame scheduling.
+    // When the caller has determined this instance must never produce audio (e.g. a
+    // background decoder mounted only to keep rendering a paused frame), :no-audio
+    // disables the audio track outright.
+    playSoftware(mediaResourceLocator(url), audioEnabled, viewModel.subtitleUrl, viewModel.appDrawsSubtitles)
+    if (resumeAtMs > 0) controls().setTime(resumeAtMs)
 }
 
 /** What [SoftwareMediaLoad] last opened the player for: the url and the loop restart it began. */

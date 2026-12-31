@@ -145,6 +145,7 @@ class SoftwarePlayerEventsTest {
             gate = PlayerReleaseGate(),
             pauseTimer = pauseTimer,
             reportsPlaybackEnd = true,
+            commandOn = Runnable::run,
         ).playing(mp)
 
         val timer = pauseTimer.value ?: error("playing() must have scheduled the grace timer")
@@ -166,6 +167,7 @@ class SoftwarePlayerEventsTest {
             gate = PlayerReleaseGate(),
             pauseTimer = pauseTimer,
             reportsPlaybackEnd = true,
+            commandOn = Runnable::run,
         ).playing(mp)
         val timer = pauseTimer.value ?: error("playing() must have scheduled the grace timer")
 
@@ -191,6 +193,7 @@ class SoftwarePlayerEventsTest {
             gate = gate,
             pauseTimer = pauseTimer,
             reportsPlaybackEnd = true,
+            commandOn = Runnable::run,
         ).playing(mp)
         val timer = pauseTimer.value ?: error("playing() must have scheduled the grace timer")
 

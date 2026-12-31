@@ -18,7 +18,6 @@ import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
 import kotlin.test.Test
-import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -82,8 +81,8 @@ class SoftwarePlaybackTest {
 
         verify(exactly = 0) { player.controls.stop() }
         verify(exactly = 0) { player.media.play(any<String>(), *anyVararg()) }
-        assertEquals(1, queued.size, "the load waits on the release thread for its stop")
 
+        // The load is first in the queue: a play or pause asked for meanwhile runs after it.
         queued.removeAt(0).run()
         waitForIdle()
         verify { player.controls.stop() }
@@ -107,7 +106,9 @@ class SoftwarePlaybackTest {
             loadMedia(url, "url")
             audio.setVolume(0.25f)
         }
-        setContent { SoftwarePlayback(vm, player.mp, mutableStateOf(false), audioEnabled = true) }
+        setContent {
+            SoftwarePlayback(vm, player.mp, mutableStateOf(false), audioEnabled = true, stopOn = Runnable::run)
+        }
         waitForIdle()
         verify { player.mp.audio().setVolume(25) }
         verify { player.mp.audio().setMute(true) }

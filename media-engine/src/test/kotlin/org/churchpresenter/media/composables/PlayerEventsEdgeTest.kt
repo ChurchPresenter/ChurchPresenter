@@ -32,8 +32,14 @@ class PlayerEventsEdgeTest {
     fun `a stray software play after the first frame is paused straight away`() {
         val mp = mockk<MediaPlayer>(relaxed = true)
         val timer = mutableStateOf<javax.swing.Timer?>(null)
-        softwarePlayerEvents(loaded(), mutableStateOf(true), PlayerReleaseGate(), timer, true).playing(mp)
-        SwingUtilities.invokeAndWait { }
+        softwarePlayerEvents(
+            loaded(),
+            mutableStateOf(true),
+            PlayerReleaseGate(),
+            timer,
+            reportsPlaybackEnd = true,
+            commandOn = Runnable::run,
+        ).playing(mp)
         verify { mp.controls().pause() }
         assertTrue(timer.value == null)
     }

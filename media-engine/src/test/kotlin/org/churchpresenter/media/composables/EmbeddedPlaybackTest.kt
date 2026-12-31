@@ -47,7 +47,7 @@ class EmbeddedPlaybackTest {
         firstFrame: MutableState<Boolean> = mutableStateOf(false),
         timer: MutableState<javax.swing.Timer?> = mutableStateOf(null),
         gate: PlayerReleaseGate = PlayerReleaseGate(),
-    ) = embeddedPlayerEvents(vm, firstFrame, gate, timer)
+    ) = embeddedPlayerEvents(vm, firstFrame, gate, timer, commandOn = Runnable::run)
 
     private fun javax.swing.Timer.fireNow() = actionListeners.forEach { it.actionPerformed(null) }
 
