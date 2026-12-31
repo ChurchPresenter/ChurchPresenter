@@ -5,6 +5,7 @@ package org.churchpresenter.profiles.screenshot
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.profiles.BibleSettingsTab
 import org.churchpresenter.settings.AppSettings
@@ -24,7 +25,15 @@ class BibleSettingsTabScreenshotTest {
         folder.deleteRecursively()
     }
 
-    private fun shoot(name: String, bible: BibleSettings) = captureComponent(SECTION, name) {
+    private fun shoot(name: String, bible: BibleSettings) = captureComponent(
+        SECTION,
+        name,
+        drive = {
+            waitUntil(timeoutMillis = SCAN_TIMEOUT_MS) {
+                onAllNodesWithText("Scanning folder…").fetchSemanticsNodes().isEmpty()
+            }
+        },
+    ) {
         Box(Modifier.size(460.dp, 420.dp)) {
             BibleSettingsTab(
                 settings = AppSettings(bibleSettings = bible.copy(storageDirectory = folder.absolutePath)),
@@ -41,5 +50,6 @@ class BibleSettingsTabScreenshotTest {
 
     private companion object {
         const val SECTION = "bibleSettingsTab"
+        const val SCAN_TIMEOUT_MS = 10_000L
     }
 }

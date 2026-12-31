@@ -4,6 +4,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onLast
@@ -19,6 +20,10 @@ import kotlin.test.assertEquals
 /** The template row: a dropdown over the lower-thirds folder, and the Generate button beside it. */
 @OptIn(ExperimentalTestApi::class)
 class LottieBandPickerRowTest {
+
+    private fun ComposeUiTest.awaitTemplate(name: String) = waitUntil(timeoutMillis = SCAN_TIMEOUT_MS) {
+        onAllNodesWithText(name).fetchSemanticsNodes().isNotEmpty()
+    }
 
     @Test
     fun `the folder's templates are offered by name and a pick sets the path`() =
@@ -38,6 +43,7 @@ class LottieBandPickerRowTest {
                 onNodeWithText("No template selected").assertExists("nothing picked reads as no template")
                 onNodeWithText("Generate…").assertDoesNotExist()
                 onNodeWithText("No template selected").performClick()
+                awaitTemplate("sunday")
                 onAllNodesWithText("sunday").onLast().performClick()
                 assertEquals(File(folder, "sunday.json").absolutePath, path)
                 onNodeWithText("sunday").assertExists("the field now names the pick")
@@ -91,8 +97,13 @@ class LottieBandPickerRowTest {
                 waitForIdle()
                 onNodeWithText("Generate…").assertExists()
                 onNodeWithText("No template selected").performClick()
+                awaitTemplate("sunday")
                 onAllNodesWithText("sunday").onLast().performClick()
                 assertEquals(File(folder, "sunday.json").absolutePath, config.backgroundLottie)
             }
         }
+
+    private companion object {
+        const val SCAN_TIMEOUT_MS = 10_000L
+    }
 }
