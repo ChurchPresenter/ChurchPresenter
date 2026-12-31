@@ -5601,6 +5601,8 @@
     <string name="web_planner_title">Perancang Web</string>
     <string name="web_planner_description">Halaman web untuk komputer lain dalam rangkaian anda merancang kebaktian dalam Kalendar, dengan lirik, ayat dan pratetap di depan mata. Setiap komputer diluluskan sekali, dan diminta kunci API apabila kunci itu dihidupkan. Tidak tersedia melalui tunnel.</string>
     <string name="web_planner_qr_title">Buka Perancang Web</string>
+    <string name="bible_xml_title">XML ayat Alkitab untuk vMix</string>
+    <string name="bible_xml_description">Ayat pada skrin di alamat web pada komputer ini, untuk mengisi medan tajuk vMix daripada sumber data XML. Berfungsi tanpa internet. Teks kekal sehingga ayat seterusnya disiarkan. Kunci API tidak diperlukan, dan tidak tersedia melalui tunnel.</string>
     <string name="planner_title">Perancang Web</string>
     <string name="planner_connect_intro">Rancang kebaktian dalam Kalendar ChurchPresenter dari komputer ini. Pada kali pertama, seseorang di ChurchPresenter akan meluluskan komputer ini.</string>
     <string name="planner_connect_name">Namakan komputer ini</string>

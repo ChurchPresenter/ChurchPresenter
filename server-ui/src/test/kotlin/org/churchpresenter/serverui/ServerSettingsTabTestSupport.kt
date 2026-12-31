@@ -192,7 +192,7 @@ internal object ServerLabel {
 
 /**
  * The tab's `Switch`es, in composition order: Enable Server, API Key Protection, Allow File Upload,
- * Schedule view page, Web Planner.
+ * Schedule view page, Web Planner, Bible verse XML.
  * They carry no label of their own — `SettingRow` and the enable row put the caption in a sibling
  * `Text` — so they are addressed by ordinal, which `ServerSettingsTabStructureTest` pins.
  */
@@ -202,7 +202,8 @@ internal object Switch {
     const val FILE_UPLOAD = 2
     const val SCHEDULE_VIEW = 3
     const val WEB_PLANNER = 4
-    const val COUNT = 5
+    const val BIBLE_XML = 5
+    const val COUNT = 6
 }
 
 internal fun ComposeUiTest.serverSwitches(): SemanticsNodeInteractionCollection =

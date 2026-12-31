@@ -14,6 +14,7 @@ import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.server.InstanceLinkStatus
+import org.churchpresenter.server.LiveBibleText
 import org.churchpresenter.server.ScheduleItemDto
 import org.churchpresenter.server.ScheduleViewEntry
 import org.churchpresenter.server.SelectBibleVerseRequest
@@ -88,6 +89,8 @@ data class MainDesktopPublishers(
     val onBibleLoaded: ((bible: Bible, translation: String) -> Unit)? = null,
     /** How many translations the Bible tab has loaded, each time that changes. */
     val onBibleTranslationsLoaded: ((count: Int) -> Unit)? = null,
+    /** The verse on screen, a text per translation, each time another one is shown. */
+    val onLiveBibleChanged: ((List<LiveBibleText>) -> Unit)? = null,
     /** This instance's saved Canvas scenes, re-published whenever they change — the InstanceLink
      *  follower path resolves a mirrored CANVAS live state by scene id against this list. */
     val onScenesChanged: ((List<Scene>) -> Unit)? = null,

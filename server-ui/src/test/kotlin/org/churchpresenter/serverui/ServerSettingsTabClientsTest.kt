@@ -110,7 +110,7 @@ class ServerSettingsTabClientsTest {
             },
         ) { _, _ ->
             val tops = listOf("alpha", "mike", "zulu").map {
-                onNodeWithText(it).fetchSemanticsNode().boundsInRoot.top
+                onNodeWithText(it).fetchSemanticsNode().positionInRoot.y
             }
             assertEquals(tops.sorted(), tops, "the rows must be laid out in sorted order")
         }

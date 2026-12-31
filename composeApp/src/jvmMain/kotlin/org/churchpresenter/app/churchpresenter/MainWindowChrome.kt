@@ -290,6 +290,7 @@ private fun MainWindowScope.mainDesktopPublishers(): MainDesktopPublishers = wit
         onCurrentTabChange = { tab -> helperCurrentTab = tab },
         onScenesChanged = { scenes -> scenesForInstanceLink = scenes },
         onBibleTranslationsLoaded = { count -> libraryTally.biblesLoaded(count) },
+        onLiveBibleChanged = { texts -> companionServer.liveBibleTexts = texts },
         onBibleLoaded = { bible, translation ->
             primaryBibleForInstanceLink = bible
             companionServer.publishBible(

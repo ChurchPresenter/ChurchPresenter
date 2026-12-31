@@ -5602,6 +5602,8 @@
     <string name="web_planner_title">Planner sa Web</string>
     <string name="web_planner_description">Isang web page kung saan nagpaplano ng mga serbisyo sa Kalendaryo ang ibang computer sa iyong network, kasama ang lyrics, mga talata at preset. Isang beses inaaprubahan ang bawat computer, at hinihingan ng API key kapag naka-on ito. Hindi magagamit sa tunnel.</string>
     <string name="web_planner_qr_title">Buksan ang Planner sa Web</string>
+    <string name="bible_xml_title">XML ng talata sa Bibliya para sa vMix</string>
+    <string name="bible_xml_description">Ang talatang nasa screen sa isang web address sa computer na ito, para punan ang mga field ng title sa vMix mula sa XML data source. Gumagana nang walang internet. Nananatili ang teksto hanggang maipakita ang susunod na talata. Hindi kailangan ng API key, at hindi magagamit sa tunnel.</string>
     <string name="planner_title">Planner sa Web</string>
     <string name="planner_connect_intro">Magplano ng mga serbisyo sa Kalendaryo ng ChurchPresenter mula sa computer na ito. Sa unang beses, may mag-aapruba sa computer na ito sa ChurchPresenter.</string>
     <string name="planner_connect_name">Pangalanan ang computer na ito</string>

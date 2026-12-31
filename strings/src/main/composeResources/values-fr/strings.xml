@@ -5586,6 +5586,8 @@
     <string name="web_planner_title">Planificateur web</string>
     <string name="web_planner_description">Une page web où un autre ordinateur de votre réseau planifie les cultes du Calendrier, avec les paroles, les versets et les préréglages sous les yeux. Chaque ordinateur est approuvé une fois et doit fournir la clé API si elle est activée. Non disponible via le tunnel.</string>
     <string name="web_planner_qr_title">Ouvrir le planificateur web</string>
+    <string name="bible_xml_title">XML du verset biblique pour vMix</string>
+    <string name="bible_xml_description">Le verset à l’écran à une adresse web sur cet ordinateur, pour remplir les champs des titres vMix depuis une source de données XML. Fonctionne sans internet. Le texte reste jusqu’à l’affichage du verset suivant. Aucune clé API n’est nécessaire ; non disponible via le tunnel.</string>
     <string name="planner_title">Planificateur web</string>
     <string name="planner_connect_intro">Planifiez les cultes du Calendrier de ChurchPresenter depuis cet ordinateur. La première fois, quelqu’un doit approuver cet ordinateur dans ChurchPresenter.</string>
     <string name="planner_connect_name">Nom de cet ordinateur</string>

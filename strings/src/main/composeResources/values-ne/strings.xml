@@ -5602,6 +5602,8 @@
     <string name="web_planner_title">वेब योजनाकार</string>
     <string name="web_planner_description">तपाईंको नेटवर्कको अर्को कम्प्युटरले गीतको बोल, पद र प्रिसेट अगाडि राखेर पात्रोका सभाहरूको योजना बनाउने वेब पेज। हरेक कम्प्युटरलाई एक पटक स्वीकृति दिइन्छ, र API कुञ्जी खुला हुँदा त्यो मागिन्छ। टनेलबाट उपलब्ध छैन।</string>
     <string name="web_planner_qr_title">वेब योजनाकार खोल्नुहोस्</string>
+    <string name="bible_xml_title">vMix का लागि बाइबल पद XML</string>
+    <string name="bible_xml_description">स्क्रिनमा देखिएको पद यही कम्प्युटरको वेब ठेगानामा, vMix शीर्षकका फिल्डहरू XML डेटा स्रोतबाट भर्न। इन्टरनेटबिना चल्छ। अर्को पद लाइभ नभएसम्म पाठ रहिरहन्छ। API कुञ्जी चाहिँदैन, र टनेलबाट उपलब्ध छैन।</string>
     <string name="planner_title">वेब योजनाकार</string>
     <string name="planner_connect_intro">यो कम्प्युटरबाट ChurchPresenter को पात्रोका सभाहरूको योजना बनाउनुहोस्। पहिलो पटक, ChurchPresenter मा कसैले यो कम्प्युटरलाई स्वीकृति दिन्छ।</string>
     <string name="planner_connect_name">यो कम्प्युटरको नाम</string>
