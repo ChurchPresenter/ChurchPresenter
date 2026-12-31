@@ -149,7 +149,8 @@ private fun fittedFontSize(
                 baseStyle = baseStyle,
                 availableWidth = maxWidth.value.toInt(),
                 availableHeight = maxHeight.value.toInt(),
-            ).coerceAtMost(style.fontSize)
+                maxFontSize = style.fontSize,
+            )
         }
     }
 }

@@ -258,14 +258,12 @@ private fun rememberAnnouncementFontSize(
             textStyle.fontFamily,
             textStyle.fontWeight,
         ) {
-            calculateAutoFitFontSize(rememberedMeasurer, text, textStyle, availableWidth, availableHeight)
-                .coerceAtMost(fontSize)
+            calculateAutoFitFontSize(rememberedMeasurer, text, textStyle, availableWidth, availableHeight, fontSize)
         }
     } else if (!isHorizontal) {
         // Vertical slide: fit to width only (scrolls vertically)
         remember(text, fontSize, availableWidth, textStyle.fontFamily, textStyle.fontWeight) {
-            calculateAutoFitFontSize(rememberedMeasurer, text, textStyle, availableWidth, Int.MAX_VALUE)
-                .coerceAtMost(fontSize)
+            calculateAutoFitFontSize(rememberedMeasurer, text, textStyle, availableWidth, Int.MAX_VALUE, fontSize)
         }
     } else {
         // Horizontal slide: no auto-fit (scrolls horizontally)

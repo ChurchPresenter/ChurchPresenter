@@ -1,5 +1,7 @@
 package org.churchpresenter.lottiegen.lottie
 
+import androidx.compose.ui.InternalComposeUiApi
+import androidx.compose.ui.platform.registerSkikoComposeImplementation
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -23,7 +25,13 @@ private const val VERSE =
  * Whole-line layout: wrapped by shaped word widths and placed by padding, because Compottie places
  * a whole line by its letters measured one at a time and so puts a Tamil line left of centre.
  */
+@OptIn(InternalComposeUiApi::class)
 class ShapedLinesTest {
+
+    // Compose 1.13 measures text only once its implementation is registered; no window does it here.
+    init {
+        registerSkikoComposeImplementation()
+    }
 
     /** Every character ten wide, a space five, a hair space one — easy to read off. */
     private val tens = ShapedLines(wordWidth = { it.length * 10f }, spaceWidth = 5f, hairSpaceWidth = 1f)

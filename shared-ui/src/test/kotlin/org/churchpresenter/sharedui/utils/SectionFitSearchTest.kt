@@ -1,5 +1,7 @@
 package org.churchpresenter.sharedui.utils
 
+import androidx.compose.ui.InternalComposeUiApi
+import androidx.compose.ui.platform.registerSkikoComposeImplementation
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
@@ -27,7 +29,13 @@ import kotlin.test.assertTrue
  * every line measured at every probe -- or a song would come up at another size than it always has.
  * [plainFit] is that search as it was, kept here as the oracle; every case below is held to it.
  */
+@OptIn(InternalComposeUiApi::class)
 class SectionFitSearchTest {
+
+    // Compose 1.13 measures text only once its implementation is registered; no window does it here.
+    init {
+        registerSkikoComposeImplementation()
+    }
 
     private val measurer = TextMeasurer(
         defaultFontFamilyResolver = createFontFamilyResolver(),

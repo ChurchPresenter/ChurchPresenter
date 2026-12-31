@@ -51,6 +51,8 @@ fun stallEvent(
         put("stall.live", live.toString())
         put("stall.length", lengthBucket(stall.lateMs))
         kind?.let { put(STALL_CAUSE_TAG, it) }
+        // Its issue holds every stall of its kind, so the code it was in is a tag to search by.
+        if (kind != null && cause != null) put("stall.frame", cause)
         screen?.let { put("stall.screen", it) }
         modalCaller(shown)?.let { put("stall.modal", it) }
         if (kind == STALL_CAUSE_NO_APP_FRAME) put("stall.top", shown.firstOrNull()?.groupName ?: "no-frames")

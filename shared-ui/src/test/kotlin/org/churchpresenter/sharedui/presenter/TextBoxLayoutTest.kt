@@ -1,6 +1,8 @@
 package org.churchpresenter.sharedui.presenter
 
+import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.platform.registerSkikoComposeImplementation
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
@@ -23,7 +25,13 @@ import kotlin.test.assertTrue
  * it returns -- it fits, and one point more would not -- rather than pinning a number to one
  * platform's font metrics.
  */
+@OptIn(InternalComposeUiApi::class)
 class TextBoxLayoutTest {
+
+    // Compose 1.13 measures text only once its implementation is registered; no window does it here.
+    init {
+        registerSkikoComposeImplementation()
+    }
 
     private val measurer = TextMeasurer(
         defaultFontFamilyResolver = createFontFamilyResolver(),
