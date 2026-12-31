@@ -443,7 +443,8 @@ private fun ZoneLabelCell(
                     baseStyle = base,
                     availableWidth = maxWidth.value.toInt(),
                     availableHeight = maxHeight.value.toInt(),
-                ).coerceAtMost(ceiling)
+                    maxFontSize = ceiling,
+                )
             }
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(

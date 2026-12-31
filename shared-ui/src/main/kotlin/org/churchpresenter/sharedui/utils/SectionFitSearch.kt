@@ -53,12 +53,12 @@ internal const val SECTION_INDICATOR_SPACER_PX = 4
 internal const val MAX_AUTO_FIT_SEARCH_SIZE = 300
 
 /**
- * The binary search both fits share: [fits] is asked about the midpoints of 8..300 in turn, and the
+ * The binary search both fits share: [fits] is asked about the midpoints of 8..[limit] in turn, and the
  * answer is one below the largest size it accepted, never under [MIN_AUTO_FIT_FONT_SIZE].
  */
-internal inline fun autoFitBinarySearch(fits: (Int) -> Boolean): Int {
+internal inline fun autoFitBinarySearch(limit: Int = MAX_AUTO_FIT_SEARCH_SIZE, fits: (Int) -> Boolean): Int {
     var low = MIN_AUTO_FIT_FONT_SIZE
-    var high = MAX_AUTO_FIT_SEARCH_SIZE
+    var high = limit
     while (high - low > 1) {
         val mid = (low + high) / 2
         if (fits(mid)) low = mid else high = mid
@@ -146,7 +146,7 @@ internal class SectionFitSearch(
         predictable = BooleanArray(layouts.size) { layouts[it].lineCount == 1 && layouts[it].size.height == faceRow }
     }
 
-    fun result(): Int = autoFitBinarySearch(::fits)
+    fun result(): Int = autoFitBinarySearch(fits = ::fits)
 
     /** True when every unit fits at [size]: the plain search's answer for that probe. */
     fun fits(size: Int): Boolean {
