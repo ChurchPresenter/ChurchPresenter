@@ -69,6 +69,7 @@ internal fun MainWindowScope.SettingsDialogs() {
                 dialogDismissSignal++
                 // The Server page applies these as they are switched; a cancel puts the saved ones back.
                 companionServer.scheduleViewEnabled = appSettings.serverSettings.scheduleViewEnabled
+                companionServer.bibleXmlEnabled = appSettings.serverSettings.bibleXmlEnabled
                 companionServer.planner.enabled = appSettings.serverSettings.webPlannerEnabled
                 companionServer.updateDisplayHost(appSettings.serverSettings.serverHost)
             },
@@ -86,6 +87,7 @@ internal fun MainWindowScope.SettingsDialogs() {
                 )
                 companionServer.updateFileUploadEnabled(updated.serverSettings.fileUploadEnabled)
                 companionServer.scheduleViewEnabled = updated.serverSettings.scheduleViewEnabled
+                companionServer.bibleXmlEnabled = updated.serverSettings.bibleXmlEnabled
                 companionServer.updateMaxMediaUploadMb(updated.serverSettings.maxMediaUploadMb)
                 companionServer.updateAtemConfig(
                     updated.atemSettings,

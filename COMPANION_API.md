@@ -96,7 +96,7 @@ curl -X POST http://192.168.1.10:8765/api/schedule/add \
 
 ## Route Index
 
-Every HTTP and WebSocket route the server registers (104). Paths are written exactly as the server
+Every HTTP and WebSocket route the server registers (105). Paths are written exactly as the server
 registers them; `{name}` is a path parameter.
 
 ### Info, songs and schedule
@@ -129,6 +129,7 @@ registers them; `{name}` is a path parameter.
 
 | Route | Auth | Dev mode | Notes |
 |-------|------|----------|-------|
+| `GET /api/live/bible.xml` | Open, local network only | — | The verse on screen as XML, for vMix; `404` while switched off |
 | `GET /api/bible` | API key | — | Catalog, or a chapter's text |
 | `POST /api/bible/select` | API key | — | Show a verse now |
 | `GET /api/bible/file` | API key | — | Primary `.spb` file (Instance Link) |
@@ -747,6 +748,35 @@ switched on in Server settings, and answer `404` to anything arriving through th
 
 `state` is `upcoming`, `live` or `done`. Fields at their default are omitted. Rows carry no ids,
 text, notes, file paths or addresses.
+
+## Bible Verse XML
+
+`GET /api/live/bible.xml` is the verse on screen as XML, for a vMix XML data source. It needs no API
+key, answers `404` until **Bible verse XML for vMix** is switched on in Server settings, and answers
+`404` to anything arriving through the tunnel. From the same computer the address is
+`http://localhost:<port>/api/live/bible.xml`, which needs no network.
+
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<BibleShowData>
+  <Reference>John 3:16-17</Reference>
+  <Scripture>16 For God so loved the world… 17 For God sent not his Son…</Scripture>
+  <BibleVersion>KJV</BibleVersion>
+  <BibleCopyright>public domain</BibleCopyright>
+  <BookName>John</BookName>
+  <BookTitle>John</BookTitle>
+  <BookAbbreviation>John</BookAbbreviation>
+  <ChapterNumber>3</ChapterNumber>
+  <VerseNumber>16-17</VerseNumber>
+  <Reference2></Reference2>
+  …
+</BibleShowData>
+```
+
+The element names are BibleShow's. The second translation on screen has the same names ending in `2`;
+every element is always present, empty when there is nothing for it. `BibleCopyright` is the Bible
+file's `##Copyright:` line. A long verse split into pages is the page on screen. Clearing the display
+leaves the last verse in place until the next one goes live.
 
 ## Web Planner
 

@@ -165,6 +165,13 @@ class ServerSettingsTabScreenshotTest {
         settings = running { copy(scheduleViewEnabled = true) },
     ) { scrollTo("Schedule view page") }
 
+    @Test
+    fun `the Bible verse XML on`() = shoot(
+        "bible_xml",
+        server = shared,
+        settings = running { copy(bibleXmlEnabled = true) },
+    ) { scrollTo("http://localhost:$PORT/api/live/bible.xml") }
+
     // ── The connection QR ───────────────────────────────────────────────────────────────────────
     // Shot through `ConnectionQrDialogContent`, since the dialog itself is a `DialogWindow` — a real
     // AWT window, which a headless test cannot open. Sized to the window's own 400×500 so the

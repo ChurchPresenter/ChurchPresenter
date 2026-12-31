@@ -5559,6 +5559,8 @@
     <string name="web_planner_title">Вебпланувальник</string>
     <string name="web_planner_description">Вебсторінка, на якій інший комп’ютер у вашій мережі планує служіння в календарі, маючи перед очима тексти пісень, вірші та заготовки. Кожен комп’ютер схвалюють один раз; якщо ввімкнено API-ключ, його теж буде запитано. Через тунель недоступно.</string>
     <string name="web_planner_qr_title">Відкрити вебпланувальник</string>
+    <string name="bible_xml_title">XML з біблійним віршем для vMix</string>
+    <string name="bible_xml_description">Вірш з екрана за вебадресою на цьому комп’ютері, щоб заповнювати поля титрів vMix із джерела даних XML. Працює без інтернету. Текст залишається, доки в ефір не вийде наступний вірш. API-ключ не потрібен; через тунель недоступно.</string>
     <string name="planner_title">Вебпланувальник</string>
     <string name="planner_connect_intro">Плануйте служіння в календарі ChurchPresenter із цього комп’ютера. Першого разу його має схвалити оператор ChurchPresenter.</string>
     <string name="planner_connect_name">Назвіть цей комп’ютер</string>

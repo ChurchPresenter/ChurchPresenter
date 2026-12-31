@@ -5720,6 +5720,8 @@
     <string name="web_planner_title">Web Planner</string>
     <string name="web_planner_description">E ʻapi web teie nō te faʻanaho i te mau pureraʻa o te Tārena nā nia i te tahi atu roro uira o tā ʻoe réseau, ma te hiʻo i te mau parau hīmene, te mau ʻirava ʻe te mau préréglage. Hōʻē noa fāriʻiraʻa nō te roro uira tātaʻitahi, ʻe e anihia te tāviri API mai te mea ua tuʻuhia. ʻAita e nehenehe nā roto i te tunnel.</string>
     <string name="web_planner_qr_title">ʻĪriti i te Web Planner</string>
+    <string name="bible_xml_title">XML nō te ʻīrava Bibilia nō vMix</string>
+    <string name="bible_xml_description">Te ʻīrava i nia i te paruai, i te hōʻē vāhi nohoraʻa web i nia i teie roro uira, nō te faʻaʻī i te mau vāhi parau o vMix mai te hōʻē puna XML. E ʻohipa ʻoia ma te ʻore e internet. E vai noa te parau ē tae atu i te ʻīrava i muri iho. ʻAita e tītauhia te tāviri API, ʻe ʻaita e nehenehe nā roto i te tunnel.</string>
     <string name="planner_title">Web Planner</string>
     <string name="planner_connect_intro">A faʻanaho i te mau pureraʻa o te Tārena o ChurchPresenter nā nia i teie roro uira. I te taime mātāmua, nā te hōʻē taʻata i ChurchPresenter e fāriʻi i teie roro uira.</string>
     <string name="planner_connect_name">Iʻoa o teie roro uira</string>

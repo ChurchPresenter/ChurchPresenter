@@ -130,6 +130,10 @@ fun ServerSettingsTab(
         companionServer.planner.enabled = settings.serverSettings.webPlannerEnabled
     }
 
+    LaunchedEffect(settings.serverSettings.bibleXmlEnabled) {
+        companionServer.bibleXmlEnabled = settings.serverSettings.bibleXmlEnabled
+    }
+
     LaunchedEffect(settings.serverSettings.maxMediaUploadMb) {
         companionServer.updateMaxMediaUploadMb(settings.serverSettings.maxMediaUploadMb)
     }

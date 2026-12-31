@@ -5602,6 +5602,8 @@
     <string name="web_planner_title">Webbplaneraren</string>
     <string name="web_planner_description">En webbsida där en annan dator i nätverket planerar gudstjänster i kalendern, med sångtexter, verser och förinställningar framme. Varje dator godkänns en gång och får ange API-nyckeln när den är på. Inte tillgänglig via tunneln.</string>
     <string name="web_planner_qr_title">Öppna webbplaneraren</string>
+    <string name="bible_xml_title">Bibelvers-XML för vMix</string>
+    <string name="bible_xml_description">Versen på skärmen på en webbadress på den här datorn, för att fylla titelfält i vMix från en XML-datakälla. Fungerar utan internet. Texten ligger kvar tills nästa vers visas. Ingen API-nyckel behövs, och den är inte tillgänglig via tunneln.</string>
     <string name="planner_title">Webbplaneraren</string>
     <string name="planner_connect_intro">Planera gudstjänster i ChurchPresenters kalender från den här datorn. Första gången måste någon vid ChurchPresenter godkänna datorn.</string>
     <string name="planner_connect_name">Ge datorn ett namn</string>

@@ -5606,6 +5606,8 @@
     <string name="web_planner_title">مخطط الويب</string>
     <string name="web_planner_description">صفحة ويب يخطط فيها حاسوب آخر على شبكتك لاجتماعات التقويم، وأمامه الكلمات والآيات والإعدادات المحفوظة. تتم الموافقة على كل حاسوب مرة واحدة، ويُطلب منه مفتاح API إن كان مفعّلًا. غير متاحة عبر النفق.</string>
     <string name="web_planner_qr_title">فتح مخطط الويب</string>
+    <string name="bible_xml_title">XML لآيات الكتاب المقدس لبرنامج vMix</string>
+    <string name="bible_xml_description">الآية المعروضة على الشاشة عبر عنوان ويب على هذا الحاسوب، لملء حقول عناوين vMix من مصدر بيانات XML. يعمل بدون إنترنت. يبقى النص حتى تُعرض الآية التالية. لا يلزم مفتاح API، وهو غير متاح عبر النفق.</string>
     <string name="planner_title">مخطط الويب</string>
     <string name="planner_connect_intro">خطّط لاجتماعات التقويم في ChurchPresenter من هذا الحاسوب. في المرة الأولى، يوافق شخص عند ChurchPresenter على هذا الحاسوب.</string>
     <string name="planner_connect_name">اسم هذا الحاسوب</string>

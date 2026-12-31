@@ -26,12 +26,12 @@ import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.sunken
 import org.jetbrains.compose.resources.stringResource
 
-/** An address of this server in a monospace well, with Copy and QR beside it. */
+/** An address of this server in a monospace well, with Copy and, given [onShowQr], QR beside it. */
 @Composable
 internal fun AddressRow(
     url: String,
     copyText: (String) -> Unit,
-    onShowQr: () -> Unit,
+    onShowQr: (() -> Unit)?,
     qrModifier: Modifier = Modifier,
     /** Buttons of the row's own, before Copy. */
     extraActions: @Composable () -> Unit = {},
@@ -57,11 +57,13 @@ internal fun AddressRow(
             intent = ButtonIntent.Neutral,
             icon = rememberVectorPainter(Icons.Outlined.ContentCopy),
         )
-        StandardButton(
-            text = stringResource(Res.string.show_qr_code),
-            onClick = onShowQr,
-            modifier = qrModifier,
-            icon = rememberVectorPainter(Icons.Outlined.QrCode2),
-        )
+        if (onShowQr != null) {
+            StandardButton(
+                text = stringResource(Res.string.show_qr_code),
+                onClick = onShowQr,
+                modifier = qrModifier,
+                icon = rememberVectorPainter(Icons.Outlined.QrCode2),
+            )
+        }
     }
 }

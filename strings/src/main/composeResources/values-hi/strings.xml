@@ -5602,6 +5602,8 @@
     <string name="web_planner_title">वेब प्लानर</string>
     <string name="web_planner_description">एक वेब पेज, जहाँ आपके नेटवर्क का दूसरा कंप्यूटर बोल, वचन और प्रीसेट सामने रखकर कैलेंडर की सभाओं की योजना बनाता है। हर कंप्यूटर को एक बार स्वीकार किया जाता है, और API कुंजी चालू हो तो वह माँगी जाती है। टनल से उपलब्ध नहीं।</string>
     <string name="web_planner_qr_title">वेब प्लानर खोलें</string>
+    <string name="bible_xml_title">vMix के लिए बाइबल वचन XML</string>
+    <string name="bible_xml_description">स्क्रीन पर दिख रहा वचन इसी कंप्यूटर के एक वेब पते पर, ताकि vMix टाइटल के फ़ील्ड XML डेटा स्रोत से भरे जा सकें। इंटरनेट के बिना काम करता है। अगला वचन लाइव होने तक पाठ बना रहता है। API कुंजी की ज़रूरत नहीं, और टनल से उपलब्ध नहीं।</string>
     <string name="planner_title">वेब प्लानर</string>
     <string name="planner_connect_intro">इस कंप्यूटर से ChurchPresenter के कैलेंडर की सभाओं की योजना बनाएँ। पहली बार, ChurchPresenter पर कोई इस कंप्यूटर को स्वीकार करता है।</string>
     <string name="planner_connect_name">इस कंप्यूटर का नाम</string>
