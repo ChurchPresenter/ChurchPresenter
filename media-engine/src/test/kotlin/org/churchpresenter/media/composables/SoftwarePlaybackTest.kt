@@ -10,6 +10,7 @@ import androidx.compose.ui.test.v2.runComposeUiTest
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
+import io.mockk.verifyOrder
 import org.churchpresenter.media.viewmodel.MediaViewModel
 import uk.co.caprica.vlcj.player.base.ControlsApi
 import uk.co.caprica.vlcj.player.base.MediaApi
@@ -146,5 +147,73 @@ class SoftwarePlaybackTest {
         waitForIdle()
         verify { player.media.play("https://example.org/next.mp4", *anyVararg()) }
         verify(exactly = 0) { player.controls.setTime(20_000L) }
+    }
+
+    @Test
+    fun `a play asked for while a clip is still opening runs after it has opened`() = runComposeUiTest {
+        val player = Player()
+        val vm = MediaViewModel().apply { loadMedia(url, "url") }
+        val queued = ArrayDeque<Runnable>()
+        setContent {
+            SoftwarePlayback(vm, player.mp, mutableStateOf(false), audioEnabled = false, stopOn = { queued += it })
+        }
+        waitForIdle()
+        vm.play()
+        waitForIdle()
+        verify(exactly = 0) { player.controls.play() }
+
+        while (queued.isNotEmpty()) queued.removeFirst().run()
+        verifyOrder {
+            player.controls.stop()
+            player.media.play(url, *anyVararg())
+            player.controls.play()
+        }
+    }
+
+    @Test
+    fun `a clip replaced before its turn is never opened`() = runComposeUiTest {
+        val next = "https://example.org/next.mp4"
+        val player = Player()
+        val vm = MediaViewModel().apply { loadMedia(url, "url") }
+        val queued = ArrayDeque<Runnable>()
+        setContent {
+            SoftwarePlayback(vm, player.mp, mutableStateOf(false), audioEnabled = false, stopOn = { queued += it })
+        }
+        waitForIdle()
+        vm.loadMedia(next, "url")
+        waitForIdle()
+
+        while (queued.isNotEmpty()) queued.removeFirst().run()
+        verify(exactly = 0) { player.media.play(url, *anyVararg()) }
+        verify(exactly = 1) { player.media.play(next, *anyVararg()) }
+    }
+
+    @Test
+    fun `a player that leaves before its clip opens only stops and releases`() = runComposeUiTest {
+        val player = Player()
+        val vm = MediaViewModel().apply { loadMedia(url, "url") }
+        val queued = ArrayDeque<Runnable>()
+        var shown by mutableStateOf(true)
+        var released = false
+        setContent {
+            if (shown) {
+                SoftwarePlayback(
+                    vm,
+                    player.mp,
+                    mutableStateOf(false),
+                    audioEnabled = false,
+                    release = { released = true },
+                    stopOn = { queued += it },
+                )
+            }
+        }
+        waitForIdle()
+        shown = false
+        waitForIdle()
+
+        while (queued.isNotEmpty()) queued.removeFirst().run()
+        assertTrue(released)
+        verify(exactly = 0) { player.media.play(any<String>(), *anyVararg()) }
+        verify(exactly = 0) { player.controls.pause() }
     }
 }

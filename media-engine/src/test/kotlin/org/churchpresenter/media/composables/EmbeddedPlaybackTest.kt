@@ -13,6 +13,7 @@ import io.mockk.verify
 import org.churchpresenter.media.viewmodel.MediaViewModel
 import uk.co.caprica.vlcj.media.TrackType
 import uk.co.caprica.vlcj.player.base.AudioApi
+import uk.co.caprica.vlcj.player.base.ControlsApi
 import uk.co.caprica.vlcj.player.base.MediaApi
 import uk.co.caprica.vlcj.player.base.MediaPlayer
 import uk.co.caprica.vlcj.player.base.SubpictureApi
@@ -234,5 +235,33 @@ class EmbeddedPlaybackTest {
         vm.markFinished()
         waitForIdle()
         verify(exactly = 2) { media.play(url, ":no-audio") }
+    }
+
+    @Test
+    fun `play runs where commands go, and not at all once the player has left`() = runComposeUiTest {
+        val (mp, _) = player()
+        val controls = mockk<ControlsApi>(relaxed = true)
+        every { mp.controls() } returns controls
+        val vm = MediaViewModel().apply { loadMedia(url, "url") }
+        val queued = ArrayDeque<Runnable>()
+        var shown by mutableStateOf(true)
+        setContent { if (shown) EmbeddedPlayback(vm, mp, audioEnabled = false, commandOn = { queued += it }) }
+        waitForIdle()
+        while (queued.isNotEmpty()) queued.removeFirst().run()
+
+        vm.play()
+        waitForIdle()
+        verify(exactly = 0) { controls.play() }
+        while (queued.isNotEmpty()) queued.removeFirst().run()
+        verify(exactly = 1) { controls.play() }
+
+        vm.pause()
+        waitForIdle()
+        vm.play()
+        waitForIdle()
+        shown = false
+        waitForIdle()
+        while (queued.isNotEmpty()) queued.removeFirst().run()
+        verify(exactly = 1) { controls.play() }
     }
 }
