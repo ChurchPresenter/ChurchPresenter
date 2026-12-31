@@ -132,7 +132,7 @@ private fun NavItem(
         Icon(
             imageVector = page.icon,
             contentDescription = null,
-            tint = if (selected) scheme.primary else scheme.onSurfaceVariant,
+            tint = if (selected) scheme.onPrimaryContainer else scheme.onSurfaceVariant,
             modifier = Modifier.size(17.dp).alpha(if (dimmed) HIDDEN_PAGE_ALPHA else 1f),
         )
         Text(

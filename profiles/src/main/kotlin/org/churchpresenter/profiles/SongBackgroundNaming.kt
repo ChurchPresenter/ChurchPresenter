@@ -52,6 +52,7 @@ import org.churchpresenter.strings.generated.resources.song_background_meta
 import org.churchpresenter.strings.generated.resources.song_background_video_loop
 import org.churchpresenter.strings.generated.resources.unit_px
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.StateAlpha
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
 
@@ -205,7 +206,7 @@ fun SongBackgroundVideoBadge(background: SongBackground, modifier: Modifier = Mo
         modifier = modifier
             .testTag(SONG_BACKGROUND_VIDEO_BADGE_TAG)
             .clip(AppTheme.shapes.badge)
-            .background(AppTheme.colors.projector.copy(alpha = VIDEO_BADGE_SCRIM_ALPHA))
+            .background(AppTheme.colors.projector.copy(alpha = StateAlpha.OVERLAY_CHIP))
             .padding(horizontal = 2.dp, vertical = 1.dp),
         contentAlignment = Alignment.Center,
     ) {
@@ -218,7 +219,6 @@ fun SongBackgroundVideoBadge(background: SongBackground, modifier: Modifier = Mo
     }
 }
 
-private const val VIDEO_BADGE_SCRIM_ALPHA = 0.4f
 private const val VIDEO_BADGE_INK_ALPHA = 0.85f
 
 /** The presenter overscans a blurred background by the same amount; the preview must match. */

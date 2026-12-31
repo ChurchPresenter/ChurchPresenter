@@ -303,7 +303,7 @@ fun Modifier.flatDisabled(shape: Shape, palette: ElevationPalette): Modifier = t
 private val INNER_SHADOW_DEPTH = 4.dp
 private val RAISED_LIFT = 3.dp
 private val HOVER_EXTRA_LIFT = 3.dp
-private const val HOVER_BRIGHTEN = 0.08f
+const val HOVER_BRIGHTEN = 0.08f
 private const val DISABLED_OPACITY = 0.4f
 internal val RING_WIDTH = 2.dp
 

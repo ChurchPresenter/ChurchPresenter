@@ -66,6 +66,16 @@ class BibleListStyleTest {
     }
 
     @Test
+    fun `a selected row keeps the theme's own text color`() {
+        ThemeMode.entries.forEach { mode ->
+            val (ink, text) = read(mode) {
+                bibleRowColors(selected = true, hovered = false).ink to AppTheme.colors.onSurface
+            }
+            assertEquals(text, ink, mode.name)
+        }
+    }
+
+    @Test
     fun `selection reads stronger on a dark theme than on a light one`() {
         assertTrue(rowColors(ThemeMode.DARK)[2].background.alpha > rowColors(ThemeMode.LIGHT)[2].background.alpha)
     }

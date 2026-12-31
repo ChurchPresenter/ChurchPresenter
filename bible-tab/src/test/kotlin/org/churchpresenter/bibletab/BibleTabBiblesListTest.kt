@@ -24,6 +24,8 @@ class BibleTabBiblesListTest {
     private fun ComposeUiTest.listed(text: String) =
         onAllNodes(hasText(text)).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
 
+    private fun ComposeUiTest.awaitList() = waitUntil(timeoutMillis = LIST_TIMEOUT_MS) { listed("Other Bible") }
+
     private fun ComposeUiTest.clickWindow() {
         mainClock.advanceTimeBy(CLICK_WINDOW_MS)
         waitForIdle()
@@ -37,6 +39,7 @@ class BibleTabBiblesListTest {
     @Test
     fun `with the setting on every installed Bible is listed`() =
         bibleTab(modules = mapOf("other.spb" to other), showBibleList = true) { _, _ ->
+            awaitList()
             assertTrue(listed("Other Bible"))
             assertTrue(listed("Test Bible"))
         }
@@ -44,6 +47,7 @@ class BibleTabBiblesListTest {
     @Test
     fun `a click on a Bible not in the stack puts it in the primary place`() =
         bibleTab(modules = mapOf("other.spb" to other), showBibleList = true) { _, reports ->
+            awaitList()
             onNodeWithText("Other Bible").performClick()
             clickWindow()
 
@@ -54,6 +58,7 @@ class BibleTabBiblesListTest {
     @Test
     fun `a click on the Bible already in the place changes nothing`() =
         bibleTab(modules = mapOf("other.spb" to other), showBibleList = true) { _, reports ->
+            awaitList()
             onNodeWithText("Test Bible").performClick()
             clickWindow()
 
@@ -63,6 +68,7 @@ class BibleTabBiblesListTest {
     @Test
     fun `a double-click on the Bible already in the place takes the selected verse live`() =
         bibleTab(modules = mapOf("other.spb" to other), showBibleList = true) { vm, reports ->
+            awaitList()
             onNodeWithText("3. And God said, Let there be light.").performClick()
             waitForIdle()
             onNodeWithText("Test Bible").performTouchInput { doubleClick() }
@@ -75,6 +81,7 @@ class BibleTabBiblesListTest {
     @Test
     fun `a double-click on another Bible changes the stack and follows it live`() =
         bibleTab(modules = mapOf("other.spb" to other), showBibleList = true) { _, reports ->
+            awaitList()
             onNodeWithText("Other Bible").performTouchInput { doubleClick() }
             clickWindow()
 
@@ -86,5 +93,6 @@ class BibleTabBiblesListTest {
 
     private companion object {
         const val CLICK_WINDOW_MS = 500L
+        const val LIST_TIMEOUT_MS = 10_000L
     }
 }

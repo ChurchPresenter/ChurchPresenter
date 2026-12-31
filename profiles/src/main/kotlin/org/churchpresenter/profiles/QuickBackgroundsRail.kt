@@ -58,6 +58,7 @@ import org.churchpresenter.strings.generated.resources.quick_backgrounds_help
 import org.churchpresenter.strings.generated.resources.remove
 import org.churchpresenter.strings.generated.resources.song_background_sample_line
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.StateAlpha
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
@@ -262,7 +263,7 @@ private fun QuickBackgroundStripTile(
                         .padding(3.dp)
                         .size(15.dp)
                         .clip(CircleShape)
-                        .background(AppTheme.colors.projector.copy(alpha = QUICK_SCRIM_ALPHA))
+                        .background(AppTheme.colors.projector.copy(alpha = StateAlpha.OVERLAY_CHIP))
                         .iconClick(onClick = onRemove),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -383,7 +384,7 @@ private fun SlotChip(slot: Int, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .clip(AppTheme.shapes.badge)
-            .background(AppTheme.colors.projector.copy(alpha = QUICK_SCRIM_ALPHA))
+            .background(AppTheme.colors.projector.copy(alpha = StateAlpha.OVERLAY_CHIP))
             .padding(horizontal = 4.dp, vertical = 1.dp),
     ) {
         Text(
@@ -426,5 +427,3 @@ internal const val QUICK_BACKGROUND_ADD_TAG = "quick_background_add"
 private val QUICK_STRIP_TILE_WIDTH = 92.dp
 
 private val QUICK_STRIP_GAP = 8.dp
-
-private const val QUICK_SCRIM_ALPHA = 0.45f
