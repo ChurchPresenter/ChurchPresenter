@@ -85,8 +85,16 @@ changed_files() {
 }
 
 all_changed_files() { changed_files | sort -u ;}
-print_arr() { printf '%s\n' "$@" ;}
-sort_arr() { print_arr "$@" | sort -u ;}
+print_arr() {
+  if (( $# > 0 )); then
+    printf '%s\n' "$@"
+  fi
+}
+sort_arr() {
+  if (( $# > 0 )); then
+    print_arr "$@" | sort -u
+  fi
+}
 
 ALL_CHANGED=()
 if (( BASH_VERSINFO[0] >= 4 )); then
@@ -157,7 +165,9 @@ report_modules() {
 
 if (( ${#KT_CHANGED[@]} == 0 )); then
   echo "no app Kotlin changed (build files / resources / fixtures / other modules only):"
-  print_arr "${NON_KT[@]}" | sed 's/^/  /'
+  if (( ${#NON_KT[@]} > 0 )); then
+    print_arr "${NON_KT[@]}" | sed 's/^/  /'
+  fi
   report_modules
   if (( FALLBACK == 0 )); then
     echo ">> --no-fallback: running nothing."
@@ -213,7 +223,10 @@ for f in "${KT_CHANGED[@]}"; do
             FILE_SYMS+=( "$f" )
           done <   <(symbols_of "$f")
         fi
-        SYMS+=( "${FILE_SYMS[@]}" )          # a changed test-support file
+
+        if (( ${#FILE_SYMS[@]} > 0 )); then
+          SYMS+=( "${FILE_SYMS[@]}" )          # a changed test-support file
+        fi
       fi
       ;;
     *)
@@ -224,24 +237,32 @@ for f in "${KT_CHANGED[@]}"; do
           FILE_SYMS+=( "$f" )
         done <   <(symbols_of "$f")
       fi
-      SYMS+=( "${FILE_SYMS[@]}" )
+
+      if (( ${#FILE_SYMS[@]} > 0 )); then
+        SYMS+=( "${FILE_SYMS[@]}" )
+      fi
       # --deep: one extra hop. A change to a leaf util is usually exercised through its callers,
       # and those callers are what the tests actually name.
       if (( DEEP == 1 )); then
-        for s in "${FILE_SYMS[@]}"; do
-          #shellcheck disable=SC2013
-          for caller in $(grep -rlw --include='*.kt' -- "$s" "${MAIN_SRC[@]}" 2>/dev/null); do
-            CALLER_SYMS=()
-            if (( BASH_VERSINFO[0] >= 4 )); then
-              mapfile -t CALLER_SYMS < <(symbols_of "$caller")
-            else
-              while IFS= read -r f; do
-                CALLER_SYMS+=( "$f" )
-              done <   <(symbols_of "$caller")
-            fi
-            SYMS+=( "${CALLER_SYMS[@]}" )
+        if (( ${#FILE_SYMS[@]} > 0 )); then
+          for s in "${FILE_SYMS[@]}"; do
+            #shellcheck disable=SC2013
+            for caller in $(grep -rlw --include='*.kt' -- "$s" "${MAIN_SRC[@]}" 2>/dev/null); do
+              CALLER_SYMS=()
+              if (( BASH_VERSINFO[0] >= 4 )); then
+                mapfile -t CALLER_SYMS < <(symbols_of "$caller")
+              else
+                while IFS= read -r f; do
+                  CALLER_SYMS+=( "$f" )
+                done <   <(symbols_of "$caller")
+              fi
+
+              if (( ${#CALLER_SYMS[@]} > 0 )); then
+                SYMS+=( "${CALLER_SYMS[@]}" )
+              fi
+            done
           done
-        done
+        fi
       fi
       ;;
   esac
@@ -249,54 +270,65 @@ done
 unset FILE_SYMS CALLER_SYMS
 
 # ── 3. Symbols → test classes ────────────────────────────────────────────────
-if (( BASH_VERSINFO[0] >= 4 )); then
-  mapfile -t SYMS < <(sort_arr "${SYMS[@]}") || true
-else
-  IFS= read -r -a SORTED_SYMS < <(sort_arr "${SYMS[@]}")
-  SYMS=( "${SORTED_SYMS[@]}" )
-  unset SORTED_SYMS
-fi
+if (( ${#SYMS[@]} > 0 )); then
+  if (( BASH_VERSINFO[0] >= 4 )); then
+    mapfile -t SYMS < <(sort_arr "${SYMS[@]}") || true
+  else
+    IFS= read -r -a SORTED_SYMS < <(sort_arr "${SYMS[@]}")
+    SYMS=( "${SORTED_SYMS[@]}" )
+    unset SORTED_SYMS
+  fi
 
-for s in "${SYMS[@]}"; do
-  hits=()
+  for s in "${SYMS[@]}"; do
+    hits=()
 
-  # (a) naming convention: Foo.kt -> Foo*Test.kt, FooBarTest.kt, ...
-  while IFS= read -r -d '' t; do
-    hits+=( "$t" )
-  done <   <(find "$TEST_SRC" -name "${s}*Test*.kt" -print0)
+    # (a) naming convention: Foo.kt -> Foo*Test.kt, FooBarTest.kt, ...
+    while IFS= read -r -d '' t; do
+      hits+=( "$t" )
+    done <   <(find "$TEST_SRC" -name "${s}*Test*.kt" -print0)
 
-  # (b) any test file mentioning the symbol as a whole word
-  #shellcheck disable=SC2013
-  for t in $(grep -rlw --include='*.kt' -- "$s" "$TEST_SRC" 2>/dev/null); do
-    hits+=( "$t" )
-  done
+    # (b) any test file mentioning the symbol as a whole word
+    #shellcheck disable=SC2013
+    for t in $(grep -rlw --include='*.kt' -- "$s" "$TEST_SRC" 2>/dev/null); do
+      hits+=( "$t" )
+    done
 
-  found=0
-  for t in "${hits[@]}"; do
-    if fqn=$(fqn_of_test_file "$t"); then
-      PATTERNS+=( "$fqn" )
-      found=1
+    found=0
+    if (( ${#hits} > 0 )); then
+      for t in "${hits[@]}"; do
+        if fqn=$(fqn_of_test_file "$t"); then
+          PATTERNS+=( "$fqn" )
+          found=1
+        fi
+      done
+    fi
+
+    if (( found == 0 )); then
+      UNMAPPED+=( "$s" )
     fi
   done
-  if (( found == 0 )); then
-    UNMAPPED+=( "$s" )
-  fi
-done
+fi
 
-if (( BASH_VERSINFO[0] >= 4 )); then
-  mapfile -t PATTERNS < <(sort_arr "${PATTERNS[@]}") || true
-else
-  IFS= read -r -a SORTED_PATTERNS < <(sort_arr "${PATTERNS[@]}")
-  PATTERNS=( "${SORTED_PATTERNS[@]}" )
-  unset SORTED_PATTERNS
+if (( ${#PATTERNS[@]} > 0 )); then
+  if (( BASH_VERSINFO[0] >= 4 )); then
+    mapfile -t PATTERNS < <(sort_arr "${PATTERNS[@]}") || true
+  else
+    IFS= read -r -a SORTED_PATTERNS < <(sort_arr "${PATTERNS[@]}")
+    PATTERNS=( "${SORTED_PATTERNS[@]}" )
+    unset SORTED_PATTERNS
+  fi
 fi
 COUNT=${#PATTERNS[@]}
 
 # ── 4. Decide ────────────────────────────────────────────────────────────────
 if (( COUNT == 0 )); then
   echo "Kotlin changed but no test class references it:"
-  print_arr "${KT_CHANGED[@]}" | sed 's/^/  /'
-  echo "  unmatched symbols: ${UNMAPPED[*]}"
+  if (( ${#KT_CHANGED[@]} > 0 )); then
+    print_arr "${KT_CHANGED[@]}" | sed 's/^/  /'
+  fi
+  if (( ${#UNMAPPED[@]} > 0 )); then
+    echo "  unmatched symbols: ${UNMAPPED[*]}"
+  fi
   if (( FALLBACK == 0 )); then
     echo ">> --no-fallback: running nothing."; exit 0
   fi
@@ -310,16 +342,25 @@ if (( COUNT > MAX_PATTERNS )); then
 fi
 
 ARGS=()
-for pattern in "${PATTERNS[@]}"; do
-  ARGS+=( --tests "$pattern" )
-done
 
 echo "$COUNT suite(s) selected:"
-print_arr "${PATTERNS[@]}" | sed 's/^/  /'
+
+if (( COUNT > 0 )); then
+  for pattern in "${PATTERNS[@]}"; do
+    ARGS+=( --tests "$pattern" )
+  done
+
+  print_arr "${PATTERNS[@]}" | sed 's/^/  /'
+fi
+
 if (( ${#NON_KT[@]} > 0 )); then
   echo "note: non-Kotlin changes NOT covered by this selection:"
   print_arr "${NON_KT[@]}" | sed 's/^/  /'
 fi
 report_modules
 
-run_gradlew "${ARGS[@]}"
+if (( ${#ARGS[@]} > 0 )); then
+  run_gradlew "${ARGS[@]}"
+else
+  run_full_suite
+fi
