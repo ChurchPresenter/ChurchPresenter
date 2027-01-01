@@ -59,7 +59,7 @@ internal fun OverrideDot() {
 internal fun MasterValueText(masterName: String, value: String) {
     Text(
         text = stringResource(Res.string.canvas_layer_placement_in, masterName, value),
-        fontSize = AppTheme.typography.captionSmall.fontSize,
+        style = AppTheme.typography.captionSmall,
         color = profilesPalette().faintText,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
@@ -87,7 +87,7 @@ internal fun RevertLink(onClick: () -> Unit, modifier: Modifier = Modifier) {
         )
         Text(
             stringResource(Res.string.profile_revert),
-            fontSize = AppTheme.typography.captionSmall.fontSize,
+            style = AppTheme.typography.captionSmall,
             color = AppTheme.colors.override,
         )
     }

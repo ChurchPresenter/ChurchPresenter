@@ -512,6 +512,12 @@ class CompanionServer(
     /** Whether the read-only schedule page answers; the app's setting. */
     @Volatile var scheduleViewEnabled: Boolean = false
 
+    /** Whether `/api/live/bible.xml` answers; the app's setting. */
+    @Volatile var bibleXmlEnabled: Boolean = false
+
+    /** What that address holds: the last verse shown, a text per translation, kept after a clear. */
+    @Volatile var liveBibleTexts: List<LiveBibleText> = emptyList()
+
     /** The schedule as that page shows it, as the app last published it. */
     @Volatile internal var scheduleViewRows: List<ScheduleViewRow> = emptyList()
 
@@ -779,6 +785,7 @@ class CompanionServer(
             qaRoutes(this@CompanionServer, json, scope)
             scheduleViewRoutes(this@CompanionServer, json)
             plannerRoutes(this@CompanionServer)
+            bibleXmlRoutes(this@CompanionServer)
             signageRoutes(this@CompanionServer)
             drawingRoutes(this@CompanionServer, scope)
         }

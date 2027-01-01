@@ -209,8 +209,7 @@ private fun AtemUploadIconButton(
             ) {
                 Text(
                     text = badge,
-                    style = AppTheme.typography.captionSmall.copy(
-                        fontSize = AppTheme.typography.micro.fontSize,
+                    style = AppTheme.typography.micro.copy(
                         lineHeightStyle = CenteredGlyphLine,
                     ),
                     color = AppTheme.colors.onPrimary,

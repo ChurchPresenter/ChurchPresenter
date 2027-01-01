@@ -25,6 +25,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
@@ -287,12 +288,8 @@ internal fun scheduleRowColors(item: ScheduleItem, isSelected: Boolean, isLive: 
 
     val cardBg = when {
         isSection -> Utils.parseHexColor(item.backgroundColor)
-        // Tinted toward the accent, and opaque so the raised gradient still reads.
-        isSelected -> lerp(
-            AppTheme.colors.surfaceContainer,
-            AppTheme.colors.primary,
-            if (AppTheme.colors.isDark) SELECTED_CARD_TINT_DARK else SELECTED_CARD_TINT_LIGHT,
-        )
+        // Opaque so the raised gradient still reads.
+        isSelected -> AppTheme.colors.selectedFill().compositeOver(AppTheme.colors.surfaceContainer)
         else -> AppTheme.colors.surfaceContainer
     }
 

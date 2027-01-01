@@ -1,7 +1,6 @@
 package org.churchpresenter.schedule
 
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.background
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
@@ -28,8 +27,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.testTag
@@ -60,11 +64,13 @@ import org.churchpresenter.strings.generated.resources.tooltip_note
 import org.churchpresenter.strings.generated.resources.tooltip_remove
 import org.churchpresenter.strings.generated.resources.tooltip_row_actions
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.HOVER_BRIGHTEN
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 private const val PALETTE_SIZE = 4
-private const val GRADIENT_MIDPOINT = 0.35f
+private val ACTIONS_FADE = 20.dp
+private val ACTIONS_BLEED = 100.dp
 
 internal fun ScheduleDensity.rowPadding(): Dp = when (this) {
     ScheduleDensity.EXTRA_COMPACT -> 2.dp
@@ -271,6 +277,9 @@ internal fun ScheduleItemRow(
     val isSection = item is ScheduleItem.LabelItem
     val markNotDone = onMarkNotDone.takeIf { isDone && !isSection }
     val colors = scheduleRowColors(item, isSelected, isLive)
+    // The selected gray is already as light as its secondary text can take.
+    val brightened = hovered && !isSelected
+    val cardBg = if (brightened) lerp(colors.card, AppTheme.colors.shine, HOVER_BRIGHTEN) else colors.card
     val menuActions = RowMenuActions(
         onPresent = onPresent,
         onEditLabel = onEditLabel,
@@ -287,13 +296,14 @@ internal fun ScheduleItemRow(
                 .fillMaxWidth()
                 .testTag(SCHEDULE_ROW_CARD_TAG)
                 .hoverable(interactionSource)
-                .scheduleRowCard(colors, hovered, isSelected),
+                .scheduleRowCard(colors, brightened, isSelected),
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .onSizeChanged { menu.titleRowHeight = it.height }
                     .rowContextClick(menu::openAt)
+                    .clipToBounds()
                     .scheduleTitleLine(isSection, density),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -306,7 +316,7 @@ internal fun ScheduleItemRow(
                     look = ScheduleRowTitleLook(density, isSelected, timing, clock, colors.sectionText, isLive),
                     legacyRowActions = underTitle,
                     actionsAlpha = actionsAlpha,
-                    cardBg = colors.card,
+                    cardBg = cardBg,
                     onSelect = onSelect,
                     onMoveUp = onMoveUp,
                     onMoveDown = onMoveDown,
@@ -334,7 +344,7 @@ internal fun ScheduleItemRow(
                     onEditLabel = onEditLabel,
                     onEditActions = { editingActions = true },
                     onMarkNotDone = markNotDone,
-                    modifier = Modifier.rowContextClick(menu::openBelowTitle),
+                    modifier = Modifier.rowContextClick(menu::openBelowTitle).rowButtonInk(cardBg),
                 )
             }
 
@@ -396,15 +406,23 @@ internal fun BoxScope.ScheduleRowHoverActions(
             .align(Alignment.CenterEnd)
             .testTag(SCHEDULE_ROW_ACTIONS_TAG)
             .fillMaxHeight()
-            .alpha(alpha)
-            .background(
-                Brush.horizontalGradient(
-                    0f to Color.Transparent,
-                    GRADIENT_MIDPOINT to cardBg.copy(alpha = 0.82f),
-                    1f to cardBg.copy(alpha = 0.82f),
-                ),
-            )
-            .padding(start = 20.dp)
+            .drawBehind {
+                // Past its own bounds to the card's edges; the title row clips it.
+                val bleed = ACTIONS_BLEED.toPx()
+                val fadeEnd = (ACTIONS_FADE.toPx() / size.width).coerceAtMost(1f)
+                drawRect(
+                    brush = Brush.horizontalGradient(
+                        0f to cardBg.copy(alpha = 0f),
+                        fadeEnd to cardBg.copy(alpha = alpha),
+                        1f to cardBg.copy(alpha = alpha),
+                        endX = size.width,
+                    ),
+                    topLeft = Offset(0f, -bleed),
+                    size = Size(size.width + bleed, size.height + bleed * 2),
+                )
+            }
+            .rowButtonInk(cardBg, alpha)
+            .padding(start = ACTIONS_FADE)
             .finalPassCombinedClickable(
                 onClick = { onSelect() },
                 onDoubleClick = if (!isSection) { { onPresent() } } else null,
@@ -492,6 +510,3 @@ internal fun ScheduleItemContent(
     ScheduleRowDetailLine(item = item, density = density)
     ScheduleRowKindChips(item = item, density = density)
 }
-
-internal const val SELECTED_CARD_TINT_DARK = 0.18f
-internal const val SELECTED_CARD_TINT_LIGHT = 0.10f

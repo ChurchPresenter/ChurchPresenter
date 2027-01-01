@@ -167,7 +167,7 @@ internal fun LyricLines(
             text = voicedDisplayText(line, "", 0f, 0f, voiceInks.takeUnless { isActiveLine }),
             style = AppTheme.typography.body,
             fontWeight = if (isActiveLine) FontWeight.Bold else FontWeight.Normal,
-            color = if (isActiveLine) AppTheme.colors.primary else textColor,
+            color = if (isActiveLine) AppTheme.colors.selectedAccent else textColor,
             modifier = Modifier
                 .padding(vertical = 2.dp)
                 .then(

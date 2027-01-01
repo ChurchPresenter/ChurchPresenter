@@ -5602,6 +5602,8 @@
     <string name="web_planner_title">Kipangaji cha Wavuti</string>
     <string name="web_planner_description">Ukurasa wa wavuti ambapo kompyuta nyingine kwenye mtandao wako hupanga ibada za Kalenda, ikiona maneno ya nyimbo, mistari na mipangilio tayari. Kila kompyuta huidhinishwa mara moja, na huombwa ufunguo wa API ukiwa umewashwa. Haipatikani kupitia handaki.</string>
     <string name="web_planner_qr_title">Fungua Kipangaji cha Wavuti</string>
+    <string name="bible_xml_title">XML ya mstari wa Biblia kwa vMix</string>
+    <string name="bible_xml_description">Mstari ulio kwenye skrini katika anwani ya wavuti kwenye kompyuta hii, ili kujaza sehemu za vichwa vya vMix kutoka chanzo cha data cha XML. Hufanya kazi bila intaneti. Maandishi hubaki hadi mstari unaofuata uonyeshwe. Ufunguo wa API hauhitajiki, na haipatikani kupitia handaki.</string>
     <string name="planner_title">Kipangaji cha Wavuti</string>
     <string name="planner_connect_intro">Panga ibada za Kalenda za ChurchPresenter kutoka kompyuta hii. Mara ya kwanza, mtu aliye kwenye ChurchPresenter huidhinisha kompyuta hii.</string>
     <string name="planner_connect_name">Ipe kompyuta hii jina</string>

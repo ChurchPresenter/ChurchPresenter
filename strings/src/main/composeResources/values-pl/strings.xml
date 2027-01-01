@@ -5559,6 +5559,8 @@
     <string name="web_planner_title">Planer w przeglądarce</string>
     <string name="web_planner_description">Strona internetowa, na której inny komputer w twojej sieci planuje nabożeństwa w Kalendarzu, mając pod ręką teksty pieśni, wersety i szablony pozycji. Każdy komputer zatwierdza się raz, a jeśli klucz API jest włączony, trzeba go podać. Niedostępne przez tunel.</string>
     <string name="web_planner_qr_title">Otwórz planer w przeglądarce</string>
+    <string name="bible_xml_title">XML z wersetem biblijnym dla vMix</string>
+    <string name="bible_xml_description">Werset z ekranu pod adresem internetowym na tym komputerze, do wypełniania pól tytułów vMix ze źródła danych XML. Działa bez internetu. Tekst pozostaje, dopóki nie pojawi się następny werset. Klucz API nie jest potrzebny, a przez tunel jest niedostępne.</string>
     <string name="planner_title">Planer w przeglądarce</string>
     <string name="planner_connect_intro">Planuj na tym komputerze nabożeństwa z Kalendarza ChurchPresenter. Za pierwszym razem ktoś przy ChurchPresenter musi zatwierdzić ten komputer.</string>
     <string name="planner_connect_name">Nazwa tego komputera</string>

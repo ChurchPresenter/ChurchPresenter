@@ -452,6 +452,24 @@ class ScheduleTabScreenshotTest {
         waitForIdle()
     }
 
+    @Test
+    fun `a selected row under the pointer`() = shoot("row_hovered_selected", keepHover = true) { vm ->
+        vm.selectItem(vm.scheduleItems.first { it is ScheduleItem.SongItem }.id)
+        waitForIdle()
+        onAllNodes(hasText("Amazing Grace", substring = true))[0].performMouseInput { moveTo(center) }
+        waitForIdle()
+    }
+
+    @Test
+    fun `a label under the pointer`() = shoot(
+        "label_hovered",
+        keepHover = true,
+        seed = { addLabel("Worship", "#FFFFFF", "#1E5AA8") },
+    ) {
+        onNodeWithText("Worship").performMouseInput { moveTo(center) }
+        waitForIdle()
+    }
+
     /** Play and menu: the row under the pointer shows Go Live and the menu button alone. */
     @Test
     fun `a row under the pointer with play and menu`() = shoot(

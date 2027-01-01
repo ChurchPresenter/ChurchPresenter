@@ -105,10 +105,10 @@ internal fun ProfilePageHeader(
                 ) {
                     linkState()
                 }
-                Text("|", fontSize = AppTheme.typography.caption.fontSize, color = palette.faintText)
+                Text("|", style = AppTheme.typography.caption, color = palette.faintText)
                 Text(
                     stringResource(Res.string.profile_shown_on),
-                    fontSize = AppTheme.typography.caption.fontSize,
+                    style = AppTheme.typography.caption,
                     color = AppTheme.colors.onSurfaceVariant,
                 )
                 usedBy.forEach { OutputChip(it) }
@@ -154,7 +154,7 @@ internal fun HeaderLinkLine(icon: ImageVector, text: String) {
         tint = AppTheme.colors.onSurfaceVariant,
         modifier = Modifier.size(15.dp),
     )
-    Text(text, fontSize = AppTheme.typography.caption.fontSize, color = AppTheme.colors.onSurfaceVariant, maxLines = 1)
+    Text(text, style = AppTheme.typography.caption, color = AppTheme.colors.onSurfaceVariant, maxLines = 1)
 }
 
 /** One output following the profile: a pill with a green dot. */
@@ -196,7 +196,7 @@ private fun AssignOutputChip(onClick: () -> Unit) {
         Icon(Icons.Filled.Add, contentDescription = null, tint = palette.faintText, modifier = Modifier.size(12.dp))
         Text(
             stringResource(Res.string.profile_assign_output),
-            fontSize = AppTheme.typography.captionSmall.fontSize,
+            style = AppTheme.typography.captionSmall,
             color = AppTheme.colors.onSurfaceVariant,
         )
     }

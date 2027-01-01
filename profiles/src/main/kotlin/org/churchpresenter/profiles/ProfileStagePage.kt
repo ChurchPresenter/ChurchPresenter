@@ -177,7 +177,7 @@ private fun StageLayoutGroup(
         SettingsWideRow(searchTerms = stringResource(Res.string.profile_layout)) {
             Text(
                 stringResource(Res.string.stage_monitor_size_hint),
-                fontSize = AppTheme.typography.captionSmall.fontSize,
+                style = AppTheme.typography.captionSmall,
                 color = profilesPalette().faintText,
             )
             ZoneGrid(
@@ -272,7 +272,7 @@ private fun WhatGoesWhereGroup(
             SettingsWideRow {
                 Text(
                     stringResource(Res.string.stage_monitor_layout_stranded, names),
-                    fontSize = AppTheme.typography.caption.fontSize,
+                    style = AppTheme.typography.caption,
                     color = AppTheme.colors.error,
                 )
             }

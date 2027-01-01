@@ -1,5 +1,8 @@
 package org.churchpresenter.media.composables
 
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+import kotlin.concurrent.thread
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -70,5 +73,36 @@ class PlayerReleaseGateTest {
         gate.ifLive { ran += 2 }
         gate.ifLive { ran += 3 }
         assertEquals(listOf(1), ran)
+    }
+
+    @Test
+    fun `a release waits for a call already inside the player`() {
+        val gate = PlayerReleaseGate(waitsForCalls = true)
+        val inside = CountDownLatch(1)
+        val finish = CountDownLatch(1)
+        val released = CountDownLatch(1)
+        val caller = thread {
+            gate.ifLive {
+                inside.countDown()
+                finish.await(WAIT_S, TimeUnit.SECONDS)
+            }
+        }
+        assertTrue(inside.await(WAIT_S, TimeUnit.SECONDS))
+        val releaser = thread {
+            gate.release()
+            released.countDown()
+        }
+
+        assertFalse(released.await(HELD_MS, TimeUnit.MILLISECONDS), "the handle would be freed under the call")
+        finish.countDown()
+        assertTrue(released.await(WAIT_S, TimeUnit.SECONDS))
+        assertFalse(gate.ifLive { error("must not be called") })
+        caller.join()
+        releaser.join()
+    }
+
+    private companion object {
+        const val WAIT_S = 10L
+        const val HELD_MS = 200L
     }
 }

@@ -5602,6 +5602,8 @@
     <string name="web_planner_title">Veb-rejalashtirgich</string>
     <string name="web_planner_description">Tarmogʻingizdagi boshqa kompyuter qoʻshiq matnlari, oyatlar va presetlarni koʻrib turib, Taqvimdagi ibodatlarni rejalashtiradigan veb-sahifa. Har bir kompyuter bir marta tasdiqlanadi, API kalit yoqilgan boʻlsa, u ham soʻraladi. Tunnel orqali ishlamaydi.</string>
     <string name="web_planner_qr_title">Veb-rejalashtirgichni ochish</string>
+    <string name="bible_xml_title">vMix uchun Bibliya oyati XML</string>
+    <string name="bible_xml_description">Ekrandagi oyat shu kompyuterdagi veb-manzilda beriladi: vMix titr maydonlarini XML maʼlumot manbasidan toʻldirish uchun. Internetsiz ishlaydi. Keyingi oyat efirga chiqquncha matn saqlanib turadi. API kalit kerak emas, tunnel orqali ishlamaydi.</string>
     <string name="planner_title">Veb-rejalashtirgich</string>
     <string name="planner_connect_intro">ChurchPresenter Taqvimidagi ibodatlarni shu kompyuterdan rejalashtiring. Birinchi marta ChurchPresenter yonidagi kishi bu kompyuterni tasdiqlaydi.</string>
     <string name="planner_connect_name">Bu kompyuterga nom bering</string>

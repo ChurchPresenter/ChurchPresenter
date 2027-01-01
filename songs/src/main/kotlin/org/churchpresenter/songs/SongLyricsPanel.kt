@@ -621,7 +621,11 @@ private fun TitleSlideEntry(
             Text(
                 text = creditLine,
                 style = AppTheme.typography.caption,
-                color = contentColor.copy(alpha = 0.7f),
+                color = if (live.titleSlideSelected) {
+                    AppTheme.colors.onSurfaceVariant
+                } else {
+                    contentColor.copy(alpha = 0.7f)
+                },
                 modifier = Modifier.padding(top = 2.dp),
             )
         }

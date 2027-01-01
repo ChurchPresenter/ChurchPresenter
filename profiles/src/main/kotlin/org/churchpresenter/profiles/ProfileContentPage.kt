@@ -273,7 +273,7 @@ private fun ContentSummary(
     ) {
         Text(
             summary,
-            fontSize = AppTheme.typography.caption.fontSize,
+            style = AppTheme.typography.caption,
             color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.weight(1f).testTag(PROFILE_CONTENT_SUMMARY_TAG),
         )

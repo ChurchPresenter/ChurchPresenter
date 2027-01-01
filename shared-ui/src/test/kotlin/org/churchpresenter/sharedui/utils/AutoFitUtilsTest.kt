@@ -1,5 +1,7 @@
 package org.churchpresenter.sharedui.utils
 
+import androidx.compose.ui.InternalComposeUiApi
+import androidx.compose.ui.platform.registerSkikoComposeImplementation
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.createFontFamilyResolver
@@ -21,7 +23,13 @@ import kotlin.test.assertTrue
  * therefore re-measure the result rather than hard-coding pixel numbers -- keeping them stable
  * across the three platforms this app ships on.
  */
+@OptIn(InternalComposeUiApi::class)
 class AutoFitUtilsTest {
+
+    // Compose 1.13 measures text only once its implementation is registered; no window does it here.
+    init {
+        registerSkikoComposeImplementation()
+    }
 
     private val measurer = TextMeasurer(
         defaultFontFamilyResolver = createFontFamilyResolver(),

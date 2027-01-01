@@ -156,8 +156,14 @@ private fun QAPresenterContent(
             val availableHeight = (maxHeight.value * QUESTION_HEIGHT_FRACTION).toInt()
 
             val fontSize = remember(question.text, availableWidth, availableHeight, qaSettings.fontSize) {
-                calculateAutoFitFontSize(textMeasurer, question.text, textStyle, availableWidth, availableHeight)
-                    .coerceAtMost(qaSettings.fontSize)
+                calculateAutoFitFontSize(
+                    textMeasurer,
+                    question.text,
+                    textStyle,
+                    availableWidth,
+                    availableHeight,
+                    maxFontSize = qaSettings.fontSize,
+                )
             }
 
             Box(

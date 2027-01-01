@@ -111,7 +111,7 @@ internal fun SongBackgroundLibrary(
             Spacer(Modifier.weight(1f))
             Text(
                 text = stringResource(Res.string.song_background_option_count, count),
-                fontSize = AppTheme.typography.micro.fontSize,
+                style = AppTheme.typography.micro,
                 color = AppTheme.colors.onSurfaceVariant,
             )
         }

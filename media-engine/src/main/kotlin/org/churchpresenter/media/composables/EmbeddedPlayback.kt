@@ -19,6 +19,7 @@ internal fun embeddedPlayerEvents(
     firstFrameCaptured: MutableState<Boolean>,
     gate: PlayerReleaseGate,
     pauseTimer: MutableState<javax.swing.Timer?>,
+    commandOn: (Runnable) -> Unit = PlayerReleaseThread,
 ) = object : MediaPlayerEventAdapter() {
     override fun lengthChanged(mediaPlayer: MediaPlayer, newLength: Long) {
         if (newLength > 0) viewModel.position.setDuration(newLength)
@@ -42,25 +43,19 @@ internal fun embeddedPlayerEvents(
                 // otherwise pause a player that has already been released.
                 pauseTimer.value?.stop()
                 pauseTimer.value = javax.swing.Timer(POSITION_POLL_MS) {
-                    gate.ifLive {
-                        if (!viewModel.isPlaying) {
-                            mediaPlayer.controls().pause()
-                            // Rewinds to the start of the file this load-grace decode
-                            // ran ahead into, so the first real Go Live resumes from an
-                            // explicit seek -- exactly what Stop does before a second
-                            // Play -- rather than from wherever those ~200ms of decode
-                            // happened to land. An operator-initiated pause mid-playback
-                            // never reaches this branch (firstFrameCaptured is already
-                            // true by then), so nothing here touches a real pause.
-                            mediaPlayer.controls().setTime(0)
-                        }
-                    }
+                    // Rewinds to the start of the file this load-grace decode ran ahead
+                    // into, so the first real Go Live resumes from an explicit seek --
+                    // exactly what Stop does before a second Play -- rather than from
+                    // wherever those ~200ms of decode happened to land. An operator-
+                    // initiated pause mid-playback never reaches this branch
+                    // (firstFrameCaptured is already true by then).
+                    commandOn(Runnable { gate.ifLive { mediaPlayer.pauseAtStart(viewModel) } })
                 }.also {
                     it.isRepeats = false
                     it.start()
                 }
             } else {
-                SwingUtilities.invokeLater { gate.ifLive { mediaPlayer.controls().pause() } }
+                commandOn(Runnable { gate.ifLive { mediaPlayer.controls().pause() } })
             }
         }
     }
@@ -119,6 +114,7 @@ internal fun EmbeddedPlayback(
     audioEnabled: Boolean = true,
     audioDeviceId: String = "",
     release: () -> Unit = {},
+    commandOn: (Runnable) -> Unit = PlayerReleaseThread,
 ) {
     // True once VLC has delivered at least one frame. Used to give a 200 ms grace window
     // before auto-pausing on first load, so portrait/rotated videos have time to render
@@ -126,11 +122,15 @@ internal fun EmbeddedPlayback(
     val firstFrameCaptured = remember { mutableStateOf(false) }
 
     // Native-handle lifetime guard and the deferred pause it protects — see PlayerReleaseGate.
-    val gate = remember { PlayerReleaseGate() }
+    // It waits for calls because this player is played on [commandOn] but, drawing into a window,
+    // must be released here on the event thread (see [stopAndRelease]).
+    val gate = remember { PlayerReleaseGate(waitsForCalls = true) }
     val pauseTimer = remember { mutableStateOf<javax.swing.Timer?>(null) }
 
     DisposableEffect(Unit) {
-        mp.events().addMediaPlayerEventListener(embeddedPlayerEvents(viewModel, firstFrameCaptured, gate, pauseTimer))
+        mp.events().addMediaPlayerEventListener(
+            embeddedPlayerEvents(viewModel, firstFrameCaptured, gate, pauseTimer, commandOn),
+        )
         onDispose { stopAndRelease(gate, pauseTimer, mp, release) }
     }
 
@@ -143,5 +143,5 @@ internal fun EmbeddedPlayback(
         loadEmbedded(mp, viewModel, audioEnabled)
     }
 
-    PlaybackSync(viewModel, mp, gate, audioEnabled)
+    PlaybackSync(viewModel, mp, gate, audioEnabled, commandOn)
 }

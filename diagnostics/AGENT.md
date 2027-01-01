@@ -101,7 +101,9 @@ their sent messages; per `os.family`), `cold-load` (at least half the samples in
 reading a string, for the first time), `process-paused` (the first sample came more than a poll and two sample intervals past
 the budget — the watchdog itself was not running, so the whole process was paused by GC or the OS;
 `stall.first.sample.ms` says how late), and `no-app-frame` (no sample reached the app's code;
-grouped per `os.family` and actual render API, with `stall.top` naming the frame it was in).
+grouped per `os.family` and actual render API, with `stall.top` naming the frame it was in). Such an
+issue's title is only whichever stall came last: `stall.frame` names the app code each one was in, so
+read that tag's values to see what is slow inside a kind.
 
 **Resolve a stall in the release that has the fix, never plainly.** A fix reaches users only with a
 build, and a plain resolve reopens as "regressed" on the first event from a version still out there.

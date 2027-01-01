@@ -32,7 +32,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.icon.Icon
@@ -89,8 +88,7 @@ internal fun Segment(label: String, selected: Boolean, enabled: Boolean = true, 
     ) {
         Text(
             text = label,
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+            style = if (selected) AppTheme.typography.captionSmallBold else AppTheme.typography.captionSmall,
             maxLines = 1,
             color = if (selected) {
                 AppTheme.colors.onPrimary
@@ -130,8 +128,7 @@ internal fun CategoryPill(label: String, selected: Boolean, onClick: () -> Unit)
     ) {
         Text(
             text = label,
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+            style = if (selected) AppTheme.typography.captionSmallBold else AppTheme.typography.captionSmall,
             maxLines = 1,
             color = if (selected) {
                 AppTheme.colors.onSecondaryContainer
@@ -167,8 +164,7 @@ internal fun PresetButton(label: String, selected: Boolean, modifier: Modifier =
     ) {
         Text(
             text = label,
-            fontSize = AppTheme.typography.overline.fontSize,
-            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+            style = if (selected) AppTheme.typography.captionSmallBold else AppTheme.typography.captionSmall,
             maxLines = 1,
             color = if (selected) {
                 AppTheme.colors.onSecondaryContainer
@@ -233,8 +229,7 @@ internal fun SwatchTile(
         }
         Text(
             text = label,
-            fontSize = AppTheme.typography.overline.fontSize,
-            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+            style = if (selected) AppTheme.typography.captionSmallBold else AppTheme.typography.captionSmall,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             color = if (selected) {

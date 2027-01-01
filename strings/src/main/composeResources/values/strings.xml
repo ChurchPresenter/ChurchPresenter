@@ -4688,6 +4688,8 @@
     <string name="web_planner_title">Web Planner</string>
     <string name="web_planner_description">A web page where another computer on your network plans Calendar services, with lyrics, verses and presets in view. Each computer is approved once, and asked for the API key when it is on. Not available through the tunnel.</string>
     <string name="web_planner_qr_title">Open the Web Planner</string>
+    <string name="bible_xml_title">Bible verse XML for vMix</string>
+    <string name="bible_xml_description">The verse on screen at a web address on this computer, to fill vMix title fields from an XML data source. Works without internet. The text stays until the next verse goes live. No API key is needed, and it is not available through the tunnel.</string>
     <string name="planner_title">Web Planner</string>
     <string name="planner_connect_intro">Plan Calendar services on ChurchPresenter from this computer. The first time, someone at ChurchPresenter approves this computer.</string>
     <string name="planner_connect_name">Name this computer</string>

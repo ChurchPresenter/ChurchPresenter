@@ -22,7 +22,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.icon.Icon
@@ -96,7 +95,7 @@ internal fun ProfileSectionNav(
                 if (!any) {
                     Text(
                         text = stringResource(Res.string.profile_nav_no_matches),
-                        fontSize = AppTheme.typography.caption.fontSize,
+                        style = AppTheme.typography.caption,
                         color = palette.faintText,
                         modifier = Modifier.padding(12.dp),
                     )
@@ -133,13 +132,12 @@ private fun NavItem(
         Icon(
             imageVector = page.icon,
             contentDescription = null,
-            tint = if (selected) scheme.primary else scheme.onSurfaceVariant,
+            tint = if (selected) scheme.onPrimaryContainer else scheme.onSurfaceVariant,
             modifier = Modifier.size(17.dp).alpha(if (dimmed) HIDDEN_PAGE_ALPHA else 1f),
         )
         Text(
             text = page.label(),
-            fontSize = AppTheme.typography.label.fontSize,
-            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+            style = if (selected) AppTheme.typography.bodySemiBold else AppTheme.typography.body,
             color = if (selected) scheme.onPrimaryContainer else scheme.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

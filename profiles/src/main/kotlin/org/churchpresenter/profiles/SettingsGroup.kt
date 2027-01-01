@@ -242,7 +242,7 @@ private fun FoldableCaption(
 private fun GroupSummary(text: String) {
     Text(
         text,
-        fontSize = AppTheme.typography.caption.fontSize,
+        style = AppTheme.typography.caption,
         color = AppTheme.colors.onSurfaceVariant,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
@@ -300,7 +300,7 @@ internal fun GroupCaptionAction(
         Icon(icon, contentDescription = null, modifier = Modifier.size(13.dp), tint = profilesPalette().faintText)
         Text(
             label,
-            fontSize = AppTheme.typography.captionSmall.fontSize,
+            style = AppTheme.typography.captionSmall,
             color = AppTheme.colors.onSurfaceVariant,
             maxLines = 1,
         )
@@ -375,16 +375,19 @@ internal fun SettingsRowBody(
                         shownLeading()
                         Spacer(Modifier.size(7.dp))
                     }
-                    Column {
+                    Column(
+                        modifier = Modifier.padding(vertical = 4.dp),
+                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                    ) {
                         Text(
                             text = label,
-                            fontSize = AppTheme.typography.label.fontSize,
+                            style = AppTheme.typography.body,
                             color = AppTheme.colors.onSurface,
                         )
                         if (!sub.isNullOrBlank()) {
                             Text(
                                 text = sub,
-                                fontSize = AppTheme.typography.captionSmall.fontSize,
+                                style = AppTheme.typography.captionSmall,
                                 color = palette.faintText,
                             )
                         }

@@ -34,6 +34,9 @@ const val MIN_AUTO_FIT_FONT_SIZE = 8
  *
  * Uses Density(1f) so that sp values map 1:1 to pixels, matching the
  * reference coordinate system used by the presenter.
+ *
+ * The answer is never above [maxFontSize], the size the operator set. That size is tried first: text
+ * that fits at it, as most does, is measured once rather than at every size the search probes.
  */
 fun calculateAutoFitFontSize(
     textMeasurer: TextMeasurer,
@@ -41,16 +44,15 @@ fun calculateAutoFitFontSize(
     baseStyle: TextStyle,
     availableWidth: Int,
     availableHeight: Int,
+    maxFontSize: Int = MAX_AUTO_FIT_SEARCH_SIZE,
 ): Int {
+    if (maxFontSize <= MIN_AUTO_FIT_FONT_SIZE) return maxFontSize
     if (text.isBlank() || availableWidth <= 0 || availableHeight <= 0) return MIN_AUTO_FIT_FONT_SIZE
     val referenceDensity = Density(1f)
     val lines = text.split("\n")
     val widthConstraints = Constraints(maxWidth = availableWidth)
-    var low = MIN_AUTO_FIT_FONT_SIZE
-    var high = 300
-    while (high - low > 1) {
-        val mid = (low + high) / 2
-        val style = baseStyle.copy(fontSize = mid.sp)
+    fun fits(size: Int): Boolean {
+        val style = baseStyle.copy(fontSize = size.sp)
         val totalHeight = lines.sumOf { line ->
             textMeasurer.measure(
                 text = line,
@@ -59,9 +61,12 @@ fun calculateAutoFitFontSize(
                 density = referenceDensity,
             ).size.height
         }
-        if (totalHeight <= availableHeight) low = mid else high = mid
+        return totalHeight <= availableHeight
     }
-    return (low - 1).coerceAtLeast(MIN_AUTO_FIT_FONT_SIZE)
+    // The search settles one below the largest size that fits, so the one above the ceiling is asked.
+    val limit = (maxFontSize + 1).coerceAtMost(MAX_AUTO_FIT_SEARCH_SIZE)
+    if (limit < MAX_AUTO_FIT_SEARCH_SIZE && fits(limit)) return maxFontSize
+    return autoFitBinarySearch(limit, ::fits)
 }
 
 /**

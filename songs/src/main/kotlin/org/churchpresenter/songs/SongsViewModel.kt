@@ -269,7 +269,7 @@ class SongsViewModel(
                 if (songCache != null && allSongItemsState.value.isEmpty()) {
                     val cached = SongFileParser.songsIn(songCache)
                     if (cached != null && cached.isNotEmpty()) {
-                        applySongList(cached)
+                        applySongList(cached, lyrics = lyricsForSearch(cached))
                         isLoadingState.value = false
                     }
                 }
@@ -304,7 +304,7 @@ class SongsViewModel(
                 // Only update UI if data actually changed
                 val currentSongs = songsDataState.value.getSongs()
                 if (freshSongs != currentSongs) {
-                    applySongList(freshSongs, songs)
+                    applySongList(freshSongs, songs, lyricsForSearch(freshSongs))
                 }
 
                 // Save cache for next launch

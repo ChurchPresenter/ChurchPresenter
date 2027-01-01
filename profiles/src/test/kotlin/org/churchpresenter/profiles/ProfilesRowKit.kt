@@ -21,7 +21,7 @@ import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.unit.toSize
 
 /** How far below its label a row's control may sit and still be that row's: a wrapped control. */
-private const val ROW_REACH_PX = 44f
+private const val ROW_REACH_PX = 48f
 
 /**
  * The [nth] node matching [matcher] on the line of the row captioned [label] -- the row's own

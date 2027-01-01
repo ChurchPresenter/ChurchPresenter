@@ -58,7 +58,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
@@ -270,7 +269,7 @@ private fun ProfileListHint() {
     val palette = profilesPalette()
     Text(
         text = stringResource(Res.string.profile_list_hint),
-        fontSize = AppTheme.typography.captionSmall.fontSize,
+        style = AppTheme.typography.captionSmall,
         color = palette.faintText,
         modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 14.dp),
     )
@@ -371,7 +370,7 @@ private fun ProfileListRow(
                 .rowClick(role = Role.Tab, onClick = onSelect)
                 .semantics { this.selected = selected }
                 .testTag(profileRowTag(profile.id))
-                .padding(start = 4.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
+                .padding(start = 4.dp, end = 8.dp, top = 10.dp, bottom = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
@@ -393,14 +392,13 @@ private fun ProfileListRow(
             } else {
                 ProfileModeDot(profile.displayMode)
             }
-            Column(modifier = Modifier.weight(1f)) {
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 if (renaming) {
                     RenameField(profile, onRename, onRenameDone)
                 } else {
                     Text(
                         text = profile.displayName(),
-                        fontSize = AppTheme.typography.subtitle.fontSize,
-                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+                        style = if (selected) AppTheme.typography.bodySemiBold else AppTheme.typography.body,
                         color = if (selected) scheme.onSecondaryContainer else scheme.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -408,7 +406,7 @@ private fun ProfileListRow(
                 }
                 Text(
                     text = listOfNotNull(usageText(usedBy), moreMastersNote(profile)).joinToString(" · "),
-                    fontSize = AppTheme.typography.captionSmall.fontSize,
+                    style = AppTheme.typography.captionSmall,
                     color = scheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
