@@ -102,7 +102,7 @@ if (( BASH_VERSINFO[0] >= 4 )); then
 else
   while IFS= read -r f; do
     ALL_CHANGED+=( "$f" )
-  done <   <(all_changed_files)
+  done <   <(all_changed_files) || true
 fi
 
 if (( ${#ALL_CHANGED[@]} == 0 )); then
@@ -122,7 +122,7 @@ while IFS= read -r f; do
   if [[ -f $f ]]; then
     KT_CHANGED+=( "$f" )
   fi
-done <   <(print_arr "${ALL_CHANGED[@]}" | grep -E "$APP_KT")
+done <   <(print_arr "${ALL_CHANGED[@]}" | grep -E "$APP_KT") || true
 
 get_non_kt() {
   print_arr "${ALL_CHANGED[@]}" | grep -vE "$APP_KT" | grep -vE "^($MODULE_DIRS)/"
@@ -134,21 +134,21 @@ get_changed_modules() {
 
 NON_KT=()
 if (( BASH_VERSINFO[0] >= 4 )); then
-  mapfile -t NON_KT < <(get_non_kt)
+  mapfile -t NON_KT < <(get_non_kt) || true
 else
   while IFS= read -r f; do
     NON_KT+=( "$f" )
-  done <   <(get_non_kt)
+  done <   <(get_non_kt) || true
 fi
 # Which modules of this build a change touched. They are all modules of the root build now, so each
 # is a task on this wrapper — but :composeApp:jvmTest still does not run any of their suites.
 MODULES_CHANGED=()
 if (( BASH_VERSINFO[0] >= 4 )); then
-  mapfile -t MODULES_CHANGED < <(get_changed_modules)
+  mapfile -t MODULES_CHANGED < <(get_changed_modules) || true
 else
   while IFS= read -r f; do
     MODULES_CHANGED+=( "$f" )
-  done <   <(get_changed_modules)
+  done <   <(get_changed_modules) || true
 fi
 
 report_modules() {
@@ -217,11 +217,11 @@ for f in "${KT_CHANGED[@]}"; do
         PATTERNS+=( "$fqn" )
       else
         if (( BASH_VERSINFO[0] >= 4 )); then
-          mapfile -t FILE_SYMS < <(symbols_of "$f")
+          mapfile -t FILE_SYMS < <(symbols_of "$f") || true
         else
           while IFS= read -r f; do
             FILE_SYMS+=( "$f" )
-          done <   <(symbols_of "$f")
+          done <   <(symbols_of "$f") || true
         fi
 
         if (( ${#FILE_SYMS[@]} > 0 )); then
@@ -231,11 +231,11 @@ for f in "${KT_CHANGED[@]}"; do
       ;;
     *)
       if (( BASH_VERSINFO[0] >= 4 )); then
-        mapfile -t FILE_SYMS < <(symbols_of "$f")
+        mapfile -t FILE_SYMS < <(symbols_of "$f") || true
       else
         while IFS= read -r f; do
           FILE_SYMS+=( "$f" )
-        done <   <(symbols_of "$f")
+        done <   <(symbols_of "$f") || true
       fi
 
       if (( ${#FILE_SYMS[@]} > 0 )); then
@@ -250,11 +250,11 @@ for f in "${KT_CHANGED[@]}"; do
             for caller in $(grep -rlw --include='*.kt' -- "$s" "${MAIN_SRC[@]}" 2>/dev/null); do
               CALLER_SYMS=()
               if (( BASH_VERSINFO[0] >= 4 )); then
-                mapfile -t CALLER_SYMS < <(symbols_of "$caller")
+                mapfile -t CALLER_SYMS < <(symbols_of "$caller") || true
               else
                 while IFS= read -r f; do
                   CALLER_SYMS+=( "$f" )
-                done <   <(symbols_of "$caller")
+                done <   <(symbols_of "$caller") || true
               fi
 
               if (( ${#CALLER_SYMS[@]} > 0 )); then
@@ -274,7 +274,8 @@ if (( ${#SYMS[@]} > 0 )); then
   if (( BASH_VERSINFO[0] >= 4 )); then
     mapfile -t SYMS < <(sort_arr "${SYMS[@]}") || true
   else
-    IFS= read -r -a SORTED_SYMS < <(sort_arr "${SYMS[@]}")
+    SORTED_SYMS=()
+    IFS= read -r -a SORTED_SYMS < <(sort_arr "${SYMS[@]}") || true
     SYMS=( "${SORTED_SYMS[@]}" )
     unset SORTED_SYMS
   fi
@@ -285,7 +286,7 @@ if (( ${#SYMS[@]} > 0 )); then
     # (a) naming convention: Foo.kt -> Foo*Test.kt, FooBarTest.kt, ...
     while IFS= read -r -d '' t; do
       hits+=( "$t" )
-    done <   <(find "$TEST_SRC" -name "${s}*Test*.kt" -print0)
+    done <   <(find "$TEST_SRC" -name "${s}*Test*.kt" -print0) || true
 
     # (b) any test file mentioning the symbol as a whole word
     #shellcheck disable=SC2013
@@ -294,7 +295,7 @@ if (( ${#SYMS[@]} > 0 )); then
     done
 
     found=0
-    if (( ${#hits} > 0 )); then
+    if (( ${#hits[@]} > 0 )); then
       for t in "${hits[@]}"; do
         if fqn=$(fqn_of_test_file "$t"); then
           PATTERNS+=( "$fqn" )
@@ -313,7 +314,8 @@ if (( ${#PATTERNS[@]} > 0 )); then
   if (( BASH_VERSINFO[0] >= 4 )); then
     mapfile -t PATTERNS < <(sort_arr "${PATTERNS[@]}") || true
   else
-    IFS= read -r -a SORTED_PATTERNS < <(sort_arr "${PATTERNS[@]}")
+    SORTED_PATTERNS=()
+    IFS= read -r -a SORTED_PATTERNS < <(sort_arr "${PATTERNS[@]}") || true
     PATTERNS=( "${SORTED_PATTERNS[@]}" )
     unset SORTED_PATTERNS
   fi
