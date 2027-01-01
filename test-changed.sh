@@ -275,7 +275,9 @@ if (( ${#SYMS[@]} > 0 )); then
     mapfile -t SYMS < <(sort_arr "${SYMS[@]}") || true
   else
     SORTED_SYMS=()
-    IFS= read -r -a SORTED_SYMS < <(sort_arr "${SYMS[@]}") || true
+    while IFS= read -r s; do
+        SORTED_SYMS+=( "$s" )
+    done <   <(sort_arr "${SYMS[@]}") || true
     SYMS=( "${SORTED_SYMS[@]}" )
     unset SORTED_SYMS
   fi
@@ -315,7 +317,9 @@ if (( ${#PATTERNS[@]} > 0 )); then
     mapfile -t PATTERNS < <(sort_arr "${PATTERNS[@]}") || true
   else
     SORTED_PATTERNS=()
-    IFS= read -r -a SORTED_PATTERNS < <(sort_arr "${PATTERNS[@]}") || true
+    while IFS= read -r p; do
+        SORTED_PATTERNS+=( "$p" )
+                done <   <(sort_arr "${PATTERNS[@]}") || true
     PATTERNS=( "${SORTED_PATTERNS[@]}" )
     unset SORTED_PATTERNS
   fi
