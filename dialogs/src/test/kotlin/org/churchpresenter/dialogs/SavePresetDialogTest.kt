@@ -33,11 +33,15 @@ class SavePresetDialogTest {
         var dismissed = 0
     }
 
-    private fun sheet(existing: List<String> = emptyList(), body: ComposeUiTest.(Outcome) -> Unit) = runComposeUiTest {
+    private fun sheet(
+        existing: List<String> = emptyList(),
+        error: String? = null,
+        body: ComposeUiTest.(Outcome) -> Unit,
+    ) = runComposeUiTest {
         val outcome = Outcome()
         setContent {
             MaterialTheme {
-                SavePresetDialogContent(scene, existing, { outcome.confirmed += it }, { outcome.dismissed++ })
+                SavePresetDialogContent(scene, existing, { outcome.confirmed += it }, { outcome.dismissed++ }, error)
             }
         }
         waitForIdle()
@@ -47,7 +51,7 @@ class SavePresetDialogTest {
     private fun ComposeUiTest.field() = onNode(hasSetTextAction())
 
     @Test
-    fun `the name starts as the item's own, and OK saves it and closes`() = sheet { outcome ->
+    fun `the name starts as the item's own, and OK hands it over to be saved`() = sheet { outcome ->
         field().assertExists()
         onNodeWithText(suggestedPresetName(scene)).assertExists()
 
@@ -55,7 +59,7 @@ class SavePresetDialogTest {
         waitForIdle()
 
         assertEquals(listOf(suggestedPresetName(scene)), outcome.confirmed)
-        assertEquals(1, outcome.dismissed)
+        assertEquals(0, outcome.dismissed, "whoever saves it closes the dialog, once it is written")
     }
 
     @Test
@@ -69,6 +73,16 @@ class SavePresetDialogTest {
             waitForIdle()
             assertEquals(listOf("opener"), outcome.confirmed, "trimmed on the way out")
         }
+
+    @Test
+    fun `the reason a save failed is shown, and OK tries again`() = sheet(error = "No room") { outcome ->
+        onNodeWithText("No room").assertExists()
+
+        onNodeWithText("OK").performClick()
+        waitForIdle()
+
+        assertEquals(1, outcome.confirmed.size)
+    }
 
     @Test
     fun `what cannot be in a name is dropped as it is typed, and a blank name cannot be saved`() = sheet { outcome ->

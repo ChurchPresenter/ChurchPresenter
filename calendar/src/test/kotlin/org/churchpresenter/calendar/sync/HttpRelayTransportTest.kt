@@ -1,5 +1,7 @@
 package org.churchpresenter.calendar.sync
 
+import java.io.IOException
+import java.io.UncheckedIOException
 import java.net.Authenticator
 import java.net.CookieHandler
 import java.net.ProxySelector
@@ -16,16 +18,18 @@ import javax.net.ssl.SSLParameters
 import javax.net.ssl.SSLSession
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 
 /** The JDK transport sends what it is given, with or without a body, and reads the reply's status and ids. */
 class HttpRelayTransportTest {
 
     /** Answers every request with [status], `ETag` and `cf-ray`, and keeps the requests it saw. */
-    private class StandIn(private val status: Int) : HttpClient() {
+    private class StandIn(private val status: Int, private val refusal: RuntimeException? = null) : HttpClient() {
         val sent = mutableListOf<HttpRequest>()
 
         @Suppress("UNCHECKED_CAST")
         override fun <T> send(request: HttpRequest, handler: HttpResponse.BodyHandler<T>): HttpResponse<T> {
+            refusal?.let { throw it }
             sent += request
             return Reply(request, status, "ok") as HttpResponse<T>
         }
@@ -80,6 +84,17 @@ class HttpRelayTransportTest {
             assertEquals("ok", it.body)
             assertEquals("\"v1\"", it.etag)
             assertEquals("ray-1", it.ray)
+        }
+    }
+
+    @Test
+    fun `a computer that refuses the client its local socket reads as a relay out of reach`() {
+        val refused = UncheckedIOException(IOException("Unable to establish loopback connection"))
+        val transport = HttpRelayTransport(client = StandIn(status = 200, refusal = refused))
+
+        assertFailsWith<IOException> { transport.send("GET", "https://relay.example/health", emptyMap(), null) }
+        assertFailsWith<RelayFailure.Unreachable> {
+            RelayClient("https://relay.example", "inst", "i", transport).register()
         }
     }
 }

@@ -4,6 +4,7 @@ import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import java.io.IOException
+import java.io.UncheckedIOException
 import java.net.URI
 import java.net.http.HttpClient
 import java.net.http.HttpRequest
@@ -21,22 +22,33 @@ fun interface RelayTransport {
     fun send(method: String, url: String, headers: Map<String, String>, body: String?): RelayReply
 }
 
-/** [RelayTransport] over the JDK client; TLS only. */
+/**
+ * [RelayTransport] over the JDK client; TLS only. The client is made on the first call, not with the
+ * app: making one opens a local socket, and a computer that refuses it must only lose the sync.
+ */
 class HttpRelayTransport(
     private val timeout: Duration = Duration.ofSeconds(DEFAULT_TIMEOUT_SECONDS),
-    private val client: HttpClient = HttpClient.newBuilder()
-        .connectTimeout(timeout)
-        // A host that moved -- apex to www -- must not read as a reply of its own.
-        .followRedirects(HttpClient.Redirect.NORMAL)
-        .build(),
+    client: HttpClient? = null,
 ) : RelayTransport {
+    private val http: HttpClient by lazy {
+        client ?: HttpClient.newBuilder()
+            .connectTimeout(timeout)
+            // A host that moved -- apex to www -- must not read as a reply of its own.
+            .followRedirects(HttpClient.Redirect.NORMAL)
+            .build()
+    }
+
     override fun send(method: String, url: String, headers: Map<String, String>, body: String?): RelayReply {
         val uri = relayUri(url)
         val request = HttpRequest.newBuilder(uri).timeout(timeout)
         headers.forEach { (name, value) -> request.header(name, value) }
         val publisher = body?.let(HttpRequest.BodyPublishers::ofString) ?: HttpRequest.BodyPublishers.noBody()
         request.method(method, publisher)
-        val response = client.send(request.build(), HttpResponse.BodyHandlers.ofString())
+        val response = try {
+            http.send(request.build(), HttpResponse.BodyHandlers.ofString())
+        } catch (e: UncheckedIOException) {
+            throw IOException(e.message, e)
+        }
         val replyHeaders = response.headers()
         return RelayReply(
             response.statusCode(),
