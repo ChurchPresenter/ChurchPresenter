@@ -209,6 +209,7 @@ internal fun MainDesktopScope.MediaTabPane() {
         selectedMediaItem = state.selectedMediaItem,
         selectedMediaItemVersion = state.selectedMediaItemVersion,
         presenterManager = presenterManager.mediaOutput,
+        libraryLayout = live.devMode,
         instanceLinkMediaStreamUrl = link.mediaStreamUrl,
         onInstanceLinkSendProject = link.sendProject,
         previewOutputPicker = { pickerModifier ->

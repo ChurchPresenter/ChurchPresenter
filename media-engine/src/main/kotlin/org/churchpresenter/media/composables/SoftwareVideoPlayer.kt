@@ -35,6 +35,7 @@ internal fun softwarePlayerEvents(
     pauseTimer: MutableState<javax.swing.Timer?>,
     reportsPlaybackEnd: Boolean,
     commandOn: (Runnable) -> Unit = PlayerReleaseThread,
+    audioEnabled: Boolean = true,
 ) = object : MediaPlayerEventAdapter() {
     override fun lengthChanged(mediaPlayer: MediaPlayer, newLength: Long) {
         if (newLength > 0) viewModel.position.setDuration(newLength)
@@ -75,6 +76,10 @@ internal fun softwarePlayerEvents(
         } else {
             commandOn(Runnable { gate.ifLive { mediaPlayer.controls().pause() } })
         }
+    }
+
+    override fun volumeChanged(mediaPlayer: MediaPlayer, volume: Float) {
+        if (audioEnabled) commandOn(Runnable { gate.ifLive { mediaPlayer.restoreSound(volume, viewModel) } })
     }
 
     override fun finished(mediaPlayer: MediaPlayer) {
@@ -252,7 +257,15 @@ internal fun SoftwarePlayback(
 
     DisposableEffect(Unit) {
         mp.events().addMediaPlayerEventListener(
-            softwarePlayerEvents(viewModel, firstFrameCaptured, gate, pauseTimer, reportsPlaybackEnd, stopOn),
+            softwarePlayerEvents(
+                viewModel,
+                firstFrameCaptured,
+                gate,
+                pauseTimer,
+                reportsPlaybackEnd,
+                stopOn,
+                audioEnabled,
+            ),
         )
         onDispose { stopAndRelease(gate, pauseTimer, mp, release, stopOn) }
     }

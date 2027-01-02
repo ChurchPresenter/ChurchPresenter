@@ -17,8 +17,14 @@ import java.util.concurrent.TimeUnit
  * error because no output file was given, which is expected and ignored. Runs a process, so call
  * it off the UI thread.
  */
-fun mediaDurationSeconds(path: String, ffmpeg: String = FfmpegBinary.path): Int? {
-    if (!File(path).isFile) return null
+fun mediaDurationSeconds(path: String, ffmpeg: String = FfmpegBinary.path): Int? = probeMedia(path, ffmpeg).seconds
+
+/** What ffmpeg says of a file: its length, and whether it has sound. Null is "could not tell". */
+data class MediaProbe(val seconds: Int? = null, val hasSound: Boolean? = null)
+
+/** Runs ffmpeg on [path] once for both facts; call it off the UI thread. */
+fun probeMedia(path: String, ffmpeg: String = FfmpegBinary.path): MediaProbe {
+    if (!File(path).isFile) return MediaProbe()
     val output = runCatching {
         val process = ProcessBuilder(ffmpeg, "-hide_banner", "-i", path)
             .redirectErrorStream(true)
@@ -27,8 +33,9 @@ fun mediaDurationSeconds(path: String, ffmpeg: String = FfmpegBinary.path): Int?
         process.waitFor(PROBE_TIMEOUT_SECONDS, TimeUnit.SECONDS)
         process.destroy()
         text
-    }.getOrNull() ?: return null
-    return parseFfmpegDuration(output)
+    }.getOrNull() ?: return MediaProbe()
+    val hasStreams = STREAM.containsMatchIn(output)
+    return MediaProbe(parseFfmpegDuration(output), AUDIO_STREAM.containsMatchIn(output).takeIf { hasStreams })
 }
 
 /**
@@ -51,6 +58,8 @@ private const val MINUTES = 2
 private const val SECONDS = 3
 private const val FRACTION = 4
 private val DURATION = Regex("""Duration:\s*(\d+):(\d{2}):(\d{2})\.(\d+)""")
+private val STREAM = Regex("""Stream #\d""")
+private val AUDIO_STREAM = Regex("""Stream #\d.*: Audio:""")
 private const val PROBE_TIMEOUT_SECONDS = 10L
 private const val SECONDS_PER_MINUTE = 60
 private const val SECONDS_PER_HOUR = 3600

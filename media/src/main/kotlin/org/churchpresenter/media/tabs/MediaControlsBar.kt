@@ -118,7 +118,7 @@ internal fun MediaTabScope.MediaControlsBar(viewModel: MediaViewModel) {
 
 /** Rewind, Play/Pause, Stop and forward as one transport group, Play the biggest, as on the other tabs. */
 @Composable
-private fun MediaTabScope.MediaTransport(
+internal fun MediaTabScope.MediaTransport(
     viewModel: MediaViewModel,
 ) {
     CircularButtonGroup {
@@ -168,7 +168,7 @@ private fun MediaTabScope.MediaPlayKey(viewModel: MediaViewModel) {
 
 /** The loop key, and while looping the count of repeats beside it. */
 @Composable
-private fun MediaTabScope.MediaLoopControls(
+internal fun MediaTabScope.MediaLoopControls(
     viewModel: MediaViewModel,
 ) {
     Row(
@@ -207,7 +207,7 @@ private fun MediaTabScope.MediaLoopControls(
 
 /** Each click moves Fit → Fill → Stretch on every profile at once, like the Pictures tab's button. */
 @Composable
-private fun MediaTabScope.MediaScaleButton(
+internal fun MediaTabScope.MediaScaleButton(
     viewModel: MediaViewModel,
 ) {
     val shared = sharedScaleMode(appSettings.projectionSettings.outputProfiles) { it.mediaScaleMode }
@@ -229,7 +229,7 @@ private fun MediaTabScope.MediaScaleButton(
 
 /** Subtitles: off, one of the tracks VLC found, or a file of the operator's own. */
 @Composable
-private fun MediaTabScope.MediaSubtitlesButton(
+internal fun MediaTabScope.MediaSubtitlesButton(
     viewModel: MediaViewModel,
 ) {
     var subtitlesExpanded by remember { mutableStateOf(false) }
@@ -297,7 +297,7 @@ private fun MediaTabScope.MediaSubtitlesButton(
 
 /** A mute key with the slider beside it, both always in the bar. */
 @Composable
-private fun MediaTabScope.MediaVolume(viewModel: MediaViewModel) {
+internal fun MediaTabScope.MediaVolume(viewModel: MediaViewModel) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),

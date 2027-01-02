@@ -50,6 +50,8 @@ import org.churchpresenter.media.composables.VideoPlayer
 import org.churchpresenter.media.composables.isVlcArchMismatch
 import org.churchpresenter.media.composables.isVlcAvailable
 import org.churchpresenter.media.composables.isVlcLoadFailed
+import org.churchpresenter.media.library.MediaLibraryLayout
+import org.churchpresenter.media.library.goLiveWith
 import org.churchpresenter.media.viewmodel.LocalMediaViewModel
 import org.churchpresenter.media.viewmodel.MediaViewModel
 import org.churchpresenter.settings.AppSettings
@@ -144,6 +146,8 @@ fun MediaTab(
     vlcArchMismatch: Boolean = isVlcArchMismatch,
     vlcLoadFailed: Boolean = isVlcLoadFailed,
     fileChooser: FileChooser = FileChooser.platformInstance,
+    /** Shows the media library in place of the source bar and the recent files. */
+    libraryLayout: Boolean = false,
     /** Draws the picker for which output the preview stands for, and returns the one picked. */
     previewOutputPicker: @Composable (Modifier) -> PreviewOutput = { fallbackPreviewOutput() },
 ) {
@@ -211,10 +215,11 @@ fun MediaTab(
     // when the tab opens and whenever media finishes loading -- the Load button or the file picker
     // would otherwise keep it, and Enter would press Load again.
     var rootFocused by remember { mutableStateOf(false) }
-    LaunchedEffect(viewModel.mediaUrl, viewModel.isLoaded) { focusRequester.requestFocus() }
+    LaunchedEffect(viewModel.mediaUrl, viewModel.isLoaded, state.libraryPath) { focusRequester.requestFocus() }
     // Not for the media already on air: going live again would start it over.
-    val canGoLive = presenterManager != null && viewModel.isLoaded &&
-        !(presenterManager.isLive(Presenting.MEDIA) && presenterManager.mediaOnAir == viewModel.mediaUrl)
+    val goLivePath = state.libraryPath ?: viewModel.mediaUrl
+    val canGoLive = presenterManager != null && (viewModel.isLoaded || state.libraryPath != null) &&
+        !(presenterManager.isLive(Presenting.MEDIA) && presenterManager.mediaOnAir == goLivePath)
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -225,13 +230,17 @@ fun MediaTab(
             .focusable()
             .onPreviewKeyEvent { keyEvent ->
                 tab.shortcuts.handleGoLiveKey(keyEvent, rootFocused, canGoLive) {
-                    presenterManager?.let { tab.goLive(viewModel, it) }
+                    presenterManager?.let { tab.goLiveWith(goLivePath, viewModel, it) }
                 } || tab.handleKey(viewModel, keyEvent)
             },
     ) {
-        tab.MediaTopCard(viewModel)
-        // Seek bar and preview share one card.
-        tab.MediaPreviewCard(viewModel, previewOutputPicker, Modifier.weight(1f))
+        if (libraryLayout) {
+            tab.MediaLibraryLayout(viewModel, previewOutputPicker, Modifier.weight(1f))
+        } else {
+            tab.MediaTopCard(viewModel)
+            // Seek bar and preview share one card.
+            tab.MediaPreviewCard(viewModel, previewOutputPicker, Modifier.weight(1f))
+        }
     }
 }
 
@@ -318,11 +327,14 @@ private fun MediaTabScope.MediaPreviewCard(
 
 /** The output picker and the preview of what goes out, in the output's own shape. */
 @Composable
-private fun MediaTabScope.MediaOutputPreview(
+internal fun MediaTabScope.MediaOutputPreview(
     viewModel: MediaViewModel,
     isPresenting: Boolean,
     previewOutputPicker: @Composable (Modifier) -> PreviewOutput,
     modifier: Modifier,
+    /** Drawn in place of the clip or the notice, when given. */
+    picture: (@Composable () -> Unit)? = null,
+    frame: Modifier = Modifier,
 ) {
     val previewOutput = previewOutputPicker(Modifier.padding(start = 16.dp, top = 12.dp, end = 16.dp))
     Box(
@@ -331,13 +343,14 @@ private fun MediaTabScope.MediaOutputPreview(
         contentAlignment = Alignment.TopCenter,
     ) {
         Box(
-            modifier = Modifier
+            modifier = frame
                 .aspectRatio(previewOutput.size.aspectRatio)
                 .background(AppTheme.colors.projector, AppTheme.shapes.control)
                 .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.control),
             contentAlignment = Alignment.Center,
         ) {
             when {
+                picture != null -> picture()
                 isPresenting -> Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(8.dp),

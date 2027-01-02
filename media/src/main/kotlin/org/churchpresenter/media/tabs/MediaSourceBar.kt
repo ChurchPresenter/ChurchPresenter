@@ -139,6 +139,27 @@ private fun MediaTabScope.MediaSourceBar(viewModel: MediaViewModel) {
     }
 }
 
+internal fun mediaFilesFilter(label: String) = FileNameExtensionFilter(
+    label,
+    "mp4",
+    "mov",
+    "avi",
+    "mkv",
+    "wmv",
+    "flv",
+    "webm",
+    "m4v",
+    "mp3",
+    "wav",
+    "flac",
+    "aac",
+    "ogg",
+    "wma",
+    "m4a",
+    "aiff",
+    "opus",
+)
+
 /** Choose a file, and the name of the one loaded. */
 @Composable
 private fun MediaTabScope.MediaLocalSource(viewModel: MediaViewModel, modifier: Modifier) {
@@ -151,28 +172,7 @@ private fun MediaTabScope.MediaLocalSource(viewModel: MediaViewModel, modifier: 
                 val f = fileChooser.chooseSingle(
                     path = Path(appSettings.mediaStorageDirectory),
                     title = selectFileLabel,
-                    filters = listOf(
-                        FileNameExtensionFilter(
-                            mediaFilesLabel,
-                            "mp4",
-                            "mov",
-                            "avi",
-                            "mkv",
-                            "wmv",
-                            "flv",
-                            "webm",
-                            "m4v",
-                            "mp3",
-                            "wav",
-                            "flac",
-                            "aac",
-                            "ogg",
-                            "wma",
-                            "m4a",
-                            "aiff",
-                            "opus",
-                        ),
-                    ),
+                    filters = listOf(mediaFilesFilter(mediaFilesLabel)),
                     selectDirectory = false,
                 )
                 if (f != null) {
@@ -256,7 +256,9 @@ private fun MediaTabScope.MediaSourceActions(viewModel: MediaViewModel) {
                 )
             }
         }
-        onSetAsBackground?.let { set -> SetAsBackgroundButton(viewModel, set) }
+        onSetAsBackground?.let { set ->
+            SetAsBackgroundButton(viewModel.mediaUrl, viewModel.mediaType, viewModel.isLoaded, set)
+        }
         if (onAddToSchedule != null) {
             val addScheduleStr = stringResource(Res.string.add_to_schedule)
             Tooltip(text = addScheduleStr) {
@@ -300,12 +302,17 @@ private fun MediaTabScope.MediaSourceActions(viewModel: MediaViewModel) {
  * since neither can be drawn behind the text.
  */
 @Composable
-private fun MediaTabScope.SetAsBackgroundButton(
-    viewModel: MediaViewModel,
+internal fun MediaTabScope.SetAsBackgroundButton(
+    path: String,
+    type: String,
+    enabled: Boolean,
     set: (file: File, profileId: String?, content: BackgroundContent) -> Unit,
+    hierarchy: ButtonHierarchy = ButtonHierarchy.Primary,
+    // The theme's tertiary, as the button was before.
+    intent: ButtonIntent = ButtonIntent.Warning,
 ) {
-    val canBeBackground = viewModel.isLoaded && viewModel.mediaType == Constants.MEDIA_TYPE_LOCAL &&
-        File(viewModel.mediaUrl).extension.lowercase() !in Constants.AUDIO_EXTENSIONS
+    val canBeBackground = enabled && type == Constants.MEDIA_TYPE_LOCAL &&
+        File(path).extension.lowercase() !in Constants.AUDIO_EXTENSIONS
     var menuOpen by remember { mutableStateOf(false) }
     Box {
         val setBackgroundStr = stringResource(Res.string.set_as_background)
@@ -316,19 +323,18 @@ private fun MediaTabScope.SetAsBackgroundButton(
                 onClick = { menuOpen = true },
                 modifier = Modifier.testTag(MEDIA_SET_AS_BACKGROUND_TAG),
                 enabled = canBeBackground,
-                hierarchy = ButtonHierarchy.Primary,
-                // The theme's tertiary, as the button was before.
-                intent = ButtonIntent.Warning,
+                hierarchy = hierarchy,
+                intent = intent,
             )
         }
         ContextMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
             SetAsBackgroundItems(
                 backgroundTargets,
                 startOpen = true,
-                isCurrent = { profileId, content -> isBackground(File(viewModel.mediaUrl), profileId, content) },
+                isCurrent = { profileId, content -> isBackground(File(path), profileId, content) },
             ) { profileId, content ->
                 menuOpen = false
-                set(File(viewModel.mediaUrl), profileId, content)
+                set(File(path), profileId, content)
             }
         }
     }

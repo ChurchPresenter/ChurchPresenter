@@ -11,6 +11,7 @@ import uk.co.caprica.vlcj.player.base.MediaPlayer
 import java.io.File
 import java.util.concurrent.Executors
 import kotlin.coroutines.resume
+import kotlin.math.roundToInt
 
 /** What VLC is asked to open: a file that exists by its absolute path, anything else as given. */
 internal fun mediaResourceLocator(url: String): String = try {
@@ -21,6 +22,21 @@ internal fun mediaResourceLocator(url: String): String = try {
 /** The view model's volume, as the percentage VLC takes. */
 internal fun MediaPlayer.applyVolume(volume: Float) {
     audio().setVolume((volume * VOLUME_PERCENT_SCALE).toInt())
+}
+
+/**
+ * Puts the mute and the volume back once VLC's sound output has started.
+ *
+ * VLC makes that output a few milliseconds into every clip and it begins unmuted at full volume,
+ * whatever was set before, so a clip that only loads was heard for a moment. [reported] is the
+ * volume VLC said it has; below zero is "no output yet".
+ */
+internal fun MediaPlayer.restoreSound(reported: Float, viewModel: MediaViewModel) {
+    if (reported < 0f) return
+    val wanted = (viewModel.effectiveVolume * VOLUME_PERCENT_SCALE).toInt()
+    if ((reported * VOLUME_PERCENT_SCALE).roundToInt() != wanted) audio().setVolume(wanted)
+    // Last: setting the volume can lift the mute.
+    audio().setMute(!viewModel.isPlaying)
 }
 
 /**
