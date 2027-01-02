@@ -2497,6 +2497,7 @@
     <string name="preset_name">プリセット名</string>
     <string name="preset_name_hint">日曜日のお知らせ</string>
     <string name="preset_replaces">「%1$s」というプリセットは既に存在するため、上書きされます。</string>
+    <string name="preset_save_failed">プリセットを %1$s に保存できませんでした。フォルダーが存在し、書き込みできることを確認してください。</string>
     <string name="text_style_backdrop">A</string>
     <string name="tooltip_backdrop_options">文字の背景オプション</string>
     <string name="backdrop_title">文字の背景</string>

@@ -2485,6 +2485,7 @@
     <string name="preset_name">Názov predvoľby</string>
     <string name="preset_name_hint">Nedeľné oznamy</string>
     <string name="preset_replaces">Predvoľba s názvom %1$s už existuje a bude nahradená.</string>
+    <string name="preset_save_failed">Predvoľbu sa nepodarilo uložiť do %1$s. Skontrolujte, či priečinok existuje a či doň môžete zapisovať.</string>
     <string name="text_style_backdrop">A</string>
     <string name="tooltip_backdrop_options">Možnosti podkladu textu</string>
     <string name="backdrop_title">Podklad textu</string>

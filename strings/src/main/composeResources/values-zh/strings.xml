@@ -2497,6 +2497,7 @@
     <string name="preset_name">预设名称</string>
     <string name="preset_name_hint">主日通知</string>
     <string name="preset_replaces">已存在名为“%1$s”的预设，它将被替换。</string>
+    <string name="preset_save_failed">无法将预设保存到 %1$s。请检查该文件夹是否存在，以及您是否有写入权限。</string>
     <string name="text_style_backdrop">A</string>
     <string name="tooltip_backdrop_options">文字底衬选项</string>
     <string name="backdrop_title">文字底衬</string>

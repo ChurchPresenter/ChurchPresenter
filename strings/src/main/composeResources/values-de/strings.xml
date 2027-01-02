@@ -2454,6 +2454,7 @@
     <string name="preset_name">Name der Vorlage</string>
     <string name="preset_name_hint">Ankündigungen Sonntag</string>
     <string name="preset_replaces">Eine Vorlage namens %1$s existiert bereits und wird ersetzt.</string>
+    <string name="preset_save_failed">Die Vorlage konnte nicht in %1$s gespeichert werden. Prüfen Sie, ob der Ordner existiert und Sie darin schreiben dürfen.</string>
     <string name="text_style_backdrop">A</string>
     <string name="tooltip_backdrop_options">Optionen für Texthintergrund</string>
     <string name="backdrop_title">Texthintergrund</string>

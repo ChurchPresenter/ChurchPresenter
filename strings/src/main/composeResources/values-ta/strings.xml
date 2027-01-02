@@ -2503,6 +2503,7 @@
     <string name="preset_name">முன்னமைவின் பெயர்</string>
     <string name="preset_name_hint">ஞாயிறு அறிவிப்புகள்</string>
     <string name="preset_replaces">%1$s என்ற முன்னமைவு ஏற்கனவே உள்ளது; அது மாற்றப்படும்.</string>
+    <string name="preset_save_failed">முன்னமைவை இங்கே சேமிக்க முடியவில்லை: %1$s. கோப்புறை உள்ளதா, அதில் எழுத உங்களுக்கு அனுமதி உள்ளதா எனப் பார்க்கவும்.</string>
     <string name="text_style_backdrop">A</string>
     <string name="tooltip_backdrop_options">உரைப் பின்புல விருப்பங்கள்</string>
     <string name="backdrop_title">உரைப் பின்புலம்</string>
