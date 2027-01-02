@@ -3741,7 +3741,7 @@
     <string name="helper_hint_presentation_file">Click %1$s and choose the PDF, PowerPoint or Keynote file.</string>
     <!-- %1$s is the Go Live button (go_live). -->
     <string name="helper_hint_presentation_go_live">Click %1$s to show it. Double-click any slide to jump straight to it.</string>
-    <!-- %1$s is the Media tab's Select File button (media_select_file). -->
+    <!-- %1$s is the Media tab's Import button (media_library_import). -->
     <string name="helper_hint_media_file">Click %1$s and choose the video.</string>
     <!-- %1$s is the Go Live button (go_live). -->
     <string name="helper_hint_media_go_live">Click %1$s to show it, and it starts playing. Pause and skip with the controls below.</string>

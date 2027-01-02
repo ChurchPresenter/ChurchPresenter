@@ -81,6 +81,8 @@ internal fun mediaTab(
     /** Where Set as Background can put a clip; the button is left off unless a test gives some. */
     backgroundTargets: List<BackgroundTarget>? = null,
     isBackground: (File, String?, BackgroundContent) -> Boolean = { _, _, _ -> false },
+    /** The media library the app shows; off is the source bar it replaced. */
+    libraryLayout: Boolean = false,
     block: ComposeUiTest.(vm: MediaViewModel, reports: MediaReports) -> Unit,
 ) {
     val appSettings = settings(AppSettings())
@@ -122,6 +124,7 @@ internal fun mediaTab(
                                     }
                                 },
                                 isBackground = isBackground,
+                                libraryLayout = libraryLayout,
                             )
                         }
                     }

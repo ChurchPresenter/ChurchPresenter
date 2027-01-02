@@ -3,7 +3,6 @@ package org.churchpresenter.media.library
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -22,6 +21,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.iconClick
 import org.churchpresenter.media.composables.SharedVideoOutputDisplay
 import org.churchpresenter.media.tabs.MediaTabScope
 import org.churchpresenter.media.viewmodel.MediaViewModel
@@ -64,7 +64,7 @@ private fun ExpandButton(onClick: () -> Unit) {
             Modifier.keyboardFocusRing(shape)
                 .clip(shape)
                 .background(colors.screen.copy(alpha = StateAlpha.OVERLAY))
-                .clickable(role = Role.Button, onClick = onClick)
+                .iconClick(role = Role.Button, onClick = onClick)
                 .semantics { contentDescription = name }
                 .padding(5.dp),
         ) {

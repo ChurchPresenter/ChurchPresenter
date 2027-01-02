@@ -146,8 +146,8 @@ fun MediaTab(
     vlcArchMismatch: Boolean = isVlcArchMismatch,
     vlcLoadFailed: Boolean = isVlcLoadFailed,
     fileChooser: FileChooser = FileChooser.platformInstance,
-    /** Shows the media library in place of the source bar and the recent files. */
-    libraryLayout: Boolean = false,
+    /** Shows the media library; false is the source bar and the recent files it replaced. */
+    libraryLayout: Boolean = true,
     /** Draws the picker for which output the preview stands for, and returns the one picked. */
     previewOutputPicker: @Composable (Modifier) -> PreviewOutput = { fallbackPreviewOutput() },
 ) {

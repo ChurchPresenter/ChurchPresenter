@@ -124,6 +124,7 @@
 **Source locations:**
 - `slides/…/tabs/PicturesTab.kt` (the `:slides` module) — image slideshow UI; its pieces in `PicturesTabScope.kt`, `PicturesHeader.kt`, `PicturesControlsBar.kt`, `PicturesGrid.kt`
 - `media/…/tabs/MediaTab.kt` (the `:media` module) — audio/video UI; its pieces in `MediaTabScope.kt`, `MediaSourceBar.kt`, `MediaControlsBar.kt`
+- `media/…/library/` — the media library the tab shows: `MediaLibrary.kt` and `MediaLibraryViewModel.kt` (clips, categories, favorites), `MediaImport.kt` (the import window), `LibraryPanel.kt`, `MediaPlayerCard.kt`
 - `slides/…/viewmodel/PicturesViewModel.kt`, `media-engine/…/viewmodel/MediaViewModel.kt`, `media-engine/…/viewmodel/LocalMediaViewModel.kt`
 - `slides/…/data/HiddenItemsStore.kt`, `shared-ui/…/composables/SlideshowHideToggle.kt` — hidden pictures and slides, remembered per folder and file, and the eye that hides them
 - `data/settings/PictureSettings.kt`

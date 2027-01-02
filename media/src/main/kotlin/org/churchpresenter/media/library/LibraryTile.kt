@@ -3,7 +3,6 @@ package org.churchpresenter.media.library
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
@@ -17,7 +16,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -41,6 +39,8 @@ import org.churchpresenter.hosanna.composables.field.MenuDivider
 import org.churchpresenter.hosanna.composables.field.MenuHeader
 import org.churchpresenter.hosanna.composables.field.MenuItem
 import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.rowClick
+import org.churchpresenter.hosanna.composables.interaction.toggleRow
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.text.Text
@@ -118,7 +118,7 @@ private fun TileCard(item: LibraryItem, marks: TileMarks, categories: List<Strin
                 selected = marks.selected
                 contentDescription = item.name
             }
-            .clickable(role = Role.Button, onClick = actions.onSelect),
+            .rowClick(role = Role.Button, onClick = actions.onSelect),
     ) {
         Box(
             Modifier.fillMaxWidth().aspectRatio(WIDE).background(colors.projector),
@@ -179,7 +179,7 @@ private fun BoxScope.TileOverlay(item: LibraryItem, marks: TileMarks, active: Bo
         )
         Box(
             Modifier.align(Alignment.TopEnd).padding(5.dp).keyboardFocusRing(AppTheme.shapes.chip).then(plate)
-                .toggleable(item.favorite, role = Role.Checkbox) { actions.onFavorite() }
+                .toggleRow(item.favorite, role = Role.Checkbox) { actions.onFavorite() }
                 .semantics { contentDescription = label }
                 .padding(5.dp),
         ) {

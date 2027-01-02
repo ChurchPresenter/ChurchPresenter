@@ -583,6 +583,7 @@ internal fun library(): AppSettings {
     writeDeck(File(decks, "Sermon.pdf"))
     File(LIBRARY, "Media").mkdirs()
     WELCOME_LOOP_SOURCE.copyTo(File(LIBRARY, "Media/Welcome Loop.mp4"), overwrite = true)
+    WELCOME_LOOP_SOURCE.copyTo(File(LIBRARY, "Media/Baptism Testimony.mp4"), overwrite = true)
     val lowerThirds = File(LIBRARY, "Lower Thirds").apply { mkdirs() }
     LOWER_THIRD_SOURCE.listFiles()?.forEach { it.copyTo(File(lowerThirds, it.name), overwrite = true) }
     File(LIBRARY, "Backgrounds").mkdirs()

@@ -43,13 +43,18 @@ A new need from the output is a new member here, not a reference to the app.
 - **The players are thin shells.** `VideoPlayer` and `SoftwareVideoPlayer` only open VLC and draw;
   everything they do with the player is `EmbeddedPlayback`/`SoftwarePlayback`, with the effects
   both share in `PlaybackSync`. Those take a plain `MediaPlayer`, so a test drives them with a mock.
+- **The library is `.library`.** `MediaLibraryViewModel` owns the clips and categories and saves them to
+  `~/.churchpresenter/media_library.json`; `MediaImport` holds the files waiting in the import window.
+  `MediaTab(libraryLayout = false)` still draws the source bar it replaced, which only its tests use.
+  Tests take a saved library from `LibraryFixture`, whose stills are cached so no ffmpeg runs. They share
+  one `user.home`, so this module's tests do not run in parallel forks.
 - **Opening VLC is one step a test can replace.** `openSoftwareVlc` (`SoftwareVideo` and
   `EmbeddedVideoDecoder` take it as a parameter) and `FileChooser` (the tab takes it as
   `fileChooser`) are the only calls that need a real device; keep any new one the same shape.
 
 ## Package
 
-**`org.churchpresenter.media`**, with `.tabs`, `.viewmodel`, `.presenter`, `.composables`, `.data`,
+**`org.churchpresenter.media`**, with `.tabs`, `.library`, `.viewmodel`, `.presenter`, `.composables`, `.data`,
 `.dialogs`, `.subtitles` and `.utils` — the same split the code had in the app.
 
 ## Rules

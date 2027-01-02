@@ -83,7 +83,16 @@ internal fun MediaTabScope.MediaLibraryLayout(
         if (onScreen == null && viewModel.mediaUrl != item.path) viewModel.loadMedia(item.path, item.type)
     }
 
-    val selected = state.libraryPath?.let { library.document.item(it) ?: libraryItemOf(it) }
+    val selected = state.libraryPath?.let { path ->
+        library.document.item(path) ?: libraryItemOf(path).let { item ->
+            // A clip from the Schedule goes by the title it has there.
+            if (path == viewModel.mediaUrl && viewModel.mediaTitle.isNotBlank()) {
+                item.copy(name = viewModel.mediaTitle, type = viewModel.mediaType)
+            } else {
+                item
+            }
+        }
+    }
     SharedTransitionLayout(modifier.fillMaxWidth()) {
         val sharedPreview: @Composable AnimatedVisibilityScope.() -> Modifier = {
             Modifier.sharedElement(
