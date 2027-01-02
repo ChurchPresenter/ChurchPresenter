@@ -2498,6 +2498,7 @@
     <string name="preset_name">Jina la kiolezo</string>
     <string name="preset_name_hint">Matangazo ya Jumapili</string>
     <string name="preset_replaces">Kiolezo kiitwacho %1$s tayari kipo na kitabadilishwa.</string>
+    <string name="preset_save_failed">Kiolezo hakikuweza kuhifadhiwa katika %1$s. Hakikisha folda ipo na kwamba unaweza kuandika ndani yake.</string>
     <string name="text_style_backdrop">A</string>
     <string name="tooltip_backdrop_options">Chaguo za mandhari ya maandishi</string>
     <string name="backdrop_title">Mandhari ya maandishi</string>

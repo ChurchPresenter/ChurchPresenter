@@ -8,6 +8,7 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonObject
 import java.io.IOException
+import java.io.UncheckedIOException
 import java.net.URI
 import java.net.http.HttpClient
 import java.net.http.HttpRequest
@@ -35,15 +36,20 @@ interface SmugMugHttp {
 /**
  * [SmugMugHttp] over the JDK's client: no cookies, so SmugMug sees a visitor who is not signed in. A
  * reply of 429 or 503 (too many requests, busy) is tried again after a pause that doubles. The URL is
- * never put in an error, since it carries the API key.
+ * never put in an error, since it carries the API key. The client is made on the first request: making
+ * one opens a local socket, and a computer that refuses it must only lose SmugMug.
  */
 class JdkSmugMugHttp(
-    private val client: HttpClient = HttpClient.newBuilder()
-        .followRedirects(HttpClient.Redirect.NORMAL)
-        .connectTimeout(TIMEOUT)
-        .build(),
+    client: HttpClient? = null,
     private val pause: suspend (Long) -> Unit = { delay(it) },
 ) : SmugMugHttp {
+    private val http: HttpClient by lazy {
+        client ?: HttpClient.newBuilder()
+            .followRedirects(HttpClient.Redirect.NORMAL)
+            .connectTimeout(TIMEOUT)
+            .build()
+    }
+
     override suspend fun json(url: String): JsonObject {
         val body = send(url, HttpResponse.BodyHandlers.ofString())
         return try {
@@ -88,7 +94,9 @@ class JdkSmugMugHttp(
     private suspend fun <T> call(request: HttpRequest, handler: HttpResponse.BodyHandler<T>): HttpResponse<T> =
         withContext(Dispatchers.IO) {
             try {
-                client.send(request, handler)
+                http.send(request, handler)
+            } catch (e: UncheckedIOException) {
+                throw IOException(e.message, e)
             } catch (e: InterruptedException) {
                 Thread.currentThread().interrupt()
                 throw IOException("interrupted", e)

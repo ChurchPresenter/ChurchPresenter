@@ -7,37 +7,44 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.churchpresenter.calendar.PresetStore
+import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.diagnostics.CrashReporter
+import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.dialogs.AddLabelDialog
 import org.churchpresenter.dialogs.CrashFeedbackDialog
 import org.churchpresenter.dialogs.KonamiEasterEggDialog
 import org.churchpresenter.dialogs.SavePresetDialog
 import org.churchpresenter.settings.calendarFolder
+import org.churchpresenter.settings.calendarFolderShown
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.preset_save_failed
+import org.jetbrains.compose.resources.stringResource
+import java.io.IOException
 
 /** The dialogs the main screen opens itself: presets, labels, and the two it offers unasked. */
 @Composable
 internal fun MainDesktopScope.MainDesktopDialogs() {
-    val presetStore = remember(appSettings.calendarStorageDirectory) { PresetStore(appSettings.calendarFolder()) }
-    // presets.json lives in the calendar folder, which may be a shared or synced drive: it is read
-    // and written off the UI thread.
     val presetScope = rememberCoroutineScope()
-    var existingPresetNames by remember(state.presetToSave) { mutableStateOf(emptyList<String>()) }
-    LaunchedEffect(state.presetToSave) {
-        if (state.presetToSave != null) {
-            existingPresetNames = withContext(Dispatchers.IO) { presetStore.load().presets.map { it.name } }
-        }
+    val presets = remember(appSettings.calendarStorageDirectory) {
+        PresetSaving(PresetStore(appSettings.calendarFolder()), presetScope)
     }
+    LaunchedEffect(state.presetToSave, presets) { if (state.presetToSave != null) presets.open() }
+    val saveFailedText = stringResource(Res.string.preset_save_failed, appSettings.calendarFolderShown().path)
     SavePresetDialog(
         item = state.presetToSave,
-        existingNames = existingPresetNames,
+        existingNames = presets.existingNames,
         onConfirm = { name ->
-            state.presetToSave?.let { item -> presetScope.launch(Dispatchers.IO) { presetStore.add(name, item) } }
+            state.presetToSave?.let { item ->
+                presets.save(name, item) { if (state.presetToSave === item) state.presetToSave = null }
+            }
         },
         onDismiss = { state.presetToSave = null },
+        error = saveFailedText.takeIf { presets.failed },
     )
 
     val background = SetAsBackgroundConfirmation(state, onSettingsChange)
@@ -86,5 +93,44 @@ internal fun MainDesktopScope.MainDesktopDialogs() {
                 state.showCrashFeedback = false
             },
         )
+    }
+}
+
+/**
+ * The Save preset dialog's reads and writes. presets.json lives in the calendar folder, which may be a
+ * shared or synced drive: it is read and written off the UI thread, and a write it refuses leaves the
+ * dialog open with the reason.
+ */
+private class PresetSaving(private val store: PresetStore, private val scope: CoroutineScope) {
+    var existingNames by mutableStateOf(emptyList<String>())
+        private set
+    var failed by mutableStateOf(false)
+        private set
+    private var saving = false
+
+    /** Readies the dialog for another item. */
+    suspend fun open() {
+        failed = false
+        existingNames = emptyList()
+        existingNames = withContext(Dispatchers.IO) { store.load().presets.map { it.name } }
+    }
+
+    fun save(name: String, item: ScheduleItem, onSaved: () -> Unit) {
+        if (saving) return
+        saving = true
+        scope.launch {
+            val saved = withContext(Dispatchers.IO) { write(name, item) }
+            saving = false
+            failed = !saved
+            if (saved) onSaved()
+        }
+    }
+
+    private fun write(name: String, item: ScheduleItem): Boolean = try {
+        store.add(name, item)
+        true
+    } catch (e: IOException) {
+        Log.warn("presets", "Could not save the preset: ${e.message}")
+        false
     }
 }

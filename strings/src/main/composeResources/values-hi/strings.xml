@@ -2498,6 +2498,7 @@
     <string name="preset_name">प्रीसेट का नाम</string>
     <string name="preset_name_hint">रविवार की घोषणाएँ</string>
     <string name="preset_replaces">%1$s नाम का प्रीसेट पहले से मौजूद है और उसे बदल दिया जाएगा।</string>
+    <string name="preset_save_failed">प्रीसेट %1$s में सहेजा नहीं जा सका। देखें कि फ़ोल्डर मौजूद है और आपको उसमें लिखने की अनुमति है।</string>
     <string name="text_style_backdrop">A</string>
     <string name="tooltip_backdrop_options">टेक्स्ट बैकिंग विकल्प</string>
     <string name="backdrop_title">टेक्स्ट बैकिंग</string>

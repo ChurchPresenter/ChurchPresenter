@@ -52,6 +52,9 @@ private val DIALOG_WIDTH = 400.dp
  * two should look like one thing. [item] is what will be saved and null keeps the dialog closed.
  * The name starts as the item's own title — never the row text with its icon and count — so
  * accepting it is Enter or one click.
+ *
+ * [onConfirm] is handed the name and closes the dialog once the preset is written; a save that does
+ * not go through leaves it open with the reason in [error].
  */
 @Composable
 fun SavePresetDialog(
@@ -59,10 +62,11 @@ fun SavePresetDialog(
     existingNames: List<String>,
     onConfirm: (name: String) -> Unit,
     onDismiss: () -> Unit,
+    error: String? = null,
 ) {
     if (item == null) return
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        SavePresetDialogContent(item, existingNames, onConfirm, onDismiss)
+        SavePresetDialogContent(item, existingNames, onConfirm, onDismiss, error)
     }
 }
 
@@ -73,6 +77,7 @@ fun SavePresetDialogContent(
     existingNames: List<String>,
     onConfirm: (name: String) -> Unit,
     onDismiss: () -> Unit,
+    error: String? = null,
 ) {
     // Letters, digits and ordinary punctuation only, on the way in as well as at the start — see
     // cleanPresetName. Typing an emoji simply does nothing.
@@ -81,10 +86,7 @@ fun SavePresetDialogContent(
     val canSave = trimmed.isNotEmpty()
     val replaces = existingNames.firstOrNull { it.equals(trimmed, ignoreCase = true) }
     val confirm = {
-        if (canSave) {
-            onConfirm(trimmed)
-            onDismiss()
-        }
+        if (canSave) onConfirm(trimmed)
     }
 
     SheetScaffold(
@@ -136,6 +138,10 @@ fun SavePresetDialogContent(
                     style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
                     color = AppTheme.colors.tertiary,
                 )
+            }
+            if (error != null) {
+                Spacer(Modifier.height(6.dp))
+                Text(text = error, style = AppTheme.typography.caption, color = AppTheme.colors.error)
             }
         }
     }

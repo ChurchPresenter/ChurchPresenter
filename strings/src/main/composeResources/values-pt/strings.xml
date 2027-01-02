@@ -2483,6 +2483,7 @@
     <string name="preset_name">Nome da predefinição</string>
     <string name="preset_name_hint">Avisos de domingo</string>
     <string name="preset_replaces">Já existe uma predefinição chamada %1$s e ela será substituída.</string>
+    <string name="preset_save_failed">Não foi possível salvar a predefinição em %1$s. Verifique se a pasta existe e se você tem permissão para gravar nela.</string>
     <string name="text_style_backdrop">A</string>
     <string name="tooltip_backdrop_options">Opções do fundo do texto</string>
     <string name="backdrop_title">Fundo do texto</string>
