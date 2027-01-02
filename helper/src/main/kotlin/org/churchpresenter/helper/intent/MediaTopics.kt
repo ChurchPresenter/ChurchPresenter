@@ -22,7 +22,7 @@ import org.churchpresenter.strings.generated.resources.helper_hint_pictures_go_l
 import org.churchpresenter.strings.generated.resources.helper_hint_pictures_play
 import org.churchpresenter.strings.generated.resources.helper_hint_presentation_file
 import org.churchpresenter.strings.generated.resources.helper_hint_presentation_go_live
-import org.churchpresenter.strings.generated.resources.media_select_file
+import org.churchpresenter.strings.generated.resources.media_library_import
 import org.churchpresenter.strings.generated.resources.play
 import org.churchpresenter.strings.generated.resources.select_folder
 import org.churchpresenter.strings.generated.resources.select_presentation_file_button
@@ -85,7 +85,7 @@ internal object MediaTopics {
             step(
                 GuideTargets.MEDIA_SELECT_FILE,
                 Res.string.helper_hint_media_file,
-                Res.string.media_select_file,
+                Res.string.media_library_import,
                 before = HelperAction.SelectTab(Tabs.MEDIA),
             ),
             step(GuideTargets.MEDIA_GO_LIVE, Res.string.helper_hint_media_go_live, Res.string.go_live),

@@ -104,4 +104,27 @@ class MediaDurationTest {
 
         assertEquals(5, mediaDurationSeconds(clip.path, ffmpeg = probe.path), "4.5s occupies 5s")
     }
+
+    private fun probed(streams: String): MediaProbe {
+        assumeTrue(!isWindows, "needs a shell script to stand in for ffmpeg")
+        val probe = newFile("ffmpeg").apply {
+            writeText("#!/bin/sh\necho '  Duration: 00:00:04.00, start: 0.0'\n$streams\nexit 1\n")
+            setExecutable(true)
+        }
+        return probeMedia(newFile("clip.mp4").path, ffmpeg = probe.path)
+    }
+
+    private val video = "echo '  Stream #0:0(und): Video: h264'"
+
+    @Test
+    fun `a probe tells whether a clip has sound`() {
+        assertEquals(MediaProbe(4, hasSound = true), probed("$video\necho '  Stream #0:1(und): Audio: aac'"))
+        assertEquals(MediaProbe(4, hasSound = false), probed(video))
+    }
+
+    @Test
+    fun `a probe that lists no streams cannot tell`() {
+        assertEquals(MediaProbe(4, hasSound = null), probed("true"))
+        assertEquals(MediaProbe(), probeMedia(File(dir, "missing.mp4").path, ffmpeg = "ffmpeg"))
+    }
 }

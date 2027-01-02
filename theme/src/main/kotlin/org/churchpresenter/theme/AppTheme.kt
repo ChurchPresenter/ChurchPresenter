@@ -29,5 +29,7 @@ object AppTheme {
         @Composable @ReadOnlyComposable
         get() = DefaultAppShapes
 
+    val spacing: AppSpacing = AppSpacing()
+
     val focusRingWidth: Dp = 3.dp
 }

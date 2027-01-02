@@ -49,6 +49,16 @@ class SoftwarePlayerEventsTest {
         reportsPlaybackEnd = reportsPlaybackEnd,
     )
 
+    private fun soundListener(audio: Boolean, gate: PlayerReleaseGate = PlayerReleaseGate()) = softwarePlayerEvents(
+        viewModel = MediaViewModel(),
+        firstFrameCaptured = mutableStateOf(false),
+        gate = gate,
+        pauseTimer = mutableStateOf(null),
+        reportsPlaybackEnd = true,
+        commandOn = Runnable::run,
+        audioEnabled = audio,
+    )
+
     // ── lengthChanged ────────────────────────────────────────────────────────────────────────
 
     @Test
@@ -228,5 +238,20 @@ class SoftwarePlayerEventsTest {
 
         assertFalse(vm.mediaFinished)
         assertTrue(vm.isPlaying)
+    }
+
+    @Test
+    fun `a new sound output is muted again while the clip only loads`() {
+        val mp = mediaPlayer()
+        soundListener(audio = true).volumeChanged(mp, 1f)
+        verify { mp.audio().setMute(true) }
+    }
+
+    @Test
+    fun `a player without sound, or one being released, is left alone`() {
+        val mp = mediaPlayer()
+        soundListener(audio = false).volumeChanged(mp, 1f)
+        soundListener(audio = true, gate = PlayerReleaseGate().apply { release() }).volumeChanged(mp, 1f)
+        verify(exactly = 0) { mp.audio() }
     }
 }

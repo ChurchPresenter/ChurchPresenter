@@ -50,6 +50,9 @@ class EmbeddedPlaybackTest {
         gate: PlayerReleaseGate = PlayerReleaseGate(),
     ) = embeddedPlayerEvents(vm, firstFrame, gate, timer, commandOn = Runnable::run)
 
+    private fun soundEvents(audio: Boolean, gate: PlayerReleaseGate = PlayerReleaseGate()) =
+        embeddedPlayerEvents(MediaViewModel(), mutableStateOf(false), gate, mutableStateOf(null), Runnable::run, audio)
+
     private fun javax.swing.Timer.fireNow() = actionListeners.forEach { it.actionPerformed(null) }
 
     @Test
@@ -263,5 +266,20 @@ class EmbeddedPlaybackTest {
         waitForIdle()
         while (queued.isNotEmpty()) queued.removeFirst().run()
         verify(exactly = 1) { controls.play() }
+    }
+
+    @Test
+    fun `a new sound output is muted again while the clip only loads`() {
+        val mp = player().first
+        soundEvents(audio = true).volumeChanged(mp, 1f)
+        verify { mp.audio().setMute(true) }
+    }
+
+    @Test
+    fun `a player without sound, or one being released, is left alone`() {
+        val mp = player().first
+        soundEvents(audio = false).volumeChanged(mp, 1f)
+        soundEvents(audio = true, gate = PlayerReleaseGate().apply { release() }).volumeChanged(mp, 1f)
+        verify(exactly = 0) { mp.audio() }
     }
 }

@@ -66,7 +66,7 @@ class MediaTabRecomposeTest {
             }
         }
         waitForIdle()
-        assertTrue(showsExactly(MediaLabel.SELECT_FILE) || showsExactly(MediaLabel.VLC_REQUIRED))
+        assertTrue(showsExactly("Import") || showsExactly(MediaLabel.VLC_REQUIRED))
     }
 
     @Test
@@ -88,6 +88,7 @@ class MediaTabRecomposeTest {
             MaterialTheme {
                 CompositionLocalProvider(LocalMediaViewModel provides vm, LocalMediaVlcPlayers provides false) {
                     MediaTab(
+                        libraryLayout = false,
                         appSettings = settings,
                         onSettingsChange = onSettings,
                         onAddToSchedule = onAdd,

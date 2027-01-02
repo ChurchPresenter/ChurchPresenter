@@ -20,6 +20,7 @@ internal fun embeddedPlayerEvents(
     gate: PlayerReleaseGate,
     pauseTimer: MutableState<javax.swing.Timer?>,
     commandOn: (Runnable) -> Unit = PlayerReleaseThread,
+    audioEnabled: Boolean = true,
 ) = object : MediaPlayerEventAdapter() {
     override fun lengthChanged(mediaPlayer: MediaPlayer, newLength: Long) {
         if (newLength > 0) viewModel.position.setDuration(newLength)
@@ -58,6 +59,9 @@ internal fun embeddedPlayerEvents(
                 commandOn(Runnable { gate.ifLive { mediaPlayer.controls().pause() } })
             }
         }
+    }
+    override fun volumeChanged(mediaPlayer: MediaPlayer, volume: Float) {
+        if (audioEnabled) commandOn(Runnable { gate.ifLive { mediaPlayer.restoreSound(volume, viewModel) } })
     }
     override fun finished(mediaPlayer: MediaPlayer) {
         viewModel.markFinished()
@@ -129,7 +133,7 @@ internal fun EmbeddedPlayback(
 
     DisposableEffect(Unit) {
         mp.events().addMediaPlayerEventListener(
-            embeddedPlayerEvents(viewModel, firstFrameCaptured, gate, pauseTimer, commandOn),
+            embeddedPlayerEvents(viewModel, firstFrameCaptured, gate, pauseTimer, commandOn, audioEnabled),
         )
         onDispose { stopAndRelease(gate, pauseTimer, mp, release) }
     }

@@ -9,8 +9,10 @@ import androidx.compose.ui.test.v2.runComposeUiTest
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
+import io.mockk.verifyOrder
 import kotlinx.coroutines.runBlocking
 import org.churchpresenter.media.viewmodel.MediaViewModel
+import uk.co.caprica.vlcj.player.base.AudioApi
 import uk.co.caprica.vlcj.player.base.ControlsApi
 import uk.co.caprica.vlcj.player.base.MediaPlayer
 import uk.co.caprica.vlcj.player.base.StatusApi
@@ -226,5 +228,36 @@ class PlaybackSyncTest {
         vm.position.seekTo(12_000L)
         waitForIdle()
         verify { mp.controls().setTime(12_000L) }
+    }
+
+    @Test
+    fun `a clip that only loads stays silent when its sound output starts at full`() {
+        val mp = mockk<MediaPlayer>(relaxed = true)
+        mp.restoreSound(1f, loaded().apply { audio.setVolume(0.4f) })
+        verifyOrder {
+            mp.audio().setVolume(40)
+            mp.audio().setMute(true)
+        }
+    }
+
+    @Test
+    fun `a clip that plays is heard, and a volume already right is left alone`() {
+        val mp = mockk<MediaPlayer>(relaxed = true)
+        val vm = loaded().apply {
+            audio.setVolume(0.4f)
+            play()
+        }
+        val audio = mockk<AudioApi>(relaxed = true)
+        every { mp.audio() } returns audio
+        mp.restoreSound(0.4f, vm)
+        verify(exactly = 0) { audio.setVolume(any()) }
+        verify { audio.isMute = false }
+    }
+
+    @Test
+    fun `no sound output yet is nothing to restore`() {
+        val mp = mockk<MediaPlayer>(relaxed = true)
+        mp.restoreSound(-1f, loaded())
+        verify(exactly = 0) { mp.audio() }
     }
 }

@@ -35,6 +35,13 @@ internal data class MediaSourceType(val value: String, val label: String)
 internal class MediaTabState {
     var selectedSourceType by mutableStateOf(Constants.MEDIA_TYPE_LOCAL)
     var urlInput by mutableStateOf("")
+
+    /** A library field has the keyboard, so Space and M are text and not play and mute. */
+    var typing by mutableStateOf(false)
+
+    /** The clip picked in the library, which is not loaded yet while another is on screen. */
+    var libraryPath by mutableStateOf<String?>(null)
+    var previewExpanded by mutableStateOf(false)
 }
 
 /** Everything the Media tab's pieces read, for one composition, and its key handler. */
@@ -63,7 +70,7 @@ internal class MediaTabScope(
 
     /** Clear Output, play/pause and mute. */
     fun handleKey(viewModel: MediaViewModel, keyEvent: KeyEvent): Boolean {
-        return if (keyEvent.type == KeyEventType.KeyDown) {
+        return if (keyEvent.type == KeyEventType.KeyDown && !state.typing) {
             when {
                 // Clear Output is a global action, but it is claimed here too so the media
                 // is paused before the display clears — the root handler pauses via a
