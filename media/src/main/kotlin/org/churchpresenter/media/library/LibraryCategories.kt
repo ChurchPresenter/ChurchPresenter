@@ -68,9 +68,9 @@ internal fun MediaTabScope.LibraryChips(library: MediaLibraryViewModel) {
     ) + library.document.categories.map { LibraryFilter.Category(it) to it } +
         (LibraryFilter.NoCategory to stringResource(Res.string.media_library_no_category))
     FlowRow(
-        Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+        Modifier.fillMaxWidth().padding(horizontal = AppTheme.spacing.l, vertical = AppTheme.spacing.m),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.s),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.s),
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         chips.forEach { (filter, name) ->
@@ -217,7 +217,7 @@ internal fun MediaTabScope.RenameDialog(
         title = { Text(stringResource(Res.string.media_library_rename)) },
         text = {
             Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.m),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 TextField(

@@ -76,7 +76,7 @@ internal fun MediaTabScope.MediaPlayerCard(
     onScreen: String?,
     sharedPreview: @Composable AnimatedVisibilityScope.() -> Modifier,
 ) {
-    BoxWithConstraints(Modifier.fillMaxWidth().topBarCard().padding(12.dp)) {
+    BoxWithConstraints(Modifier.fillMaxWidth().topBarCard().padding(AppTheme.spacing.l)) {
         val controls: @Composable (Modifier) -> Unit = { PlayerControls(viewModel, item, onScreen, it) }
         val small = !state.previewExpanded
         val preview: @Composable AnimatedVisibilityScope.(Modifier) -> Unit = { gap ->
@@ -88,7 +88,7 @@ internal fun MediaTabScope.MediaPlayerCard(
                     visible = small,
                     enter = expandVertically(previewTween()) + fadeIn(previewTween()),
                     exit = shrinkVertically(previewTween()) + fadeOut(previewTween()),
-                ) { preview(Modifier.padding(bottom = 10.dp)) }
+                ) { preview(Modifier.padding(bottom = AppTheme.spacing.m)) }
                 controls(Modifier.fillMaxWidth())
             }
         } else {
@@ -97,7 +97,7 @@ internal fun MediaTabScope.MediaPlayerCard(
                     visible = small,
                     enter = expandHorizontally(previewTween()) + fadeIn(previewTween()),
                     exit = shrinkHorizontally(previewTween()) + fadeOut(previewTween()),
-                ) { preview(Modifier.padding(end = 14.dp)) }
+                ) { preview(Modifier.padding(end = AppTheme.spacing.l)) }
                 controls(Modifier.weight(1f))
             }
         }
@@ -111,15 +111,15 @@ private fun MediaTabScope.PlayerControls(
     onScreen: String?,
     modifier: Modifier,
 ) {
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.s)) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.m),
         ) {
             Row(
                 Modifier.weight(1f),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.m),
             ) {
                 Text(
                     text = item?.name ?: stringResource(Res.string.media_no_source),
@@ -156,8 +156,8 @@ private fun MediaTabScope.PlayerControls(
                 enabled = viewModel.duration > 0,
             )
             FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.m),
+                verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.s),
                 itemVerticalAlignment = Alignment.CenterVertically,
             ) {
                 MediaTransport(viewModel)
@@ -172,7 +172,7 @@ private fun MediaTabScope.PlayerControls(
 
 @Composable
 private fun MediaTabScope.PlayerActions(viewModel: MediaViewModel, item: LibraryItem?, onScreen: String?) {
-    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.s)) {
         if (onSavePreset != null) {
             val text = stringResource(Res.string.save_preset)
             Tooltip(text = text) {

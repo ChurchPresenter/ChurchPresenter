@@ -127,7 +127,10 @@ private fun TileCard(item: LibraryItem, marks: TileMarks, categories: List<Strin
             TilePicture(item)
             TileOverlay(item, marks, hovered || focusInside, actions)
         }
-        Row(Modifier.padding(start = 9.dp, top = 4.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            Modifier.padding(start = AppTheme.spacing.m, top = AppTheme.spacing.xs, bottom = AppTheme.spacing.xs),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             Column(Modifier.weight(1f)) {
                 Text(
                     text = item.name,
@@ -147,7 +150,8 @@ private fun TileCard(item: LibraryItem, marks: TileMarks, categories: List<Strin
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = if (missing) {
-                        Modifier.background(colors.warningContainer, AppTheme.shapes.tag).padding(horizontal = 6.dp)
+                        Modifier.background(colors.warningContainer, AppTheme.shapes.tag)
+                            .padding(horizontal = AppTheme.spacing.s)
                     } else {
                         Modifier
                     },
@@ -178,10 +182,11 @@ private fun BoxScope.TileOverlay(item: LibraryItem, marks: TileMarks, active: Bo
             item.name,
         )
         Box(
-            Modifier.align(Alignment.TopEnd).padding(5.dp).keyboardFocusRing(AppTheme.shapes.chip).then(plate)
+            Modifier.align(Alignment.TopEnd).padding(AppTheme.spacing.s)
+                .keyboardFocusRing(AppTheme.shapes.chip).then(plate)
                 .toggleRow(item.favorite, role = Role.Checkbox) { actions.onFavorite() }
                 .semantics { contentDescription = label }
-                .padding(5.dp),
+                .padding(AppTheme.spacing.s),
         ) {
             Icon(
                 painterResource(if (item.favorite) IconRes.drawable.ic_star_filled else IconRes.drawable.ic_star),
@@ -196,8 +201,9 @@ private fun BoxScope.TileOverlay(item: LibraryItem, marks: TileMarks, active: Bo
             text = stringResource(Res.string.media_library_live),
             style = AppTheme.typography.captionSmallBold,
             color = colors.onLive,
-            modifier = Modifier.align(Alignment.BottomStart).padding(6.dp)
-                .background(colors.live, AppTheme.shapes.tag).padding(horizontal = 6.dp, vertical = 1.dp),
+            modifier = Modifier.align(Alignment.BottomStart).padding(AppTheme.spacing.s)
+                .background(colors.live, AppTheme.shapes.tag)
+                .padding(horizontal = AppTheme.spacing.s, vertical = AppTheme.spacing.xxs),
         )
     }
     val length = if (item.type == Constants.MEDIA_TYPE_URL) {
@@ -210,9 +216,9 @@ private fun BoxScope.TileOverlay(item: LibraryItem, marks: TileMarks, active: Bo
             text = length,
             style = AppTheme.typography.captionSmallBold,
             color = colors.onScreen,
-            modifier = Modifier.align(Alignment.BottomEnd).padding(6.dp)
+            modifier = Modifier.align(Alignment.BottomEnd).padding(AppTheme.spacing.s)
                 .background(colors.screen.copy(alpha = StateAlpha.OVERLAY_CHIP), AppTheme.shapes.tag)
-                .padding(horizontal = 6.dp, vertical = 1.dp),
+                .padding(horizontal = AppTheme.spacing.s, vertical = AppTheme.spacing.xxs),
         )
     }
 }

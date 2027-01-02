@@ -78,7 +78,10 @@ internal fun MediaImportContent(
     onDismiss: () -> Unit,
 ) {
     Panel(Modifier.fillMaxSize(), color = AppTheme.colors.surface) {
-        Column(Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Column(
+            Modifier.fillMaxSize().padding(AppTheme.spacing.xxl),
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.xl),
+        ) {
             ImportHeader(import.entries.size, onChoose, onAddAddress)
             ImportAllRow(import, categories)
             if (import.entries.isEmpty()) {
@@ -94,7 +97,7 @@ internal fun MediaImportContent(
             }
             Row(
                 Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.End),
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.m, Alignment.End),
             ) {
                 StandardButton(
                     stringResource(Res.string.cancel),
@@ -117,7 +120,7 @@ private fun ImportHeader(count: Int, onChoose: (Boolean) -> Unit, onAddAddress: 
     var addingAddress by remember { mutableStateOf(false) }
     Row(
         Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.m),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
@@ -132,7 +135,7 @@ private fun ImportHeader(count: Int, onChoose: (Boolean) -> Unit, onAddAddress: 
     if (addingAddress) {
         var address by remember { mutableStateOf("") }
         Row(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.m),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             TextField(
@@ -162,7 +165,7 @@ private fun HeaderButton(text: String, onClick: () -> Unit) =
 private fun ImportAllRow(import: MediaImport, categories: List<String>) {
     Row(
         Modifier.fillMaxWidth().background(AppTheme.colors.surfaceContainerHigh, AppTheme.shapes.control)
-            .padding(horizontal = 12.dp, vertical = 10.dp),
+            .padding(horizontal = AppTheme.spacing.l, vertical = AppTheme.spacing.m),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(

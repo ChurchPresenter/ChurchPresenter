@@ -49,7 +49,7 @@ internal fun MediaTabScope.SmallPreview(
         contentAlignment = Alignment.Center,
     ) {
         ClipPicture(viewModel, item)
-        Box(Modifier.align(Alignment.BottomEnd).padding(5.dp)) { ExpandButton(onExpand) }
+        Box(Modifier.align(Alignment.BottomEnd).padding(AppTheme.spacing.s)) { ExpandButton(onExpand) }
     }
 }
 
@@ -66,7 +66,7 @@ private fun ExpandButton(onClick: () -> Unit) {
                 .background(colors.screen.copy(alpha = StateAlpha.OVERLAY))
                 .iconClick(role = Role.Button, onClick = onClick)
                 .semantics { contentDescription = name }
-                .padding(5.dp),
+                .padding(AppTheme.spacing.s),
         ) {
             Icon(Icons.Default.OpenInFull, null, Modifier.size(EXPAND_ICON), tint = colors.onScreen)
         }

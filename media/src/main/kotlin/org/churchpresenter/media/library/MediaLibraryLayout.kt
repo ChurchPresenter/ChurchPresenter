@@ -42,6 +42,7 @@ import org.churchpresenter.strings.generated.resources.media_library_default_ann
 import org.churchpresenter.strings.generated.resources.media_library_default_backgrounds
 import org.churchpresenter.strings.generated.resources.media_library_default_music
 import org.churchpresenter.strings.generated.resources.media_library_default_testimonies
+import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -139,7 +140,11 @@ private fun MediaTabScope.MediaLargePreview(
     frame: Modifier,
     onCollapse: () -> Unit,
 ) {
-    Box(Modifier.fillMaxSize().padding(start = 4.dp, end = 4.dp, bottom = 4.dp).bibleListCard()) {
+    Box(
+        Modifier.fillMaxSize()
+            .padding(start = AppTheme.spacing.xs, end = AppTheme.spacing.xs, bottom = AppTheme.spacing.xs)
+            .bibleListCard(),
+    ) {
         Column(Modifier.fillMaxSize()) {
             MediaOutputPreview(
                 viewModel = viewModel,
@@ -155,7 +160,7 @@ private fun MediaTabScope.MediaLargePreview(
             icon = rememberVectorPainter(Icons.Default.CloseFullscreen),
             onClick = onCollapse,
             hierarchy = ButtonHierarchy.Secondary,
-            modifier = Modifier.align(Alignment.TopEnd).padding(12.dp),
+            modifier = Modifier.align(Alignment.TopEnd).padding(AppTheme.spacing.l),
         )
     }
 }

@@ -9,6 +9,7 @@ import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithContentDescription
+import org.churchpresenter.media.composables.isVlcAvailable
 import org.churchpresenter.sharedui.models.Tabs
 import org.churchpresenter.sharedui.utils.FfmpegBinary
 import kotlin.test.Test
@@ -40,8 +41,8 @@ class AppPreviewMediaScreenshotTest {
      */
     @Test
     fun `the media tab`() = appPreview("media", Tabs.MEDIA) {
-        // Its thumbnails are read off the UI thread; where there is no ffmpeg there are none to wait for.
-        if (FfmpegBinary.isAvailable) {
+        // Its thumbnails are read off the UI thread; without VLC or ffmpeg there are none to wait for.
+        if (isVlcAvailable && FfmpegBinary.isAvailable) {
             listOf("Welcome Loop.mp4", "Baptism Testimony.mp4").forEach { name ->
                 waitUntil("$name has its length and picture", 20_000L) {
                     onAllNodes(hasContentDescription(name) and hasText(":", substring = true))
@@ -54,7 +55,8 @@ class AppPreviewMediaScreenshotTest {
 
     private fun ComposeUiTest.hasPicture(name: String): Boolean {
         val pixels = onNodeWithContentDescription(name).captureToImage().toPixelMap()
-        return pixels[pixels.width / 2, pixels.height / 4].luminance() > DARK
+        // The sky, left of the cross in the middle of the clip.
+        return pixels[pixels.width / 8, pixels.height * 2 / 5].luminance() > DARK
     }
 
     private companion object {

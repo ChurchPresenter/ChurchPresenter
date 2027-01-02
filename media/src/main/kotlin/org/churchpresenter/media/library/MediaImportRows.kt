@@ -44,7 +44,7 @@ import org.jetbrains.compose.resources.stringResource
 internal fun ImportRows(import: MediaImport, categories: List<String>, modifier: Modifier) {
     val list = rememberLazyListState()
     Box(modifier.fillMaxWidth()) {
-        LazyColumn(Modifier.fillMaxSize().padding(end = 14.dp), state = list) {
+        LazyColumn(Modifier.fillMaxSize().padding(end = AppTheme.spacing.l), state = list) {
             items(import.entries, key = { it.item.path }) { entry ->
                 ImportRow(entry, categories) { import.setCategory(entry.item.path, it) }
                 HorizontalDivider()
@@ -58,8 +58,8 @@ internal fun ImportRows(import: MediaImport, categories: List<String>, modifier:
 private fun ImportRow(entry: ImportEntry, categories: List<String>, onCategory: (String?) -> Unit) {
     val item = entry.item
     Row(
-        Modifier.fillMaxWidth().padding(vertical = 9.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        Modifier.fillMaxWidth().padding(vertical = AppTheme.spacing.m),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.l),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(

@@ -146,6 +146,8 @@ internal fun appPreview(
     RecentPresentationFiles.files.addAll(
         listOf(File(LIBRARY, "Decks/Sermon.pdf").absolutePath, File(LIBRARY, "Decks/Advent Series.pptx").absolutePath),
     )
+    // Left by another test, it would be opened in place of the two clips below.
+    File(System.getProperty("user.home"), ".churchpresenter/media_library.json").delete()
     RecentMediaFiles.paths.clear()
     RecentMediaFiles.pinned.clear()
     RecentMediaFiles.paths.addAll(

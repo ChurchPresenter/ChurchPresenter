@@ -87,7 +87,9 @@ internal fun MediaTabScope.LibraryPanel(
     DisposableEffect(state) { onDispose { state.typing = false } }
     val drop = remember { FileDrop { files -> addToImport(files.map { it.absolutePath }) } }
     Column(
-        modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, bottom = 4.dp).bibleListCard()
+        modifier.fillMaxWidth()
+            .padding(start = AppTheme.spacing.xs, end = AppTheme.spacing.xs, bottom = AppTheme.spacing.xs)
+            .bibleListCard()
             .dragAndDropTarget(shouldStartDragAndDrop = drop::accepts, target = drop)
             .then(
                 if (drop.dragOver) {
@@ -132,8 +134,8 @@ internal fun MediaTabScope.LibraryPanel(
 private fun MediaTabScope.LibraryToolbar(library: MediaLibraryViewModel, onImport: () -> Unit) {
     val types = listOf(Constants.MEDIA_TYPE_LOCAL, Constants.MEDIA_TYPE_AUDIO, Constants.MEDIA_TYPE_URL)
     Row(
-        Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 10.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        Modifier.fillMaxWidth().padding(start = AppTheme.spacing.l, end = AppTheme.spacing.l, top = AppTheme.spacing.l),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.m),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         SearchField(
@@ -178,9 +180,14 @@ private fun ColumnScope.LibraryGrid(
             columns = GridCells.Adaptive(library.document.tileWidth.dp),
             state = grid,
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 2.dp, bottom = 12.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
+            contentPadding = PaddingValues(
+                start = AppTheme.spacing.l,
+                end = AppTheme.spacing.l,
+                top = AppTheme.spacing.xxs,
+                bottom = AppTheme.spacing.l,
+            ),
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.l),
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.l),
         ) {
             items(items, key = { it.path }) { item ->
                 LibraryTile(
@@ -236,8 +243,8 @@ private fun LibraryEmpty(library: MediaLibraryViewModel) {
 private fun LibraryFooter(library: MediaLibraryViewModel) {
     HorizontalDivider()
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        Modifier.fillMaxWidth().padding(horizontal = AppTheme.spacing.l, vertical = AppTheme.spacing.xs),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.m),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         val quiet = AppTheme.colors.onSurfaceVariant

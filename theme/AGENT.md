@@ -48,10 +48,11 @@ Corollaries:
 | `AppShape.kt` | `AppShape(...)` — `CORNER_SCALE` of a written radius, × `ROUNDNESS`. Plain circular corners on purpose — a squircle was tried and drew animated screens about four times slower (see the constant's KDoc) |
 | `UiScale.kt` | `ProvideUiScale` — the interface size and UI text size on `LocalDensity`, applied once per window; the Ctrl +/− steps and the screen's cap |
 | `SemanticColors.kt` | `SemanticColors` — the named roles Material has no name for (success, warning, live, the content and section colors…) — `isDarkScheme`, and the `MaterialTheme.semantic` accessor. The values are each theme's, in `Theme.kt`; a new role gets a value in all twelve sets there |
-| `AppTheme.kt` | `AppTheme` — the active theme as `:composables` draws with it: `colors` (`ThemeColors`), `typography` (`TypeScale`, in the theme's font), `elevation` (`Shadows`, light or dark by the scheme), `shapes` (`AppShapes`) and `focusRingWidth`. It provides nothing; it reads what `ChurchPresenterTheme` set |
+| `AppTheme.kt` | `AppTheme` — the active theme as `:composables` draws with it: `colors` (`ThemeColors`), `typography` (`TypeScale`, in the theme's font), `elevation` (`Shadows`, light or dark by the scheme), `shapes` (`AppShapes`), `spacing` (`AppSpacing`) and `focusRingWidth`. It provides nothing; it reads what `ChurchPresenterTheme` set |
 | `ThemeColors.kt` | `ThemeColors` — the scheme's Material roles and the semantic roles under the names components ask by (`live`, `star`, `onSurfaceFaint`, `song`, `verse`…), the output's fixed black and white (`screen`/`onScreen`), and `themeColorsFor(mode)` for tests |
 | `TypeScale.kt` | `TypeScale` and `typeScale(family)` — the components' sizes and weights (display … overline), in whatever font the theme uses; `tabular()`, `asOverline()` |
 | `AppShapes.kt` | `ROUNDNESS`, every radius (`AppRadius`) and every shape role (`AppShapes`/`DefaultAppShapes`) |
+| `AppSpacing.kt` | `AppSpacing` — the gaps and paddings (`xxs` 2 … `xxl` 24), read as `AppTheme.spacing`. A size between two steps takes the nearer one |
 | `Shadows.kt` | `ElevationLevel`, `Shadows` (`LightShadows`/`DarkShadows`) and `Modifier.elevationShadow` — the components' layered drop shadows |
 | `StateAlpha.kt` | `StateAlpha` — how strongly hover, focus, press, drag and disabled show |
 | `AppThemeWrapper.kt` | The one-call wrapper (`ProvideThemeManager` + `ChurchPresenterTheme`) used by app entry points, previews and screenshot tests |
