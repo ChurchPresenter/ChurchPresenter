@@ -31,7 +31,10 @@ set -euo pipefail
 ROOT="$(git rev-parse --show-toplevel)"
 cd "$ROOT"
 
-MAIN_SRC="composeApp/src/jvmMain/kotlin composeApp/src/commonMain/kotlin"
+MAIN_SRC=(
+  composeApp/src/jvmMain/kotlin
+  composeApp/src/commonMain/kotlin
+)
 # The other modules of this build, by directory — each maps to a `:<dir>:test` task. Read from
 # settings.gradle.kts, so a new module is picked up the day it is included.
 MODULE_DIRS="$(sed -nE 's/^include\(":([^"]+)"\)/\1/p' settings.gradle.kts | grep -v '^composeApp$' | paste -sd'|' -)"
@@ -51,28 +54,60 @@ for arg in "$@"; do
   esac
 done
 
-# The full suite, for every fallback below. Prints the command like a filtered run does, and
-# under --dry-run stops there -- a fallback used to exec straight past it.
-run_full_suite() {
-  local cmd="./gradlew :composeApp:jvmTest -PfastTest"
-  echo; echo "$cmd"
-  if [ "$DRY_RUN" -eq 1 ]; then exit 0; fi
-  exec $cmd
+# gradlew suite; When called with no arguments, it runs the full suite
+# for every fallback below, Prints the command like a filtered run does
+# and under --dry-run stops there -- a fallback used to exec straight past it.
+# used by run_full_suite and at the very end of the script if there are arguments to pass
+run_gradlew() {
+  local cmd=( ./gradlew :composeApp:jvmTest -PfastTest "$@" )
+  echo
+  echo "${cmd[*]}"
+  if (( DRY_RUN == 1 )); then
+    exit 0
+  fi
+  exec "${cmd[@]}"
 }
+
+# The full suite; calls run_gradlew above
+run_full_suite() { run_gradlew ;}
 
 # ── 1. What changed ──────────────────────────────────────────────────────────
 changed_files() {
+  local mb
   git diff --name-only HEAD                       # unstaged + staged vs HEAD
   git ls-files --others --exclude-standard        # brand-new untracked files
-  if [ "$STAGED_ONLY" -eq 0 ] && git rev-parse --verify --quiet "$BASE_REF" >/dev/null; then
+  if (( STAGED_ONLY == 0 )) && git rev-parse --verify --quiet "$BASE_REF" >/dev/null; then
     mb="$(git merge-base HEAD "$BASE_REF" 2>/dev/null || true)"
-    if [ -n "$mb" ]; then git diff --name-only "$mb" HEAD; fi
+    if [[ -n "$mb" ]]; then
+      git diff --name-only "$mb" HEAD
+    fi
   fi
 }
 
-ALL_CHANGED="$(changed_files | sort -u)"
-if [ -z "$ALL_CHANGED" ]; then
-  echo "nothing changed."; exit 0
+all_changed_files() { changed_files | sort -u ;}
+print_arr() {
+  if (( $# > 0 )); then
+    printf '%s\n' "$@"
+  fi
+}
+sort_arr() {
+  if (( $# > 0 )); then
+    print_arr "$@" | sort -u
+  fi
+}
+
+ALL_CHANGED=()
+if (( BASH_VERSINFO[0] >= 4 )); then
+  mapfile -t ALL_CHANGED < <(all_changed_files) || true
+else
+  while IFS= read -r f; do
+    ALL_CHANGED+=( "$f" )
+  done <   <(all_changed_files) || true
+fi
+
+if (( ${#ALL_CHANGED[@]} == 0 )); then
+  echo "nothing changed."
+  exit 0
 fi
 
 # The app's own Kotlin only. Every other module of this build has its own suite that
@@ -82,31 +117,62 @@ APP_KT='^composeApp/src/(jvmMain|commonMain|jvmTest|commonTest)/kotlin/.*\.kt$'
 
 # Only files that still exist: a pattern derived from a deleted file matches nothing, and Gradle
 # fails the whole invocation with "No tests found for given includes".
-KT_CHANGED="$(printf '%s\n' "$ALL_CHANGED" | grep -E "$APP_KT" | while read -r f; do
-  [ -f "$f" ] && echo "$f"
-done || true)"
-NON_KT="$(printf '%s\n' "$ALL_CHANGED" | grep -vE "$APP_KT" | grep -vE "^($MODULE_DIRS)/" || true)"
+KT_CHANGED=()
+while IFS= read -r f; do
+  if [[ -f $f ]]; then
+    KT_CHANGED+=( "$f" )
+  fi
+done <   <(print_arr "${ALL_CHANGED[@]}" | grep -E "$APP_KT") || true
 
+get_non_kt() {
+  print_arr "${ALL_CHANGED[@]}" | grep -vE "$APP_KT" | grep -vE "^($MODULE_DIRS)/"
+}
+
+get_changed_modules() {
+  print_arr "${ALL_CHANGED[@]}" | sed -nE "s#^($MODULE_DIRS)/.*#\1#p" | sort -u
+}
+
+NON_KT=()
+if (( BASH_VERSINFO[0] >= 4 )); then
+  mapfile -t NON_KT < <(get_non_kt) || true
+else
+  while IFS= read -r f; do
+    NON_KT+=( "$f" )
+  done <   <(get_non_kt) || true
+fi
 # Which modules of this build a change touched. They are all modules of the root build now, so each
 # is a task on this wrapper — but :composeApp:jvmTest still does not run any of their suites.
-MODULES_CHANGED="$(printf '%s\n' "$ALL_CHANGED" \
-  | sed -nE "s#^($MODULE_DIRS)/.*#\1#p" \
-  | sort -u || true)"
+MODULES_CHANGED=()
+if (( BASH_VERSINFO[0] >= 4 )); then
+  mapfile -t MODULES_CHANGED < <(get_changed_modules) || true
+else
+  while IFS= read -r f; do
+    MODULES_CHANGED+=( "$f" )
+  done <   <(get_changed_modules) || true
+fi
 
 report_modules() {
-  [ -n "$MODULES_CHANGED" ] || return 0
+  local m
+  if (( ${#MODULES_CHANGED[@]} == 0 )); then
+    return 0
+  fi
   echo
   echo "modules touched — :composeApp:jvmTest does not run their suites:"
-  for m in $MODULES_CHANGED; do
+  for m in "${MODULES_CHANGED[@]}"; do
     echo "  ./gradlew :$m:test"
   done
 }
 
-if [ -z "$KT_CHANGED" ]; then
+if (( ${#KT_CHANGED[@]} == 0 )); then
   echo "no app Kotlin changed (build files / resources / fixtures / other modules only):"
-  printf '%s\n' "$NON_KT" | sed 's/^/  /'
+  if (( ${#NON_KT[@]} > 0 )); then
+    print_arr "${NON_KT[@]}" | sed 's/^/  /'
+  fi
   report_modules
-  [ "$FALLBACK" -eq 1 ] || { echo ">> --no-fallback: running nothing."; exit 0; }
+  if (( FALLBACK == 0 )); then
+    echo ">> --no-fallback: running nothing."
+    exit 0
+  fi
   echo ">> nothing to map from; running the full suite."
   run_full_suite
 fi
@@ -118,8 +184,8 @@ fi
 symbols_of() {
   local f="$1"
   basename "$f" .kt
-  grep -oE '^[[:space:]]*(public |internal |private |abstract |sealed |open |data |value |enum |annotation )*(class|object|interface)[[:space:]]+[A-Za-z_][A-Za-z0-9_]*' "$f" 2>/dev/null | awk '{print $NF}'
-  grep -oE '^[[:space:]]*(public |internal |private )?fun[[:space:]]+[A-Z][A-Za-z0-9_]*' "$f" 2>/dev/null | awk '{print $NF}'
+  grep -oE '^[[:space:]]*(public |internal |private |abstract |sealed |open |data |value |enum |annotation )*(class|object|interface)[[:space:]]+[A-Za-z_][A-Za-z0-9_]*' "$f" 2>/dev/null | awk '{print $NF}' || true
+  grep -oE '^[[:space:]]*(public |internal |private )?fun[[:space:]]+[A-Z][A-Za-z0-9_]*' "$f" 2>/dev/null | awk '{print $NF}' || true
   # A file with neither (a top-level `val`, a lowercase-only helper) would otherwise leave the
   # function's status at grep's 1, which `set -e` turns into a silent abort at the call site.
   return 0
@@ -131,95 +197,176 @@ symbols_of() {
 fqn_of_test_file() {
   local f="$1" cls pkg
   cls="$(basename "$f" .kt)"
-  grep -qE "^[[:space:]]*(internal |public |abstract )?class[[:space:]]+${cls}\b" "$f" || return 1
+  if ! grep -qE "^[[:space:]]*(internal |public |abstract )?class[[:space:]]+${cls}\b" "$f"; then
+    return 1
+  fi
   pkg="$(grep -m1 '^package ' "$f" | awk '{print $2}')"
-  [ -n "$pkg" ] || return 1
+  if [[ -z "$pkg" ]]; then
+    return 1
+  fi
   echo "${pkg}.${cls}"
 }
 
-PATTERNS=""; SYMS=""; UNMAPPED=""
+PATTERNS=(); SYMS=(); UNMAPPED=()
 
-for f in $KT_CHANGED; do
+for f in "${KT_CHANGED[@]}"; do
+  FILE_SYMS=()
   case "$f" in
     composeApp/src/jvmTest/*)
       if fqn=$(fqn_of_test_file "$f"); then
-        PATTERNS="$PATTERNS
-$fqn"
+        PATTERNS+=( "$fqn" )
       else
-        SYMS="$SYMS
-$(symbols_of "$f")"          # a changed test-support file
+        if (( BASH_VERSINFO[0] >= 4 )); then
+          mapfile -t FILE_SYMS < <(symbols_of "$f") || true
+        else
+          while IFS= read -r f; do
+            FILE_SYMS+=( "$f" )
+          done <   <(symbols_of "$f") || true
+        fi
+
+        if (( ${#FILE_SYMS[@]} > 0 )); then
+          SYMS+=( "${FILE_SYMS[@]}" )          # a changed test-support file
+        fi
       fi
       ;;
     *)
-      SYMS="$SYMS
-$(symbols_of "$f")"
+      if (( BASH_VERSINFO[0] >= 4 )); then
+        mapfile -t FILE_SYMS < <(symbols_of "$f") || true
+      else
+        while IFS= read -r f; do
+          FILE_SYMS+=( "$f" )
+        done <   <(symbols_of "$f") || true
+      fi
+
+      if (( ${#FILE_SYMS[@]} > 0 )); then
+        SYMS+=( "${FILE_SYMS[@]}" )
+      fi
       # --deep: one extra hop. A change to a leaf util is usually exercised through its callers,
       # and those callers are what the tests actually name.
-      if [ "$DEEP" -eq 1 ]; then
-        for s in $(symbols_of "$f"); do
-          for caller in $(grep -rlw --include='*.kt' -- "$s" $MAIN_SRC 2>/dev/null); do
-            SYMS="$SYMS
-$(symbols_of "$caller")"
+      if (( DEEP == 1 )); then
+        if (( ${#FILE_SYMS[@]} > 0 )); then
+          for s in "${FILE_SYMS[@]}"; do
+            #shellcheck disable=SC2013
+            for caller in $(grep -rlw --include='*.kt' -- "$s" "${MAIN_SRC[@]}" 2>/dev/null); do
+              CALLER_SYMS=()
+              if (( BASH_VERSINFO[0] >= 4 )); then
+                mapfile -t CALLER_SYMS < <(symbols_of "$caller") || true
+              else
+                while IFS= read -r f; do
+                  CALLER_SYMS+=( "$f" )
+                done <   <(symbols_of "$caller") || true
+              fi
+
+              if (( ${#CALLER_SYMS[@]} > 0 )); then
+                SYMS+=( "${CALLER_SYMS[@]}" )
+              fi
+            done
           done
-        done
+        fi
       fi
       ;;
   esac
 done
+unset FILE_SYMS CALLER_SYMS
 
 # ── 3. Symbols → test classes ────────────────────────────────────────────────
-SYMS="$(printf '%s\n' "$SYMS" | sed '/^$/d' | sort -u)"
-for s in $SYMS; do
-  hits=""
-  # (a) naming convention: Foo.kt -> Foo*Test.kt, FooBarTest.kt, ...
-  for t in $(find $TEST_SRC -name "${s}*Test*.kt" 2>/dev/null); do hits="$hits $t"; done
-  # (b) any test file mentioning the symbol as a whole word
-  for t in $(grep -rlw --include='*.kt' -- "$s" $TEST_SRC 2>/dev/null); do hits="$hits $t"; done
-  found=0
-  for t in $hits; do
-    if fqn=$(fqn_of_test_file "$t"); then
-      PATTERNS="$PATTERNS
-$fqn"
-      found=1
+if (( ${#SYMS[@]} > 0 )); then
+  if (( BASH_VERSINFO[0] >= 4 )); then
+    mapfile -t SYMS < <(sort_arr "${SYMS[@]}") || true
+  else
+    SORTED_SYMS=()
+    while IFS= read -r s; do
+        SORTED_SYMS+=( "$s" )
+    done <   <(sort_arr "${SYMS[@]}") || true
+    SYMS=( "${SORTED_SYMS[@]}" )
+    unset SORTED_SYMS
+  fi
+
+  for s in "${SYMS[@]}"; do
+    hits=()
+
+    # (a) naming convention: Foo.kt -> Foo*Test.kt, FooBarTest.kt, ...
+    while IFS= read -r -d '' t; do
+      hits+=( "$t" )
+    done <   <(find "$TEST_SRC" -name "${s}*Test*.kt" -print0) || true
+
+    # (b) any test file mentioning the symbol as a whole word
+    #shellcheck disable=SC2013
+    for t in $(grep -rlw --include='*.kt' -- "$s" "$TEST_SRC" 2>/dev/null); do
+      hits+=( "$t" )
+    done
+
+    found=0
+    if (( ${#hits[@]} > 0 )); then
+      for t in "${hits[@]}"; do
+        if fqn=$(fqn_of_test_file "$t"); then
+          PATTERNS+=( "$fqn" )
+          found=1
+        fi
+      done
+    fi
+
+    if (( found == 0 )); then
+      UNMAPPED+=( "$s" )
     fi
   done
-  if [ "$found" -eq 0 ]; then UNMAPPED="$UNMAPPED $s"; fi
-done
+fi
 
-PATTERNS="$(printf '%s\n' "$PATTERNS" | sed '/^$/d' | sort -u)"
-COUNT="$(printf '%s\n' "$PATTERNS" | sed '/^$/d' | grep -c . || true)"
+if (( ${#PATTERNS[@]} > 0 )); then
+  if (( BASH_VERSINFO[0] >= 4 )); then
+    mapfile -t PATTERNS < <(sort_arr "${PATTERNS[@]}") || true
+  else
+    SORTED_PATTERNS=()
+    while IFS= read -r p; do
+        SORTED_PATTERNS+=( "$p" )
+                done <   <(sort_arr "${PATTERNS[@]}") || true
+    PATTERNS=( "${SORTED_PATTERNS[@]}" )
+    unset SORTED_PATTERNS
+  fi
+fi
+COUNT=${#PATTERNS[@]}
 
 # ── 4. Decide ────────────────────────────────────────────────────────────────
-if [ "$COUNT" -eq 0 ]; then
+if (( COUNT == 0 )); then
   echo "Kotlin changed but no test class references it:"
-  printf '%s\n' "$KT_CHANGED" | sed 's/^/  /'
-  echo "  unmatched symbols:$UNMAPPED"
-  if [ "$FALLBACK" -eq 0 ]; then
+  if (( ${#KT_CHANGED[@]} > 0 )); then
+    print_arr "${KT_CHANGED[@]}" | sed 's/^/  /'
+  fi
+  if (( ${#UNMAPPED[@]} > 0 )); then
+    echo "  unmatched symbols: ${UNMAPPED[*]}"
+  fi
+  if (( FALLBACK == 0 )); then
     echo ">> --no-fallback: running nothing."; exit 0
   fi
   echo ">> That usually means the change is untested. Running the full suite so you find out."
   run_full_suite
 fi
 
-if [ "$COUNT" -gt "$MAX_PATTERNS" ]; then
+if (( COUNT > MAX_PATTERNS )); then
   echo "$COUNT candidate suites — past the point where filtering pays. Running the full suite."
   run_full_suite
 fi
 
-ARGS=""
-while read -r p; do [ -n "$p" ] && ARGS="$ARGS --tests $p"; done <<EOF
-$PATTERNS
-EOF
+ARGS=()
 
 echo "$COUNT suite(s) selected:"
-printf '%s\n' "$PATTERNS" | sed 's/^/  /'
-if [ -n "$NON_KT" ]; then
+
+if (( COUNT > 0 )); then
+  for pattern in "${PATTERNS[@]}"; do
+    ARGS+=( --tests "$pattern" )
+  done
+
+  print_arr "${PATTERNS[@]}" | sed 's/^/  /'
+fi
+
+if (( ${#NON_KT[@]} > 0 )); then
   echo "note: non-Kotlin changes NOT covered by this selection:"
-  printf '%s\n' "$NON_KT" | sed 's/^/  /'
+  print_arr "${NON_KT[@]}" | sed 's/^/  /'
 fi
 report_modules
 
-CMD="./gradlew :composeApp:jvmTest -PfastTest$ARGS"
-echo; echo "$CMD"
-if [ "$DRY_RUN" -eq 1 ]; then exit 0; fi
-exec $CMD
+if (( ${#ARGS[@]} > 0 )); then
+  run_gradlew "${ARGS[@]}"
+else
+  run_full_suite
+fi
